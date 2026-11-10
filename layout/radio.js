@@ -1,212 +1,187 @@
-// YouTube Radio Controller and Play/Pause Component
-const VIDEO_ID = '4xDzrJKXOOY';
-const DEFAULT_TRACK_TITLE = 'lofi hip hop radio 🎧 beats to relax/study to';
+// Header playback uses Melodia's artist catalogue and its Jamendo music source.
+const CATALOGUE_URL = 'https://www.melodia.lol/assets/artists.json';
+const TRACKS_URL = 'https://api.jamendo.com/v3.0/tracks/';
+const JAMENDO_CLIENT_ID = 'ac47998d';
 
-let ytPlayer = null;
-let isPlayerReady = false;
+let audio = null;
 let isPlaying = false;
-let isInitializing = false;
+let isLoading = false;
 let playPending = false;
-let currentTrackTitle = DEFAULT_TRACK_TITLE;
+let currentTrackTitle = 'Melodia';
+let errorMessage = '';
+let playlist = [];
+let trackIndex = 0;
+let loadingPlaylist = null;
 
-// Ensure hidden container for YouTube player exists in the document
-function ensureContainer() {
-  let container = document.getElementById('yt-radio-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.id = 'yt-radio-container';
-    container.style.cssText = 'position:fixed;bottom:-100px;right:-100px;width:10px;height:10px;opacity:0.001;pointer-events:none;z-index:-999;overflow:hidden;';
-    const playerDiv = document.createElement('div');
-    playerDiv.id = 'yt-radio-player';
-    container.appendChild(playerDiv);
-    document.body.appendChild(container);
-  }
-  return container;
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
 }
 
-// Load YouTube IFrame API script dynamically if needed
-function loadYouTubeApi() {
-  if (window.YT && window.YT.Player) {
-    initPlayer();
-    return;
-  }
-
-  if (document.getElementById('yt-iframe-api-script')) return;
-
-  const tag = document.createElement('script');
-  tag.id = 'yt-iframe-api-script';
-  tag.src = 'https://www.youtube.com/iframe_api';
-  const firstScriptTag = document.getElementsByTagName('script')[0];
-  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-  const prevOnReady = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = function() {
-    if (typeof prevOnReady === 'function') {
-      try { prevOnReady(); } catch (e) {}
-    }
-    initPlayer();
-  };
+async function fetchJson(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
 }
 
-function updateTrackInfo() {
-  if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
-    try {
-      const data = ytPlayer.getVideoData();
-      if (data && data.title) {
-        currentTrackTitle = data.title;
-      }
-    } catch (e) {}
-  }
-}
-
-function initPlayer() {
-  if (ytPlayer || isPlayerReady || isInitializing) return;
-  isInitializing = true;
-  ensureContainer();
-
-  try {
-    ytPlayer = new window.YT.Player('yt-radio-player', {
-      height: '100',
-      width: '100',
-      videoId: VIDEO_ID,
-      playerVars: {
-        autoplay: 0,
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        iv_load_policy: 3,
-        modestbranding: 1,
-        rel: 0,
-        playsinline: 1,
-        origin: window.location.origin
-      },
-      events: {
-        onReady: (event) => {
-          isPlayerReady = true;
-          isInitializing = false;
-          updateTrackInfo();
-          if (playPending) {
-            playPending = false;
-            play();
+async function loadPlaylist() {
+  if (playlist.length) return;
+  if (!loadingPlaylist) {
+    loadingPlaylist = (async () => {
+      const catalogue = await fetchJson(CATALOGUE_URL);
+      if (!Array.isArray(catalogue.artists)) throw new Error('Invalid Melodia catalogue');
+      const artists = catalogue.artists.filter((row) => Array.isArray(row) && Number.isInteger(row[0]) && row[0] > 0 && row[1]);
+      // Prefer calm music, and try other artists if a track list is unavailable.
+      const calm = artists.filter((row) => /lo[ -]?fi|chill|ambient|relax|downtempo/i.test(String(row[7] || '')));
+      const candidates = [...new Set([...calm.slice(0, 3), ...artists.slice(0, 3)])];
+      for (const artist of candidates) {
+        try {
+          const query = new URLSearchParams({
+            client_id: JAMENDO_CLIENT_ID, format: 'json', artist_id: String(artist[0]),
+            order: 'popularity_total', limit: '12', audioformat: 'mp32', include: 'licenses musicinfo'
+          });
+          const data = await fetchJson(`${TRACKS_URL}?${query}`);
+          if (data.headers?.status !== 'success' || !Array.isArray(data.results)) continue;
+          const tracks = data.results.filter((track) => {
+            try {
+              const url = new URL(track.audio);
+              return track.name && url.protocol === 'https:' && url.hostname.endsWith('.jamendo.com');
+            } catch { return false; }
+          });
+          if (tracks.length) {
+            playlist = tracks.map((track) => ({ url: track.audio, title: `${artist[1]} - ${track.name}` }));
+            return;
           }
-        },
-        onStateChange: (event) => {
-          updateTrackInfo();
-          if (event.data === window.YT.PlayerState.PLAYING) {
-            setPlaying(true);
-          } else if (
-            event.data === window.YT.PlayerState.PAUSED ||
-            event.data === window.YT.PlayerState.ENDED ||
-            event.data === window.YT.PlayerState.CUED
-          ) {
-            setPlaying(false);
-          }
-        },
-        onError: (err) => {
-          console.warn('[YouTube Radio] Player error:', err);
-          setPlaying(false);
-          isInitializing = false;
+        } catch {
+          // One unavailable artist should not prevent trying another one.
         }
       }
-    });
-  } catch (err) {
-    console.error('[YouTube Radio] Failed to create player:', err);
-    isInitializing = false;
+      throw new Error('No playable Melodia tracks');
+    })().finally(() => { loadingPlaylist = null; });
   }
+  await loadingPlaylist;
 }
 
-function setPlaying(playing) {
-  isPlaying = playing;
-  updateTrackInfo();
+function notifyState() {
   updateButtons();
-  window.dispatchEvent(new CustomEvent('radio-state-changed', { detail: { isPlaying, track: currentTrackTitle } }));
+  window.dispatchEvent(new CustomEvent('radio-state-changed', {
+    detail: { isPlaying, isLoading, track: currentTrackTitle, error: errorMessage }
+  }));
 }
 
-export function play() {
-  if (!isPlayerReady) {
-    playPending = true;
-    loadYouTubeApi();
-    return;
-  }
-  if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
-    ytPlayer.playVideo();
-    setPlaying(true);
+function playbackFailed() {
+  isPlaying = false;
+  isLoading = false;
+  playPending = false;
+  errorMessage = 'Музиката не е достъпна. Натисни за нов опит (Melodia).';
+  notifyState();
+}
+
+function ensureAudio() {
+  if (audio) return audio;
+  audio = new Audio();
+  audio.preload = 'none';
+  audio.addEventListener('playing', () => {
+    isPlaying = true;
+    isLoading = false;
+    errorMessage = '';
+    notifyState();
+  });
+  audio.addEventListener('pause', () => { isPlaying = false; notifyState(); });
+  audio.addEventListener('waiting', () => {
+    if (playPending) { isLoading = true; notifyState(); }
+  });
+  audio.addEventListener('ended', () => {
+    isPlaying = false;
+    playPending = false;
+    trackIndex = (trackIndex + 1) % playlist.length;
+    selectTrack();
+    void play();
+  });
+  audio.addEventListener('error', playbackFailed);
+  return audio;
+}
+
+function selectTrack() {
+  const track = playlist[trackIndex];
+  currentTrackTitle = track.title;
+  audio.src = track.url;
+}
+
+export async function play() {
+  if (playPending) return;
+  playPending = true;
+  isLoading = true;
+  errorMessage = '';
+  notifyState();
+  const player = ensureAudio();
+  try {
+    await loadPlaylist();
+    if (!playPending) return;
+    if (!player.getAttribute('src') || player.error) selectTrack();
+    await player.play();
+  } catch (error) {
+    if (!playPending || error.name === 'AbortError') return;
+    playbackFailed();
   }
 }
 
 export function pause() {
   playPending = false;
-  if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-    ytPlayer.pauseVideo();
-    setPlaying(false);
-  }
+  isLoading = false;
+  audio?.pause();
+  isPlaying = false;
+  notifyState();
 }
 
 export function toggle() {
-  if (isPlaying) {
-    pause();
-  } else {
-    play();
-  }
+  if (isPlaying || playPending) pause();
+  else void play();
 }
 
 export function getIsPlaying() {
   return isPlaying;
 }
 
-export function updateButtons() {
-  const buttons = document.querySelectorAll('.radio-toggle-btn');
-  buttons.forEach((btn) => {
-    btn.classList.toggle('is-playing', isPlaying);
-    const icon = btn.querySelector('.radio-icon i');
-    const tooltip = isPlaying ? 'Пауза (Радио)' : 'Пусни радио (YouTube)';
-    btn.setAttribute('title', tooltip);
-    btn.setAttribute('aria-label', tooltip);
-    if (icon) {
-      if (isPlaying) {
-        icon.className = 'fa-solid fa-pause';
-      } else {
-        icon.className = 'fa-solid fa-play';
-      }
-    }
+function buttonTitle() {
+  if (errorMessage) return errorMessage;
+  if (isLoading) return 'Зареждане (Melodia) - натисни за спиране';
+  return isPlaying ? 'Пауза (Melodia)' : 'Пусни музика (Melodia)';
+}
 
+function tickerMarkup() {
+  const text = escapeHtml(currentTrackTitle);
+  return `<div class="radio-ticker-track">
+    <span class="radio-ticker-item">${text} &nbsp;•&nbsp; </span>
+    <span class="radio-ticker-item">${text} &nbsp;•&nbsp; </span>
+  </div>`;
+}
+
+export function updateButtons() {
+  document.querySelectorAll('.radio-toggle-btn').forEach((btn) => {
+    btn.classList.toggle('is-playing', isPlaying);
+    btn.setAttribute('title', buttonTitle());
+    btn.setAttribute('aria-label', buttonTitle());
+    btn.setAttribute('aria-pressed', String(isPlaying));
+    btn.setAttribute('aria-busy', String(isLoading));
+    const icon = btn.querySelector('.radio-icon i');
+    if (icon) icon.className = isLoading ? 'fa-solid fa-spinner fa-spin' : (isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play');
     const marquee = btn.querySelector('.radio-marquee-container');
-    if (marquee) {
-      if (isPlaying) {
-        const text = currentTrackTitle || DEFAULT_TRACK_TITLE;
-        marquee.innerHTML = `
-          <div class="radio-ticker-track">
-            <span class="radio-ticker-item">${text} &nbsp;•&nbsp; </span>
-            <span class="radio-ticker-item">${text} &nbsp;•&nbsp; </span>
-          </div>
-        `;
-      } else {
-        marquee.innerHTML = '';
-      }
-    }
+    if (marquee) marquee.innerHTML = isPlaying ? tickerMarkup() : '';
   });
 }
 
 export function renderRadioControl() {
-  const playing = isPlaying;
-  const text = currentTrackTitle || DEFAULT_TRACK_TITLE;
-
+  const title = escapeHtml(buttonTitle());
   return `
     <div class="header-radio-space">
-      <button type="button" class="radio-toggle-btn ${playing ? 'is-playing' : ''}" id="radio-toggle-btn" title="${playing ? 'Пауза (Радио)' : 'Пусни радио (YouTube)'}" aria-label="${playing ? 'Пауза (Радио)' : 'Пусни радио (YouTube)'}">
+      <button type="button" class="radio-toggle-btn ${isPlaying ? 'is-playing' : ''}" id="radio-toggle-btn" title="${title}" aria-label="${title}" aria-pressed="${isPlaying}" aria-busy="${isLoading}">
         <span class="radio-icon">
-          <i class="${playing ? 'fa-solid fa-pause' : 'fa-solid fa-play'}"></i>
+          <i class="${isLoading ? 'fa-solid fa-spinner fa-spin' : (isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play')}"></i>
         </span>
         <span class="radio-label-group">
-          <span class="radio-marquee-container">
-            ${playing 
-              ? `<div class="radio-ticker-track">
-                  <span class="radio-ticker-item">${text} &nbsp;•&nbsp; </span>
-                  <span class="radio-ticker-item">${text} &nbsp;•&nbsp; </span>
-                </div>`
-              : ''
-            }
-          </span>
+          <span class="radio-marquee-container">${isPlaying ? tickerMarkup() : ''}</span>
           <span class="radio-eq" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </span>
@@ -218,12 +193,6 @@ export function renderRadioControl() {
 
 export function initRadioControl() {
   const btn = document.getElementById('radio-toggle-btn');
-  if (btn) {
-    btn.onclick = (e) => {
-      e.preventDefault();
-      toggle();
-    };
-  }
+  if (btn) btn.onclick = (event) => { event.preventDefault(); toggle(); };
   updateButtons();
 }
-

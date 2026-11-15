@@ -8,6 +8,19 @@ export function initAccordion(root, opts) {
     const content = item.querySelector('.accordion-content');
     if (!header || !content || header.dataset.accordionBound) return;
     header.dataset.accordionBound = 'true';
+    header.setAttribute('role', 'button');
+    header.tabIndex = 0;
+    header.setAttribute('aria-expanded', String(item.classList.contains('active')));
+    if (item.id) {
+      content.id ||= item.id + '-content';
+      header.setAttribute('aria-controls', content.id);
+    }
+    header.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        header.click();
+      }
+    });
 
     header.addEventListener('click', () => {
       const isActive = item.classList.contains('active');
@@ -16,10 +29,12 @@ export function initAccordion(root, opts) {
         parent.querySelectorAll('.accordion-item').forEach(el => {
           el.classList.remove('active');
           el.querySelector('.accordion-content').style.display = 'none';
+          el.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
         });
       }
       item.classList.toggle('active', !isActive);
       content.style.display = isActive ? 'none' : 'block';
+      header.setAttribute('aria-expanded', String(!isActive));
     });
   });
 }

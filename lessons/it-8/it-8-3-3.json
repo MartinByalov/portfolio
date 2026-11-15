@@ -1,0 +1,275 @@
+{
+  "id": "it-8-3-3",
+  "title": "Урок 3.3: Архивиране на данни",
+  "subtitle": "Какво се свива, на каква цена и как да не загубим нищо",
+  "grade": 8,
+  "subject": "Информационни технологии",
+  "goal": "Ученикът може да избере как да архивира и компресира данни за конкретна цел - изпращане, свободно място или резервно копие - и да провери, че нищо не се губи.",
+  "layout": {
+    "type": "lesson",
+    "contentWidth": "wide",
+    "planType": "accordion",
+    "accordion": {
+      "itemsAlign": "stretch",
+      "titleAlign": "left",
+      "contentInsideItem": true,
+      "singleOpen": false
+    }
+  },
+  "components": [
+    {
+      "type": "accordion",
+      "id": "lesson-plan",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false
+      },
+      "items": [
+        {
+          "id": "section-archive",
+          "title": "1. Архив и компресия",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s1-text",
+              "content": "<p>Папката <code>trip_files</code>: текст, карта, отчет и снимки. Предвидете колко ще се свие всяко, после го измерете в <strong>Упражнението</strong>.</p>"
+            },
+            {
+              "type": "concept-media-grid",
+              "id": "winrar-media",
+              "items": [
+                {
+                  "title": "Командите на WinRAR",
+                  "description": "Add, Extract To, Test, View, Delete, Find, Wizard, Info, VirusScan, Comment, Protect и SFX.",
+                  "image": {
+                    "src": "it-8-3-3/winrar-toolbar.png",
+                    "label": "Лентата на WinRAR",
+                    "badge": "Команди",
+                    "icon": "fas fa-toolbox",
+                    "alt": "Лентата с инструменти на WinRAR",
+                    "description": "Екранна снимка на прозореца на WinRAR с лентата с инструменти: Add, Extract To, Test, View, Delete, Find, Wizard, Info, VirusScan, Comment, Protect, SFX. Функция: ученикът разпознава в истинската програма командите, които ще използва."
+                  }
+                },
+                {
+                  "title": "Откъде се чете измерването",
+                  "description": "Size е размерът на файла, Packed е размерът му в архива.",
+                  "image": {
+                    "src": "it-8-3-3/winrar-size-packed.png",
+                    "label": "Колоните Size и Packed",
+                    "badge": "Измерване",
+                    "icon": "fas fa-table-columns",
+                    "alt": "Списък на файлове в WinRAR с колони Size и Packed",
+                    "description": "Екранна снимка на WinRAR с отворен архив trip_files: списък на шестте файла с колони Name, Size и Packed. Функция: ученикът вижда откъде се чете колко се е свил всеки файл."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "predict-measure",
+              "id": "predict-measure-main",
+              "title": "Какво се свива?",
+              "lead": "Дръпнете плъзгача там, където мислите, че ще е Packed."
+            }
+          ]
+        },
+        {
+          "id": "section-lossy",
+          "title": "2. Компресия със и без загуба",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s2-text",
+              "content": "<p>Снимките почти не се свиха. Компресията <strong>без загуба</strong> връща точно оригинала, а <strong>със загуба</strong> го опростява. Плъзнете качеството и вижте цената.</p>"
+            },
+            {
+              "type": "compression-lab",
+              "id": "compression-lab-main",
+              "title": "Цената на по-малкия файл",
+              "lead": "Браузърът кодира картината наистина."
+            }
+          ]
+        },
+        {
+          "id": "section-settings",
+          "title": "3. Настройки на архива",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s3-text",
+              "content": "<p>Една папка, четири цели. Настройте пратката и вижте дали стига до целта.</p>"
+            },
+            {
+              "type": "concept-media-grid",
+              "id": "winrar-dialog-media",
+              "items": [
+                {
+                  "title": "Прозорецът на архива",
+                  "description": "Име, формат, метод на компресия, парола, SFX, части и проверка.",
+                  "image": {
+                    "src": "it-8-3-3/winrar-archive-dialog.png",
+                    "label": "Archive name and parameters",
+                    "badge": "Настройки",
+                    "icon": "fas fa-sliders",
+                    "alt": "Прозорецът Archive name and parameters на WinRAR",
+                    "description": "Екранна снимка на прозореца Archive name and parameters на WinRAR с раздел General: Archive name, Archive format (RAR, RAR4, ZIP), Compression method, Split to volumes, Set password и опциите Create SFX archive, Delete files after archiving, Test archived files. Функция: реалният прозорец, по който е направен диалогът по-долу."
+                  }
+                },
+                {
+                  "title": "Контекстното меню",
+                  "description": "Add to archive..., Extract files..., Extract Here, Extract to <име>\\.",
+                  "image": {
+                    "src": "it-8-3-3/explorer-winrar-menu.png",
+                    "label": "Менюто на WinRAR в Explorer",
+                    "badge": "Команди",
+                    "icon": "fas fa-bars",
+                    "alt": "Контекстно меню на Windows Explorer с командите на WinRAR",
+                    "description": "Екранна снимка на контекстното меню в Windows Explorer върху файл или папка, с командите на WinRAR: Add to archive..., Add to \"<име>.rar\", Compress and email..., и за архив: Extract files..., Extract Here, Extract to \"<име>\\\". Функция: ученикът разпознава бързите команди за архивиране и разархивиране."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "archive-brief",
+              "id": "archive-brief-main",
+              "title": "Архив за всяка цел",
+              "lead": "Изберете случай, включете настройките и натиснете бутона."
+            }
+          ]
+        },
+        {
+          "id": "section-backup",
+          "title": "4. Резервни копия",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s4-text",
+              "content": "<p><strong>Backup</strong> на Windows копира по график и пази версии, а WinRAR създава архиви. И двата правят копия, но къде стоят те?</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-windows-backup",
+              "label": "Backup на Windows",
+              "src": "it-8-3-3/windows-backup-settings.png",
+              "description": "Екранна снимка на настройките за Backup на Windows (Windows Backup или Backup and Restore): избор на файловете, място за копията (външен диск) и график. Функция: Backup като вграден инструмент за защита, различен от WinRAR.",
+              "icon": "fas fa-clock-rotate-left"
+            },
+            {
+              "type": "copy-places",
+              "id": "copy-places-main",
+              "title": "Къде да са копията?",
+              "lead": "Изберете места за копия и вижте какво оцелява."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tag",
+      "id": "exercise-tag-trip",
+      "icon": "fas fa-dumbbell",
+      "text": "Упражнение",
+      "modalTarget": "exercise-modal-trip",
+      "tone": "green",
+      "variant": "exercise",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "exercise-modal-trip",
+      "title": "Архивиране на trip_files",
+      "skipNav": true,
+      "resources": [
+        {
+          "icon": "fa-solid fa-file-zipper",
+          "label": "trip_files.zip",
+          "href": "lessons/it-8/it-8-3-3/trip_files.zip"
+        }
+      ],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Работете във WinRAR. Резултатите изберете в точка 1 на страницата; нищо не се записва на хартия.</p><ol><li>Изтеглете <code>trip_files.zip</code> и го разархивирайте. Получавате папка <code>trip_files</code> с шест файла.</li><li>Маркирайте шестте файла, натиснете <strong>Add</strong> и задайте формат <strong>ZIP</strong>, метод <strong>Store</strong>, име <code>trip_store.zip</code>.</li><li>Повторете с метод <strong>Normal</strong> и име <code>trip_normal.zip</code>.</li><li>Отворете двата архива и сравнете колоните <strong>Size</strong> и <strong>Packed</strong> за всеки файл и размерите на самите архиви.</li><li>Маркирайте <code>trip_normal.zip</code> и натиснете <strong>Test</strong>. Какво показва WinRAR?</li><li>Разархивирайте <code>trip_normal.zip</code> с <strong>Extract to trip_normal\\</strong> и проверете, че файловете са същите като оригиналите.</li></ol><p class='exercise-text'>Не изтривайте оригиналите, докато не сте тествали архива.</p></div>"
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-glossary",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "section-glossary",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "defaultOpen": false,
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "glossary-it-8-3-3",
+              "items": [
+                {
+                  "term": "Архивиране",
+                  "definition": "Обединяване на един или повече файлове и папки в архивен файл за резервно копие, подреждане и по-лесно пренасяне."
+                },
+                {
+                  "term": "Разархивиране",
+                  "definition": "Възстановяване на оригиналните файлове от архив."
+                },
+                {
+                  "term": "Компресиране",
+                  "definition": "Намаляване на обема на данните чрез алгоритми за кодиране."
+                },
+                {
+                  "term": "Декомпресиране",
+                  "definition": "Възстановяване на компресираната информация в първоначалния ѝ вид."
+                },
+                {
+                  "term": "Компресия без загуба (lossless)",
+                  "definition": "След декомпресиране данните съвпадат с оригинала. Подходяща е за документи, програми и бази данни."
+                },
+                {
+                  "term": "Компресия със загуба (lossy)",
+                  "definition": "Част от информацията се губи в полза на по-малък файл. Подходяща е за снимки, звук и видео."
+                },
+                {
+                  "term": "Store",
+                  "definition": "Метод на WinRAR, при който файловете се събират в архив без компресия."
+                },
+                {
+                  "term": "Packed",
+                  "definition": "Колоната във WinRAR, която показва размера на файла вътре в архива."
+                },
+                {
+                  "term": "Test",
+                  "definition": "Команда на WinRAR, която проверява дали файловете в архива са повредени."
+                },
+                {
+                  "term": "SFX (саморазархивиращ се архив)",
+                  "definition": "Архив във вид на .exe файл, който се отваря без архивираща програма. Подходящ е за Windows и е малко по-голям."
+                },
+                {
+                  "term": "Backup",
+                  "definition": "Служебна програма на Windows за резервни копия на файлове и системна информация."
+                },
+                {
+                  "term": "Резервно копие",
+                  "definition": "Копие на данните на друго място, което позволява възстановяване при загуба или повреда."
+                },
+                {
+                  "term": "RAR, ZIP, 7Z, TAR, ISO",
+                  "definition": "Често срещани формати на архивни файлове."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

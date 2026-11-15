@@ -1,0 +1,191 @@
+/* The post about the globe and the secret drop. It uses the lesson structure of the other posts (game-articles.css) and the
+   colours of the site (the --tut-* tokens, as flat colours). It adds the viewer of the globe, the gallery of 3D rooms, the
+   picture in full size with zoom, bars, the demos and the divider between the two parts. */
+
+.tut-header.theme-world {
+  background: linear-gradient(135deg, #08162e, #1b2a63 60%, #3b2a7a);
+  border-bottom-color: var(--tut-blue);
+}
+.theme-world .tut-header-logo { color: #bfdbfe; }
+.theme-world .tut-header-pill:hover,
+.theme-world .tut-header-pill:focus-visible {
+  background: rgba(191, 219, 254, 0.22);
+  border-color: #bfdbfe;
+}
+
+/* The card in the catalogue shows the picture of the header. */
+.other-card.world-card {
+  background: linear-gradient(145deg, #08162e 0%, #1b2a63 100%);
+  color: #ffffff;
+  border-color: rgba(191, 219, 254, 0.4);
+  position: relative;
+}
+.other-card.world-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(8, 22, 46, 0.05) 0%, rgba(8, 22, 46, 0.8) 62%, #08162e 100%),
+    url('../materials/globe/cover.webp');
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  z-index: 1;
+}
+.other-card.world-card:hover::before { transform: scale(1.05); filter: brightness(1.08); }
+.other-card.world-card:hover { border-color: #bfdbfe; box-shadow: 0 16px 36px rgba(191, 219, 254, 0.22); }
+.world-card .other-card-badge.blue {
+  background: rgba(8, 22, 46, 0.85);
+  border-color: rgba(191, 219, 254, 0.7);
+  color: #dbeafe;
+}
+
+/* The divider between the two parts. */
+.wd-part { display: flex; align-items: center; gap: 16px; margin: 56px 0 8px; padding: 18px 22px; border: 1px solid var(--tut-border); border-left: 5px solid var(--tut-blue); border-radius: var(--tut-radius); background: var(--tut-white); color: var(--text-main); }
+.wd-part-void { border-left-color: var(--tut-purple); }
+.wd-part-number { flex: none; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; color: #ffffff; background: var(--tut-blue); }
+.wd-part-void .wd-part-number { background: var(--tut-purple); }
+.wd-part > div { min-width: 0; }
+.wd-part h2 { margin: 0; font-size: 1.25rem; color: var(--text-main); }
+.wd-part p { margin: 4px 0 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+[data-theme="dark"] .wd-part, body.dark-mode .wd-part { background: var(--card-bg); border-color: var(--card-border); border-left-color: var(--tut-blue); }
+[data-theme="dark"] .wd-part-void, body.dark-mode .wd-part-void { border-left-color: var(--tut-purple); }
+
+/* Bars of the numbers of a figure, one flat colour of the site. */
+.wd-bars { display: grid; gap: 8px; margin: 6px 0 14px; padding: 0; list-style: none; }
+.wd-bars li { display: grid; grid-template-columns: minmax(96px, 150px) 1fr 64px; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--text-main); }
+.wd-bars .wd-bar-track { height: 12px; border-radius: 999px; background: var(--tut-border); overflow: hidden; }
+.wd-bars .wd-bar-fill { display: block; height: 100%; min-width: 3px; border-radius: 999px; background: var(--tut-blue); }
+.wd-bars .wd-bar-value { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-muted); }
+[data-theme="dark"] .wd-bars .wd-bar-track, body.dark-mode .wd-bars .wd-bar-track { background: var(--card-border); }
+@media (max-width: 560px) { .wd-bars li { grid-template-columns: 90px 1fr 52px; gap: 8px; } }
+
+/* The viewer of the globe. */
+.gv { margin: 4px 0 6px; }
+.gv-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #243556; border-radius: 12px; background: #061016; }
+.gv-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline-offset: -3px; }
+.gv-canvas:focus-visible { outline: 3px solid var(--tut-blue); }
+.gv-status { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 10px 14px; border-radius: 8px; background: rgba(13, 17, 23, 0.88); color: #e6edf3; font-size: 13px; pointer-events: none; }
+.gv-status[hidden] { display: none; }
+.gv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.gv-gap { flex: 1 1 8px; }
+.gv-chip { padding: 7px 14px; border: 1px solid var(--tut-border2); border-radius: 999px; background: var(--tut-white); color: var(--text-main); font: 700 13px 'Nunito', sans-serif; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.gv-chip:hover, .gv-chip:focus-visible { border-color: var(--tut-blue); }
+.gv-chip[aria-pressed="true"] { background: var(--tut-blue); border-color: var(--tut-blue); color: #ffffff; }
+.gv-chip.gv-loaded:not([aria-pressed="true"]) { border-color: var(--tut-green); color: var(--tut-green); }
+.gv-toggle[aria-pressed="true"] { background: var(--tut-purple); border-color: var(--tut-purple); }
+[data-theme="dark"] .gv-chip, body.dark-mode .gv-chip { background: var(--card-bg); border-color: var(--card-border); }
+[data-theme="dark"] .gv-chip[aria-pressed="true"], body.dark-mode .gv-chip[aria-pressed="true"] { background: var(--tut-blue); border-color: var(--tut-blue); }
+[data-theme="dark"] .gv-toggle[aria-pressed="true"], body.dark-mode .gv-toggle[aria-pressed="true"] { background: var(--tut-purple); border-color: var(--tut-purple); }
+
+/* The gallery of 3D rooms. A room is a back wall, two side walls and a floor. Sizes are in container units,
+   so the whole room scales with the box: the depth of the room is about twice its width, as in the template. */
+.wg { margin: 4px 0 6px; }
+.wg-stage {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  perspective: 104cqw;
+  border: 1px solid #243556;
+  border-radius: 12px;
+  background: #050b17;
+  outline-offset: 3px;
+}
+.wg-stage:focus-visible { outline: 3px solid var(--tut-blue); }
+.wg-scroller { height: 100%; transform-style: preserve-3d; pointer-events: none; }
+.wg-room {
+  --wg-depth: 208cqw;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqw;
+  height: 100cqh;
+  margin: -50cqh 0 0 -50cqw;
+  pointer-events: none;
+  opacity: 0;
+  transform-style: preserve-3d;
+}
+.wg-room.wg-current { opacity: 1; }
+/* Only the pictures of the current room take the mouse. The flat room box would otherwise catch every click in front of the far walls. */
+.wg-room.wg-current .wg-img { pointer-events: auto; cursor: zoom-in; }
+.wg-side { pointer-events: none; position: absolute; display: flex; justify-content: center; align-items: center; transform-style: preserve-3d; }
+.wg-side-left, .wg-side-right { width: var(--wg-depth); height: 100cqh; background: #0d1a33; }
+.wg-side-back { width: 100cqw; height: 100cqh; background: #0c1830; box-shadow: 0 0 0 2px #0c1830; transform: translate3d(0, 0, calc(var(--wg-depth) * -1)) rotate3d(1, 0, 0, 0.1deg); }
+.wg-side-right { right: 0; justify-content: flex-end; transform: rotate3d(0, 1, 0, -90.03deg); transform-origin: 100% 50%; }
+.wg-side-left { justify-content: flex-start; transform: rotate3d(0, 1, 0, 90deg); transform-origin: 0 50%; }
+.wg-side-bottom { top: 100%; width: 100cqw; height: var(--wg-depth); background: #08111f; transform: rotate3d(1, 0, 0, 90deg) translate3d(0, calc(var(--wg-depth) * -1), 0); transform-origin: 50% 0%; }
+.wg-img {
+  flex: none;
+  display: block;
+  height: 24cqw;
+  width: auto;
+  margin: 0 3cqw;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #1d2f55, 0 1.2cqw 2.4cqw rgba(0, 0, 0, 0.6);
+  background: #101c36;
+  transform: translate3d(0, 0, 10px);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.wg-side-back .wg-img { height: 19cqw; }
+/* White arrows in the bottom corners and white zoom buttons in the top right corner, over the room. */
+.wg-arrow, .wg-zoom-btn { position: absolute; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 50%; background: rgba(5, 11, 23, 0.55); color: #ffffff; font-size: 16px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.wg-arrow:hover, .wg-arrow:focus-visible, .wg-zoom-btn:hover, .wg-zoom-btn:focus-visible { background: rgba(5, 11, 23, 0.85); border-color: #ffffff; }
+.wg-arrow-prev { left: 14px; bottom: 14px; }
+.wg-arrow-next { right: 14px; bottom: 14px; }
+.wg-zoom { position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; gap: 8px; }
+.wg-zoom-btn { position: static; width: 40px; height: 40px; }
+.wg-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) { .wg-stage { aspect-ratio: 4 / 3; } .gv-stage { aspect-ratio: 4 / 3; } }
+
+/* The demos use the dark panels of the live sandbox of the NFT lesson. */
+.wd-demo { margin: 4px 0 6px; }
+.wd-demo .sandbox-title i { color: #a78bfa; }
+.wd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.wd-demo .btn-sandbox.primary { background: var(--tut-purple); }
+.wd-demo .btn-sandbox.primary:hover { background: #8b5cf6; }
+.wd-demo .btn-sandbox[disabled] { opacity: 0.45; cursor: not-allowed; }
+.wd-chip[aria-pressed="true"] { background: var(--tut-blue); border-color: var(--tut-blue); color: #ffffff; }
+.wd-demo-grid { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 700px) { .wd-demo-grid { grid-template-columns: 1fr; } }
+.wd-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; border: 1px solid #30363d; border-radius: 10px; background: #161b22; }
+.wd-picture { position: relative; display: grid; place-items: center; width: 168px; height: 168px; overflow: hidden; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #6e7681; font: 700 44px 'JetBrains Mono', monospace; }
+.wd-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s, filter 0.4s; }
+.wd-picture[data-phase="gone"] img { opacity: 0.25; filter: grayscale(1); }
+.wd-preview-name { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #ffffff; text-align: center; min-height: 1.4em; }
+.wd-readout { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.wd-readout li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid #30363d; border-radius: 8px; background: #161b22; color: #c9d1d9; font-size: 13px; line-height: 1.5; }
+.wd-readout .wd-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #8b949e; }
+.wd-readout .wd-value { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #e6edf3; overflow-wrap: anywhere; word-break: break-all; }
+.wd-readout .wd-ok { color: #3fb950; }
+.wd-readout .wd-bad { color: #f85149; }
+.wd-readout .wd-wait { color: #8b949e; }
+.wd-status { margin: 12px 0 0; font-size: 13px; color: #8b949e; min-height: 1.4em; }
+.wd-feed { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: #c9d1d9; }
+.wd-feed li { padding: 8px 12px; border: 1px solid #30363d; border-radius: 8px; background: #161b22; }
+.wd-feed strong { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.4px; color: #e6edf3; }
+.wd-feed span { color: #8b949e; }
+.wd-pre { margin: 0 0 14px; padding: 14px 16px; max-height: 260px; overflow: auto; border: 1px solid #30363d; border-radius: 8px; background: #0d1117; color: #c9d1d9; font: 12px/1.55 'JetBrains Mono', monospace; white-space: pre; }
+.wd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 14px; }
+@media (max-width: 700px) { .wd-pair { grid-template-columns: 1fr; } }
+.wd-pair label { display: grid; gap: 6px; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #8b949e; font-family: 'JetBrains Mono', monospace; }
+.wd-pair select { width: 100%; padding: 9px 10px; border: 1px solid #30363d; border-radius: 6px; background: #161b22; color: #e6edf3; font: 13px 'Nunito', sans-serif; text-transform: none; letter-spacing: 0; }
+.wd-table { width: 100%; border-collapse: collapse; margin: 6px 0 0; font-size: 13px; color: #c9d1d9; }
+.wd-table th, .wd-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #30363d; }
+.wd-table thead th { color: #8b949e; font-weight: 700; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+.wd-table tbody th { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #e6edf3; }
+.wd-table td.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+
+/* The artifacts of the archive in one strip that moves by itself. */
+.wd-strip { overflow-x: auto; overflow-y: hidden; margin: 4px 0 14px; padding: 4px 0 10px; scrollbar-width: thin; user-select: none; touch-action: pan-x; cursor: grab; }
+.wd-strip-track { display: flex; gap: 12px; width: max-content; }
+.wd-strip-item { display: grid; flex: none; justify-items: center; gap: 6px; width: 168px; padding: 8px; border: 1px solid var(--tut-border); border-radius: 10px; background: var(--tut-white); color: var(--text-main); cursor: zoom-in; font: 700 0.72rem 'JetBrains Mono', monospace; transition: border-color 0.2s; }
+.wd-strip-item:hover, .wd-strip-item:focus-visible { border-color: var(--tut-purple); }
+.wd-strip-item img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: #0d1117; pointer-events: none; }
+[data-theme="dark"] .wd-strip-item, body.dark-mode .wd-strip-item { background: var(--card-bg); border-color: var(--card-border); }
+
+@media (prefers-reduced-motion: reduce) {
+}

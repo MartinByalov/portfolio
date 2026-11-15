@@ -1,0 +1,196 @@
+// Clean-up (lesson 3.1, section 5). The computer from section 3 with VideoLite installed. The learner
+// works in five places of Windows: Installed apps, Startup apps, Task Scheduler, File Explorer and
+// the browser settings. Uninstalling runs the program's uninstaller, which removes only part of what
+// the installation wrote. Deleting the program folder by hand breaks the uninstaller. "Провери
+// компютъра" lists what is still left (only where to look) and what was removed by mistake.
+
+import { getPc, hasLearnerPc, onPc } from './l31-pc.js';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+const TOOLS = [
+  ['apps', 'Installed apps', 'fa-table-cells-large'],
+  ['startup', 'Startup apps', 'fa-power-off'],
+  ['sched', 'Task Scheduler', 'fa-clock'],
+  ['files', 'File Explorer', 'fa-folder'],
+  ['browser', 'Браузър', 'fa-globe']
+];
+
+// Every object on the computer. leftover: it came with VideoLite; keep: it must stay.
+function build(parts) {
+  const o = [
+    { id: 'edge', tool: 'apps', name: 'Microsoft Edge', meta: 'Microsoft Corporation', keep: true, locked: 'Браузърът е част от Windows и не се деинсталира.' },
+    { id: 'word', tool: 'apps', name: 'Microsoft Word', meta: 'Microsoft Corporation · 1,9 GB', keep: true },
+    { id: 'av', tool: 'apps', name: 'Антивирусна програма', meta: '420 MB', keep: true },
+    { id: 'videolite', tool: 'apps', name: 'VideoLite 4.2', meta: 'VideoLite Labs · 96 MB', leftover: true, uninstaller: true },
+    { id: 'searchbar', tool: 'apps', name: 'SearchBar', meta: 'SearchPlus Media · 12 MB', leftover: parts.toolbar, absent: !parts.toolbar },
+
+    { id: 'st-onedrive', tool: 'startup', name: 'Microsoft OneDrive', meta: 'Enabled', keep: true, verb: 'Disable' },
+    { id: 'st-security', tool: 'startup', name: 'Windows Security notification icon', meta: 'Enabled', keep: true, verb: 'Disable' },
+    { id: 'st-helper', tool: 'startup', name: 'VideoLite Helper', meta: 'Enabled · High', leftover: parts.helper, absent: !parts.helper, verb: 'Disable', byUninstall: true },
+
+    { id: 'ts-edge', tool: 'sched', name: 'MicrosoftEdgeUpdateTaskMachineCore', meta: 'Всеки ден 10:00', keep: true, verb: 'Delete' },
+    { id: 'ts-av', tool: 'sched', name: 'Антивирусна програма - бързо сканиране', meta: 'Всеки ден 12:30', keep: true, verb: 'Delete' },
+    { id: 'ts-videolite', tool: 'sched', name: 'VideoLite Update', meta: 'При влизане в Windows', leftover: parts.updater, absent: !parts.updater, verb: 'Delete' },
+
+    { id: 'f-office', tool: 'files', dir: 'pf', name: 'Microsoft Office', keep: true, verb: 'Delete' },
+    { id: 'f-av', tool: 'files', dir: 'pf', name: 'Антивирусна програма', keep: true, verb: 'Delete' },
+    { id: 'f-program', tool: 'files', dir: 'pf', name: 'VideoLite', verb: 'Delete', byUninstall: true, programFolder: true },
+    { id: 'f-ms', tool: 'files', dir: 'ad', name: 'Microsoft', keep: true, verb: 'Delete' },
+    { id: 'f-appdata', tool: 'files', dir: 'ad', name: 'VideoLite', leftover: true, verb: 'Delete' },
+
+    { id: 'homepage', tool: 'browser', name: 'Начална страница', meta: 'SearchPlus', leftover: parts.homepage, absent: !parts.homepage, verb: 'Restore' }
+  ];
+  if (parts.shortcut) o.push({ id: 'shortcut', tool: 'none', byUninstall: true, present: true });
+  return o.filter(x => !x.absent);
+}
+
+const WHERE = { apps: 'Installed apps', startup: 'Startup apps', sched: 'Task Scheduler', files: 'File Explorer', browser: 'настройките на браузъра' };
+
+export function render(comp) {
+  const id = comp.id || 'cleanup-pc';
+  return `
+    <section id="${esc(id)}" class="component il-card cu-card">
+      <h3>${esc(comp.title || '')}</h3>
+      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+      <p class="cu-source l31-muted"></p>
+      <div class="cu-desk">
+        <nav class="cu-nav" aria-label="Места в Windows">
+          ${TOOLS.map(([k, l, ic]) => `<button type="button" class="cu-tool" data-tool="${k}" aria-pressed="false"><i class="fas ${ic}" aria-hidden="true"></i> ${l}</button>`).join('')}
+        </nav>
+        <div class="cu-view" aria-live="polite"></div>
+        <div class="cu-status" aria-live="polite"></div>
+      </div>
+      <div class="l31-actions">
+        <button type="button" class="pc-btn primary cu-check">Провери компютъра</button>
+        <button type="button" class="pc-btn cu-reset">Нов опит</button>
+      </div>
+      <div class="pil-feedback cu-feedback" aria-live="polite"></div>
+    </section>`;
+}
+
+export function init(comp) {
+  const root = document.getElementById(comp.id || 'cleanup-pc');
+  if (!root) return;
+  const view = root.querySelector('.cu-view');
+  const statusEl = root.querySelector('.cu-status');
+  const fb = root.querySelector('.cu-feedback');
+  const sourceEl = root.querySelector('.cu-source');
+  let s;
+
+  function reset() {
+    const pc = getPc();
+    sourceEl.textContent = hasLearnerPc()
+      ? `Компютърът от точка 3 (${pc.mode === 'custom' ? 'Custom' : 'Typical'}). Премахнете VideoLite и всичко, което инсталацията добави.`
+      : 'Компютърът е инсталиран с Typical. Ако инсталирате VideoLite в точка 3, тук ще работите с вашия компютър.';
+    s = { objs: build(pc.parts), gone: new Set(), mistakes: [], tool: 'apps', dir: 'pf', broken: false, uninstalled: false };
+    fb.className = 'pil-feedback cu-feedback'; fb.innerHTML = '';
+    say('');
+    paint();
+  }
+
+  const present = o => !s.gone.has(o.id);
+  function say(t, kind) { statusEl.textContent = t || 'Изберете място в Windows отляво.';statusEl.className = 'cu-status' + (kind ? ' is-' + kind : ''); }
+
+  function list(items, emptyText) {
+    if (!items.length) return `<p class="l31-muted cu-empty">${esc(emptyText)}</p>`;
+    return `<ul class="cu-list">${items.map(o => `
+      <li class="cu-item"><span class="cu-name"><strong>${esc(o.name)}</strong>${o.meta ? `<small>${esc(o.meta)}</small>` : ''}</span>
+        <button type="button" class="pc-btn cu-do" data-id="${o.id}">${o.tool === 'apps' ? 'Uninstall' : esc(o.verb)}</button></li>`).join('')}</ul>`;
+  }
+
+  function paint() {
+    root.querySelectorAll('.cu-tool').forEach(b => {
+      const on = b.dataset.tool === s.tool;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const here = s.objs.filter(o => o.tool === s.tool && present(o));
+    let html;
+    if (s.tool === 'apps') html = `<div class="cu-head">Settings &gt; Apps &gt; Installed apps</div>${list(here, 'Няма програми.')}`;
+    else if (s.tool === 'startup') html = `<div class="cu-head">Task Manager &gt; Startup apps</div>${list(here, 'Няма програми в автоматичното стартиране.')}`;
+    else if (s.tool === 'sched') html = `<div class="cu-head">Task Scheduler Library</div>${list(here, 'Няма задачи.')}`;
+    else if (s.tool === 'files') {
+      const path = s.dir === 'pf' ? 'C:\\Program Files' : 'C:\\Users\\Ученик\\AppData\\Roaming';
+      html = `<div class="cu-head cu-path">
+          <button type="button" class="pc-chip cu-dir" data-dir="pf" aria-pressed="${s.dir === 'pf'}">Program Files</button>
+          <button type="button" class="pc-chip cu-dir" data-dir="ad" aria-pressed="${s.dir === 'ad'}">AppData\\Roaming</button>
+          <code>${esc(path)}</code></div>
+        ${list(here.filter(o => o.dir === s.dir), 'Папката е празна.')}`;
+    } else {
+      const hp = s.objs.find(o => o.id === 'homepage' && present(o));
+      html = `<div class="cu-head">Settings &gt; Start, home, and new tabs</div>
+        <ul class="cu-list"><li class="cu-item"><span class="cu-name"><strong>Начална страница</strong><small>${hp ? 'SearchPlus (search-plus.example)' : 'Нов раздел (по подразбиране)'}</small></span>
+        ${hp ? '<button type="button" class="pc-btn cu-do" data-id="homepage">Restore</button>' : ''}</li></ul>`;
+    }
+    view.innerHTML = html;
+  }
+
+  function act(id) {
+    const o = s.objs.find(x => x.id === id);
+    if (!o) return;
+    fb.className = 'pil-feedback cu-feedback'; fb.innerHTML = '';
+    if (o.locked) { say(o.locked, 'warn'); return; }
+    if (o.uninstaller) {
+      if (s.broken) { say('Грешка: деинсталаторът не е намерен в C:\\Program Files\\VideoLite. Папката беше изтрита ръчно, затова VideoLite не може да се премахне правилно.', 'bad'); return; }
+      s.gone.add(o.id);
+      s.objs.filter(x => x.byUninstall).forEach(x => s.gone.add(x.id));
+      s.uninstalled = true;
+      say('Деинсталаторът на VideoLite приключи: премахнати са програмата, папката в Program Files, прекият път и VideoLite Helper от Startup apps.', 'ok');
+      paint();
+      return;
+    }
+    if (o.programFolder && !s.uninstalled) {
+      s.gone.add(o.id);
+      s.broken = true;
+      say('Папката е изтрита, но VideoLite още е в Installed apps, а деинсталаторът беше в тази папка. Изтриването на папката не е деинсталиране.', 'bad');
+      paint();
+      return;
+    }
+    s.gone.add(o.id);
+    if (o.keep) {
+      s.mistakes.push(o);
+      say(`${o.name} е премахнато, но не е свързано с VideoLite.`, 'warn');
+    } else if (o.id === 'searchbar') say('SearchBar е премахната. Тя беше отделна програма, затова не изчезна с VideoLite.', 'ok');
+    else if (o.id === 'homepage') say('Началната страница е върната на подразбиране. SearchPlus беше настройка на браузъра, а не програма.', 'ok');
+    else say(`${o.name}: ${o.tool === 'files' ? 'изтрито' : o.tool === 'startup' ? 'изключено' : 'премахнато'}.`, 'ok');
+    paint();
+  }
+
+  root.addEventListener('click', e => {
+    const t = e.target.closest('.cu-tool');
+    if (t) { s.tool = t.dataset.tool; say(''); paint(); return; }
+    const d = e.target.closest('.cu-dir');
+    if (d) { s.dir = d.dataset.dir; paint(); return; }
+    const b = e.target.closest('.cu-do');
+    if (b) { act(b.dataset.id); return; }
+    if (e.target.closest('.cu-check')) check();
+    if (e.target.closest('.cu-reset')) reset();
+  });
+
+  function check() {
+    const targets = s.objs.filter(o => o.leftover);
+    const left = targets.filter(present);
+    const done = targets.length - left.length;
+    const lines = [];
+    if (s.broken) lines.push('<li class="l31-no">Папката на VideoLite беше изтрита ръчно преди деинсталирането. Програмата остана в Installed apps без деинсталатор. Започнете отначало с „Нов опит“.</li>');
+    const places = [...new Set(left.map(o => o.tool))];
+    places.forEach(p => {
+      const n = left.filter(o => o.tool === p).length;
+      lines.push(`<li class="l31-no">В ${esc(WHERE[p])} ${n === 1 ? 'остава още нещо' : 'остават още ' + n + ' неща'} от инсталацията.</li>`);
+    });
+    s.mistakes.forEach(o => lines.push(`<li class="l31-no">${esc(o.name)} е премахнато по грешка. Не е свързано с VideoLite.</li>`));
+    const ok = !left.length && !s.mistakes.length && !s.broken;
+    fb.className = 'pil-feedback cu-feedback ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = `<strong>Резултат ${done} от ${targets.length}.</strong> ${ok
+      ? esc(comp.success || 'Компютърът е чист. Деинсталаторът премахна само част - останалото намерихте в другите места на Windows.')
+      : 'Компютърът още не е като преди инсталацията.'}${lines.length ? `<ul>${lines.join('')}</ul>` : ''}`;
+  }
+
+  onPc(() => { if (root.isConnected) reset(); });
+  reset();
+}

@@ -12,6 +12,8 @@ import * as About from './layout/about.js';
 import * as Glossary from './layout/glossary.js';
 import * as Software from './layout/software.js';
 import * as Other from './layout/other.js';
+import { cleanupBlenderArticle } from './layout/blender-article.js';
+import { cleanupWorldArticle } from './layout/world-article.js';
 import * as Tradehut from './layout/tradehut.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
@@ -189,6 +191,8 @@ async function route() {
   const siteSuffix = 'Учебна платформа';
 
   Portfolio.cleanupPortfolio();
+  cleanupBlenderArticle();
+  cleanupWorldArticle();
   About.cleanupAboutAudio();
   Home.cleanupLanding();
   Glossary.cleanupGlossaryPage?.();
@@ -290,12 +294,24 @@ async function route() {
       requestAnimationFrame(() => Software.initSoftwarePage());
     } else if (parts[0] === 'blog' || parts[0] === 'other' || parts[0] === 'tutorials') {
       const sub = parts[1];
-      if (sub === 'nft-generator') {
+      if (sub === 'blender-blueprints') {
+        Header.setTitle('3D модели с Blender и AI', 'fa-solid fa-cubes');
+        document.title = `3D модели с Blender и AI - ${siteSuffix}`;
+      } else if (sub === 'mellowfin') {
+        Header.setTitle('Карта от картина', 'fa-solid fa-fish');
+        document.title = `Карта от картина - ${siteSuffix}`;
+      } else if (sub === 'world-and-lots') {
+        Header.setTitle('Глобус и артефакти', 'fa-solid fa-earth-europe');
+        document.title = `Глобус и артефакти - ${siteSuffix}`;
+      } else if (sub === 'stonktrooper') {
+        Header.setTitle('Игра с вход и запис', 'fa-solid fa-briefcase');
+        document.title = `Игра с вход и запис - ${siteSuffix}`;
+      } else if (sub === 'nft-generator') {
         Header.setTitle('Генератор на NFT', 'fa-solid fa-cube');
         document.title = `Генератор на NFT - ${siteSuffix}`;
       } else if (sub === 'charts' || sub === 'graph-js') {
-        Header.setTitle('Диаграми с Graph.js', 'fa-solid fa-chart-line');
-        document.title = `Диаграми с Graph.js - ${siteSuffix}`;
+        Header.setTitle('Диаграми с Chart.js', 'fa-solid fa-chart-line');
+        document.title = `Диаграми с Chart.js - ${siteSuffix}`;
       } else if (sub === 'firestore-collections' || sub === 'firestore-classroom') {
         Header.setTitle('Firestore колекции', 'fa-solid fa-database');
         document.title = `Firestore колекции - ${siteSuffix}`;

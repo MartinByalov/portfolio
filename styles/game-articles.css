@@ -1,0 +1,184 @@
+/* Two blog posts about games: the painted-map post (teal) and the browser-game post (navy and green). */
+
+.tut-header.theme-mellowfin {
+  background: linear-gradient(135deg, #07202a, #0f4a55);
+  border-bottom-color: #3ec7d6;
+}
+.theme-mellowfin .tut-header-logo { color: #7fe3ee; }
+.theme-mellowfin .tut-header-pill:hover,
+.theme-mellowfin .tut-header-pill:focus-visible {
+  background: rgba(62, 199, 214, 0.25);
+  border-color: #7fe3ee;
+}
+.tut-header.theme-stonktrooper {
+  background: linear-gradient(135deg, #0b1220, #1e293b);
+  border-bottom-color: #55d6ae;
+}
+.theme-stonktrooper .tut-header-logo { color: #55d6ae; }
+.theme-stonktrooper .tut-header-pill:hover,
+.theme-stonktrooper .tut-header-pill:focus-visible {
+  background: rgba(85, 214, 174, 0.22);
+  border-color: #55d6ae;
+}
+
+/* The picture of the blog card is also the picture of the post header (like the NFT lesson). */
+.gp-header-image { image-rendering: auto; object-fit: cover; }
+.gp-header-image.gp-header-image-wide { width: 260px; height: auto; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
+.gp-header-image.gp-header-image-contain { width: auto; height: 170px; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
+@media (max-width: 768px) {
+  .gp-header-image.gp-header-image-wide { width: 200px; height: auto; }
+  .gp-header-image.gp-header-image-contain { height: 140px; width: auto; }
+}
+
+/* Blog cards: the painted island of Mellowfin, the hero of Stonktrooper. */
+.other-card.mellowfin-card {
+  background: linear-gradient(145deg, #06202b 0%, #0d3b47 100%);
+  color: #ffffff;
+  border-color: rgba(62, 199, 214, 0.4);
+  position: relative;
+}
+.other-card.mellowfin-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(6, 32, 43, 0.05) 0%, rgba(6, 32, 43, 0.78) 62%, #06202b 100%),
+    url('../materials/mellowfin/island.png');
+  background-size: 118% auto;
+  background-position: center 8%;
+  background-repeat: no-repeat;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  z-index: 1;
+}
+.other-card.mellowfin-card:hover::before,
+.other-card.stonktrooper-card:hover::before { transform: scale(1.05); filter: brightness(1.08); }
+.other-card.mellowfin-card:hover { border-color: #3ec7d6; box-shadow: 0 16px 36px rgba(62, 199, 214, 0.22); }
+.mellowfin-card .other-card-badge.blue {
+  background: rgba(6, 40, 52, 0.85);
+  border-color: rgba(62, 199, 214, 0.7);
+  color: #bdf1f7;
+}
+.other-card.stonktrooper-card {
+  background: linear-gradient(145deg, #0b1220 0%, #1e293b 100%);
+  color: #ffffff;
+  border-color: rgba(85, 214, 174, 0.4);
+  position: relative;
+}
+.other-card.stonktrooper-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(11, 18, 32, 0.1) 0%, rgba(11, 18, 32, 0.82) 62%, #0b1220 100%),
+    url('../materials/stonktrooper/desktop-home-page.webp');
+  background-size: cover;
+  background-position: center 18%;
+  background-repeat: no-repeat;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  z-index: 1;
+}
+.other-card.stonktrooper-card:hover { border-color: #55d6ae; box-shadow: 0 16px 36px rgba(85, 214, 174, 0.22); }
+.stonktrooper-card .other-card-badge.green {
+  background: rgba(8, 40, 32, 0.85);
+  border-color: rgba(85, 214, 174, 0.7);
+  color: #c4f5e6;
+}
+
+/* Page text. */
+.game-article, .game-article p, .game-article li { font-family: 'Nunito', sans-serif; }
+.game-article { --tut-text: var(--text-main); --tut-muted: var(--text-muted); }
+.gp-section { margin: 36px 0 48px; scroll-margin-top: 90px; }
+/* Blocks of the lesson structure (the same as the lesson about the NFT generator): text, lists and callouts live in .step-body. */
+.game-article .step-body > p { margin: 0 0 14px; line-height: 1.8; font-size: 15px; }
+.game-article .step-body > :last-child { margin-bottom: 0; }
+.game-article .step-block, .blender-article .step-block { scroll-margin-top: 90px; }
+.game-article .ilist li > span, .blender-article .ilist li > span { min-width: 0; }
+.game-article .callout, .blender-article .callout { font-size: 14.5px; }
+.game-article .ov-card { padding: 22px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); color: var(--text-main); }
+.game-article .ov-card h3 { margin: 0 0 8px; color: var(--text-main); }
+.game-article .ov-card p { color: var(--text-muted); }
+.game-article .sh h2 { color: var(--text-main); }
+.game-article .code-body { white-space: pre; overflow-x: auto; }
+/* Inline code uses the same tokens as the code blocks of the lessons, in light and dark theme. */
+.game-article code, .blender-article code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--tut-code-bg, #111827);
+  color: var(--tut-code-text, #e2e8f0);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.game-article pre code, .blender-article pre code { padding: 0; background: transparent; color: inherit; }
+
+/* Figures. */
+.gp-figure { margin: 24px 0; }
+.gp-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--card-border); border-radius: 12px; background: #e9efe8; }
+.gp-figure figcaption { margin-top: 10px; font-size: 0.88rem; line-height: 1.6; color: var(--text-muted); }
+.gp-figure-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.gp-figure-row .gp-figure { margin: 12px 0; }
+@media (max-width: 700px) {
+  .gp-figure-row { grid-template-columns: 1fr; }
+}
+
+/* A picture with a choice of layers, no script. The radio inputs decide which image is seen. */
+.gp-switch { position: relative; }
+.gp-layer-buttons { position: absolute; top: 12px; left: 12px; z-index: 3; display: flex; gap: 8px; flex-wrap: wrap; }
+.gp-layer-input { position: absolute; opacity: 0; pointer-events: none; }
+.gp-layer-button {
+  cursor: pointer;
+  padding: 8px 12px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background: rgba(20, 30, 45, 0.88);
+  color: #edf2f7;
+  font: 600 0.82rem/1.2 'Nunito', sans-serif;
+}
+.gp-layer-button:hover { border-color: #7fe3ee; }
+.gp-layer-input:checked + .gp-layer-button { background: #0f4a55; border-color: #3ec7d6; color: #fff; }
+.gp-layer-input:focus-visible + .gp-layer-button { outline: 2px solid #3ec7d6; outline-offset: 3px; }
+.gp-stack { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--card-border); border-radius: 12px; background: #e9efe8; }
+.gp-figure .gp-stack img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; opacity: 0; transition: opacity 0.2s ease; }
+.gp-switch:has(.gp-layer-input:nth-of-type(1):checked) .gp-stack img:nth-child(1),
+.gp-switch:has(.gp-layer-input:nth-of-type(2):checked) .gp-stack img:nth-child(2),
+.gp-switch:has(.gp-layer-input:nth-of-type(3):checked) .gp-stack img:nth-child(3) { opacity: 1; }
+
+/* Legend of the markers of a figure. */
+.gp-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 14px 0; color: var(--text-main); font-size: 0.92rem; }
+.gp-dot { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; vertical-align: -2px; border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+
+/* Stonktrooper: the mechanics, the architecture, the steps, the web and Android table, the event timeline. */
+.gp-mechanics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .gp-mechanics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gp-arch { display: grid; gap: 10px; padding: 22px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); }
+.gp-arch-row { display: flex; align-items: stretch; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.gp-arch-three .gp-box { flex: 1 1 160px; }
+.gp-arch-link { align-self: center; font-weight: 700; color: var(--text-muted); text-align: center; }
+.gp-arch-down { text-align: center; font-weight: 700; color: var(--text-muted); }
+.gp-box { display: grid; gap: 4px; padding: 14px 18px; min-width: 190px; border-radius: 12px; border: 2px solid; text-align: center; color: #0f172a; }
+.gp-box strong { font-size: 1rem; }
+.gp-box span { font-size: 0.85rem; }
+.gp-box-client { background: #dbeafe; border-color: #3b82f6; }
+.gp-box-google { background: #fef3c7; border-color: #f59e0b; }
+.gp-box-worker { background: #ffedd5; border-color: #f97316; min-width: 280px; }
+.gp-box-store { background: #ede9fe; border-color: #8b5cf6; }
+.gp-box-drive { background: #dcfce7; border-color: #22c55e; }
+.gp-compare { width: 100%; border-collapse: collapse; border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; background: var(--card-bg); color: var(--text-main); }
+.gp-compare th, .gp-compare td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--card-border); line-height: 1.5; }
+.gp-compare thead th { background: #1e293b; color: #ffffff; }
+.gp-compare tbody th { width: 22%; font-weight: 700; }
+
+/* Pictures from the games: screens of the store listing and tiles of items. */
+.gp-video { margin: 14px 0; }
+.gp-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--card-border); border-radius: 12px; background: #0b1220; }
+.gp-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gp-shot { display: grid; gap: 8px; }
+.gp-gallery .gp-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--card-border); border-radius: 12px; background: #0b1220; }
+.gp-shot span { text-align: center; font-weight: 600; font-size: 0.88rem; color: var(--text-main); }
+.gp-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.gp-tile { display: grid; grid-template-rows: 120px auto; gap: 8px; padding: 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); text-align: center; }
+.gp-figure .gp-tile img { width: 100%; height: 120px; object-fit: contain; border: 0; border-radius: 0; background: transparent; }
+.gp-tile span { font-weight: 600; font-size: 0.88rem; color: var(--text-main); align-self: end; }
+@media (max-width: 700px) {
+  .gp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -90,6 +90,20 @@ import * as OsConductorLab from '../components/os-conductor-lab.js';
 import * as MobileTechAuditor from '../components/mobile-tech-auditor.js';
 import * as PeripheralFlowMatrix from '../components/peripheral-flow-matrix.js';
 import * as PeripheralWorkbench from '../components/peripheral-workbench.js';
+import * as LicenceCost from '../components/licence-cost.js';
+import * as FileInspector from '../components/file-inspector.js';
+import * as SetupWizard from '../components/setup-wizard.js';
+import * as CleanupPc from '../components/cleanup-pc.js';
+import * as ProcessWatch from '../components/process-watch.js';
+import * as SwapLab from '../components/swap-lab.js';
+import * as CaseFile from '../components/case-file.js';
+import * as TutorialTrust from '../components/tutorial-trust.js';
+import * as HelpRouteLog from '../components/help-route-log.js';
+import * as TutorialBuilder from '../components/tutorial-builder.js';
+import * as PredictMeasure from '../components/predict-measure.js';
+import * as CompressionLab from '../components/compression-lab.js';
+import * as ArchiveBrief from '../components/archive-brief.js';
+import * as CopyPlaces from '../components/copy-places.js';
 
 
 const registry = {
@@ -215,6 +229,23 @@ const registry = {
 
   // IT 8 — Урок 2.6
   'peripheral-install-lab': PeripheralInstallLab,
+  // IT 8 - Урок 3.1
+  'licence-cost': LicenceCost,
+  'file-inspector': FileInspector,
+  'setup-wizard': SetupWizard,
+  'cleanup-pc': CleanupPc,
+  'process-watch': ProcessWatch,
+  'swap-lab': SwapLab,
+  'case-file': CaseFile,
+  // IT 8 - Урок 3.2
+  'tutorial-trust': TutorialTrust,
+  'help-route-log': HelpRouteLog,
+  'tutorial-builder': TutorialBuilder,
+  // IT 8 - Урок 3.3
+  'predict-measure': PredictMeasure,
+  'compression-lab': CompressionLab,
+  'archive-brief': ArchiveBrief,
+  'copy-places': CopyPlaces,
 };
 
 

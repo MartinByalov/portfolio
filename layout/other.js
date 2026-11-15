@@ -1,6 +1,10 @@
 // Tutorials and practical projects catalog
 
 import * as NftPopup from './nft-popup.js';
+import { renderBlenderArticle, initBlenderArticle } from './blender-article.js';
+import { renderMellowfinArticle } from './mellowfin-article.js';
+import { renderStonktrooperArticle } from './stonktrooper-article.js';
+import { renderWorldArticle, initWorldArticle } from './world-article.js';
 
 let liveGenerator = null;
 let activeChartInstance = null;
@@ -18,6 +22,10 @@ function esc(v) {
 
 // Main view entry point
 export function renderOtherPage(subRoute) {
+  if (subRoute === 'blender-blueprints') return renderBlenderArticle();
+  if (subRoute === 'mellowfin') return renderMellowfinArticle();
+  if (subRoute === 'stonktrooper') return renderStonktrooperArticle();
+  if (subRoute === 'world-and-lots') return renderWorldArticle();
   if (subRoute === 'nft-generator') {
     return renderNftTutorial();
   }
@@ -45,7 +53,11 @@ export async function initOtherPage(subRoute) {
     });
   });
 
-  if (subRoute === 'nft-generator') {
+  if (subRoute === 'world-and-lots') {
+    await initWorldArticle();
+  } else if (subRoute === 'blender-blueprints') {
+    await initBlenderArticle();
+  } else if (subRoute === 'nft-generator') {
     initNftTutorialDemo();
   } else if (subRoute === 'charts' || subRoute === 'graph-js') {
     initChartsTutorialDemo();
@@ -61,6 +73,113 @@ function renderCardsCatalog() {
   return `
     <div class="other-catalog-container">
       <div class="other-cards-grid">
+        <!-- КАРТА: BLENDER И AI (с модела на рицаря за фон) -->
+        <a href="#/blog/blender-blueprints" class="other-card blender-card" id="cardBlenderBlueprints">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge green">
+                <i class="fa-solid fa-cubes"></i> Blender &amp; Python
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~15 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">От blueprint до 3D модел с Blender и AI</h2>
+              <p class="other-card-desc">
+                Какво са Blender и Blender MCP и как от изображение се стига до 3D модел. С четири модела, които можеш да завъртиш.
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+        <!-- КАРТА: MELLOWFIN (с рисувания остров за фон) -->
+        <a href="#/blog/mellowfin" class="other-card mellowfin-card" id="cardMellowfin">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge blue">
+                <i class="fa-solid fa-fish"></i> Игри &amp; Пиксели
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~12 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">Карта на игра от една рисувана картина</h2>
+              <p class="other-card-desc">
+                Как от една рисувана картина се изчисляват пътеката, водата и обектите и как тест доказва, че героят остава на пътеката.
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- КАРТА: STONKTROOPER (с героя на играта за фон) -->
+        <a href="#/blog/stonktrooper" class="other-card stonktrooper-card" id="cardStonktrooper">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge green">
+                <i class="fa-solid fa-briefcase"></i> Cloudflare &amp; Google
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~10 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">Браузърна игра с вход, запис и месечно събитие</h2>
+              <p class="other-card-desc">
+                Как статичен сайт получава вход с Google, личен запис в Drive и месечно събитие чрез GitHub Pages, Cloudflare Worker и Google Cloud Console.
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- КАРТА: СВЯТ ВЪРХУ КЪЛБО И ТАЙНА (с картина от сцените за фон) -->
+        <a href="#/blog/world-and-lots" class="other-card world-card" id="cardWorldLots">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge blue">
+                <i class="fa-solid fa-earth-europe"></i> 3D &amp; Криптография
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~20 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">Глобус от диорами и артефакти, които падат по тайна програма</h2>
+              <p class="other-card-desc">
+                Как рисувани 3D диорами се събират върху глобус от шестоъгълни клетки и как артефакти падат по таен график, пазят се в Drive и се подписват.
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+
         <!-- КАРТА 1: NFT ГЕНЕРАТОР (с avatar.png за фон) -->
         <a href="#/blog/nft-generator" class="other-card nft-card" id="cardNftGenerator">
           <div class="other-card-content">
@@ -101,7 +220,7 @@ function renderCardsCatalog() {
             </div>
 
             <div class="other-card-body">
-              <h2 class="other-card-title">Видове диаграми с Graph.js</h2>
+              <h2 class="other-card-title">Видове диаграми с Chart.js</h2>
               <p class="other-card-desc">
                 Създаване на диаграми с Graph.js - линейни, стълбовидни, кръгови и радарни графики.
               </p>
@@ -158,12 +277,12 @@ function renderFirestoreCollectionsTutorial() {
         </a>
       </div>
 
-      <header class="tut-header theme-firestore">
+      <header class="tut-header tut-header-split theme-firestore">
         <div class="tut-header-inner">
-          <div class="tut-header-logo">
-            <i class="fa-solid fa-database"></i>
+          <div class="tut-header-left">
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="styles/firestore-classroom-bg.svg" width="900" height="650" alt="Схема на документи в Firestore." />
           </div>
-          <div>
+          <div class="tut-header-right">
             <div class="tut-header-meta">FIREBASE // CLOUD FIRESTORE</div>
             <h1>Firestore колекции</h1>
             <p>
@@ -671,14 +790,14 @@ function renderChartsTutorial() {
       </div>
 
       <!-- ХЕДЪР В СТИЛ MartinByalov/python -->
-      <header class="tut-header theme-blue">
+      <header class="tut-header tut-header-split theme-blue">
         <div class="tut-header-inner">
-          <div class="tut-header-logo" style="color: #60a5fa;">
-            <i class="fa-solid fa-chart-line"></i>
+          <div class="tut-header-left">
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/it-8-1/chartTypesPNG.png" alt="Видове диаграми." />
           </div>
-          <div>
-            <div class="tut-header-meta">TUTORIAL // DATA VISUALIZATION // GRAPH.JS &amp; CANVAS</div>
-            <h1>Видове диаграми с Graph.js</h1>
+          <div class="tut-header-right">
+            <div class="tut-header-meta">TUTORIAL // DATA VISUALIZATION // CHART.JS &amp; CANVAS</div>
+            <h1>Видове диаграми с Chart.js</h1>
             <p>
               Пълно практическо ръководство за визуализиране на данни: линейни (Line), стълбовидни (Bar), кръгови (Pie / Doughnut), радарни (Radar) и полярни графики с анимации и конзола за тестване в реално време.
             </p>

@@ -35,7 +35,7 @@ function formatDescriptionWithFileTag(desc, expectedFileName = '') {
 }
 
 export function render(comp) {
-  const alt = comp.label || comp.alt || comp.title || 'Изображение';
+  const alt = comp.alt || comp.label || comp.title || 'Изображение';
   const description = comp.description || comp.desc || '';
   const cleanDesc = getCleanDescription(description);
   const id = comp.id || '';
@@ -45,7 +45,7 @@ export function render(comp) {
   const hideMetadata = comp.hideMetadata === true;
 
   const { fullPath, relativePath, fileName } = getCleanMediaInfo(rawPath);
-  const displayTitle = alt;
+  const displayTitle = comp.label || comp.title || alt;
   const displayFile = relativePath || fileName;
   const badgeText = comp.badge || comp.step || 'Екранна снимка (Placeholder)';
 

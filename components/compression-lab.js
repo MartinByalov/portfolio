@@ -1,0 +1,249 @@
+// Compression lab (lesson 3.3, section 2). A detailed picture is drawn on a canvas and encoded by the
+// browser itself: PNG (lossless) or JPEG (lossy, quality slider). The lab shows the real size of
+// the result, how many pixels no longer match the original and how large the biggest colour error
+// is, and a lens that magnifies one region of the original and of the result. A second tab shows the
+// same idea on a text from which letters are removed. At the end the learner chooses the kind of
+// compression for four cases. WinRAR cannot do lossy compression, so this part is a lab, not an
+// exercise in the real program.
+
+import { esc, fmtKB } from './archive-data.js';
+
+const W = 480, H = 320;
+const REGIONS = [
+  { id: 'sign', label: 'Табела (дребен текст)', x: 316, y: 236 },
+  { id: 'sky', label: 'Небе (плавен преход)', x: 70, y: 24 },
+  { id: 'trees', label: 'Дървета (текстура)', x: 150, y: 214 }
+];
+const LW = 60, LH = 40, ZOOM = 4;
+
+const TEXT_LEVELS = [
+  { t: 'Среща в 14:30 пред музея. Вземете лична карта и 20 евро.', note: 'Оригиналът.' },
+  { t: 'Срща в 14:30 прд мзея. Вземте лчна крта и 20 евро.', note: 'Още се чете.' },
+  { t: 'Срщ в 14:30 прд мз. Вздт лчн крт и 20 вр.', note: 'Смисълът се налага да се гадае.' },
+  { t: 'Срщ в прд мз Вздт лчн крт и вр', note: 'Цифрите са махнати.' },
+  { t: 'Ср в п м В л к и в', note: 'Почти нищо не се разбира.' }
+];
+
+const CASES = [
+  { id: 'photo', title: 'Снимка за училищния сайт', answer: 'lossy', yes: 'Малките разлики не личат, а файлът е по-малък.', no: 'Излишно голям файл: разликите на сайта не личат.' },
+  { id: 'scan', title: 'Скан на разписка със ситни цифри', answer: 'lossless', yes: 'Ситните цифри не бива да се размазват.', no: 'Ситните цифри се размазват.' },
+  { id: 'docs', title: 'Архив на документи (Word, Excel)', answer: 'lossless', yes: 'Документът трябва да е точен до последния знак.', no: 'Една загубена буква или цифра е недопустима.' },
+  { id: 'program', title: 'Архив с програма (.exe)', answer: 'lossless', yes: 'Една променена стойност чупи програмата.', no: 'Една променена стойност чупи програмата.' }
+];
+
+function rng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+export function draw(ctx) {
+  const r = rng(7);
+  let g = ctx.createLinearGradient(0, 0, 0, H * 0.7);
+  g.addColorStop(0, '#6fa8e0'); g.addColorStop(1, '#e6f3ff');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(390, 70, 30, 0, Math.PI * 2); ctx.fill();
+  const layer = (base, amp, col, step) => {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, base - r() * amp);
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  };
+  layer(170, 70, '#7d93aa', 38); layer(200, 60, '#5d7a6a', 30);
+  ctx.fillStyle = '#3f6b3a'; ctx.fillRect(0, 230, W, H - 230);
+  for (let i = 0; i < 2200; i++) {
+    const x = r() * W, y = 220 + r() * (H - 220), v = 70 + Math.floor(r() * 110);
+    ctx.fillStyle = `rgb(${30 + Math.floor(r() * 40)},${v},${40 + Math.floor(r() * 30)})`; ctx.fillRect(x, y, 2, 2);
+  }
+  for (let i = 0; i < 70; i++) {
+    const x = r() * W, y = 205 + r() * 100, s = 10 + r() * 22;
+    ctx.fillStyle = `rgb(20,${90 + Math.floor(r() * 80)},40)`;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - s / 2, y + s); ctx.lineTo(x + s / 2, y + s); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = '#f5f1e4'; ctx.fillRect(306, 232, 150, 66);
+  ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 1; ctx.strokeRect(306.5, 232.5, 149, 65);
+  ctx.fillStyle = '#1b1b1b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('РИЛА 2026', 316, 252);
+  ctx.font = '10px sans-serif'; ctx.fillText('7 езера 3 ч. 20 мин', 316, 268); ctx.fillText('Хижа 1,2 км  09:45', 316, 282);
+}
+
+export function render(comp) {
+  const id = comp.id || 'compression-lab';
+  return `
+    <section id="${esc(id)}" class="component il-card cl-card">
+      <h3>${esc(comp.title || '')}</h3>
+      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+      <div class="cl-tabs" role="tablist">
+        <button type="button" role="tab" class="cl-tab on" data-tab="img" aria-selected="true"><i class="fas fa-image" aria-hidden="true"></i> Снимка</button>
+        <button type="button" role="tab" class="cl-tab" data-tab="txt" aria-selected="false"><i class="fas fa-font" aria-hidden="true"></i> Текст</button>
+      </div>
+      <div class="cl-pane" data-pane="img">
+        <div class="cl-controls">
+          <div class="cl-ctl"><p class="hr-q-label">Вид компресия</p>
+            <div class="cl-seg" role="group" aria-label="Вид компресия">
+              <button type="button" class="cl-fmt" data-v="png" aria-pressed="false">PNG - без загуба</button>
+              <button type="button" class="cl-fmt" data-v="jpeg" aria-pressed="true">JPEG - със загуба</button></div></div>
+          <div class="cl-ctl"><label class="hr-q-label" for="${esc(id)}-q">Качество: <strong class="cl-qv">60</strong> %</label>
+            <input type="range" id="${esc(id)}-q" class="cl-q" min="5" max="100" step="5" value="60"></div>
+        </div>
+        <div class="cl-stats" aria-live="polite">
+          <div class="cl-stat"><span>Размер</span><strong class="cl-size">-</strong><small class="cl-ratio"></small></div>
+          <div class="cl-stat"><span>Различни пиксели</span><strong class="cl-diff">-</strong><small class="cl-diffp"></small></div>
+          <div class="cl-stat"><span>Най-голяма разлика в цвят</span><strong class="cl-max">-</strong><small>от 255</small></div>
+        </div>
+        <div class="cl-views">
+          <figure class="cl-fig"><figcaption>Оригинал</figcaption><canvas class="cl-orig" width="${W}" height="${H}" aria-label="Оригинална картина"></canvas></figure>
+          <figure class="cl-fig"><figcaption>След компресия</figcaption><canvas class="cl-res" width="${W}" height="${H}" aria-label="Картина след компресия"></canvas></figure>
+        </div>
+        <div class="cl-lens">
+          <p class="hr-q-label">Лупа: увеличена област</p>
+          <div class="cl-seg" role="group" aria-label="Област за увеличение">${REGIONS.map((r, i) => `<button type="button" class="cl-reg" data-v="${r.id}" aria-pressed="${i === 0}">${esc(r.label)}</button>`).join('')}</div>
+          <div class="cl-lens-views">
+            <figure class="cl-fig"><figcaption>Оригинал</figcaption><canvas class="cl-lo" width="${LW * ZOOM}" height="${LH * ZOOM}"></canvas></figure>
+            <figure class="cl-fig"><figcaption>След компресия</figcaption><canvas class="cl-lr" width="${LW * ZOOM}" height="${LH * ZOOM}"></canvas></figure>
+          </div>
+        </div>
+      </div>
+      <div class="cl-pane" data-pane="txt" hidden>
+        <div class="cl-ctl"><label class="hr-q-label" for="${esc(id)}-t">Колко се маха: ниво <strong class="cl-tv">0</strong> от ${TEXT_LEVELS.length - 1}</label>
+          <input type="range" id="${esc(id)}-t" class="cl-t" min="0" max="${TEXT_LEVELS.length - 1}" step="1" value="0"></div>
+        <div class="cl-text-grid">
+          <div class="cl-text-box"><span class="cl-text-tag">Оригинал</span><p class="cl-text-orig"></p></div>
+          <div class="cl-text-box is-res"><span class="cl-text-tag">След компресия</span><p class="cl-text-res"></p><p class="l31-muted cl-text-note"></p></div>
+        </div>
+        <ul class="cl-text-check"></ul>
+      </div>
+      <div class="cl-cases">
+        <p class="hr-q-label">Каква компресия за всеки случай?</p>
+        <div class="cl-case-list">${CASES.map(c => `
+          <div class="cl-case" data-case="${c.id}">
+            <span class="cl-case-title">${esc(c.title)}</span>
+            <span class="cl-seg" role="group" aria-label="Вид компресия"><button type="button" class="cl-pick" data-v="lossless" aria-pressed="false">Без загуба</button><button type="button" class="cl-pick" data-v="lossy" aria-pressed="false">Със загуба</button></span>
+            <span class="cl-case-fb"></span>
+          </div>`).join('')}</div>
+        <p class="cl-score l31-muted"></p>
+      </div>
+      <div class="l31-actions"><button type="button" class="pc-btn cl-reset">Нов опит</button></div>
+    </section>`;
+}
+
+export function init(comp) {
+  const root = document.getElementById(comp.id || 'compression-lab');
+  if (!root) return;
+  const $ = sel => root.querySelector(sel);
+  const orig = $('.cl-orig'), res = $('.cl-res');
+  const ctxO = orig.getContext('2d'), ctxR = res.getContext('2d');
+  const lo = $('.cl-lo').getContext('2d'), lr = $('.cl-lr').getContext('2d');
+  const work = document.createElement('canvas'); work.width = W; work.height = H;
+  const wctx = work.getContext('2d');
+  let fmt = 'jpeg', q = 60, region = REGIONS[0], origData = null, seq = 0, picks = {};
+
+  draw(ctxO);
+  try { origData = ctxO.getImageData(0, 0, W, H); } catch (e) { origData = null; }
+
+  function lens(ctx, src) {
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, LW * ZOOM, LH * ZOOM);
+    if (src) ctx.drawImage(src, region.x, region.y, LW, LH, 0, 0, LW * ZOOM, LH * ZOOM);
+  }
+
+  function stats(blob, imgData) {
+    const raw = W * H * 3;
+    $('.cl-size').textContent = fmtKB(blob.size);
+    $('.cl-ratio').textContent = blob.size < raw ? `${(raw / blob.size).toFixed(1)} пъти по-малко от несвитата (${fmtKB(raw)})` : 'не е по-малък от несвитата';
+    if (!imgData || !origData) { $('.cl-diff').textContent = '-'; $('.cl-diffp').textContent = ''; $('.cl-max').textContent = '-'; return; }
+    let diff = 0, max = 0;
+    const a = origData.data, b = imgData.data;
+    for (let i = 0; i < a.length; i += 4) {
+      const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+      if (d > 0) diff++;
+      if (d > max) max = d;
+    }
+    const total = W * H;
+    $('.cl-diff').textContent = diff.toLocaleString('bg-BG');
+    $('.cl-diffp').textContent = `${(100 * diff / total).toFixed(1)} % от пикселите`;
+    $('.cl-max').textContent = String(max);
+    $('.cl-stats').classList.toggle('is-lossless', diff === 0);
+    $('.cl-stats').classList.toggle('is-lossy', diff > 0);
+  }
+
+  function encode() {
+    const my = ++seq;
+    const type = fmt === 'png' ? 'image/png' : 'image/jpeg';
+    root.querySelector('.cl-q').disabled = fmt === 'png';
+    orig.toBlob(blob => {
+      if (!blob || my !== seq) return;
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        if (my !== seq) { URL.revokeObjectURL(url); return; }
+        ctxR.clearRect(0, 0, W, H); ctxR.drawImage(img, 0, 0);
+        wctx.clearRect(0, 0, W, H); wctx.drawImage(img, 0, 0);
+        let data = null;
+        try { data = wctx.getImageData(0, 0, W, H); } catch (e) { data = null; }
+        stats(blob, data);
+        lens(lo, orig); lens(lr, res);
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    }, type, fmt === 'png' ? undefined : q / 100);
+  }
+
+  function paintText() {
+    const lv = Number($('.cl-t').value);
+    const L = TEXT_LEVELS[lv];
+    $('.cl-tv').textContent = String(lv);
+    $('.cl-text-orig').textContent = TEXT_LEVELS[0].t;
+    $('.cl-text-res').textContent = L.t;
+    $('.cl-text-note').textContent = L.note;
+    const saved = Math.round(100 * (1 - L.t.length / TEXT_LEVELS[0].t.length));
+    $('.cl-text-check').innerHTML = `
+      <li>Текстът е по-къс с <strong>${saved} %</strong>.</li>
+      <li class="${L.t.includes('14:30') ? 'l31-ok' : 'l31-no'}">Часът „14:30“ ${L.t.includes('14:30') ? 'е запазен' : 'е загубен'}.</li>
+      <li class="${L.t.includes('20') ? 'l31-ok' : 'l31-no'}">Сумата „20 евро“ ${L.t.includes('20') ? 'е запазена' : 'е загубена'}.</li>
+      <li class="${lv === 0 ? 'l31-ok' : 'l31-no'}">Може ли оригиналът да се възстанови точно? <strong>${lv === 0 ? 'Да' : 'Не'}</strong>.</li>`;
+  }
+
+  function paintCases() {
+    let done = 0, ok = 0;
+    root.querySelectorAll('.cl-case').forEach(el => {
+      const c = CASES.find(x => x.id === el.dataset.case);
+      const p = picks[c.id];
+      el.querySelectorAll('.cl-pick').forEach(b => { b.setAttribute('aria-pressed', String(p === b.dataset.v)); b.classList.toggle('on', p === b.dataset.v); });
+      const fbEl = el.querySelector('.cl-case-fb');
+      if (p) { done++; const good = p === c.answer; if (good) ok++; fbEl.className = 'cl-case-fb ' + (good ? 'l31-ok' : 'l31-no'); fbEl.textContent = good ? c.yes : c.no; el.classList.toggle('is-right', good); el.classList.toggle('is-wrong', !good); }
+      else { fbEl.textContent = ''; el.classList.remove('is-right', 'is-wrong'); }
+    });
+    $('.cl-score').innerHTML = done === CASES.length ? `<strong>Резултат ${ok} от ${CASES.length}.</strong> Със загуба - когато разликите не личат. Без загуба - когато трябва да е точно.` : '';
+  }
+
+  function paintFmt() {
+    root.querySelectorAll('.cl-fmt').forEach(b => { const on = b.dataset.v === fmt; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
+  }
+
+  root.addEventListener('click', e => {
+    const tab = e.target.closest('.cl-tab');
+    if (tab) {
+      root.querySelectorAll('.cl-tab').forEach(t => { const on = t === tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
+      root.querySelectorAll('.cl-pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
+      return;
+    }
+    const f = e.target.closest('.cl-fmt');
+    if (f) { fmt = f.dataset.v; paintFmt(); encode(); return; }
+    const r = e.target.closest('.cl-reg');
+    if (r) {
+      region = REGIONS.find(x => x.id === r.dataset.v);
+      root.querySelectorAll('.cl-reg').forEach(b => b.setAttribute('aria-pressed', String(b === r)));
+      lens(lo, orig); lens(lr, res); return;
+    }
+    const p = e.target.closest('.cl-pick');
+    if (p) { picks[p.closest('.cl-case').dataset.case] = p.dataset.v; paintCases(); return; }
+    if (e.target.closest('.cl-reset')) {
+      picks = {}; fmt = 'jpeg'; q = 60; $('.cl-q').value = '60'; $('.cl-qv').textContent = '60'; $('.cl-t').value = '0';
+      region = REGIONS[0]; root.querySelectorAll('.cl-reg').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+      paintFmt(); paintText(); paintCases(); encode();
+    }
+  });
+  root.addEventListener('input', e => {
+    if (e.target.classList.contains('cl-q')) { q = Number(e.target.value); $('.cl-qv').textContent = String(q); encode(); }
+    if (e.target.classList.contains('cl-t')) paintText();
+  });
+
+  paintFmt(); paintText(); paintCases(); encode();
+}

@@ -1,0 +1,659 @@
+{
+  "id": "it-8-3-1",
+  "title": "Урок 3.1: Инсталиране и деинсталиране на програми",
+  "subtitle": "Какво инсталацията оставя на компютъра и как разпознаваме причината",
+  "grade": 8,
+  "subject": "Информационни технологии",
+  "goal": "Ученикът може да инсталира и премахне програма безопасно, да прецени какво инсталацията оставя на компютъра и да различи софтуерен проблем от хардуерен, като обоснове решението си.",
+  "layout": {
+    "type": "lesson",
+    "contentWidth": "wide",
+    "planType": "accordion",
+    "accordion": {
+      "itemsAlign": "stretch",
+      "titleAlign": "left",
+      "contentInsideItem": true,
+      "singleOpen": false
+    }
+  },
+  "components": [
+    {
+      "type": "accordion",
+      "id": "lesson-plan",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false
+      },
+      "items": [
+        {
+          "id": "section-licences",
+          "title": "1. Приложен софтуер и лицензи",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s1-text",
+              "content": "<p>Приложните програми са с общо предназначение, професионални, специализирани и развлекателни. <strong>Лицензът</strong> определя как можем да използваме програмата. Безплатна не значи без условия.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-licence-models",
+              "label": "Пет модела на разпространение",
+              "src": "it-8-3-1/license-types.png",
+              "description": "Инфографика: Commercial, Freeware, Shareware / Trial / Demo, Open Source, Adware. Всеки модел има една визуална карта.",
+              "icon": "fas fa-scale-balanced"
+            },
+            {
+              "type": "licence-cost",
+              "id": "licence-cost-main",
+              "title": "Колко струва лицензът за училището?",
+              "lead": "Изберете броя компютри и периода. Сравнете колко струва всеки модел. Сумите са примерни.",
+              "min": 1,
+              "max": 60,
+              "start": 25,
+              "options": [
+                {
+                  "id": "commercial",
+                  "name": "Commercial (платен абонамент)",
+                  "perPcPerYear": 40,
+                  "note": "40 € на компютър за година"
+                },
+                {
+                  "id": "trial",
+                  "name": "Trial (пробен период)",
+                  "perPcPerYear": 40,
+                  "freeYears": 1,
+                  "note": "първата година е безплатна, после 40 € на компютър"
+                },
+                {
+                  "id": "open",
+                  "name": "Open Source (отворен код)",
+                  "perPcPerYear": 0,
+                  "note": "безплатно при условията на лиценза"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-before-install",
+          "title": "2. Инсталационен файл и проверки",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s2-text",
+              "content": "<p>Програмата се инсталира от инсталационен файл - обикновено <strong>.exe</strong> или <strong>.msi</strong> (Windows Installer). Някои програми идват от Microsoft Store, а portable програмите се стартират от папка без инсталиране. Преди да стартирате файла, проверете свойствата му: кликнете с десен бутон и изберете <strong>Properties</strong>.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-smartscreen",
+              "label": "Предупреждение на Windows за непознат файл",
+              "src": "it-8-3-1/smartscreen-warning.png",
+              "description": "Екранна снимка на Windows 11: синият прозорец „Windows protected your PC“ (Microsoft Defender SmartScreen) при стартиране на неподписан .exe файл. Видими: текстът за непознатото приложение, Publisher: Unknown publisher и бутонът Don’t run. Функция: ученикът разпознава реалното предупреждение, което Windows показва за файл като 3d-studio-pro-full-crack.exe.",
+              "icon": "fas fa-shield-halved"
+            },
+            {
+              "type": "file-inspector",
+              "id": "file-inspector-main",
+              "title": "Четири файла в Downloads",
+              "lead": "Отворете свойствата на всеки файл и решете дали да го инсталирате. Ако откажете, отбележете реда, който доказва решението.",
+              "files": [
+                {
+                  "id": "vlc",
+                  "name": "vlc-3.0.21-win64.exe",
+                  "kind": "exe",
+                  "from": "videolan.org",
+                  "verdict": "install",
+                  "okWhy": "Подписан е от VideoLAN, изтеглен е от официалния сайт и размерът отговаря на видеоплейър.",
+                  "rows": [
+                    {
+                      "key": "src",
+                      "tab": "source",
+                      "label": "Изтеглен от",
+                      "value": "www.videolan.org"
+                    },
+                    {
+                      "key": "name",
+                      "tab": "general",
+                      "label": "Name",
+                      "value": "vlc-3.0.21-win64.exe"
+                    },
+                    {
+                      "key": "type",
+                      "tab": "general",
+                      "label": "Type of file",
+                      "value": "Application (.exe)"
+                    },
+                    {
+                      "key": "size",
+                      "tab": "general",
+                      "label": "Size",
+                      "value": "42,1 MB"
+                    },
+                    {
+                      "key": "signer",
+                      "tab": "signature",
+                      "label": "Name of signer",
+                      "value": "VideoLAN"
+                    },
+                    {
+                      "key": "sigstatus",
+                      "tab": "signature",
+                      "label": "Status",
+                      "value": "This digital signature is OK."
+                    },
+                    {
+                      "key": "desc",
+                      "tab": "details",
+                      "label": "File description",
+                      "value": "VLC media player"
+                    },
+                    {
+                      "key": "ver",
+                      "tab": "details",
+                      "label": "Product version",
+                      "value": "3.0.21"
+                    },
+                    {
+                      "key": "copy",
+                      "tab": "details",
+                      "label": "Copyright",
+                      "value": "Copyright © 1996-2024 VideoLAN"
+                    }
+                  ]
+                },
+                {
+                  "id": "crack",
+                  "name": "3d-studio-pro-full-crack.exe",
+                  "kind": "exe",
+                  "from": "free-soft-download.top",
+                  "verdict": "reject",
+                  "rows": [
+                    {
+                      "key": "src",
+                      "tab": "source",
+                      "label": "Изтеглен от",
+                      "value": "free-soft-download.top",
+                      "flag": "Сайт с „безплатни“ платени програми не е официалният източник."
+                    },
+                    {
+                      "key": "name",
+                      "tab": "general",
+                      "label": "Name",
+                      "value": "3d-studio-pro-full-crack.exe",
+                      "flag": "„crack“ означава платена програма с премахната защита: нарушава лиценза и често съдържа зловреден код."
+                    },
+                    {
+                      "key": "type",
+                      "tab": "general",
+                      "label": "Type of file",
+                      "value": "Application (.exe)"
+                    },
+                    {
+                      "key": "size",
+                      "tab": "general",
+                      "label": "Size",
+                      "value": "2,3 MB",
+                      "flag": "Професионален 3D редактор заема няколко GB. 2,3 MB е твърде малко за такава програма."
+                    },
+                    {
+                      "key": "signer",
+                      "tab": "signature",
+                      "label": "Digital signatures",
+                      "value": "Няма цифров подпис",
+                      "flag": "Без подпис не се знае кой е създал файла и дали е бил променян."
+                    },
+                    {
+                      "key": "desc",
+                      "tab": "details",
+                      "label": "File description",
+                      "value": "3D Studio Pro"
+                    },
+                    {
+                      "key": "ver",
+                      "tab": "details",
+                      "label": "Product version",
+                      "value": "2025"
+                    },
+                    {
+                      "key": "copy",
+                      "tab": "details",
+                      "label": "Copyright",
+                      "value": "(празно)",
+                      "flag": "Липсва авторът - истинските програми посочват кой ги притежава."
+                    }
+                  ]
+                },
+                {
+                  "id": "libre",
+                  "name": "LibreOffice_24.8.2_Win_x86-64.msi",
+                  "kind": "msi",
+                  "from": "libreoffice.org",
+                  "verdict": "install",
+                  "okWhy": ".msi е нормален инсталатор на Windows. Подписан е от The Document Foundation и е изтеглен от официалния сайт.",
+                  "rows": [
+                    {
+                      "key": "src",
+                      "tab": "source",
+                      "label": "Изтеглен от",
+                      "value": "www.libreoffice.org"
+                    },
+                    {
+                      "key": "name",
+                      "tab": "general",
+                      "label": "Name",
+                      "value": "LibreOffice_24.8.2_Win_x86-64.msi"
+                    },
+                    {
+                      "key": "type",
+                      "tab": "general",
+                      "label": "Type of file",
+                      "value": "Windows Installer Package (.msi)"
+                    },
+                    {
+                      "key": "size",
+                      "tab": "general",
+                      "label": "Size",
+                      "value": "350 MB"
+                    },
+                    {
+                      "key": "signer",
+                      "tab": "signature",
+                      "label": "Name of signer",
+                      "value": "The Document Foundation"
+                    },
+                    {
+                      "key": "sigstatus",
+                      "tab": "signature",
+                      "label": "Status",
+                      "value": "This digital signature is OK."
+                    },
+                    {
+                      "key": "desc",
+                      "tab": "details",
+                      "label": "Product name",
+                      "value": "LibreOffice 24.8"
+                    },
+                    {
+                      "key": "copy",
+                      "tab": "details",
+                      "label": "Copyright",
+                      "value": "The Document Foundation"
+                    }
+                  ]
+                },
+                {
+                  "id": "invoice",
+                  "name": "Фактура_май.pdf.exe",
+                  "kind": "exe",
+                  "from": "прикачен файл в имейл",
+                  "verdict": "reject",
+                  "rows": [
+                    {
+                      "key": "src",
+                      "tab": "source",
+                      "label": "Изтеглен от",
+                      "value": "имейл от непознат подател",
+                      "flag": "Прикачен файл от непознат подател не се отваря."
+                    },
+                    {
+                      "key": "name",
+                      "tab": "general",
+                      "label": "Name",
+                      "value": "Фактура_май.pdf.exe",
+                      "flag": "Името завършва на .pdf.exe: файлът се представя за документ, а всъщност е програма."
+                    },
+                    {
+                      "key": "type",
+                      "tab": "general",
+                      "label": "Type of file",
+                      "value": "Application (.exe)",
+                      "flag": "Фактурата е документ. Тип Application означава, че файлът ще стартира програма."
+                    },
+                    {
+                      "key": "size",
+                      "tab": "general",
+                      "label": "Size",
+                      "value": "840 KB"
+                    },
+                    {
+                      "key": "signer",
+                      "tab": "signature",
+                      "label": "Digital signatures",
+                      "value": "Няма цифров подпис",
+                      "flag": "Без подпис не се знае кой е създал файла."
+                    },
+                    {
+                      "key": "desc",
+                      "tab": "details",
+                      "label": "File description",
+                      "value": "(празно)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-install",
+          "title": "3. Инсталиране: Typical и Custom",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s3-text",
+              "content": "<p>Инсталаторът копира програмата и записва настройките ѝ. Често добавя и други неща. При <strong>Typical</strong> той приема всичко по подразбиране, без да го показва. При <strong>Custom</strong> виждате всяка стъпка и решавате сами. Инсталирайте VideoLite - със същия компютър ще работите в следващите две точки.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-bundled-offer",
+              "label": "Предложение от партньор в реален инсталатор",
+              "src": "it-8-3-1/installer-bundled-offer.png",
+              "description": "Екранна снимка на реален инсталатор на безплатна програма на стъпката с допълнително предложение: предварително отметнати квадратчета за лента в браузъра или смяна на началната страница и бутоните Accept / Decline. Функция: ученикът разпознава в истински инсталатор същата стъпка, която видя при Custom.",
+              "icon": "fas fa-square-check"
+            },
+            {
+              "type": "setup-wizard",
+              "id": "setup-wizard-main",
+              "title": "Инсталирайте VideoLite",
+              "lead": "Минете през инсталатора, както в Windows. После вижте какво се записа на компютъра. Можете да инсталирате отново с друг избор."
+            }
+          ]
+        },
+        {
+          "id": "section-slow",
+          "title": "4. Наблюдение на процесите и ресурсите",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s5-text",
+              "content": "<p>Всяка работеща програма е <strong>процес</strong>. <strong>Диспечерът на задачите</strong> (Task Manager, Ctrl + Shift + Esc) показва колко процесор (CPU), памет (Memory) и диск (Disk) заема всеки процес. Кликнете заглавие на колона, за да подредите процесите по него.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-startup-apps",
+              "label": "Startup apps в истинския Диспечер",
+              "src": "it-8-3-1/task-manager-startup-apps.png",
+              "description": "Екранна снимка на Task Manager в Windows 11, раздел Startup apps: колони Name, Publisher, Status, Startup impact и бутонът Disable горе вдясно. Функция: ученикът намира в реалната система мястото, където изключи VideoLite Helper.",
+              "icon": "fas fa-power-off"
+            },
+            {
+              "type": "process-watch",
+              "id": "process-watch-main",
+              "title": "Компютърът се бави след инсталацията",
+              "lead": "Намерете процеса, който натоварва компютъра, и направете така, че да не се стартира отново. Наблюдавайте какво става след всяко действие."
+            }
+          ]
+        },
+        {
+          "id": "section-uninstall",
+          "title": "5. Деинсталиране и остатъци",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s4-text",
+              "content": "<p>Програмата се премахва с предвидения механизъм: <strong>Settings &gt; Apps &gt; Installed apps</strong>, Control Panel &gt; Programs and Features, собствен деинсталатор или Microsoft Store. Деинсталаторът премахва това, което знае. Следите на програмата могат да останат на други места в Windows.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-installed-apps",
+              "label": "Деинсталиране от Installed apps",
+              "src": "it-8-3-1/installed-apps-uninstall.png",
+              "description": "Екранна снимка на Windows 11, Settings > Apps > Installed apps: списък с програми, отворено меню „...“ до една програма и командата Uninstall. Функция: ученикът вижда реалния път до деинсталирането, преди да работи със симулирания компютър.",
+              "icon": "fas fa-trash-can"
+            },
+            {
+              "type": "cleanup-pc",
+              "id": "cleanup-pc-main",
+              "title": "Върнете компютъра както преди VideoLite",
+              "lead": "Премахнете VideoLite и всичко, което инсталацията добави. Не пипайте нищо, което я нямаше."
+            }
+          ]
+        },
+        {
+          "id": "section-hw-sw",
+          "title": "6. Хардуерни и софтуерни проблеми",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s6-text",
+              "content": "<p><strong>Хардуерният проблем</strong> е във физическа част: памет, диск, кабел, захранване. <strong>Софтуерният проблем</strong> е в програма, драйвер, настройка или системен файл. В <strong>Safe Mode</strong> Windows зарежда само основните драйвери и услуги, а хардуерът остава същият.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-safe-mode",
+              "label": "Windows в Safe Mode",
+              "src": "it-8-3-1/safe-mode-desktop.png",
+              "description": "Екранна снимка на работния плот на Windows 11 в Safe Mode: черен фон, надпис „Safe Mode“ в четирите ъгъла и ниска резолюция. Функция: ученикът разпознава безопасния режим, който използва в опитите.",
+              "icon": "fas fa-shield"
+            },
+            {
+              "type": "swap-lab",
+              "id": "swap-lab-main",
+              "title": "Програмата спира само на компютър А",
+              "lead": "Направете опити: разменете паметта между компютрите, сменете режима на А и стартирайте. Решете какъв е проблемът във всеки случай.",
+              "cases": [
+                {
+                  "id": "c1",
+                  "label": "Случай 1",
+                  "symptom": "Видеоредакторът спира няколко секунди след стартиране на компютър А. На Б работи.",
+                  "cause": "software",
+                  "explain": "Проблемът остава на А и след размяната на паметта, но изчезва в Safe Mode. Хардуерът е същият - различен е само зареденият софтуер. Пречи драйвер или програма, която се стартира с Windows."
+                },
+                {
+                  "id": "c2",
+                  "label": "Случай 2",
+                  "symptom": "Видеоредакторът спира на компютър А, понякога и при други програми. На Б работи.",
+                  "cause": "hardware",
+                  "explain": "Проблемът се премести на Б заедно с модула памет и не изчезна в Safe Mode. Щом следва физическата част, проблемът е хардуерен - модулът памет на А е повреден."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-safety",
+          "title": "7. Безопасно използване и актуализации",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s7-text",
+              "content": "<p>Инсталирайте само програма, за която знаете кой я е създал, откъде е получена и за какво ще я използвате. Необновеният компютър в училищната мрежа може да засегне и останалите устройства.</p>"
+            },
+            {
+              "type": "image-placeholder",
+              "id": "img-windows-update",
+              "label": "Windows Update",
+              "src": "it-8-3-1/windows-update.png",
+              "description": "Екранна снимка на Windows 11, Settings > Windows Update: списък с налични актуализации и бутонът Download & install. Функция: ученикът разпознава официалния източник на актуализации, който е последната стъпка в казуса.",
+              "icon": "fas fa-arrows-rotate"
+            },
+            {
+              "type": "case-file",
+              "id": "case-file-main",
+              "title": "Казус: компютърът в кабинета се бави",
+              "lead": "Вчера учениците инсталираха програма от непознат сайт. Днес компютърът се бави и се срива. Отбележете данните, които са важни за случая.",
+              "facts": [
+                {
+                  "text": "Вчера учениците инсталираха нова програма от непознат сайт.",
+                  "relevant": true,
+                  "why": "Източникът и инсталацията са първото, което се проверява."
+                },
+                {
+                  "text": "Учебното разписание е в четвъртък.",
+                  "relevant": false,
+                  "why": "Няма връзка с натоварването на компютъра."
+                },
+                {
+                  "text": "В Installed apps има две нови програми, едната е лента за браузъра.",
+                  "relevant": true,
+                  "why": "Допълнителна програма е възможна причина."
+                },
+                {
+                  "text": "Учителят пие кафе в учителската.",
+                  "relevant": false,
+                  "why": "Няма връзка с проблема."
+                },
+                {
+                  "text": "Диспечерът показва процес със 75 % CPU без отворен прозорец.",
+                  "relevant": true,
+                  "why": "Това натоварване трябва да се обясни."
+                },
+                {
+                  "text": "Windows Update показва две неинсталирани актуализации от месец.",
+                  "relevant": true,
+                  "why": "Необновеният компютър е риск и за мрежата."
+                },
+                {
+                  "text": "Кабинетът има 24 компютъра.",
+                  "relevant": false,
+                  "why": "Не е установено, че проблемът засяга другите компютри."
+                }
+              ],
+              "success": "Източникът, новите програми, натоварването и липсващите актуализации са следите. Те подсказват и реда на действията по-долу."
+            },
+            {
+              "type": "sequence-builder",
+              "id": "seq-actions",
+              "title": "Подредете действията",
+              "lightBorder": true,
+              "instruction": "Подредете действията от първото до последното.",
+              "steps": [
+                {
+                  "id": "a1",
+                  "icon": "fas fa-magnifying-glass",
+                  "label": "Съберете данните",
+                  "description": "Installed apps и Диспечерът на задачите."
+                },
+                {
+                  "id": "a2",
+                  "icon": "fas fa-trash-can",
+                  "label": "Премахнете ненужната допълнителна програма",
+                  "description": "Само с разрешение на учителя."
+                },
+                {
+                  "id": "a3",
+                  "icon": "fas fa-arrows-rotate",
+                  "label": "Приложете актуализациите от официалния източник",
+                  "description": "Windows Update."
+                },
+                {
+                  "id": "a4",
+                  "icon": "fas fa-circle-check",
+                  "label": "Проверете резултата",
+                  "description": "Стартирайте програмите и наблюдавайте Диспечера."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tag",
+      "id": "exercise-tag-real",
+      "icon": "fas fa-dumbbell",
+      "text": "Упражнение",
+      "modalTarget": "exercise-modal-real",
+      "tone": "green",
+      "variant": "exercise",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "exercise-modal-real",
+      "title": "Реална проверка в Windows",
+      "skipNav": true,
+      "resources": [],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Работете само с програма, която учителят е разрешил. Не стартирайте непознати файлове и не прекратявайте системни процеси.</p><ol><li>Отворете свойствата на инсталационния файл. Запишете типа и издателя.</li><li>Settings &rarr; Apps &rarr; Installed apps: намерете разрешената програма и запишете името и размера ѝ.</li><li>Диспечерът на задачите (Ctrl + Shift + Esc), раздел Processes, подредете по Disk. Запишете процеса с най-голямо натоварване.</li></ol><table class='lesson-styled-table'><thead><tr><th>Проверка</th><th>Записано</th></tr></thead><tbody><tr><td>Тип на файла и издател</td><td></td></tr><tr><td>Програма и размер в Installed apps</td><td></td></tr><tr><td>Процес с най-голям Disk</td><td></td></tr></tbody></table></div>"
+    },
+    {
+      "type": "tag",
+      "id": "discussion-updates",
+      "icon": "fas fa-comments",
+      "text": "Дискусия",
+      "modalTarget": "discussion-modal-updates",
+      "tone": "purple",
+      "variant": "discussion",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "discussion-modal-updates",
+      "title": "Защо една пропусната актуализация засяга и други компютри?",
+      "skipNav": true,
+      "resources": [],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Компютър в училищната мрежа не е обновен. Какъв риск има за останалите компютри? Аргументирайте с два-три изречения и посочете какво би трябвало да направи администраторът.</p></div>"
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-glossary",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "section-glossary",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "defaultOpen": false,
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "glossary-it-8-3-1",
+              "items": [
+                {
+                  "term": "Лиценз",
+                  "definition": "Условията, при които програмата може да се използва, копира и разпространява."
+                },
+                {
+                  "term": "Инсталатор",
+                  "definition": "Файл или инструмент, който копира файловете на програма и записва настройките ѝ."
+                },
+                {
+                  "term": "Деинсталатор",
+                  "definition": "Програма, която премахва файловете и записите, създадени при инсталацията."
+                },
+                {
+                  "term": "Остатък",
+                  "definition": "Следа от програма, която остава след премахването ѝ: папка, запис или настройка."
+                },
+                {
+                  "term": "Процес",
+                  "definition": "Програма или част от нея, която работи в момента."
+                },
+                {
+                  "term": "CPU, Memory, Disk",
+                  "definition": "Процесорът, паметта (RAM) и дисковата система."
+                },
+                {
+                  "term": "Safe Mode",
+                  "definition": "Безопасен режим на Windows, в който се зареждат само основните драйвери и услуги."
+                },
+                {
+                  "term": "Хардуерен проблем",
+                  "definition": "Проблем във физическа част на компютъра."
+                },
+                {
+                  "term": "Софтуерен проблем",
+                  "definition": "Проблем в програма, драйвер, настройка или системен файл."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

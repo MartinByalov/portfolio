@@ -1,0 +1,190 @@
+// Tutorial builder (lesson 3.2, section 4). The learner assembles a short tutorial for a drop cap
+// in Word from ready blocks - nothing is typed: a goal, the program and version, the steps in order,
+// a picture and a check. Then the seatmate sits at this computer ("Дебъг"): follows the tutorial
+// step by step in their own Word and marks each step "Стана" or "Заседнах" with a reason. The author
+// comes back, sees where the tutorial failed and fixes it. Built-in hints never reveal the answer;
+// the evidence comes from the seatmate.
+// Contract: { id, title, lead } (the blocks are fixed for this lesson).
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+const SLOTS = [
+  { id: 'goal', label: 'Цел', options: [
+    { id: 'g1', text: 'Първата буква на абзаца става голяма и заема няколко реда.' },
+    { id: 'g2', text: 'Ще направим текста по-красив.' }] },
+  { id: 'program', label: 'Програма и версия', options: [
+    { id: 'p1', text: 'Word за компютър (Microsoft 365, 2021, 2019 или 2016). В Word за уеб буквица няма.' },
+    { id: 'p2', text: 'Word.' },
+    { id: 'p0', text: 'без посочена програма' }] },
+  { id: 'picture', label: 'Изображение', options: [
+    { id: 'i1', text: 'Снимка на менюто Drop Cap с избрано Dropped.' },
+    { id: 'i0', text: 'без изображение' }] },
+  { id: 'check', label: 'Проверка', options: [
+    { id: 'c1', text: 'Първата буква е голяма, а текстът я обтича отдясно.' },
+    { id: 'c2', text: 'Готово!' }] }
+];
+
+const STEPS = [
+  { id: 's1', text: 'Щракнете в първия абзац.' },
+  { id: 's2', text: 'Отворете раздела Insert (Вмъкване).' },
+  { id: 's3', text: 'В групата Text натиснете Drop Cap (Буквица).' },
+  { id: 's4', text: 'Изберете Dropped (В текста).' },
+  { id: 'x1', text: 'Направете буквицата.' },
+  { id: 'x2', text: 'Отворете раздела Design.' },
+  { id: 'x3', text: 'Маркирайте целия документ.' }
+];
+
+const REASONS = [
+  ['missing', 'Липсва стъпка преди тази'],
+  ['vague', 'Неясно какво да направя'],
+  ['order', 'Грешен ред'],
+  ['button', 'Не намирам бутона'],
+  ['version', 'Друга програма или версия']
+];
+
+export function render(comp) {
+  const id = comp.id || 'tutorial-builder';
+  return `
+    <section id="${esc(id)}" class="component il-card tb-card">
+      <h3>${esc(comp.title || '')}</h3>
+      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+      <div class="tb-modes" role="tablist">
+        <button type="button" role="tab" class="tb-mode on" data-mode="build" aria-selected="true"><i class="fas fa-puzzle-piece" aria-hidden="true"></i> 1. Сглобете самоучителя</button>
+        <button type="button" role="tab" class="tb-mode" data-mode="debug" aria-selected="false"><i class="fas fa-bug" aria-hidden="true"></i> 2. Дебъг от съседа</button>
+        <button type="button" role="tab" class="tb-mode" data-mode="report" aria-selected="false"><i class="fas fa-clipboard-list" aria-hidden="true"></i> 3. Къде заседна</button>
+      </div>
+      <div class="tb-stage"></div>
+      <div class="pil-feedback tb-feedback" aria-live="polite"></div>
+    </section>`;
+}
+
+export function init(comp) {
+  const root = document.getElementById(comp.id || 'tutorial-builder');
+  if (!root) return;
+  const stage = root.querySelector('.tb-stage');
+  const fb = root.querySelector('.tb-feedback');
+  const s = { mode: 'build', pick: {}, steps: [], marks: {}, rounds: 0 };
+
+  const opt = (slot, oid) => (SLOTS.find(x => x.id === slot).options.find(o => o.id === oid) || {}).text;
+  const stepText = sid => STEPS.find(x => x.id === sid).text;
+
+  function setMode(m) {
+    s.mode = m;
+    root.querySelectorAll('.tb-mode').forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+    fb.className = 'pil-feedback tb-feedback'; fb.innerHTML = '';
+    paint();
+  }
+
+  function tutorialHtml(withMarks) {
+    const goal = opt('goal', s.pick.goal), prog = opt('program', s.pick.program), pic = opt('picture', s.pick.picture), chk = opt('check', s.pick.check);
+    return `<div class="tb-doc">
+      <div class="os-window-titlebar light"><i class="fas fa-book-open" aria-hidden="true"></i><span>Самоучител: буквица в Word</span></div>
+      <div class="tb-doc-body">
+        <p><span class="tb-tag">Цел</span> ${goal ? esc(goal) : '<span class="l31-muted">-</span>'}</p>
+        <p><span class="tb-tag">Програма</span> ${prog && s.pick.program !== 'p0' ? esc(prog) : '<span class="l31-muted">не е посочена</span>'}</p>
+        <ol class="tb-doc-steps">${s.steps.map((sid, i) => {
+          const m = s.marks[i];
+          return `<li class="tb-doc-step${m ? (m.ok ? ' is-ok' : ' is-stuck') : ''}" data-i="${i}"><span class="tb-doc-text">${esc(stepText(sid))}</span>${withMarks ? markControls(i, m) : (m && !m.ok ? `<span class="tb-why">${esc((REASONS.find(r => r[0] === m.reason) || [, 'заседнах'])[1])}</span>` : '')}</li>`;
+        }).join('') || '<li class="l31-muted">няма стъпки</li>'}</ol>
+        <p><span class="tb-tag">Изображение</span> ${pic && s.pick.picture !== 'i0' ? `<span class="tb-img"><i class="fas fa-image" aria-hidden="true"></i> ${esc(pic)}</span>` : '<span class="l31-muted">няма</span>'}</p>
+        <p><span class="tb-tag">Проверка</span> ${chk ? esc(chk) : '<span class="l31-muted">-</span>'}</p>
+      </div></div>`;
+  }
+
+  function markControls(i, m) {
+    return `<span class="tb-mark">
+      <button type="button" class="pc-chip tb-ok" data-i="${i}" aria-pressed="${!!(m && m.ok)}">Стана</button>
+      <button type="button" class="pc-chip tb-stuck" data-i="${i}" aria-pressed="${!!(m && !m.ok)}">Заседнах</button>
+      ${m && !m.ok ? `<span class="tb-reasons">${REASONS.map(([k, l]) => `<button type="button" class="pc-chip tb-reason" data-i="${i}" data-r="${k}" aria-pressed="${m.reason === k}">${esc(l)}</button>`).join('')}</span>` : ''}
+    </span>`;
+  }
+
+  function paintBuild() {
+    const picked = new Set(s.steps);
+    stage.innerHTML = `<div class="tb-build">
+      <div class="tb-slots">${SLOTS.map(slotHtml).join('')}</div>
+      <div class="tb-steps">
+        <div class="tb-slot"><p class="hr-q-label">Възможни стъпки</p>
+          <div class="tb-pool">${STEPS.map(st => `<button type="button" class="tb-step-btn${picked.has(st.id) ? ' is-used' : ''}" data-s="${st.id}" ${picked.has(st.id) ? 'disabled' : ''}><i class="fas fa-plus" aria-hidden="true"></i> ${esc(st.text)}</button>`).join('')}</div></div>
+        <div class="tb-slot"><p class="hr-q-label">Стъпките на вашия самоучител, по ред</p>
+          <ol class="tb-chosen">${s.steps.map((sid, i) => `<li data-i="${i}"><span class="tb-chosen-n">${i + 1}</span><span class="tb-chosen-text">${esc(stepText(sid))}</span>
+            <span class="hr-move"><button type="button" class="hr-up tb-up" data-i="${i}" aria-label="По-нагоре" ${i === 0 ? 'disabled' : ''}><i class="fas fa-chevron-up" aria-hidden="true"></i></button><button type="button" class="hr-down tb-down" data-i="${i}" aria-label="По-надолу" ${i === s.steps.length - 1 ? 'disabled' : ''}><i class="fas fa-chevron-down" aria-hidden="true"></i></button><button type="button" class="tb-remove" data-i="${i}" aria-label="Премахни стъпката"><i class="fas fa-xmark" aria-hidden="true"></i></button></span></li>`).join('') || '<li class="l31-muted tb-empty">Натиснете стъпка отляво, за да я добавите.</li>'}</ol></div>
+      </div>
+    </div>
+    <div class="l31-actions"><button type="button" class="pc-btn primary tb-to-debug" ${ready() ? '' : 'disabled'}><i class="fas fa-bug" aria-hidden="true"></i> Готово - сменете мястото със съседа</button>${ready() ? '' : '<span class="l31-muted tb-why">Изберете цел, програма, проверка и поне една стъпка.</span>'}</div>`;
+  }
+
+  function slotHtml(slot) {
+    return `<div class="tb-slot"><p class="hr-q-label">${esc(slot.label)}</p><div class="tb-options">${slot.options.map(o => `<button type="button" class="tb-opt" data-slot="${slot.id}" data-o="${o.id}" aria-pressed="${s.pick[slot.id] === o.id}">${esc(o.text)}</button>`).join('')}</div></div>`;
+  }
+
+  const ready = () => s.pick.goal && s.pick.program && s.pick.check && s.steps.length > 0;
+
+  function paintDebug() {
+    if (!ready()) { stage.innerHTML = '<p class="l31-muted tb-note">Първо авторът сглобява самоучителя.</p>'; return; }
+    stage.innerHTML = `<div class="tb-swap"><i class="fas fa-right-left" aria-hidden="true"></i><div><strong>Сега на този компютър е съседът.</strong> Отворете нов документ в Word, напишете кратък абзац и изпълнете самоучителя точно както е написан. Не питайте автора. След всяка стъпка отбележете „Стана“ или „Заседнах“ и защо.</div></div>
+      ${tutorialHtml(true)}
+      <div class="tb-final"><p class="hr-q-label">Накрая: резултатът като в „Проверка“ ли е?</p>
+        <div class="pc-chips"><button type="button" class="pc-chip tb-final-btn" data-v="yes" aria-pressed="${s.final === 'yes'}">Да</button><button type="button" class="pc-chip tb-final-btn" data-v="no" aria-pressed="${s.final === 'no'}">Не</button></div></div>
+      <div class="l31-actions"><button type="button" class="pc-btn primary tb-to-report" ${allMarked() && s.final ? '' : 'disabled'}>Върнете компютъра на автора</button></div>`;
+  }
+
+  const allMarked = () => s.steps.every((_, i) => s.marks[i] && (s.marks[i].ok || s.marks[i].reason));
+
+  function paintReport() {
+    if (!ready() || !allMarked() || !s.final) { stage.innerHTML = '<p class="l31-muted tb-note">Тук ще видите резултата, след като съседът изпълни самоучителя.</p>'; return; }
+    const stuck = s.steps.map((sid, i) => ({ i, sid, m: s.marks[i] })).filter(x => !x.m.ok);
+    const good = !stuck.length && s.final === 'yes';
+    const hints = [];
+    if (s.pick.program !== 'p1') hints.push('Програмата не е посочена точно. Буквица има само в Word за компютър - ако съседът е в Word за уеб, няма да я намери.');
+    if (s.pick.picture === 'i0') hints.push('Без изображение е по-трудно да се намери бутонът.');
+    if (s.pick.goal === 'g2' || s.pick.check === 'c2') hints.push('Целта или проверката е обща - по нея не се разбира какъв е правилният резултат.');
+    stage.innerHTML = `${tutorialHtml(false)}
+      <ul class="tb-report">${stuck.length ? stuck.map(x => `<li class="l31-no">Стъпка ${x.i + 1} „${esc(stepText(x.sid))}“: ${esc((REASONS.find(r => r[0] === x.m.reason) || [, ''])[1])}</li>`).join('') : '<li class="l31-ok">Съседът мина всички стъпки.</li>'}
+      ${s.final === 'no' ? '<li class="l31-no">Резултатът не прилича на описания в „Проверка“.</li>' : ''}
+      ${hints.map(h => `<li class="l31-muted">${esc(h)}</li>`).join('')}</ul>
+      <div class="l31-actions"><button type="button" class="pc-btn tb-fix"><i class="fas fa-wrench" aria-hidden="true"></i> Поправете самоучителя</button></div>`;
+    fb.className = 'pil-feedback tb-feedback ' + (good ? 'ok' : 'bad');
+    fb.innerHTML = good
+      ? `<strong>Самоучителят работи${s.rounds > 1 ? ` от ${s.rounds}-ия опит` : ''}.</strong> Съседът го изпълни без да ви пита. Добрият самоучител има ясна цел, посочена програма и версия, стъпки в правилния ред, изображение и проверка. Сега направете буквица и таблица в нов документ, без да гледате самоучителя.`
+      : '<strong>Самоучителят засече.</strong> Поправете стъпките, на които съседът заседна, и го дайте пак.';
+  }
+
+  function paint() {
+    if (s.mode === 'build') paintBuild();
+    else if (s.mode === 'debug') paintDebug();
+    else paintReport();
+  }
+
+  function refocus(sel) { const el = sel && stage.querySelector(sel); if (el && !el.disabled) el.focus(); }
+
+  root.addEventListener('click', e => {
+    const m = e.target.closest('.tb-mode');
+    if (m) { setMode(m.dataset.mode); return; }
+    const o = e.target.closest('.tb-opt');
+    if (o) { s.pick[o.dataset.slot] = o.dataset.o; paint(); refocus(`.tb-opt[data-o="${o.dataset.o}"]`); return; }
+    const sb = e.target.closest('.tb-step-btn');
+    if (sb) { s.steps.push(sb.dataset.s); s.marks = {}; paint(); refocus('.tb-step-btn:not([disabled])'); return; }
+    const up = e.target.closest('.tb-up'), dn = e.target.closest('.tb-down');
+    if (up || dn) { const i = Number((up || dn).dataset.i), j = up ? i - 1 : i + 1; [s.steps[i], s.steps[j]] = [s.steps[j], s.steps[i]]; s.marks = {}; paint(); refocus(`.tb-chosen li[data-i="${j}"] ${up ? '.tb-up' : '.tb-down'}`); return; }
+    const rm = e.target.closest('.tb-remove');
+    if (rm) { s.steps.splice(Number(rm.dataset.i), 1); s.marks = {}; paint(); return; }
+    if (e.target.closest('.tb-to-debug')) { s.marks = {}; s.final = null; s.rounds++; setMode('debug'); return; }
+    const ok = e.target.closest('.tb-ok');
+    if (ok) { s.marks[ok.dataset.i] = { ok: true }; paint(); refocus(`.tb-ok[data-i="${ok.dataset.i}"]`); return; }
+    const st = e.target.closest('.tb-stuck');
+    if (st) { s.marks[st.dataset.i] = { ok: false, reason: null }; paint(); refocus(`.tb-reason[data-i="${st.dataset.i}"]`); return; }
+    const rs = e.target.closest('.tb-reason');
+    if (rs) { s.marks[rs.dataset.i] = { ok: false, reason: rs.dataset.r }; paint(); refocus(`.tb-reason[data-i="${rs.dataset.i}"][data-r="${rs.dataset.r}"]`); return; }
+    const fin = e.target.closest('.tb-final-btn');
+    if (fin) { s.final = fin.dataset.v; paint(); refocus(`.tb-final-btn[data-v="${fin.dataset.v}"]`); return; }
+    if (e.target.closest('.tb-to-report')) { setMode('report'); return; }
+    if (e.target.closest('.tb-fix')) { setMode('build'); }
+  });
+
+  paint();
+}

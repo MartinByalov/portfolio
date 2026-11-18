@@ -4,12 +4,12 @@
 // If the learner has not installed anything yet, the components use TYPICAL (everything accepted).
 
 export const PARTS = {
-  program:  { label: 'VideoLite - програмата', kind: 'program' },
-  shortcut: { label: 'Пряк път на работния плот', kind: 'optional' },
-  helper:   { label: 'VideoLite Helper - стартира се с Windows', kind: 'optional' },
+  program:  { label: 'VideoLite - основна програма (C:\\Program Files\\VideoLite)', kind: 'program' },
+  shortcut: { label: 'Пряк път на работния плот (Desktop shortcut)', kind: 'optional' },
+  helper:   { label: 'VideoLite Helper - фонов процес при стартиране на Windows', kind: 'optional' },
   updater:  { label: 'Задача „VideoLite Update“ в Task Scheduler', kind: 'useful' },
-  toolbar:  { label: 'SearchBar - лента за браузъра', kind: 'unrelated' },
-  homepage: { label: 'Начална страница на браузъра: SearchPlus', kind: 'unrelated' }
+  toolbar:  { label: 'SearchBar - допълнителна рекламна лента за браузъра', kind: 'unrelated' },
+  homepage: { label: 'Променена начална страница на браузъра: SearchPlus', kind: 'unrelated' }
 };
 
 export const TYPICAL = {

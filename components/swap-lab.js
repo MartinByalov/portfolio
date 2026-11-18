@@ -110,11 +110,11 @@ export function init(comp) {
       el.innerHTML = ok ? '<i class="fas fa-circle-check" aria-hidden="true"></i><span>Програмата работи</span>'
         : '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Програмата спря да работи</span>';
     });
-    const setup = `${s.mode === 'safe' ? 'А в Safe Mode' : 'нормален режим'}, ${s.ramInA === 'A' ? 'паметта на място' : 'паметта е разменена'}`;
+    const setup = `${s.mode === 'safe' ? 'Компютър А в Safe Mode' : 'Нормален режим'}, ${s.ramInA === 'A' ? 'оригинална конфигурация на RAM' : 'разменени RAM модули между А и Б'}`;
     const key = setup;
     if (!s.runs.includes(key)) {
       s.runs.push(key);
-      tbody.insertAdjacentHTML('beforeend', `<tr><td>${s.runs.length}. ${esc(setup)}</td><td class="${a ? 'l31-ok' : 'l31-no'}">${a ? 'работи' : 'спира'}</td><td class="${b ? 'l31-ok' : 'l31-no'}">${b ? 'работи' : 'спира'}</td></tr>`);
+      tbody.insertAdjacentHTML('beforeend', `<tr><td>${s.runs.length}. ${esc(setup)}</td><td class="${a ? 'l31-ok' : 'l31-no'}">${a ? 'работи нормално' : 'спира с грешка'}</td><td class="${b ? 'l31-ok' : 'l31-no'}">${b ? 'работи нормално' : 'спира с грешка'}</td></tr>`);
     }
     if (s.ramInA !== 'A') s.swapped = true;
     if (s.mode === 'safe') s.safeTried = true;
@@ -128,14 +128,14 @@ export function init(comp) {
     let missing = '';
     if (!s.swapped && !s.safeTried) {
       fb.className = 'pil-feedback sl-feedback bad';
-      fb.innerHTML = '<strong>Още няма доказателство.</strong> Досега само стартирахте програмата. Разменете паметта или пуснете А в Safe Mode и сравнете резултатите.';
+      fb.innerHTML = '<strong>Все още няма достатъчно диагностични данни.</strong> До момента само стартирахте програмата в началното състояние. Направете експеримент - разменете RAM паметта или пуснете Компютър А в Safe Mode, за да изолирате причината.';
       return;
     }
-    if (ok && c.cause === 'hardware' && !s.swapped) missing = ' Отговорът е верен, но го доказва размяната на паметта - опитайте я.';
-    else if (ok && c.cause === 'software' && !s.safeTried) missing = ' Отговорът е верен, но го доказва Safe Mode - опитайте го.';
+    if (ok && c.cause === 'hardware' && !s.swapped) missing = ' Посочихте верния тип проблем, но за да го докажете категорично, разменете RAM модулите и стартирайте системите.';
+    else if (ok && c.cause === 'software' && !s.safeTried) missing = ' Посочихте верния тип проблем, но за да го докажете категорично, тествайте Компютър А в Safe Mode.';
     if (ok && !missing) solved[ci] = true;
     fb.className = 'pil-feedback sl-feedback ' + (ok && !missing ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${ok ? 'Вярно.' : 'Не е това.'}</strong> ${ok ? esc(c.explain) : 'Вижте дневника: проблемът следва ли модула памет, или изчезва в Safe Mode на същия компютър?'}${esc(missing)}`;
+    fb.innerHTML = `<strong>${ok ? 'Правилна диагноза!' : 'Неточна диагноза.'}</strong> ${ok ? esc(c.explain) : 'Анализирайте таблицата с опитите: дали проблемът се премества върху другия компютър заедно с RAM паметта (хардуерен дефект), или изчезва при стартиране в Safe Mode на същия компютър (софтуерен конфликт)?'}${esc(missing)}`;
     paint();
   }
 

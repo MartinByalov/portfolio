@@ -52,14 +52,14 @@ export function init(comp) {
       row.classList.toggle('is-wrong', !right);
       if (!right) {
         wrong++;
-        lines.push(`<li class="l31-no">${esc(f.text)} ${f.relevant ? 'Важно' : 'Не е важно'}: ${esc(f.why)}</li>`);
+        lines.push(`<li class="l31-no"><strong>${esc(f.text)}</strong> - ${f.relevant ? 'Този факт е важен за диагнозата' : 'Този факт няма отношение към техническия проблем'}: ${esc(f.why)}</li>`);
       }
     });
     const total = facts.filter(f => f.relevant).length;
     const found = boxes().filter(b => b.checked && facts[Number(b.dataset.i)].relevant).length;
     fb.className = 'pil-feedback cf-feedback ' + (wrong === 0 ? 'ok' : 'bad');
     fb.innerHTML = `<strong>Резултат ${found} от ${total}.</strong> ${wrong === 0
-      ? esc(comp.success || 'Важните данни са отбелязани.')
-      : 'Има пропуснати или излишни данни.'}${lines.length ? `<ul>${lines.join('')}</ul>` : ''}`;
+      ? esc(comp.success || 'Отлично! Отделихте всички ключови технически факти от излишната информация.')
+      : 'Открити са пропуснати важни следи или са маркирани несъществени факти.'}${lines.length ? `<ul>${lines.join('')}</ul>` : ''}`;
   });
 }

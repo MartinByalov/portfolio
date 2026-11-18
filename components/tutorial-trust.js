@@ -12,39 +12,39 @@ function esc(s) {
   }[ch]));
 }
 
-const CRITERIA = ['Авторът или източникът е ясен', 'За същата програма', 'Стъпките са точни и последователни', 'Има изображения или демонстрация', 'Има обратна връзка', 'Информацията е актуална'];
+const CRITERIA = ['Ясен и достоверен автор или издател', 'Отнася се за същата програма и версия', 'Точни и последователни стъпки', 'Наличие на екранни снимки или демонстрация', 'Възможност за обратна връзка / оценка', 'Актуална дата на публикуване'];
 const VERSIONS = [['365', 'Microsoft 365'], ['2021', 'Word 2021 / 2019'], ['2016', 'Word 2016']];
 
 const SOURCES = [
-  { id: 'blog', icon: 'fa-pen-nib', url: 'word-saveti.example/2012/fon', title: 'Как да сменим фона в Word 2010', snippet: 'Личен блог · 14.05.2012',
-    page: '<p class="tt-meta">Публикувано: 14.05.2012 · Word 2010</p><ol><li>Отворете раздела <strong>Page Layout</strong>.</li><li>Натиснете <strong>Page Color</strong> и изберете цвят.</li></ol><p><i class="fas fa-image" aria-hidden="true"></i> снимка на лентата на Word 2010</p>',
-    author: 'Личен блог на ентусиаст. Последната публикация е от 2013 г. Няма информация за автора.',
+  { id: 'blog', icon: 'fa-pen-nib', url: 'word-saveti.example/2012/fon', title: 'Как да сменим фона на страницата в Word 2010', snippet: 'Личен блог · Публикувано на 14.05.2012',
+    page: '<p class="tt-meta">Публикувано на: 14.05.2012 · Версия: Word 2010</p><ol><li>Отворете раздела <strong>Page Layout</strong> от основната лента.</li><li>Натиснете бутона <strong>Page Color</strong> и изберете желания цвят.</li></ol><p><i class="fas fa-image" aria-hidden="true"></i> Приложена екранна снимка от интерфейса на Word 2010</p>',
+    author: 'Личен блог на анонимен любител. Последната статия в сайта е от 2013 г. и липсва информация за квалификацията на автора.',
     version: 'Word 2010',
-    outcome: 'bad', result: 'Във вашия Word няма раздел Page Layout - сега се казва Layout и в него няма Page Color. От Word 2013 нататък командата е в Design. Статията е вярна, но за стара версия.',
+    outcome: 'bad', result: 'В съвременните версии на Word няма раздел Page Layout - той е преименуван на Layout, а командата Page Color е преместена в раздела Design (още от Word 2013). Статията е коректна, но е остаряла.',
     criteria: [false, true, true, true, false, false] },
-  { id: 'ai', icon: 'fa-robot', url: 'chatbot', title: '„Как да сменя цвета на страницата в Word?“', snippet: 'Отговор на AI чатбот',
-    page: '<div class="tt-chat"><p class="tt-chat-q">Как да сменя цвета на страницата в Word?</p><p class="tt-chat-a">Разбира се! Ето как: 1. Отворете раздела <strong>Page Layout</strong>. 2. Натиснете <strong>Page Color</strong>. 3. Изберете цвят. Готово! 😊</p></div>',
-    author: 'AI асистентът няма автор, когото да проверите. Обучен е до определена дата и не вижда вашия Word. Звучи уверено и когато греши.',
-    version: 'не е посочена',
-    outcome: 'bad', result: 'Отговорът звучи сигурно, но описва старото меню - Page Layout. Във вашия Word Page Color е в Design. Чатботът не е проверил вашата версия.',
+  { id: 'ai', icon: 'fa-robot', url: 'chatbot', title: 'Отговор от AI чатбот: „Как да сменя цвета на страницата в Word?“', snippet: 'Генериран отговор от езиков модел',
+    page: '<div class="tt-chat"><p class="tt-chat-q">Как да сменя цвета на страницата в Word?</p><p class="tt-chat-a">Разбира се! Ето стъпките: 1. Отворете раздела <strong>Page Layout</strong>. 2. Щракнете върху <strong>Page Color</strong>. 3. Изберете цвят от палитрата. Готово! 😊</p></div>',
+    author: 'Генеративният AI асистент компилира текстове от интернет, без да вижда вашата конкретна версия на програмата. Често звучи напълно убедително дори когато цитира остарели менюта.',
+    version: 'не е уточнена',
+    outcome: 'bad', result: 'Макар че отговорът звучи уверен и учтив, той описва старото меню Page Layout от Word 2010. Във вашата версия на Word бутонът Page Color се намира в раздела Design.',
     criteria: [false, true, true, false, false, false] },
-  { id: 'video', icon: 'fa-circle-play', url: 'video.example/watch?v=WORD-BG', title: 'СМЕНИ ФОНА НА WORD ЗА 10 СЕКУНДИ!!! (+ безплатна добавка)', snippet: 'Канал FastHacks · 980 хил. гледания',
-    page: '<div class="oo-video"><i class="fas fa-circle-play" aria-hidden="true"></i><span>FastHacks · 3:05</span></div><p>В описанието: <span class="tt-link">„Изтеглете WordColorPlus.exe, за да отключите всички цветове“</span></p><p class="l31-muted">Коментарите са изключени.</p>',
-    author: 'Канал с примамващи заглавия на много различни теми. Видеата му препращат към изтегляния от непознати сайтове. Коментарите са изключени.',
-    version: 'не е посочена',
-    outcome: 'danger', result: 'Видеото ви праща да изтеглите WordColorPlus.exe. Цветът на фона е вградена функция на Word - не е нужна никаква добавка. Не изтегляйте файлове само защото видео ги препоръчва.',
+  { id: 'video', icon: 'fa-circle-play', url: 'video.example/watch?v=WORD-BG', title: 'СМЕНИ ФОНА НА WORD ЗА 10 СЕКУНДИ!!! (+ безплатна добавка)', snippet: 'Видеоканал FastHacks · 980 хил. гледания',
+    page: '<div class="oo-video"><i class="fas fa-circle-play" aria-hidden="true"></i><span>FastHacks · Продължителност 3:05</span></div><p>Текст в описанието под видеото: <span class="tt-link">„Изтеглете и инсталирайте WordColorPlus.exe, за да отключите всички цветове на фона!“</span></p><p class="l31-muted">Коментарите под видеоклипа са изключени от автора.</p>',
+    author: 'Анонимен канал със сензационни заглавия (clickbait), който приканва зрителите да изтеглят съмнителни изпълними файлове (.exe). Изключените коментари не позволяват на измамените потребители да предупредят останалите.',
+    version: 'не е уточнена',
+    outcome: 'danger', result: 'Опасен източник! Видеото се опитва да ви подведе да инсталирате външна програма (WordColorPlus.exe). Цветът на страницата е стандартна вградена функция на Word и не изисква никакви допълнителни файлове.',
     criteria: [false, true, false, true, false, false] },
-  { id: 'forum', icon: 'fa-comments', url: 'answers.example/word/page-color', title: 'Къде е Page Color в новия Word?', snippet: 'Форум · 2024 · 12 отговора',
-    page: '<p class="tt-meta">Въпрос от: niki_s · 2024</p><div class="oo-post is-good"><strong>Petya_K</strong> · отбелязан отговор · 41 полезни<p>В Word 2016 и по-новите: <strong>Design &gt; Page Color</strong>.</p></div><div class="oo-post"><strong>anon_88</strong><p>Пробвай Format &gt; Background.</p></div>',
-    author: 'Petya_K е доброволец, отличена от форума за полезни отговори от години. anon_88 няма профил и няма други отговори.',
+  { id: 'forum', icon: 'fa-comments', url: 'answers.example/word/page-color', title: 'Къде се намира Page Color в по-новите версии на Word?', snippet: 'Дискусионен форум · 2024 г. · 12 отговора',
+    page: '<p class="tt-meta">Въпрос от потребител: niki_s · 2024 г.</p><div class="oo-post is-good"><strong>Petya_K</strong> · Потвърден отговор · 41 гласа „Полезно“<p>При Word 2016, 2019, 2021 и Microsoft 365 командата се намира в раздела <strong>Design &gt; Page Color</strong> (в дясната част на лентата).</p></div><div class="oo-post"><strong>anon_88</strong> · 0 гласа<p>Пробвай от менюто Format &gt; Background.</p></div>',
+    author: 'Petya_K е дългогодишен модератор и автор на стотици проверени решения във форума, а отговорът ѝ е гласуван като полезен от общността. Вторият участник (anon_88) е нерегистриран и дава грешна насока.',
     version: 'Word 2016 и по-нови',
-    outcome: 'ok', result: 'Отбелязаният отговор работи: Design > Page Color. Във форума обаче има и грешен отговор (Format > Background е за друга програма). Тук помогна проверката на автора.',
+    outcome: 'ok', result: 'Потвърденият отговор във форума е точен: Design -> Page Color. Обърнете внимание колко важна е оценката на общността - непотвърденият коментар под него посочва меню от съвсем различна програма.',
     criteria: [true, true, true, false, true, true] },
-  { id: 'official', icon: 'fa-circle-question', url: 'support.microsoft.com/…/background-color', title: 'Добавяне, промяна или изтриване на цвета на фона в Word', snippet: 'Поддръжка на Microsoft · за Microsoft 365, 2024, 2021, 2019, 2016',
-    page: '<p class="tt-meta">Отнася се за: Word за Microsoft 365, Word 2024, 2021, 2019, 2016</p><ol><li>Отворете раздела <strong>Design</strong>.</li><li>Натиснете <strong>Page Color</strong>.</li><li>Изберете цвят от палитрата.</li></ol><p><i class="fas fa-image" aria-hidden="true"></i> снимка на менюто Page Color</p><p class="l31-muted">Беше ли полезна тази информация? Да / Не</p>',
-    author: 'Microsoft - производителят на Word. Страницата е обновявана и посочва за кои версии се отнася.',
+  { id: 'official', icon: 'fa-circle-question', url: 'support.microsoft.com/bg-bg/office/background-color', title: 'Добавяне, промяна или премахване на цвета на фона в Word', snippet: 'Официална документация на Microsoft · за Microsoft 365, 2024, 2021, 2019, 2016',
+    page: '<p class="tt-meta">Приложимо за: Word за Microsoft 365, Word 2024, Word 2021, Word 2019, Word 2016</p><ol><li>Отворете раздела <strong>Design (Дизайн)</strong>.</li><li>В групата <strong>Page Background</strong> изберете <strong>Page Color (Цвят на страницата)</strong>.</li><li>Изберете желания цвят от палитрата.</li></ol><p><i class="fas fa-image" aria-hidden="true"></i> Илюстрация на групата Page Background в раздела Design</p><p class="l31-muted">Беше ли полезна тази информация? [Да] [Не]</p>',
+    author: 'Microsoft Corporation - официалният разработчик на Microsoft Word. Документацията се поддържа актуална и изрично указва поддържаните версии.',
     version: 'Microsoft 365, 2024, 2021, 2019, 2016',
-    outcome: 'ok', result: 'Стъпките съвпадат с вашия Word: Design > Page Color. Източникът е производителят и посочва версиите.',
+    outcome: 'ok', result: 'Отличен избор! Указанията от официалния сайт на производителя отговарят напълно на вашата версия на Word (Design -> Page Color).',
     criteria: [true, true, true, true, true, true] }
 ];
 
@@ -66,8 +66,8 @@ export function render(comp) {
         </div>
       </div>
       <div class="tt-board">
-        <p class="hr-q-label">Доказателства</p>
-        <ul class="tt-evidence"><li class="l31-muted">Тук се събира това, което проверите.</li></ul>
+        <p class="hr-q-label">Събрани наблюдения при проверката</p>
+        <ul class="tt-evidence"><li class="l31-muted">Тук се записват фактите за всеки проверен източник.</li></ul>
       </div>
       <div class="l31-actions"><button type="button" class="pc-btn tt-reset">Нов опит</button></div>
       <div class="pil-feedback tt-feedback" aria-live="polite"></div>
@@ -95,38 +95,38 @@ export function init(comp) {
   }
 
   function paint() {
-    evEl.innerHTML = s.evidence.length ? s.evidence.map(x => `<li>${x.html}</li>`).join('') : '<li class="l31-muted">Тук се събира това, което проверите.</li>';
+    evEl.innerHTML = s.evidence.length ? s.evidence.map(x => `<li>${x.html}</li>`).join('') : '<li class="l31-muted">Тук се записват фактите за всеки проверен източник.</li>';
     root.querySelectorAll('.tt-result').forEach(b => {
       const r = SOURCES.find(x => x.id === b.dataset.id);
       b.classList.toggle('on', s.open === r.id);
       const t = s.tried[r.id];
       const st = b.querySelector('.tt-state');
-      st.textContent = t ? (r.outcome === 'ok' ? 'работи' : r.outcome === 'danger' ? 'опасно' : 'не работи') : s.checked.has(r.id) ? 'авторът е проверен' : '';
+      st.textContent = t ? (r.outcome === 'ok' ? 'подходящ' : r.outcome === 'danger' ? 'опасен' : 'остарял') : s.checked.has(r.id) ? 'проверен автор' : '';
       st.className = 'tt-state' + (t ? ' is-' + r.outcome : s.checked.has(r.id) ? ' is-checked' : '');
     });
-    if (!s.open) { page.innerHTML = '<div class="oo-empty"><i class="fas fa-user-secret" aria-hidden="true"></i><span>Отворете резултат от търсенето.</span></div>'; return; }
+    if (!s.open) { page.innerHTML = '<div class="oo-empty"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>Изберете резултат от списъка вляво, за да го прегледате и оцените.</span></div>'; return; }
     const r = SOURCES.find(x => x.id === s.open);
     const checked = s.checked.has(r.id);
     const tried = s.tried[r.id];
     page.innerHTML = `<div class="os-window-titlebar light"><i class="fas ${r.icon}" aria-hidden="true"></i><span>${esc(r.url)}</span></div>
       <div class="tt-body"><h4>${esc(r.title)}</h4>${r.page}</div>
-      ${checked ? `<div class="tt-lateral"><span class="tt-lateral-head"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Нов раздел: кой стои зад източника?</span><p>${esc(r.author)}</p><p class="l31-muted">Версия в източника: ${esc(r.version)}</p></div>` : ''}
+      ${checked ? `<div class="tt-lateral"><span class="tt-lateral-head"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Проверка на източника и автора:</span><p>${esc(r.author)}</p><p class="l31-muted">Версия, за която се отнася: ${esc(r.version)}</p></div>` : ''}
       ${tried ? `<ul class="tt-criteria">${CRITERIA.map((c, i) => `<li class="${r.criteria[i] ? 'is-yes' : 'is-no'}"><i class="fas ${r.criteria[i] ? 'fa-check' : 'fa-xmark'}" aria-hidden="true"></i><span>${esc(c)}</span></li>`).join('')}</ul>`
-        : `<div class="tt-use">${checked ? '' : '<button type="button" class="pc-btn tt-check"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Провери автора в нов раздел</button>'}<button type="button" class="pc-btn primary tt-follow" ${checked && s.version ? '' : 'disabled'}>Следвам този източник</button>${checked && s.version ? '' : `<span class="l31-muted tt-why">${!s.version ? 'Първо отбележете версията на своя Word.' : 'Първо проверете автора.'}</span>`}</div>`}`;
+        : `<div class="tt-use">${checked ? '' : '<button type="button" class="pc-btn tt-check"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Провери автора и версията</button>'}<button type="button" class="pc-btn primary tt-follow" ${checked && s.version ? '' : 'disabled'}>Изпробвай този източник</button>${checked && s.version ? '' : `<span class="l31-muted tt-why">${!s.version ? 'Първо посочете версията на вашия Word най-горе.' : 'Първо проверете информацията за автора и версията.'}</span>`}</div>`}`;
   }
 
   function follow() {
     const r = SOURCES.find(x => x.id === s.open);
     s.tried[r.id] = true;
     const ok = r.outcome === 'ok';
-    addEvidence('res-' + r.id, `<strong>${esc(r.title)}</strong>: ${ok ? '<span class="l31-ok">работи</span>' : r.outcome === 'danger' ? '<span class="l31-no">опасно</span>' : '<span class="l31-no">не работи</span>'}`);
+    addEvidence('res-' + r.id, `<strong>${esc(r.title)}</strong>: ${ok ? '<span class="l31-ok">работи коректно</span>' : r.outcome === 'danger' ? '<span class="l31-no">опасен файл</span>' : '<span class="l31-no">остаряла версия</span>'}`);
     const n = Object.keys(s.tried).length;
     const best = s.tried.official;
     fb.className = 'pil-feedback tt-feedback ' + (ok ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${ok ? 'Работи.' : r.outcome === 'danger' ? 'Спрете.' : 'Не работи.'}</strong> ${esc(r.result)}`
+    fb.innerHTML = `<strong>${ok ? 'Успешно изпълнение!' : r.outcome === 'danger' ? 'Внимание - риск за сигурността!' : 'Несъответствие във версията.'}</strong> ${esc(r.result)}`
       + (best && n === SOURCES.length
-        ? `<br><strong>Резултат ${SOURCES.length} от ${SOURCES.length}.</strong> Надеждният източник е за същата програма и версия, има ясен автор, точни стъпки, демонстрация, обратна връзка и актуална дата. Проверката на автора извън страницата и на версията във вашия Word решиха случая.`
-        : best ? ` Проверени източници: ${n} от ${SOURCES.length}. Проследете и останалите - по какво се различават?` : '');
+        ? `<br><strong>Резултат ${SOURCES.length} от ${SOURCES.length}.</strong> Проверихте всички пет източника! Надеждният самоучител има ясен автор, отнася се за вашата версия на софтуера, съдържа точни стъпки с илюстрации и е актуален.`
+        : best ? ` Проверени източници до момента: ${n} от ${SOURCES.length}. Разгледайте и останалите резултати, за да сравните техните белези.` : '');
     paint();
   }
 

@@ -85,8 +85,8 @@ export function init(comp) {
   function reset() {
     const pc = getPc();
     sourceEl.textContent = hasLearnerPc()
-      ? `Компютърът от точка 3 (${pc.mode === 'custom' ? 'Custom' : 'Typical'}). Премахнете VideoLite и всичко, което инсталацията добави.`
-      : 'Компютърът е инсталиран с Typical. Ако инсталирате VideoLite в точка 3, тук ще работите с вашия компютър.';
+      ? `Работите с компютъра от секция 3 (режим ${pc.mode === 'custom' ? 'Custom' : 'Typical'}). Деинсталирайте VideoLite и изчистете всички остатъчни елементи, които инсталацията е оставила.`
+      : 'Работите с компютър след стандартна инсталация (Typical). Ако инсталирате VideoLite в секция 3, тук ще почиствате вашата собствена конфигурация.';
     s = { objs: build(pc.parts), gone: new Set(), mistakes: [], tool: 'apps', dir: 'pf', broken: false, uninstalled: false };
     fb.className = 'pil-feedback cu-feedback'; fb.innerHTML = '';
     say('');
@@ -94,7 +94,7 @@ export function init(comp) {
   }
 
   const present = o => !s.gone.has(o.id);
-  function say(t, kind) { statusEl.textContent = t || 'Изберете място в Windows отляво.';statusEl.className = 'cu-status' + (kind ? ' is-' + kind : ''); }
+  function say(t, kind) { statusEl.textContent = t || 'Изберете системен инструмент от менюто вляво, за да проверите за остатъчни файлове и настройки.';statusEl.className = 'cu-status' + (kind ? ' is-' + kind : ''); }
 
   function list(items, emptyText) {
     if (!items.length) return `<p class="l31-muted cu-empty">${esc(emptyText)}</p>`;
@@ -136,28 +136,28 @@ export function init(comp) {
     fb.className = 'pil-feedback cu-feedback'; fb.innerHTML = '';
     if (o.locked) { say(o.locked, 'warn'); return; }
     if (o.uninstaller) {
-      if (s.broken) { say('Грешка: деинсталаторът не е намерен в C:\\Program Files\\VideoLite. Папката беше изтрита ръчно, затова VideoLite не може да се премахне правилно.', 'bad'); return; }
+      if (s.broken) { say('Грешка при деинсталиране: служебният деинсталатор липсва в C:\\Program Files\\VideoLite, тъй като изтрихте папката ръчно! Програмите винаги се премахват първо чрез Uninstall.', 'bad'); return; }
       s.gone.add(o.id);
       s.objs.filter(x => x.byUninstall).forEach(x => s.gone.add(x.id));
       s.uninstalled = true;
-      say('Деинсталаторът на VideoLite приключи: премахнати са програмата, папката в Program Files, прекият път и VideoLite Helper от Startup apps.', 'ok');
+      say('Деинсталаторът на VideoLite приключи успешно: премахнати са основната програма, папката в Program Files, прекият път на работния плот и процесът VideoLite Helper в Startup apps. Проверете дали не са останали следи на други места!', 'ok');
       paint();
       return;
     }
     if (o.programFolder && !s.uninstalled) {
       s.gone.add(o.id);
       s.broken = true;
-      say('Папката е изтрита, но VideoLite още е в Installed apps, а деинсталаторът беше в тази папка. Изтриването на папката не е деинсталиране.', 'bad');
+      say('Изтрихте папката от Program Files ръчно, но записът за VideoLite все още стои в Installed apps, а деинсталаторът беше в изтритата папка! Ръчното изтриване на папка не е правилно деинсталиране.', 'bad');
       paint();
       return;
     }
     s.gone.add(o.id);
     if (o.keep) {
       s.mistakes.push(o);
-      say(`${o.name} е премахнато, но не е свързано с VideoLite.`, 'warn');
-    } else if (o.id === 'searchbar') say('SearchBar е премахната. Тя беше отделна програма, затова не изчезна с VideoLite.', 'ok');
-    else if (o.id === 'homepage') say('Началната страница е върната на подразбиране. SearchPlus беше настройка на браузъра, а не програма.', 'ok');
-    else say(`${o.name}: ${o.tool === 'files' ? 'изтрито' : o.tool === 'startup' ? 'изключено' : 'премахнато'}.`, 'ok');
+      say(`Премахнахте „${o.name}“, но този елемент е част от нормалната работа на системата и няма връзка с VideoLite.`, 'warn');
+    } else if (o.id === 'searchbar') say('Премахнахте SearchBar от Installed apps. Тъй като е отделна партньорска програма, тя се деинсталира самостоятелно.', 'ok');
+    else if (o.id === 'homepage') say('Възстановихте началната страница на браузъра по подразбиране. SearchPlus беше променена настройка в браузъра, а не отделна програма.', 'ok');
+    else say(`${o.name}: успешно ${o.tool === 'files' ? 'изтрихте остатъчната папка с настройки' : o.tool === 'startup' ? 'изключихте записа от автоматично стартиране' : 'премахнахте планираната задача'}.`, 'ok');
     paint();
   }
 
@@ -177,18 +177,18 @@ export function init(comp) {
     const left = targets.filter(present);
     const done = targets.length - left.length;
     const lines = [];
-    if (s.broken) lines.push('<li class="l31-no">Папката на VideoLite беше изтрита ръчно преди деинсталирането. Програмата остана в Installed apps без деинсталатор. Започнете отначало с „Нов опит“.</li>');
+    if (s.broken) lines.push('<li class="l31-no">Папката на VideoLite беше изтрита ръчно преди стартиране на деинсталатора, което повреди нормалното премахване. Натиснете „Нов опит“ и първо използвайте Uninstall в Installed apps.</li>');
     const places = [...new Set(left.map(o => o.tool))];
     places.forEach(p => {
       const n = left.filter(o => o.tool === p).length;
-      lines.push(`<li class="l31-no">В ${esc(WHERE[p])} ${n === 1 ? 'остава още нещо' : 'остават още ' + n + ' неща'} от инсталацията.</li>`);
+      lines.push(`<li class="l31-no">В секция „${esc(WHERE[p])}“ ${n === 1 ? 'все още има 1 непремахнат елемент' : 'все още има ' + n + ' непремахнати елемента'} от инсталацията.</li>`);
     });
-    s.mistakes.forEach(o => lines.push(`<li class="l31-no">${esc(o.name)} е премахнато по грешка. Не е свързано с VideoLite.</li>`));
+    s.mistakes.forEach(o => lines.push(`<li class="l31-no">Елементът „${esc(o.name)}“ беше премахнат по погрешка - той е полезен за системата и не е свързан с VideoLite.</li>`));
     const ok = !left.length && !s.mistakes.length && !s.broken;
     fb.className = 'pil-feedback cu-feedback ' + (ok ? 'ok' : 'bad');
     fb.innerHTML = `<strong>Резултат ${done} от ${targets.length}.</strong> ${ok
-      ? esc(comp.success || 'Компютърът е чист. Деинсталаторът премахна само част - останалото намерихте в другите места на Windows.')
-      : 'Компютърът още не е като преди инсталацията.'}${lines.length ? `<ul>${lines.join('')}</ul>` : ''}`;
+      ? esc(comp.success || 'Отлична работа! Системата е напълно почистена. Стандартният деинсталатор премахна основните файлове, а вие открихте и изчистихте остатъчните настройки и добавки.')
+      : 'Почистването все още не е завършено коректно.'}${lines.length ? `<ul>${lines.join('')}</ul>` : ''}`;
   }
 
   onPc(() => { if (root.isConnected) reset(); });

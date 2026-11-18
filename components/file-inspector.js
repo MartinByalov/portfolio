@@ -11,7 +11,7 @@ function esc(s) {
   }[ch]));
 }
 
-const EMPTY = '<div class="os-window-titlebar light"><span>Properties</span></div><div class="fi-empty"><i class="fas fa-file-circle-question" aria-hidden="true"></i><span>Изберете файл от Downloads, за да отворите свойствата му.</span></div>';
+const EMPTY = '<div class="os-window-titlebar light"><span>Properties</span></div><div class="fi-empty"><i class="fas fa-file-circle-question" aria-hidden="true"></i><span>Изберете файл от папка Downloads вляво, за да разгледате неговите свойства (Properties).</span></div>';
 const TABS = [['general', 'General'], ['signature', 'Digital Signatures'], ['details', 'Details']];
 
 export function render(comp) {
@@ -88,7 +88,7 @@ export function init(comp) {
       <div class="fi-tabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" class="fi-tab${k === tab ? ' on' : ''}" aria-selected="${k === tab}" data-tab="${k}">${l}</button>`).join('')}</div>
       <div class="fi-rows">${rows.map(r => rowHtml(r, current)).join('') || '<p class="l31-muted">Няма данни.</p>'}</div>
       <div class="fi-foot">
-      <p class="l31-muted fi-hint">Кликнете ред, който доказва решението ви. Кликнете отново, за да го махнете.</p>
+      <p class="l31-muted fi-hint">При съмнителен файл щракнете върху реда в свойствата, който доказва защо файлът е опасен. Щракнете повторно, за да премахнете маркировката.</p>
       <div class="fi-verdicts">
         <button type="button" class="pc-chip fi-verdict" data-v="install" aria-pressed="${verdict[current] === 'install'}">Инсталирам</button>
         <button type="button" class="pc-chip fi-verdict" data-v="reject" aria-pressed="${verdict[current] === 'reject'}">Не инсталирам</button>
@@ -131,15 +131,15 @@ export function init(comp) {
       const wrongPins = f.verdict === 'reject' && v === 'reject' ? pinned.filter(r => !r.flag) : [];
       const goodPins = pinned.filter(r => r.flag);
       let ok = false, text;
-      if (!v) text = 'не е взето решение.';
+      if (!v) text = 'все още не сте избрали решение („Инсталирам“ или „Не инсталирам“).';
       else if (v !== f.verdict) text = f.verdict === 'install'
-        ? 'този файл е наред. Проверете отново подписа, източника и размера.'
-        : 'този файл не трябва да се инсталира. Разгледайте отново трите раздела и източника.';
+        ? 'този инсталатор е безопасен. Проверете отново официалния източник, цифровия подпис и размера му.'
+        : 'този файл крие риск и не бива да се стартира. Разгледайте внимателно източника, разширението и цифровия подпис в трите раздела.';
       else if (f.verdict === 'install') { ok = true; text = f.okWhy; }
-      else if (!goodPins.length) text = 'решението е вярно, но няма доказателство. Отбележете поне един ред.';
+      else if (!goodPins.length) text = 'правилно отказахте инсталацията, но не сте маркирали ред в свойствата, който доказва защо файлът е опасен.';
       else { ok = !wrongPins.length; text = goodPins.map(r => r.flag).join(' '); }
       if (ok && wrongPins.length) ok = false;
-      if (wrongPins.length) text += ' ' + wrongPins.map(r => `„${r.label}: ${r.value}“ е нормално и не доказва нищо.`).join(' ');
+      if (wrongPins.length) text += ' ' + wrongPins.map(r => `Свойството „${r.label}: ${r.value}“ е нормално и само по себе си не е признак за опасност.`).join(' ');
       if (ok) score++;
       items.push(`<li class="${ok ? 'l31-ok' : 'l31-no'}"><strong>${esc(f.name)}</strong> - ${esc(text)}</li>`);
     });

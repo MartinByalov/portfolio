@@ -17,44 +17,44 @@ function esc(s) {
 const KEY = 'it-8-3-2-help-log';
 
 export const ITEMS = [
-  { id: 'table', name: 'Таблица', what: 'графикът като таблица 3 × 4', natural: 'tip',
-    note: 'Подсказката на бутона Table (Insert > Table) казва какво прави той, без да напускате работата. Често това е най-бързият път.' },
-  { id: 'color', name: 'Цвят на фона', what: 'цвят на страницата', natural: 'search',
-    note: 'Search (Alt+Q) с точния термин „page color“ или „цвят на страницата“ намира командата Design > Page Color и я изпълнява.' },
-  { id: 'dropcap', name: 'Буквица', what: 'голяма първа буква в първия абзац', natural: 'video',
-    note: 'С описание („голяма първа буква“) търсенето трудно намира нещо. Видео или Show Training показват действието - и научавате термина: буквица, Drop Cap (Insert > Drop Cap).' },
-  { id: 'password', name: 'Парола', what: 'парола за отваряне на файла', natural: 'f1',
-    note: 'F1, докато сте във File > Info, отваря помощ за това място. Пътят е File > Info > Protect Document > Encrypt with Password, после запис.' }
+  { id: 'table', name: 'Таблица', what: 'оформяне на графика като таблица 3 × 4', natural: 'tip',
+    note: 'Изскачащата подсказка (ScreenTip) при задържане на курсора върху бутона Table (Insert -> Table) веднага показва неговата роля, без да прекъсвате работата си.' },
+  { id: 'color', name: 'Цвят на фона', what: 'задаване на фонов цвят на страницата', natural: 'search',
+    note: 'Полето Search (Alt + Q) намира командата директно по ключова дума („page color“ или „цвят на страницата“) от менюто Design -> Page Color.' },
+  { id: 'dropcap', name: 'Буквица', what: 'уголемена първа буква в началото на абзаца', natural: 'video',
+    note: 'Когато не знаете точния термин за даден ефект, видеоурок или вграденото обучение (Show Training) помагат да видите действието нагледно и да научите названието на командата - Drop Cap (Insert -> Drop Cap).' },
+  { id: 'password', name: 'Парола за защита', what: 'заключване на документа с парола при отваряне', natural: 'f1',
+    note: 'Клавишът F1 отваря панела за помощ в контекста на текущото меню. Защитата с парола се задава от File -> Info -> Protect Document -> Encrypt with Password.' }
 ];
 
 export const ROUTES = [
-  { id: 'tip', name: 'Подсказка на бутон', icon: 'fa-message' },
-  { id: 'search', name: 'Search (Alt+Q)', icon: 'fa-magnifying-glass' },
-  { id: 'f1', name: 'F1 / панел Help', icon: 'fa-circle-question' },
-  { id: 'training', name: 'Help > Show Training', icon: 'fa-graduation-cap' },
-  { id: 'site', name: 'Сайт за поддръжка', icon: 'fa-globe' },
-  { id: 'video', name: 'Видео', icon: 'fa-circle-play' },
+  { id: 'tip', name: 'Подсказка (ScreenTip)', icon: 'fa-message' },
+  { id: 'search', name: 'Поле Search (Alt + Q)', icon: 'fa-magnifying-glass' },
+  { id: 'f1', name: 'Панел Help (F1)', icon: 'fa-circle-question' },
+  { id: 'training', name: 'Вграден самоучител (Show Training)', icon: 'fa-graduation-cap' },
+  { id: 'site', name: 'Официален сайт за поддръжка', icon: 'fa-globe' },
+  { id: 'video', name: 'Видеоурок', icon: 'fa-circle-play' },
   { id: 'ai', name: 'AI асистент', icon: 'fa-robot' },
-  { id: 'peer', name: 'Съученик', icon: 'fa-user-group' },
-  { id: 'teacher', name: 'Учител', icon: 'fa-chalkboard-user' }
+  { id: 'peer', name: 'Помощ от съученик', icon: 'fa-user-group' },
+  { id: 'teacher', name: 'Въпрос към учителя', icon: 'fa-chalkboard-user' }
 ];
 
-const SELF = [['none', 'не опитах'], ['short', 'до 1 минута'], ['mid', '1-3 минути'], ['long', 'над 3 минути']];
+const SELF = [['none', 'не опитах сам'], ['short', 'до 1 минута'], ['mid', '1 - 3 минути'], ['long', 'над 3 минути']];
 
 // Example ladder with the reason for each rung (shown for comparison, not as the only right answer)
 const EXAMPLE = [
-  ['self', 'Опитвам сам 1-2 минути', 'Често решението е в менютата. Опитът показва и какво точно не знаете.'],
-  ['tip', 'Подсказка на бутон', 'Мигновена, в програмата, за вашата версия.'],
-  ['search', 'Search (Alt+Q)', 'Намира командата по дума и я изпълнява.'],
-  ['f1', 'F1 / панел Help', 'Справка точно за мястото, където сте.'],
-  ['training', 'Help > Show Training', 'Когато трябва да научите цяло действие, не само команда.'],
-  ['site', 'Сайт за поддръжка', 'Официално и актуално, с пълни стъпки и снимки.'],
-  ['video', 'Видео', 'Показва действието, но проверете автора и версията.'],
-  ['ai', 'AI асистент', 'Бърз, но може да е остарял или да греши уверено - сверете.'],
-  ['peer', 'Съученик', 'Пита се, след като сте опитали сами - така и двамата учите.'],
-  ['teacher', 'Учител', 'Последното стъпало, когато другите не са помогнали.']
+  ['self', 'Самостоятелен опит (1 - 2 минути)', 'Разглеждането на менютата често е достатъчно и ви помага да формулирате какво точно търсите.'],
+  ['tip', 'Подсказка (ScreenTip)', 'Показва се мигновено директно в програмата за текущата ви версия.'],
+  ['search', 'Поле Search (Alt + Q)', 'Открива и стартира желаната команда само по ключова дума.'],
+  ['f1', 'Панел Help (F1)', 'Дава официална контекстна справка за инструментите в програмата.'],
+  ['training', 'Вграден самоучител (Show Training)', 'Подходящ, когато усвоявате цяла последователност от стъпки.'],
+  ['site', 'Официален сайт за поддръжка', 'Съдържа проверена и актуална документация със снимки за различните версии.'],
+  ['video', 'Видеоурок', 'Показва нагледно действията, но изисква проверка на версията и автора.'],
+  ['ai', 'AI асистент', 'Дава бърз отговор, но може да цитира менюта от по-стара версия - винаги сверявайте.'],
+  ['peer', 'Помощ от съученик', 'Полезно е да се допитате, след като вече сте проверили вградената помощ.'],
+  ['teacher', 'Въпрос към учителя', 'Последната стъпка, когато самостоятелното търсене и документацията не са помогнали.']
 ];
-const LADDER_ALL = [['self', 'Опитвам сам']].concat(ROUTES.map(r => [r.id, r.name]));
+const LADDER_ALL = [['self', 'Самостоятелен опит']].concat(ROUTES.map(r => [r.id, r.name]));
 
 let state = load();
 const listeners = new Set();
@@ -94,10 +94,10 @@ export function init(comp) {
   // ----- log mode -----
   function noteFor(item, e) {
     const lines = [];
-    if (e.self === 'none' && e.routes.length) lines.push('Потърсихте помощ веднага. Кратък собствен опит често стига - и показва какво точно не знаете.');
-    if (e.self === 'long' && e.result === 'fail') lines.push('Над 3 минути сами без резултат - по-рано потърсете помощ.');
-    if (e.routes[0] === 'teacher' || e.routes[0] === 'peer') lines.push('Първо попитахте човек. Опитайте първо помощта в програмата - тя е за вашата версия.');
-    if (e.routes.includes('ai')) lines.push('AI асистентът отговаря уверено, но може да е за друга версия - проверете в програмата.');
+    if (e.self === 'none' && e.routes.length) lines.push('Потърсихте външна помощ веднага, без да разгледате менютата. Краткият самостоятелен опит (1 - 2 минути) често води директно до решението и ви помага да формулирате точната ключова дума.');
+    if (e.self === 'long' && e.result === 'fail') lines.push('Търсили сте над 3 минути без резултат - когато не откривате командата в менютата, използвайте вграденото търсене или помощната система по-рано.');
+    if (e.routes[0] === 'teacher' || e.routes[0] === 'peer') lines.push('Първо се обърнахте към човек. По-ефективно е първо да проверите вградените подсказки и търсачката в програмата, тъй като те са винаги достъпни и точни за вашата версия.');
+    if (e.routes.includes('ai')) lines.push('AI асистентът дава бързи насоки, но често описва менюта от по-стари версии - винаги сверявайте стъпките в самата програма.');
     lines.push(item.note);
     return lines;
   }
@@ -117,23 +117,23 @@ export function init(comp) {
         <header class="hr-item-head"><strong>${esc(it.name)}</strong><span class="l31-muted">${esc(it.what)}</span></header>
         <div class="hr-grid">
           <div class="hr-col">
-            <div class="hr-q"><p class="hr-q-label">Колко опитахте сами?</p>
+            <div class="hr-q"><p class="hr-q-label">1. Колко време опитвахте самостоятелно?</p>
               <div class="hr-self-grid">${SELF.map(([k, l]) => `<button type="button" class="pc-chip hr-self" data-v="${k}" aria-pressed="${e.self === k}">${l}</button>`).join('')}</div></div>
-            <div class="hr-q"><p class="hr-q-label">Резултат</p>
-              <div class="hr-self-grid"><button type="button" class="pc-chip hr-res" data-v="ok" aria-pressed="${e.result === 'ok'}">Стана</button><button type="button" class="pc-chip hr-res" data-v="fail" aria-pressed="${e.result === 'fail'}">Не стана</button></div></div>
+            <div class="hr-q"><p class="hr-q-label">3. Какъв беше резултатът?</p>
+              <div class="hr-self-grid"><button type="button" class="pc-chip hr-res" data-v="ok" aria-pressed="${e.result === 'ok'}">Успях</button><button type="button" class="pc-chip hr-res" data-v="fail" aria-pressed="${e.result === 'fail'}">Затрудних се</button></div></div>
           </div>
           <div class="hr-col">
-            <div class="hr-q"><p class="hr-q-label">Какво използвахте? Натискайте по реда, в който опитахте.</p>
+            <div class="hr-q"><p class="hr-q-label">2. Кои източници на помощ използвахте? (изберете ги в реда на използване)</p>
               <div class="hr-routes">${ROUTES.map(r => { const n = e.routes.indexOf(r.id); return `<button type="button" class="hr-route${n >= 0 ? ' on' : ''}" data-v="${r.id}" aria-pressed="${n >= 0}"><span class="hr-n">${n >= 0 ? n + 1 : ''}</span><i class="fas ${r.icon}" aria-hidden="true"></i><span>${esc(r.name)}</span></button>`; }).join('')}</div></div>
           </div>
         </div>
         ${ok ? `<ul class="hr-note">${noteFor(it, e).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-        <footer class="hr-item-foot"><span class="l31-muted">Записани: <strong>${done} от ${ITEMS.length}</strong></span>
-          <span class="hr-nav"><button type="button" class="pc-btn hr-prev" ${idx === 0 ? 'disabled' : ''}>‹ Назад</button><button type="button" class="pc-btn primary hr-next" ${idx === ITEMS.length - 1 ? 'disabled' : ''}>Напред ›</button></span></footer>
+        <footer class="hr-item-foot"><span class="l31-muted">Попълнени задачи: <strong>${done} от ${ITEMS.length}</strong></span>
+          <span class="hr-nav"><button type="button" class="pc-btn hr-prev" ${idx === 0 ? 'disabled' : ''}>‹ Предишна</button><button type="button" class="pc-btn primary hr-next" ${idx === ITEMS.length - 1 ? 'disabled' : ''}>Следваща ›</button></span></footer>
       </article>`;
     if (done === ITEMS.length) {
       fb.className = 'pil-feedback hr-feedback ok';
-      fb.innerHTML = '<strong>Дневникът е пълен.</strong> В точка 3 ще го превърнете в своя стълба на помощта.';
+      fb.innerHTML = '<strong>Всички четири задачи са отчетени в дневника!</strong> В секция 3 можете да използвате своя опит, за да подредите личната си стълба на помощта.';
     } else { fb.className = 'pil-feedback hr-feedback'; fb.innerHTML = ''; }
   }
 
@@ -153,23 +153,23 @@ export function init(comp) {
     const filled = ITEMS.filter(it => complete(state.log[it.id]));
     if (!state.ladder || !state.ladderTouched) state.ladder = initialLadder();
     const map = filled.length
-      ? `<table class="lesson-styled-table hr-map"><thead><tr><th>Липсващо</th><th>Опитах сам</th><th>Помогна</th></tr></thead><tbody>${ITEMS.map(it => {
+      ? `<table class="lesson-styled-table hr-map"><thead><tr><th>Задача в документа</th><th>Самостоятелен опит</th><th>Източник, който помогна</th></tr></thead><tbody>${ITEMS.map(it => {
           const e = state.log[it.id];
           const w = worked(e);
-          return `<tr><td>${esc(it.name)}</td><td>${e && e.self ? esc(SELF.find(x => x[0] === e.self)[1]) : '<span class="l31-muted">-</span>'}</td><td>${w ? esc(nameOf(w)) : (e && e.result === 'fail' ? '<span class="l31-no">не стана</span>' : '<span class="l31-muted">-</span>')}</td></tr>`;
+          return `<tr><td>${esc(it.name)}</td><td>${e && e.self ? esc(SELF.find(x => x[0] === e.self)[1]) : '<span class="l31-muted">-</span>'}</td><td>${w ? esc(nameOf(w)) : (e && e.result === 'fail' ? '<span class="l31-no">все още няма решение</span>' : '<span class="l31-muted">-</span>')}</td></tr>`;
         }).join('')}</tbody></table>`
-      : '<p class="l31-muted hr-empty">Дневникът от точка 1 още е празен. Подредете стълбата по свой опит.</p>';
+      : '<p class="l31-muted hr-empty">Все още не сте попълнили дневника от секция 1, но можете директно да подредите стъпалата според своя опит.</p>';
     const L = state.ladder;
     body.innerHTML = `${map}
       <div class="hr-ladders">
         <div class="hr-ladder-col">
-          <p class="hr-q-label">Моята стълба: какво опитвам първо, второ, трето</p>
-          <ol class="hr-ladder">${L.map((k, i) => `<li class="hr-rung${k === 'teacher' ? ' is-fixed' : ''}" data-k="${k}"><span class="hr-rung-n">${i + 1}</span><span class="hr-rung-name">${esc(nameOf(k))}</span>${k === 'teacher' ? '<span class="l31-muted hr-fixed">последно</span>' : `<span class="hr-move"><button type="button" class="hr-up" aria-label="По-нагоре: ${esc(nameOf(k))}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-chevron-up" aria-hidden="true"></i></button><button type="button" class="hr-down" aria-label="По-надолу: ${esc(nameOf(k))}" ${i >= L.length - 2 ? 'disabled' : ''}><i class="fas fa-chevron-down" aria-hidden="true"></i></button></span>`}</li>`).join('')}</ol>
-          <button type="button" class="pc-btn primary hr-compare">Сравни с примерната</button>
+          <p class="hr-q-label">Моята стълба на помощта (от първата до последната стъпка)</p>
+          <ol class="hr-ladder">${L.map((k, i) => `<li class="hr-rung${k === 'teacher' ? ' is-fixed' : ''}" data-k="${k}"><span class="hr-rung-n">${i + 1}</span><span class="hr-rung-name">${esc(nameOf(k))}</span>${k === 'teacher' ? '<span class="l31-muted hr-fixed">последна стъпка</span>' : `<span class="hr-move"><button type="button" class="hr-up" aria-label="Премести нагоре: ${esc(nameOf(k))}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-chevron-up" aria-hidden="true"></i></button><button type="button" class="hr-down" aria-label="Премести надолу: ${esc(nameOf(k))}" ${i >= L.length - 2 ? 'disabled' : ''}><i class="fas fa-chevron-down" aria-hidden="true"></i></button></span>`}</li>`).join('')}</ol>
+          <button type="button" class="pc-btn primary hr-compare">Сравни с препоръчителния ред</button>
         </div>
         <div class="hr-ladder-col hr-example${compare ? '' : ' is-pending'}">
-          <p class="hr-q-label">Примерна стълба</p>
-          ${compare ? `<ol class="hr-ladder">${EXAMPLE.map(([k, n, why], i) => `<li class="hr-rung is-example"><span class="hr-rung-n">${i + 1}</span><span class="hr-rung-name">${esc(n)}<small>${esc(why)}</small></span></li>`).join('')}</ol>` : '<div class="hr-example-empty"><i class="fas fa-stairs" aria-hidden="true"></i><span>Подредете своята стълба и сравнете.</span></div>'}
+          <p class="hr-q-label">Препоръчителна стратегия</p>
+          ${compare ? `<ol class="hr-ladder">${EXAMPLE.map(([k, n, why], i) => `<li class="hr-rung is-example"><span class="hr-rung-n">${i + 1}</span><span class="hr-rung-name">${esc(n)}<small>${esc(why)}</small></span></li>`).join('')}</ol>` : '<div class="hr-example-empty"><i class="fas fa-stairs" aria-hidden="true"></i><span>Подредете стъпалата вляво и натиснете бутона за сравнение.</span></div>'}
         </div>
       </div>`;
     if (compare) compareLadders();
@@ -179,13 +179,13 @@ export function init(comp) {
     const L = state.ladder;
     const pos = k => L.indexOf(k);
     const lines = [];
-    if (pos('self') > 1) lines.push('Собственият опит е нисък в стълбата ви. Кратък опит първо показва какво точно не знаете.');
-    if (pos('peer') >= 0 && pos('peer') < pos('tip')) lines.push('Съученикът е преди помощта в програмата. Помощта в програмата е за вашата версия и не прекъсва никого.');
-    if (pos('ai') >= 0 && pos('ai') < pos('site')) lines.push('AI асистентът е преди официалния сайт. Отговорът му е бърз, но може да е остарял - сверете го в програмата.');
-    if (pos('video') >= 0 && pos('video') < pos('search')) lines.push('Видеото е преди търсенето в програмата. За една команда търсенето е по-бързо; видеото е за цяло действие.');
+    if (pos('self') > 1) lines.push('Поставили сте самостоятелния опит твърде назад. Кратката проверка на менютата винаги е най-добрата първа стъпка.');
+    if (pos('peer') >= 0 && pos('peer') < pos('tip')) lines.push('Помощта от съученик е поставена преди вградените подсказки. Контекстната помощ в самата програма е по-бърза и не прекъсва работата на останалите.');
+    if (pos('ai') >= 0 && pos('ai') < pos('site')) lines.push('AI асистентът е поставен преди официалната документация. Имайте предвид, че чатботовете често смесват различни версии на интерфейса.');
+    if (pos('video') >= 0 && pos('video') < pos('search')) lines.push('Видеоурокът е поставен преди полето за търсене Search (Alt + Q). За откриване на отделна команда вградената търсачка пести много повече време от гледането на цяло видео.');
     const top3 = L.slice(0, 3).map(nameOf).join(', ');
     fb.className = 'pil-feedback hr-feedback ' + (lines.length ? 'bad' : 'ok');
-    fb.innerHTML = `<strong>Вашите първи три стъпала: ${esc(top3)}.</strong> ${lines.length ? '' : 'Стълбата ви върви от бързото и близкото към далечното - както примерната.'}${lines.length ? `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''} Примерната стълба не е единствено вярна: важното е първо да опитате сами, после помощта в програмата и чак накрая хората.`;
+    fb.innerHTML = `<strong>Вашите първи три стъпки са: ${esc(top3)}.</strong> ${lines.length ? '' : 'Отлична подредба! Логиката ви следва златното правило - от най-бързите вградени инструменти към външните източници.'}${lines.length ? `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''} Запомнете основния принцип: първо опитваме сами, след това проверяваме вградената помощ в програмата, после официалните онлайн ресурси и едва накрая търсим съдействие от съученик или учител.`;
   }
 
   let compared = false;

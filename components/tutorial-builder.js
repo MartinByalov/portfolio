@@ -53,9 +53,9 @@ export function render(comp) {
       <h3>${esc(comp.title || '')}</h3>
       ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
       <div class="tb-modes" role="tablist">
-        <button type="button" role="tab" class="tb-mode on" data-mode="build" aria-selected="true"><i class="fas fa-puzzle-piece" aria-hidden="true"></i> 1. Сглобете самоучителя</button>
-        <button type="button" role="tab" class="tb-mode" data-mode="debug" aria-selected="false"><i class="fas fa-bug" aria-hidden="true"></i> 2. Дебъг от съседа</button>
-        <button type="button" role="tab" class="tb-mode" data-mode="report" aria-selected="false"><i class="fas fa-clipboard-list" aria-hidden="true"></i> 3. Къде заседна</button>
+        <button type="button" role="tab" class="tb-mode on" data-mode="build" aria-selected="true"><i class="fas fa-puzzle-piece" aria-hidden="true"></i> 1. Съставяне на самоучителя</button>
+        <button type="button" role="tab" class="tb-mode" data-mode="debug" aria-selected="false"><i class="fas fa-user-check" aria-hidden="true"></i> 2. Тестване от съученик</button>
+        <button type="button" role="tab" class="tb-mode" data-mode="report" aria-selected="false"><i class="fas fa-clipboard-list" aria-hidden="true"></i> 3. Резултат и подобряване</button>
       </div>
       <div class="tb-stage"></div>
       <div class="pil-feedback tb-feedback" aria-live="polite"></div>
@@ -115,7 +115,7 @@ export function init(comp) {
             <span class="hr-move"><button type="button" class="hr-up tb-up" data-i="${i}" aria-label="По-нагоре" ${i === 0 ? 'disabled' : ''}><i class="fas fa-chevron-up" aria-hidden="true"></i></button><button type="button" class="hr-down tb-down" data-i="${i}" aria-label="По-надолу" ${i === s.steps.length - 1 ? 'disabled' : ''}><i class="fas fa-chevron-down" aria-hidden="true"></i></button><button type="button" class="tb-remove" data-i="${i}" aria-label="Премахни стъпката"><i class="fas fa-xmark" aria-hidden="true"></i></button></span></li>`).join('') || '<li class="l31-muted tb-empty">Натиснете стъпка отляво, за да я добавите.</li>'}</ol></div>
       </div>
     </div>
-    <div class="l31-actions"><button type="button" class="pc-btn primary tb-to-debug" ${ready() ? '' : 'disabled'}><i class="fas fa-bug" aria-hidden="true"></i> Готово - сменете мястото със съседа</button>${ready() ? '' : '<span class="l31-muted tb-why">Изберете цел, програма, проверка и поне една стъпка.</span>'}</div>`;
+    <div class="l31-actions"><button type="button" class="pc-btn primary tb-to-debug" ${ready() ? '' : 'disabled'}><i class="fas fa-user-check" aria-hidden="true"></i> Готово - предай за тест на съученик</button>${ready() ? '' : '<span class="l31-muted tb-why">Изберете цел, програма и версия, проверка и добавете поне една стъпка.</span>'}</div>`;
   }
 
   function slotHtml(slot) {
@@ -125,33 +125,33 @@ export function init(comp) {
   const ready = () => s.pick.goal && s.pick.program && s.pick.check && s.steps.length > 0;
 
   function paintDebug() {
-    if (!ready()) { stage.innerHTML = '<p class="l31-muted tb-note">Първо авторът сглобява самоучителя.</p>'; return; }
-    stage.innerHTML = `<div class="tb-swap"><i class="fas fa-right-left" aria-hidden="true"></i><div><strong>Сега на този компютър е съседът.</strong> Отворете нов документ в Word, напишете кратък абзац и изпълнете самоучителя точно както е написан. Не питайте автора. След всяка стъпка отбележете „Стана“ или „Заседнах“ и защо.</div></div>
+    if (!ready()) { stage.innerHTML = '<p class="l31-muted tb-note">Първо съставете самоучителя в стъпка 1.</p>'; return; }
+    stage.innerHTML = `<div class="tb-swap"><i class="fas fa-right-left" aria-hidden="true"></i><div><strong>Режим на тестване от съученик:</strong> Отворете нов документ в Word, напишете кратък абзац и изпълнете инструкциите по-долу буквално, без да питате автора. За всяка стъпка отбележете „Стана“ или „Заседнах“ (заедно с причината).</div></div>
       ${tutorialHtml(true)}
-      <div class="tb-final"><p class="hr-q-label">Накрая: резултатът като в „Проверка“ ли е?</p>
+      <div class="tb-final"><p class="hr-q-label">Крайна проверка: полученият резултат отговаря ли на описанието в полето „Проверка“?</p>
         <div class="pc-chips"><button type="button" class="pc-chip tb-final-btn" data-v="yes" aria-pressed="${s.final === 'yes'}">Да</button><button type="button" class="pc-chip tb-final-btn" data-v="no" aria-pressed="${s.final === 'no'}">Не</button></div></div>
-      <div class="l31-actions"><button type="button" class="pc-btn primary tb-to-report" ${allMarked() && s.final ? '' : 'disabled'}>Върнете компютъра на автора</button></div>`;
+      <div class="l31-actions"><button type="button" class="pc-btn primary tb-to-report" ${allMarked() && s.final ? '' : 'disabled'}>Покажи отчета на автора</button></div>`;
   }
 
   const allMarked = () => s.steps.every((_, i) => s.marks[i] && (s.marks[i].ok || s.marks[i].reason));
 
   function paintReport() {
-    if (!ready() || !allMarked() || !s.final) { stage.innerHTML = '<p class="l31-muted tb-note">Тук ще видите резултата, след като съседът изпълни самоучителя.</p>'; return; }
+    if (!ready() || !allMarked() || !s.final) { stage.innerHTML = '<p class="l31-muted tb-note">Тук ще се появи отчетът веднага след като вашият съученик тества инструкциите.</p>'; return; }
     const stuck = s.steps.map((sid, i) => ({ i, sid, m: s.marks[i] })).filter(x => !x.m.ok);
     const good = !stuck.length && s.final === 'yes';
     const hints = [];
-    if (s.pick.program !== 'p1') hints.push('Програмата не е посочена точно. Буквица има само в Word за компютър - ако съседът е в Word за уеб, няма да я намери.');
-    if (s.pick.picture === 'i0') hints.push('Без изображение е по-трудно да се намери бутонът.');
-    if (s.pick.goal === 'g2' || s.pick.check === 'c2') hints.push('Целта или проверката е обща - по нея не се разбира какъв е правилният резултат.');
+    if (s.pick.program !== 'p1') hints.push('Версията на програмата не е уточнена: командата за буквица (Drop Cap) е налична в настолната версия на Word, но липсва в Word за уеб.');
+    if (s.pick.picture === 'i0') hints.push('Добавянето на екранна снимка улеснява потребителя да открие точната икона в лентата.');
+    if (s.pick.goal === 'g2' || s.pick.check === 'c2') hints.push('Формулировката на целта или проверката е твърде обща - потребителят трябва да знае точно как изглежда крайният резултат.');
     stage.innerHTML = `${tutorialHtml(false)}
-      <ul class="tb-report">${stuck.length ? stuck.map(x => `<li class="l31-no">Стъпка ${x.i + 1} „${esc(stepText(x.sid))}“: ${esc((REASONS.find(r => r[0] === x.m.reason) || [, ''])[1])}</li>`).join('') : '<li class="l31-ok">Съседът мина всички стъпки.</li>'}
-      ${s.final === 'no' ? '<li class="l31-no">Резултатът не прилича на описания в „Проверка“.</li>' : ''}
+      <ul class="tb-report">${stuck.length ? stuck.map(x => `<li class="l31-no">Стъпка ${x.i + 1} („${esc(stepText(x.sid))}“): ${esc((REASONS.find(r => r[0] === x.m.reason) || [, ''])[1])}</li>`).join('') : '<li class="l31-ok">Всички стъпки бяха изпълнени успешно!</li>'}
+      ${s.final === 'no' ? '<li class="l31-no">Крайният резултат в документа не съвпада с очаквания вид в „Проверка“.</li>' : ''}
       ${hints.map(h => `<li class="l31-muted">${esc(h)}</li>`).join('')}</ul>
-      <div class="l31-actions"><button type="button" class="pc-btn tb-fix"><i class="fas fa-wrench" aria-hidden="true"></i> Поправете самоучителя</button></div>`;
+      <div class="l31-actions"><button type="button" class="pc-btn tb-fix"><i class="fas fa-wrench" aria-hidden="true"></i> Редактирай самоучителя</button></div>`;
     fb.className = 'pil-feedback tb-feedback ' + (good ? 'ok' : 'bad');
     fb.innerHTML = good
-      ? `<strong>Самоучителят работи${s.rounds > 1 ? ` от ${s.rounds}-ия опит` : ''}.</strong> Съседът го изпълни без да ви пита. Добрият самоучител има ясна цел, посочена програма и версия, стъпки в правилния ред, изображение и проверка. Сега направете буквица и таблица в нов документ, без да гледате самоучителя.`
-      : '<strong>Самоучителят засече.</strong> Поправете стъпките, на които съседът заседна, и го дайте пак.';
+      ? `<strong>Самоучителят е ясен, точен и пълен${s.rounds > 1 ? ` (успешно тестван при опит №${s.rounds})` : ''}!</strong> Вашият съученик успя да приложи буквица самостоятелно по вашите инструкции.`
+      : '<strong>Открити са неточности в инструкциите.</strong> Прегледайте на кои стъпки се е затруднил вашият съученик, коригирайте реда или липсващите действия и тествайте отново.';
   }
 
   function paint() {

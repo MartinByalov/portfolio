@@ -104,6 +104,8 @@ import * as PredictMeasure from '../components/predict-measure.js';
 import * as CompressionLab from '../components/compression-lab.js';
 import * as ArchiveBrief from '../components/archive-brief.js';
 import * as CopyPlaces from '../components/copy-places.js';
+import * as WorkBoard from '../components/work-board.js';
+import * as FaultFinder from '../components/fault-finder.js';
 
 
 const registry = {
@@ -246,6 +248,9 @@ const registry = {
   'compression-lab': CompressionLab,
   'archive-brief': ArchiveBrief,
   'copy-places': CopyPlaces,
+  // IT 8 - Урок 3.4
+  'work-board': WorkBoard,
+  'fault-finder': FaultFinder,
 };
 
 

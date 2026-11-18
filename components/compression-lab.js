@@ -17,18 +17,18 @@ const REGIONS = [
 const LW = 60, LH = 40, ZOOM = 4;
 
 const TEXT_LEVELS = [
-  { t: 'Среща в 14:30 пред музея. Вземете лична карта и 20 евро.', note: 'Оригиналът.' },
-  { t: 'Срща в 14:30 прд мзея. Вземте лчна крта и 20 евро.', note: 'Още се чете.' },
-  { t: 'Срщ в 14:30 прд мз. Вздт лчн крт и 20 вр.', note: 'Смисълът се налага да се гадае.' },
-  { t: 'Срщ в прд мз Вздт лчн крт и вр', note: 'Цифрите са махнати.' },
-  { t: 'Ср в п м В л к и в', note: 'Почти нищо не се разбира.' }
+  { t: 'Среща в 14:30 пред музея. Вземете лична карта и 20 евро.', note: 'Пълен оригинал - всички знаци са запазени точно.' },
+  { t: 'Срща в 14:30 прд мзея. Вземте лчна крта и 20 евро.', note: 'Липсват отделни гласни букви, но съобщението все още се разчита.' },
+  { t: 'Срщ в 14:30 прд мз. Вздт лчн крт и 20 вр.', note: 'Значителна загуба на символи - смисълът може само да се гадае.' },
+  { t: 'Срщ в прд мз Вздт лчн крт и вр', note: 'Критична загуба - часът и сумата са изтрити напълно!' },
+  { t: 'Ср в п м В л к и в', note: 'Информацията е унищожена и не може да бъде възстановена.' }
 ];
 
 const CASES = [
-  { id: 'photo', title: 'Снимка за училищния сайт', answer: 'lossy', yes: 'Малките разлики не личат, а файлът е по-малък.', no: 'Излишно голям файл: разликите на сайта не личат.' },
-  { id: 'scan', title: 'Скан на разписка със ситни цифри', answer: 'lossless', yes: 'Ситните цифри не бива да се размазват.', no: 'Ситните цифри се размазват.' },
-  { id: 'docs', title: 'Архив на документи (Word, Excel)', answer: 'lossless', yes: 'Документът трябва да е точен до последния знак.', no: 'Една загубена буква или цифра е недопустима.' },
-  { id: 'program', title: 'Архив с програма (.exe)', answer: 'lossless', yes: 'Една променена стойност чупи програмата.', no: 'Една променена стойност чупи програмата.' }
+  { id: 'photo', title: 'Фотография за публикуване в училищния уебсайт', answer: 'lossy', yes: 'Правилно! При снимки в уеб минималната загуба на цветови нюанси е незабележима за окото, а малкият размер ускорява зареждането на страницата.', no: 'При уеб фотографии не е необходим голям файл без загуба - компресията със загуба (JPEG) намалява обема многократно без видима разлика.' },
+  { id: 'scan', title: 'Сканиран документ със ситни числа и таблици', answer: 'lossless', yes: 'Правилно! Ситните цифри и острите контури на буквите трябва да останат напълно ясни, без артефакти и размазване.', no: 'Компресията със загуба размазва острите граници на текста и прави ситните цифри трудни за разчитане.' },
+  { id: 'docs', title: 'Архивиране на текстови документи и таблици (Word, Excel)', answer: 'lossless', yes: 'Правилно! При документи и таблици не може да се губи нито един символ, цифра или формула.', no: 'Недопустимо! Дори един променен или изгубен знак би повредил съдържанието или структурата на документа.' },
+  { id: 'program', title: 'Архивиране на инсталационен файл на програма (.exe)', answer: 'lossless', yes: 'Правилно! Изпълнимият програмен код изисква 100 % точно възстановяване на всеки бит.', no: 'Недопустимо! Промяната дори на един байт в машинния код ще направи програмата неизползваема.' }
 ];
 
 function rng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -99,20 +99,20 @@ export function render(comp) {
         </div>
       </div>
       <div class="cl-pane" data-pane="txt" hidden>
-        <div class="cl-ctl"><label class="hr-q-label" for="${esc(id)}-t">Колко се маха: ниво <strong class="cl-tv">0</strong> от ${TEXT_LEVELS.length - 1}</label>
+        <div class="cl-ctl"><label class="hr-q-label" for="${esc(id)}-t">Степен на премахване на знаци: ниво <strong class="cl-tv">0</strong> от ${TEXT_LEVELS.length - 1}</label>
           <input type="range" id="${esc(id)}-t" class="cl-t" min="0" max="${TEXT_LEVELS.length - 1}" step="1" value="0"></div>
         <div class="cl-text-grid">
           <div class="cl-text-box"><span class="cl-text-tag">Оригинал</span><p class="cl-text-orig"></p></div>
-          <div class="cl-text-box is-res"><span class="cl-text-tag">След компресия</span><p class="cl-text-res"></p><p class="l31-muted cl-text-note"></p></div>
+          <div class="cl-text-box is-res"><span class="cl-text-tag">При загуба на данни</span><p class="cl-text-res"></p><p class="l31-muted cl-text-note"></p></div>
         </div>
         <ul class="cl-text-check"></ul>
       </div>
       <div class="cl-cases">
-        <p class="hr-q-label">Каква компресия за всеки случай?</p>
+        <p class="hr-q-label">Изберете подходящия вид компресия за всяка ситуация:</p>
         <div class="cl-case-list">${CASES.map(c => `
           <div class="cl-case" data-case="${c.id}">
             <span class="cl-case-title">${esc(c.title)}</span>
-            <span class="cl-seg" role="group" aria-label="Вид компресия"><button type="button" class="cl-pick" data-v="lossless" aria-pressed="false">Без загуба</button><button type="button" class="cl-pick" data-v="lossy" aria-pressed="false">Със загуба</button></span>
+            <span class="cl-seg" role="group" aria-label="Вид компресия"><button type="button" class="cl-pick" data-v="lossless" aria-pressed="false">Без загуба (Lossless)</button><button type="button" class="cl-pick" data-v="lossy" aria-pressed="false">Със загуба (Lossy)</button></span>
             <span class="cl-case-fb"></span>
           </div>`).join('')}</div>
         <p class="cl-score l31-muted"></p>
@@ -145,7 +145,7 @@ export function init(comp) {
   function stats(blob, imgData) {
     const raw = W * H * 3;
     $('.cl-size').textContent = fmtKB(blob.size);
-    $('.cl-ratio').textContent = blob.size < raw ? `${(raw / blob.size).toFixed(1)} пъти по-малко от несвитата (${fmtKB(raw)})` : 'не е по-малък от несвитата';
+    $('.cl-ratio').textContent = blob.size < raw ? `${(raw / blob.size).toFixed(1)} пъти по-малък обем от некомпресираното изображение (${fmtKB(raw)})` : 'без намаляване спрямо суровия обем';
     if (!imgData || !origData) { $('.cl-diff').textContent = '-'; $('.cl-diffp').textContent = ''; $('.cl-max').textContent = '-'; return; }
     let diff = 0, max = 0;
     const a = origData.data, b = imgData.data;
@@ -210,7 +210,7 @@ export function init(comp) {
       if (p) { done++; const good = p === c.answer; if (good) ok++; fbEl.className = 'cl-case-fb ' + (good ? 'l31-ok' : 'l31-no'); fbEl.textContent = good ? c.yes : c.no; el.classList.toggle('is-right', good); el.classList.toggle('is-wrong', !good); }
       else { fbEl.textContent = ''; el.classList.remove('is-right', 'is-wrong'); }
     });
-    $('.cl-score').innerHTML = done === CASES.length ? `<strong>Резултат ${ok} от ${CASES.length}.</strong> Със загуба - когато разликите не личат. Без загуба - когато трябва да е точно.` : '';
+    $('.cl-score').innerHTML = done === CASES.length ? `<strong>Резултат ${ok} от ${CASES.length}.</strong> Компресия със загуба (Lossy) избираме за мултимедия, когато малката промяна в детайлите е незабележима. Компресия без загуба (Lossless) е задължителна за документи, таблици и програми.` : '';
   }
 
   function paintFmt() {

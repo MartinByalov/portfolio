@@ -14,7 +14,7 @@ function esc(s) {
 
 const APP = 'VideoLite 4.2';
 const DEFAULTS = () => ({ program: true, shortcut: true, helper: true, updater: true, toolbar: true, homepage: true });
-const KIND_LABEL = { program: 'програмата', optional: 'по избор', useful: 'полезно', unrelated: 'не е свързано с VideoLite' };
+const KIND_LABEL = { program: 'основна програма', optional: 'по избор', useful: 'полезен инструмент', unrelated: 'външна рекламна добавка' };
 
 export function render(comp) {
   const id = comp.id || 'setup-wizard';
@@ -74,27 +74,27 @@ export function init(comp) {
   }
 
   const PAGES = {
-    welcome: () => `<h4>Welcome to ${APP} Setup</h4><p>Програмата ще бъде инсталирана на компютъра. Затворете другите програми, преди да продължите.</p><p class="l31-muted">Инсталационен файл: VideoLite-4.2-setup.exe</p>`,
+    welcome: () => `<h4>Welcome to ${APP} Setup</h4><p>Този съветник ще инсталира ${APP} на вашия компютър. Препоръчително е да затворите останалите отворени приложения, преди да продължите.</p><p class="l31-muted">Инсталационен файл: VideoLite-4.2-setup.exe</p>`,
     license: () => `<h4>License Agreement</h4>
-      <div class="sw-eula" tabindex="0">VideoLite е безплатна програма за лична и учебна употреба (Freeware). Не може да се продава и разпространява с промени. Програмата може да изпраща анонимна статистика за използването ѝ. Партньорски програми се предлагат по време на инсталацията и могат да бъдат отказани.</div>
-      <label class="sw-check"><input type="checkbox" class="sw-accept" ${s.accepted ? 'checked' : ''}><span>I accept the agreement</span></label>`,
+      <div class="sw-eula" tabindex="0">VideoLite е безплатна програма за лична и учебна употреба (Freeware). Програмата не може да се продава или да се разпространява в променен вид. Приложението може да изпраща анонимна статистика за използването си. По време на инсталацията могат да се предлагат допълнителни програми от партньори, които потребителят има право да откаже.</div>
+      <label class="sw-check"><input type="checkbox" class="sw-accept" ${s.accepted ? 'checked' : ''}><span>I accept the agreement (Приемам условията на лицензионното споразумение)</span></label>`,
     type: () => `<h4>Choose Setup Type</h4>
-      <label class="sw-radio"><input type="radio" name="${esc(comp.id)}-mode" value="typical" ${s.mode === 'typical' ? 'checked' : ''}><span><strong>Typical (Recommended)</strong><small>Инсталира се с препоръчаните настройки.</small></span></label>
-      <label class="sw-radio"><input type="radio" name="${esc(comp.id)}-mode" value="custom" ${s.mode === 'custom' ? 'checked' : ''}><span><strong>Custom</strong><small>Изберете компонентите и папката.</small></span></label>`,
+      <label class="sw-radio"><input type="radio" name="${esc(comp.id)}-mode" value="typical" ${s.mode === 'typical' ? 'checked' : ''}><span><strong>Typical (Recommended)</strong><small>Инсталира програмата с настройките по подразбиране, без да показва допълнителните стъпки.</small></span></label>
+      <label class="sw-radio"><input type="radio" name="${esc(comp.id)}-mode" value="custom" ${s.mode === 'custom' ? 'checked' : ''}><span><strong>Custom (Потребителска инсталация)</strong><small>Позволява сами да изберете папката, допълнителните компоненти и да прегледате предложенията.</small></span></label>`,
     components: () => `<h4>Select Components</h4>
       <p class="sw-path">Destination folder: <code>C:\\Program Files\\VideoLite</code></p>
-      ${check('program', 'VideoLite', 'Задължително', true)}
-      ${check('shortcut', 'Desktop shortcut', 'Пряк път на работния плот')}
-      ${check('helper', 'Start VideoLite Helper with Windows', 'По-бързо отваряне на програмата')}
-      ${check('updater', 'Check for updates automatically', 'Записва задача в Task Scheduler')}`,
-    offer: () => `<h4>Recommended Offer</h4>
-      <div class="sw-offer"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><div><strong>SearchBar</strong><p>Търсете по-бързо направо от браузъра.</p></div></div>
-      ${check('toolbar', 'Install SearchBar', 'Отделна програма от партньор')}
-      ${check('homepage', 'Make SearchPlus my home page', 'Променя началната страница на браузъра')}`,
-    installing: () => `<h4>Installing</h4><div class="sw-bar"><span class="sw-bar-fill"></span></div><ul class="sw-log"></ul>`,
-    finish: () => `<h4>Completing ${APP} Setup</h4><p>Инсталацията завърши.</p>
-      <label class="sw-check"><input type="checkbox" class="sw-launch" ${s.launch ? 'checked' : ''}><span>Launch VideoLite</span></label>`,
-    cancelled: () => `<h4>Setup was cancelled</h4><p>Нищо не е инсталирано.</p>`
+      ${check('program', 'VideoLite (Основни файлове на програмата)', 'Задължителен компонент', true)}
+      ${check('shortcut', 'Desktop shortcut', 'Създава пряк път на работния плот')}
+      ${check('helper', 'Start VideoLite Helper with Windows', 'Стартира фонов процес заедно с Windows')}
+      ${check('updater', 'Check for updates automatically', 'Добавя задача за проверка на обновявания в Task Scheduler')}`,
+    offer: () => `<h4>Recommended Partner Offer</h4>
+      <div class="sw-offer"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><div><strong>SearchBar &amp; SearchPlus</strong><p>Партньорско предложение за лента за търсене и нова начална страница в браузъра.</p></div></div>
+      ${check('toolbar', 'Install SearchBar', 'Инсталира отделна рекламна програма от външен партньор')}
+      ${check('homepage', 'Make SearchPlus my home page', 'Променя началната страница и търсачката в браузъра')}`,
+    installing: () => `<h4>Installing...</h4><div class="sw-bar"><span class="sw-bar-fill"></span></div><ul class="sw-log"></ul>`,
+    finish: () => `<h4>Completing ${APP} Setup</h4><p>Инсталацията на ${APP} завърши успешно.</p>
+      <label class="sw-check"><input type="checkbox" class="sw-launch" ${s.launch ? 'checked' : ''}><span>Launch VideoLite (Стартирай програмата сега)</span></label>`,
+    cancelled: () => `<h4>Setup was cancelled</h4><p>Инсталацията беше прекъсната. На компютъра не са записани нови файлове.</p>`
   };
 
   function logLines() {
@@ -147,18 +147,18 @@ export function init(comp) {
     }).join('');
     const unrelated = Object.keys(parts).filter(k => PARTS[k].kind === 'unrelated' && parts[k]).length;
     let note;
-    if (hiddenExtras.length) note = `При Typical не видяхте нито една страница с компоненти, но инсталаторът прие ${hiddenExtras.length === 2 ? 'и двете предложения' : 'предложението'} на партньора. Опитайте Custom.`;
-    else if (unrelated) note = 'Видяхте предложението на партньора, но го приехте. SearchBar и SearchPlus не са нужни за VideoLite.';
-    else note = 'На компютъра е само това, което сте избрали. Това е смисълът на Custom: виждате и решавате.';
+    if (hiddenExtras.length) note = `При режим Typical (стандартна инсталация) прозорците за избор бяха скрити и инсталаторът автоматично записа ${hiddenExtras.length === 2 ? 'и двете партньорски добавки (SearchBar и промяната на началната страница)' : 'партньорското предложение'}. Натиснете „Инсталирай отново“ и изберете Custom, за да контролирате всяка стъпка.`;
+    else if (unrelated) note = 'Избрахте режим Custom, но оставихте отметнати партньорските предложения. SearchBar и SearchPlus не са необходими за работата на VideoLite и само натоварват системата.';
+    else note = 'Отличен избор! Чрез режим Custom премахнахте излишните партньорски добавки и на компютъра се инсталираха само компонентите, които реално желаете.';
     result.hidden = false;
-    result.innerHTML = `<p class="pc-q">Какво се записа на компютъра</p><ul class="sw-changes">${rows}</ul>
+    result.innerHTML = `<p class="pc-q">Какви промени бяха записани в системата:</p><ul class="sw-changes">${rows}</ul>
       <div class="pil-feedback ${unrelated ? 'bad' : 'ok'}">${esc(note)}</div>
-      <p class="l31-muted">Със същия компютър работите в точки 4 и 5.</p>
+      <p class="l31-muted">Състоянието на този компютър се запазва и с него ще продължите в следващите две секции.</p>
       <div class="l31-actions"><button type="button" class="pc-btn sw-again">Инсталирай отново</button></div>`;
     s.step = 'welcome';
     s.accepted = false;
     paint();
-    page.innerHTML = `<h4>${APP} е инсталирана</h4><p>Вижте отдолу какво се промени. Можете да инсталирате отново с друг избор.</p>`;
+    page.innerHTML = `<h4>Инсталацията на ${APP} приключи</h4><p>Разгледайте списъка по-долу, за да видите кои файлове, процеси и настройки бяха добавени в системата. При желание можете да стартирате инсталатора отново с различен избор.</p>`;
     back.hidden = true; next.hidden = true; cancel.hidden = true;
     root.querySelector('.sw-progress-steps').innerHTML = '';
   }

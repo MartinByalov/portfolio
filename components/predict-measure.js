@@ -8,13 +8,13 @@ import { GROUPS, groupFiles, sum, TOTAL, fmtMB, fmtKB, esc } from './archive-dat
 
 const fmt = b => (b < 1000000 ? fmtKB(b) : fmtMB(b));
 
-const TAG = { txt: 'повторения', bmp: 'пиксели', docx: 'вече ZIP', jpg: 'вече JPEG', store: 'без компресия' };
+const TAG = { txt: 'много повторения в текста', bmp: 'некомпресирани пиксели', docx: 'вече е ZIP контейнер', jpg: 'вече е компресиран (JPEG)', store: 'метод без компресия' };
 const CLOSE = 15; // percentage points
 
 const ROWS = GROUPS.map(g => {
   const fs = groupFiles(g);
   return { id: g.id, label: g.label, sub: `${fs.length === 1 ? fs[0].name : fs.length + ' файла'} · ${fmt(sum(fs, 'size'))}`, size: sum(fs, 'size'), packed: sum(fs, 'z6') };
-}).concat([{ id: 'store', label: 'Архив със Store', sub: `шестте файла · ${fmtMB(TOTAL)}`, size: TOTAL, packed: Math.round(TOTAL * 1.002) }]);
+}).concat([{ id: 'store', label: 'Архив с метод Store', sub: `всички 6 файла · ${fmtMB(TOTAL)}`, size: TOTAL, packed: Math.round(TOTAL * 1.002) }]);
 
 const pctOf = r => Math.min(100, Math.round(100 * r.packed / r.size));
 
@@ -28,15 +28,15 @@ export function render(comp) {
         <div class="pm-item" data-g="${r.id}">
           <div class="pm-head"><strong>${esc(r.label)}</strong><small>${esc(r.sub)}</small></div>
           <div class="pm-slider">
-            <input type="range" class="pm-range" min="0" max="100" step="1" value="100" aria-label="Колко ще е Packed за ${esc(r.label)}, като процент от Size">
+            <input type="range" class="pm-range" min="0" max="100" step="1" value="100" aria-label="Прогноза за размера Packed на ${esc(r.label)} като процент от началния размер Size">
             <span class="pm-truth" hidden></span>
           </div>
           <div class="pm-out"><span class="pm-guess">100 %</span><span class="pm-real" hidden></span></div>
         </div>`).join('')}
       </div>
-      <div class="pm-scale" aria-hidden="true"><span>свива се напълно</span><span>не се свива</span></div>
+      <div class="pm-scale" aria-hidden="true"><span>0 % (максимално свиване)</span><span>100 % (без промяна в размера)</span></div>
       <div class="l31-actions">
-        <button type="button" class="pc-btn primary pm-show" disabled>Покажи измереното</button>
+        <button type="button" class="pc-btn primary pm-show" disabled>Провери реалните размери</button>
         <button type="button" class="pc-btn pm-reset">Нов опит</button>
       </div>
       <div class="pil-feedback pm-feedback" aria-live="polite"></div>
@@ -81,7 +81,7 @@ export function init(comp) {
     });
     show.disabled = true;
     fb.className = 'pil-feedback pm-feedback ' + (hit >= 4 ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>Попаднахте в ${hit} от ${ROWS.length}.</strong> Сверете с колоната Packed във вашия WinRAR. Архивирането събира файловете в един, а компресията ги свива - колкото позволяват данните.`;
+    fb.innerHTML = `<strong>Резултат ${hit} от ${ROWS.length} точни прогнози.</strong> Сравнете стойностите с колоната Packed във вашия архиватор. Забележете ключовия извод: архивирането обединява файловете в един общ контейнер, а степента на компресиране зависи изцяло от това дали данните вече са компресирани.`;
   }
 
   function reset() {

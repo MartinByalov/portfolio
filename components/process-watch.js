@@ -58,8 +58,8 @@ export function render(comp) {
       </div>
       <div class="l31-actions"><button type="button" class="pc-btn pw-reset">Нов опит</button></div>
       <div class="pw-notebook">
-        <p class="pc-q">Бележник</p>
-        <ol class="pw-notes"><li class="l31-muted pw-notes-empty">Тук ще се появяват наблюденията ви.</li></ol>
+        <p class="pc-q">Дневник на наблюденията</p>
+        <ol class="pw-notes"><li class="l31-muted pw-notes-empty">Тук автоматично ще се записват изводите от вашите действия в Диспечера на задачите.</li></ol>
       </div>
     </section>`;
 }
@@ -79,10 +79,10 @@ export function init(comp) {
     // A clean Custom install leaves nothing to find; then the classmate's Typical computer is used.
     const clean = !pc.parts.helper && !pc.parts.toolbar;
     sourceEl.textContent = !hasLearnerPc()
-      ? 'Компютърът е инсталиран с Typical. Ако инсталирате VideoLite в точка 3, тук ще видите вашия компютър.'
+      ? 'Наблюдавате компютър след стандартна инсталация (Typical). Ако първо преминете през инсталатора в секция 3, тук ще видите вашето собствено състояние.'
       : clean
-        ? 'Вашата Custom инсталация не добави нищо, което да натоварва компютъра. Ето компютъра на съученик, който избра Typical.'
-        : `Това е компютърът, който инсталирахте в точка 3 (${pc.mode === 'custom' ? 'Custom' : 'Typical'}).`;
+        ? 'При вашата потребителска инсталация (Custom) отказахте излишните фонови процеси, затова системата ви работи чисто! За целите на упражнението тук зареждаме компютър, на който е избрана стандартна инсталация (Typical).'
+        : `Наблюдавате компютъра, който конфигурирахте в секция 3 (режим ${pc.mode === 'custom' ? 'Custom' : 'Typical'}).`;
     return clean ? { program: true, helper: true, toolbar: true } : pc.parts;
   }
 
@@ -99,7 +99,7 @@ export function init(comp) {
       notes: [],
       pending: []
     };
-    status.textContent = 'Компютърът е бавен от инсталацията насам.';
+    status.textContent = 'Системата реагира забавено след последната инсталация. Проверете кои процеси натоварват процесора (CPU) и диска (Disk).';
     status.className = 'pw-status';
     paint();
   }
@@ -204,7 +204,7 @@ export function init(comp) {
       action.textContent = on === false ? 'Enable' : 'Disable';
       action.disabled = on === null;
     }
-    if (s.notes.length === 0) notesEl.innerHTML = '<li class="l31-muted">Тук ще се появяват наблюденията ви.</li>';
+    if (s.notes.length === 0) notesEl.innerHTML = '<li class="l31-muted">Тук автоматично ще се записват изводите от вашите действия в Диспечера на задачите.</li>';
     if (focusId) {
       const el = wrap.querySelector(`[data-id="${focusId}"], [data-sort="${focusId}"]`);
       if (el) el.focus();
@@ -218,22 +218,22 @@ export function init(comp) {
 
   function endTask(id) {
     const p = ALL.find(x => x.id === id);
-    if (p.protected) { say(`Access denied. ${p.name} е процес на Windows и не може да бъде прекратен.`, 'warn'); note('protected', 'Процесите на Windows са защитени. Не ги прекратявайте.'); return; }
+    if (p.protected) { say(`Отказан достъп (Access denied): ${p.name} е защитен системен процес на Windows и не може да бъде спрян.`, 'warn'); note('protected', 'Системните процеси на Windows отговарят за защитата и работата на ядрото - те не трябва да се прекратяват.'); return; }
     s.running.delete(id);
     s.selected = null;
     if (id === 'explorer') {
-      say('Лентата на задачите изчезна за момент. Windows Explorer се стартира отново.', 'warn');
+      say('Лентата на задачите и работният плот изчезнаха за секунда, след което Windows Explorer се стартира автоматично.', 'warn');
       s.pending.push({ id, at: 2 });
-      note('explorer', 'Windows Explorer е лентата на задачите и прозорците на папките. Не е причина за бавната работа.');
+      note('explorer', 'Windows Explorer управлява графичната обвивка (лентата на задачите и папките). Той не е причината за забавянето.');
     } else if (p.group === 'app') {
-      say(`${p.name} е затворена. Незапазената работа в нея е загубена.`, 'warn');
-      note('app-' + id, `Затворихте ${p.name}. Програмата се затваря веднага, без да пита за незапазената работа.`);
-      if (id === 'videolite' && s.running.has('helper')) note('helper-alone', 'VideoLite е затворена, а VideoLite Helper продължава да работи. Той е отделен процес.');
+      say(`Приложението ${p.name} беше принудително затворено. Всички незапазени промени в него са загубени.`, 'warn');
+      note('app-' + id, `Прекратихте ${p.name} чрез End task. Принудителното спиране се използва само при блокирала програма, тъй като не запазва отворените файлове.`);
+      if (id === 'videolite' && s.running.has('helper')) note('helper-alone', 'Макар че затворихте основното приложение VideoLite, фоновият процес VideoLite Helper продължава да работи самостоятелно.');
     } else if (id === 'helper' || id === 'searchbar') {
-      say(`${p.name} спря. Натоварването падна.`, 'ok');
+      say(`Фоновият процес ${p.name} беше спрян и натоварването временно спадна.`, 'ok');
       s.pending.push({ id, at: 5 });
     } else {
-      say(`${p.name} спря.`, '');
+      say(`Процесът ${p.name} беше спрян.`, '');
     }
     paint();
   }
@@ -252,11 +252,11 @@ export function init(comp) {
     s.tab = 'processes';
     const heavy = s.running.has('helper') || s.running.has('searchbar');
     if (heavy) {
-      say('Компютърът се рестартира. Програмите от автоматичното стартиране са пак тук.', 'warn');
-      note('restart-same', 'Рестартирането само по себе си не помага: процесите от Startup apps се стартират отново.');
+      say('Компютърът се рестартира, но програмите от списъка за автоматично стартиране (Startup apps) се включиха отново.', 'warn');
+      note('restart-same', 'Обикновеното рестартиране не решава проблема, защото разрешените програми в Startup apps се зареждат автоматично при всяко включване.');
     } else {
-      say('Компютърът се рестартира без VideoLite Helper и SearchBar. Натоварването е нормално.', 'ok');
-      note('fixed', 'Изключихте ги в Startup apps и рестартирахте: процесите не се стартират и компютърът работи нормално. Самите програми обаче още са инсталирани - това е точка 5.');
+      say('Компютърът се рестартира чисто! VideoLite Helper и SearchBar вече не се стартират автоматично и натоварването е нормално.', 'ok');
+      note('fixed', 'След като забранихте нежеланите процеси в Startup apps (Disabled) и рестартирахте системата, натоварването изчезна. Самите програми обаче все още заемат място на диска - ще ги деинсталираме в секция 5.');
     }
     paint();
   }
@@ -269,8 +269,8 @@ export function init(comp) {
       s.sort = sort.dataset.sort;
       paint();
       const top = ALL.filter(p => s.running.has(p.id)).sort((a, b) => live(b)[s.sort] - live(a)[s.sort])[0];
-      if (top && (top.id === 'helper' || top.id === 'searchbar')) note('sort-' + s.sort, `Подредихте по ${s.sort === 'cpu' ? 'CPU' : s.sort === 'disk' ? 'Disk' : 'Memory'}: най-отгоре е ${top.name}.`);
-      else if (top) note('sort-' + s.sort, `Подредихте по ${s.sort === 'mem' ? 'Memory' : s.sort.toUpperCase()}: най-отгоре е ${top.name}. Много памет не значи бавна работа, ако процесорът и дискът са свободни.`);
+      if (top && (top.id === 'helper' || top.id === 'searchbar')) note('sort-' + s.sort, `Сортирахте колоната ${s.sort === 'cpu' ? 'CPU' : s.sort === 'disk' ? 'Disk' : 'Memory'}: най-голямо натоварване предизвиква фоновият процес ${top.name}.`);
+      else if (top) note('sort-' + s.sort, `Сортирахте по ${s.sort === 'mem' ? 'Memory (RAM)' : s.sort.toUpperCase()}: на първо място е ${top.name}. По-големият обем заета RAM памет при браузър е нормален и не бави компютъра, докато процесорът и дискът са свободни.`);
       return;
     }
     const row = e.target.closest('.tm-row');
@@ -280,9 +280,9 @@ export function init(comp) {
       else {
         s.startup[s.selected] = !s.startup[s.selected];
         const x = STARTUP.find(y => y.id === s.selected);
-        say(`${x.name}: ${s.startup[s.selected] ? 'Enabled' : 'Disabled'}. Промяната важи от следващото стартиране.`, '');
-        if (!s.startup[s.selected] && (x.id === 'helper' || x.id === 'searchbar')) note('disable-' + x.id, `Изключихте ${x.name} от автоматичното стартиране. Процесът още работи - промяната важи след рестарт.`);
-        if (!s.startup[s.selected] && x.id === 'security') note('disable-security', 'Иконата на Windows Security не натоварва компютъра. Няма причина да се изключва.');
+        say(`${x.name}: статусът е променен на ${s.startup[s.selected] ? 'Enabled (Разрешено)' : 'Disabled (Забранено)'}. Промяната ще влезе в сила при следващото стартиране на Windows.`, '');
+        if (!s.startup[s.selected] && (x.id === 'helper' || x.id === 'searchbar')) note('disable-' + x.id, `Забранихте автоматичното стартиране на ${x.name} в Startup apps. Текущият процес все още работи до следващия рестарт на компютъра.`);
+        if (!s.startup[s.selected] && x.id === 'security') note('disable-security', 'Индикаторът на Windows Security има минимално влияние (Low impact) и се грижи за известията за защита - не е препоръчително да се изключва.');
         paint();
       }
       return;
@@ -303,17 +303,17 @@ export function init(comp) {
       job.at--;
       if (job.at > 0) return true;
       if (job.id === 'helper' && !s.running.has('videolite')) {
-        note('helper-stays', 'Когато VideoLite е затворена, никой не пуска VideoLite Helper отново - до следващото стартиране на компютъра.');
+        note('helper-stays', 'Когато основната програма VideoLite е затворена, тя не стартира повторно VideoLite Helper в текущата сесия - но той ще се включи отново при рестарт, ако остане разрешен в Startup apps.');
         return false;
       }
       s.running.add(job.id);
       changed = true;
       if (job.id === 'helper') {
-        say('VideoLite Helper се появи отново. Пусна го програмата VideoLite.', 'warn');
-        note('respawn-helper', 'End task спря VideoLite Helper, но след няколко секунди той се стартира отново. End task спира процес - не премахва това, което го пуска.');
+        say('VideoLite Helper се стартира отново автоматично, тъй като програмата VideoLite го поддържа активен.', 'warn');
+        note('respawn-helper', 'Бутонът End task спря процеса временно, но след няколко секунди той се активира отново. За трайно спиране трябва да го забраните от Startup apps.');
       } else if (job.id === 'searchbar') {
-        say('SearchBar Service се появи отново. Услугата се рестартира сама.', 'warn');
-        note('respawn-searchbar', 'SearchBar Service се стартира сам отново след End task.');
+        say('SearchBar Service се стартира автоматично отново като фонова услуга.', 'warn');
+        note('respawn-searchbar', 'Фоновата услуга SearchBar Service се възстановява сама след End task. За да не се зарежда с Windows, изключете я от Startup apps.');
       }
       return false;
     });

@@ -30,7 +30,7 @@ export function render(comp) {
         </div>
       </div>
       <div class="lc-rows"></div>
-      <p class="l31-muted lc-example">Цените са примерни и се сверяват с официалната оферта на производителя.</p>
+      <p class="l31-muted lc-example">Посочените цени са примерни и служат за сравнение между лицензионните модели. В реална ситуация винаги се проверява актуалната оферта на производителя.</p>
     </section>`;
 }
 
@@ -59,9 +59,9 @@ export function init(comp) {
       const cost = costs[i];
       const pct = Math.round((cost / top) * 100);
       const paid = Math.max(0, years - (o.freeYears || 0));
-      const detail = !o.perPcPerYear ? 'без такса'
-        : paid === 0 ? 'в пробния период'
-        : `${money(o.perPcPerYear)} × ${n} компютъра × ${paid} г.${o.freeYears ? ' след пробния период' : ''}`;
+      const detail = !o.perPcPerYear ? 'без лицензионна такса'
+        : paid === 0 ? 'в рамките на пробния период'
+        : `${money(o.perPcPerYear)} × ${n} компютъра × ${paid} г.${o.freeYears ? ' (след пробния период)' : ''}`;
       return `<div class="lc-row">
         <div class="lc-name"><strong>${esc(o.name)}</strong><small class="l31-muted">${esc(o.note || '')}</small></div>
         <div class="lc-bar" aria-hidden="true"><span class="lc-bar-fill" style="width:${pct}%"></span></div>

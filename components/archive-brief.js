@@ -12,11 +12,11 @@ const SFX_BYTES = 220000;
 const CAP = 5;
 
 const SWITCHES = [
-  ['password', 'fa-lock', 'Парола'],
-  ['sfx', 'fa-box-open', 'SFX (.exe)'],
-  ['test', 'fa-stethoscope', 'Test на архива'],
-  ['del', 'fa-trash-can', 'Изтрий оригиналите'],
-  ['split', 'fa-scissors', 'Части до 5 MB']
+  ['password', 'fa-lock', 'Защита с парола (Set password)'],
+  ['sfx', 'fa-box-open', 'Саморазархивиращ се архив (SFX .exe)'],
+  ['test', 'fa-stethoscope', 'Проверка за грешки (Test archived files)'],
+  ['del', 'fa-trash-can', 'Изтриване на оригиналите след архивиране'],
+  ['split', 'fa-scissors', 'Разделяне на томове до 5 MB (Split to volumes)']
 ];
 
 export function estimate(cfg) {
@@ -28,43 +28,43 @@ export function estimate(cfg) {
 }
 
 export const CASES = [
-  { id: 'backup', tab: 'Резервно копие', action: 'Запиши копието',
-    goal: 'Лаптопът отива на сервиз. Направете резервно копие на папката.',
-    ok: 'Тествано копие, а оригиналите са цели.',
+  { id: 'backup', tab: 'Резервно копие', action: 'Създай резервно копие',
+    goal: 'Лаптопът ви отива на профилактика в сервиз. Създайте сигурно архивно копие на папката trip_files, без да губите текущите файлове.',
+    ok: 'Архивът е проверен за грешки с Test, а оригиналните файлове са запазени.',
     checks: [
-      { label: 'Архивът е тестван', pass: c => c.test, why: () => 'Непроверено копие може да не се отвори.' },
-      { label: 'Оригиналите остават', pass: c => !c.del, why: () => 'С изтрити оригинали копието е единствено.' }
+      { label: 'Включена проверка на архива (Test)', pass: c => c.test, why: () => 'Без проверка рискувате да разчитате на архив, който е повреден при записа.' },
+      { label: 'Оригиналните файлове не се изтриват', pass: c => !c.del, why: () => 'Ако изтриете оригиналите, губите второто копие и оставате само с един файл.' }
     ] },
-  { id: 'space', tab: 'Свободно място', action: 'Освободи място', fault: true,
-    goal: 'Дискът е пълен. Освободете поне 2,8 MB от тази папка.',
-    ok: e => `Освободени ${fmtMB(e.freed)}, почти всичко от текста и картата.`,
+  { id: 'space', tab: 'Свободно място', action: 'Архивирай и освободи място', fault: true,
+    goal: 'Дискът е почти пълен. Освободете поне 2,8 MB дисково пространство от папка trip_files, без риск от загуба на данни.',
+    ok: e => `Освободихте ${fmtMB(e.freed)} дисково пространство след успешна проверка на архива!`,
     checks: [
-      { label: 'Оригиналите се изтриват', pass: c => c.del, why: () => 'Иначе място не се освобождава.' },
-      { label: 'Test преди изтриването', pass: c => c.test, why: () => 'Без Test повреден архив значи загуба.' }
+      { label: 'Изтриване на оригиналите след архивиране', pass: c => c.del, why: () => 'Ако оставите и оригиналите, и архива на същия диск, заетото място се увеличава, вместо да намалее.' },
+      { label: 'Задължителен Test преди изтриване', pass: c => c.test, why: () => 'Изтриването на оригиналите без предварителна проверка (Test) води до невъзвратима загуба при грешка в записа.' }
     ] },
-  { id: 'mail', tab: 'По имейл', action: 'Изпрати', receiver: 'mail',
-    goal: 'Изпратете папката по имейл. Пощата приема до 5 MB на писмо, а приятелят има WinRAR.',
-    ok: e => `${e.parts} писма до 5 MB, с парола и без .exe.`,
+  { id: 'mail', tab: 'По имейл', action: 'Подготви за изпращане', receiver: 'mail',
+    goal: 'Изпратете папката с лични документи по електронна поща. Пощенският сървър допуска прикачени файлове до 5 MB на писмо, а получателят разполага с WinRAR.',
+    ok: e => `Архивът е разделен на ${e.parts} тома до 5 MB, защитен е с парола и не е във формат .exe.`,
     checks: [
-      { label: 'Част до 5 MB', pass: c => c.split, why: (c, e) => `${fmtMB(e.total)} не се побират в едно писмо.` },
-      { label: 'Има парола', pass: c => c.password, why: () => 'Документите са лични.' },
-      { label: 'Не е SFX', pass: c => !c.sfx, why: () => 'Пощата блокира .exe файлове.' }
+      { label: 'Разделяне на части (томове) до 5 MB', pass: c => c.split, why: (c, e) => `Целият архив (${fmtMB(e.total)}) надхвърля лимита от 5 MB за едно писмо.` },
+      { label: 'Защита с парола', pass: c => c.password, why: () => 'Папката съдържа лични данни и трябва да бъде защитена при пренос през интернет.' },
+      { label: 'Стандартен архив (без SFX .exe)', pass: c => !c.sfx, why: () => 'Пощенските сървъри блокират изпълними файлове (.exe) от съображения за сигурност.' }
     ] },
-  { id: 'flash', tab: 'На флашка', action: 'Дай на приятеля',
-    goal: 'Занесете папката на приятел на флашка. Той няма архиватор, а документите са лични.',
-    ok: 'Приятелят щраква .exe, въвежда паролата и файловете са там.',
+  { id: 'flash', tab: 'На флаш памет', action: 'Запиши на флашката',
+    goal: 'Предайте папката с лични документи на флаш памет на съученик, който няма инсталирана архивираща програма на своя компютър.',
+    ok: 'Съученикът ви стартира саморазархивиращия се .exe файл, въвежда паролата и извлича файловете без нужда от WinRAR.',
     checks: [
-      { label: 'Има SFX', pass: c => c.sfx, why: () => 'Без архиватор не може да го отвори.' },
-      { label: 'Има парола', pass: c => c.password, why: () => 'Който намери флашката, ще ги прочете.' },
-      { label: 'Един файл', pass: c => !c.split, why: () => 'На флашка е нужен един файл.' },
-      { label: 'Оригиналите остават', pass: c => !c.del, why: () => 'Не ги трийте, докато файлът не е у приятеля.' }
+      { label: 'Саморазархивиращ се архив (SFX .exe)', pass: c => c.sfx, why: () => 'Получателят няма архивираща програма - SFX архивът се разархивира сам при стартиране.' },
+      { label: 'Защита с парола', pass: c => c.password, why: () => 'При изгубване на флаш паметта паролата защитава личните документи от чужд достъп.' },
+      { label: 'Един общ файл (без разделяне на части)', pass: c => !c.split, why: () => 'На флаш паметта има достатъчно място и един общ файл е много по-удобен за пренасяне.' },
+      { label: 'Оригиналните файлове остават на компютъра', pass: c => !c.del, why: () => 'Не бива да изтривате своите оригинали, само защото предавате копие на друг човек.' }
     ] }
 ];
 
 const EXTRACT = [
-  { id: 'files', label: 'Extract files...', tone: 'neutral', text: 'Работи, ако избере нова папка.' },
-  { id: 'here', label: 'Extract Here', tone: 'bad', text: 'Файловете се смесват с чуждите в папката.' },
-  { id: 'folder', label: 'Extract to trip_files\\', tone: 'good', text: 'Отделна папка: нищо не се смесва.' }
+  { id: 'files', label: 'Extract files...', tone: 'neutral', text: 'Отваря прозорец за избор на папка и настройки - удобно е, стига потребителят да избере нова папка.' },
+  { id: 'here', label: 'Extract Here', tone: 'bad', text: 'Извлича всички файлове директно в текущата папка Downloads, където те се смесват с останалите файлове.' },
+  { id: 'folder', label: 'Extract to trip_files\\', tone: 'good', text: 'Най-добрият избор! Създава автоматично отделна папка trip_files и подрежда всички извлечени файлове в нея.' }
 ];
 
 const newCfg = () => ({ password: false, sfx: false, test: false, del: false, split: false });
@@ -121,18 +121,18 @@ export function init(comp) {
   function resultHtml(c, s) {
     const r = s.result;
     if (!r) return '';
-    if (r.kind === 'testfail') return '<div class="pil-feedback bad"><strong>Test откри грешка.</strong> Оригиналите са запазени. Опитайте пак.</div>';
-    if (r.kind === 'loss') return '<div class="pil-feedback bad"><strong>Данните са загубени.</strong> Архивът е повреден, а оригиналите са изтрити.</div>';
-    if (r.kind === 'silent') return '<div class="pil-feedback bad"><strong>Архивът е повреден, а не го знаете.</strong> Няма Test.</div>';
+    if (r.kind === 'testfail') return '<div class="pil-feedback bad"><strong>Командата Test откри грешка при записа на архива!</strong> Тъй като бяхте включили проверката (Test), архиваторът спря навреме и запази оригиналните файлове непокътнати. Натиснете бутона още веднъж, за да повторите записа.</div>';
+    if (r.kind === 'loss') return '<div class="pil-feedback bad"><strong>Загуба на данни!</strong> Възникна грешка при записа на архива, но тъй като избрахте изтриване на оригиналите без включен Test, оригиналните файлове бяха изтрити преди проверката.</div>';
+    if (r.kind === 'silent') return '<div class="pil-feedback bad"><strong>Скрита повреда в архива!</strong> Възникна грешка при записа, но без включена опция Test системата не я провери и не ви предупреди.</div>';
     let html = `<ul class="ab-checklist">${r.checks.map(x => `<li class="${x.ok ? 'is-ok' : 'is-bad'}"><i class="fas ${x.ok ? 'fa-check' : 'fa-xmark'}" aria-hidden="true"></i><span><strong>${esc(x.label)}</strong>${x.ok ? '' : `<small>${esc(x.why)}</small>`}</span></li>`).join('')}</ul>`;
     if (r.solved) {
-      html += `<div class="pil-feedback ok"><strong>Решено.</strong> ${esc(typeof c.ok === 'function' ? c.ok(r.e) : c.ok)}</div>`;
+      html += `<div class="pil-feedback ok"><strong>Задачата е изпълнена успешно!</strong> ${esc(typeof c.ok === 'function' ? c.ok(r.e) : c.ok)}</div>`;
       if (c.receiver === 'mail') {
         const x = EXTRACT.find(o => o.id === s.extract);
-        html += `<div class="ab-recv"><span class="hr-q-label">Приятелят извлича с:</span><span class="ab-recv-opts" role="group" aria-label="Команда за разархивиране">${EXTRACT.map(o => `<button type="button" class="pc-chip ab-x${s.extract === o.id ? ' on' : ''}" data-k="x:${o.id}" aria-pressed="${s.extract === o.id}">${esc(o.label)}</button>`).join('')}</span>${x ? `<span class="ab-recv-res ${x.tone === 'good' ? 'l31-ok' : x.tone === 'bad' ? 'l31-no' : ''}">${esc(x.text)}</span>` : ''}</div>`;
+        html += `<div class="ab-recv"><span class="hr-q-label">След получаване на всички части получателят разархивира с командата:</span><span class="ab-recv-opts" role="group" aria-label="Команда за разархивиране">${EXTRACT.map(o => `<button type="button" class="pc-chip ab-x${s.extract === o.id ? ' on' : ''}" data-k="x:${o.id}" aria-pressed="${s.extract === o.id}">${esc(o.label)}</button>`).join('')}</span>${x ? `<span class="ab-recv-res ${x.tone === 'good' ? 'l31-ok' : x.tone === 'bad' ? 'l31-no' : ''}">${esc(x.text)}</span>` : ''}</div>`;
       }
     } else {
-      html += '<div class="pil-feedback bad"><strong>Целта още не е постигната.</strong></div>';
+      html += '<div class="pil-feedback bad"><strong>Настройките не отговарят на всички изисквания за този случай.</strong> Проверете указанията по-горе и коригирайте превключвателите.</div>';
     }
     return html;
   }

@@ -21,6 +21,10 @@ const MEDIA_KEYS = new Set([
   'iconImage'
 ]);
 
+export function isVideoMediaPath(value) {
+  return typeof value === 'string' && /\.(?:mp4|webm|m4v|mov)(?:[?#].*)?$/i.test(value.trim());
+}
+
 export function resolveMediaUrl(value) {
   if (typeof value !== 'string') return value;
   const path = value.trim();

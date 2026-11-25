@@ -298,11 +298,11 @@ async function route() {
         Header.setTitle('3D модели с Blender и AI', 'fa-solid fa-cubes');
         document.title = `3D модели с Blender и AI - ${siteSuffix}`;
       } else if (sub === 'mellowfin') {
-        Header.setTitle('Карта от картина', 'fa-solid fa-fish');
-        document.title = `Карта от картина - ${siteSuffix}`;
+        Header.setTitle('Пикселни карти и A* с Python и Canvas 2D', 'fa-solid fa-fish');
+        document.title = `Пикселни карти и A* с Python и Canvas 2D - ${siteSuffix}`;
       } else if (sub === 'world-and-lots') {
-        Header.setTitle('Глобус и артефакти', 'fa-solid fa-earth-europe');
-        document.title = `Глобус и артефакти - ${siteSuffix}`;
+        Header.setTitle('3D глобус с Three.js, H3 и WebCrypto', 'fa-solid fa-earth-europe');
+        document.title = `3D глобус с Three.js, H3 и WebCrypto - ${siteSuffix}`;
       } else if (sub === 'stonktrooper') {
         Header.setTitle('Игра с вход и запис', 'fa-solid fa-briefcase');
         document.title = `Игра с вход и запис - ${siteSuffix}`;

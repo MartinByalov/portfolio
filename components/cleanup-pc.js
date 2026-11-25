@@ -57,7 +57,6 @@ export function render(comp) {
     <section id="${esc(id)}" class="component il-card cu-card">
       <h3>${esc(comp.title || '')}</h3>
       ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
-      <p class="cu-source l31-muted"></p>
       <div class="cu-desk">
         <nav class="cu-nav" aria-label="Места в Windows">
           ${TOOLS.map(([k, l, ic]) => `<button type="button" class="cu-tool" data-tool="${k}" aria-pressed="false"><i class="fas ${ic}" aria-hidden="true"></i> ${l}</button>`).join('')}
@@ -79,14 +78,10 @@ export function init(comp) {
   const view = root.querySelector('.cu-view');
   const statusEl = root.querySelector('.cu-status');
   const fb = root.querySelector('.cu-feedback');
-  const sourceEl = root.querySelector('.cu-source');
   let s;
 
   function reset() {
     const pc = getPc();
-    sourceEl.textContent = hasLearnerPc()
-      ? `Работите с компютъра от секция 3 (режим ${pc.mode === 'custom' ? 'Custom' : 'Typical'}). Деинсталирайте VideoLite и изчистете всички остатъчни елементи, които инсталацията е оставила.`
-      : 'Работите с компютър след стандартна инсталация (Typical). Ако инсталирате VideoLite в секция 3, тук ще почиствате вашата собствена конфигурация.';
     s = { objs: build(pc.parts), gone: new Set(), mistakes: [], tool: 'apps', dir: 'pf', broken: false, uninstalled: false };
     fb.className = 'pil-feedback cu-feedback'; fb.innerHTML = '';
     say('');
@@ -115,7 +110,7 @@ export function init(comp) {
     else if (s.tool === 'startup') html = `<div class="cu-head">Task Manager &gt; Startup apps</div>${list(here, 'Няма програми в автоматичното стартиране.')}`;
     else if (s.tool === 'sched') html = `<div class="cu-head">Task Scheduler Library</div>${list(here, 'Няма задачи.')}`;
     else if (s.tool === 'files') {
-      const path = s.dir === 'pf' ? 'C:\\Program Files' : 'C:\\Users\\Ученик\\AppData\\Roaming';
+      const path = s.dir === 'pf' ? 'C:\\Program Files' : 'C:\\Users\\Student\\AppData\\Roaming';
       html = `<div class="cu-head cu-path">
           <button type="button" class="pc-chip cu-dir" data-dir="pf" aria-pressed="${s.dir === 'pf'}">Program Files</button>
           <button type="button" class="pc-chip cu-dir" data-dir="ad" aria-pressed="${s.dir === 'ad'}">AppData\\Roaming</button>

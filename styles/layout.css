@@ -1714,12 +1714,27 @@ button.lesson-tag:hover {
 
 .image-placeholder-container.image-loaded img,
 .image-placeholder-wrapper.image-loaded img,
-.lesson-inline-media-card.image-loaded img {
+.lesson-inline-media-card.image-loaded img,
+.image-placeholder-container.image-loaded video.lesson-placeholder-video,
+.image-placeholder-wrapper.image-loaded video.lesson-placeholder-video,
+.lesson-inline-media-card.image-loaded video.lesson-placeholder-video {
   position: static !important;
   opacity: 1 !important;
   display: block !important;
   pointer-events: auto !important;
   cursor: zoom-in !important;
+}
+
+.image-placeholder-container.image-loaded video.lesson-placeholder-video,
+.image-placeholder-wrapper.image-loaded video.lesson-placeholder-video,
+.lesson-inline-media-card.image-loaded video.lesson-placeholder-video,
+.lb-image video.lesson-video-gif {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  display: block;
 }
 
 .lesson-inline-media-card.image-loaded {
@@ -1753,7 +1768,10 @@ button.lesson-tag:hover {
 /* While image is loading or when failed, keep image element non-empty in DOM so browser downloads it, but visually hidden */
 .image-placeholder-container:not(.image-loaded) img,
 .image-placeholder-wrapper:not(.image-loaded) img,
-.lesson-inline-media-card:not(.image-loaded) img {
+.lesson-inline-media-card:not(.image-loaded) img,
+.image-placeholder-container:not(.image-loaded) video.lesson-placeholder-video,
+.image-placeholder-wrapper:not(.image-loaded) video.lesson-placeholder-video,
+.lesson-inline-media-card:not(.image-loaded) video.lesson-placeholder-video {
   position: absolute !important;
   opacity: 0 !important;
   pointer-events: none !important;

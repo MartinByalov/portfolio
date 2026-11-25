@@ -176,8 +176,10 @@ function watchForLiveReload(directory) {
   }
 }
 
-// One recursive watcher covers the complete project and avoids duplicate events.
-watchForLiveReload(__dirname);
+// Live reload watcher is disabled by default; set LIVE_RELOAD=1 to enable it.
+if (process.env.LIVE_RELOAD === '1') {
+  watchForLiveReload(__dirname);
+}
 
 // Lazy-initialized Gemini AI client
 let genAI = null;

@@ -1,8 +1,11 @@
 // Universal Image Lightbox Modal Component
-// Displays clean enlarged image preview in a popup modal
+// Displays clean enlarged image or looping video preview in a popup modal
+
+import { isVideoMediaPath } from '../utils/media.js';
 
 let overlay = null;
 let activeImg = null;
+let activeVideo = null;
 
 function ensureOverlay() {
   if (overlay) return overlay;
@@ -17,6 +20,7 @@ function ensureOverlay() {
         <i class="fas fa-xmark"></i>
       </button>
       <img class="lb-lightbox-img" alt="" />
+      <video class="lb-lightbox-video" autoplay loop muted playsinline controls style="display:none;"></video>
     </div>
   `;
   document.body.appendChild(overlay);
@@ -33,16 +37,36 @@ function ensureOverlay() {
   return overlay;
 }
 
-export function openLightbox(src, alt) {
+export function openLightbox(src, alt, forceVideo = false) {
   if (!src) return;
   const box = ensureOverlay();
   const img = box.querySelector('.lb-lightbox-img');
-  img.src = src;
-  img.alt = alt || '';
+  const video = box.querySelector('.lb-lightbox-video');
+  const isVideo = forceVideo || isVideoMediaPath(src);
+
+  if (isVideo) {
+    img.style.display = 'none';
+    img.src = '';
+    activeImg = null;
+    video.style.display = 'block';
+    video.src = src;
+    video.setAttribute('aria-label', alt || '');
+    video.play().catch(() => {});
+    activeVideo = video;
+  } else {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.style.display = 'none';
+    activeVideo = null;
+    img.style.display = 'block';
+    img.src = src;
+    img.alt = alt || '';
+    activeImg = img;
+  }
 
   box.classList.add('open');
   document.body.classList.add('lb-lightbox-open');
-  activeImg = img;
 }
 
 export function closeLightbox() {
@@ -52,6 +76,12 @@ export function closeLightbox() {
   if (activeImg) {
     activeImg.src = '';
     activeImg = null;
+  }
+  if (activeVideo) {
+    activeVideo.pause();
+    activeVideo.removeAttribute('src');
+    activeVideo.load();
+    activeVideo = null;
   }
 }
 
@@ -99,9 +129,20 @@ export function initLightbox(scope = document) {
   });
 }
 
-// Global delegated event listener so all images across lessons trigger the popup
+// Global delegated event listener so all images and GIF-mode videos across lessons trigger the popup
 if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
+    const video = e.target.closest('video.lesson-placeholder-video, video.lesson-video-gif');
+    if (video && !video.classList.contains('lb-lightbox-video')) {
+      const src = video.currentSrc || video.src;
+      if (src) {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(src, video.getAttribute('aria-label') || '', true);
+      }
+      return;
+    }
+
     const img = e.target.closest('img');
     if (!img) {
       const card = e.target.closest('.lesson-inline-media-card.image-loaded, .image-placeholder-container.image-loaded, .image-placeholder-wrapper.image-loaded');
@@ -113,6 +154,16 @@ if (typeof document !== 'undefined') {
           const src = cardImg.currentSrc || cardImg.src;
           const alt = cardImg.getAttribute('alt') || '';
           openLightbox(src, alt);
+          return;
+        }
+        const cardVideo = card.querySelector('video.lesson-placeholder-video');
+        if (cardVideo) {
+          const src = cardVideo.currentSrc || cardVideo.src;
+          if (src) {
+            e.preventDefault();
+            e.stopPropagation();
+            openLightbox(src, cardVideo.getAttribute('aria-label') || '', true);
+          }
         }
       }
       return;

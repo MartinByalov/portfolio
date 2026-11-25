@@ -21,7 +21,7 @@ export function globeViewerMarkup(mode) {
   const bars = {
     dioramas: zones,
     cells: `${toggle('grid', 'Мрежа', false)}${toggle('zones', 'Контури', true)}`,
-    globe: `${chip(0, 'Глобус', true)}${zones}<span class="gv-gap"></span>${toggle('zones', 'Контури', true)}`
+    globe: zones
   };
   const labels = {
     dioramas: 'Диорама от пакета си',
@@ -31,9 +31,11 @@ export function globeViewerMarkup(mode) {
   return `<div class="gv" data-globe-viewer data-mode="${mode}">
               <div class="gv-stage">
                 <canvas class="gv-canvas" tabindex="0" aria-label="${labels[mode]}"></canvas>
+                ${mode === 'cells' ? `<div class="gv-overlay" role="group" aria-label="Слоеве">${toggle('grid', 'Мрежа', false)}${toggle('zones', 'Контури', true)}</div>` : ''}
+                ${mode === 'globe' ? `<div class="gv-overlay" role="group" aria-label="Изглед">${chip(0, 'Глобус', true)}${toggle('zones', 'Контури', true)}</div>` : ''}
                 <p class="gv-status" role="status" aria-live="polite" data-status>Зареждане, когато стигнеш до него.</p>
               </div>
-              <div class="gv-bar" role="group" aria-label="Зони и слоеве">${bars[mode]}</div>
+              <div class="gv-bar" role="group" aria-label="Зони">${mode === 'cells' ? '' : bars[mode]}</div>
             </div>`;
 }
 
@@ -128,12 +130,10 @@ async function startViewer(element) {
   const stage = element.querySelector('.gv-stage');
   const say = text => { status.textContent = text; status.hidden = !text; };
   say('Зареждане...');
-  let THREE, TrackballControls, installFocusNavigation, loader, data;
+  let THREE, loader, data;
   try {
-    [THREE, { TrackballControls }, { installFocusNavigation }, loader, data] = await Promise.all([
+    [THREE, loader, data] = await Promise.all([
       import(`../${BASE}three/three.module.js`),
-      import(`../${BASE}three/TrackballControls.js`),
-      import(`../${BASE}scripts/focus-navigation.js`),
       import(`../${BASE}scripts/runtime/globe-zone-loader.js`),
       fetch(`${BASE}cells.json`).then(response => { if (!response.ok) throw new Error(`cells.json: ${response.status}`); return response.json(); })
     ]);
@@ -145,18 +145,19 @@ async function startViewer(element) {
 
   const hasGlobe = mode !== 'dioramas';
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x061016);
-  scene.fog = new THREE.FogExp2(0x061016, 0.0008);
+  const dioramaMode = mode === 'dioramas';
+  scene.background = new THREE.Color(0x151c2b);
+  scene.fog = dioramaMode ? null : new THREE.FogExp2(0x151c2b, 0.0008);
   const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 2200);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
-  scene.add(new THREE.HemisphereLight(0xdff7ff, 0x17222b, 1.48));
-  const sun = new THREE.DirectionalLight(0xffefd5, 2.9); sun.position.set(-320, 420, 250); scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x79c7ef, 0.85); fill.position.set(260, 120, -300); scene.add(fill);
-  scene.add(new THREE.AmbientLight(0x516b78, 0.28));
+  scene.add(new THREE.HemisphereLight(0xdff7ff, 0x45515a, dioramaMode ? 2.1 : 1.48));
+  const sun = new THREE.DirectionalLight(0xffefd5, dioramaMode ? 3.6 : 2.9); sun.position.set(-320, 420, 250); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x79c7ef, dioramaMode ? 1.25 : 0.85); fill.position.set(260, 120, -300); scene.add(fill);
+  scene.add(new THREE.AmbientLight(0x8095a0, dioramaMode ? 0.65 : 0.28));
 
   // The globe: a deep core, a thin atmosphere and the cells. In the mode with the dioramas the cells are one mesh for the unfinished
   // zones and one for each finished zone, so a zone can be hidden when its diorama is shown.
@@ -190,69 +191,230 @@ async function startViewer(element) {
     scene.add(outlines);
   }
 
-  // The controls. On the globe they are the controls of the project: the left button turns the globe, the middle button tilts,
-  // the right button orbits around the point in the centre of the view, the wheel zooms. A single diorama is turned around its centre.
-  const controls = new TrackballControls(camera, canvas);
-  controls.staticMoving = true;
-  controls.rotateSpeed = 0.52;
-  controls.zoomSpeed = 0.72;
-  controls.panSpeed = 0.35;
-  controls.noPan = hasGlobe;
-  controls.minDistance = hasGlobe ? 285 : 8;
-  controls.maxDistance = hasGlobe ? 980 : 700;
-  const loaded = new Map();
-  let navigation = null;
-  if (hasGlobe) {
-    navigation = installFocusNavigation(camera, controls, canvas, () => [...cellMeshes.filter(mesh => mesh.visible), ...Array.from(loaded.values(), zone => zone.root)]);
-  }
-
   // Poses of the camera: the overview of the globe and a view of one zone.
   const average = new THREE.Vector3();
   for (const item of data.focus) average.add(new THREE.Vector3().fromArray(item.center).normalize());
   average.normalize();
   const northOf = direction => {
     const up = new THREE.Vector3(0, 1, 0).addScaledVector(direction, -direction.y);
-    return up.lengthSq() < 0.04 ? new THREE.Vector3(1, 0, 0).addScaledVector(direction, -direction.x).normalize() : up.normalize();
+    return up.lengthSq() < 0.04 ? new THREE.Vector3(0, 0, -1).addScaledVector(direction, direction.z).normalize() : up.normalize();
   };
-  const overview = { position: average.clone().multiplyScalar(610).add(new THREE.Vector3(55, 20, 40)), target: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0), minDistance: 285 };
+  const frameOf = upAxis => {
+    const up = upAxis.clone().normalize();
+    const north = northOf(up);
+    const east = new THREE.Vector3().crossVectors(north, up).normalize();
+    const south = new THREE.Vector3().crossVectors(up, east).normalize();
+    return { east, up, south };
+  };
+  const overview = {
+    position: average.clone().multiplyScalar(610).add(new THREE.Vector3(55, 20, 40)),
+    target: new THREE.Vector3(),
+    up: new THREE.Vector3(0, 1, 0),
+    minDistance: 285,
+    maxDistance: 980,
+    minPhi: 0.08,
+    maxPhi: Math.PI - 0.08
+  };
   const poseOfZone = number => {
     const item = data.focus[number - 1];
     const centre = new THREE.Vector3().fromArray(item.center);
     const direction = centre.clone().normalize();
-    const up = northOf(direction);
-    const side = new THREE.Vector3().crossVectors(up, direction).normalize();
-    const position = centre.clone().addScaledVector(direction, item.radius * 1.9).addScaledVector(side, item.radius * 0.6).addScaledVector(up, -item.radius * 0.45);
-    return { position, target: centre, up, minDistance: hasGlobe ? 0.5 : 8 };
+    const north = northOf(direction);
+    const side = new THREE.Vector3().crossVectors(north, direction).normalize();
+    const position = centre.clone().addScaledVector(direction, item.radius * 1.9).addScaledVector(side, item.radius * 0.6).addScaledVector(north, -item.radius * 0.45);
+    return {
+      position,
+      target: centre,
+      up: direction,
+      minDistance: hasGlobe ? 4 : 8,
+      maxDistance: hasGlobe ? 980 : 700,
+      minPhi: 0.1,
+      maxPhi: Math.PI * 0.46
+    };
   };
-  camera.position.copy(overview.position);
-  camera.up.copy(overview.up);
-  camera.lookAt(overview.target);
-  controls.target.copy(overview.target);
+
+  // Turntable orbit state around the current target and its local vertical axis (up).
+  // Keeps the diorama horizon level (no 3D trackball roll/twist) and makes left/right rotation 100% symmetric.
+  const getRotateSpeed = () => (mode === 'dioramas' ? 0.55 : (activeZone === 0 ? 0.20 : 0.25));
+  const initialPose = mode === 'cells' ? overview : poseOfZone(FIRST_ZONE);
+  const orbit = {
+    target: initialPose.target.clone(),
+    up: initialPose.up.clone(),
+    minDistance: initialPose.minDistance,
+    maxDistance: initialPose.maxDistance,
+    minPhi: initialPose.minPhi,
+    maxPhi: initialPose.maxPhi,
+    radius: 100,
+    phi: 0.4,
+    theta: 0
+  };
+  const syncOrbitFromCamera = () => {
+    const offset = camera.position.clone().sub(orbit.target);
+    const { east, up, south } = frameOf(orbit.up);
+    const s = new THREE.Spherical().setFromCartesianCoords(offset.dot(east), offset.dot(up), offset.dot(south));
+    orbit.radius = THREE.MathUtils.clamp(s.radius || orbit.minDistance, orbit.minDistance, orbit.maxDistance);
+    orbit.phi = THREE.MathUtils.clamp(s.phi, orbit.minPhi, orbit.maxPhi);
+    orbit.theta = s.theta;
+  };
+  const applyOrbitToCamera = () => {
+    const { east, up, south } = frameOf(orbit.up);
+    const local = new THREE.Vector3().setFromSpherical(new THREE.Spherical(orbit.radius, orbit.phi, orbit.theta));
+    camera.position.copy(orbit.target)
+      .addScaledVector(east, local.x)
+      .addScaledVector(up, local.y)
+      .addScaledVector(south, local.z);
+    camera.up.copy(up);
+    camera.lookAt(orbit.target);
+  };
+  const applyPoseImmediate = pose => {
+    orbit.target.copy(pose.target);
+    orbit.up.copy(pose.up);
+    orbit.minDistance = pose.minDistance;
+    orbit.maxDistance = pose.maxDistance;
+    orbit.minPhi = pose.minPhi;
+    orbit.maxPhi = pose.maxPhi;
+    camera.position.copy(pose.position);
+    camera.up.copy(pose.up);
+    camera.lookAt(pose.target);
+    syncOrbitFromCamera();
+    applyOrbitToCamera();
+  };
+  applyPoseImmediate(initialPose);
 
   let flight = null;
-  const flyTo = pose => {
-    controls.minDistance = pose.minDistance;
-    flight = { start: performance.now(), duration: 1000, from: { position: camera.position.clone(), target: controls.target.clone(), up: camera.up.clone() }, to: pose };
+  const flyTo = (pose, immediate = false) => {
+    if (immediate) {
+      flight = null;
+      applyPoseImmediate(pose);
+      return;
+    }
+    const fromTarget = flight ? flight.currentTarget.clone() : orbit.target.clone();
+    orbit.target.copy(pose.target);
+    orbit.up.copy(pose.up);
+    orbit.minDistance = pose.minDistance;
+    orbit.maxDistance = pose.maxDistance;
+    orbit.minPhi = pose.minPhi;
+    orbit.maxPhi = pose.maxPhi;
+    flight = {
+      start: performance.now(),
+      duration: 900,
+      from: { position: camera.position.clone(), target: fromTarget, up: camera.up.clone() },
+      currentTarget: fromTarget.clone(),
+      to: pose
+    };
   };
   const stepFlight = now => {
     if (!flight) return;
     const k = Math.min(1, (now - flight.start) / flight.duration);
     const e = k * k * (3 - 2 * k);
     camera.position.lerpVectors(flight.from.position, flight.to.position, e);
-    controls.target.lerpVectors(flight.from.target, flight.to.target, e);
+    flight.currentTarget.lerpVectors(flight.from.target, flight.to.target, e);
     camera.up.lerpVectors(flight.from.up, flight.to.up, e).normalize();
-    camera.lookAt(controls.target);
-    if (k === 1) flight = null;
+    camera.lookAt(flight.currentTarget);
+    if (k === 1) {
+      flight = null;
+      syncOrbitFromCamera();
+      applyOrbitToCamera();
+    }
   };
+  const cancelFlightForUser = () => {
+    if (!flight) return;
+    flight = null;
+    syncOrbitFromCamera();
+    applyOrbitToCamera();
+  };
+
+  // Pointer, wheel and keyboard navigation on the canvas.
+  const pointers = new Map();
+  let pinchDistance = 0;
+  const onPointerDown = event => {
+    if (event.pointerType === 'mouse' && event.button !== 0 && event.button !== 1 && event.button !== 2) return;
+    event.preventDefault();
+    cancelFlightForUser();
+    canvas.focus?.({ preventScroll: true });
+    try { canvas.setPointerCapture(event.pointerId); } catch {}
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, button: event.button });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchDistance = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  };
+  const onPointerMove = event => {
+    const prev = pointers.get(event.pointerId);
+    if (!prev) return;
+    event.preventDefault();
+    const dx = event.clientX - prev.x;
+    const dy = event.clientY - prev.y;
+    prev.x = event.clientX;
+    prev.y = event.clientY;
+    if (pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDistance > 0 && dist > 0) {
+        orbit.radius = THREE.MathUtils.clamp(orbit.radius * (pinchDistance / dist), orbit.minDistance, orbit.maxDistance);
+        applyOrbitToCamera();
+      }
+      pinchDistance = dist;
+      return;
+    }
+    if (prev.button === 1) {
+      orbit.radius = THREE.MathUtils.clamp(orbit.radius * Math.exp(dy * 0.005), orbit.minDistance, orbit.maxDistance);
+      applyOrbitToCamera();
+      return;
+    }
+    const scale = (2 * Math.PI / Math.max(canvas.clientHeight || stage.clientHeight || 360, 1)) * getRotateSpeed();
+    orbit.theta -= dx * scale;
+    orbit.phi = THREE.MathUtils.clamp(orbit.phi - dy * scale, orbit.minPhi, orbit.maxPhi);
+    applyOrbitToCamera();
+  };
+  const onPointerUp = event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.delete(event.pointerId);
+    try { if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId); } catch {}
+    if (pointers.size < 2) pinchDistance = 0;
+  };
+  const onWheel = event => {
+    event.preventDefault();
+    cancelFlightForUser();
+    const delta = event.deltaMode === 1 ? event.deltaY * 16 : (event.deltaMode === 2 ? event.deltaY * 100 : event.deltaY);
+    orbit.radius = THREE.MathUtils.clamp(orbit.radius * Math.exp(delta * 0.0011), orbit.minDistance, orbit.maxDistance);
+    applyOrbitToCamera();
+  };
+  const onKeyDown = event => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', 'Home'].includes(event.key)) return;
+    event.preventDefault();
+    cancelFlightForUser();
+    const keyStep = hasGlobe ? 0.045 : 0.09;
+    if (event.key === 'Home') { applyPoseImmediate(activeZone > 0 ? poseOfZone(activeZone) : overview); return; }
+    if (event.key === 'ArrowLeft') orbit.theta += keyStep;
+    if (event.key === 'ArrowRight') orbit.theta -= keyStep;
+    if (event.key === 'ArrowUp') orbit.phi = THREE.MathUtils.clamp(orbit.phi - keyStep, orbit.minPhi, orbit.maxPhi);
+    if (event.key === 'ArrowDown') orbit.phi = THREE.MathUtils.clamp(orbit.phi + keyStep, orbit.minPhi, orbit.maxPhi);
+    if (event.key === '+' || event.key === '=') orbit.radius = THREE.MathUtils.clamp(orbit.radius * 0.9, orbit.minDistance, orbit.maxDistance);
+    if (event.key === '-') orbit.radius = THREE.MathUtils.clamp(orbit.radius * 1.1, orbit.minDistance, orbit.maxDistance);
+    applyOrbitToCamera();
+  };
+  const onContextMenu = event => event.preventDefault();
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('pointercancel', onPointerUp);
+  canvas.addEventListener('wheel', onWheel, { passive: false });
+  canvas.addEventListener('keydown', onKeyDown);
+  canvas.addEventListener('contextmenu', onContextMenu);
+
+  const loaded = new Map();
+  let activeZone = mode === 'cells' ? 0 : FIRST_ZONE;
 
   // Loading the compiled dioramas. A package is loaded once, a second click only flies to the zone.
   const timeUniforms = [];
   const buttons = [...element.querySelectorAll('[data-zone]')];
   const mark = number => buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.zone) === number)));
   let busy = false;
-  async function showZone(number) {
-    if (number === 0) { mark(0); flyTo(overview); return; }
+  async function showZone(number, immediate = false) {
+    if (number === 0) { activeZone = 0; mark(0); flyTo(overview, immediate); return; }
     if (busy) return;
+    activeZone = number;
     mark(number);
     if (!loaded.has(number)) {
       busy = true;
@@ -270,7 +432,6 @@ async function startViewer(element) {
         scene.add(zone.root);
         zone.root.traverse(object => { for (const material of Array.isArray(object.material) ? object.material : [object.material]) if (material?.uniforms?.uTime && !timeUniforms.includes(material.uniforms.uTime)) timeUniforms.push(material.uniforms.uTime); });
         loaded.set(number, zone);
-        buttons.find(button => Number(button.dataset.zone) === number)?.classList.add('gv-loaded');
         say(`Зона ${number} е заредена за ${((performance.now() - started) / 1000).toFixed(1).replace('.', ',')} s.`);
         setTimeout(() => { if (!busy) say(''); }, 2500);
       } catch (error) {
@@ -285,12 +446,20 @@ async function startViewer(element) {
     // One diorama at a time in the first mode. On the globe the cells of a finished zone give way to its diorama.
     for (const [other, zone] of loaded) zone.root.visible = mode === 'globe' || other === number;
     if (mode === 'globe') zoneCells.get(number).visible = false;
-    flyTo(poseOfZone(number));
+    flyTo(poseOfZone(number), immediate);
   }
-  for (const button of buttons.filter(item => item.dataset.zone !== undefined)) button.addEventListener('click', () => showZone(Number(button.dataset.zone)));
+  for (const button of buttons.filter(item => item.dataset.zone !== undefined)) {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      showZone(Number(button.dataset.zone));
+    });
+  }
   const layers = { grid, zones: outlines };
   for (const toggle of element.querySelectorAll('[data-layer]')) {
-    toggle.addEventListener('click', () => {
+    toggle.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
       const layer = layers[toggle.dataset.layer];
       layer.visible = !layer.visible;
       toggle.setAttribute('aria-pressed', String(layer.visible));
@@ -304,7 +473,6 @@ async function startViewer(element) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    controls.handleResize();
   };
   const resizer = new ResizeObserver(resize);
   resizer.observe(stage);
@@ -325,7 +493,6 @@ async function startViewer(element) {
     stepFlight(now);
     for (const uniform of timeUniforms) uniform.value = t;
     for (const zone of loaded.values()) if (zone.root.visible) zone.exact.updateNative(dt, t);
-    controls.update();
     renderer.render(scene, camera);
     // Numbers for the checks of the page: what was drawn in the last frame.
     if (++drawn % 20 === 0) { canvas.dataset.triangles = String(renderer.info.render.triangles); canvas.dataset.calls = String(renderer.info.render.calls); canvas.dataset.camera = camera.position.toArray().map(value => Math.round(value * 10) / 10).join(','); }
@@ -335,13 +502,19 @@ async function startViewer(element) {
   canvas.dataset.ready = 'true';
   element.dataset.ready = 'true';
   // The modes with diorama start with the lightest one, so there is something to see.
-  if (mode !== 'cells') showZone(FIRST_ZONE);
+  if (mode !== 'cells') showZone(FIRST_ZONE, true);
 
   return () => {
     cancelAnimationFrame(frame);
     resizer.disconnect();
     watcher.disconnect();
-    controls.dispose();
+    canvas.removeEventListener('pointerdown', onPointerDown);
+    canvas.removeEventListener('pointermove', onPointerMove);
+    canvas.removeEventListener('pointerup', onPointerUp);
+    canvas.removeEventListener('pointercancel', onPointerUp);
+    canvas.removeEventListener('wheel', onWheel);
+    canvas.removeEventListener('keydown', onKeyDown);
+    canvas.removeEventListener('contextmenu', onContextMenu);
     scene.traverse(object => {
       object.geometry?.dispose?.();
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {

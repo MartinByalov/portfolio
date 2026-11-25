@@ -232,9 +232,11 @@ function startWarp(root, vault) {
   let timer = 0;
   let claims = 0;
   const pictures = vault.items.filter(item => item.id);
+  root.dataset.activeRarity = rarity;
 
   chips.forEach(chip => chip.addEventListener('click', () => {
     rarity = chip.dataset.rarity;
+    root.dataset.activeRarity = rarity;
     chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
   }));
 

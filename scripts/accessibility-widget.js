@@ -1,4 +1,6 @@
 // Shared UserWay configuration for the platform and standalone tool pages.
+import './clone-guard.js';
+
 export function initAccessibilityWidget() {
   if (window.top !== window.self) return;
 

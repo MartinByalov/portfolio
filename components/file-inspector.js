@@ -11,7 +11,11 @@ function esc(s) {
   }[ch]));
 }
 
-const EMPTY = '<div class="os-window-titlebar light"><span>Properties</span></div><div class="fi-empty"><i class="fas fa-file-circle-question" aria-hidden="true"></i><span>Изберете файл от папка Downloads вляво, за да разгледате неговите свойства (Properties).</span></div>';
+function formatInline(s) {
+  return esc(s).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
+const EMPTY = '<div class="os-window-titlebar light"><span>Properties</span></div><div class="fi-empty"><i class="fas fa-file-circle-question" aria-hidden="true"></i><span>Изберете файл от папка Downloads вляво, за да разгледате неговите свойства (<strong>Properties</strong>).</span></div>';
 const TABS = [['general', 'General'], ['signature', 'Digital Signatures'], ['details', 'Details']];
 
 export function render(comp) {
@@ -20,7 +24,7 @@ export function render(comp) {
   return `
     <section id="${esc(id)}" class="component il-card fi-card">
       <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+      ${comp.lead ? `<p class="pil-desc">${formatInline(comp.lead)}</p>` : ''}
       <div class="fi-layout">
         <div class="fi-pane">
           <div class="os-window-titlebar light"><span>Downloads</span></div>
@@ -55,17 +59,57 @@ export function init(comp) {
   let tab = 'general';
   let verdict = {};            // file index -> 'install' | 'reject'
   let pins = {};               // file index -> Set of row keys
+  let checked = {};            // file index -> { ok: boolean, missing?: boolean, text: string }
 
   const pinsOf = i => (pins[i] = pins[i] || new Set());
+
+  function evaluateFile(f, i) {
+    const v = verdict[i];
+    if (!v) {
+      return {
+        ok: false,
+        missing: true,
+        text: 'Изберете решение („Инсталирам“ или „Не инсталирам“), преди да проверите файла.'
+      };
+    }
+    const pinned = f.rows.filter(r => pinsOf(i).has(r.key));
+    const wrongPins = f.verdict === 'reject' && v === 'reject' ? pinned.filter(r => !r.flag) : [];
+    const goodPins = pinned.filter(r => r.flag);
+    let ok = false;
+    let text;
+    if (v !== f.verdict) {
+      text = f.verdict === 'install'
+        ? 'Този инсталатор е безопасен. Проверете отново официалния източник, цифровия подпис и размера му.'
+        : 'Този файл крие риск и не бива да се стартира. Разгледайте внимателно източника, разширението и цифровия подпис в трите раздела.';
+    } else if (f.verdict === 'install') {
+      ok = true;
+      text = f.okWhy;
+    } else if (!goodPins.length) {
+      text = 'Правилно отказахте инсталацията, но не сте маркирали ред в свойствата, който доказва защо файлът е опасен.';
+    } else {
+      ok = !wrongPins.length;
+      text = goodPins.map(r => r.flag).join(' ');
+    }
+    if (wrongPins.length) {
+      ok = false;
+      text += ' ' + wrongPins.map(r => `Свойството „${r.label}: ${r.value}“ е нормално и само по себе си не е признак за опасност.`).join(' ');
+    }
+    return { ok, missing: false, text };
+  }
 
   function paintList() {
     root.querySelectorAll('.fi-file').forEach(b => {
       const i = Number(b.dataset.i);
+      const res = checked[i];
       b.classList.toggle('is-open', i === current);
+      b.classList.toggle('is-checked-ok', Boolean(res && !res.missing && res.ok));
+      b.classList.toggle('is-checked-bad', Boolean(res && !res.missing && !res.ok));
       b.setAttribute('aria-pressed', String(i === current));
       const v = verdict[i];
       const tag = b.querySelector('.fi-file-verdict');
-      tag.textContent = v === 'install' ? 'Инсталирам' : v === 'reject' ? 'Не инсталирам' : '';
+      const baseLabel = v === 'install' ? 'Инсталирам' : v === 'reject' ? 'Не инсталирам' : '';
+      const mark = res && !res.missing ? (res.ok ? ' ✓' : ' ✗') : '';
+      tag.textContent = baseLabel + mark;
       tag.className = 'fi-file-verdict' + (v ? ' is-' + v : '');
     });
   }
@@ -88,21 +132,69 @@ export function init(comp) {
       <div class="fi-tabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" class="fi-tab${k === tab ? ' on' : ''}" aria-selected="${k === tab}" data-tab="${k}">${l}</button>`).join('')}</div>
       <div class="fi-rows">${rows.map(r => rowHtml(r, current)).join('') || '<p class="l31-muted">Няма данни.</p>'}</div>
       <div class="fi-foot">
-      <p class="l31-muted fi-hint">При съмнителен файл щракнете върху реда в свойствата, който доказва защо файлът е опасен. Щракнете повторно, за да премахнете маркировката.</p>
-      <div class="fi-verdicts">
-        <button type="button" class="pc-chip fi-verdict" data-v="install" aria-pressed="${verdict[current] === 'install'}">Инсталирам</button>
-        <button type="button" class="pc-chip fi-verdict" data-v="reject" aria-pressed="${verdict[current] === 'reject'}">Не инсталирам</button>
-      </div></div>`;
+        <p class="l31-muted fi-hint">При съмнителен файл щракнете върху реда в свойствата, който доказва защо файлът е опасен. Щракнете повторно, за да премахнете маркировката.</p>
+        <div class="fi-verdicts">
+          <button type="button" class="pc-btn fi-verdict" data-v="install" aria-pressed="${verdict[current] === 'install'}">Инсталирам</button>
+          <button type="button" class="pc-btn fi-verdict" data-v="reject" aria-pressed="${verdict[current] === 'reject'}">Не инсталирам</button>
+        </div>
+      </div>`;
   }
 
   function clearFb() { fb.className = 'pil-feedback fi-feedback'; fb.innerHTML = ''; }
 
+  function paintSummary() {
+    const items = [];
+    let score = 0;
+    let checkedCount = 0;
+    files.forEach((f, i) => {
+      const res = checked[i];
+      if (!res || res.missing) return;
+      checkedCount++;
+      if (res.ok) score++;
+      items.push(`<li class="${res.ok ? 'l31-ok' : 'l31-no'}"><strong>${esc(f.name)}</strong> - ${esc(res.text)}</li>`);
+    });
+    if (!checkedCount) {
+      clearFb();
+      return;
+    }
+    const remaining = files.length - checkedCount;
+    const allOk = checkedCount === files.length && score === files.length;
+    const summaryLine = remaining > 0
+      ? `Проверени ${checkedCount} от ${files.length} файла.`
+      : `Резултат ${score} от ${files.length}.`;
+    fb.className = 'pil-feedback fi-feedback ' + (allOk ? 'ok' : score === checkedCount ? 'ok' : 'bad');
+    fb.innerHTML = `<strong>${summaryLine}</strong><ul>${items.join('')}</ul>`;
+  }
+
   function togglePin(key) {
     const set = pinsOf(current);
     if (set.has(key)) set.delete(key); else set.add(key);
-    clearFb(); paintWindow();
+    delete checked[current];
+    paintList();
+    paintWindow();
+    if (fb.innerHTML) paintSummary();
     const el = win.querySelector(`.fi-row[data-key="${key}"]`);
     if (el) el.focus();
+  }
+
+  function checkAllReady() {
+    let anySelected = false;
+    files.forEach((f, i) => {
+      if (verdict[i]) {
+        anySelected = true;
+        checked[i] = evaluateFile(f, i);
+      }
+    });
+    if (!anySelected) {
+      fb.className = 'pil-feedback fi-feedback bad';
+      fb.innerHTML = current !== null
+        ? `<strong>${esc(files[current].name)}</strong> - Изберете решение („Инсталирам“ или „Не инсталирам“), преди да проверите файла.`
+        : '<strong>Изберете файл от папка Downloads вляво</strong> и посочете решение („Инсталирам“ или „Не инсталирам“), за да го проверите.';
+      return;
+    }
+    paintList();
+    paintWindow();
+    paintSummary();
   }
 
   root.addEventListener('click', e => {
@@ -113,40 +205,29 @@ export function init(comp) {
     const row = e.target.closest('.fi-row');
     if (row) { togglePin(row.dataset.key); return; }
     const v = e.target.closest('.fi-verdict');
-    if (v) { verdict[current] = v.dataset.v; clearFb(); paintList(); paintWindow(); return; }
-    if (e.target.closest('.fi-check')) check();
-    if (e.target.closest('.fi-reset')) { verdict = {}; pins = {}; current = null; win.innerHTML = EMPTY; clearFb(); paintList(); }
+    if (v) {
+      verdict[current] = v.dataset.v;
+      delete checked[current];
+      paintList();
+      paintWindow();
+      if (fb.innerHTML) paintSummary();
+      return;
+    }
+    if (e.target.closest('.fi-check')) { checkAllReady(); return; }
+    if (e.target.closest('.fi-reset')) {
+      verdict = {};
+      pins = {};
+      checked = {};
+      current = null;
+      win.innerHTML = EMPTY;
+      clearFb();
+      paintList();
+    }
   });
   root.addEventListener('keydown', e => {
     const row = e.target.closest && e.target.closest('.fi-row');
     if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePin(row.dataset.key); }
   });
-
-  function check() {
-    const items = [];
-    let score = 0;
-    files.forEach((f, i) => {
-      const v = verdict[i];
-      const pinned = f.rows.filter(r => pinsOf(i).has(r.key));
-      const wrongPins = f.verdict === 'reject' && v === 'reject' ? pinned.filter(r => !r.flag) : [];
-      const goodPins = pinned.filter(r => r.flag);
-      let ok = false, text;
-      if (!v) text = 'все още не сте избрали решение („Инсталирам“ или „Не инсталирам“).';
-      else if (v !== f.verdict) text = f.verdict === 'install'
-        ? 'този инсталатор е безопасен. Проверете отново официалния източник, цифровия подпис и размера му.'
-        : 'този файл крие риск и не бива да се стартира. Разгледайте внимателно източника, разширението и цифровия подпис в трите раздела.';
-      else if (f.verdict === 'install') { ok = true; text = f.okWhy; }
-      else if (!goodPins.length) text = 'правилно отказахте инсталацията, но не сте маркирали ред в свойствата, който доказва защо файлът е опасен.';
-      else { ok = !wrongPins.length; text = goodPins.map(r => r.flag).join(' '); }
-      if (ok && wrongPins.length) ok = false;
-      if (wrongPins.length) text += ' ' + wrongPins.map(r => `Свойството „${r.label}: ${r.value}“ е нормално и само по себе си не е признак за опасност.`).join(' ');
-      if (ok) score++;
-      items.push(`<li class="${ok ? 'l31-ok' : 'l31-no'}"><strong>${esc(f.name)}</strong> - ${esc(text)}</li>`);
-    });
-    const all = score === files.length;
-    fb.className = 'pil-feedback fi-feedback ' + (all ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>Резултат ${score} от ${files.length}.</strong><ul>${items.join('')}</ul>`;
-  }
 
   paintList();
 }

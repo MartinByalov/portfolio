@@ -160,28 +160,80 @@ export function initMediaPlaceholders() {
 
   const bindMediaContainer = (container) => {
     const img = container.querySelector('img');
-    if (!img) return;
+    if (img) {
+      let retried = false;
+
+      const handleSuccess = () => {
+        container.classList.add('image-loaded');
+        container.classList.remove('image-failed');
+        img.classList.add('lb-zoomable');
+        if (!img.getAttribute('title')) {
+          img.setAttribute('title', 'Кликнете за преглед в пълен размер');
+        }
+      };
+
+      const handleFailure = () => {
+        if (!retried) {
+          retried = true;
+          if (img.src && img.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')) {
+            img.src = img.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/');
+            return;
+          }
+          if (img.src && img.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')) {
+            img.src = img.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/');
+            return;
+          }
+        }
+        container.classList.remove('image-loaded');
+        container.classList.add('image-failed');
+      };
+
+      img.addEventListener('load', handleSuccess);
+      img.addEventListener('error', handleFailure);
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          handleSuccess();
+        } else if (img.src) {
+          handleFailure();
+        }
+      } else if (img.src) {
+        // Actively ensure browser triggers load
+        const preloader = new Image();
+        preloader.onload = () => handleSuccess();
+        preloader.onerror = () => handleFailure();
+        preloader.src = img.src;
+      }
+      return;
+    }
+
+    const video = container.querySelector('video.lesson-placeholder-video');
+    if (!video) return;
 
     let retried = false;
 
-    const handleSuccess = () => {
+    const handleVideoSuccess = () => {
       container.classList.add('image-loaded');
       container.classList.remove('image-failed');
-      img.classList.add('lb-zoomable');
-      if (!img.getAttribute('title')) {
-        img.setAttribute('title', 'Кликнете за преглед в пълен размер');
+      video.classList.add('lb-zoomable');
+      if (!video.getAttribute('title')) {
+        video.setAttribute('title', 'Кликнете за преглед в пълен размер');
       }
+      video.play().catch(() => {});
     };
 
-    const handleFailure = () => {
-      if (!retried) {
+    const handleVideoFailure = () => {
+      if (!retried && !video.dataset.retried) {
         retried = true;
-        if (img.src && img.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')) {
-          img.src = img.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/');
+        video.dataset.retried = '1';
+        if (video.src && video.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')) {
+          video.src = video.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/');
+          video.load();
           return;
         }
-        if (img.src && img.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')) {
-          img.src = img.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/');
+        if (video.src && video.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')) {
+          video.src = video.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/');
+          video.load();
           return;
         }
       }
@@ -189,21 +241,12 @@ export function initMediaPlaceholders() {
       container.classList.add('image-failed');
     };
 
-    img.addEventListener('load', handleSuccess);
-    img.addEventListener('error', handleFailure);
+    video.addEventListener('loadeddata', handleVideoSuccess);
+    video.addEventListener('canplay', handleVideoSuccess);
+    video.addEventListener('error', handleVideoFailure);
 
-    if (img.complete) {
-      if (img.naturalWidth > 0) {
-        handleSuccess();
-      } else if (img.src) {
-        handleFailure();
-      }
-    } else if (img.src) {
-      // Actively ensure browser triggers load
-      const preloader = new Image();
-      preloader.onload = () => handleSuccess();
-      preloader.onerror = () => handleFailure();
-      preloader.src = img.src;
+    if (video.readyState >= 2) {
+      handleVideoSuccess();
     }
   };
 

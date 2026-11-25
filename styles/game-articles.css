@@ -182,3 +182,52 @@
 @media (max-width: 700px) {
   .gp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Mellowfin sprite strip: 6 static frames on the left + animated stacked walk cycle on the right */
+.gp-fox-strip {
+  display: grid;
+  grid-template-columns: 6fr 1fr;
+  align-items: center;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: #e9efe8;
+  overflow: hidden;
+}
+.gp-fox-frames img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.gp-fox-live-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-left: 2px dashed rgba(15, 74, 85, 0.28);
+  background: rgba(15, 74, 85, 0.05);
+}
+.gp-fox-live {
+  width: 100%;
+  aspect-ratio: 116 / 157;
+  overflow: hidden;
+  position: relative;
+}
+.gp-fox-live img {
+  display: block;
+  width: 600% !important;
+  max-width: none !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  animation: gp-fox-walk 0.72s steps(6) infinite;
+  pointer-events: none;
+}
+@keyframes gp-fox-walk {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}

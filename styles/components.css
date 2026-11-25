@@ -2780,6 +2780,10 @@ body.portfolio-mode .main-portfolio-content {
 .image-placeholder-container.image-loaded img,
 .image-placeholder-wrapper.image-loaded img,
 .lesson-inline-media-card.image-loaded img,
+.image-placeholder-container.image-loaded video.lesson-placeholder-video,
+.image-placeholder-wrapper.image-loaded video.lesson-placeholder-video,
+.lesson-inline-media-card.image-loaded video.lesson-placeholder-video,
+.lb-image video.lesson-video-gif,
 .interactive-workbench-container img,
 .timeline-component-container img,
 .lb-image img,
@@ -2794,6 +2798,10 @@ body.portfolio-mode .main-portfolio-content {
 .image-placeholder-container.image-loaded img:hover,
 .image-placeholder-wrapper.image-loaded img:hover,
 .lesson-inline-media-card.image-loaded img:hover,
+.image-placeholder-container.image-loaded video.lesson-placeholder-video:hover,
+.image-placeholder-wrapper.image-loaded video.lesson-placeholder-video:hover,
+.lesson-inline-media-card.image-loaded video.lesson-placeholder-video:hover,
+.lb-image video.lesson-video-gif:hover,
 .interactive-workbench-container img:hover,
 .timeline-component-container img:hover,
 .lb-image img:hover,
@@ -2866,7 +2874,8 @@ body.portfolio-mode .main-portfolio-content {
   text-align: center;
   max-width: 100%;
 }
-.lb-lightbox-img {
+.lb-lightbox-img,
+.lb-lightbox-video {
   max-width: 88vw;
   max-height: 86vh;
   width: auto;
@@ -2884,7 +2893,8 @@ body.lb-lightbox-open {
     max-height: 88vh;
     padding: 6px;
   }
-  .lb-lightbox-img {
+  .lb-lightbox-img,
+  .lb-lightbox-video {
     max-width: 92vw;
     max-height: 84vh;
   }

@@ -2,7 +2,7 @@
 
 import { initAccordion } from './accordion-behavior.js';
 import { renderRichBlock } from './lesson-media.js';
-import { getCleanMediaInfo } from '../utils/media.js';
+import { getCleanMediaInfo, isVideoMediaPath } from '../utils/media.js';
 import * as InteractiveMatching from './interactive-matching.js';
 import * as InteractiveFill from './interactive-fill.js';
 import * as InteractiveStepGuide from './interactive-step-guide.js';
@@ -39,6 +39,15 @@ function esc(s) {
 // Nested content blocks
 
 function renderImageBlock(b) {
+  const isVideo = isVideoMediaPath(b.src) || b.mediaType === 'video' || b.gifMode === true;
+  if (isVideo) {
+    const posterAttr = b.poster ? ' poster="' + esc(b.poster) + '"' : '';
+    const onError = "if(!this.dataset.retried){if(this.src&&this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){this.dataset.retried='1';this.src=this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/','raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/');this.load();}else if(this.src&&this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){this.dataset.retried='1';this.src=this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/','cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/');this.load();}}";
+    return '<figure class="lb-image">'
+      + '<video class="lesson-video-gif" src="' + esc(b.src) + '"' + posterAttr + ' aria-label="' + esc(b.alt || '') + '" autoplay loop muted playsinline preload="auto" disablepictureinpicture onerror="' + onError + '"></video>'
+      + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
+      + '</figure>';
+  }
   return '<figure class="lb-image">'
     + '<img src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '" loading="lazy" onerror="if(this.src.includes(\'cdn.jsdelivr.net\')){this.src=this.src.replace(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\',\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\');}">'
     + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
@@ -55,48 +64,69 @@ function renderImagePlaceholderBlock(b) {
   const imageAlt = b.alt || label;
   const desc = b.description || b.desc || '';
   const cleanDesc = getCleanDescription(desc);
-  const icon = b.icon || 'fas fa-image';
-  const stepText = b.step || b.badge || 'Екранна снимка (Placeholder)';
   const rawPath = b.src || b.path || b.fileName || '';
+  const isVideo = isVideoMediaPath(rawPath) || b.mediaType === 'video' || b.gifMode === true;
+  const icon = b.icon || (isVideo ? 'fas fa-film' : 'fas fa-image');
+  const stepText = b.step || b.badge || (isVideo ? 'Видео (GIF режим)' : 'Екранна снимка (Placeholder)');
+  const fileIcon = isVideo ? 'fas fa-file-video' : 'fas fa-file-image';
+  const posterAttr = b.poster ? ' poster="' + esc(b.poster) + '"' : '';
   const isMini = b.size === 'mini' || b.variant === 'mini' || b.size === 'compact' || b.variant === 'compact';
   const isFloat = b.float === 'right' || b.align === 'right';
+  const hideMetadata = b.hideMetadata === true;
 
   const { fullPath, relativePath, fileName } = getCleanMediaInfo(rawPath);
   const displayTitle = label;
   const displayFile = relativePath || fileName;
 
+  const miniOnLoadVideo = "const c = this.closest('.lesson-inline-media-card'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); } this.play().catch(function(){});";
+  const miniOnErrVideo = "const c = this.closest('.lesson-inline-media-card'); if(!this.dataset.retried && this.src && this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/'); this.load(); } else if(!this.dataset.retried && this.src && this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/'); this.load(); } else { if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); } }";
+
+  const fullOnLoadVideo = "const c = this.closest('.image-placeholder-wrapper'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); } this.play().catch(function(){});";
+  const fullOnErrVideo = "const c = this.closest('.image-placeholder-wrapper'); if(!this.dataset.retried && this.src && this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/'); this.load(); } else if(!this.dataset.retried && this.src && this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/'); this.load(); } else { if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); } }";
+
   if (isMini) {
     const wrapClass = isFloat ? 'lesson-media-float' : 'lesson-inline-media-wrap';
     const wrapStyle = isFloat ? '' : 'margin: 1rem 0; max-width: 260px;';
+    const miniMediaEl = rawPath
+      ? (isVideo
+          ? '<video src="' + esc(fullPath || rawPath) + '"' + posterAttr + ' aria-label="' + esc(imageAlt) + '" autoplay loop muted playsinline preload="auto" disablepictureinpicture class="lesson-placeholder-video" onloadeddata="' + miniOnLoadVideo + '" onerror="' + miniOnErrVideo + '"></video>'
+          : '<img src="' + esc(fullPath || rawPath) + '" alt="' + esc(imageAlt) + '" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest(\'.lesson-inline-media-card\'); if(c){ c.classList.add(\'image-loaded\'); c.classList.remove(\'image-failed\'); }" onerror="const c = this.closest(\'.lesson-inline-media-card\'); if(this.src && this.src.includes(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\')){ this.src = this.src.replace(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\', \'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\'); } else if(this.src && this.src.includes(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\')){ this.src = this.src.replace(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\', \'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\'); } else { if(c){ c.classList.remove(\'image-loaded\'); c.classList.add(\'image-failed\'); } }">')
+      : '';
     return '<div class="' + wrapClass + '"' + (wrapStyle ? ' style="' + wrapStyle + '"' : '') + '>'
       + '<div class="lesson-inline-media-card">'
-      + (rawPath ? '<img src="' + esc(fullPath || rawPath) + '" alt="' + esc(imageAlt) + '" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest(\'.lesson-inline-media-card\'); if(c){ c.classList.add(\'image-loaded\'); c.classList.remove(\'image-failed\'); }" onerror="const c = this.closest(\'.lesson-inline-media-card\'); if(this.src && this.src.includes(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\')){ this.src = this.src.replace(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\', \'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\'); } else if(this.src && this.src.includes(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\')){ this.src = this.src.replace(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\', \'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\'); } else { if(c){ c.classList.remove(\'image-loaded\'); c.classList.add(\'image-failed\'); } }">' : '')
+      + miniMediaEl
       + '<div class="lesson-micro-placeholder-box">'
       + '<span class="lesson-micro-badge"><i class="' + esc(icon) + '"></i> ' + esc(stepText) + '</span>'
       + '<div class="lesson-micro-title">' + esc(displayTitle) + '</div>'
-      + (displayFile ? '<div class="lesson-micro-path" title="Очакван файл: ' + esc(displayFile) + '"><i class="fas fa-file-image" style="margin-right: 4px;"></i>' + esc(fileName || displayFile) + '</div>' : '')
+      + (displayFile ? '<div class="lesson-micro-path" title="Очакван файл: ' + esc(displayFile) + '"><i class="' + fileIcon + '" style="margin-right: 4px;"></i>' + esc(fileName || displayFile) + '</div>' : '')
       + '</div>'
-      + ((cleanDesc || displayFile) ? '<div class="lesson-micro-caption">' + (cleanDesc ? esc(cleanDesc) : '') + (fileName ? '<span class="lesson-media-file-tag" title="Очакван файл"><i class="fas fa-file-image"></i> Файл: ' + esc(fileName) + '</span>' : '') + '</div>' : '')
+      + (!hideMetadata && (cleanDesc || displayFile) ? '<div class="lesson-micro-caption">' + (cleanDesc ? esc(cleanDesc) : '') + (fileName ? '<span class="lesson-media-file-tag" title="Очакван файл"><i class="' + fileIcon + '"></i> Файл: ' + esc(fileName) + '</span>' : '') + '</div>' : '')
       + '</div>'
       + '</div>';
   }
 
+  const fullMediaEl = rawPath
+    ? (isVideo
+        ? '<video src="' + esc(fullPath || rawPath) + '"' + posterAttr + ' aria-label="' + esc(imageAlt) + '" autoplay loop muted playsinline preload="auto" disablepictureinpicture class="lesson-placeholder-video" onloadeddata="' + fullOnLoadVideo + '" onerror="' + fullOnErrVideo + '"></video>'
+        : '<img src="' + esc(fullPath || rawPath) + '" alt="' + esc(imageAlt) + '" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest(\'.image-placeholder-wrapper\'); if(c){ c.classList.add(\'image-loaded\'); c.classList.remove(\'image-failed\'); }" onerror="const c = this.closest(\'.image-placeholder-wrapper\'); if(this.src && this.src.includes(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\')){ this.src = this.src.replace(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\', \'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\'); } else if(this.src && this.src.includes(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\')){ this.src = this.src.replace(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\', \'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\'); } else { if(c){ c.classList.remove(\'image-loaded\'); c.classList.add(\'image-failed\'); } }">')
+    : '';
+
   return '<figure class="lb-image image-placeholder-wrapper" style="margin: 1.5rem 0; text-align: center;">'
-    + (rawPath ? '<img src="' + esc(fullPath || rawPath) + '" alt="' + esc(imageAlt) + '" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest(\'.image-placeholder-wrapper\'); if(c){ c.classList.add(\'image-loaded\'); c.classList.remove(\'image-failed\'); }" onerror="const c = this.closest(\'.image-placeholder-wrapper\'); if(this.src && this.src.includes(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\')){ this.src = this.src.replace(\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\', \'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\'); } else if(this.src && this.src.includes(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\')){ this.src = this.src.replace(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets/main/assets/\', \'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets/main/assets/\'); } else { if(c){ c.classList.remove(\'image-loaded\'); c.classList.add(\'image-failed\'); } }">' : '')
+    + fullMediaEl
     + '<div class="lesson-image-placeholder">'
-    + '<div class="placeholder-badge"><i class="fas fa-camera"></i> ' + esc(stepText)
-    + (fileName ? ' <span class="placeholder-filename-badge" style="margin-left: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; text-transform: none; color: #1e40af; background: #dbeafe; padding: 2px 8px; border-radius: 4px; border: 1px solid #bfdbfe;"><i class="fas fa-file-image" style="margin-right: 4px;"></i>' + esc(fileName) + '</span>' : '')
+    + '<div class="placeholder-badge"><i class="' + (isVideo ? 'fas fa-film' : 'fas fa-camera') + '"></i> ' + esc(stepText)
+    + (fileName ? ' <span class="placeholder-filename-badge" style="margin-left: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; text-transform: none; color: #1e40af; background: #dbeafe; padding: 2px 8px; border-radius: 4px; border: 1px solid #bfdbfe;"><i class="' + fileIcon + '" style="margin-right: 4px;"></i>' + esc(fileName) + '</span>' : '')
     + '</div>'
     + '<div class="placeholder-body">'
     + '<div class="placeholder-icon-wrap"><i class="' + esc(icon) + '"></i></div>'
     + '<div class="placeholder-text-wrap">'
-    + '<h4 class="placeholder-heading">' + esc(displayTitle) + '</h4>'
-    + (desc ? '<p class="placeholder-desc">' + esc(desc) + '</p>' : '')
-    + (displayFile ? '<div class="placeholder-file-path" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: #334155; background: #e2e8f0; padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1;"><i class="fas fa-file-image" style="color: #64748b;"></i> <span>Очакван файл:</span> <code style="color: #0f172a; background: #ffffff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">' + esc(displayFile) + '</code></div>' : '')
+    + (hideMetadata ? '' : '<h4 class="placeholder-heading">' + esc(displayTitle) + '</h4>')
+    + (hideMetadata || !desc ? '' : '<p class="placeholder-desc">' + esc(desc) + '</p>')
+    + (displayFile ? '<div class="placeholder-file-path" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: #334155; background: #e2e8f0; padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1;"><i class="' + fileIcon + '" style="color: #64748b;"></i> <span>Очакван файл:</span> <code style="color: #0f172a; background: #ffffff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">' + esc(displayFile) + '</code></div>' : '')
     + '</div>'
     + '</div>'
     + '</div>'
-    + (label || cleanDesc ? '<figcaption class="image-placeholder-caption" style="margin-top: 0.6rem; font-size: 0.88rem; color: #64748b;"><strong>' + esc(label) + '</strong>' + (cleanDesc ? ' – ' + esc(cleanDesc) : '') + (fileName ? '<span class="lesson-media-file-tag" title="Очакван файл"><i class="fas fa-file-image"></i> Файл: ' + esc(fileName) + '</span>' : '') + '</figcaption>' : '')
+    + (!hideMetadata && (label || cleanDesc) ? '<figcaption class="image-placeholder-caption" style="margin-top: 0.6rem; font-size: 0.88rem; color: #64748b;"><strong>' + esc(label) + '</strong>' + (cleanDesc ? ' – ' + esc(cleanDesc) : '') + (fileName ? '<span class="lesson-media-file-tag" title="Очакван файл"><i class="' + fileIcon + '"></i> Файл: ' + esc(fileName) + '</span>' : '') + '</figcaption>' : '')
     + '</figure>';
 }
 

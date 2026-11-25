@@ -104,7 +104,7 @@ function renderCardsCatalog() {
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge blue">
-                <i class="fa-solid fa-fish"></i> Игри &amp; Пиксели
+                <i class="fa-solid fa-fish"></i> Python, SciPy &amp; Canvas 2D
               </span>
               <span class="other-card-time">
                 <i class="fa-regular fa-clock"></i> ~12 мин
@@ -112,9 +112,9 @@ function renderCardsCatalog() {
             </div>
 
             <div class="other-card-body">
-              <h2 class="other-card-title">Карта на игра от една рисувана картина</h2>
+              <h2 class="other-card-title">Пикселни карти и навигация с A* чрез Python, SciPy и Canvas 2D</h2>
               <p class="other-card-desc">
-                Как от една рисувана картина се изчисляват пътеката, водата и обектите и как тест доказва, че героят остава на пътеката.
+                Как с Python, NumPy и SciPy се извличат маски за проходимост, вода и Y-дълбочина директно от 2D илюстрация и как TypeScript двигател с Canvas 2D управлява навигацията с A*.
               </p>
             </div>
 
@@ -158,7 +158,7 @@ function renderCardsCatalog() {
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge blue">
-                <i class="fa-solid fa-earth-europe"></i> 3D &amp; Криптография
+                <i class="fa-solid fa-earth-europe"></i> Three.js, H3 &amp; WebCrypto
               </span>
               <span class="other-card-time">
                 <i class="fa-regular fa-clock"></i> ~20 мин
@@ -166,9 +166,9 @@ function renderCardsCatalog() {
             </div>
 
             <div class="other-card-body">
-              <h2 class="other-card-title">Глобус от диорами и артефакти, които падат по тайна програма</h2>
+              <h2 class="other-card-title">Сферичен 3D глобус и криптографски сертификати с Three.js, H3, Cloudflare и WebCrypto</h2>
               <p class="other-card-desc">
-                Как рисувани 3D диорами се събират върху глобус от шестоъгълни клетки и как артефакти падат по таен график, пазят се в Drive и се подписват.
+                Как 3D диорами се компилират в двоични буфери и се проектират върху H3 геодезична мрежа с Three.js, и как Cloudflare Durable Objects и WebCrypto (Ed25519) синхронизират и подписват игрови артефакти.
               </p>
             </div>
 

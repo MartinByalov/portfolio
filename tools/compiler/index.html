@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Програмиране</title>
+    <meta name="tool-title" content="Програмиране">
+    <meta name="tool-icon" content="fa-solid fa-code">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <!-- Codicon + Seti са същите икони, които OneCompiler използва в своя Explorer -->
+    <link rel="stylesheet" href="assets/codicon.css">
+    <style>
+        @font-face {
+            font-family: "seti";
+            src: url("assets/seti.woff") format("woff");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --site-ink: var(--text-main, #1d1b31);
+            --site-muted: var(--text-muted, #64748b);
+            --site-panel: var(--card-bg, #fff);
+            --site-bg: var(--section-bg, #f4f7f6);
+            --site-border: var(--card-border, #edf2f7);
+            --site-orange: var(--accent-orange, #f17a3e);
+        }
+
+        html, body, body.tools-embedded {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            color-scheme: dark;
+            background: #09090b;
+            color: var(--site-ink);
+            font: 14px/1.45 "Poppins", "Segoe UI", sans-serif;
+        }
+
+        body.tools-embedded .tools-page-shell {
+            display: flex;
+            flex: 0 0 auto;
+            width: 100%;
+            min-height: 0;
+            height: calc(100vh - 60px);
+            height: calc(100dvh - 60px);
+            padding: 0;
+            box-sizing: border-box;
+            background: #09090b;
+        }
+
+        /* Дизайн токени на OneCompiler (dark тема) - стойностите са взети от техния CSS. */
+        .compiler-workspace {
+            --oc-background: oklch(14.1% .005 285.823);
+            --oc-foreground: oklch(98.5% 0 0);
+            --oc-muted: oklch(27.4% .006 286.033);
+            --oc-muted-foreground: oklch(70.5% .015 286.067);
+            --oc-accent: oklch(27.4% .006 286.033);
+            --oc-accent-foreground: oklch(98.5% 0 0);
+            --oc-border: oklch(100% 0 0 / .1);
+            --oc-input: oklch(100% 0 0 / .15);
+            --oc-primary: oklch(59% .22 268.7);
+            --oc-folder: oklch(79.5% .184 86.047);
+            --oc-radius: .65rem;
+
+            /* Задават се от compiler.js според ширината и състоянието на Explorer/Search. */
+            --oc-panel-width: 220px;
+            --oc-run-right: 40px;
+
+            position: relative;
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--oc-background);
+            color: var(--oc-foreground);
+        }
+
+        .oc-panel,
+        .oc-panel *,
+        .oc-panel *::before,
+        .oc-panel *::after { box-sizing: border-box; }
+
+        /* Побеждава глобалното `* { font-family: "Poppins" }` от styles/theme.css, за да ползва точния шрифт на OneCompiler. */
+        .oc-panel,
+        .oc-panel :not(.codicon):not(.oc-file-icon):not(.oc-result-line) {
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Скрит елемент за връщане на фокуса към родителя, за да засичаме клик върху реалните бутони Explorer/Search в OneCompiler. */
+        .oc-focus-sink {
+            position: absolute;
+            top: 0;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            border: 0;
+            opacity: 0;
+        }
+
+        /* Невидима рамка около реалните бутони Explorer (4..36, 8..40) и Search (4..36, 44..76) на OneCompiler:
+           центърът на всеки бутон остава свободен, за да мине кликът директно в OneCompiler. */
+        .oc-hit-strip {
+            position: absolute;
+            z-index: 5;
+            background: transparent;
+        }
+
+        .oc-hit-top    { left: 0;  top: 0;  width: 42px; height: 10px; }
+        .oc-hit-left-f { left: 0;  top: 10px; width: 6px;  height: 30px; }
+        .oc-hit-right-f{ left: 34px; top: 10px; width: 8px; height: 30px; }
+        .oc-hit-mid    { left: 0;  top: 40px; width: 42px; height: 6px; }
+        .oc-hit-left-s { left: 0;  top: 46px; width: 6px;  height: 30px; }
+        .oc-hit-right-s{ left: 34px; top: 46px; width: 8px; height: 30px; }
+        .oc-hit-bottom { left: 0;  top: 76px; width: 42px; height: 10px; }
+
+        .oc-activity-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .oc-activity-group.bottom { margin-top: auto; }
+
+        .oc-activity-button {
+            display: flex;
+            width: 32px;
+            height: 32px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: calc(var(--oc-radius) - 2px);
+            background: transparent;
+            color: var(--oc-muted-foreground);
+            cursor: pointer;
+            transition: color .15s, background-color .15s;
+        }
+
+        .oc-activity-button:hover {
+            background: color-mix(in oklab, var(--oc-accent) 50%, transparent);
+            color: var(--oc-foreground);
+        }
+
+        .oc-activity-button.active,
+        .oc-activity-button.active:hover {
+            background: var(--oc-accent);
+            color: var(--oc-accent-foreground);
+        }
+
+        .oc-activity-button:focus-visible {
+            outline: 2px solid var(--oc-primary);
+            outline-offset: -2px;
+        }
+
+        .oc-activity-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ---------- Side panel (Explorer / Search — ляга точно върху 12% панела на OneCompiler) ---------- */
+        .oc-panel {
+            position: absolute;
+            z-index: 4;
+            top: 0;
+            left: 40px;
+            bottom: 24px;
+            display: flex;
+            width: var(--oc-panel-width);
+            min-width: 0;
+            flex-direction: column;
+            overflow: hidden;
+            border-right: 1px solid var(--oc-border);
+            background: #0f0f11;
+            color: var(--oc-foreground);
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .oc-panel[hidden] { display: none; }
+
+        .oc-panel-header {
+            position: relative;
+            display: flex;
+            height: 44px;
+            min-height: 44px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            border-bottom: 1px solid var(--oc-border);
+        }
+
+        .oc-more-menu {
+            position: absolute;
+            z-index: 10;
+            top: 40px;
+            right: 6px;
+            min-width: 148px;
+            max-width: calc(100% - 12px);
+            padding: 4px;
+            border: 1px solid var(--oc-border);
+            border-radius: calc(var(--oc-radius) - 2px);
+            background: #18181b;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .55);
+        }
+
+        .oc-more-menu[hidden] { display: none; }
+
+        .oc-more-item {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border: 0;
+            border-radius: calc(var(--oc-radius) - 4px);
+            background: transparent;
+            color: var(--oc-foreground);
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.3;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .oc-more-item:hover {
+            background: var(--oc-accent);
+            color: var(--oc-accent-foreground);
+        }
+
+        .oc-more-sep {
+            height: 1px;
+            margin: 4px 0;
+            background: var(--oc-border);
+        }
+
+        .oc-panel-actions {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .oc-panel-action {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border: 0;
+            border-radius: calc(var(--oc-radius) - 4px);
+            background: transparent;
+            color: var(--oc-foreground);
+            opacity: .7;
+            cursor: pointer;
+            transition: opacity .15s, background-color .15s;
+        }
+
+        .oc-panel-action:hover {
+            opacity: 1;
+            background: var(--oc-accent);
+        }
+
+        .oc-panel-action:focus-visible {
+            outline: 1px solid var(--oc-primary);
+            outline-offset: -1px;
+        }
+
+        .oc-inline-create {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-top: 2px;
+            padding-right: 8px;
+            padding-bottom: 2px;
+        }
+
+        .oc-inline-create .codicon {
+            flex: 0 0 auto;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .oc-inline-create .codicon-folder { color: var(--oc-folder); }
+        .oc-inline-create .codicon-file { color: var(--oc-muted-foreground); }
+
+        .oc-inline-create input {
+            min-width: 0;
+            flex: 1 1 auto;
+            padding: 2px 6px;
+            border: 1px solid var(--oc-primary);
+            border-radius: calc(var(--oc-radius) - 4px);
+            outline: 0;
+            background: var(--oc-background);
+            color: var(--oc-foreground);
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .oc-inline-create input:focus { box-shadow: 0 0 0 1px var(--oc-primary); }
+        .oc-inline-create input::placeholder { color: color-mix(in oklab, var(--oc-muted-foreground) 50%, transparent); }
+
+        .oc-panel-title {
+            overflow: hidden;
+            color: var(--oc-muted-foreground);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .025em;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .oc-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--oc-muted) transparent;
+        }
+
+        /* ---------- Дърво ---------- */
+        .explorer-tree { padding: 4px 0 160px; }
+
+        .oc-row {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            margin: 0;
+            padding-top: 3px;
+            padding-right: 0;
+            padding-bottom: 3px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: inherit;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .oc-row:hover { background: color-mix(in oklab, var(--oc-accent) 50%, transparent); }
+        .oc-row:focus-visible { outline: 1px solid var(--oc-primary); outline-offset: -1px; }
+
+        .oc-file { gap: 6px; }
+
+        .oc-file[aria-current="true"],
+        .oc-file[aria-current="true"]:hover {
+            background: var(--oc-accent);
+            color: var(--oc-accent-foreground);
+        }
+
+        .oc-label {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .oc-chevron {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            margin-right: 2px;
+            transition: transform .2s;
+        }
+
+        .oc-folder.open > .oc-row .oc-chevron { transform: rotate(90deg); }
+
+        .compiler-workspace .oc-icon.codicon {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .compiler-workspace .oc-chevron .codicon { opacity: .8; }
+
+        .compiler-workspace .oc-folder-icon { margin-right: 6px; color: var(--oc-folder); }
+        .oc-folder .oc-folder-icon.is-open { display: none; }
+        .oc-folder.open > .oc-row .oc-folder-icon.is-open { display: inline-flex; }
+        .oc-folder.open > .oc-row .oc-folder-icon.is-closed { display: none; }
+
+        .oc-children { display: none; }
+        .oc-folder.open > .oc-children { display: block; }
+
+        .oc-file-icon {
+            display: flex;
+            width: var(--s, 20px);
+            height: var(--s, 20px);
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            font-family: "seti";
+            font-size: var(--s, 20px);
+            font-weight: normal;
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .oc-file-icon.is-label {
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-size: calc(var(--s, 20px) * .75);
+            font-weight: 700;
+        }
+
+        /* ---------- Search (1:1 с Search панела на OneCompiler) ---------- */
+        .oc-search-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 8px;
+        }
+
+        .oc-search-field {
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            border: 1px solid var(--oc-border);
+            border-radius: calc(var(--oc-radius) - 4px);
+            background: var(--oc-background);
+        }
+
+        .oc-search-field:focus-within {
+            border-color: var(--oc-primary);
+            box-shadow: 0 0 0 1px var(--oc-primary);
+        }
+
+        .oc-search-field.is-error {
+            border-color: oklch(70.4% .191 22.216);
+            box-shadow: 0 0 0 1px oklch(70.4% .191 22.216);
+        }
+
+        .oc-search-field[hidden] { display: none; }
+
+        .oc-search-field input {
+            min-width: 0;
+            flex: 1 1 auto;
+            padding: 4px 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--oc-foreground);
+            font: inherit;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .oc-search-field input::placeholder { color: var(--oc-muted-foreground); }
+
+        .oc-search-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .oc-search-flags {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+        }
+
+        .oc-search-btn {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: calc(var(--oc-radius) - 4px);
+            background: transparent;
+            color: var(--oc-muted-foreground);
+            cursor: pointer;
+            transition: color .15s, background-color .15s;
+        }
+
+        .oc-search-btn:hover {
+            background: var(--oc-accent);
+            color: var(--oc-foreground);
+        }
+
+        .oc-search-btn[aria-pressed="true"] {
+            background: color-mix(in oklab, var(--oc-primary) 20%, transparent);
+            color: var(--oc-primary);
+        }
+
+        .oc-search-btn:disabled {
+            opacity: .3;
+            pointer-events: none;
+        }
+
+        .oc-search-btn[hidden] { display: none; }
+
+        .oc-search-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #toggle-replace-btn[aria-pressed="true"] svg { transform: rotate(90deg); }
+
+        .oc-panel-action svg {
+            display: block;
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .oc-search-summary {
+            padding: 0 12px 6px;
+            color: var(--oc-muted-foreground);
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .oc-search-summary.is-error { color: oklch(70.4% .191 22.216); }
+        .oc-search-summary:empty { display: none; }
+
+        .oc-search-scroll { border-top: 1px solid var(--oc-border); }
+
+        .oc-search-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 16px;
+            color: var(--oc-muted-foreground);
+            text-align: center;
+        }
+
+        .oc-search-placeholder svg {
+            width: 28px;
+            height: 28px;
+            margin-bottom: 8px;
+            opacity: .3;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .oc-search-placeholder p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .oc-search-list { padding: 4px 0 160px; }
+
+        .oc-result-group-head {
+            display: flex;
+            align-items: center;
+            padding-right: 8px;
+        }
+
+        .oc-result-group-head:hover { background: color-mix(in oklab, var(--oc-accent) 50%, transparent); }
+
+        .oc-result-head {
+            display: flex;
+            min-width: 0;
+            flex: 1 1 auto;
+            align-items: center;
+            gap: 4px;
+            margin: 0;
+            padding: 3px 0 3px 4px;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-size: 13px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .oc-result-chev {
+            display: inline-flex;
+            width: 14px;
+            height: 14px;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            opacity: .7;
+        }
+
+        .oc-result-chev .codicon { font-size: 14px; line-height: 1; }
+        .oc-result-group.collapsed > .oc-result-lines { display: none; }
+        .oc-result-group:not(.collapsed) .oc-result-chev { transform: rotate(90deg); }
+
+        .oc-result-count {
+            flex: 0 0 auto;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: var(--oc-muted);
+            color: var(--oc-muted-foreground);
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.5;
+        }
+
+        .oc-result-line {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            margin: 0;
+            padding: 2px 8px 2px 28px;
+            border: 0;
+            background: transparent;
+            color: var(--oc-muted-foreground);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .oc-result-line:hover {
+            background: color-mix(in oklab, var(--oc-accent) 50%, transparent);
+            color: var(--oc-foreground);
+        }
+
+        .oc-line-text { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .compiler-workspace mark {
+            padding: 0;
+            border-radius: 2px;
+            background: color-mix(in oklab, var(--oc-primary) 45%, transparent);
+            color: var(--oc-foreground);
+        }
+
+        /* ---------- Редактор ---------- */
+        /* Iframe-ът НЕ се измества наляво с -40px, за да останат цели Ready, Terminal (root@sandbox:~#) и Settings. */
+        .compiler-frame-wrap {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+            background: var(--oc-background);
+        }
+
+        /* Изрязва се само 1px външната рамка (rounded border) на OneCompiler, без никакво рязане на съдържанието. */
+        .compiler-frame {
+            display: block;
+            width: calc(100% + 2px);
+            height: calc(100% + 2px);
+            border: 0;
+            background: #09090b;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-1px, -1px);
+            transition: opacity .15s ease;
+        }
+
+        .compiler-workspace.editor-ready .compiler-frame {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Оранжевият Run бутон покрива точно вградения Run бутон на OneCompiler (между езика и ⋮). */
+        .run-button {
+            position: absolute;
+            z-index: 3;
+            top: 5px;
+            right: var(--oc-run-right);
+            display: inline-flex;
+            width: 76px;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0;
+            border: 0;
+            border-radius: calc(var(--oc-radius) - 2px);
+            background: var(--site-orange);
+            box-shadow: 0 0 0 2px #121214;
+            color: #fff;
+            font-family: ui-sans-serif, system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            cursor: pointer;
+            transition: opacity .15s ease, background-color .15s ease;
+        }
+
+        .compiler-workspace.editor-ready .run-button {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .run-button:hover { background: #e9652d; }
+
+        .run-button-icon {
+            display: block;
+            width: 12px;
+            height: 12px;
+            flex: 0 0 auto;
+            fill: currentColor;
+        }
+
+        .run-button-label {
+            display: block;
+            line-height: 1;
+            transform: translateY(-0.5px);
+        }
+
+    </style>
+</head>
+
+<body>
+    <main class="compiler-workspace" id="compiler-workspace">
+        <section class="compiler-frame-wrap" aria-label="Редактор и компилатор">
+            <iframe
+                id="compiler-frame"
+                class="compiler-frame"
+                data-src="https://onecompiler.com/embed/?listenToEvents=true&amp;codeChangeEvent=true&amp;theme=dark"
+                aria-label="Онлайн редактор и компилатор"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+            <button class="oc-focus-sink" id="oc-focus-sink" type="button" tabindex="-1" aria-hidden="true"></button>
+            <div class="oc-hit-strip oc-hit-top"     data-hit="top"    aria-hidden="true"></div>
+            <div class="oc-hit-strip oc-hit-left-f"  data-hit="left-f" aria-hidden="true"></div>
+            <div class="oc-hit-strip oc-hit-right-f" data-hit="right-f" aria-hidden="true"></div>
+            <div class="oc-hit-strip oc-hit-mid"     data-hit="mid"    aria-hidden="true"></div>
+            <div class="oc-hit-strip oc-hit-left-s"  data-hit="left-s" aria-hidden="true"></div>
+            <div class="oc-hit-strip oc-hit-right-s" data-hit="right-s" aria-hidden="true"></div>
+            <div class="oc-hit-strip oc-hit-bottom"  data-hit="bottom" aria-hidden="true"></div>
+            <aside class="oc-panel" id="panel-files" aria-label="Explorer" hidden>
+                <div class="oc-panel-header">
+                    <span class="oc-panel-title">Explorer</span>
+                    <div class="oc-panel-actions">
+                        <button class="oc-panel-action" id="new-file-button" type="button"
+                                title="New File" aria-label="Нов файл">
+                            <span class="oc-icon codicon codicon-new-file" aria-hidden="true"></span>
+                        </button>
+                        <button class="oc-panel-action" id="new-folder-button" type="button"
+                                title="New Folder" aria-label="Нова папка">
+                            <span class="oc-icon codicon codicon-new-folder" aria-hidden="true"></span>
+                        </button>
+                        <button class="oc-panel-action" id="explorer-more-button" type="button"
+                                title="Още опции" aria-label="Още опции" aria-haspopup="menu" aria-expanded="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+                                <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="oc-more-menu" id="explorer-more-menu" role="menu" hidden>
+                        <button class="oc-more-item" type="button" role="menuitem" data-more="expand">Разгъни всички</button>
+                        <button class="oc-more-item" type="button" role="menuitem" data-more="collapse">Свий всички</button>
+                        <div class="oc-more-sep" role="separator"></div>
+                        <button class="oc-more-item" type="button" role="menuitem" data-more="download">Изтегли файла</button>
+                        <button class="oc-more-item" type="button" role="menuitem" data-more="reset">Нулирай кода</button>
+                    </div>
+                </div>
+                <div class="oc-scroll">
+                    <nav class="explorer-tree" id="explorer-tree" aria-label="Папки с примери"></nav>
+                </div>
+            </aside>
+            <aside class="oc-panel" id="panel-search" aria-label="Search" hidden>
+                <div class="oc-panel-header">
+                    <span class="oc-panel-title">Search</span>
+                    <div class="oc-panel-actions">
+                        <button class="oc-panel-action" id="search-collapse-all" type="button"
+                                title="Collapse All" aria-label="Collapse All" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m7 20 5-5 5 5"></path>
+                                <path d="m7 4 5 5 5-5"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="oc-search-controls">
+                    <div class="oc-search-field" id="search-field">
+                        <input id="explorer-search-input" type="text" placeholder="Search"
+                               autocomplete="off" spellcheck="false" aria-label="Search">
+                    </div>
+                    <div class="oc-search-field" id="replace-field" hidden>
+                        <input id="explorer-replace-input" type="text" placeholder="Replace"
+                               autocomplete="off" spellcheck="false" aria-label="Replace">
+                    </div>
+                    <div class="oc-search-toolbar">
+                        <button class="oc-search-btn" id="toggle-replace-btn" type="button"
+                                title="Toggle Replace" aria-label="Toggle Replace" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6"></path>
+                            </svg>
+                        </button>
+                        <div class="oc-search-flags">
+                            <button class="oc-search-btn" id="search-match-case" type="button"
+                                    title="Match Case" aria-label="Match Case" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m3 15 4-8 4 8"></path>
+                                    <path d="M4 13h6"></path>
+                                    <circle cx="18" cy="12" r="3"></circle>
+                                    <path d="M21 9v6"></path>
+                                </svg>
+                            </button>
+                            <button class="oc-search-btn" id="search-whole-word" type="button"
+                                    title="Match Whole Word" aria-label="Match Whole Word" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="7" cy="12" r="3"></circle>
+                                    <path d="M10 9v6"></path>
+                                    <circle cx="17" cy="12" r="3"></circle>
+                                    <path d="M14 7v8"></path>
+                                    <path d="M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1"></path>
+                                </svg>
+                            </button>
+                            <button class="oc-search-btn" id="search-use-regex" type="button"
+                                    title="Use Regular Expression" aria-label="Use Regular Expression" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M17 3v10"></path>
+                                    <path d="m12.67 5.5 8.66 5"></path>
+                                    <path d="m12.67 10.5 8.66-5"></path>
+                                    <path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z"></path>
+                                </svg>
+                            </button>
+                            <button class="oc-search-btn" id="search-replace-all" type="button"
+                                    title="Replace All" aria-label="Replace All" hidden disabled>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M14 14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"></path>
+                                    <path d="M14 4a2 2 0 0 1 2-2"></path>
+                                    <path d="M16 10a2 2 0 0 1-2-2"></path>
+                                    <path d="M20 14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"></path>
+                                    <path d="M20 2a2 2 0 0 1 2 2"></path>
+                                    <path d="M22 8a2 2 0 0 1-2 2"></path>
+                                    <path d="m3 7 3 3 3-3"></path>
+                                    <path d="M6 10V5a3 3 0 0 1 3-3h1"></path>
+                                    <rect x="2" y="14" width="8" height="8" rx="2"></rect>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="oc-search-summary" id="search-summary" aria-live="polite"></div>
+                <div class="oc-scroll oc-search-scroll" id="search-results">
+                    <div class="oc-search-placeholder">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.34-4.34"></path>
+                        </svg>
+                        <p>Search across all files in this project</p>
+                    </div>
+                </div>
+            </aside>
+            <button class="run-button" id="run-button" type="button">
+                <svg class="run-button-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span class="run-button-label">Run</span>
+            </button>
+        </section>
+    </main>
+    <script type="module" src="compiler.js"></script>
+    <script type="module" src="../embed.js"></script>
+</body>
+
+</html>

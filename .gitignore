@@ -9,3 +9,4 @@ worker/.dev.vars
 # Internal project files - methodology and prompts, never published to GitHub
 AGENTS.md
 GLOSSARY_PROMPTS.md
+.agents/

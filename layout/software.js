@@ -23,7 +23,8 @@ export function renderSoftwarePage() {
 const SOURCES = [
   {
     name: "Python",
-    logo: "https://api.iconify.design/logos:python.svg",
+    logo: "assets/software-logos/python.svg",
+    mark: "Py",
     category: "Програмен език",
     desc: "Програмен език, с който учениците могат да преминат от алгоритми към реален код.",
     tags: ["Програмиране", "За начинаещи", "Автоматизация"],
@@ -31,7 +32,8 @@ const SOURCES = [
   },
   {
     name: "PyCharm",
-    logo: "https://api.iconify.design/logos:pycharm.svg",
+    logo: "assets/software-logos/pycharm.svg",
+    mark: "PC",
     category: "Разработка",
     desc: "Интегрирана среда за разработка, създадена специално за Python.",
     tags: ["Python", "IDE", "Разработка"],
@@ -39,7 +41,8 @@ const SOURCES = [
   },
   {
     name: "Visual Studio Code",
-    logo: "https://api.iconify.design/logos:visual-studio-code.svg",
+    logo: "assets/software-logos/visual-studio-code.svg",
+    mark: "VS",
     category: "Разработка",
     desc: "Лек и разширяем редактор за програмиране с огромна екосистема от разширения.",
     tags: ["Редактор", "Код", "Разширения"],
@@ -47,7 +50,8 @@ const SOURCES = [
   },
   {
     name: "Mozilla Firefox",
-    logo: "https://api.iconify.design/logos:firefox.svg",
+    logo: "assets/software-logos/firefox.svg",
+    mark: "Fx",
     category: "Уеб",
     desc: "Отворен уеб браузър за работа и експериментиране със съвременни уеб технологии.",
     tags: ["Уеб", "Браузър", "Open Source"],
@@ -79,7 +83,8 @@ const SOURCES = [
   },
   {
     name: "Microsoft Clipchamp",
-    logo: "https://api.iconify.design/logos:microsoft-icon.svg",
+    logo: "assets/software-logos/microsoft-icon.svg",
+    mark: "CC",
     category: "Видео",
     desc: "Инструмент за създаване и редактиране на видео съдържание.",
     tags: ["Видео", "Монтаж", "Мултимедия"],
@@ -87,7 +92,8 @@ const SOURCES = [
   },
   {
     name: "Node.js",
-    logo: "https://api.iconify.design/logos:nodejs-icon.svg",
+    logo: "assets/software-logos/nodejs-icon.svg",
+    mark: "JS",
     category: "Разработка",
     desc: "JavaScript runtime среда за изграждане на приложения извън браузъра.",
     tags: ["JavaScript", "Backend", "Runtime"],
@@ -95,7 +101,8 @@ const SOURCES = [
   },
   {
     name: "XAMPP",
-    logo: "https://api.iconify.design/logos:xampp.svg",
+    logo: "assets/software-logos/xampp.svg",
+    mark: "X",
     category: "Web Development",
     desc: "Локална среда за разработка с Apache, MariaDB, PHP и Perl.",
     tags: ["PHP", "Apache", "MariaDB"],
@@ -125,7 +132,8 @@ export function initSoftwarePage() {
 
     card.innerHTML = `
       <div class="source-logo">
-        <img src="${source.logo}" alt="${source.name}" loading="lazy">
+        <img src="${source.logo}" alt="" loading="lazy">
+        <span class="source-logo-fallback" aria-hidden="true" hidden>${source.mark}</span>
       </div>
       <div class="source-category">${source.category}</div>
       <h2 class="source-name">${source.name}</h2>
@@ -138,5 +146,12 @@ export function initSoftwarePage() {
     `;
 
     hallGrid.appendChild(card);
+
+    const logoImage = card.querySelector('.source-logo img');
+    const logoFallback = card.querySelector('.source-logo-fallback');
+    logoImage.addEventListener('error', () => {
+      logoImage.hidden = true;
+      logoFallback.hidden = false;
+    }, { once: true });
   });
 }

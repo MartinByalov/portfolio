@@ -4,7 +4,7 @@ import { resolveMediaUrl } from '../utils/media.js';
 const GATE_STORAGE_KEY = 'portfolio-unlocked';
 
 // SHA-256 hash of case-sensitive 6-char access code for static builds (rotate via scripts/generate-portfolio-hash.js)
-const PORTFOLIO_CODE_HASH = 'd147a8ba6e1f2d7b6354043749ef3d775fcf76e64e49ed49a543f4ae20227e4c';
+const PORTFOLIO_CODE_HASH = 'b6f8d434a847fb0f0c1a8d9b936b8ca952e224f205a55f4ba9b2c20f88fdc9e7';
 
 const GATE_ATTEMPT_KEY = 'portfolio-gate-attempts';
 const GATE_LOCK_KEY = 'portfolio-gate-locked-until';

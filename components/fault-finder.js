@@ -1,6 +1,4 @@
-// Fault finder (lesson 3.4, section 4). Diagnostic workbench for common archive errors:
-// missing volume in a split archive ("Next volume is required"), corrupted archive ("Unexpected
-// end of archive / CRC failed"), and wrong password on an encrypted archive.
+// Fault finder (lesson 3.4, section 4): diagnostic workbench for split-volume, CRC corruption, and password errors
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

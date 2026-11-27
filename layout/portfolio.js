@@ -1,4 +1,5 @@
 // Portfolio page renderer and slider
+import { resolveMediaUrl } from '../utils/media.js';
 
 const ZADANIE_TOOLS = [
   { emoji: '📢', label: 'Регулировчик',   href: 'tools/control/control.html'             },
@@ -10,18 +11,18 @@ const ZADANIE_TOOLS = [
   { emoji: '🗝️', label: 'Шифър',          href: 'tools/cipher/cipher.html'               },
   { emoji: '🌐', label: 'PockeTracer',    href: 'tools/pockeTracer/index.html'           },
   { emoji: '📐', label: 'Чертожник',      href: 'tools/geometry/geometry.html'           },
-  { emoji: '🧮', label: 'Калкулатори',    href: 'tools/calculators/calculators.html'     }
+  { emoji: '🧮', label: 'Калкулатори',    href: 'tools/calculators/index.html'           }
 ];
 
 const TRAINING_TOOLS = [
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/smartest.png',        alt: 'SmarTest',          label: 'СмарТест',        href: 'https://www.smartest.bg/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/googleClassroom.png', alt: 'Google Classroom', label: 'Google Classroom', href: 'https://edu.google.com/workspace-for-education/products/classroom/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/prepodavame.png',     alt: 'Prepodavame.bg',    label: 'Prepodavame.bg',    href: 'https://prepodavame.bg/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/uchase.png',          alt: 'Ucha.se',           label: 'Уча.се',            href: 'https://ucha.se/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/domino.png',          alt: 'Domino Pub.',       label: 'Изд. ДОМИНО',       href: 'https://ebook.domino.bg/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/smartDraw.png',       alt: 'SmartDraw',         label: 'SmartDraw',         href: 'https://www.smartdraw.com/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/sqlOnline.png',       alt: 'SQLite Online',     label: 'SQLite Online',     href: 'https://sqliteonline.com/' },
-  { img: 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/logicLy.png',         alt: 'Logic.ly',          label: 'Logic.ly',          href: 'https://logic.ly/demo/' },
+  { img: 'other/smartest.png',        alt: 'SmarTest',          label: 'СмарТест',        href: 'https://www.smartest.bg/' },
+  { img: 'other/googleClassroom.png', alt: 'Google Classroom',  label: 'Google Classroom', href: 'https://edu.google.com/workspace-for-education/products/classroom/' },
+  { img: 'other/prepodavame.png',     alt: 'Prepodavame.bg',    label: 'Prepodavame.bg',    href: 'https://prepodavame.bg/' },
+  { img: 'other/uchase.png',          alt: 'Ucha.se',           label: 'Уча.се',            href: 'https://ucha.se/' },
+  { img: 'other/domino.png',          alt: 'Domino Pub.',       label: 'Изд. ДОМИНО',       href: 'https://ebook.domino.bg/' },
+  { img: 'other/smartDraw.png',       alt: 'SmartDraw',         label: 'SmartDraw',         href: 'https://www.smartdraw.com/' },
+  { img: 'other/sqlOnline.png',       alt: 'SQLite Online',     label: 'SQLite Online',     href: 'https://sqliteonline.com/' },
+  { img: 'other/logicLy.png',         alt: 'Logic.ly',          label: 'Logic.ly',          href: 'https://logic.ly/demo/' },
   { img: 'https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/vscode/vscode-original.svg', alt: 'VS Code', label: 'VS Code', href: 'https://code.visualstudio.com/', compactIcon: true },
   { img: 'https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/canva/canva-original.svg', alt: 'Canva', label: 'Canva', href: 'https://www.canva.com/', compactIcon: true },
   { img: 'https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/pycharm/pycharm-original.svg', alt: 'PyCharm', label: 'PyCharm', href: 'https://www.jetbrains.com/pycharm/', compactIcon: true },
@@ -53,9 +54,10 @@ function renderZadanieTool(t) {
 }
 
 function renderTrainingTool(t) {
+  const src = resolveMediaUrl(t.img);
   return `
     <a href="${t.href}" class="tool-item" target="_blank" rel="noopener">
-      <span class="tool-icon-main"><img src="${t.img}" alt="${t.alt}"${t.compactIcon ? ' class="tool-icon-compact"' : ''}></span>
+      <span class="tool-icon-main"><img src="${src}" data-media-src="${t.img}" alt="${t.alt}"${t.compactIcon ? ' class="tool-icon-compact"' : ''} onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)"></span>
       <span class="tool-label">${t.label}</span>
     </a>`;
 }
@@ -86,7 +88,7 @@ export function renderPortfolioPage() {
           </div>
         </div>
         <div class="slide slide-1">
-          <div class="slide__bg"></div>
+          <div class="slide__bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${resolveMediaUrl('other/slider-Backgr.jpg')}');"></div>
           <div class="slide__content">
             <div class="slide__text">
               <h2 class="slide__text-heading">Изкуствен интелект</h2>
@@ -115,7 +117,7 @@ export function renderPortfolioPage() {
           <div class="profile-overview">
             <div class="profile-summary-row">
               <div class="profile-square-img">
-                <img src="https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/profile.jpg" alt="Мартин Бялов" onerror="this.style.display='none'">
+                <img src="${resolveMediaUrl('other/profile.jpg')}" data-media-src="other/profile.jpg" alt="Мартин Бялов" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'">
               </div>
               <div class="profile-info-text">
                 <p class="teacher-role">Учител по ИТ</p>

@@ -1,10 +1,4 @@
-// Compression lab (lesson 3.3, section 2). A detailed picture is drawn on a canvas and encoded by the
-// browser itself: PNG (lossless) or JPEG (lossy, quality slider). The lab shows the real size of
-// the result, how many pixels no longer match the original and how large the biggest colour error
-// is, and a lens that magnifies one region of the original and of the result. A second tab shows the
-// same idea on a text from which letters are removed. At the end the learner chooses the kind of
-// compression for four cases. WinRAR cannot do lossy compression, so this part is a lab, not an
-// exercise in the real program.
+// Compression lab (lesson 3.3, section 2): interactive canvas PNG vs lossy JPEG encoder with lens zoom and text compression
 
 import { esc, fmtKB } from './archive-data.js';
 

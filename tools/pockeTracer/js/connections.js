@@ -8,7 +8,7 @@ const Connections = (() => {
 
   const normalize = (t) => {
     const s = String(t || '').toLowerCase().trim();
-    // Ethernet / copper / RJ45 / LAN / WAN-ethernet — всичко физически медна RJ45 връзка
+    // Ethernet, copper, RJ45, LAN, and WAN-ethernet all map to physical copper RJ45
     if (['ethernet','lan','wan','gigabit','fast-ethernet','ge','fe','rj45',
          'eth','nic','network','copper','tp','utp','cat5','cat6',
          'fastethernet','gigabitethernet','10/100','10/100/1000',
@@ -47,7 +47,7 @@ const Connections = (() => {
 
   // Check if a port type is compatible with current cable type
   const isPortCompatible = (portType) => {
-    if (!portType) return true; // unknown type — allow and check at connection time
+    if (!portType) return true; // unknown type - allow and check at connection time
     if (currentType === 'wifi') return normalize(portType) === 'wifi';
     return (COMPAT[currentType] || []).includes(normalize(portType));
   };
@@ -99,7 +99,7 @@ const Connections = (() => {
       const isFiberPair    = fromType === 'fiber'    && toType === 'fiber';
       const isSerialPair   = fromType === 'serial'   && toType === 'serial';
 
-      // ── Групи устройства ────────────────────────────────────────────────
+      // Device categories
       const END_DEVICES = ['pc','pc-coax','pc-ring','laptop','tablet','smartphone','server','printer','camera','phone'];
       const SWITCHES    = ['switch-2960','switch-2960-8','switch-3650','switch-3560-24ps','hub-8','token-ring-mau'];
       const ROUTERS     = ['router-2911','home-router'];
@@ -113,7 +113,7 @@ const Connections = (() => {
       const isRt    = t => ROUTERS.includes(t);
       const isCloud = t => CLOUD.includes(t);
       const isAP    = t => AP.includes(t);
-      const isNet   = t => isSw(t) || isRt(t) || isCloud(t) || isAP(t); // мрежово оборудване
+      const isNet   = t => isSw(t) || isRt(t) || isCloud(t) || isAP(t); // Network infrastructure devices
 
       // ── Straight-Through vs Cross-Over rules ───────────────────────────
       if (isEthernetPair && (currentType === 'straight' || currentType === 'crossover')) {
@@ -142,13 +142,13 @@ const Connections = (() => {
         }
       }
 
-      // ── Fiber cable — only between network gear with fiber ports ───────
+      // ── Fiber cable - only between network gear with fiber ports ───────
       if (currentType === 'fiber' && !isFiberPair) {
         CLI.log('error', `❌ Fiber cable requires fiber (SFP/SFP+) ports on both ends`);
         resetPortStates(); setIndicator('select', 'Select'); connectingFrom = null; return;
       }
 
-      // ── Serial cable — only between routers (WAN serial ports) ────────
+      // ── Serial cable - only between routers (WAN serial ports) ────────
       if (currentType === 'serial') {
         if (!isSerialPair) {
           CLI.log('error', `❌ Serial cable requires Serial (WAN) ports on both ends`);
@@ -160,7 +160,7 @@ const Connections = (() => {
         }
       }
 
-      // ── Console cable — PC/Laptop → Router/Switch (management) ────────
+      // ── Console cable - PC/Laptop → Router/Switch (management) ────────
       if (currentType === 'console') {
         const fromConsole = normalize(fromPort?.type) === 'console';
         const toConsole   = normalize(toPort?.type)   === 'console';
@@ -176,7 +176,7 @@ const Connections = (() => {
         }
       }
 
-      // ── Telephone cable — only phone/DSL ports ────────────────────────
+      // ── Telephone cable - only phone/DSL ports ────────────────────────
       if (currentType === 'telephone') {
         const fType = normalize(fromPort?.type);
         const tType = normalize(toPort?.type);
@@ -186,7 +186,7 @@ const Connections = (() => {
         }
       }
 
-      // ── USB cable — between end devices or PC→Printer ────────────────
+      // ── USB cable - between end devices or PC→Printer ────────────────
       if (currentType === 'usb') {
         const fType = normalize(fromPort?.type);
         const tType = normalize(toPort?.type);
@@ -200,7 +200,7 @@ const Connections = (() => {
         }
       }
 
-      // ── WiFi — end device or AP ←→ end device/AP ─────────────────────
+      // ── WiFi - end device or AP ←→ end device/AP ─────────────────────
       if (currentType === 'wifi') {
         const fType = normalize(fromPort?.type);
         const tType = normalize(toPort?.type);
@@ -210,7 +210,7 @@ const Connections = (() => {
         }
       }
 
-      // ── Generic check — port types must match ─────────────────────────
+      // ── Generic check - port types must match ─────────────────────────
       if (currentType !== 'wifi' && currentType !== 'console') {
         const typesOk = isPortCompatible(fromPort?.type) && isPortCompatible(toPort?.type);
         if (!typesOk) {

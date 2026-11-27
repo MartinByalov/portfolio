@@ -1,5 +1,4 @@
-// Wildcard Visualizer Component (* and ?)
-// Interactive component explaining wildcards in Windows 11 with live pattern tester
+// Wildcard visualizer component demonstrating * and ? pattern matching in Windows 11
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

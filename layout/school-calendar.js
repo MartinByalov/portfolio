@@ -254,7 +254,7 @@ function renderEventsList() {
   list.innerHTML = CALENDAR_EVENTS.map(event => {
     const range = event.dates
       ? event.dates.map(formatKey).join(', ')
-      : `${formatKey(event.from)} – ${formatKey(event.to)}`;
+      : `${formatKey(event.from)} - ${formatKey(event.to)}`;
     const label = event.bg;
     return `<li class="cal-event cal-event-${event.type}">
       <span class="cal-event-label">${escapeHtmlCal(label)}</span>

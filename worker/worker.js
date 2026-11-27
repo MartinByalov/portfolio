@@ -1,21 +1,9 @@
-// Cloudflare Worker: server-side verification for the portfolio access gate.
-//
-// The secret code is NEVER stored in this repository. Set it only as an
-// encrypted Worker secret (dashboard: Settings -> Variables and Secrets,
-// or run `npx wrangler secret put PORTFOLIO_ACCESS_CODE` inside worker/).
-//
-// API: POST /verify  with JSON body { "code": "<6-character code>" }
-// (letters, digits and symbols; case-sensitive)
-//      -> 200 { "success": true }   on match
-//      -> 403 { "success": false }  on mismatch
-//      -> 429 { "success": false }  when rate-limited
-//      -> 503 { "success": false }  when the secret is not configured
+// Cloudflare Worker for server-side portfolio access gate verification (secret PORTFOLIO_ACCESS_CODE stored in Cloudflare secrets; POST /verify returns 200/403/429/503)
 
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 
-// Best-effort per-isolate rate limiting (isolates are reused across requests
-// in the same region, which is enough to slow down PIN brute-forcing).
+// Best-effort per-isolate rate limiting to slow down PIN brute-forcing
 const attempts = new Map();
 
 function getClientIp(request) {
@@ -61,8 +49,7 @@ function isRateLimited(ip) {
   return entry.count > RATE_LIMIT_MAX;
 }
 
-// Constant-time comparison of SHA-256 digests, so the plaintext secret is
-// never compared directly in a way that leaks timing information.
+// Constant-time comparison of SHA-256 digests to avoid timing leaks on the secret
 async function codesMatch(input, expected) {
   const enc = new TextEncoder();
   const [a, b] = await Promise.all([

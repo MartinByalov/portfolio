@@ -1,5 +1,4 @@
-// Entry Level Assessment Quiz Component for 10th Grade
-// Includes 26 multiple choice questions + 3 practical Excel tasks (Total 30 points)
+// Entry level assessment quiz component for 10th grade (26 MCQs and 3 Excel tasks, 30 points total)
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -15,8 +14,8 @@ const quizData = [
   { num: 5, q: "Облачните технологии позволяват:", options: ["само съхранение", "само споделяне", "съхранение, споделяне и съвместна работа в реално време", "само печат на документи"], correct: 2, pts: 1, exp: "Облакът обединява централизирано съхранение, контрол на достъпа и колаборация в реално време." },
   { num: 6, q: "Компютърна мрежа е:", options: ["един компютър с много програми", "два или повече свързани компютъра и устройства за обмен на данни и ресурси", "само безжична връзка", "само интернет страница"], correct: 1, pts: 1, exp: "Мрежата е съвкупност от апаратни и софтуерни средства за свързване на независими изчислителни устройства." },
   { num: 7, q: "При Peer-to-Peer (P2P) мрежа:", options: ["всеки компютър може да е едновременно клиент и сървър", "има само един клиент", "няма обмен на ресурси", "задължително има централен сървър"], correct: 0, pts: 1, exp: "В едноранговите (P2P) мрежи всички възли са равнопоставени и споделят ресурси без централен сървър." },
-  { num: 8, q: "При Client–Server мрежа сървърът:", options: ["няма специална роля", "предоставя и управлява ресурси и услуги за клиентите", "винаги е изключен", "служи само като принтер"], correct: 1, pts: 1, exp: "Сървърът е мощна машина, предоставяща централизирани бази данни, файлове и автентикация." },
-  { num: 9, q: "Коя мрежа обикновено обхваща училищна сграда?", options: ["WAN", "MAN", "LAN", "GPS"], correct: 2, pts: 1, exp: "LAN (Local Area Network) покрива ограничена географска площ – стая, етаж или сграда." },
+  { num: 8, q: "При Client-Server мрежа сървърът:", options: ["няма специална роля", "предоставя и управлява ресурси и услуги за клиентите", "винаги е изключен", "служи само като принтер"], correct: 1, pts: 1, exp: "Сървърът е мощна машина, предоставяща централизирани бази данни, файлове и автентикация." },
+  { num: 9, q: "Коя мрежа обикновено обхваща училищна сграда?", options: ["WAN", "MAN", "LAN", "GPS"], correct: 2, pts: 1, exp: "LAN (Local Area Network) покрива ограничена географска площ - стая, етаж или сграда." },
   { num: 10, q: "Коя мрежа може да обхваща цял град?", options: ["LAN", "MAN", "PAN", "Peer-to-Peer"], correct: 1, pts: 1, exp: "MAN (Metropolitan Area Network) е градска мрежа, свързваща множество локални мрежи." },
   { num: 11, q: "WAN е мрежа, която:", options: ["свързва устройства само в една стая", "обхваща големи географски разстояния (държави, континенти)", "не използва интернет", "съдържа само два компютъра"], correct: 1, pts: 1, exp: "WAN (Wide Area Network) свързва отдалечени региони; глобалната мрежа Интернет е най-големият пример." },
   { num: 12, q: "Коя топология използва централно устройство (суич/хъб)?", options: ["кръгова", "звезда", "шинна", "дървовидна"], correct: 1, pts: 1, exp: "В топология Звезда (Star) всички компютри са свързани към централно разпределително устройство." },
@@ -121,7 +120,7 @@ export function render(comp) {
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
               <h4 style="margin:0; font-size:14.5px; color:#f0f6fc;">
                 <span style="color:#58a6ff; font-family:monospace; margin-right:6px;">28.</span>
-                Таблица съдържа колони „Клас“, „Име“ и „Среден успех“. Опишете как ще сортирате първо по клас във възходящ ред, а в рамките на всеки клас – по среден успех в низходящ ред:
+                Таблица съдържа колони „Клас“, „Име“ и „Среден успех“. Опишете как ще сортирате първо по клас във възходящ ред, а в рамките на всеки клас - по среден успех в низходящ ред:
               </h4>
               <span style="font-size:11px; padding:2px 8px; border-radius:10px; background:#21262d; color:#8b949e; font-weight:700;">2 точки</span>
             </div>
@@ -130,9 +129,9 @@ export function render(comp) {
                 <label style="font-size:12px; color:#8b949e; display:block; margin-bottom:4px;">Първо ниво (Sort by):</label>
                 <select class="q28-level1" style="width:100%; background:#0d1117; border:1px solid #30363d; color:#c9d1d9; padding:6px; border-radius:4px; font-size:12.5px;">
                   <option value="">-- Изберете първо поле --</option>
-                  <option value="class-asc">Колона „Клас“ – Възходящ ред (A to Z)</option>
-                  <option value="name-asc">Колона „Име“ – Възходящ ред</option>
-                  <option value="score-desc">Колона „Среден успех“ – Низходящ ред</option>
+                  <option value="class-asc">Колона „Клас“ - Възходящ ред (A to Z)</option>
+                  <option value="name-asc">Колона „Име“ - Възходящ ред</option>
+                  <option value="score-desc">Колона „Среден успех“ - Низходящ ред</option>
                 </select>
               </div>
               <div style="background:#161b22; padding:10px; border-radius:6px; border:1px solid #30363d;">
@@ -387,7 +386,7 @@ export function init(comp) {
         finalBanner.style.borderColor = '#d29922';
         finalTitle.style.color = '#d29922';
         finalTitle.innerHTML = `⚡ Резултат: ${totalScore} от 30 точки (Задоволителна подготовка)`;
-        finalDesc.innerHTML = `Препоръка: Повторете разделите, в които сте допуснали грешки – обърнете внимание на мрежовите топологии и формулите в Excel.`;
+        finalDesc.innerHTML = `Препоръка: Повторете разделите, в които сте допуснали грешки - обърнете внимание на мрежовите топологии и формулите в Excel.`;
       } else {
         finalBanner.style.background = 'rgba(248, 81, 73, 0.15)';
         finalBanner.style.borderColor = '#f85149';

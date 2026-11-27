@@ -1,8 +1,5 @@
-// Central resolver for glossary and flashcard images hosted in the GitHub assets repository:
-// https://github.com/MartinByalov/it-media-assets/tree/main/assets/glossary
-
-export const GLOSSARY_MEDIA_BASE_URL = 'https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/glossary/';
-export const GLOSSARY_RAW_GITHUB_BASE_URL = 'https://raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/glossary/';
+// Central resolver for glossary and flashcard images (hosted on Google Drive)
+import { getMediaCandidates, resolveMediaUrl } from './media.js';
 
 // Cyrillic to Latin transliteration table
 const BG_TO_LAT = {
@@ -177,9 +174,8 @@ export const GLOSSARY_TERM_MAP = {
   'CLI': 'cli-command-line-interface.png',
   'Command Line Interface': 'cli-command-line-interface.png',
   'Команден ред': 'cli-command-line-interface.png',
-  'Client–Server': 'client-server.png',
   'Client-Server': 'client-server.png',
-  'Client–Server архитектура': 'client-server.png',
+  'Client-Server архитектура': 'client-server.png',
   'Клиент-Сървър': 'client-server.png',
   'Cloud Storage': 'cloud-storage.png',
   'Облачно хранилище': 'cloud-storage.png',
@@ -255,11 +251,7 @@ export const GLOSSARY_TERM_MAP = {
   'AirDrop': 'wi-fi-direct-quick-share-airdrop.png'
 };
 
-/**
- * Resolves a glossary term or phrase to its corresponding .png file in assets/glossary/
- * @param {string} term
- * @returns {string} filename e.g. '5g.png'
- */
+// Resolve a glossary term or phrase to its matching .png filename in assets/glossary/
 export function getGlossaryFilename(term) {
   if (!term) return 'internet.png';
   const clean = String(term).trim();
@@ -271,6 +263,7 @@ export function getGlossaryFilename(term) {
   }
 
   const slug = slugify(clean);
+  if (!slug) return 'internet.png';
   for (const [k, v] of Object.entries(GLOSSARY_TERM_MAP)) {
     if (slugify(k) === slug || v.replace('.png', '') === slug) return v;
   }
@@ -281,25 +274,18 @@ export function getGlossaryFilename(term) {
     if (kSlug.includes(slug) || slug.includes(kSlug)) return v;
   }
 
-  return slug ? `${slug}.png` : 'internet.png';
+  return `${slug}.png`;
 }
 
-/**
- * Returns the primary CDN URL for a glossary term's ready-made illustration
- * @param {string} term
- * @returns {string}
- */
+// Return primary Google Drive URL for a glossary term image
 export function resolveGlossaryImageUrl(term) {
   const file = getGlossaryFilename(term);
-  return `${GLOSSARY_MEDIA_BASE_URL}${encodeURIComponent(file)}`;
+  return resolveMediaUrl(`glossary/${file}`);
 }
 
-/**
- * Returns the raw GitHub fallback URL for a glossary term's image
- * @param {string} term
- * @returns {string}
- */
+// Return secondary Google Drive thumbnail fallback URL for a glossary term image
 export function resolveGlossaryRawUrl(term) {
   const file = getGlossaryFilename(term);
-  return `${GLOSSARY_RAW_GITHUB_BASE_URL}${encodeURIComponent(file)}`;
+  const candidates = getMediaCandidates(`glossary/${file}`);
+  return candidates[1] || candidates[0] || '';
 }

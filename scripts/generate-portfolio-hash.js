@@ -1,12 +1,4 @@
-// Generates the SHA-256 hash used by the portfolio access gate.
-//
-// Run LOCALLY only - never commit the plaintext code to the repository:
-//   node scripts/generate-portfolio-hash.js           -> random 6-character code
-//   node scripts/generate-portfolio-hash.js "A4b!9z"  -> hash for your own code
-//
-// Copy the printed hash into PORTFOLIO_CODE_HASH in layout/about.js.
-// The plaintext code itself must live nowhere in the repo (GitHub Pages
-// serves static files, so anything committed is public).
+// CLI helper to generate SHA-256 hash for PORTFOLIO_CODE_HASH in layout/about.js (never commit plaintext code)
 
 import { createHash, randomInt } from 'node:crypto';
 

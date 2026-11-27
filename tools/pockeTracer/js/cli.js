@@ -128,7 +128,7 @@ const CLI = (() => {
     return [...new Set(ids)];
   };
 
-  // BFS routing simulation — returns { dev, path, hops } or null
+  // BFS routing simulation - returns { dev, path, hops } or null
   const findRoute = (srcDev, targetIP, maxHops = 30) => {
     const visited = new Set();
     const queue = [{ devId: srcDev.id, path: [srcDev.id], hops: 0 }];
@@ -169,7 +169,7 @@ const CLI = (() => {
 
     const targetDev = Devices.list.find(d => deviceHasIP(d, targetIP));
     if (!targetDev)
-      return { success: false, reason: `Destination host unreachable — ${targetIP} is not assigned to any device` };
+      return { success: false, reason: `Destination host unreachable - ${targetIP} is not assigned to any device` };
     if (!targetDev.powered)
       return { success: false, reason: `Host ${targetIP} is powered off` };
 
@@ -187,7 +187,7 @@ const CLI = (() => {
     }
 
     const result = findRoute(srcDev, targetIP);
-    if (!result) return { success: false, reason: 'Request timeout — no route to destination' };
+    if (!result) return { success: false, reason: 'Request timeout - no route to destination' };
     return { success: true, hops: result.hops, path: result.path };
   };
 
@@ -210,7 +210,7 @@ const CLI = (() => {
     const c = dev.config;
     const L = [];
     L.push(`<span style="color:#569cd6">!</span>`);
-    L.push(`<span style="color:#569cd6">! ${dev.type} — Running Configuration</span>`);
+    L.push(`<span style="color:#569cd6">! ${dev.type} - Running Configuration</span>`);
     L.push(`<span style="color:#569cd6">!</span>`);
     L.push(`hostname <b>${dev.name}</b>`);
     if (c.ipRouting) L.push('ip routing');
@@ -413,7 +413,7 @@ const CLI = (() => {
 
   const renderIPConfig = (dev) => {
     const c = dev.config;
-    const L = [`<b style="color:#75beff">Windows IP Configuration — ${dev.name}</b>`, ''];
+    const L = [`<b style="color:#75beff">Windows IP Configuration - ${dev.name}</b>`, ''];
     const ports = CONFIG.devicePorts[dev.type] || [];
 
     if (ports.length) {
@@ -424,14 +424,14 @@ const CLI = (() => {
         const mask = ic.mask || c.mask || '';
         L.push(`<b>Ethernet adapter ${p.name}:</b>`);
         L.push(`   IPv4 Address  . . : <span style="color:var(--accent)">${ip || 'not configured'}</span>`);
-        L.push(`   Subnet Mask . . . : ${mask || '—'}`);
-        L.push(`   Default Gateway . : ${c.gateway || '—'}`);
+        L.push(`   Subnet Mask . . . : ${mask || '-'}`);
+        L.push(`   Default Gateway . : ${c.gateway || '-'}`);
         L.push('');
       });
     } else {
       L.push(`IPv4 Address  . . : <span style="color:var(--accent)">${c.ip || 'not configured'}</span>`);
-      L.push(`Subnet Mask . . . : ${c.mask || '—'}`);
-      L.push(`Default Gateway . : ${c.gateway || '—'}`);
+      L.push(`Subnet Mask . . . : ${c.mask || '-'}`);
+      L.push(`Default Gateway . : ${c.gateway || '-'}`);
     }
     return L.join('<br>');
   };
@@ -450,15 +450,15 @@ const CLI = (() => {
 
     if (p0 === 'help' || p0 === '?') {
       log('info', [
-        '<b style="color:#75beff">=== PockeTracer CLI — Commands ===</b>', '',
+        '<b style="color:#75beff">=== PockeTracer CLI - Commands ===</b>', '',
         '<b style="color:#dcdcaa">── Global ──</b>',
-        '  help / ?                         — show help',
-        '  clear                            — clear the console',
-        '  show devices                     — all devices and IPs',
-        '  show connections                 — all cables',
-        '  show topology                    — topology type',
-        '  connect &lt;name&gt;                   — open console to device',
-        '  disconnect                       — close session',
+        '  help / ?                         - show help',
+        '  clear                            - clear the console',
+        '  show devices                     - all devices and IPs',
+        '  show connections                 - all cables',
+        '  show topology                    - topology type',
+        '  connect &lt;name&gt;                   - open console to device',
+        '  disconnect                       - close session',
         '',
         '<b style="color:#dcdcaa">── Cisco (after connect) ──</b>',
         '  enable / disable',
@@ -510,8 +510,8 @@ const CLI = (() => {
     if (p0 === 'show' && p1 === 'devices') {
       if (!Devices.list.length) { log('info', 'Няма устройства'); return; }
       Devices.list.forEach(d => {
-        const ips = getDeviceIPs(d).map(e => `<span style="color:var(--accent)">${e.ip}</span>`).join(', ') || '<span style="color:var(--text-muted)">—</span>';
-        log('', `${d.powered ? '🟢' : '🔴'} <b>${d.name}</b> (${d.type}) — ${ips}`);
+        const ips = getDeviceIPs(d).map(e => `<span style="color:var(--accent)">${e.ip}</span>`).join(', ') || '<span style="color:var(--text-muted)">-</span>';
+        log('', `${d.powered ? '🟢' : '🔴'} <b>${d.name}</b> (${d.type}) - ${ips}`);
       });
       return;
     }
@@ -546,7 +546,7 @@ const CLI = (() => {
     }
 
     if (p0 === 'disconnect') {
-      const name = Devices.list.find(d => d.id === currentDeviceId)?.name || '—';
+      const name = Devices.list.find(d => d.id === currentDeviceId)?.name || '-';
       currentDeviceId = null; mode = 'user';
       iface = null; ifaceRange = null; vlanId = null; dhcpPool = null;
       setPrompt();
@@ -621,7 +621,7 @@ const CLI = (() => {
       if (p1 === 'vlan')    { log('', renderVlan(dev)); return; }
       if (p1 === 'arp')     { log('', renderARP(dev));  return; }
       if (p1 === 'version') {
-        log('info', [`<b>PockeTracer — ${dev.type}</b>`,`Hostname: <b>${dev.name}</b>`,`Status: ${dev.powered ? '🟢 ON' : '🔴 OFF'}`,`Interfaces: ${(CONFIG.devicePorts[dev.type]||[]).length}`].join('<br>'));
+        log('info', [`<b>PockeTracer - ${dev.type}</b>`,`Hostname: <b>${dev.name}</b>`,`Status: ${dev.powered ? '🟢 ON' : '🔴 OFF'}`,`Interfaces: ${(CONFIG.devicePorts[dev.type]||[]).length}`].join('<br>'));
         return;
       }
       log('error', `% Unknown show command: ${raw}`); return;
@@ -672,7 +672,7 @@ const CLI = (() => {
           ifaceRange = [];
           for (let i = start; i <= end; i++) ifaceRange.push(`${prefix}${slot}/${i}`);
           iface = null; mode = 'if'; setPrompt();
-          log('info', `Range: ${ifaceRange[0]} – ${ifaceRange[ifaceRange.length-1]} (${ifaceRange.length} ports)`);
+          log('info', `Range: ${ifaceRange[0]} - ${ifaceRange[ifaceRange.length-1]} (${ifaceRange.length} ports)`);
         } else log('error', `Невалиден interface range: ${rest}`);
         return;
       }
@@ -858,7 +858,7 @@ const CLI = (() => {
       const from = parts[3], to = parts[4];
       if (!from) { log('error', 'Използване: ip dhcp excluded-address &lt;from&gt; [to]'); return; }
       dev.config.dhcp.excluded.push({ from, to });
-      log('success', `Excluded: ${from}${to ? ' – ' + to : ''}`);
+      log('success', `Excluded: ${from}${to ? ' - ' + to : ''}`);
       return;
     }
 
@@ -893,7 +893,7 @@ const CLI = (() => {
     }
 
     if ((p0 === 'write' && p1 === 'memory') || p0 === 'wr') {
-      log('success', `✅ <b>${dev.name}</b> — конфигурацията е записана (write memory)`);
+      log('success', `✅ <b>${dev.name}</b> - конфигурацията е записана (write memory)`);
       History.save(); return;
     }
 

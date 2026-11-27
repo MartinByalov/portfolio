@@ -1,7 +1,4 @@
-// Shared data for lesson 3.3 (the folder trip_files). The sizes are measured on the real files in
-// lessons/it-8/it-8-3-3/trip_files.zip: size is the original, z1 / z6 / z9 are the sizes after
-// Deflate (the ZIP method) at levels 1, 6 (WinRAR Normal) and 9. RAR and the other settings are
-// estimated from these in archive-brief.js. Used by predict-measure, archive-brief and copy-places.
+// Shared dataset for lesson 3.3 measured on trip_files.zip (original and Deflate z1/z6/z9 sizes)
 
 export const FILES = [
   {

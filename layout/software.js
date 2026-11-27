@@ -1,4 +1,5 @@
 // Software directory showcase page
+import { resolveMediaUrl, resolveDriveIdForMedia, advanceMediaFallback } from '../utils/media.js';
 
 export function renderSoftwarePage() {
   return `
@@ -23,7 +24,8 @@ export function renderSoftwarePage() {
 const SOURCES = [
   {
     name: "Python",
-    logo: "assets/software-logos/python.svg",
+    driveCandidates: ["other/python.png", "other/python.svg"],
+    logo: "https://api.iconify.design/logos/python.svg",
     mark: "Py",
     category: "Програмен език",
     desc: "Програмен език, с който учениците могат да преминат от алгоритми към реален код.",
@@ -32,7 +34,8 @@ const SOURCES = [
   },
   {
     name: "PyCharm",
-    logo: "assets/software-logos/pycharm.svg",
+    driveCandidates: ["other/pycharm.png", "other/pycharm.svg"],
+    logo: "https://api.iconify.design/logos/pycharm.svg",
     mark: "PC",
     category: "Разработка",
     desc: "Интегрирана среда за разработка, създадена специално за Python.",
@@ -41,7 +44,8 @@ const SOURCES = [
   },
   {
     name: "Visual Studio Code",
-    logo: "assets/software-logos/visual-studio-code.svg",
+    driveCandidates: ["other/visual-studio-code.png", "other/visual-studio-code.svg"],
+    logo: "https://api.iconify.design/logos/visual-studio-code.svg",
     mark: "VS",
     category: "Разработка",
     desc: "Лек и разширяем редактор за програмиране с огромна екосистема от разширения.",
@@ -50,7 +54,8 @@ const SOURCES = [
   },
   {
     name: "Mozilla Firefox",
-    logo: "assets/software-logos/firefox.svg",
+    driveCandidates: ["other/firefox.png", "other/firefox.svg"],
+    logo: "https://api.iconify.design/logos/firefox.svg",
     mark: "Fx",
     category: "Уеб",
     desc: "Отворен уеб браузър за работа и експериментиране със съвременни уеб технологии.",
@@ -59,7 +64,9 @@ const SOURCES = [
   },
   {
     name: "GIMP",
-    logo: "https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/gimpLogo.svg",
+    driveCandidates: ["other/gimpLogo.png", "other/gimpLogo.svg"],
+    logo: "other/gimpLogo.png",
+    mark: "GP",
     category: "Графика",
     desc: "Свободен инструмент за обработка и редактиране на изображения.",
     tags: ["Графика", "Дизайн", "Свободен софтуер"],
@@ -67,7 +74,8 @@ const SOURCES = [
   },
   {
     name: "Inkscape",
-    logo: "https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/inskapeLogo.png",
+    logo: "other/inskapeLogo.png",
+    mark: "IS",
     category: "Графика",
     desc: "Векторен графичен редактор за създаване на илюстрации, диаграми и графични проекти.",
     tags: ["Векторна графика", "Дизайн", "SVG"],
@@ -75,7 +83,8 @@ const SOURCES = [
   },
   {
     name: "BCUninstaller",
-    logo: "https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/bcuninstallerLogo.png",
+    logo: "other/bcuninstallerLogo.png",
+    mark: "BC",
     category: "Система",
     desc: "Инструмент за управление и премахване на инсталиран софтуер от Windows.",
     tags: ["Windows", "Система", "Управление"],
@@ -83,7 +92,8 @@ const SOURCES = [
   },
   {
     name: "Microsoft Clipchamp",
-    logo: "assets/software-logos/microsoft-icon.svg",
+    driveCandidates: ["other/microsoft-icon.png", "other/microsoft-icon.svg"],
+    logo: "https://api.iconify.design/logos/microsoft-icon.svg",
     mark: "CC",
     category: "Видео",
     desc: "Инструмент за създаване и редактиране на видео съдържание.",
@@ -92,7 +102,8 @@ const SOURCES = [
   },
   {
     name: "Node.js",
-    logo: "assets/software-logos/nodejs-icon.svg",
+    driveCandidates: ["other/nodejs-icon.png", "other/nodejs-icon.svg"],
+    logo: "https://api.iconify.design/logos/nodejs-icon.svg",
     mark: "JS",
     category: "Разработка",
     desc: "JavaScript runtime среда за изграждане на приложения извън браузъра.",
@@ -101,7 +112,8 @@ const SOURCES = [
   },
   {
     name: "XAMPP",
-    logo: "assets/software-logos/xampp.svg",
+    driveCandidates: ["other/xampp.png", "other/xampp.svg"],
+    logo: "https://api.iconify.design/logos/xampp.svg",
     mark: "X",
     category: "Web Development",
     desc: "Локална среда за разработка с Apache, MariaDB, PHP и Perl.",
@@ -110,13 +122,34 @@ const SOURCES = [
   },
   {
     name: "WinRAR",
-    logo: "https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/winrarLogo.png",
+    logo: "other/winrarLogo.png",
+    mark: "WR",
     category: "Система",
     desc: "Инструмент за компресиране, архивиране и управление на файлове.",
     tags: ["Архиви", "Файлове", "Windows"],
     url: "https://www.win-rar.com/"
   }
 ];
+
+function resolveSourceLogo(source) {
+  const candidates = source.driveCandidates || [source.logo];
+  for (const key of candidates) {
+    if (resolveDriveIdForMedia(key)) {
+      return {
+        src: resolveMediaUrl(key),
+        mediaRef: key,
+        isDriveSvg: /\.svg$/i.test(key),
+        fallbackUrl: /^https?:\/\//i.test(source.logo) ? source.logo : ''
+      };
+    }
+  }
+  return {
+    src: resolveMediaUrl(source.logo),
+    mediaRef: source.logo,
+    isDriveSvg: false,
+    fallbackUrl: ''
+  };
+}
 
 export function initSoftwarePage() {
   const hallGrid = document.getElementById('hallGrid');
@@ -130,10 +163,13 @@ export function initSoftwarePage() {
       .map(tag => `<span class="source-tag">${tag}</span>`)
       .join('');
 
+    const { src, mediaRef, isDriveSvg, fallbackUrl } = resolveSourceLogo(source);
+    const fallbackAttr = fallbackUrl ? ` data-fallback-local="${fallbackUrl}"` : '';
+    const imgClass = isDriveSvg ? ' class="drive-svg-blend"' : '';
     card.innerHTML = `
       <div class="source-logo">
-        <img src="${source.logo}" alt="" loading="lazy">
-        <span class="source-logo-fallback" aria-hidden="true" hidden>${source.mark}</span>
+        <img src="${src}" data-media-src="${mediaRef}"${fallbackAttr}${imgClass} alt="${source.name}" loading="lazy">
+        <span class="source-logo-fallback" aria-hidden="true" hidden>${source.mark || ''}</span>
       </div>
       <div class="source-category">${source.category}</div>
       <h2 class="source-name">${source.name}</h2>
@@ -150,8 +186,9 @@ export function initSoftwarePage() {
     const logoImage = card.querySelector('.source-logo img');
     const logoFallback = card.querySelector('.source-logo-fallback');
     logoImage.addEventListener('error', () => {
+      if (advanceMediaFallback(logoImage)) return;
       logoImage.hidden = true;
       logoFallback.hidden = false;
-    }, { once: true });
+    });
   });
 }

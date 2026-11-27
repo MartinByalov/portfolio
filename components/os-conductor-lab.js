@@ -1,5 +1,4 @@
-// OS Conductor Lab Component - IT 8 Lesson 2.7 Summary
-// Interactive dispatcher simulation: Route incoming system requests to the correct OS core subsystem
+// OS Conductor Lab component (IT 8 Lesson 2.7): route system requests to the right OS core subsystem
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

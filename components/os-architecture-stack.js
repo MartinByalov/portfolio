@@ -1,5 +1,4 @@
-// OS Architecture Stack Component
-// Interactive 5-layer software/hardware stack with signal propagation and failure isolation
+// OS architecture stack component: 5-layer hardware/software stack with fault isolation
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({

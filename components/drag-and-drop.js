@@ -1,6 +1,4 @@
-// Swap-to-match card matching component
-// Students reorder two independent columns (names <-> logos) by dragging cards.
-// The check compares row-by-row: a name on row i must match the logo on row i.
+// Swap-to-match card matching component comparing two draggable columns row by row
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -52,7 +50,7 @@ function shuffle(arr) {
 
 function renderCard(item, col) {
   const img = item.image
-    ? '<img src="' + esc(item.image) + '" alt="' + esc(item.alt) + '" class="dd-card-img" onerror="if(this.src.includes(\'cdn.jsdelivr.net\')){this.src=this.src.replace(\'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/\',\'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/\');}">'
+    ? '<img src="' + esc(item.image) + '" data-media-src="' + esc(item.image) + '" alt="' + esc(item.alt) + '" class="dd-card-img" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)">'
     : '';
   const txt = item.text ? '<span class="dd-card-text">' + esc(item.text) + '</span>' : '';
   return '<div class="dd-card dd-draggable" draggable="true" data-dd-id="' + esc(item.id) + '" data-dd-col="' + esc(col) + '">'

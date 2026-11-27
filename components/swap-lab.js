@@ -1,9 +1,4 @@
-// Swap lab (lesson 3.1, section 6). Two identical computers. Computer A has a problem, B works.
-// The learner experiments: swaps the memory modules between the two computers, switches A between
-// normal and Safe Mode and starts both. Each start is recorded as a line in the journal. The hidden
-// cause differs per case, so the learner must read the evidence: a problem that follows the part is
-// hardware; a problem that disappears in Safe Mode on the same hardware is software.
-// Contract: cases [{ id, label, symptom, cause: 'software'|'hardware', explain }].
+// Swap lab (lesson 3.1, section 6): swap memory modules and toggle Safe Mode across PC A/B to isolate hardware vs software faults
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

@@ -2,7 +2,7 @@
 
 // BDS 5237:1978 keyboard layout mapping
 const BDS_ROWS = [
-    [ // ред с цифри
+    [ // Digit row
         { id: 'Digit1', base: '1', shift: '!' }, { id: 'Digit2', base: '2', shift: '?' },
         { id: 'Digit3', base: '3', shift: '+' }, { id: 'Digit4', base: '4', shift: '"' },
         { id: 'Digit5', base: '5', shift: '%' }, { id: 'Digit6', base: '6', shift: '=' },
@@ -155,7 +155,7 @@ const statAccuracy = document.getElementById('statAccuracy');
 
 const BUILTIN_BOOKS = [
     {
-        title: "Иван Вазов — Под игото",
+        title: "Иван Вазов - Под игото",
         file: "builtin-1",
         chapters: [
             "Тая прохладна майска вечер чорбаджи Марко вечеряше с челядта си на двора. Господарят на къщата беше около петдесетгодишен мъж, с черно строго лице и с живи очи.",
@@ -163,7 +163,7 @@ const BUILTIN_BOOKS = [
         ]
     },
     {
-        title: "Антоан дьо Сент-Екзюпери — Малкият принц",
+        title: "Антоан дьо Сент-Екзюпери - Малкият принц",
         file: "builtin-2",
         chapters: [
             "Всички възрастни хора са били най-напред деца, но малцина от тях си спомнят това. Истински се вижда само със сърцето. Същественото е невидимо за очите.",
@@ -171,7 +171,7 @@ const BUILTIN_BOOKS = [
         ]
     },
     {
-        title: "Астрид Линдгрен — Пипи Дългото чорапче",
+        title: "Астрид Линдгрен - Пипи Дългото чорапче",
         file: "builtin-3",
         chapters: [
             "В края на малкото градинско градче имаше една запустяла градина. В градината стоеше една стара къща, а в къщата живееше Пипи Дългото чорапче с маймунката си.",
@@ -426,8 +426,7 @@ async function readBook(book) {
             const html = await file.async('string');
             const doc = new DOMParser().parseFromString(html, 'application/xhtml+xml');
             const text = (doc.body ? doc.body.textContent : doc.textContent).replace(/\s+/g, ' ').trim();
-            // Keep every readable spine item so the uploaded complete book is
-            // available, including short title and final pages.
+            // Keep every readable spine item including short title and end pages
             if (text.length > 20) book.chapters.push(text);
         }
     } catch (err) {

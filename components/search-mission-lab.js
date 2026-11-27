@@ -1,5 +1,4 @@
-// Search Mission Lab Component
-// Interactive lab based on real educational cases from Упражнение_1.docx
+// Search mission lab component with interactive cases based on Exercise 1 scenarios
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

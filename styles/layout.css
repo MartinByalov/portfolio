@@ -27,7 +27,7 @@
   font-size: 20px;
   margin-right: 15px;
   text-decoration: none;
-  cursor: default; /* decorative icon — navigation is in the sidebar drawer */
+  cursor: default; /* decorative icon - navigation is in the sidebar drawer */
 }
 
 .main-header .header-title {

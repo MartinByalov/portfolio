@@ -10,7 +10,9 @@ const SUBJECT_CARDS = [
   { id: 'it-10', badge: '10 клас', icon: 'fas fa-network-wired',title: 'ИТ',                       description: 'Интернет, мрежи, сигурност и уеб основи.',                                   href: '#/course/it-10' },
   { id: 'up-ii-12', badge: '12 клас', icon: 'fas fa-chart-line',   title: 'Икономическа Информатика', description: 'Информационни системи в бизнеса и управлението.',                              href: '#/course/up-ii-12' },
   { id: 'programming-12', badge: '12 клас', icon: 'fas fa-code',         title: 'Програмиране',             description: 'Програмиране на Python и структури от данни.',                                href: '#/course/programming-12' },
-  { id: 'kaos-12', badge: '12 клас', icon: 'fas fa-microchip',    title: 'Компютърни Архитектури',   description: 'Хардуер, процесори, памет и операционни системи.',                           href: '#/course/kaos-12' }
+  { id: 'kaos-12', badge: '12 клас', icon: 'fas fa-microchip',    title: 'Компютърни Архитектури',   description: 'Хардуер, процесори, памет и операционни системи.',                           href: '#/course/kaos-12' },
+  { id: 'html',    badge: 'Уеб технологии', icon: 'fab fa-html5', title: 'HTML',                     description: 'Основи на HTML, CSS и изграждане на уеб страници.',                          href: '#/course/html' },
+  { id: 'python',  badge: 'Програмиране',   icon: 'fab fa-python',title: 'Python',                   description: 'Основи на Python, модули, работа с код и изкуствен интелект.',               href: '#/course/python' }
 ];
 
 function escapeHtmlLanding(value) {
@@ -300,8 +302,7 @@ function metaSiteLine(item) {
   return `<span class="news-source"><i class="fas fa-newspaper"></i> ${escapeHtmlLanding(String(item.source || 'Новини'))}</span>`;
 }
 
-// CSS backgrounds cannot report natural dimensions or failures. Keep the large
-// category image until an article image has actually loaded at adequate size.
+// Keep the category image until an article image reports valid natural dimensions
 function loadLargeNewsImage(element, item) {
   if (!element || !item) return;
   const candidates = newsImageCandidates(item).slice(0, 6);

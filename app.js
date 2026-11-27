@@ -14,10 +14,12 @@ import * as Software from './layout/software.js';
 import * as Other from './layout/other.js';
 import { cleanupBlenderArticle } from './layout/blender-article.js';
 import { cleanupWorldArticle } from './layout/world-article.js';
+import { cleanupPythonGttsArticle } from './layout/python-gtts-article.js';
 import * as Tradehut from './layout/tradehut.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
 import { initLightbox } from './components/lightbox.js';
+import { loadDriveMediaManifest } from './utils/media.js';
 
 let catalogCache = null;
 
@@ -193,6 +195,7 @@ async function route() {
   Portfolio.cleanupPortfolio();
   cleanupBlenderArticle();
   cleanupWorldArticle();
+  cleanupPythonGttsArticle();
   About.cleanupAboutAudio();
   Home.cleanupLanding();
   Glossary.cleanupGlossaryPage?.();
@@ -303,6 +306,9 @@ async function route() {
       } else if (sub === 'world-and-lots') {
         Header.setTitle('3D глобус с Three.js, H3 и WebCrypto', 'fa-solid fa-earth-europe');
         document.title = `3D глобус с Three.js, H3 и WebCrypto - ${siteSuffix}`;
+      } else if (sub === 'python-gtts') {
+        Header.setTitle('Модули и ИИ - Текст в говор с gTTS', 'fa-brands fa-python');
+        document.title = `Модули и ИИ - Текст в говор с gTTS - ${siteSuffix}`;
       } else if (sub === 'stonktrooper') {
         Header.setTitle('Игра с вход и запис', 'fa-solid fa-briefcase');
         document.title = `Игра с вход и запис - ${siteSuffix}`;
@@ -327,7 +333,10 @@ async function route() {
       viewRoot.innerHTML = Home.renderSubjectsPage();
     }
   } catch (err) {
-    viewRoot.innerHTML = `<p class="error-state">Възникна грешка: ${err.message}</p>`;
+    const errEl = document.createElement('p');
+    errEl.className = 'error-state';
+    errEl.textContent = `Възникна грешка: ${err && err.message ? err.message : String(err)}`;
+    viewRoot.replaceChildren(errEl);
     console.error(err);
   }
 
@@ -349,4 +358,4 @@ window.addEventListener('hashchange', () => {
   if (h === '' || h === '#' || h.startsWith('#/')) route();
 });
 Sidebar.setStoredMode(initialMode);
-route();
+loadDriveMediaManifest().finally(() => route());

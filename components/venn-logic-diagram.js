@@ -1,5 +1,4 @@
-// Venn Logic Diagram Component
-// Interactive Venn diagrams for logical operators (AND, OR, NOT) in File Explorer
+// Venn logic diagram component illustrating AND, OR, NOT operators in File Explorer
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

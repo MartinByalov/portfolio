@@ -272,11 +272,12 @@ export function initGlossaryPage() {
                   <i class="fas fa-spinner fa-spin"></i>
                 </div>
                 <img src="${cdnUrl}"
+                     data-media-src="glossary/${safeFilename}"
                      alt="${safeTerm}"
                      class="flash-term-img"
                      loading="eager"
                      onload="this.style.opacity='1'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';"
-                     onerror="if(this.src.includes('cdn.jsdelivr.net')){this.src='${rawFallbackUrl}';}else{this.style.display='none'; const fb = document.getElementById('flash-fallback-icon'); if(fb) fb.style.display='flex'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';}"
+                     onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'; const fb = document.getElementById('flash-fallback-icon'); if(fb) fb.style.display='flex'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';"
                      style="opacity: 0; transition: opacity 0.25s ease;"
                      title="Кликнете за увеличение (Zoom)" />
                 <div class="flash-micro-fallback" id="flash-fallback-icon" style="display: none;">

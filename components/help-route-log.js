@@ -1,12 +1,4 @@
-// Help route log (lesson 3.2). Two modes that share one state on the page.
-// mode "log" (section 1): while working in Word on the four missing things of the flyer, the
-//   learner records for each one how long they tried alone, which kinds of help they used in which
-//   order, and whether it worked. Everything is a choice; nothing is typed. After each record a
-//   short note comments on the help-seeking (too early, too late, the natural route).
-// mode "ladder" (section 2): reads the log, shows the learner's own map "thing - route that
-//   worked", lets the learner order a personal help ladder (what I try first ... the teacher last)
-//   and compares it with a reasoned example ladder.
-// The state is kept in memory and, as a convenience, in localStorage (wrapped in try/catch).
+// Help route log (lesson 3.2): shared-state log of help routes in section 1 and personal help ladder builder in section 2
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

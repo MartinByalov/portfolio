@@ -1,5 +1,4 @@
-// Component: mobile-permissions-auditor
-// Interactive permission auditing, risk assessment score, and sandbox security inspector
+// mobile-permissions-auditor: permission auditing, risk score calculation, and sandbox inspector
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -199,8 +198,7 @@ export function init(comp) {
     const badge = root.querySelector('.risk-badge');
     const adviceBox = card.querySelector('.auditor-advice-box');
 
-    // Normalize against the maximum risk of the selected app. This keeps the
-    // initial fully enabled state at 100/100 and makes every toggle visible.
+    // Normalize against selected app max risk so full-permission state starts at 100/100
     const normalizedScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
     if (scoreVal) scoreVal.textContent = `${normalizedScore}/100`;
 
@@ -248,8 +246,7 @@ export function init(comp) {
     }
   }
 
-  // Keep one source of truth for the visible score and update it for every
-  // permission toggle, including toggles in dynamically shown app cards.
+  // Keep a single score source of truth across all permission toggles including dynamic cards
   let selectedCard = appCards[0] || null;
   root.addEventListener('change', (event) => {
     const checkbox = event.target.closest('.perm-checkbox');

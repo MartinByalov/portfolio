@@ -1,13 +1,4 @@
-// Make the figure of the enemies for the Stonktrooper blog post by running the game's own drawing code.
-//
-//   node scripts/make-stonktrooper-figures.mjs 'C:\...\stickmo\node_modules\@playwright\test'
-//
-// It starts a Vite dev server on the game project (read only: the Vite cache goes to a temporary folder), opens
-// an empty page of that server in Chromium of Playwright, imports the game's drawing module there and draws onto a
-// canvas. The canvas is saved as a PNG. This is a render of the characters, not a screenshot of the game.
-//
-// Writes to materials/stonktrooper/:
-//   heads.png   bear and bull heads, day and night, calm and charging (drawAnimalHead)
+// Render Stonktrooper bear/bull enemy sprites to materials/stonktrooper/heads.png via Chromium Playwright canvas
 import { createRequire } from 'node:module';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

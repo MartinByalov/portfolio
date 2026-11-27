@@ -5,6 +5,8 @@ import { renderBlenderArticle, initBlenderArticle } from './blender-article.js';
 import { renderMellowfinArticle } from './mellowfin-article.js';
 import { renderStonktrooperArticle } from './stonktrooper-article.js';
 import { renderWorldArticle, initWorldArticle } from './world-article.js';
+import { renderPythonGttsArticle, initPythonGttsArticle } from './python-gtts-article.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
 let liveGenerator = null;
 let activeChartInstance = null;
@@ -26,6 +28,7 @@ export function renderOtherPage(subRoute) {
   if (subRoute === 'mellowfin') return renderMellowfinArticle();
   if (subRoute === 'stonktrooper') return renderStonktrooperArticle();
   if (subRoute === 'world-and-lots') return renderWorldArticle();
+  if (subRoute === 'python-gtts') return renderPythonGttsArticle();
   if (subRoute === 'nft-generator') {
     return renderNftTutorial();
   }
@@ -57,6 +60,8 @@ export async function initOtherPage(subRoute) {
     await initWorldArticle();
   } else if (subRoute === 'blender-blueprints') {
     await initBlenderArticle();
+  } else if (subRoute === 'python-gtts') {
+    initPythonGttsArticle();
   } else if (subRoute === 'nft-generator') {
     initNftTutorialDemo();
   } else if (subRoute === 'charts' || subRoute === 'graph-js') {
@@ -70,11 +75,42 @@ export async function initOtherPage(subRoute) {
 // Catalog cards view
 // =============================================================
 function renderCardsCatalog() {
+  const blenderCardBg = resolveMediaUrl('other/blender-knight-card.png');
+  const nftCardBg = resolveMediaUrl('other/avatar.png');
+  const chartsCardBg = resolveMediaUrl('it-8-1/chartTypesPNG.png');
+  const firestoreCardBg = resolveMediaUrl('other/firestore-classroom-bg.svg');
   return `
     <div class="other-catalog-container">
       <div class="other-cards-grid">
-        <!-- КАРТА: BLENDER И AI (с модела на рицаря за фон) -->
-        <a href="#/blog/blender-blueprints" class="other-card blender-card" id="cardBlenderBlueprints">
+        <!-- Python & AI (gTTS + Deep Learning Flappy Bird) tutorial card -->
+        <a href="#/blog/python-gtts" class="other-card python-gtts-card" id="cardPythonGtts">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge blue">
+                <i class="fa-brands fa-python"></i> Python &amp; ИИ
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~25 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">Модули и изкуствен интелект: Текст в говор с gTTS</h2>
+              <p class="other-card-desc">
+                Как работят модулите в Python, синтез на реч с gTTS и pygame, интерактивни задачи и игра Flappy Bird с невронна мрежа (Deep Learning / NEAT).
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Blender and AI tutorial card -->
+        <a href="#/blog/blender-blueprints" class="other-card blender-card" id="cardBlenderBlueprints" style="--blender-card-bg: url('${blenderCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge green">
@@ -180,8 +216,8 @@ function renderCardsCatalog() {
           </div>
         </a>
 
-        <!-- КАРТА 1: NFT ГЕНЕРАТОР (с avatar.png за фон) -->
-        <a href="#/blog/nft-generator" class="other-card nft-card" id="cardNftGenerator">
+        <!-- NFT generator tutorial card -->
+        <a href="#/blog/nft-generator" class="other-card nft-card" id="cardNftGenerator" style="--nft-card-bg: url('${nftCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge orange">
@@ -207,8 +243,8 @@ function renderCardsCatalog() {
           </div>
         </a>
 
-        <!-- КАРТА 2: ДИАГРАМИ С GRAPH.JS -->
-        <a href="#/blog/charts" class="other-card charts-card" id="cardCharts">
+        <!-- Chart.js tutorial card -->
+        <a href="#/blog/charts" class="other-card charts-card" id="cardCharts" style="--charts-card-bg: url('${chartsCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge blue">
@@ -234,8 +270,8 @@ function renderCardsCatalog() {
           </div>
         </a>
 
-        <!-- КАРТА 3: FIRESTORE КОЛЕКЦИИ -->
-        <a href="#/blog/firestore-collections" class="other-card firestore-card" id="cardFirestoreClassroom">
+        <!-- Firestore collections tutorial card -->
+        <a href="#/blog/firestore-collections" class="other-card firestore-card" id="cardFirestoreClassroom" style="--firestore-card-bg: url('${firestoreCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge green">
@@ -269,6 +305,7 @@ function renderCardsCatalog() {
 // Firestore collections article
 // =============================================================
 function renderFirestoreCollectionsTutorial() {
+  const firestoreHeroSrc = resolveMediaUrl('other/firestore-classroom-bg.svg');
   return `
     <div class="tutorial-view-container firestore-article">
       <div class="tutorial-top-bar">
@@ -280,7 +317,7 @@ function renderFirestoreCollectionsTutorial() {
       <header class="tut-header tut-header-split theme-firestore">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="styles/firestore-classroom-bg.svg" width="900" height="650" alt="Схема на документи в Firestore." />
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${firestoreHeroSrc}" data-media-src="other/firestore-classroom-bg.svg" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" width="900" height="650" alt="Схема на документи в Firestore." />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">FIREBASE // CLOUD FIRESTORE</div>
@@ -463,11 +500,11 @@ function renderNftTutorial() {
         </a>
       </div>
 
-      <!-- ХЕДЪР В СТИЛ MartinByalov/python - РАЗДЕЛЕН НА ДВЕ СЕКЦИИ -->
+      <!-- Split two-column article header -->
       <header class="tut-header tut-header-split">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img src="https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/avatar.png" alt="Stonks Avatar" class="tut-header-avatar-large" />
+            <img src="${resolveMediaUrl('other/avatar.png')}" data-media-src="other/avatar.png" alt="Stonks Avatar" class="tut-header-avatar-large" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // JAVASCRIPT &amp; HTML5 CANVAS // THE STONKS</div>
@@ -793,7 +830,7 @@ function renderChartsTutorial() {
       <header class="tut-header tut-header-split theme-blue">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/it-8-1/chartTypesPNG.png" alt="Видове диаграми." />
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${resolveMediaUrl('it-8-1/chartTypesPNG.png')}" data-media-src="it-8-1/chartTypesPNG.png" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" alt="Видове диаграми." />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // DATA VISUALIZATION // CHART.JS &amp; CANVAS</div>

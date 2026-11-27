@@ -1,5 +1,4 @@
-// Live Search Sandbox Component
-// Search engine simulator supporting operators (site:, filetype:, -, OR, quotes)
+// Live search sandbox supporting search operators (site:, filetype:, -, OR, quotes)
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

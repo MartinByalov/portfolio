@@ -1,7 +1,4 @@
-// Work board (lesson 3.4). Guides the learner through 4 practical stages in WinRAR with
-// fading scaffolding (full steps -> step-by-step hints on demand -> criteria -> goal only).
-// Each stage verifies the result via concrete observations from the real archive and updates
-// the visual working folder tree on the page.
+// Work board (lesson 3.4): 4-stage WinRAR guide with fading scaffolding and live working-folder tree
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

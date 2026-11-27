@@ -739,17 +739,17 @@ function renderGoogleFormsAnswerKeyUI(spec) {
           <div class="gforms-options-checkable">
             <div class="gforms-opt-row correct">
               <i class="fas fa-circle-check text-emerald-600"></i>
-              <span class="gforms-opt-text"><strong>Хардуер (Hardware)</strong> – физическите устройства</span>
+              <span class="gforms-opt-text"><strong>Хардуер (Hardware)</strong> - физическите устройства</span>
               <span class="gforms-opt-badge-correct">Верен отговор</span>
             </div>
             <div class="gforms-opt-row correct">
               <i class="fas fa-circle-check text-emerald-600"></i>
-              <span class="gforms-opt-text"><strong>Софтуер (Software)</strong> – програмите и ОС</span>
+              <span class="gforms-opt-text"><strong>Софтуер (Software)</strong> - програмите и ОС</span>
               <span class="gforms-opt-badge-correct">Верен отговор</span>
             </div>
             <div class="gforms-opt-row correct">
               <i class="fas fa-circle-check text-emerald-600"></i>
-              <span class="gforms-opt-text"><strong>Потребителски данни (Data)</strong> – информацията</span>
+              <span class="gforms-opt-text"><strong>Потребителски данни (Data)</strong> - информацията</span>
               <span class="gforms-opt-badge-correct">Верен отговор</span>
             </div>
             <div class="gforms-opt-row">

@@ -60,9 +60,7 @@ function comparison() {
   return `<figure class="gp-figure"><table class="gp-compare"><thead><tr><th></th><th>Браузър</th><th>Android</th></tr></thead><tbody>${rows.map(([name, web, android]) => `<tr><th scope="row">${name}</th><td>${web}</td><td>${android}</td></tr>`).join('')}</tbody></table><figcaption>Една и съща игра, два различни пътя за вход и запис.</figcaption></figure>`;
 }
 
-// The picture of the heads is made from the game's own code by scripts/make-stonktrooper-figures.mjs.
-// Facts come from the game projects (workflow, src/, shared/, public/, docs/) and the preview project docs.
-// The post describes the technology and the concept, so the name of the game is not used in the text.
+// Stonktrooper architecture article with character figures generated via scripts/make-stonktrooper-figures.mjs
 export function renderStonktrooperArticle() {
   return `<div class="tutorial-view-container game-article stonktrooper-article">
       <div class="tutorial-top-bar">

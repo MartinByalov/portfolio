@@ -193,9 +193,7 @@ function main() {
   let attempts = 0;
 
 
-  // ==========================================================
-  // GENERATE 10,000 UNIQUE TOKENS
-  // ==========================================================
+  // === GENERATE 10,000 UNIQUE TOKENS ===
 
   for (
     let tokenId = 1;
@@ -208,9 +206,7 @@ function main() {
     while (true) {
       attempts++;
 
-      // ------------------------------------------------------
-      // BODY TYPE
-      // ------------------------------------------------------
+      // === BODY TYPE ===
 
       const bodyTypeIndex =
         weightedChoice(
@@ -241,9 +237,7 @@ function main() {
       };
 
 
-      // ------------------------------------------------------
-      // TRAITS
-      // ------------------------------------------------------
+      // === TRAITS ===
 
       for (const category of categories) {
         const options =
@@ -272,9 +266,7 @@ function main() {
       }
 
 
-      // ------------------------------------------------------
-      // UNIQUE COMBINATION KEY
-      // ------------------------------------------------------
+      // === UNIQUE COMBINATION KEY ===
 
       comboKey = [
         traits.bodyType,
@@ -307,9 +299,7 @@ function main() {
   }
 
 
-  // ==========================================================
-  // CONFIGURED TRAIT PROBABILITIES
-  // ==========================================================
+  // === CONFIGURED TRAIT PROBABILITIES ===
 
   const frequency = {};
 
@@ -359,9 +349,7 @@ function main() {
   }
 
 
-  // ==========================================================
-  // BODY TYPE PROBABILITIES
-  // ==========================================================
+  // === BODY TYPE PROBABILITIES ===
 
   const bodyTypeFrequency = {};
 
@@ -387,9 +375,7 @@ function main() {
   }
 
 
-  // ==========================================================
-  // RARITY SCORE
-  // ==========================================================
+  // === RARITY SCORE ===
 
   for (const token of collection) {
     let rarityScore = 0;
@@ -436,9 +422,7 @@ function main() {
   }
 
 
-  // ==========================================================
-  // RARITY RANK
-  // ==========================================================
+  // === RARITY RANK ===
 
   const ranked =
     [...collection].sort(
@@ -466,9 +450,7 @@ function main() {
   );
 
 
-  // ==========================================================
-  // RESTORE TOKEN ID ORDER
-  // ==========================================================
+  // === RESTORE TOKEN ID ORDER ===
 
   collection.sort(
     (a, b) =>
@@ -476,9 +458,7 @@ function main() {
   );
 
 
-  // ==========================================================
-  // STATISTICS
-  // ==========================================================
+  // === STATISTICS ===
 
   const bodyTypeCounts = {};
 
@@ -510,9 +490,7 @@ function main() {
   }
 
 
-  // ==========================================================
-  // OUTPUT
-  // ==========================================================
+  // === OUTPUT ===
 
   const output = {
     totalSupply:
@@ -543,9 +521,7 @@ function main() {
   );
 
 
-  // ==========================================================
-  // CONSOLE REPORT
-  // ==========================================================
+  // === CONSOLE REPORT ===
 
   console.log(
     `✓ Generated ${TOTAL_SUPPLY} unique Stonks`

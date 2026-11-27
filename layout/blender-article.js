@@ -1,5 +1,6 @@
 import { blenderExamples } from './blender-examples.js';
 import { section, summary, block, list, callout } from './game-article-parts.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const model = id => blenderExamples.find(item => item.id === id);
@@ -50,6 +51,7 @@ function afterViewer(id, index) {
 }
 
 export function renderBlenderArticle() {
+  const knightCardSrc = resolveMediaUrl('other/blender-knight-card.png');
   return `<div class="tutorial-view-container blender-article">
       <div class="tutorial-top-bar">
         <a href="#/blog" class="tutorial-back-btn"><i class="fa-solid fa-arrow-left"></i> Обратно</a>
@@ -57,7 +59,7 @@ export function renderBlenderArticle() {
 
       <header class="tut-header tut-header-split theme-blender">
         <div class="tut-header-inner">
-          <div class="tut-header-left"><img class="tut-header-avatar-large gp-header-image gp-header-image-contain" src="styles/blender-knight-card.png" width="900" height="1200" alt="Воксел рицарят, един от моделите в публикацията."></div>
+          <div class="tut-header-left"><img class="tut-header-avatar-large gp-header-image gp-header-image-contain" src="${knightCardSrc}" data-media-src="other/blender-knight-card.png" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" width="900" height="1200" alt="Воксел рицарят, един от моделите в публикацията."></div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // BLENDER &amp; PYTHON // MCP // GLB</div>
             <h1>От blueprint до 3D модел с Blender и AI</h1>

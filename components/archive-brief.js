@@ -1,9 +1,4 @@
-// Archive brief (lesson 3.3, section 3). The same folder (trip_files), four goals: a backup, free
-// disk space, sending by e-mail, a flash drive for a friend without an archiver. For each case the
-// learner turns five settings on or off (password, SFX, test, delete originals, parts of up to 5 MB)
-// and presses the action of the case. The package box shows the name, size and parts live; the
-// verdict is one short line per requirement. Sizes are estimated from the real file sizes in
-// archive-data.js (RAR, Normal), so the estimate is not a measurement.
+// Archive brief (lesson 3.3, section 3): configure 5 archive flags for 4 scenarios with live size estimates from archive-data.js
 
 import { TOTAL, FILES, fmtMB, esc } from './archive-data.js';
 

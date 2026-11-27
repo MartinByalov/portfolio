@@ -1,10 +1,4 @@
-// Tutorial trust (lesson 3.2, section 3, "Детектив"). The question: which source should I follow to
-// set the page colour in Word? Five sources: the official Microsoft page, an old blog for Word 2010,
-// a video that pushes a download, a confident chatbot answer with the old menu, and a forum thread.
-// The learner first states the version of their own Word (checked in File > Account), opens a source,
-// checks who is behind it in a "new tab" (lateral reading) and only then may follow it. Following shows
-// the consequence in their Word. Evidence collects on a board; after following, the six reliability
-// criteria from the textbook are shown for that source.
+// Tutorial trust (lesson 3.2, section 3 Source Detective): evaluate five sources via lateral reading against six reliability criteria
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

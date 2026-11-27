@@ -332,8 +332,7 @@ export function init(comp) {
         linesHtml += `<line x1="250" y1="125" x2="${c.x}" y2="${c.y}" stroke="${lineCol}" stroke-width="2.5" ${lineDash}/>`;
       });
 
-      // 2. DEVICES ON TOP
-      // Switch at center (250, 125)
+      // 2. Devices rendered above connection lines (Switch at center 250,125 or Bus terminators)
       devicesHtml += `<circle cx="250" cy="125" r="24" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>`;
       devicesHtml += `<text x="250" y="129" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">SWITCH</text>`;
 
@@ -345,7 +344,7 @@ export function init(comp) {
 
       if (explanationText) {
         explanationText.innerHTML = isCableBroken
-          ? `<span style="color:#ef4444; font-weight:700;">[Диагностика]: Кабелът към PC-2 е прекъснат!</span> Въпреки това, централният Switch изолира повредата – всички останали компютри (PC-1, PC-3, PC-4 и Сървърът) запазват пълна мрежова свързаност.`
+          ? `<span style="color:#ef4444; font-weight:700;">[Диагностика]: Кабелът към PC-2 е прекъснат!</span> Въпреки това, централният Switch изолира повредата - всички останали компютри (PC-1, PC-3, PC-4 и Сървърът) запазват пълна мрежова свързаност.`
           : `В топология <strong>Звезда</strong> всички компютри са свързани директно към централен суич (Switch). Ако единичен кабел към клиент прекъсне, останалите компютри продължават комуникацията без смущения.`;
       }
     } else if (topo === 'ring') {
@@ -393,8 +392,7 @@ export function init(comp) {
         linesHtml += `<line x1="${c.x}" y1="${busY}" x2="${c.x}" y2="${c.y}" stroke="#64748b" stroke-width="2"/>`;
       });
 
-      // 2. DEVICES ON TOP
-      // Terminators
+      // 2. Devices rendered above connection lines (Switch at center 250,125 or Bus terminators)
       devicesHtml += `<rect x="38" y="${busY - 11}" width="12" height="22" rx="2" fill="#d97706" stroke="#b45309" stroke-width="1.5"/>`;
       devicesHtml += `<rect x="450" y="${busY - 11}" width="12" height="22" rx="2" fill="#d97706" stroke="#b45309" stroke-width="1.5"/>`;
 
@@ -622,7 +620,7 @@ export function init(comp) {
     if (p22) {
       messages.push('<strong style="color:#f59e0b;">[Риск за сигурността]:</strong> Порт 22 (SSH) е ОТВОРЕН! Системата е открита за отдалечени администраторски опити за вход.');
     } else {
-      messages.push('<span style="color:#94a3b8;">Порт 22 (SSH) е блокиран – защита срещу отдалечен неоторизиран достъп.</span>');
+      messages.push('<span style="color:#94a3b8;">Порт 22 (SSH) е блокиран - защита срещу отдалечен неоторизиран достъп.</span>');
     }
 
     fwFeedback.innerHTML = messages.join('<br>');

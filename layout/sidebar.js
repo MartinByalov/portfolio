@@ -5,8 +5,7 @@ import * as SchoolCalendar from './school-calendar.js';
 export const MODE_STORAGE_KEY = 'platform-mode';
 let sidebarListeners = null;
 
-// Site root URL - works both at dev root and under /portfolio/ on GitHub Pages.
-// Resolved from this module's own location (layout/ -> up one level is root).
+// Site root URL resolved from layout/ so navigation works at both dev root and /portfolio/
 const SITE_ROOT =
   (typeof document !== 'undefined' && (document.querySelector('base')?.href || null)) ||
   new URL('../', import.meta.url).href;
@@ -42,7 +41,7 @@ function getNavItems(mode) {
       { icon: 'bx bx-book-reader', label: 'Учебни ресурси',   href: '#/subjects',   'data-nav': 'learning' },
       { icon: 'bx bx-wrench',      label: 'Инструменти',       href: 'tools/index.html?mode=learning', 'data-nav': 'learning' },
       { icon: 'bx bx-calendar',    label: 'Календар',          href: '#calendar',    'data-nav': 'learning' },
-      { icon: 'bx bx-calculator',  label: 'Калкулатори',       href: 'tools/calculators/calculators.html?mode=learning', 'data-nav': 'learning' },
+      { icon: 'bx bx-calculator',  label: 'Калкулатори',       href: 'tools/calculators/index.html?mode=learning', 'data-nav': 'learning' },
       { icon: 'bx bx-book',        label: 'Речник',            href: '#/dictionary', 'data-nav': 'learning' },
       { icon: 'bx bx-code-alt',    label: 'Софтуер',           href: '#/software',   'data-nav': 'learning' },
       { icon: 'bx bx-layer',       label: 'Блог',              href: '#/blog',       'data-nav': 'learning' },
@@ -97,8 +96,7 @@ export function render(mode = 'learning') {
 }
 
 export function init() {
-  // The router replaces the sidebar when the mode changes. Remove handlers
-  // bound to the previous sidebar before registering handlers for the new one.
+  // Unbind handlers from previous sidebar instance before binding new mode navigation
   sidebarListeners?.abort();
   sidebarListeners = new AbortController();
   const { signal } = sidebarListeners;

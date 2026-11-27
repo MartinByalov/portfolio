@@ -1,6 +1,4 @@
-// Case file (lesson 3.1, section 7). The learner marks the facts from the file that matter for the
-// case. Check colours each fact and explains the wrong ones. The actions are ordered in a separate
-// sequence block. Fact contract: { text, relevant, why }.
+// Case file (lesson 3.1, section 7): identify relevant evidence facts and order response steps; fact contract { text, relevant, why }
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

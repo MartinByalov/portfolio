@@ -59,6 +59,24 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "tech-tracks",
+      "label": "Програмиране и уеб",
+      "courses": [
+        {
+          "id": "html",
+          "title": "HTML",
+          "description": "Основи на HTML, CSS и изграждане на уеб страници.",
+          "available": true
+        },
+        {
+          "id": "python",
+          "title": "Python",
+          "description": "Основи на Python, модули, работа с код и изкуствен интелект.",
+          "available": true
+        }
+      ]
     }
   ]
 }

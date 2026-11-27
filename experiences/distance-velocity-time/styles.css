@@ -40,7 +40,7 @@ h4 {
     font-style: italic;
 }
 
-/* Подравняване на заглавието на точка: IV. Интерактивно поле*/
+/* Align heading for section IV interactive field */
 
 h5 {
 
@@ -253,7 +253,7 @@ select {
 	
 }
 
-/* Скорост */
+/* Speed */
 #v{
 	
 	display: inline-block;
@@ -264,7 +264,7 @@ select {
 	
 }
 
-/* Път */
+/* Distance */
 #S{
 	
 	display: inline-block;

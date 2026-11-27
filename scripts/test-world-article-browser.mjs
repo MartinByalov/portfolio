@@ -1,5 +1,4 @@
-// Pass an installed Playwright package directory as argv[2]. Uses Chromium of Playwright, the server at localhost:3000 and no screenshots.
-// The viewers load real packages, so the run needs a few minutes. WebGL runs on the software renderer of Chromium.
+// Playwright browser smoke test for #/blog/world-and-lots against localhost:3000 (pass Playwright dir as argv[2])
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -158,9 +157,7 @@ try {
   assert.equal(await title(), 'Зона 5');
   for (const wall of await walls()) for (const picture of wall.visible) assert.ok(picture.inside, `${wall.side} picture in the box after moving`);
 
-  // Zoom: the camera moves into the room, the pictures on the back wall grow, and it goes back.
-  // The camera moves with a transition and the page is busy with the viewers, so a height counts when it has reached what is expected
-  // and has stopped changing.
+  // Zoom transitions move the camera inside the room; await height stabilization
   const rawHeight = async () => (await walls())[0].visible[0].height;
   const reach = async (accept, what) => {
     let last = -1;
@@ -216,8 +213,7 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('.lb-lightbox').classList.contains('open'));
 
-  // ---------- the second part ----------
-  // The artifacts of the archive in one strip that moves by itself. A click on one opens it in the same full screen window.
+  // Second part: auto-scrolling artifact strip opening lightbox on click
   const strip = page.locator('.wd-strip');
   await strip.scrollIntoViewIfNeeded();
   await page.locator('.wd-strip-item').first().waitFor();

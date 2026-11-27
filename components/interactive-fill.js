@@ -1,5 +1,4 @@
-// Interactive Fill component
-// Lets students complete sentences by choosing appropriate concepts
+// Interactive fill component for completing sentences from a concept bank
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

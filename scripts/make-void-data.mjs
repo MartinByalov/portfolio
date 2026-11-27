@@ -1,11 +1,4 @@
-// Prepares the files of the second part of the blog post from the secret-drop project (read only).
-// Needs ffmpeg in the PATH. Usage (from the portfolio root): node scripts/make-void-data.mjs [path to the project]
-//
-// materials/void/vault/va-NNNNNN-s.webp (320 px) and va-NNNNNN-l.webp (full size) - the artifacts of the archive folder, which are
-//                       the real pictures of the project (1254 x 1254 PNG files, about 2.3 MB each). The list is vault.json.
-// materials/void/characters.json - the hybrid creatures of the semantic engine (chassis + organism) for the demo of the bridges.
-// materials/void/certificate.json - an evolution certificate of the instance registry without its signature, for the demo of the signature.
-// The private key of the project (data/*.pem) is not read.
+// Prepare secret-drop vault WebP artifacts, hybrid character specs, and redacted evolution certificate in materials/void
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,8 +8,7 @@ const out = path.resolve('materials/void');
 const vault = path.join(out, 'vault');
 fs.mkdirSync(vault, { recursive: true });
 
-// 1. The pictures. A file VA_000007.png becomes the artifact VA-000007. A file with another name (the project keeps one picture
-// with a long random name) gets the next serial number after the highest one.
+// 1. Convert archive artifact images to standardized va-NNNNNN WebP IDs
 const files = fs.readdirSync(path.join(project, 'archive')).filter(name => name.endsWith('.png')).sort();
 const serialOf = name => /^VA_(\d{6})\.png$/.exec(name)?.[1];
 let nextSerial = Math.max(0, ...files.map(serialOf).filter(Boolean).map(Number)) + 1;

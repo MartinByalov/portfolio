@@ -1,9 +1,4 @@
-// Makes web copies of the scenery pictures of the globe project (read only) and the list that the 3D gallery uses.
-// Needs ffmpeg and ffprobe in the PATH. Usage (from the portfolio root): node scripts/make-scenery-images.mjs [path to the project folder]
-//
-// The rooms follow the order of the zones in presets/canonical-zones.json, so room 1 is zone TZ-001, room 2 is TZ-002 and so on.
-// The pictures are reduced to 960 px wide WebP files (the originals are about 3 MB each), and to 1600 px wide files (name-l.webp) for the zoom. Names of places are not written
-// to the page: the output files are named z01-1.webp, z01-2.webp ... and the list holds only the numbers and the sizes.
+// Generate resized 960px/1600px WebP scenery images and room manifest from globe project using ffmpeg/ffprobe
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,8 +26,7 @@ zones.forEach((zone, zoneIndex) => {
   rooms.push(images);
 });
 
-// The picture of the card and of the header: one scenery picture without its painted title. The card uses the wide crop,
-// the header uses a square crop of the same picture, like the header pictures of the other posts.
+// Card thumbnail (wide crop) and header banner (square crop) from one untitled scenery render
 const source = path.join(outDir, 'z03-2-l.webp');
 const cover = (file, filter) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-vf', filter, '-c:v', 'libwebp', '-quality', '80', path.resolve('materials/globe', file)]);
 cover('cover.webp', 'crop=iw:ih*0.79:0:ih*0.21,scale=960:-2');

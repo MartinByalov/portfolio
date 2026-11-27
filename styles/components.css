@@ -842,7 +842,6 @@ body.about-mode .home-content {
   align-items: center;
   justify-content: center;
   background-color: #000;
-  background-image: url("https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/loginWallpaper.png");
   background-size: cover;
   background-position: center;
   animation: aboutSlowZoom 20s infinite alternate linear;
@@ -1158,7 +1157,7 @@ body.portfolio-mode .footer-phone-only { display: block; }
 }
 
 .slide-1 .slide__bg {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/slider-Backgr.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
 }
 
 .slide__content {

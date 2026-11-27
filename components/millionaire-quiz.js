@@ -1,5 +1,4 @@
-// Millionaire Quiz Component ("Стани богат") - IT 8 Module 2 Summary Game
-// Interactive 15-question quiz game show with lifelines, prize ladder (KP), and sound/visual effects.
+// Millionaire quiz component (IT 8 Module 2 summary game with 15 questions, lifelines, prize ladder, and SFX)
 
 import { resolveMediaUrl } from '../utils/media.js';
 

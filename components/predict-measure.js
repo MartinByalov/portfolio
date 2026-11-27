@@ -1,8 +1,4 @@
-// Predict and measure (lesson 3.3, section 1). For each kind of file of the folder trip_files the
-// learner drags a slider to where they think the size will be after archiving (Packed, as a share of
-// Size). One extra row asks the same for an archive made with Store. "Покажи" reveals the real value
-// (measured on the real files in archive-data.js) as a marker on the same track, with one short tag.
-// The learner then checks the numbers against Packed in their own WinRAR (the exercise).
+// Predict and measure (lesson 3.3, section 1): estimate archive ratio sliders and reveal measured ratios from archive-data.js
 
 import { GROUPS, groupFiles, sum, TOTAL, fmtMB, fmtKB, esc } from './archive-data.js';
 

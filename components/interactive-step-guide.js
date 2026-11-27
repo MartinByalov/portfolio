@@ -1,5 +1,4 @@
-// Interactive Step Guide & Cloud Drive Simulator component
-// Guides students step-by-step through uploading and sharing 'query.docx'
+// Interactive step guide and cloud drive simulator for sharing query.docx
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

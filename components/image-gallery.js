@@ -7,7 +7,7 @@ function renderMedia(item) {
   const cleanPath = sanitizePath(item.src || '');
   const label = item.alt || item.title || 'Изображение';
   const displayTitle = label;
-  return `<img src="${item.src}" alt="${displayTitle}" data-path="${cleanPath}" style="width: 100%; height: 100%; object-fit: cover;" onerror="if(this.src.includes('cdn.jsdelivr.net')){this.src=this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/','raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/');}else{this.onerror=null;this.parentElement.innerHTML='<div class=\\'gallery-placeholder\\'><i class=\\'fas fa-image\\'></i><strong style=\\'font-family: monospace;\\'>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';}" />`;
+  return `<img src="${item.src}" data-media-src="${item.src}" alt="${displayTitle}" data-path="${cleanPath}" style="width: 100%; height: 100%; object-fit: cover;" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.onerror=null;this.parentElement.innerHTML='<div class=\\'gallery-placeholder\\'><i class=\\'fas fa-image\\'></i><strong style=\\'font-family: monospace;\\'>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';" />`;
 }
 
 export function render(comp) {

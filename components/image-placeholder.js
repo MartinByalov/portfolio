@@ -53,19 +53,20 @@ export function render(comp) {
   const fileIcon = isVideo ? 'fas fa-file-video' : 'fas fa-file-image';
   const posterAttr = comp.poster ? ` poster="${esc(comp.poster)}"` : '';
 
+  const mediaSrcAttr = ` data-media-src="${esc(relativePath || rawPath)}"`;
   const miniOnLoadVideo = "const c = this.closest('.lesson-inline-media-card'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); } this.play().catch(function(){});";
-  const miniOnErrVideo = "const c = this.closest('.lesson-inline-media-card'); if(!this.dataset.retried && this.src && this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/'); this.load(); } else if(!this.dataset.retried && this.src && this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/'); this.load(); } else { if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); } }";
+  const miniOnErrVideo = "if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; const c = this.closest('.lesson-inline-media-card'); if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); }";
 
   const fullOnLoadVideo = "const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); } this.play().catch(function(){});";
-  const fullOnErrVideo = "const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(!this.dataset.retried && this.src && this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/'); this.load(); } else if(!this.dataset.retried && this.src && this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){ this.dataset.retried='1'; this.src = this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/'); this.load(); } else { if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); } }";
+  const fullOnErrVideo = "if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); }";
 
   if (isMini) {
     const wrapClass = isFloat ? 'lesson-media-float' : 'lesson-inline-media-wrap';
     const wrapStyle = isFloat ? '' : 'margin: 1rem 0; max-width: 260px;';
     const miniMediaEl = rawPath
       ? (isVideo
-          ? `<video src="${esc(fullPath || rawPath)}"${posterAttr} aria-label="${esc(alt)}" autoplay loop muted playsinline preload="auto" disablepictureinpicture class="lesson-placeholder-video" onloadeddata="${miniOnLoadVideo}" onerror="${miniOnErrVideo}"></video>`
-          : `<img src="${esc(fullPath || rawPath)}" alt="${esc(alt)}" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest('.lesson-inline-media-card'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); }" onerror="const c = this.closest('.lesson-inline-media-card'); if(this.src && this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){ this.src = this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/'); } else if(this.src && this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){ this.src = this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/'); } else { if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); } }" />`)
+          ? `<video src="${esc(fullPath || rawPath)}"${mediaSrcAttr}${posterAttr} aria-label="${esc(alt)}" autoplay loop muted playsinline preload="auto" disablepictureinpicture class="lesson-placeholder-video" onloadeddata="${miniOnLoadVideo}" onerror="${miniOnErrVideo}"></video>`
+          : `<img src="${esc(fullPath || rawPath)}"${mediaSrcAttr} alt="${esc(alt)}" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest('.lesson-inline-media-card'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); }" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; const c = this.closest('.lesson-inline-media-card'); if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); }" />`)
       : '';
     return `
       <div class="${wrapClass}" ${id ? 'id="' + esc(id) + '"' : ''} ${wrapStyle ? 'style="' + wrapStyle + '"' : ''}>
@@ -89,8 +90,8 @@ export function render(comp) {
 
   const fullMediaEl = rawPath
     ? (isVideo
-        ? `<video src="${esc(fullPath || rawPath)}"${posterAttr} aria-label="${esc(alt)}" autoplay loop muted playsinline preload="auto" disablepictureinpicture class="lesson-placeholder-video" onloadeddata="${fullOnLoadVideo}" onerror="${fullOnErrVideo}"></video>`
-        : `<img src="${esc(fullPath || rawPath)}" alt="${esc(alt)}" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); }" onerror="const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(this.src && this.src.includes('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/')){ this.src = this.src.replace('raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/', 'cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/'); } else if(this.src && this.src.includes('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/')){ this.src = this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/', 'raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/'); } else { if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); } }" />`)
+        ? `<video src="${esc(fullPath || rawPath)}"${mediaSrcAttr}${posterAttr} aria-label="${esc(alt)}" autoplay loop muted playsinline preload="auto" disablepictureinpicture class="lesson-placeholder-video" onloadeddata="${fullOnLoadVideo}" onerror="${fullOnErrVideo}"></video>`
+        : `<img src="${esc(fullPath || rawPath)}"${mediaSrcAttr} alt="${esc(alt)}" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(c){ c.classList.add('image-loaded'); c.classList.remove('image-failed'); }" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; const c = this.closest('.image-placeholder-container') || this.closest('.image-placeholder-wrapper'); if(c){ c.classList.remove('image-loaded'); c.classList.add('image-failed'); }" />`)
     : '';
 
   return `
@@ -121,7 +122,7 @@ export function render(comp) {
       </div>
       ${!hideMetadata && (alt || cleanDesc) ? `
         <p class="image-placeholder-caption" style="margin-top: 0.6rem; font-size: 0.88rem; color: #64748b; text-align: center;">
-          <strong>${esc(alt)}</strong>${cleanDesc ? ' – ' + esc(cleanDesc) : ''}
+          <strong>${esc(alt)}</strong>${cleanDesc ? ' - ' + esc(cleanDesc) : ''}
           ${fileName ? `<span class="lesson-media-file-tag" title="Очакван файл"><i class="${fileIcon}"></i> Файл: ${esc(fileName)}</span>` : ''}
         </p>
       ` : ''}

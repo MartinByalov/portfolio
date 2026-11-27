@@ -80,7 +80,7 @@ import * as It10Sandbox from '../components/it10-sandbox.js';
 import * as EntryLevelQuiz from '../components/entry-level-quiz.js';
 import * as IframeViewer from '../components/iframe-viewer.js';
 
-// IT 8 — Урок 2.6
+// IT 8 - Lesson 2.6
 import * as PeripheralInstallLab from '../components/peripheral-install-lab.js';
 import * as SystemTriadWorkbench from '../components/system-triad-workbench.js';
 import * as MillionaireQuiz from '../components/millionaire-quiz.js';
@@ -229,9 +229,9 @@ const registry = {
   'document-viewer': IframeViewer,
   'embed': IframeViewer,
 
-  // IT 8 — Урок 2.6
+  // IT 8 - Lesson 2.6
   'peripheral-install-lab': PeripheralInstallLab,
-  // IT 8 - Урок 3.1
+  // IT 8 - Lesson 3.1
   'licence-cost': LicenceCost,
   'file-inspector': FileInspector,
   'setup-wizard': SetupWizard,
@@ -239,16 +239,16 @@ const registry = {
   'process-watch': ProcessWatch,
   'swap-lab': SwapLab,
   'case-file': CaseFile,
-  // IT 8 - Урок 3.2
+  // IT 8 - Lesson 3.2
   'tutorial-trust': TutorialTrust,
   'help-route-log': HelpRouteLog,
   'tutorial-builder': TutorialBuilder,
-  // IT 8 - Урок 3.3
+  // IT 8 - Lesson 3.3
   'predict-measure': PredictMeasure,
   'compression-lab': CompressionLab,
   'archive-brief': ArchiveBrief,
   'copy-places': CopyPlaces,
-  // IT 8 - Урок 3.4
+  // IT 8 - Lesson 3.4
   'work-board': WorkBoard,
   'fault-finder': FaultFinder,
 };

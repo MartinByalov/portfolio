@@ -1,5 +1,4 @@
-// Component: mobile-device-profiler
-// Interactive hardware profiling, specification matrix, and authentic scenario matcher
+// mobile-device-profiler: hardware profiling, specification matrix, and scenario matcher
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -27,7 +26,7 @@ export function render(comp) {
       battery: '5000 mAh (18W жично зареждане)',
       connectivity: '4G LTE, Wi-Fi 5 (ac), Bluetooth 5.0, NFC, 3.5mm жак',
       port: 'USB-C (стандарт USB 2.0, до 40 MB/s)',
-      priceIndex: '~130 – 180 €',
+      priceIndex: '~130 - 180 €',
       idealFor: 'Текстови съобщения, телефонни разговори, социални мрежи, електронно банкиране и леки приложения за обучение.'
     },
     {
@@ -44,7 +43,7 @@ export function render(comp) {
       battery: '5000 mAh (45W жично + 15W безжично зареждане)',
       connectivity: '5G Dual-SIM, Wi-Fi 7, Bluetooth 5.4, Ultra-Wideband (UWB)',
       port: 'USB-C (стандарт USB 3.2 Gen 2, до 10 Gbps + DisplayPort)',
-      priceIndex: '~900 – 1300 €',
+      priceIndex: '~900 - 1300 €',
       idealFor: 'Тежък мобилен видеомонтаж, 4K/8K заснемане, мобилен изкуствен интелект на устройството (on-device AI) и професионална фотография.'
     },
     {
@@ -61,7 +60,7 @@ export function render(comp) {
       battery: '7500 mAh (целодневна работа в училище)',
       connectivity: 'Wi-Fi 6, Bluetooth 5.2, 4 стерео говорителя с Dolby Atmos',
       port: 'USB-C (стандарт USB 2.0 с OTG поддръжка)',
-      priceIndex: '~230 – 330 €',
+      priceIndex: '~230 - 330 €',
       idealFor: 'Четене на електронни учебници и PDF материали, водене на ръкописни бележки с писалка, онлайн уроци и мултитаскинг с два прозореца.'
     },
     {
@@ -78,7 +77,7 @@ export function render(comp) {
       battery: '6000 mAh (двуклетъчна батерия с 120W хиперзареждане)',
       connectivity: '5G с оптимизирана антенен масив, Wi-Fi 7, ултразвукови тригери за пръсти',
       port: 'Двоен USB-C (страничен порт за зареждане по време на игра)',
-      priceIndex: '~700 – 970 €',
+      priceIndex: '~700 - 970 €',
       idealFor: 'Тежки 3D мобилни игри с постоянни 90-120 кадъра в секунда (FPS), продължително натоварване без прегряване (термален throttling).'
     }
   ];

@@ -1,9 +1,4 @@
-// System Anatomy Map - Interactive Hardware Components & Characteristics Explorer
-// Layout:
-// 1. Top: Hardware selection buttons arranged in a structured table/grid
-// 2. Middle Left: Image preview container
-// 3. Middle Right: Function and role in the computer system
-// 4. Bottom Horizontal: Key hardware selection characteristics & parameters
+// System Anatomy Map component exploring hardware parts, roles, and selection specs
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -28,7 +23,7 @@ function renderHardwareImage(src, alt = '', caption = '') {
           alt="${esc(alt || caption)}"
           data-path="${esc(cleanPath)}"
           class="sam-component-photo"
-          onerror="if(this.src.includes('cdn.jsdelivr.net')){this.src=this.src.replace('cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/','raw.githubusercontent.com/MartinByalov/it-media-assets/main/assets/');}else{this.onerror=null;this.outerHTML='<div class=\\'sam-image-fallback\\'><i class=\\'fas fa-microchip\\'></i><strong>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';}"
+          onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.onerror=null;this.outerHTML='<div class=\\'sam-image-fallback\\'><i class=\\'fas fa-microchip\\'></i><strong>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';"
         />
       </div>
       ${caption ? `

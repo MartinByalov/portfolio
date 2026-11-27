@@ -1,8 +1,4 @@
-// Copy places (lesson 3.3, section 4). The folder trip_files exists only on the laptop. The learner
-// chooses where copies are kept (an archive on the same disk, a flash drive at home, an archive in
-// the cloud, a Windows Backup on an external disk that stays connected to the laptop) and sees at
-// once which of five incidents the folder survives. The goal is a set of copies that survives all
-// five, and the reasons show why a copy in the wrong place does not protect.
+// Copy places (lesson 3.3, section 4): choose backup locations and test survival across five failure incidents
 
 import { TOTAL, fmtMB, esc } from './archive-data.js';
 

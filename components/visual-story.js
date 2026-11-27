@@ -4,7 +4,7 @@ export function render(comp) {
     { label: "Камъчета", desc: "Използвани в Месопотамия и Древен Гърция - думата 'calculus' означава каменно камъче.", icon: "fas fa-gem", year: "V хил. пр.Хр." },
     { label: "Връвчици с възли (Кипу)", desc: "Инките и древните китайци кодирали търговски и данъчни записи чрез възли.", icon: "fas fa-ribbon", year: "III хил. пр.Хр." },
     { label: "Абак", desc: "Дъска с камъчета в улейчета - ползван в Египет, Индия, Китай и Рим.", icon: "fas fa-border-all", year: "III хил. пр.Хр." },
-    { label: "Сметало", desc: "Арабите пренасят абака в Европа; камъчетата стават мъниста на метални телове.", icon: "fas fa-calculator", year: "VIII–XV в." }
+    { label: "Сметало", desc: "Арабите пренасят абака в Европа; камъчетата стават мъниста на метални телове.", icon: "fas fa-calculator", year: "VIII-XV в." }
   ];
 
   const stepsHtml = items.map((item, idx) => `

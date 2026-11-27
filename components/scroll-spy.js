@@ -1,6 +1,12 @@
 // Lesson scroll-spy and active section tracker
 
+let scrollSpyController = null;
+
 export function initScrollSpy() {
+  scrollSpyController?.abort();
+  scrollSpyController = new AbortController();
+  const { signal } = scrollSpyController;
+
   const links = Array.from(document.querySelectorAll('.course-list-nav .course-link'));
   const targets = links.map(a => {
     const href = a.getAttribute('href') || '';
@@ -40,7 +46,7 @@ export function initScrollSpy() {
   };
 
   // Track scroll and resize events
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
+  window.addEventListener('scroll', update, { passive: true, signal });
+  window.addEventListener('resize', update, { passive: true, signal });
   update();
 }

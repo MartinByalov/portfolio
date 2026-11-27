@@ -1,7 +1,4 @@
-/* IT 8, lesson 3.2 - layout for the help route log, the source detective and the tutorial builder.
-   Buttons, chips, cards and feedback come from it8-31-lab.css (il-card, pc-btn, pc-chip,
-   pil-feedback, l31-actions) and the platform (os-window-titlebar, lesson-styled-table).
-   Rhythm: windows 10px, rows 8px, gaps 8 / 16px. */
+/* IT 8 lesson 3.2 layout for help-route-log, source detective, and tutorial-builder reusing it8-31-lab.css tokens */
 
 .hr-q-label { margin: 0 0 8px; font-size: 0.88rem; font-weight: 600; color: #1e293b; }
 .oo-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 220px; padding: 24px; color: #64748b; font-size: 0.9rem; text-align: center; }
@@ -70,7 +67,7 @@
 .hr-fixed { margin-left: auto; font-size: 0.76rem; }
 .hr-rung.is-example { align-items: flex-start; }
 
-/* tutorial-trust (Детектив) */
+/* tutorial-trust (Source Detective) */
 .tt-version { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; padding: 10px 14px; border: 1px solid #e2cbb2; border-radius: 10px; background: #f6efe7; }
 .tt-version .hr-q-label { margin: 0; }
 .tt-version .pc-chip { padding: 5px 11px; font-size: 0.84rem; }

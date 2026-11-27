@@ -9,6 +9,7 @@ import multer from 'multer';
 import { GoogleGenAI } from '@google/genai';
 import { buildRealisticImagePrompt, generateRealisticPromptWithGemini, STANDARD_NEGATIVE_PROMPT } from './utils/promptGenerator.js';
 import { resolveGlossaryImageUrl, getGlossaryFilename } from './utils/glossaryMedia.js';
+import { loadDriveMediaManifest } from './utils/media.js';
 import { newsImageCandidates } from './utils/newsImages.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -115,10 +116,11 @@ function loadEnv() {
   }
 }
 loadEnv();
+loadDriveMediaManifest();
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-const HOST = '0.0.0.0';
+const HOST = process.env.HOST || '127.0.0.1';
 const liveReloadClients = new Set();
 const liveReloadExtensions = new Set(['.html', '.htm', '.css', '.js', '.json', '.md', '.mdx']);
 const liveReloadIgnoredDirectories = new Set(['.git', 'node_modules']);
@@ -207,11 +209,23 @@ app.use('/it-8-2-5', express.static(path.join(__dirname, 'lessons', 'it-8', 'it-
 app.get('/inv.html', (req, res) => {
   res.redirect('/tools/inv.html');
 });
+// Redirect legacy calculators path to the canonical index page
+app.get('/tools/calculators/calculators.html', (req, res) => {
+  res.redirect('/tools/calculators/index.html');
+});
 // Browsers request this conventional path when a page has no explicit icon.
 app.get('/favicon.ico', (req, res) => {
   res.sendFile(path.join(__dirname, 'favicon.svg'));
 });
+// Block static exposure of internal server files, uploads, dependencies, and dotfiles
+const BLOCKED_STATIC_RE = /^\/(?:uploads|worker|node_modules)(?:\/|$)|^\/(?:server\.js|package(?:-lock)?\.json|[^/]+\.md)$|(?:^|\/)\.[^/]+/i;
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/') || req.path === '/__live_reload') return next();
+  if (BLOCKED_STATIC_RE.test(req.path)) return res.status(404).end();
+  next();
+});
 app.use(express.static(__dirname, {
+  dotfiles: 'deny',
   extensions: ['html', 'htm'],
   index: ['index.html']
 }));
@@ -454,9 +468,6 @@ function generateTermFallbackSvg(term, definition) {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
-// In-memory cache for generated glossary images
-const glossaryImageCache = new Map();
-
 // Generate realistic educational image prompts based on term & definition
 app.post('/api/glossary/generate-prompt', async (req, res) => {
   const { term, definition } = req.body || {};
@@ -568,6 +579,42 @@ app.post('/api/glossary/explain', async (req, res) => {
   // Graceful smart educational fallback
   const fallback = `Практическо приложение: Понятието „${term}“ се прилага ежедневно в дигиталната среда за оптимизация на работните процеси и сигурността на потребителските данни.`;
   res.json({ status: 'ok', explanation: fallback, source: 'system-fallback' });
+});
+
+// Same-origin TTS proxy (avoids cross-origin audio blocking & referrer issues)
+const TTS_ALLOWED_LANGS = new Set(['bg', 'en', 'de', 'fr', 'es', 'ru']);
+app.get('/api/tts', async (req, res) => {
+  const q = String(req.query.q || '').trim().slice(0, 200);
+  if (!q) return res.status(400).json({ error: 'Missing q' });
+  const rawLang = String(req.query.tl || 'bg').trim().toLowerCase();
+  const tl = TTS_ALLOWED_LANGS.has(rawLang) ? rawLang : 'bg';
+  const slow = req.query.slow === '1' || req.query.slow === 'true';
+  const speed = slow ? '0.3' : '1';
+  const upstreamUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(q)}&tl=${tl}&ttsspeed=${speed}&client=tw-ob`;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const upstream = await fetch(upstreamUrl, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0' }
+    });
+    const ct = upstream.headers.get('content-type') || '';
+    if (!upstream.ok || (!ct.includes('audio') && !ct.includes('octet-stream'))) {
+      return res.status(502).json({ error: 'Upstream TTS unavailable' });
+    }
+    const buf = Buffer.from(await upstream.arrayBuffer());
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    if (req.query.download === '1') {
+      res.setHeader('Content-Disposition', 'attachment; filename="speech.mp3"');
+    }
+    return res.send(buf);
+  } catch (err) {
+    return res.status(502).json({ error: 'TTS fetch failed' });
+  } finally {
+    clearTimeout(timer);
+  }
 });
 
 // Route fallback to index.html for root or SPA paths

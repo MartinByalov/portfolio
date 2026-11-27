@@ -35,16 +35,16 @@ body {
     border: none;
     cursor: pointer;
     padding: 10px 20px;
-    /* Запазваме оригиналната трансформация за плавност */
+    /* Preserve base transform for smooth hover transition */
     transition: transform 0.2s; 
     outline: none;
-    /* Допълнителни стилове за позициониране на псевдо-елемента */
+    /* Positioning styles for hover emoji pseudo-element */
     position: relative; 
     text-align: center;
-    line-height: 1; /* За центриране на емотикона */
+    line-height: 1; /* Center hover emoji */
 }
 
-/* При hover се запазва увеличението */
+/* Keep button scale transform on hover */
 .emoji-btn:hover {
     transform: scale(1.1); 
 }
@@ -55,9 +55,9 @@ body {
     transition: content 0.2s; /* Add transition for content swap */
 }
 
-/* При hover се сменя емотиконът */
+/* Swap displayed emoji on hover */
 .emoji-btn:hover::before {
-    content: attr(data-hover-content); /* Показва емотикона при hover */
+    content: attr(data-hover-content); /* Reveal emoji on hover */
 }
 
 .status {

@@ -125,7 +125,7 @@
   inset: 0;
   background-image: 
     linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.88) 65%, #0f172a 100%),
-    url('https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/other/avatar.png');
+    var(--nft-card-bg, none);
   background-size: cover;
   background-position: center 25%;
   background-repeat: no-repeat;
@@ -160,7 +160,7 @@
   inset: 0;
   background-image: 
     linear-gradient(180deg, rgba(13, 27, 42, 0.45) 0%, rgba(13, 27, 42, 0.90) 65%, #0d1b2a 100%),
-    url('https://cdn.jsdelivr.net/gh/MartinByalov/it-media-assets@main/assets/it-8-1/chartTypesPNG.png');
+    var(--charts-card-bg, none);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -191,7 +191,7 @@
   inset: 0;
   background-image:
     linear-gradient(180deg, rgba(11, 11, 15, 0.12) 0%, rgba(11, 11, 15, 0.88) 65%, #0b0b0f 100%),
-    url('firestore-classroom-bg.svg');
+    var(--firestore-card-bg, none);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -1155,4 +1155,42 @@
 
 @media (max-width: 700px) {
   .firestore-demo-grid { grid-template-columns: 1fr; }
+}
+
+/* PYTHON & AI (gTTS) BLOG CARD */
+.other-card.python-gtts-card {
+  background: linear-gradient(145deg, #0b1226 0%, #1e1b4b 100%);
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.45);
+  position: relative;
+}
+
+.other-card.python-gtts-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(11, 18, 38, 0.10) 0%, rgba(11, 18, 38, 0.84) 62%, #0b1226 100%),
+    url('../materials/python-gtts/python-ai-hero.svg');
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  z-index: 1;
+}
+
+.other-card.python-gtts-card:hover::before {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.other-card.python-gtts-card:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.3);
+}
+
+.python-gtts-card .other-card-badge.blue {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(96, 165, 250, 0.7);
+  color: #dbeafe;
 }

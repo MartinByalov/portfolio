@@ -225,7 +225,7 @@ const UI = (() => {
         Utils.qsa('.panel-tab, .panel-content').forEach(el => el.classList.remove('active'));
         const target = evt ? evt.target : Utils.qs(`.panel-tab[onclick*="${tab}"]`);
         if (target) target.classList.add('active');
-        // 'config' → Device Info + Interfaces; 'settings' → форма за настройки извън терминала
+        // Switch between Device Info/Interfaces (config) and non-CLI form settings
         const content = Utils.qs(tab === 'settings' ? '#settingsContent' : '#configContent');
         if (content) content.classList.add('active');
     };
@@ -283,7 +283,7 @@ const UI = (() => {
           </div>
         `;
 
-        // Settings табът — настройките, които могат да се зададат извън терминала
+        // Settings tab inputs editable outside the CLI terminal
         const settingsContent = Utils.qs('#settingsContent');
         settingsContent.innerHTML = `
           <div class="config-section">

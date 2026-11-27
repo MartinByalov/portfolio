@@ -1,5 +1,4 @@
-// OS Subsystems Workbench Component
-// Deep interactive exploration of the 4 core subsystems of an Operating System
+// OS Subsystems Workbench component: interactive explorer of the 4 core OS subsystems
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -311,7 +310,11 @@ export function init(comp) {
   const slotLabels = ['Браузър (Chrome)', 'Музика (Spotify)', 'Текстов редактор (Writer)', 'Антивирусна защита'];
 
   const cpuInterval = setInterval(() => {
-    if (!cpuRunning) return;
+    if (!root.isConnected) {
+      clearInterval(cpuInterval);
+      return;
+    }
+    if (!cpuRunning || !cpuSlots.length) return;
     cpuSlots.forEach(s => s.classList.remove('active'));
     currentSlot = (currentSlot + 1) % cpuSlots.length;
     cpuSlots[currentSlot].classList.add('active');

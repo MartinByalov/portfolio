@@ -1,7 +1,4 @@
-/* IT 8, lesson 3.3 - layout for predict-measure, compression-lab, archive-brief and copy-places.
-   Cards, buttons, chips, feedback and windows come from it8-31-lab.css and it8-32-lab.css (il-card,
-   pc-btn, pc-chip, pil-feedback, l31-actions, hr-q-label) and the platform (os-window-titlebar,
-   lesson-styled-table). Rhythm: windows 10px, rows 8px, gaps 8 / 16px. */
+/* IT 8 lesson 3.3 layout for predict-measure, compression-lab, archive-brief, and copy-places */
 
 .cl-tab:focus-visible, .ab-tab:focus-visible, .cp-place:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 

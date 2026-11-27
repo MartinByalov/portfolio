@@ -1,5 +1,4 @@
-// Mobile Tech Auditor Component - IT 8 Lesson 2.7
-// Interactive Fact vs Myth auditor for mobile hardware and wireless technologies
+// Mobile Tech Auditor component (IT 8 Lesson 2.7): Fact vs Myth mobile hardware auditor
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

@@ -1,5 +1,4 @@
-// UI Hotspots - interactive mockup with clickable dots explaining UI buttons
-// Used for: Google Docs / Word Online collaborative editing mockup
+// UI Hotspots component rendering interactive callout pins for collaborative document editing
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

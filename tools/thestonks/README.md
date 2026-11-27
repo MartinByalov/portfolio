@@ -1,4 +1,4 @@
-# The Stonks — 10,000 Уникални NFT Персонажа
+# The Stonks - 10,000 Уникални NFT Персонажа
 
 **Браузърен генератор** който рисува 10,000 гарантирано уникални "Stonk" персонажа чрез композиране на пиксел-арт слоеве.
 
@@ -6,14 +6,14 @@
 
 Всеки Stonk е съставен от **8 слоя**, рисувани в точния ред:
 
-1. **Background** — 10 градиентни фона
-2. **Chart** — 5 борсови графики (опционално)
-3. **Body** — 3 body type × 3 цвята (зелена/червена/златна свещ)
-4. **Eyes** — 14 варианта очи (опционално, зависи от body type)
-5. **Face Feature** — 8 лицеви черти (опционално, зависи от body type)
-6. **Dress** — 8 варианта облекло (опционално, зависи от body type)
-7. **Hat** — 17 варианта шапки (опционално, зависи от body type)
-8. **Bag** — 4 аксесоара (опционално, зависи от body type)
+1. **Background** - 10 градиентни фона
+2. **Chart** - 5 борсови графики (опционално)
+3. **Body** - 3 body type × 3 цвята (зелена/червена/златна свещ)
+4. **Eyes** - 14 варианта очи (опционално, зависи от body type)
+5. **Face Feature** - 8 лицеви черти (опционално, зависи от body type)
+6. **Dress** - 8 варианта облекло (опционално, зависи от body type)
+7. **Hat** - 17 варианта шапки (опционално, зависи от body type)
+8. **Bag** - 4 аксесоара (опционално, зависи от body type)
 
 ### Зависимост: Body Type
 
@@ -72,7 +72,7 @@ import { StonkGenerator } from '/stonks/js/stonk-generator.js';
 const gen = new StonkGenerator({ basePath: '/stonks' });
 await gen.load();
 
-const id = gen.randomId();                // случаен номер 1–10000
+const id = gen.randomId();                // случаен номер 1-10000
 const info = gen.getStonk(id);            // трейти, име, рarity rank
 await gen.render(id, canvasElement, { size: 512 });
 ```
@@ -87,10 +87,10 @@ const gen = new StonkGenerator({ basePath: '/stonks' });
 
 **Методи:**
 
-- `await gen.load()` — зарежда config + collection. Извиква се **веднъж** при старт.
-- `gen.randomId()` — връща случайно число 1–10000.
-- `gen.getStonk(id)` — връща `{ id, traits[], rarityScore, rarityRank, totalSupply }`.
-- `await gen.render(id, canvas, { size: 512 })` — рисува Stonk #id на canvas.
+- `await gen.load()` - зарежда config + collection. Извиква се **веднъж** при старт.
+- `gen.randomId()` - връща случайно число 1-10000.
+- `gen.getStonk(id)` - връща `{ id, traits[], rarityScore, rarityRank, totalSupply }`.
+- `await gen.render(id, canvas, { size: 512 })` - рисува Stonk #id на canvas.
 
 ## Регенериране на Колекцията
 
@@ -121,8 +121,8 @@ Golden candlesticks имат тежест **4** срещу **32** за зеле�
 - Вероятност за golden при един body_type: 4 / (4+32+32) = ~5%
 - При 3 body_types и均равен избор: ~5% глобално
 
-При 10,000 Stonks, очакваш около **500 golden candlesticks** (някъде 5–6% от колекцията).
+При 10,000 Stonks, очакваш около **500 golden candlesticks** (някъде 5-6% от колекцията).
 
 ## Контакт
 
-За въпроси, грешки или идеи за разширение — редактирай `traits-config.json` и `js/stonk-generator.js` директно или регенерирай колекцията с нови параметри.
+За въпроси, грешки или идеи за разширение - редактирай `traits-config.json` и `js/stonk-generator.js` директно или регенерирай колекцията с нови параметри.

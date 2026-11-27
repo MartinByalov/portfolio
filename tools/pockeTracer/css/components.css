@@ -182,7 +182,7 @@
   z-index: 5;
 }
 
-/* Port tooltip — shows full Cisco name on hover */
+/* Port tooltip - shows full Cisco name on hover */
 .port::after {
   content: attr(data-port-name);
   position: absolute;

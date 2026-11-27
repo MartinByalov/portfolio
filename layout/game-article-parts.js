@@ -13,8 +13,7 @@ export function figure(file, width, height, alt, caption) {
   return `<figure class="gp-figure"><img src="materials/${file}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><figcaption>${caption}</figcaption></figure>`;
 }
 
-// Several pictures of the same size on top of each other. Buttons (radio inputs) choose which one is seen. No script is needed.
-// layers: [{ label, file, alt }], all with the same width and height.
+// Stacked same-size image layers toggled cleanly via radio inputs without JS: layers [{ label, file, alt }]
 export function layerSwitch(name, width, height, layers, caption) {
   const inputs = layers.map((layer, index) => `<input type="radio" name="${name}" id="${name}-${index}" class="gp-layer-input"${index === 0 ? ' checked' : ''}><label for="${name}-${index}" class="gp-layer-button">${escapeHtml(layer.label)}</label>`).join('');
   const images = layers.map((layer, index) => `<img src="materials/${layer.file}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(layer.alt)}">`).join('');

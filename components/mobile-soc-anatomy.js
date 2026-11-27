@@ -1,5 +1,4 @@
-// Component: mobile-soc-anatomy
-// Explores the System-on-a-Chip (SoC) microarchitecture and dynamic workload distribution
+// mobile-soc-anatomy: explores System-on-a-Chip microarchitecture and workload distribution
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

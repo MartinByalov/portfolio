@@ -25,7 +25,7 @@
                 <button class="menu-btn" onclick="app.newProject()">📄 New</button>
                 <button class="menu-btn" onclick="app.openProject()">📂 Open</button>
                 <button class="menu-btn" onclick="app.saveProject()">💾 Save</button>
-                <button class="menu-btn help-btn" id="ciscoHelpBtn" onclick="app.openCiscoHelp()" title="Cisco Команди — Ръководство">❓</button>
+                <button class="menu-btn help-btn" id="ciscoHelpBtn" onclick="app.openCiscoHelp()" title="Cisco Команди - Ръководство">❓</button>
             </div>
         </div>
 
@@ -269,7 +269,7 @@
                     <button class="panel-tab" onclick="app.switchConfigTab('settings')">Settings</button>
                 </div>
 
-                <!-- Config Tab — статус на устройството (интерфейси, IP-та от терминала) -->
+                <!-- Config Tab: device status and interfaces configured via terminal -->
                 <div class="panel-content active" id="configContent">
                     <div class="empty-state">
                         <div class="empty-icon">⚙️</div>
@@ -278,7 +278,7 @@
                     </div>
                 </div>
 
-                <!-- Settings Tab — настройки, които се задават извън терминала (форма) -->
+                <!-- Settings Tab: form-based device settings outside terminal -->
                 <div class="panel-content" id="settingsContent">
                     <div class="empty-state">
                         <div class="empty-icon">🛠️</div>
@@ -325,7 +325,7 @@
             <div class="cisco-help-header">
                 <div class="cisco-help-title">
                     <span>📖</span>
-                    <span>Cisco IOS Команди — Ръководство & Справка</span>
+                    <span>Cisco IOS Команди - Ръководство & Справка</span>
                 </div>
                 <button class="cisco-help-close" onclick="app.closeCiscoHelp()" title="Затвори (Esc)">✕</button>
             </div>
@@ -350,7 +350,7 @@
             </div>
 
             <div class="cisco-help-body" id="ciscoHelpBody">
-                <!-- 1. Йерархия и навигация -->
+                <!-- 1. CLI hierarchy and navigation -->
                 <div class="cisco-section" data-cat="modes">
                     <div class="cisco-section-header">
                         <span>🔰</span>
@@ -390,7 +390,7 @@
                     </div>
                 </div>
 
-                <!-- 2. Интерфейси и IP адресация -->
+                <!-- 2. Interfaces and IP addressing -->
                 <div class="cisco-section" data-cat="interfaces">
                     <div class="cisco-section-header">
                         <span>🔌</span>
@@ -435,7 +435,7 @@
                     </div>
                 </div>
 
-                <!-- 3. VLAN и Комутация -->
+                <!-- 3. VLAN and switching -->
                 <div class="cisco-section" data-cat="vlan">
                     <div class="cisco-section-header">
                         <span>⚡</span>
@@ -490,7 +490,7 @@
                     </div>
                 </div>
 
-                <!-- 4. Маршрутизация и NAT -->
+                <!-- 4. Routing and NAT -->
                 <div class="cisco-section" data-cat="routing">
                     <div class="cisco-section-header">
                         <span>🌐</span>
@@ -535,7 +535,7 @@
                     </div>
                 </div>
 
-                <!-- 5. DHCP Сървър -->
+                <!-- 5. DHCP server -->
                 <div class="cisco-section" data-cat="dhcp">
                     <div class="cisco-section-header">
                         <span>📡</span>
@@ -570,7 +570,7 @@
                     </div>
                 </div>
 
-                <!-- 6. Диагностика и Show -->
+                <!-- 6. Diagnostics and Show commands -->
                 <div class="cisco-section" data-cat="show">
                     <div class="cisco-section-header">
                         <span>🔍</span>
@@ -620,7 +620,7 @@
                     </div>
                 </div>
 
-                <!-- 7. PockeTracer помощни и крайни устройства -->
+                <!-- 7. PockeTracer helpers and end devices -->
                 <div class="cisco-section" data-cat="enddev">
                     <div class="cisco-section-header">
                         <span>💻</span>

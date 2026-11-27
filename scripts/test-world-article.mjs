@@ -86,8 +86,7 @@ test('the story has three viewers in order: the dioramas, the globe of cells, th
   assert.deepEqual(modes, ['dioramas', 'cells', 'globe']);
   const at = text => html.indexOf(text);
   const viewer = mode => at(`data-mode="${mode}"`);
-  // The dioramas are shown first and told about after that, the globe comes after the text about the cells and the zones,
-  // and the dioramas on the globe after the text about the projection and the seams.
+  // Narrative flow introduces dioramas, hexagonal cell globe, and final stitched globe dioramas in order
   assert.ok(at('id="wd-dioramas"') < viewer('dioramas') && viewer('dioramas') < at('Десет сцени, десет файла'));
   assert.ok(at('196 зони</h3>') < viewer('cells') && viewer('cells') < at('id="wd-globe"'));
   assert.ok(at('Граници и шевове') < viewer('globe') && viewer('globe') < at('id="wd-gallery"'));

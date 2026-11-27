@@ -1,5 +1,4 @@
-// OS Terminal Lab Component
-// Interactive side-by-side comparison of CLI (Terminal) vs GUI (Desktop/File Explorer)
+// OS Terminal Lab component: side-by-side CLI vs GUI workflow comparison
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({

@@ -1,5 +1,4 @@
-// OS Ecosystem Matrix Component
-// Comparative matrix and consultant decision simulator for major Operating Systems
+// OS Ecosystem Matrix component: comparative OS matrix and consultant simulator
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({

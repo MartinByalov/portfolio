@@ -1,5 +1,4 @@
-// Component: mobile-connectivity-workbench
-// Interactive simulation of cellular base station handover and wireless connectivity standards
+// mobile-connectivity-workbench: cellular handover simulation and wireless connectivity standards
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -14,9 +13,9 @@ export function render(comp) {
 
   const techComparison = [
     { id: 'nfc', name: 'NFC', icon: 'fas fa-id-card', color: '#ec4899', range: 'до 4 см', speed: '424 kbps', power: 'Минимална', use: 'Безконтактни плащания (Google/Apple Pay), бързо сдвояване, карти.' },
-    { id: 'bt', name: 'Bluetooth 5.x', icon: 'fab fa-bluetooth-b', color: '#3b82f6', range: '10 – 100 м', speed: '2 – 3 Mbps', power: 'Много ниска', use: 'Слушалки, смарт часовници, фитнес гривни и периферия.' },
-    { id: 'wifi', name: 'Wi-Fi 6', icon: 'fas fa-wifi', color: '#8b5cf6', range: '30 – 100 м', speed: 'до 9.6 Gbps', power: 'Средна', use: 'Домашни и училищни мрежи, бърз интернет, 4K/8K видео в сгради.' },
-    { id: 'cell', name: '5G Мрежа', icon: 'fas fa-tower-cell', color: '#10b981', range: '1 – 10+ км', speed: 'до 10 Gbps', power: 'Динамична', use: 'Глобална мобилност навсякъде, HD видеоразговори и IoT.' }
+    { id: 'bt', name: 'Bluetooth 5.x', icon: 'fab fa-bluetooth-b', color: '#3b82f6', range: '10 - 100 м', speed: '2 - 3 Mbps', power: 'Много ниска', use: 'Слушалки, смарт часовници, фитнес гривни и периферия.' },
+    { id: 'wifi', name: 'Wi-Fi 6', icon: 'fas fa-wifi', color: '#8b5cf6', range: '30 - 100 м', speed: 'до 9.6 Gbps', power: 'Средна', use: 'Домашни и училищни мрежи, бърз интернет, 4K/8K видео в сгради.' },
+    { id: 'cell', name: '5G Мрежа', icon: 'fas fa-tower-cell', color: '#10b981', range: '1 - 10+ км', speed: 'до 10 Gbps', power: 'Динамична', use: 'Глобална мобилност навсякъде, HD видеоразговори и IoT.' }
   ];
 
   return `

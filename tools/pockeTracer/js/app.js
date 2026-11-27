@@ -103,7 +103,7 @@ const App = (() => {
             Connections.list = data.connections;
             Connections.update();
           }
-          CLI.log('success', `📂 Project loaded — ${Devices.list.length} devices, ${Connections.list.length} cables`);
+          CLI.log('success', `📂 Project loaded - ${Devices.list.length} devices, ${Connections.list.length} cables`);
           updateStats();
           History.save();
         } catch (err) {

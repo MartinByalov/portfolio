@@ -1,5 +1,4 @@
-// IFrame Viewer Component
-// Embeds Google Sheets, interactive spreadsheets, Google Docs, or web resources in a responsive container
+// IFrame viewer component embedding spreadsheets, docs, or web resources in a responsive frame
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

@@ -1,5 +1,4 @@
-// OS Task Manager Sandbox Component
-// Interactive simulation of the Task Manager / Activity Monitor to diagnose and resolve system bottlenecks
+// OS Task Manager Sandbox component: interactive process monitor to diagnose bottlenecks
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({

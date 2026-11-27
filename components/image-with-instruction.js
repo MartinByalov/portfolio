@@ -1,5 +1,4 @@
-// Image with Instruction Component
-// Renders visual preview with user upload instructions and fallback mockup
+// Image with instruction component rendering preview, steps, and fallback mockup
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

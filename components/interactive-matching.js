@@ -1,5 +1,4 @@
-// Interactive Matching component
-// Supports both standard dropdown matching and LearningApps-style scattered cards matching canvas
+// Interactive matching component supporting dropdown matching and scattered card pairs
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

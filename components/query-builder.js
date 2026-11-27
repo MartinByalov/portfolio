@@ -1,5 +1,4 @@
-// Query Builder Component
-// Interactive tool for assembling advanced search queries from building blocks
+// Query builder component for assembling search queries from interactive blocks
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

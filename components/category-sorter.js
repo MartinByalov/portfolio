@@ -1,5 +1,4 @@
-// Category Sorter Component
-// Assigns items to corresponding categories with instant verification
+// Category sorter component assigning items to categories with instant verification
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

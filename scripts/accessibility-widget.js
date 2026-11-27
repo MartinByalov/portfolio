@@ -4,10 +4,11 @@ import './clone-guard.js';
 export function initAccessibilityWidget() {
   if (window.top !== window.self) return;
 
-  if (!document.querySelector('link[href="/styles/accessibility-widget.css"]')) {
+  const widgetCssHref = new URL('../styles/accessibility-widget.css', import.meta.url).href;
+  if (!document.querySelector(`link[href="${widgetCssHref}"]`)) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/styles/accessibility-widget.css';
+    style.href = widgetCssHref;
     document.head.appendChild(style);
   }
   if (document.querySelector('script[src="https://cdn.userway.org/widget.js"]')) return;

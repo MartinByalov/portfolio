@@ -1,0 +1,23 @@
+{
+  "id": "html",
+  "title": "HTML",
+  "description": "Основи на HTML, CSS и изграждане на уеб страници.",
+  "links": [
+    {
+      "label": "Онлайн компилатор",
+      "url": "tools/compiler/index.html",
+      "icon": "fas fa-code"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Учебна програма",
+      "lessons": [
+        {
+          "id": "html-1",
+          "title": "Въведение в HTML, CSS и JavaScript"
+        }
+      ]
+    }
+  ]
+}

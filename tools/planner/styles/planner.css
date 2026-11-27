@@ -386,11 +386,11 @@ body {
     z-index: 40;
     gap: 8px;
 }
-/* За лявата страна - таймера да е отляво (промяна) */
+/* Align left-side timer to the left */
 .left-side .activity-bottom-controls {
     flex-direction: row;
 }
-/* За дясната страна - таймера да е отдясно (промяна) */
+/* Align right-side timer to the right */
 .right-side .activity-bottom-controls {
     flex-direction: row-reverse;
 }
@@ -451,7 +451,7 @@ body {
 .activity-plan-text {
     display: none !important;
 }
-/* Стилове за таймера - вече не се движи (промяна) */
+/* Fixed timer layout styles */
 .activity-timer-display {
     font-size: 24px;
     font-weight: 900;
@@ -460,12 +460,12 @@ body {
     text-align: center;
     flex-shrink: 0;
 }
-/* Оцветяване според статуса (промяна) */
+/* Status color variants */
 .current-timer {
     color: #f59e0b;
 }
 .done-timer {
-    color: #10b981 !important; /* Зелен за завършени дейности */
+    color: #10b981 !important; /* Green color for completed activities */
 }
 .pending-timer {
     color: #9ca3af;
@@ -483,7 +483,7 @@ body {
     width: auto;
     padding: 0;
     box-sizing: border-box;
-    /* Премахваме flex-wrap, така че бутоните да не се прехвърлят (промяна) */
+    /* Keep action buttons on one row without wrapping */
     flex-wrap: nowrap;
 }
 .controls-btn {
@@ -907,7 +907,7 @@ body {
     }
     .activity-timer-display {
         font-size: 20px;
-        min-width: 60px; /* Адаптация за мобилни (промяна) */
+        min-width: 60px; /* Responsive mobile adjustments */
     }
     .content-area {
         margin-bottom: 35px;
@@ -940,7 +940,7 @@ body {
     }
     .activity-timer-display {
         font-size: 18px;
-        min-width: 55px; /* Адаптация за малки екрани (промяна) */
+        min-width: 55px; /* Responsive small-screen adjustments */
     }
     .controls-btn,
     .side-switch-button-control {

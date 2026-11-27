@@ -1,5 +1,4 @@
-// System Analyzer Component (Хардуер, софтуер или данни?) - IT 8 Lesson 2.7
-// Standalone Classifier with Drag & Drop and Click Fallback
+// System Analyzer component (Hardware, Software, or Data classifier with drag-and-drop and click fallback)
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

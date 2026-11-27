@@ -606,7 +606,7 @@
                 },
                 {
                   "term": "LMS (Learning Management System)",
-                  "definition": "Система за управление на обучението – уеб базирана среда за администриране, управление на курсове, учебни материали и задачи.",
+                  "definition": "Система за управление на обучението - уеб базирана среда за администриране, управление на курсове, учебни материали и задачи.",
                   "image_prompt": "Realistic photograph of a high school teacher in a modern digital classroom reviewing student assignment submissions on an interactive touch smartboard, clean modern school classroom, natural bright lighting, authentic teaching environment.",
                   "negative_prompt": "cartoon, anime, illustration, 3d render, CGI, fantasy, surreal, unrealistic, distorted, deformed, blurry, low quality, oversaturated, bad anatomy, duplicate objects, text, watermark, logo"
                 },

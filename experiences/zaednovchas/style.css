@@ -29,12 +29,12 @@ main {
     margin: 0 auto;
 }
 
-/* Вертикална линия на времевата линия (десктоп) */
+/* Vertical timeline axis (desktop) */
 #timeline-container::after {
     content: '';
     position: absolute;
     left: 178px;
-    /* Позиционира линията между датата и съдържанието за десктоп */
+    /* Position axis between date and content on desktop */
     top: 0;
     bottom: 0;
     width: 2px;
@@ -55,15 +55,14 @@ main {
     border-bottom: none;
 }
 
-/* Маркер между датата и съдържанието (десктоп) */
+/* Timeline dot marker between date and content (desktop) */
 .timeline-event::before {
     content: '';
     position: absolute;
     left: 162px;
-    /* Компенсира 10px вътрешен отстъп на контейнера. Така центърът
-       на 14px точката съвпада с центъра на 2px вертикална линия. */
+    /* Compensate 10px inner container padding so the 14px dot centers on the 2px axis */
     top: 0;
-    /* Започва от горния край на събитието */
+    /* Align with top edge of timeline event */
     width: 14px;
     height: 14px;
     box-sizing: border-box;
@@ -71,7 +70,7 @@ main {
     background-color: #ff585d;
     border: 2px solid white;
     z-index: 2;
-    /* Центрира точката вертикално на линията */
+    /* Center dot vertically on the axis */
     transform: translateY(calc(50% - 7px));
 }
 
@@ -111,7 +110,7 @@ main {
     color: #464ba0;
 }
 
-/* Стилове за ключовите думи */
+/* Keyword tag styles */
 .event-keywords {
     font-size: 0.8em;
     color: #666;
@@ -119,7 +118,7 @@ main {
     font-style: italic;
 }
 
-/* Статуси */
+/* Status styles */
 .event-status {
     padding: 3px 6px;
     border-radius: 4px;
@@ -153,7 +152,7 @@ main {
     color: white;
 }
 
-/* Стилове за маркирания текст при търсене */
+/* Search highlight styling */
 mark {
     background-color: yellow;
     color: black;
@@ -219,7 +218,7 @@ footer {
     position: relative;
 }
 
-/* --- Модифицирани/Добавени стилове за търсачка, бутони и бележки/галерия --- */
+/* Search bar, controls, notes, and gallery overlay styles */
 
 #search-bar-container {
     position: fixed;
@@ -316,7 +315,7 @@ footer {
     gap: 10px;
 }
 
-/* --- СТИЛОВЕ ЗА ГАЛЕРИЯТА (СЛАЙДШОУ) --- */
+/* Gallery slideshow styles */
 #gallery-container {
     position: fixed;
     top: 0;
@@ -476,7 +475,7 @@ footer {
         margin: 10px auto;
     }
 
-    /* Вертикална линия на времевата линия за мобилни */
+    /* Vertical timeline axis (mobile) */
     #timeline-container::after {
         left: 12px;
         top: 0;
@@ -484,7 +483,7 @@ footer {
         width: 2px;
     }
 
-    /* Подреждане на времевата линия за мобилни устройства */
+    /* Stack timeline layout for mobile screens */
     .timeline-event {
         flex-direction: column;
         align-items: flex-start;
@@ -495,7 +494,7 @@ footer {
         padding-left: 30px;
     }
 
-    /* .timeline-date (за мобилни) */
+    /* Mobile timeline date alignment */
     .timeline-date {
         flex: none;
         text-align: left;
@@ -503,18 +502,18 @@ footer {
         margin-bottom: 5px;
         width: 100%;
         padding-left: 0;
-        /* Премахваме padding-а тук, тъй като маркерът го няма */
+        /* Remove right padding since desktop marker is hidden */
         box-sizing: border-box;
         line-height: 1.2;
     }
 
-    /* .timeline-event::before (маркер за мобилни) */
+    /* Mobile timeline event marker */
     .timeline-event::before {
         content: none;
-        /* Премахваме червената точка за мобилни */
+        /* Hide marker dot on mobile */
     }
 
-    /* .timeline-content (за мобилни) */
+    /* Mobile timeline content layout */
     .timeline-content {
         margin-left: 18px;
         border-left: none;
@@ -556,7 +555,7 @@ footer {
         font-size: 0.9em;
     }
 
-    /* Мобилни стилове за плаващите бутони и попъпите */
+    /* Mobile styles for floating buttons and popups */
     #search-bar-container {
         flex-direction: column-reverse;
         bottom: 10px;
@@ -593,7 +592,7 @@ footer {
         justify-content: space-around;
     }
 
-    /* Галерия за мобилни устройства */
+    /* Mobile gallery layout */
     #gallery-container {
         padding: 10px;
     }
@@ -616,31 +615,31 @@ footer {
     }
 }
 
-/* Стилове за вградени изображения в детайлите на събитието */
+/* Inline images inside event details */
 .event-inline-images {
     margin-top: 15px;
     display: flex;
     flex-wrap: wrap;
-    /* Позволява изображенията да се пренасят на нов ред */
+    /* Allow images to wrap onto new rows */
     gap: 10px;
-    /* Разстояние между изображенията */
+    /* Gap between wrapped images */
     justify-content: center;
-    /* Центрира изображенията */
+    /* Center image gallery items */
     align-items: flex-start;
-    /* Подравнява ги в горната част */
+    /* Align wrapped images to the top */
 }
 
 .inline-event-image {
     max-width: 100%;
-    /* Уверете се, че изображенията не надхвърлят ширината на контейнера */
+    /* Constrain image width to container */
     height: auto;
-    /* Запазва пропорциите */
+    /* Preserve aspect ratio */
     border-radius: 5px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     object-fit: contain;
-    /* Уверете се, че цялото изображение се вижда */
+    /* Fit entire image inside frame */
     max-height: 300px;
-    /* Ограничава височината, за да не са твърде големи */
+    /* Cap max image height */
 }
 
 .inline-image-caption {

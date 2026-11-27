@@ -1,5 +1,4 @@
-// System Triad Simulator Component (Триаден симулатор / Последователност) - IT 8 Lesson 2.7
-// Standalone Sequential Circuit Simulator for Sandbox Accordion
+// System Triad Simulator component (IT 8 Lesson 2.7 sequential circuit simulator)
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

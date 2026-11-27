@@ -7,6 +7,6 @@ worker/.dev.vars
 /materials/
 
 # Internal project files - methodology and prompts, never published to GitHub
-AGENTS.md
+LESSON_GUIDELINES.md
 GLOSSARY_PROMPTS.md
 .agents/

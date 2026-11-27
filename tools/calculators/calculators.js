@@ -1368,8 +1368,7 @@ document.addEventListener('DOMContentLoaded', () => {
         modalContent.innerHTML = '';
     }
 
-    // Open calculator card events
-    // Preserve mode query param for sidebar navigation
+    // Handle calculator card open events while preserving mode query param
     function withMode(url) {
         try {
             const q = new URLSearchParams(location.search).get('mode');

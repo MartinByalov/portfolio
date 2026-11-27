@@ -1,5 +1,4 @@
-// Resource Download Box component
-// Displays downloadable exercise resource archives with file previews
+// Resource download box displaying exercise archives with file previews
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

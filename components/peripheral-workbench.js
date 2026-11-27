@@ -1,5 +1,4 @@
-// Peripheral Workbench Component - IT 8 Lesson 2.7
-// Interactive Workstation: Connect peripherals to ports and classify their data flow role
+// Peripheral Workbench component (IT 8 Lesson 2.7): connect peripherals to ports and classify roles
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

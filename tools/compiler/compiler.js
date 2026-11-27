@@ -1,8 +1,12 @@
 const runner = document.getElementById('compiler-frame');
+const frameWrap = document.getElementById('compiler-frame-wrap');
 const runButton = document.getElementById('run-button');
 const workspace = document.getElementById('compiler-workspace');
+const sidebar = document.getElementById('oc-sidebar');
 const explorerTree = document.getElementById('explorer-tree');
 const focusSink = document.getElementById('oc-focus-sink');
+const allGuards = Array.from(document.querySelectorAll('.oc-guard'));
+const terminalGuards = Array.from(document.querySelectorAll('.oc-guard[data-term-guard]'));
 const filesPanel = document.getElementById('panel-files');
 const searchPanel = document.getElementById('panel-search');
 const searchField = document.getElementById('search-field');
@@ -22,26 +26,194 @@ const newFolderButton = document.getElementById('new-folder-button');
 const moreButton = document.getElementById('explorer-more-button');
 const moreMenu = document.getElementById('explorer-more-menu');
 
-const folders = [
+const workspaceTree = [
   {
-    name: 'Java', examples: [
-      { name: 'hello_world', language: 'java', files: [{ name: 'Main.java', path: 'examples/Java/hello_world/Main.java' }] }
-    ]
-  },
-  {
-    name: 'C#', examples: [
-      { name: 'hello_world', language: 'csharp', files: [{ name: 'Program.cs', path: 'examples/C%23/hello_world/Program.cs' }] }
-    ]
-  },
-  {
-    name: 'Python', examples: [
-      { name: 'hello_world', language: 'python', files: [{ name: 'main.py', path: 'examples/Python/hello_world/main.py' }] }
-    ]
-  },
-  {
-    name: 'Web', examples: [
+    name: 'Java',
+    language: 'java',
+    children: [
       {
-        name: 'starter_page', language: 'html', files: [
+        name: 'Algorithms',
+        children: [
+          { name: 'BinarySearch', files: [{ name: 'Main.java', path: 'examples/Java/Algorithms/BinarySearch/Main.java' }] },
+          { name: 'BubbleSort', files: [{ name: 'Main.java', path: 'examples/Java/Algorithms/BubbleSort/Main.java' }] },
+          { name: 'InsertionSort', files: [{ name: 'Main.java', path: 'examples/Java/Algorithms/InsertionSort/Main.java' }] },
+          { name: 'MergeSort', files: [{ name: 'Main.java', path: 'examples/Java/Algorithms/MergeSort/Main.java' }] },
+          { name: 'QuickSort', files: [{ name: 'Main.java', path: 'examples/Java/Algorithms/QuickSort/Main.java' }] },
+          { name: 'Recursion', files: [{ name: 'RecursionExample.java', path: 'examples/Java/Algorithms/Recursion/RecursionExample.java' }] },
+          { name: 'SelectionSort', files: [{ name: 'Main.java', path: 'examples/Java/Algorithms/SelectionSort/Main.java' }] }
+        ]
+      },
+      {
+        name: 'DataStructures',
+        children: [
+          { name: 'Array', files: [{ name: 'ArrayExample.java', path: 'examples/Java/DataStructures/Array/ArrayExample.java' }] },
+          {
+            name: 'DoublyLinkedList',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/DoublyLinkedList/Main.java' },
+              { name: 'DoublyLinkedList.java', path: 'examples/Java/DataStructures/DoublyLinkedList/DoublyLinkedList.java' }
+            ]
+          },
+          {
+            name: 'Graph',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/Graph/Main.java' },
+              { name: 'Graph.java', path: 'examples/Java/DataStructures/Graph/Graph.java' }
+            ]
+          },
+          { name: 'Queue', files: [{ name: 'QueueExample.java', path: 'examples/Java/DataStructures/Queue/QueueExample.java' }] },
+          {
+            name: 'SinglyLinkedList',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/SinglyLinkedList/Main.java' },
+              { name: 'SinglyLinkedList.java', path: 'examples/Java/DataStructures/SinglyLinkedList/SinglyLinkedList.java' }
+            ]
+          },
+          {
+            name: 'Stack',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/Stack/Main.java' },
+              { name: 'Stack.java', path: 'examples/Java/DataStructures/Stack/Stack.java' },
+              { name: 'Node.java', path: 'examples/Java/DataStructures/Stack/Node.java' }
+            ]
+          },
+          {
+            name: 'Tree',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/Tree/Main.java' },
+              { name: 'BinarySearchTree.java', path: 'examples/Java/DataStructures/Tree/BinarySearchTree.java' }
+            ]
+          },
+          {
+            name: 'adjacencyMatrix',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/adjacencyMatrix/Main.java' },
+              { name: 'Graph.java', path: 'examples/Java/DataStructures/adjacencyMatrix/Graph.java' }
+            ]
+          },
+          {
+            name: 'incidentMatrix',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/DataStructures/incidentMatrix/Main.java' },
+              { name: 'Graph.java', path: 'examples/Java/DataStructures/incidentMatrix/Graph.java' }
+            ]
+          }
+        ]
+      },
+      {
+        name: 'Other',
+        children: [
+          {
+            name: 'Reservation',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/Other/Reservation/Main.java' },
+              { name: 'HotelRoom.java', path: 'examples/Java/Other/Reservation/HotelRoom.java' }
+            ]
+          },
+          {
+            name: 'Toto',
+            files: [
+              { name: 'Main.java', path: 'examples/Java/Other/Toto/Main.java' },
+              { name: 'TotoGenerator.java', path: 'examples/Java/Other/Toto/TotoGenerator.java' },
+              { name: 'Toto_5_35.java', path: 'examples/Java/Other/Toto/Toto_5_35.java' }
+            ]
+          },
+          { name: 'arraysymmetry', stdin: '5\n1\n2\n3\n2\n1\n', files: [{ name: 'ArraySymmetry.java', path: 'examples/Java/Other/arraysymmetry/ArraySymmetry.java' }] },
+          { name: 'broenka', stdin: '5\n3\n', files: [{ name: 'Broenka.java', path: 'examples/Java/Other/broenka/Broenka.java' }] },
+          { name: 'comparablecomparator', files: [{ name: 'Person.java', path: 'examples/Java/Other/comparablecomparator/Person.java' }] },
+          {
+            name: 'eightqueens',
+            files: [
+              { name: 'Solution.java', path: 'examples/Java/Other/eightqueens/Solution.java' },
+              { name: 'EightQueens.java', path: 'examples/Java/Other/eightqueens/EightQueens.java' }
+            ]
+          },
+          { name: 'factorial', files: [{ name: 'Factorial.java', path: 'examples/Java/Other/factorial/Factorial.java' }] },
+          { name: 'fibonacci', files: [{ name: 'Fibonacci.java', path: 'examples/Java/Other/fibonacci/Fibonacci.java' }] },
+          { name: 'maxsubmatrix', files: [{ name: 'MaxSubmatrix.java', path: 'examples/Java/Other/maxsubmatrix/MaxSubmatrix.java' }] },
+          { name: 'pascalstriangle', files: [{ name: 'PascalsTriangle.java', path: 'examples/Java/Other/pascalstriangle/PascalsTriangle.java' }] },
+          { name: 'primenumber', stdin: '7\n', files: [{ name: 'PrimeNumber.java', path: 'examples/Java/Other/primenumber/PrimeNumber.java' }] },
+          { name: 'printmatrix', files: [{ name: 'PrintMatrix.java', path: 'examples/Java/Other/printmatrix/PrintMatrix.java' }] },
+          { name: 'reversearray', files: [{ name: 'ReverseArray.java', path: 'examples/Java/Other/reversearray/ReverseArray.java' }] },
+          { name: 'towerofhanoi', files: [{ name: 'TowerOfHanoi.java', path: 'examples/Java/Other/towerofhanoi/TowerOfHanoi.java' }] }
+        ]
+      },
+      {
+        name: 'Strings',
+        children: [
+          { name: 'character', files: [{ name: 'CharacterExample.java', path: 'examples/Java/Strings/character/CharacterExample.java' }] },
+          { name: 'formatter', files: [{ name: 'FormatterExample.java', path: 'examples/Java/Strings/formatter/FormatterExample.java' }] },
+          { name: 'simpledateformat', files: [{ name: 'SimpleDateFormatExample.java', path: 'examples/Java/Strings/simpledateformat/SimpleDateFormatExample.java' }] },
+          { name: 'stringbuilder', files: [{ name: 'StringBuilderSample.java', path: 'examples/Java/Strings/stringbuilder/StringBuilderSample.java' }] },
+          { name: 'stringtokenizer', files: [{ name: 'StringTokenizerExample.java', path: 'examples/Java/Strings/stringtokenizer/StringTokenizerExample.java' }] },
+          { name: 'trim', files: [{ name: 'TrimExample.java', path: 'examples/Java/Strings/trim/TrimExample.java' }] }
+        ]
+      }
+    ]
+  },
+  {
+    name: 'C#',
+    language: 'csharp',
+    children: [
+      { name: 'Array', files: [{ name: 'Array.cs', path: 'examples/C%23/Array/Array.cs' }] },
+      { name: 'DiscountCheck', files: [{ name: 'Program.cs', path: 'examples/C%23/DiscountCheck/Program.cs' }] },
+      { name: 'GrossMargin', files: [{ name: 'GrossMargin.cs', path: 'examples/C%23/GrossMargin/GrossMargin.cs' }] },
+      { name: 'InventoryUpdate', files: [{ name: 'InventoryUpdate.cs', path: 'examples/C%23/InventoryUpdate/InventoryUpdate.cs' }] },
+      { name: 'ProductData', files: [{ name: 'ProductData.cs', path: 'examples/C%23/ProductData/ProductData.cs' }] },
+      { name: 'ProductPriceSort', files: [{ name: 'ProductPriceSort.cs', path: 'examples/C%23/ProductPriceSort/ProductPriceSort.cs' }] },
+      { name: 'Recursion', files: [{ name: 'Program.cs', path: 'examples/C%23/Recursion/Program.cs' }] },
+      { name: 'VATCalc', files: [{ name: 'VATCalc.cs', path: 'examples/C%23/VATCalc/VATCalc.cs' }] },
+      {
+        name: 'Tasks',
+        children: [
+          { name: '01_RectangleArea', stdin: '5\n3\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/01_RectangleArea/Program.cs' }] },
+          { name: '02_EvenOrOdd', stdin: '8\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/02_EvenOrOdd/Program.cs' }] },
+          { name: '03_MaxOfThree', stdin: '4\n9\n2\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/03_MaxOfThree/Program.cs' }] },
+          { name: '04_SumOfNNumbers', stdin: '3\n10\n20\n30\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/04_SumOfNNumbers/Program.cs' }] },
+          { name: '05_MultiplicationTable', stdin: '5\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/05_MultiplicationTable/Program.cs' }] },
+          { name: '06_AverageGrade', stdin: '3\n5\n6\n4\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/06_AverageGrade/Program.cs' }] },
+          { name: '07_TemperatureConverter', stdin: '1\n100\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/07_TemperatureConverter/Program.cs' }] },
+          { name: '08_DigitCount', stdin: '12345\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/08_DigitCount/Program.cs' }] },
+          { name: '09_PrimesUpToN', stdin: '10\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/09_PrimesUpToN/Program.cs' }] },
+          { name: '10_VATCalculation', stdin: '100\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/10_VATCalculation/Program.cs' }] },
+          { name: '11_MinInArray', stdin: '3\n9\n2\n7\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/11_MinInArray/Program.cs' }] },
+          { name: '12_CountBySign', stdin: '4\n5\n-2\n0\n3\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/12_CountBySign/Program.cs' }] },
+          { name: '13_Factorial', stdin: '5\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/13_Factorial/Program.cs' }] },
+          { name: '14_BankAccount', stdin: '100\n1\n50\n2\n30\n3\n4\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/14_BankAccount/Program.cs' }] },
+          { name: '15_SortThreeNumbers', stdin: '9\n2\n5\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/15_SortThreeNumbers/Program.cs' }] },
+          { name: '16_SalaryWithBonus', stdin: '1000\n6\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/16_SalaryWithBonus/Program.cs' }] },
+          { name: '17_PasswordValidation', stdin: 'pass1234\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/17_PasswordValidation/Program.cs' }] },
+          { name: '18_SalesStatistics', stdin: '3\n10\n30\n20\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/18_SalesStatistics/Program.cs' }] },
+          { name: '19_FizzBuzz', stdin: '15\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/19_FizzBuzz/Program.cs' }] },
+          { name: '20_SumEvenArray', stdin: '1\n2\n3\n4\n5\n6\n7\n8\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/20_SumEvenArray/Program.cs' }] },
+          { name: '21_CountOccurrences', stdin: '1\n2\n3\n2\n4\n2\n5\n6\n7\n8\n2\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/21_CountOccurrences/Program.cs' }] },
+          { name: '22_ElectricityBill', stdin: '100\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/22_ElectricityBill/Program.cs' }] },
+          { name: '23_ReverseArray', stdin: '4\n1\n2\n3\n4\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/23_ReverseArray/Program.cs' }] },
+          { name: '24_MenuCalculator', stdin: '1\n7\n3\n5\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/24_MenuCalculator/Program.cs' }] },
+          { name: '25_Fibonacci', stdin: '6\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/25_Fibonacci/Program.cs' }] },
+          { name: '26_ShoppingDiscount', stdin: '150\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/26_ShoppingDiscount/Program.cs' }] },
+          { name: '27_Matrix3x3Diagonal', stdin: '1\n2\n3\n4\n5\n6\n7\n8\n9\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/27_Matrix3x3Diagonal/Program.cs' }] },
+          { name: '28_WordCount', stdin: 'Здравей свят от C#\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/28_WordCount/Program.cs' }] },
+          { name: '29_SimpleInterest', stdin: '1000\n5\n2\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/29_SimpleInterest/Program.cs' }] },
+          { name: '30_TestStatistics', stdin: '5\n40\n60\n80\n50\n70\n', files: [{ name: 'Program.cs', path: 'examples/C%23/Tasks/30_TestStatistics/Program.cs' }] }
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Python',
+    language: 'python',
+    children: [
+      { name: 'hello_world', files: [{ name: 'main.py', path: 'examples/Python/hello_world/main.py' }] }
+    ]
+  },
+  {
+    name: 'Web',
+    language: 'html',
+    children: [
+      {
+        name: 'starter_page',
+        files: [
           { name: 'index.html', path: 'examples/Web/starter_page/index.html' },
           { name: 'style.css', path: 'examples/Web/starter_page/style.css' },
           { name: 'script.js', path: 'examples/Web/starter_page/script.js' }
@@ -50,6 +222,20 @@ const folders = [
     ]
   }
 ];
+
+const nodesById = new Map();
+const projectsById = new Map();
+
+function indexTree(nodes, parentId = '', inheritedLang = 'java') {
+  nodes.forEach((node) => {
+    node.id = parentId ? `${parentId}/${node.name}` : node.name;
+    node.language = node.language || inheritedLang;
+    nodesById.set(node.id, node);
+    if (Array.isArray(node.files)) projectsById.set(node.id, node);
+    if (Array.isArray(node.children)) indexTree(node.children, node.id, node.language);
+  });
+}
+indexTree(workspaceTree);
 
 /* Размерите на OneCompiler: activity bar = 40px, Explorer = 12% от групата след него. */
 const ACTIVITY_WIDTH = 40;
@@ -67,9 +253,9 @@ const contents = new Map();
 let runnerReady = false;
 let activeProject = null;
 let activeView = null;
-let activeTarget = { folderIndex: 0, exampleIndex: 0, fileName: 'Main.java' };
+let activeTarget = { nodeId: 'Java/Algorithms/BinarySearch', fileName: 'Main.java' };
 let creating = null;
-const openKeys = new Set(['f:0', 'e:0:0', 'e:1:0', 'e:2:0', 'e:3:0']);
+const openKeys = new Set(['Java']);
 let searchToken = 0;
 let searchTimer = 0;
 
@@ -114,55 +300,44 @@ function inlineCreateRow(kind, depth) {
       <input id="explorer-create-input" type="text"
              placeholder="${isFolder ? 'folder name' : 'filename.ext'}"
              autocomplete="off" spellcheck="false"
-             aria-label="${isFolder ? 'Име на папка' : 'Име на файл'}">
+             aria-label="${isFolder ? 'Folder name' : 'File name'}">
+    </div>`;
+}
+
+function renderNode(node, depth) {
+  const isOpen = openKeys.has(node.id);
+  const createHere = creating && creating.parentId === node.id;
+  const childrenHtml = Array.isArray(node.children)
+    ? node.children.map((child) => renderNode(child, depth + 1)).join('')
+    : '';
+  const filesHtml = Array.isArray(node.files)
+    ? node.files.map((file) => `
+      <button class="oc-row oc-file" type="button" style="${indent(depth + 1)}"
+              data-project-id="${escapeHtml(node.id)}" data-file-name="${escapeHtml(file.name)}">
+        ${fileIcon(file.name)}<span class="oc-label">${escapeHtml(file.name)}</span>
+      </button>`).join('')
+    : '';
+
+  return `
+    <div class="oc-folder${isOpen ? ' open' : ''}">
+      ${folderRow({ label: node.name, depth, attrs: `data-node-id="${escapeHtml(node.id)}"` })}
+      <div class="oc-children">
+        ${createHere ? inlineCreateRow(creating.kind, depth + 1) : ''}
+        ${childrenHtml}
+        ${filesHtml}
+      </div>
     </div>`;
 }
 
 function renderExplorer() {
-  explorerTree.innerHTML = folders.map((folder, folderIndex) => {
-    const folderOpen = openKeys.has(`f:${folderIndex}`);
-    const createFolderHere = creating?.kind === 'folder' && creating.folderIndex === folderIndex;
-    return `
-    <div class="oc-folder${folderOpen ? ' open' : ''}">
-      ${folderRow({ label: folder.name, depth: 0, attrs: `data-folder-index="${folderIndex}"` })}
-      <div class="oc-children">
-        ${createFolderHere ? inlineCreateRow('folder', 1) : ''}
-        ${folder.examples.map((example, exampleIndex) => {
-          const exampleOpen = openKeys.has(`e:${folderIndex}:${exampleIndex}`);
-          const createFileHere = creating?.kind === 'file' &&
-            creating.folderIndex === folderIndex &&
-            creating.exampleIndex === exampleIndex;
-          return `
-          <div class="oc-folder${exampleOpen ? ' open' : ''}">
-            ${folderRow({
-              label: example.name,
-              depth: 1,
-              attrs: `data-folder-index="${folderIndex}" data-example-index="${exampleIndex}"`
-            })}
-            <div class="oc-children">
-              ${createFileHere ? inlineCreateRow('file', 2) : ''}
-              ${example.files.map((file) => `
-                <button class="oc-row oc-file" type="button" style="${indent(2)}"
-                        data-folder-index="${folderIndex}" data-example-index="${exampleIndex}"
-                        data-file-name="${escapeHtml(file.name)}">
-                  ${fileIcon(file.name)}<span class="oc-label">${escapeHtml(file.name)}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>`;
-        }).join('')}
-      </div>
-    </div>`;
-  }).join('');
-
+  explorerTree.innerHTML = workspaceTree.map((node) => renderNode(node, 0)).join('');
   syncSelectedFile();
   if (creating) bindCreateInput();
 }
 
 function syncSelectedFile() {
   explorerTree.querySelectorAll('.oc-file').forEach((button) => {
-    const selected = button.dataset.folderIndex === String(activeTarget.folderIndex) &&
-      button.dataset.exampleIndex === String(activeTarget.exampleIndex) &&
+    const selected = button.dataset.projectId === activeTarget.nodeId &&
       button.dataset.fileName === activeTarget.fileName;
     button.setAttribute('aria-current', String(selected));
   });
@@ -182,27 +357,26 @@ function bindCreateInput() {
     creating = null;
 
     if (commit && raw && spec) {
-      const folder = folders[spec.folderIndex];
-      if (spec.kind === 'folder') {
-        if (!folder.examples.some((ex) => ex.name === raw)) {
-          const language = folder.examples[0]?.language || activeProject?.language || 'java';
-          folder.examples.push({ name: raw, language, files: [] });
-          const exampleIndex = folder.examples.length - 1;
-          openKeys.add(`f:${spec.folderIndex}`);
-          openKeys.add(`e:${spec.folderIndex}:${exampleIndex}`);
-          activeTarget = { folderIndex: spec.folderIndex, exampleIndex, fileName: null };
+      const parent = nodesById.get(spec.parentId);
+      if (parent && spec.kind === 'folder') {
+        parent.children = parent.children || [];
+        if (!parent.children.some((c) => c.name === raw)) {
+          const newFolder = { name: raw, language: parent.language, files: [] };
+          parent.children.push(newFolder);
+          indexTree([newFolder], parent.id, parent.language);
+          openKeys.add(parent.id);
+          openKeys.add(newFolder.id);
+          activeTarget = { nodeId: newFolder.id, fileName: null };
         }
-      } else {
-        const example = folder.examples[spec.exampleIndex];
+      } else if (parent && Array.isArray(parent.files)) {
         const fileName = raw.includes('.') ? raw : `${raw}.txt`;
-        if (example && !example.files.some((f) => f.name === fileName)) {
-          const path = `virtual://${folder.name}/${example.name}/${fileName}`;
+        if (!parent.files.some((f) => f.name === fileName)) {
+          const path = `virtual://${parent.id}/${fileName}`;
           contents.set(path, '');
-          example.files.push({ name: fileName, path });
-          openKeys.add(`f:${spec.folderIndex}`);
-          openKeys.add(`e:${spec.folderIndex}:${spec.exampleIndex}`);
+          parent.files.push({ name: fileName, path });
+          openKeys.add(parent.id);
           renderExplorer();
-          loadProject(folder, example, fileName).catch((error) => console.error(error));
+          loadProject(parent, fileName).catch((error) => console.error(error));
           return;
         }
       }
@@ -217,17 +391,39 @@ function bindCreateInput() {
   });
 }
 
+function findFirstProject(node) {
+  if (Array.isArray(node.files)) return node;
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) {
+      const found = findFirstProject(child);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 function startCreate(kind) {
   if (activeView !== 'files') setActiveView('files');
-  const folderIndex = activeTarget.folderIndex ?? 0;
-  const folder = folders[folderIndex] || folders[0];
-  if (kind === 'file' && folder.examples.length === 0) {
-    folder.examples.push({ name: 'project', language: activeProject?.language || 'java', files: [] });
+  const current = nodesById.get(activeTarget.nodeId) || workspaceTree[0];
+  let targetParent = current;
+
+  if (kind === 'file') {
+    if (!Array.isArray(targetParent.files)) {
+      targetParent = findFirstProject(targetParent);
+      if (!targetParent) {
+        current.children = current.children || [];
+        targetParent = { name: 'project', language: current.language, files: [] };
+        current.children.push(targetParent);
+        indexTree([targetParent], current.id, current.language);
+      }
+    }
+  } else if (Array.isArray(targetParent.files) && !Array.isArray(targetParent.children)) {
+    const parentId = targetParent.id.split('/').slice(0, -1).join('/');
+    targetParent = nodesById.get(parentId) || workspaceTree[0];
   }
-  const exampleIndex = kind === 'file' ? Math.min(activeTarget.exampleIndex ?? 0, folder.examples.length - 1) : undefined;
-  openKeys.add(`f:${folderIndex}`);
-  if (exampleIndex !== undefined) openKeys.add(`e:${folderIndex}:${exampleIndex}`);
-  creating = { kind, folderIndex, exampleIndex };
+
+  openKeys.add(targetParent.id);
+  creating = { kind, parentId: targetParent.id };
   renderExplorer();
 }
 
@@ -238,57 +434,40 @@ explorerTree.addEventListener('click', (event) => {
   const row = event.target.closest('.oc-row');
   if (!row) return;
 
-  const folderIndex = Number(row.dataset.folderIndex);
-  const folder = folders[folderIndex];
-
   if (row.classList.contains('oc-file')) {
-    const exampleIndex = Number(row.dataset.exampleIndex);
-    const example = folder.examples[exampleIndex];
-    selectFile(folder, example, row.dataset.fileName);
+    const project = projectsById.get(row.dataset.projectId);
+    if (project) selectFile(project, row.dataset.fileName);
     return;
   }
 
-  const isOpen = row.parentElement.classList.toggle('open');
-  const key = row.dataset.exampleIndex !== undefined
-    ? `e:${folderIndex}:${row.dataset.exampleIndex}`
-    : `f:${folderIndex}`;
-  if (isOpen) openKeys.add(key); else openKeys.delete(key);
+  const nodeId = row.dataset.nodeId;
+  const node = nodesById.get(nodeId);
+  if (!node) return;
 
-  if (row.dataset.exampleIndex !== undefined) {
-    const exampleIndex = Number(row.dataset.exampleIndex);
-    const example = folder.examples[exampleIndex];
-    activeTarget = { folderIndex, exampleIndex, fileName: example.files[0]?.name || null };
-    if (example.files.length) {
-      loadProject(folder, example, example.files[0].name).catch((error) => console.error(error));
+  const isOpen = row.parentElement.classList.toggle('open');
+  if (isOpen) openKeys.add(nodeId); else openKeys.delete(nodeId);
+
+  if (Array.isArray(node.files)) {
+    activeTarget = { nodeId, fileName: node.files[0]?.name || null };
+    if (node.files.length) {
+      loadProject(node, node.files[0].name).catch((error) => console.error(error));
     } else {
       syncSelectedFile();
     }
   } else {
-    activeTarget = { folderIndex, exampleIndex: 0, fileName: folder.examples[0]?.files[0]?.name || null };
-    if (folder.examples.some((ex) => ex.files.length)) {
-      loadFolder(folder).catch((error) => console.error(error));
-    }
+    activeTarget = { nodeId, fileName: null };
+    syncSelectedFile();
   }
 });
 
-async function loadProject(folder, example, selectedFileName) {
-  const files = await readFiles(example.files);
+async function loadProject(project, selectedFileName) {
+  const files = await readFiles(project.files);
 
   const selectedIndex = files.findIndex((file) => file.name === selectedFileName);
   if (selectedIndex > 0) files.unshift(files.splice(selectedIndex, 1)[0]);
-  activeProject = { language: example.language, files };
-  activeTarget = {
-    folderIndex: folders.indexOf(folder),
-    exampleIndex: folder.examples.indexOf(example),
-    fileName: selectedFileName
-  };
+  activeProject = { language: project.language, files, stdin: project.stdin || '' };
+  activeTarget = { nodeId: project.id, fileName: selectedFileName };
   syncSelectedFile();
-  sendProjectToEditor();
-}
-
-async function loadFolder(folder) {
-  const files = await readFiles(folder.examples.flatMap((example) => example.files));
-  activeProject = { language: folder.examples[0].language, files };
   sendProjectToEditor();
 }
 
@@ -303,8 +482,8 @@ async function readFiles(projectFiles) {
   }));
 }
 
-function selectFile(folder, example, fileName) {
-  loadProject(folder, example, fileName).catch((error) => console.error(error));
+function selectFile(project, fileName) {
+  loadProject(project, fileName).catch((error) => console.error(error));
 }
 
 function sendProjectToEditor() {
@@ -315,7 +494,7 @@ function sendProjectToEditor() {
     eventType: 'populateCode',
     language: activeProject.language,
     files: activeProject.files,
-    stdin: ''
+    stdin: activeProject.stdin || ''
   }, 'https://onecompiler.com');
 }
 
@@ -344,7 +523,8 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !moreMenu.hidden) closeMoreMenu();
+  if (event.key !== 'Escape') return;
+  if (!moreMenu.hidden) closeMoreMenu();
 });
 
 moreMenu.addEventListener('click', (event) => {
@@ -353,16 +533,7 @@ moreMenu.addEventListener('click', (event) => {
   const action = item.dataset.more;
   closeMoreMenu();
 
-  if (action === 'expand') {
-    folders.forEach((folder, fi) => {
-      openKeys.add(`f:${fi}`);
-      folder.examples.forEach((_, ei) => openKeys.add(`e:${fi}:${ei}`));
-    });
-    renderExplorer();
-  } else if (action === 'collapse') {
-    openKeys.clear();
-    renderExplorer();
-  } else if (action === 'download' && activeProject?.files?.length) {
+  if (action === 'download' && activeProject?.files?.length) {
     const file = activeProject.files[0];
     const blob = new Blob([file.content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -372,90 +543,120 @@ moreMenu.addEventListener('click', (event) => {
     link.click();
     URL.revokeObjectURL(url);
   } else if (action === 'reset') {
-    const folder = folders[activeTarget.folderIndex];
-    const example = folder?.examples[activeTarget.exampleIndex];
-    if (folder && example) {
-      example.files.forEach((f) => {
-        if (!f.path.startsWith('virtual://')) contents.delete(f.path);
-      });
-      loadProject(folder, example, activeTarget.fileName || example.files[0]?.name)
+    const project = projectsById.get(activeTarget.nodeId);
+    if (project) {
+      project.files = project.files.filter((f) => !f.path.startsWith('virtual://'));
+      project.files.forEach((f) => contents.delete(f.path));
+      renderExplorer();
+      loadProject(project, project.files[0]?.name)
         .catch((error) => console.error(error));
     }
+  } else if (action === 'clear') {
+    sendProjectToEditor();
   }
 });
 
-/* ---------- Размери и синхронизация с реалните бутони Explorer / Search на OneCompiler ---------- */
+/* ---------- Layout & синхронизация с OneCompiler (избутване на редактора + Terminal) ---------- */
 function layoutEditor() {
-  /* OneCompiler задава defaultSize: 12% от (ширина - 40px) за Explorer/Search панела + 1px разделител. */
   const groupWidth = Math.max(0, workspace.clientWidth - ACTIVITY_WIDTH);
-  const panelWidth = groupWidth * PANEL_RATIO + 1;
-  const contentShare = activeView ? 0.88 : 1;
-  const outputShare = activeProject?.language === 'html' ? 0.5 : 0.4;
-  const runRight = Math.round(groupWidth * contentShare * outputShare) + 40;
-  workspace.style.setProperty('--oc-panel-width', `${panelWidth.toFixed(2)}px`);
-  workspace.style.setProperty('--oc-run-right', `${runRight}px`);
+  const panelWidth = Math.round(groupWidth * PANEL_RATIO) + 1;
+  const contentWidth = activeView ? Math.max(0, groupWidth - panelWidth) : groupWidth;
+  const isWeb = activeProject?.language === 'html';
+  const outputShare = isWeb ? 0.5 : 0.4;
+  const patchRight = Math.round(contentWidth * outputShare) + 1;
+
+  terminalGuards.forEach((el) => { el.hidden = isWeb; });
+  if (isWeb) sidebar.classList.remove('term-open');
+
+  workspace.style.setProperty('--oc-panel-width', `${panelWidth}px`);
+  workspace.style.setProperty('--oc-patch-right', `${patchRight}px`);
 }
+
+let searchFocusTimer = 0;
 
 function setActiveView(view) {
   activeView = view;
+  sidebar.hidden = !view;
   workspace.classList.toggle('sidebar-collapsed', !view);
   filesPanel.hidden = view !== 'files';
   searchPanel.hidden = view !== 'search';
+  if (view !== 'files') closeMoreMenu();
   layoutEditor();
+  clearTimeout(searchFocusTimer);
   if (view === 'search') {
-    searchInput.focus();
-    searchInput.select();
+    searchFocusTimer = setTimeout(() => {
+      if (activeView === 'search') {
+        searchInput.focus({ preventScroll: true });
+        searchInput.select();
+      }
+    }, 220);
   }
 }
 
-/* Следим през коя рамка мишката влиза в реалните бутони Explorer/Search на OneCompiler
-   и връщаме фокуса към focusSink, за да засечем клика чрез window.blur. */
-let armedZone = null;
-let rearmTimer = 0;
-
-function armZone(zone) {
-  armedZone = zone;
-  if (zone && focusSink) focusSink.focus({ preventScroll: true });
+function reclaimFocus() {
+  if (sidebar.contains(document.activeElement)) return;
+  if (document.activeElement === runner) runner.blur();
+  window.focus();
+  focusSink.focus({ preventScroll: true });
 }
 
-document.querySelectorAll('.oc-hit-strip').forEach((strip) => {
-  const handle = (event) => {
-    const kind = strip.dataset.hit;
-    if (kind === 'top' || kind === 'left-f') {
-      armZone('files');
-    } else if (kind === 'left-s') {
-      armZone('search');
-    } else if (kind === 'right-f') {
-      if (event.movementX > 0) armedZone = null;
-      else armZone('files');
-    } else if (kind === 'right-s') {
-      if (event.movementX > 0) armedZone = null;
-      else armZone('search');
-    } else if (kind === 'mid') {
-      armZone(event.movementY > 0 ? 'search' : 'files');
-    } else if (kind === 'bottom') {
-      if (event.movementY > 0) armedZone = null;
-      else armZone('search');
+let activeHole = null;
+let rearmTimer = 0;
+
+function scheduleRearm(expectedHole) {
+  clearTimeout(rearmTimer);
+  rearmTimer = setTimeout(() => {
+    if (activeHole === expectedHole && document.activeElement === runner) {
+      reclaimFocus();
+    }
+  }, 220);
+}
+
+allGuards.forEach((guard) => {
+  const onHover = () => {
+    clearTimeout(rearmTimer);
+    const hole = guard.dataset.hole;
+    if (hole === 'clear') {
+      activeHole = null;
+    } else {
+      activeHole = hole;
+      if (document.activeElement === runner || !document.hasFocus()) reclaimFocus();
     }
   };
-  strip.addEventListener('mouseenter', handle);
-  strip.addEventListener('mousemove', handle);
+  guard.addEventListener('pointerenter', onHover);
+  guard.addEventListener('pointermove', onHover);
 });
 
+const onSidebarHover = () => {
+  activeHole = null;
+  clearTimeout(rearmTimer);
+  if (document.activeElement === runner || !document.hasFocus()) reclaimFocus();
+};
+sidebar.addEventListener('pointerenter', onSidebarHover);
+sidebar.addEventListener('pointermove', onSidebarHover);
+
 window.addEventListener('blur', () => {
-  if (!armedZone) return;
-  const zone = armedZone;
+  const hole = activeHole;
   setTimeout(() => {
     if (document.activeElement !== runner) return;
-    setActiveView(activeView === zone ? null : zone);
-    clearTimeout(rearmTimer);
-    rearmTimer = setTimeout(() => {
-      if (armedZone === zone && focusSink) focusSink.focus({ preventScroll: true });
-    }, 80);
+    if (hole === 'files') {
+      setActiveView(activeView === 'files' ? null : 'files');
+      scheduleRearm('files');
+    } else if (hole === 'search') {
+      setActiveView(activeView === 'search' ? null : 'search');
+      scheduleRearm('search');
+    } else if (hole === 'terminal') {
+      const isNowOpen = sidebar.classList.toggle('term-open');
+      /* Когато Terminal се отваря, не крадем фокуса обратно, защото xterm.js извиква term.focus()
+         асинхронно (~500ms по-късно) и би предизвикал втори фалшив blur (плюс потребителят може да пише веднага).
+         При затваряне xterm се демонтира, така че re-arm е напълно безопасен. */
+      if (!isNowOpen) scheduleRearm('terminal');
+    }
   }, 0);
 });
 
 new ResizeObserver(layoutEditor).observe(workspace);
+if (frameWrap) new ResizeObserver(layoutEditor).observe(frameWrap);
 
 /* ---------- Търсене и замяна във файловете (1:1 с OneCompiler Search) ---------- */
 const searchState = { matchCase: false, wholeWord: false, useRegex: false, showReplace: false };
@@ -472,8 +673,13 @@ const SEARCH_PLACEHOLDER_HTML = `
   </div>`;
 
 function allExampleFiles() {
-  return folders.flatMap((folder, folderIndex) => folder.examples.flatMap((example, exampleIndex) =>
-    example.files.map((file) => ({ folder, folderIndex, example, exampleIndex, file }))));
+  const entries = [];
+  for (const project of projectsById.values()) {
+    for (const file of project.files) {
+      entries.push({ project, file });
+    }
+  }
+  return entries;
 }
 
 function buildSearchRegex(query) {
@@ -571,7 +777,7 @@ async function runSearch() {
 
   searchResults.innerHTML = `<div class="oc-search-list">${groups.map(({ entry, matches }) => {
     const collapsed = collapsedSearchFiles.has(entry.file.path);
-    const data = `data-folder-index="${entry.folderIndex}" data-example-index="${entry.exampleIndex}" ` +
+    const data = `data-project-id="${escapeHtml(entry.project.id)}" ` +
       `data-file-name="${escapeHtml(entry.file.name)}" data-file-path="${escapeHtml(entry.file.path)}"`;
     return `
       <div class="oc-result-group${collapsed ? ' collapsed' : ''}" data-file-path="${escapeHtml(entry.file.path)}">
@@ -632,10 +838,9 @@ replaceAllBtn.addEventListener('click', () => {
     const current = contents.get(entry.file.path) || '';
     contents.set(entry.file.path, current.replace(regex, replacement));
   });
-  const activeFolder = folders[activeTarget.folderIndex];
-  const activeExample = activeFolder?.examples[activeTarget.exampleIndex];
-  if (activeFolder && activeExample && activeTarget.fileName) {
-    loadProject(activeFolder, activeExample, activeTarget.fileName).catch((error) => console.error(error));
+  const activeExample = projectsById.get(activeTarget.nodeId);
+  if (activeExample && activeTarget.fileName) {
+    loadProject(activeExample, activeTarget.fileName).catch((error) => console.error(error));
   }
   runSearch();
 });
@@ -647,8 +852,10 @@ searchInput.addEventListener('input', () => {
 
 searchInput.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  searchInput.value = '';
-  runSearch();
+  if (searchInput.value) {
+    searchInput.value = '';
+    runSearch();
+  }
 });
 
 searchResults.addEventListener('click', (event) => {
@@ -663,9 +870,8 @@ searchResults.addEventListener('click', (event) => {
   }
   const button = event.target.closest('[data-file-name]');
   if (!button) return;
-  const folder = folders[Number(button.dataset.folderIndex)];
-  const example = folder.examples[Number(button.dataset.exampleIndex)];
-  selectFile(folder, example, button.dataset.fileName);
+  const project = projectsById.get(button.dataset.projectId);
+  if (project) selectFile(project, button.dataset.fileName);
 });
 
 /* Показваме iframe-а чак след като OneCompiler хидратира .dark темата и потвърди populateCode чрез message,
@@ -680,7 +886,10 @@ function revealEditor() {
   clearInterval(syncRetryTimer);
   clearTimeout(revealFallbackTimer);
   requestAnimationFrame(() => {
-    setTimeout(() => workspace.classList.add('editor-ready'), 80);
+    setTimeout(() => {
+      workspace.classList.add('editor-ready');
+      reclaimFocus();
+    }, 80);
   });
 }
 
@@ -706,5 +915,5 @@ runner.addEventListener('load', () => {
 renderExplorer();
 layoutEditor();
 runner.src = runner.dataset.src;
-loadProject(folders[0], folders[0].examples[0], 'Main.java')
+loadProject(projectsById.get('Java/Algorithms/BinarySearch'), 'Main.java')
   .catch((error) => console.error(error));

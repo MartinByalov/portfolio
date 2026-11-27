@@ -1,0 +1,27 @@
+{
+  "id": "python",
+  "title": "Python",
+  "description": "Основи на Python, модули, работа с код и изкуствен интелект.",
+  "links": [
+    {
+      "label": "Онлайн компилатор",
+      "url": "tools/compiler/index.html",
+      "icon": "fas fa-code"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Учебна програма",
+      "lessons": [
+        {
+          "id": "python-1",
+          "title": "Настройка на PyCharm и първи стъпки с Python"
+        },
+        {
+          "id": "python-2",
+          "title": "Модули и изкуствен интелект - Текст в говор с gTTS"
+        }
+      ]
+    }
+  ]
+}

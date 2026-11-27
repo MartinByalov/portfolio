@@ -1,7 +1,4 @@
-// Shared state for lesson 3.1: the computer on which the learner installs VideoLite (section 3),
-// watches the processes (section 4) and removes the program (section 5). Not a component; the
-// three components import it so that the result of one step becomes the start of the next.
-// If the learner has not installed anything yet, the components use TYPICAL (everything accepted).
+// Shared PC state for lesson 3.1 linking installer choices (section 3), Task Manager (section 4), and cleanup (section 5)
 
 export const PARTS = {
   program:  { label: 'VideoLite - основна програма (C:\\Program Files\\VideoLite)', kind: 'program' },

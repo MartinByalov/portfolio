@@ -1,13 +1,9 @@
 // About page and portfolio access gate
+import { resolveMediaUrl } from '../utils/media.js';
 
 const GATE_STORAGE_KEY = 'portfolio-unlocked';
 
-// SHA-256 hash of the 6-character access code (letters, digits and symbols,
-// case-sensitive). The site is static (GitHub Pages,
-// no backend), so the plaintext code must never be committed to the repo -
-// only this hash is stored here. To rotate the code, run locally:
-//   node scripts/generate-portfolio-hash.js [new-code]
-// and paste the printed hash below.
+// SHA-256 hash of case-sensitive 6-char access code for static builds (rotate via scripts/generate-portfolio-hash.js)
 const PORTFOLIO_CODE_HASH = 'd147a8ba6e1f2d7b6354043749ef3d775fcf76e64e49ed49a543f4ae20227e4c';
 
 const GATE_ATTEMPT_KEY = 'portfolio-gate-attempts';
@@ -81,9 +77,7 @@ function resetGateInputs() {
   digits[0]?.focus();
 }
 
-// The public build must continue using the Cloudflare Worker. The local
-// development server has its own server-side endpoint so localhost does not
-// depend on the Worker's production CORS allowlist.
+// Public build uses Cloudflare Worker; localhost uses its own endpoint to bypass production CORS
 const PORTFOLIO_WORKER_VERIFY_URL = 'https://portfolio.byalov-v-martin.workers.dev/verify';
 
 function isLocalDevelopment() {
@@ -106,10 +100,7 @@ async function verifyGateCodeRemotely(code) {
       body: JSON.stringify({ code }),
     });
     if (res.status === 429) return 'rate-limited';
-    // 403 = Worker-ът отговори, че кодът е грешен. Всичко останало извън 200
-    // (503 без secret, 404/405 грешен deploy, CORS/инфраструктурна грешка)
-    // означава "не можах да проверя" - сайтът пада към локалния хеш.
-    // вместо да броим фалшив грешен опит.
+    // 403 means wrong code from Worker; non-200 transport/config errors fall back to local hash verification
     if (res.status === 403) return 'rejected';
     if (res.status !== 200) return 'unavailable';
     const data = await res.json().catch(() => ({}));
@@ -137,10 +128,12 @@ export function isPortfolioUnlocked() {
 }
 
 export function renderAboutPage() {
+  const audioSrc = resolveMediaUrl('other/background_sound.mp3', { isVideo: true });
+  const wallpaperUrl = resolveMediaUrl('other/loginWallpaper.png');
   return `
-    <audio id="about-bgMusic" src="audio/background_sound.mp3" autoplay loop preload="auto"></audio>
+    <audio id="about-bgMusic" src="${audioSrc}" data-media-src="other/background_sound.mp3" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" autoplay loop preload="auto"></audio>
 
-    <section class="about-hero-wrapper">
+    <section class="about-hero-wrapper" style="background-image: url('${wallpaperUrl}');">
       <div class="about-hero-overlay"></div>
 
       <div class="about-hero-container">
@@ -196,9 +189,7 @@ async function tryGateCode() {
     return;
   }
 
-  // Step 1: server-side check via Cloudflare Worker when configured.
-  // Step 2: local SHA-256 fallback when the Worker is not set or unreachable.
-  // The plaintext code is never stored in the repository.
+  // Step 1: try Cloudflare Worker check when configured; Step 2: fall back to local SHA-256 hash
   const lockedMs = gateLockRemainingMs();
   if (lockedMs > 0) {
     const minutes = Math.ceil(lockedMs / 60000);
@@ -274,8 +265,7 @@ function openPortfolioGate() {
   const digits = overlay.querySelectorAll('.code-gate-digit');
   digits.forEach((digit, i) => {
     digit.addEventListener('input', () => {
-      // Letters, digits and symbols are allowed - only whitespace is stripped.
-      // Case is preserved: the code is case-sensitive.
+      // Allow letters, digits, and symbols (case-sensitive), stripping only whitespace
       const cleaned = digit.value.replace(/\s/g, '').slice(-1);
       digit.value = cleaned;
       if (digit.value && i < 5) digits[i + 1].focus();

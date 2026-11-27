@@ -1,5 +1,4 @@
-// Peripheral Flow Matrix Component - IT 8 Lesson 2.7
-// Interactive functional classification of peripheral devices by data flow
+// Peripheral Flow Matrix component (IT 8 Lesson 2.7): classify peripherals by data flow direction
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

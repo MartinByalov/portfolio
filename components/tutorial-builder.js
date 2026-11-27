@@ -1,10 +1,4 @@
-// Tutorial builder (lesson 3.2, section 4). The learner assembles a short tutorial for a drop cap
-// in Word from ready blocks - nothing is typed: a goal, the program and version, the steps in order,
-// a picture and a check. Then the seatmate sits at this computer ("Дебъг"): follows the tutorial
-// step by step in their own Word and marks each step "Стана" or "Заседнах" with a reason. The author
-// comes back, sees where the tutorial failed and fixes it. Built-in hints never reveal the answer;
-// the evidence comes from the seatmate.
-// Contract: { id, title, lead } (the blocks are fixed for this lesson).
+// Tutorial builder (lesson 3.2, section 4): assemble a Word drop-cap tutorial and run peer debug feedback (Pass/Stuck); contract { id, title, lead }
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

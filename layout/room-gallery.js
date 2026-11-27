@@ -1,7 +1,4 @@
-// A gallery of 3D rooms. The idea and the geometry come from the Showroom template of the models project
-// (a room is a back wall, a left wall, a right wall and a floor in CSS 3D, the camera moves inside it and
-// the next room slides in from the side). Here it is a box inside the page, sized with container units.
-// The camera can also move forward and back inside the room (the buttons, the keys + and -, Ctrl and the wheel, a pinch).
+// CSS 3D room gallery scaled with container units and interactive forward/back zoom controls
 import { escapeHtml } from './game-article-parts.js';
 
 // rooms: [{ title, images: [{ src, large, width, height, alt }] }]

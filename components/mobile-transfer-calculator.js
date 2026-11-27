@@ -1,5 +1,4 @@
-// Component: mobile-transfer-calculator
-// Interactive transfer speed calculator, interface benchmark, and progress visualizer
+// mobile-transfer-calculator: transfer speed calculator and interface benchmark visualizer
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {

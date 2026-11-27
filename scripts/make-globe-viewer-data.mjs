@@ -1,12 +1,4 @@
-// Prepares the files of the globe viewer of the blog post from the globe project (read only).
-// Usage (from the portfolio root): node scripts/make-globe-viewer-data.mjs [path to the project] [folder where h3-js is installed]
-//
-// It writes into materials/globe/runtime:
-//   scripts/        the loader of the compiled zones, the lighting, the particle playback and the mouse navigation of the project, only the
-//                   import of 'three' is changed to a relative path (the compiled zones need Three.js r165, the revision they were compiled with)
-//   world-data/     the compiled packages of the ten zones (manifest, runtime, animation) at the same relative path the loader expects
-//   three/          Three.js r165 and TrackballControls (downloaded once from the npm package, MIT license)
-//   cells.json      the 5882 hexagonal cells with their colour, zone and boundary, made with h3-js, so the page does not need h3-js
+// Copy compiled zone bundles, Three.js r165 runtime, and H3 cell map into materials/globe/runtime (usage: node scripts/make-globe-viewer-data.mjs [project] [h3-dir])
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

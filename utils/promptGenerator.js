@@ -1,5 +1,4 @@
-// Educational Realistic Image Prompt Generator
-// Analyzes educational terms & glossary definitions to produce strictly photorealistic photography prompts.
+// Educational realistic image prompt generator for glossary terms and definitions
 
 import { GoogleGenAI } from '@google/genai';
 
@@ -513,26 +512,17 @@ const PRECOMPUTED_PROMPTS = {
   }
 };
 
-/**
- * Normalizes term string for dictionary lookup.
- */
+// Normalize term string for dictionary lookup
 function normalizeKey(str) {
   return String(str || '')
     .toLowerCase()
     .replace(/[«»„“"']/g, '')
-    .replace(/\s*\(.*?\)\s*/g, ' ') // Strip parentheses for matching (e.g. "Абак (Сметало)" -> "абак")
+    .replace(/\s*\(.*?\)\s*/g, ' ') // Strip parenthetical aliases when normalizing lookup keys
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-/**
- * Analyzes term and definition to determine category and synthesize a photorealistic prompt.
- * Strictly adheres to:
- * - Photorealistic photography, natural lighting, high detail
- * - Concrete physical scene / object / phenomenon
- * - No cartoon, anime, 3D render, CGI
- * - No text, labels, watermarks in image
- */
+// Analyze term and definition to synthesize a photorealistic photography prompt without text or CGI
 export function buildRealisticImagePrompt(term, definition) {
   const norm = normalizeKey(term);
   const rawLower = String(term || '').toLowerCase().trim();
@@ -613,9 +603,7 @@ export function buildRealisticImagePrompt(term, definition) {
   };
 }
 
-/**
- * Dynamic Gemini-based prompt generation using the user's prompt engineering specifications.
- */
+// Dynamic Gemini-based prompt generation using the configured image prompt engineering rules
 let genAIClient = null;
 function getGenAI() {
   if (!genAIClient) {

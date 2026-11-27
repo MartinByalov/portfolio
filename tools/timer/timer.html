@@ -247,7 +247,7 @@
         display.textContent = fmt(remainingMs);
         bar.style.width = (totalMs > 0 ? (remainingMs / totalMs) * 100 : 0) + '%';
         bar.classList.toggle('low', remainingMs > 0 && remainingMs <= 10000);
-        document.title = remainingMs > 0 ? `${fmt(remainingMs)} – Таймер` : 'Таймер';
+        document.title = remainingMs > 0 ? `${fmt(remainingMs)} - Таймер` : 'Таймер';
       }
 
       function stopTicking() {

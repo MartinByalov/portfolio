@@ -1,5 +1,4 @@
-// Component: mobile-sensor-lab
-// Interactive sensory laboratory simulating mobile hardware sensors
+// mobile-sensor-lab: interactive laboratory simulating mobile hardware sensors
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -257,7 +256,7 @@ export function init(comp) {
           </div>
         </div>
       `,
-      explanation: 'Сензорът за близост излъчва невидим за човешкото око инфрачервен (IR) лъч. Когато по време на разговор допрете телефона до ухото или бузата си (разстояние под 3–5 см), лъчът се отразява обратно в приемника. Системата моментално изключва подсветката на дисплея и сензорния слой, за да предотврати случайни докосвания с бузата и да спести електроенергия от батерията.',
+      explanation: 'Сензорът за близост излъчва невидим за човешкото око инфрачервен (IR) лъч. Когато по време на разговор допрете телефона до ухото или бузата си (разстояние под 3-5 см), лъчът се отразява обратно в приемника. Системата моментално изключва подсветката на дисплея и сензорния слой, за да предотврати случайни докосвания с бузата и да спести електроенергия от батерията.',
       setupEvents: () => {
         let isClose = false;
         const btn = root.querySelector('#btn-toggle-proximity');

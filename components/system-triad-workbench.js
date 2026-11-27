@@ -1,5 +1,4 @@
-// System Triad Workbench Component - IT 8 Lesson 2.7
-// Interactive Classification (Drag & Drop + Click) + Sequential Triad Circuit Simulator
+// System Triad Workbench component (IT 8 Lesson 2.7 classifier and sequential triad simulator)
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

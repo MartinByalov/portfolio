@@ -46,7 +46,7 @@ h4 {
     text-shadow: 0px 2px 3px #666;
 }
 
-/* Подравняване на заглавието на точка: IV. Интерактивно поле*/
+/* Align heading for section IV interactive field */
 
 h5 {
 
@@ -152,8 +152,8 @@ canvas#keyboardCanvas{
     font-size: 20px;
 }
 
-/* Мишка */
-/* Бутон "Да" */
+/* Mouse controls */
+/* Yes button */
 button#button1 {
     position:relative;
     background-color: green;
@@ -184,7 +184,7 @@ button#button1:active {
 }
 
 
-/* Бутон "Не" */
+/* No button */
 button#button2 {
     position: relative;
     background-color: red;  
@@ -213,7 +213,7 @@ button#button2:active {
 
 }
 
-/* Бутон "Следваща дума" */
+/* Next word button */
 button#button3{
 
     position: relative;
@@ -291,7 +291,7 @@ button#button3:active {
 
 }
 
-/* Клавиатура */
+/* Keyboard */
 
 .keyboard {
     display: flex;
@@ -514,7 +514,8 @@ li {
     background: gold;
 }
 
-figcaption#figcaptionTwo {
+figcaption#figcaptionTwo,
+figcaption.figcaption-two {
     color: darkslategray;
     font-size: 14px;
     font-style: italic;

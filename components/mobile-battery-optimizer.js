@@ -1,9 +1,8 @@
-// Component: mobile-battery-optimizer
-// Interactive battery drain simulator, power tuning workbench, and storage optimizer
+// mobile-battery-optimizer: interactive battery drain simulator, power tuning workbench, and storage optimizer
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
-    return { '&': '&amp;', '<': '&lt ancient;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
   });
 }
 
@@ -213,32 +212,28 @@ export function init(comp) {
     }
 
     // Battery capacity = 5000 mAh
-    const hours = (5000 / totalMa).toFixed(1);
+    const hoursValue = 5000 / Math.max(1, totalMa);
+    const hours = hoursValue.toFixed(1);
 
     if (hoursNum) hoursNum.textContent = `${hours} ч.`;
     if (maNum) maNum.textContent = `${totalMa} mA`;
 
-    // Gauge bar width and color
-    // Max runtime ~25h, Min ~5h
-    const ratio = Math.min(100, Math.max(15, (parseFloat(hours) / 24) * 100));
+    // Gauge bar width and color (max ~25h, min ~5h)
+    const ratio = Math.min(100, Math.max(15, (hoursValue / 24) * 100));
     if (gaugeBar) {
       gaugeBar.style.width = `${ratio}%`;
-      if (hours >= 16) {
+      if (hoursValue >= 16) {
         gaugeBar.style.background = 'linear-gradient(90deg, #10b981, #34d399)';
-        statusBadge.textContent = 'Отлична автономност';
-        statusBadge.style.color = '#34d399';
-      } else if (hours >= 10) {
+        if (statusBadge) { statusBadge.textContent = 'Отлична автономност'; statusBadge.style.color = '#34d399'; }
+      } else if (hoursValue >= 10) {
         gaugeBar.style.background = 'linear-gradient(90deg, #0284c7, #38bdf8)';
-        statusBadge.textContent = 'Нормален разход';
-        statusBadge.style.color = '#38bdf8';
-      } else if (hours >= 7) {
+        if (statusBadge) { statusBadge.textContent = 'Нормален разход'; statusBadge.style.color = '#38bdf8'; }
+      } else if (hoursValue >= 7) {
         gaugeBar.style.background = 'linear-gradient(90deg, #d97706, #fbbf24)';
-        statusBadge.textContent = 'Висок разход';
-        statusBadge.style.color = '#fbbf24';
+        if (statusBadge) { statusBadge.textContent = 'Висок разход'; statusBadge.style.color = '#fbbf24'; }
       } else {
         gaugeBar.style.background = 'linear-gradient(90deg, #dc2626, #f87171)';
-        statusBadge.textContent = 'Критично бързо изтощаване!';
-        statusBadge.style.color = '#f87171';
+        if (statusBadge) { statusBadge.textContent = 'Критично бързо изтощаване!'; statusBadge.style.color = '#f87171'; }
       }
     }
 

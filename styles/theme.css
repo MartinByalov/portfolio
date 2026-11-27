@@ -93,9 +93,7 @@ body {
   color: var(--error-text);
 }
 
-/* ==========================================================================
-   Comprehensive Dark Mode Readability & Contrast System
-   ========================================================================== */
+/* === Comprehensive Dark Mode Readability & Contrast System === */
 
 [data-theme="dark"] body,
 body.dark-mode {
@@ -706,9 +704,7 @@ body.dark-mode .markdown-body h4 {
   color: #ffffff !important;
 }
 
-/* ==========================================================================
-   Course View & Lesson Links Readability in Dark Mode (e.g. course/it-8)
-   ========================================================================== */
+/* === Course View & Lesson Links Readability in Dark Mode (e.g. course/it-8) === */
 [data-theme="dark"] .course-main,
 body.dark-mode .course-main {
   color: #e2e8f0;
@@ -807,9 +803,7 @@ body.dark-mode .accordion-item.tone-dark .accordion-header {
   color: #f1f5f9 !important;
 }
 
-/* ==========================================================================
-   Lesson Interactive Components in Dark Mode
-   ========================================================================== */
+/* === Lesson Interactive Components in Dark Mode === */
 
 /* Cards and Containers */
 [data-theme="dark"] .interactive-matching-card,
@@ -1211,9 +1205,7 @@ body.dark-mode .calc-result {
   color: #e2e8f0 !important;
 }
 
-/* ==========================================================================
-   Lesson Body, Subsections & Content Blocks in Dark Mode
-   ========================================================================== */
+/* === Lesson Body, Subsections & Content Blocks in Dark Mode === */
 
 [data-theme="dark"] .lb-subsection,
 body.dark-mode .lb-subsection {

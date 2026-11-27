@@ -49,6 +49,16 @@ export async function initOtherPage(subRoute) {
       const codeEl = document.getElementById(targetId);
       if (!codeEl) return;
       navigator.clipboard.writeText(codeEl.innerText).then(() => {
+        if (btn.classList.contains('code-copy-icon')) {
+          const originalHtml = btn.innerHTML;
+          btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.innerHTML = originalHtml;
+            btn.classList.remove('is-copied');
+          }, 1800);
+          return;
+        }
         const originalText = btn.innerText;
         btn.innerText = 'Копирано!';
         setTimeout(() => { btn.innerText = originalText; }, 1800);

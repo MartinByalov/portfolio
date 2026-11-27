@@ -114,11 +114,14 @@ const CALENDAR_STYLE = `
   .cal-nav button:hover:not(:disabled) { background: #f17a3e; }
   .cal-nav button:disabled { opacity: 0.35; cursor: default; }
   .cal-close {
-    background: none; border: none; color: #fff;
-    font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px;
-    transition: color 0.2s;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent-orange, #f17a3e); border: none; color: #fff;
+    font-size: 20px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
   }
-  .cal-close:hover { color: #f17a3e; }
+  .cal-close:hover { background: #d96429; color: #fff; transform: scale(1.08); }
   .cal-body { padding: 18px; }
   .cal-month-title { text-align: center; margin: 0 0 14px; font-size: 1.15rem; color: #1d1b31; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }

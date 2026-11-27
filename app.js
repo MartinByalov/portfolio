@@ -103,7 +103,7 @@ async function renderLessonView(courseId, lessonId) {
   document.body.classList.toggle('lesson-course-it-10', courseId === 'it-10');
   const lessonDisplayTitle = lesson.title || lessonMeta.title || 'Урок';
   Header.setTitle(lessonDisplayTitle, 'fa-solid fa-file-lines');
-  document.title = `${lessonDisplayTitle} - Учебна платформа`;
+  document.title = lessonDisplayTitle;
 
   const { headerHtml, bodyHtml, navItems } = buildLesson(lesson);
   const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
@@ -190,7 +190,6 @@ async function route() {
   const headerRoot = document.getElementById('header-root');
   const sidebarRoot = document.getElementById('sidebar-root');
   const footerRoot = document.getElementById('footer-root');
-  const siteSuffix = 'Учебна платформа';
 
   Portfolio.cleanupPortfolio();
   cleanupBlenderArticle();
@@ -223,7 +222,7 @@ async function route() {
       body.classList.add('tradehut-mode');
       if (headerRoot) headerRoot.style.display = 'none';
       if (sidebarRoot) sidebarRoot.style.display = 'none';
-      document.title = `Tradehut - ${siteSuffix}`;
+      document.title = 'Tradehut';
       viewRoot.innerHTML = Tradehut.renderTradehutPage();
     } else if (parts.length === 0) {
       // Public landing page
@@ -241,7 +240,7 @@ async function route() {
       }
       body.classList.add('portfolio-mode');
       Header.setTitle('Учителско портфолио', 'fa-solid fa-graduation-cap');
-      document.title = `Учителско портфолио - ${siteSuffix}`;
+      document.title = 'Учителско портфолио';
       viewRoot.innerHTML = Portfolio.renderPortfolioPage();
       requestAnimationFrame(() => Portfolio.initPortfolioPage());
     } else if (parts[0] === 'about') {
@@ -250,7 +249,7 @@ async function route() {
       if (sidebarRoot) sidebarRoot.style.display = 'none';
       if (footerRoot) footerRoot.style.display = 'none';
       Header.setTitle('Код за достъп', 'fa-solid fa-lock');
-      document.title = `Код за достъп - ${siteSuffix}`;
+      document.title = 'Код за достъп';
       viewRoot.innerHTML = About.renderAboutPage();
       About.initAboutPage();
       About.initAboutAudio();
@@ -268,68 +267,68 @@ async function route() {
       }
       body.classList.add('portfolio-mode');
       Header.setTitle('Професионален опит', 'fa-solid fa-briefcase');
-      document.title = `Професионален опит - ${siteSuffix}`;
+      document.title = 'Професионален опит';
       viewRoot.innerHTML = Experience.renderExperiencePage();
     } else if (parts[0] === 'lesson' && parts[1] && parts[2]) {
       Header.setTitle('Урок', 'fa-solid fa-file-lines');
-      document.title = `Урок - ${siteSuffix}`;
+      document.title = 'Урок';
       await renderLessonView(parts[1], parts[2]);
     } else if (parts[0] === 'course' && parts[1]) {
       const course = await getCourse(parts[1]);
       let courseName = course?.title || 'Курс';
       Header.setTitle(courseName, 'fa-solid fa-book');
-      document.title = `${courseName} - ${siteSuffix}`;
+      document.title = courseName;
       await renderCourseView(parts[1]);
     } else if (parts[0] === 'subjects') {
       Header.setTitle('Учебни ресурси', 'fa-solid fa-book-open');
-      document.title = `Учебни ресурси - ${siteSuffix}`;
+      document.title = 'Учебни ресурси';
       viewRoot.innerHTML = Home.renderSubjectsPage();
     } else if (parts[0] === 'dictionary') {
       Header.setTitle('Речник', 'fa-solid fa-book');
-      document.title = `Речник - ${siteSuffix}`;
+      document.title = 'Речник';
       Glossary.cleanupGlossaryPage?.();
       viewRoot.innerHTML = Glossary.renderGlossaryPage();
       requestAnimationFrame(() => Glossary.initGlossaryPage());
     } else if (parts[0] === 'software') {
       Header.setTitle('Софтуер', 'fa-solid fa-code');
-      document.title = `Софтуер - ${siteSuffix}`;
+      document.title = 'Софтуер';
       viewRoot.innerHTML = Software.renderSoftwarePage();
       requestAnimationFrame(() => Software.initSoftwarePage());
     } else if (parts[0] === 'blog' || parts[0] === 'other' || parts[0] === 'tutorials') {
       const sub = parts[1];
       if (sub === 'blender-blueprints') {
         Header.setTitle('3D модели с Blender и AI', 'fa-solid fa-cubes');
-        document.title = `3D модели с Blender и AI - ${siteSuffix}`;
+        document.title = '3D модели с Blender и AI';
       } else if (sub === 'mellowfin') {
         Header.setTitle('Пикселни карти и A* с Python и Canvas 2D', 'fa-solid fa-fish');
-        document.title = `Пикселни карти и A* с Python и Canvas 2D - ${siteSuffix}`;
+        document.title = 'Пикселни карти и A* с Python и Canvas 2D';
       } else if (sub === 'world-and-lots') {
         Header.setTitle('3D глобус с Three.js, H3 и WebCrypto', 'fa-solid fa-earth-europe');
-        document.title = `3D глобус с Three.js, H3 и WebCrypto - ${siteSuffix}`;
+        document.title = '3D глобус с Three.js, H3 и WebCrypto';
       } else if (sub === 'python-gtts') {
         Header.setTitle('Модули и ИИ - Текст в говор с gTTS', 'fa-brands fa-python');
-        document.title = `Модули и ИИ - Текст в говор с gTTS - ${siteSuffix}`;
+        document.title = 'Модули и ИИ - Текст в говор с gTTS';
       } else if (sub === 'stonktrooper') {
         Header.setTitle('Игра с вход и запис', 'fa-solid fa-briefcase');
-        document.title = `Игра с вход и запис - ${siteSuffix}`;
+        document.title = 'Игра с вход и запис';
       } else if (sub === 'nft-generator') {
         Header.setTitle('Генератор на NFT', 'fa-solid fa-cube');
-        document.title = `Генератор на NFT - ${siteSuffix}`;
+        document.title = 'Генератор на NFT';
       } else if (sub === 'charts' || sub === 'graph-js') {
         Header.setTitle('Диаграми с Chart.js', 'fa-solid fa-chart-line');
-        document.title = `Диаграми с Chart.js - ${siteSuffix}`;
+        document.title = 'Диаграми с Chart.js';
       } else if (sub === 'firestore-collections' || sub === 'firestore-classroom') {
         Header.setTitle('Firestore колекции', 'fa-solid fa-database');
-        document.title = `Firestore колекции - ${siteSuffix}`;
+        document.title = 'Firestore колекции';
       } else {
         Header.setTitle('Блог', 'fa-solid fa-shapes');
-        document.title = `Блог - ${siteSuffix}`;
+        document.title = 'Блог';
       }
       viewRoot.innerHTML = Other.renderOtherPage(sub);
       requestAnimationFrame(() => Other.initOtherPage(sub));
     } else {
       Header.setTitle('Учебни ресурси', 'fa-solid fa-book-open');
-      document.title = `Учебни ресурси - ${siteSuffix}`;
+      document.title = 'Учебни ресурси';
       viewRoot.innerHTML = Home.renderSubjectsPage();
     }
   } catch (err) {

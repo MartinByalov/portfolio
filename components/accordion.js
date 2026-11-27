@@ -1,7 +1,7 @@
 // Lesson accordion component
 
 import { initAccordion } from './accordion-behavior.js';
-import { renderRichBlock } from './lesson-media.js';
+import { renderRichBlock, initRichBlock } from './lesson-media.js';
 import { getCleanMediaInfo, isVideoMediaPath } from '../utils/media.js';
 import * as InteractiveMatching from './interactive-matching.js';
 import * as InteractiveFill from './interactive-fill.js';
@@ -420,6 +420,7 @@ export function render(comp) {
 function initBlock(b, root) {
   if (!b) return;
   initComponent(b);
+  if (b.type === 'ui-mockup') initRichBlock(b, root);
   if (b.type === 'quiz' && b.id) initQuizBlock(root, b);
   if (b.type === 'accordion') init(b);
   if (b.type === 'subsection' && Array.isArray(b.content)) {

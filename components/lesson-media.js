@@ -1,6 +1,7 @@
 // Rich-media lesson blocks component
 
 import * as Infographic from './infographic.js';
+import { isVideoMediaPath } from '../utils/media.js';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -212,10 +213,22 @@ function renderTable(b) {
 
 // Image blocks
 
+function renderLoopingMedia(src, alt) {
+  return isVideoMediaPath(src)
+    ? '<video class="lesson-video-gif" src="' + esc(src) + '" aria-label="' + esc(alt)
+      + '" title="Кликнете за преглед в пълен размер" autoplay loop muted playsinline preload="auto" disablepictureinpicture'
+      + ' onloadeddata="this.play().catch(function(){})"></video>'
+    : '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">';
+}
+
 // Titled image with lightbox
 function renderTitledImage(b) {
-  return '<figure class="lb-image titled-image">'
-    + '<img src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '" loading="lazy">'
+  const body = b.bodyHtml
+    ? '<div class="lb-text lb-rich-body">' + b.bodyHtml + '</div>'
+    : '';
+  return body
+    + '<figure class="lb-image titled-image">'
+    + renderLoopingMedia(b.src || '', b.alt || '')
     + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
     + '</figure>';
 }
@@ -223,18 +236,36 @@ function renderTitledImage(b) {
 // Side-by-side image and media types panel
 function renderMediaTypes(b) {
   const img = b.image || {};
-  const items = (b.items || []).map(t =>
-    '<div class="mockup-side-item">'
-    + '<span class="mockup-side-dot" style="background:' + esc(t.color) + '"></span>'
-    + esc(t.label || '')
-    + '</div>'
-  ).join('');
-  return '<div class="media-types-row">'
+  const mediaHtml = renderLoopingMedia(img.src || '', img.alt || '');
+  const introHtml = b.intro
+    ? '<p class="media-types-intro">' + esc(b.intro) + '</p>'
+    : '';
+  const sideTitleText = b.sideTitle || (!b.title ? 'Медийни типове' : '');
+  const sideTitleHtml = sideTitleText
+    ? '<div class="mockup-side-title">' + esc(sideTitleText) + '</div>'
+    : '';
+  const items = (b.items || []).map(t => {
+    const color = esc(t.color);
+    const label = esc(t.label || '');
+    if (t.desc) {
+      return '<div class="mockup-side-item has-desc" style="border-left-color:' + color + '">'
+        + '<div class="mockup-side-copy">'
+        + '<div class="mockup-side-label">' + label + '</div>'
+        + '<div class="mockup-side-desc">' + esc(t.desc) + '</div>'
+        + '</div>'
+        + '</div>';
+    }
+    return '<div class="mockup-side-item">'
+      + label
+      + '</div>';
+  }).join('');
+  return introHtml
+    + '<div class="media-types-row">'
     + '<figure class="lb-image">'
-    + '<img src="' + esc(img.src || '') + '" alt="' + esc(img.alt || '') + '" loading="lazy">'
+    + mediaHtml
     + '</figure>'
     + '<aside class="mockup-side">'
-    + '<div class="mockup-side-title">' + esc(b.title || 'Медийни типове') + '</div>'
+    + sideTitleHtml
     + items
     + '</aside>'
     + '</div>';
@@ -346,8 +377,14 @@ function renderCloudStorageMockup(spec, b) {
   const cloudAsset = spec.assetPath;
 
   if (cloudAsset) {
+    const alt = (b && b.title) || 'Облачна услуга';
+    const assetEl = isVideoMediaPath(cloudAsset)
+      ? '<video class="cloud-asset-img-el lesson-video-gif" src="' + esc(cloudAsset) + '" aria-label="' + esc(alt)
+        + '" title="Кликнете за преглед в пълен размер" autoplay loop muted playsinline preload="auto" disablepictureinpicture'
+        + ' onloadeddata="this.play().catch(function(){})"></video>'
+      : '<img class="cloud-asset-img-el" src="' + esc(cloudAsset) + '" alt="' + esc(alt) + '" />';
     return '<div class="cloud-storage-mockup cloud-asset-img">'
-      + '<img class="cloud-asset-img-el" src="' + esc(cloudAsset) + '" alt="' + esc((b && b.title) || 'Облачна услуга') + '" />'
+      + assetEl
       + '</div>';
   }
 
@@ -444,43 +481,40 @@ function renderFlowchartSteps(spec) {
     + '</div>';
 }
 
-// Real-time collaborative document editor mockup
+// Real-time collaborative document editor mockup (live interactive simulation)
 function renderRealtimeDocEditor(spec) {
   const defaultUsers = [
-    { name: "Мария Иванова", color: "#10B981", avatar: "M" },
-    { name: "Иван Петров", color: "#8B5CF6", avatar: "I" }
+    { name: 'Мария Иванова', color: '#10B981', avatar: 'M', key: 'maria' },
+    { name: 'Иван Петров', color: '#8B5CF6', avatar: 'I', key: 'ivan' }
   ];
-  const defaultContent = [
-    { text: "България разполага с богати природни ресурси.", cursor: null },
-    { text: " В този проект разглеждаме националните паркове.", cursor: { user: "Мария", color: "#10B981" } },
-    { text: " Нашата цел е опазване на биологичното разнообразие и представянето му пред класа.", cursor: { user: "Иван", color: "#8B5CF6" } }
-  ];
-  const defaultComments = [
-    { author: "Мария", time: "10:15", text: "Може ли да добавим информация за Национален парк Рила?" },
-    { author: "Иван", time: "10:18", text: "Чудесна идея! Добавям точките от работния лист." }
+  const rawUsers = (spec.activeUsers && spec.activeUsers.length) ? spec.activeUsers : defaultUsers;
+  const userList = [
+    ...rawUsers.map((u, idx) => ({
+      ...u,
+      key: idx === 0 ? 'maria' : (idx === 1 ? 'ivan' : `u${idx}`)
+    })),
+    { name: 'Ти (Ученик)', color: '#2563EB', avatar: 'Т', key: 'you' }
   ];
 
-  const userList = (spec.activeUsers && spec.activeUsers.length) ? spec.activeUsers : defaultUsers;
-  const contentList = (spec.editorContent && spec.editorContent.length) ? spec.editorContent : defaultContent;
-  const commentList = (spec.sideComments && spec.sideComments.length) ? spec.sideComments : defaultComments;
+  const defaultComments = [
+    { author: 'Мария', time: '10:15', text: 'Може ли да добавим информация за Рила?', target: 'maria' },
+    { author: 'Иван', time: '10:18', text: 'Добра идея! Добавям я веднага.', target: 'ivan' }
+  ];
+  const commentList = (spec.sideComments && spec.sideComments.length)
+    ? spec.sideComments.map((c, idx) => ({
+        ...c,
+        target: idx === 0 ? 'maria' : 'ivan'
+      }))
+    : defaultComments;
 
   const avatars = userList.map(u =>
-    '<span class="editor-user-avatar" style="background:' + esc(u.color) + '" title="' + esc(u.name) + '">'
+    '<span class="editor-user-avatar" data-rt-avatar="' + esc(u.key) + '" style="background:' + esc(u.color) + '" title="' + esc(u.name) + '">'
     + esc(u.avatar || (u.name ? u.name.charAt(0) : 'U'))
     + '</span>'
   ).join('');
 
-  const paragraphs = contentList.map(c => {
-    const cursor = c.cursor
-      ? '<span class="live-cursor" style="border-left-color:' + esc(c.cursor.color) + '">'
-        + '<span class="cursor-flag" style="background:' + esc(c.cursor.color) + '">' + esc(c.cursor.user) + '</span>'
-        + '</span>'
-      : '';
-    return '<p class="editor-para">' + esc(c.text || '') + cursor + '</p>';
-  }).join('');
-
   const comments = commentList.map(comm =>
-    '<div class="comment-bubble">'
+    '<div class="comment-bubble" data-rt-comment-target="' + esc(comm.target || 'maria') + '">'
     + '<div class="comment-head">'
     + '<strong>' + esc(comm.author || '') + '</strong>'
     + '<span class="comment-time">' + esc(comm.time || '') + '</span>'
@@ -489,41 +523,77 @@ function renderRealtimeDocEditor(spec) {
     + '</div>'
   ).join('');
 
-  const highlight = (spec.featureHighlight || 'Всички промени се запазват в облака автоматично на всяка секунда')
-    ? '<div class="editor-footer-highlight"><i class="fas fa-history"></i> <span>' + esc(spec.featureHighlight || 'Всички промени се запазват в облака автоматично на всяка секунда') + '</span></div>'
+  const highlightText = spec.featureHighlight || 'Историята на версиите (Version History) позволява възстановяване на предишни промени.';
+  const highlight = highlightText
+    ? '<div class="editor-footer-highlight"><i class="fas fa-history"></i> <span>' + esc(highlightText) + '</span></div>'
     : '';
 
-  return '<div class="doc-editor-mockup">'
+  return '<div class="doc-editor-mockup rt-live-editor" data-rt-editor="1">'
     + '<div class="editor-header">'
     + '<div class="editor-title-row">'
     + '<i class="fas fa-file-word editor-doc-icon"></i>'
     + '<div class="editor-title-wrap">'
-    + '<span class="editor-doc-title">' + esc(spec.documentTitle || 'Документ: Околна_среда_Проект.docx') + '</span>'
-    + '<span class="editor-saved-status"><i class="fas fa-cloud-upload-alt"></i> Всички промени са запазени в Диск</span>'
+    + '<span class="editor-doc-title">' + esc(spec.documentTitle || 'Проект - Опазване на околната среда.docx') + '</span>'
+    + '<span class="editor-saved-status" data-rt-save-status><i class="fas fa-cloud-upload-alt"></i> Всички промени са запазени в Диск</span>'
     + '</div>'
     + '</div>'
     + '<div class="editor-users-bar">'
     + avatars
-    + '<span class="editor-version-btn"><i class="fas fa-history"></i> История на версиите</span>'
+    + '<button type="button" class="editor-version-btn" data-rt-history-btn><i class="fas fa-history"></i> История на версиите</button>'
     + '</div>'
     + '</div>'
     + '<div class="editor-ribbon">'
-    + '<button type="button" class="ribbon-btn active"><i class="fas fa-bold"></i></button>'
-    + '<button type="button" class="ribbon-btn"><i class="fas fa-italic"></i></button>'
-    + '<button type="button" class="ribbon-btn"><i class="fas fa-underline"></i></button>'
+    + '<button type="button" class="ribbon-btn" data-rt-fmt="bold" title="Удебелен текст"><i class="fas fa-bold"></i></button>'
+    + '<button type="button" class="ribbon-btn" data-rt-fmt="italic" title="Наклонен текст"><i class="fas fa-italic"></i></button>'
+    + '<button type="button" class="ribbon-btn" data-rt-fmt="underline" title="Подчертан текст"><i class="fas fa-underline"></i></button>'
     + '<span class="ribbon-sep"></span>'
-    + '<button type="button" class="ribbon-btn"><i class="fas fa-align-left"></i></button>'
-    + '<button type="button" class="ribbon-btn"><i class="fas fa-align-center"></i></button>'
-    + '<span class="ribbon-sep"></span>'
-    + '<span class="ribbon-indicator"><i class="fas fa-users"></i> Съвместно редактиране (Co-authoring)</span>'
+    + '<button type="button" class="ribbon-btn active" data-rt-align="left" title="Подравняване вляво"><i class="fas fa-align-left"></i></button>'
+    + '<button type="button" class="ribbon-btn" data-rt-align="center" title="Центриране"><i class="fas fa-align-center"></i></button>'
+    + '<button type="button" class="ribbon-btn" data-rt-align="right" title="Подравняване вдясно"><i class="fas fa-align-right"></i></button>'
+    + '<div class="rt-sim-controls">'
+    + '<button type="button" class="rt-sim-btn" data-rt-toggle-sim title="Пауза / Продължи симулацията"><i class="fas fa-pause"></i> Пауза</button>'
+    + '<button type="button" class="rt-sim-btn" data-rt-replay-sim title="Пусни отначало"><i class="fas fa-rotate-right"></i> Повтори</button>'
+    + '</div>'
     + '</div>'
     + '<div class="editor-workspace">'
     + '<div class="editor-page">'
-    + '<div class="editor-page-content">' + paragraphs + '</div>'
+    + '<div class="rt-version-banner" data-rt-version-banner hidden>'
+    + '<span class="rt-version-banner-text" data-rt-version-banner-text>Преглед на предишна версия</span>'
+    + '<div class="rt-version-banner-actions">'
+    + '<button type="button" class="rt-banner-btn primary" data-rt-restore-btn>Възстанови</button>'
+    + '<button type="button" class="rt-banner-btn" data-rt-exit-preview-btn>Обратно</button>'
+    + '</div>'
+    + '</div>'
+    + '<div class="editor-page-content" data-rt-doc>'
+    + '<p class="editor-para" data-rt-para="maria">'
+    + '<span data-rt-base="maria">България разполага с богати природни ресурси.</span>'
+    + '<span class="rt-typed-chunk" data-rt-typed="maria"></span>'
+    + '<span class="live-cursor" style="border-left-color:#10B981"><span class="cursor-flag" style="background:#10B981">Мария</span></span>'
+    + '</p>'
+    + '<p class="editor-para" data-rt-para="ivan">'
+    + '<span data-rt-base="ivan">Нашата цел е опазване на биологичното разнообразие.</span>'
+    + '<span class="rt-typed-chunk" data-rt-typed="ivan"></span>'
+    + '<span class="live-cursor" style="border-left-color:#8B5CF6"><span class="cursor-flag" style="background:#8B5CF6">Иван</span></span>'
+    + '</p>'
+    + '<p class="editor-para editor-student-para" data-rt-student contenteditable="true" spellcheck="false" data-placeholder="Кликнете тук и допишете ваше изречение за проекта..."></p>'
+    + '</div>'
     + '</div>'
     + '<aside class="editor-comments-side">'
+    + '<div class="rt-comments-pane" data-rt-comments-pane>'
     + '<div class="comments-heading"><i class="fas fa-comments"></i> Коментари и бележки</div>'
-    + comments
+    + '<div class="rt-comments-list" data-rt-comments-list>' + comments + '</div>'
+    + '<form class="rt-comment-form" data-rt-comment-form>'
+    + '<input type="text" class="rt-comment-input" data-rt-comment-input placeholder="Добави коментар..." maxlength="180">'
+    + '<button type="submit" class="rt-comment-send" title="Изпрати коментар"><i class="fas fa-paper-plane"></i></button>'
+    + '</form>'
+    + '</div>'
+    + '<div class="rt-history-pane" data-rt-history-pane hidden>'
+    + '<div class="rt-history-head">'
+    + '<div class="comments-heading"><i class="fas fa-history"></i> История на версиите</div>'
+    + '<button type="button" class="rt-history-back" data-rt-history-back>Коментари</button>'
+    + '</div>'
+    + '<div class="rt-history-list" data-rt-history-list></div>'
+    + '</div>'
     + '</aside>'
     + '</div>'
     + highlight
@@ -895,6 +965,7 @@ export function renderRichBlock(b) {
     else if (spec.component === 'GoogleFormsQuestionTypesUI') inner = renderGoogleFormsQuestionTypesUI(spec);
     else if (spec.component === 'GoogleFormsAnswerKeyUI') inner = renderGoogleFormsAnswerKeyUI(spec);
     else if (spec.component === 'GoogleFormsShareLinkUI') inner = renderGoogleFormsShareLinkUI(spec);
+    else if (spec.component === 'OnlineSessionGuide') inner = renderOnlineSessionGuide(spec);
     else return '<!-- unknown ui-mockup component: ' + esc(spec.component) + ' -->';
     return vizWrapper(b, inner);
   }
@@ -911,4 +982,649 @@ export function renderRichBlock(b) {
   if (b.type === 'titled-image') return vizWrapper(b, renderTitledImage(b));
   if (b.type === 'media-types')  return vizWrapper(b, renderMediaTypes(b));
   return '<!-- unknown rich media block: ' + esc(b.type) + ' -->';
+}
+
+function initRealtimeDocEditor(el) {
+  if (!el || el.dataset.rtBound === '1') return;
+  el.dataset.rtBound = '1';
+
+  const MARIA_TEXT = ' В този проект разглеждаме националните паркове Рила, Пирин и Централен Балкан.';
+  const IVAN_TEXT = ' Национален парк Рила е най-големият в България и опазва редки видове.';
+
+  const saveStatus = el.querySelector('[data-rt-save-status]');
+  const docEl = el.querySelector('[data-rt-doc]');
+  const mariaTyped = el.querySelector('[data-rt-typed="maria"]');
+  const ivanTyped = el.querySelector('[data-rt-typed="ivan"]');
+  const mariaBase = el.querySelector('[data-rt-base="maria"]');
+  const ivanBase = el.querySelector('[data-rt-base="ivan"]');
+  const studentPara = el.querySelector('[data-rt-student]');
+  const avatarMaria = el.querySelector('[data-rt-avatar="maria"]');
+  const avatarIvan = el.querySelector('[data-rt-avatar="ivan"]');
+  const avatarYou = el.querySelector('[data-rt-avatar="you"]');
+  const toggleSimBtn = el.querySelector('[data-rt-toggle-sim]');
+  const replaySimBtn = el.querySelector('[data-rt-replay-sim]');
+  const historyBtn = el.querySelector('[data-rt-history-btn]');
+  const commentsPane = el.querySelector('[data-rt-comments-pane]');
+  const historyPane = el.querySelector('[data-rt-history-pane]');
+  const historyBackBtn = el.querySelector('[data-rt-history-back]');
+  const historyListEl = el.querySelector('[data-rt-history-list]');
+  const versionBanner = el.querySelector('[data-rt-version-banner]');
+  const versionBannerText = el.querySelector('[data-rt-version-banner-text]');
+  const restoreBtn = el.querySelector('[data-rt-restore-btn]');
+  const exitPreviewBtn = el.querySelector('[data-rt-exit-preview-btn]');
+  const commentsListEl = el.querySelector('[data-rt-comments-list]');
+  const commentForm = el.querySelector('[data-rt-comment-form]');
+  const commentInput = el.querySelector('[data-rt-comment-input]');
+
+  let simPaused = false;
+  let simTimer = null;
+  let saveTimer = null;
+  let studentDebounce = null;
+  let phase = 'maria';
+  let mariaIdx = 0;
+  let ivanIdx = 0;
+  let previewingVersionId = null;
+
+  const versions = [
+    {
+      id: 'current',
+      label: 'Текуща версия',
+      time: 'Сега',
+      author: 'Мария и Иван',
+      mariaBase: 'България разполага с богати природни ресурси.',
+      mariaExtra: MARIA_TEXT,
+      ivanBase: 'Нашата цел е опазване на биологичното разнообразие.',
+      ivanExtra: IVAN_TEXT,
+      student: ''
+    },
+    {
+      id: 'v2',
+      label: 'Версия 2 - Добавена информация за Рила',
+      time: '10:19',
+      author: 'Иван Петров',
+      mariaBase: 'България разполага с богати природни ресурси.',
+      mariaExtra: ' В този проект разглеждаме националните паркове.',
+      ivanBase: 'Нашата цел е опазване на биологичното разнообразие.',
+      ivanExtra: ' Национален парк Рила е най-големият в България.',
+      student: ''
+    },
+    {
+      id: 'v1',
+      label: 'Версия 1 - Първоначален текст',
+      time: '10:12',
+      author: 'Мария Иванова',
+      mariaBase: 'България разполага с богати природни ресурси.',
+      mariaExtra: '',
+      ivanBase: 'Нашата цел е опазване на биологичното разнообразие.',
+      ivanExtra: '',
+      student: ''
+    }
+  ];
+
+  function flashSaving(authorLabel) {
+    if (!saveStatus) return;
+    clearTimeout(saveTimer);
+    saveStatus.innerHTML = '<i class="fas fa-sync fa-spin"></i> ' + (authorLabel ? esc(authorLabel) + ' редактира...' : 'Запазване в Диск...');
+    saveTimer = setTimeout(() => {
+      if (!document.contains(el)) return;
+      saveStatus.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Всички промени са запазени в Диск';
+    }, 900);
+  }
+
+  function setTypingAvatar(who) {
+    avatarMaria?.classList.toggle('is-typing', who === 'maria');
+    avatarIvan?.classList.toggle('is-typing', who === 'ivan');
+    avatarYou?.classList.toggle('is-typing', who === 'you');
+  }
+
+  function renderVersions() {
+    if (!historyListEl) return;
+    historyListEl.innerHTML = versions.map(v => {
+      const isActive = previewingVersionId ? v.id === previewingVersionId : v.id === 'current';
+      return '<button type="button" class="rt-version-item' + (isActive ? ' active' : '') + '" data-rt-version-id="' + esc(v.id) + '">'
+        + '<div class="rt-version-title">' + esc(v.label) + '</div>'
+        + '<div class="rt-version-meta">' + esc(v.time) + ' - ' + esc(v.author) + '</div>'
+        + '</button>';
+    }).join('');
+  }
+
+  function applyLiveText() {
+    if (mariaBase) mariaBase.textContent = versions[0].mariaBase;
+    if (ivanBase) ivanBase.textContent = versions[0].ivanBase;
+    if (mariaTyped) mariaTyped.textContent = MARIA_TEXT.slice(0, mariaIdx);
+    if (ivanTyped) ivanTyped.textContent = IVAN_TEXT.slice(0, ivanIdx);
+  }
+
+  function enterVersionPreview(versionId) {
+    const v = versions.find(item => item.id === versionId);
+    if (!v) return;
+    if (v.id === 'current') {
+      exitVersionPreview();
+      return;
+    }
+    previewingVersionId = v.id;
+    setTypingAvatar(null);
+    if (mariaBase) mariaBase.textContent = v.mariaBase;
+    if (mariaTyped) mariaTyped.textContent = v.mariaExtra;
+    if (ivanBase) ivanBase.textContent = v.ivanBase;
+    if (ivanTyped) ivanTyped.textContent = v.ivanExtra;
+    if (versionBanner && versionBannerText) {
+      versionBannerText.textContent = 'Преглед: ' + v.label + ' (' + v.time + ')';
+      versionBanner.hidden = false;
+    }
+    renderVersions();
+  }
+
+  function exitVersionPreview() {
+    previewingVersionId = null;
+    if (versionBanner) versionBanner.hidden = true;
+    applyLiveText();
+    renderVersions();
+  }
+
+  function stepSimulation() {
+    if (!document.contains(el)) return;
+    if (simPaused || previewingVersionId) {
+      simTimer = setTimeout(stepSimulation, 400);
+      return;
+    }
+
+    if (phase === 'maria') {
+      setTypingAvatar('maria');
+      if (mariaIdx < MARIA_TEXT.length) {
+        mariaIdx += 1;
+        applyLiveText();
+        if (mariaIdx === 1) flashSaving('Мария');
+        simTimer = setTimeout(stepSimulation, 45);
+      } else {
+        phase = 'pause-mid';
+        setTypingAvatar(null);
+        simTimer = setTimeout(stepSimulation, 650);
+      }
+      return;
+    }
+
+    if (phase === 'pause-mid') {
+      phase = 'ivan';
+      simTimer = setTimeout(stepSimulation, 50);
+      return;
+    }
+
+    if (phase === 'ivan') {
+      setTypingAvatar('ivan');
+      if (ivanIdx < IVAN_TEXT.length) {
+        ivanIdx += 1;
+        applyLiveText();
+        if (ivanIdx === 1) flashSaving('Иван');
+        simTimer = setTimeout(stepSimulation, 45);
+      } else {
+        phase = 'hold';
+        setTypingAvatar(null);
+        flashSaving('');
+        simTimer = setTimeout(stepSimulation, 5000);
+      }
+      return;
+    }
+
+    // Hold finished: replay gently without touching student paragraph
+    mariaIdx = 0;
+    ivanIdx = 0;
+    phase = 'maria';
+    applyLiveText();
+    simTimer = setTimeout(stepSimulation, 500);
+  }
+
+  // Formatting buttons
+  el.querySelectorAll('[data-rt-fmt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const fmt = btn.dataset.rtFmt;
+      const isNowActive = btn.classList.toggle('active');
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed && studentPara && studentPara.contains(sel.anchorNode)) {
+        document.execCommand(fmt);
+      } else if (studentPara) {
+        studentPara.classList.toggle('fmt-' + fmt, isNowActive);
+      }
+      flashSaving('Ти');
+    });
+  });
+
+  // Alignment buttons
+  el.querySelectorAll('[data-rt-align]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const align = btn.dataset.rtAlign;
+      el.querySelectorAll('[data-rt-align]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (docEl) docEl.style.textAlign = align;
+      flashSaving('Ти');
+    });
+  });
+
+  // Pause / Replay controls
+  if (toggleSimBtn) {
+    toggleSimBtn.addEventListener('click', () => {
+      simPaused = !simPaused;
+      toggleSimBtn.innerHTML = simPaused
+        ? '<i class="fas fa-play"></i> Пусни'
+        : '<i class="fas fa-pause"></i> Пауза';
+      if (simPaused) setTypingAvatar(null);
+    });
+  }
+  if (replaySimBtn) {
+    replaySimBtn.addEventListener('click', () => {
+      exitVersionPreview();
+      simPaused = false;
+      if (toggleSimBtn) toggleSimBtn.innerHTML = '<i class="fas fa-pause"></i> Пауза';
+      mariaIdx = 0;
+      ivanIdx = 0;
+      phase = 'maria';
+      applyLiveText();
+      clearTimeout(simTimer);
+      simTimer = setTimeout(stepSimulation, 150);
+    });
+  }
+
+  // Editable student paragraph
+  if (studentPara) {
+    studentPara.addEventListener('input', () => {
+      setTypingAvatar('you');
+      flashSaving('Ти');
+      clearTimeout(studentDebounce);
+      studentDebounce = setTimeout(() => {
+        if (!document.contains(el)) return;
+        setTypingAvatar(null);
+        const text = studentPara.textContent.trim();
+        if (text) {
+          versions[0].student = text;
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const existing = versions.find(v => v.id === 'student-edit');
+          if (existing) {
+            existing.time = hh + ':' + mm;
+            existing.student = text;
+          } else {
+            versions.splice(1, 0, {
+              id: 'student-edit',
+              label: 'Ваша редакция',
+              time: hh + ':' + mm,
+              author: 'Ти (Ученик)',
+              mariaBase: versions[0].mariaBase,
+              mariaExtra: MARIA_TEXT,
+              ivanBase: versions[0].ivanBase,
+              ivanExtra: IVAN_TEXT,
+              student: text
+            });
+          }
+          renderVersions();
+        }
+      }, 1200);
+    });
+  }
+
+  // Clickable comments -> flash-highlight linked paragraph
+  if (commentsListEl) {
+    commentsListEl.addEventListener('click', (e) => {
+      const bubble = e.target.closest('.comment-bubble');
+      if (!bubble) return;
+      const targetKey = bubble.dataset.rtCommentTarget || 'maria';
+      const targetPara = el.querySelector('[data-rt-para="' + targetKey + '"]') || studentPara;
+      if (targetPara) {
+        targetPara.classList.remove('rt-para-flash');
+        void targetPara.offsetWidth;
+        targetPara.classList.add('rt-para-flash');
+      }
+    });
+  }
+
+  // Add new comment
+  if (commentForm && commentInput && commentsListEl) {
+    commentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = commentInput.value.trim();
+      if (!val) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const bubble = document.createElement('div');
+      bubble.className = 'comment-bubble rt-comment-you';
+      bubble.dataset.rtCommentTarget = 'you';
+      bubble.innerHTML = '<div class="comment-head"><strong>Ти</strong><span class="comment-time">' + hh + ':' + mm + '</span></div>'
+        + '<div class="comment-body">' + esc(val) + '</div>';
+      commentsListEl.appendChild(bubble);
+      commentInput.value = '';
+      bubble.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+
+  // Version History toggle & selection
+  function showHistoryPane(show) {
+    if (commentsPane) commentsPane.hidden = show;
+    if (historyPane) historyPane.hidden = !show;
+    historyBtn?.classList.toggle('active', show);
+    if (show) renderVersions();
+  }
+
+  historyBtn?.addEventListener('click', () => {
+    const currentlyHidden = historyPane ? historyPane.hidden : true;
+    showHistoryPane(currentlyHidden);
+  });
+  historyBackBtn?.addEventListener('click', () => showHistoryPane(false));
+
+  historyListEl?.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-rt-version-id]');
+    if (!item) return;
+    enterVersionPreview(item.dataset.rtVersionId);
+  });
+
+  restoreBtn?.addEventListener('click', () => {
+    const v = versions.find(item => item.id === previewingVersionId);
+    if (!v) return;
+    versions[0].mariaBase = v.mariaBase;
+    mariaIdx = Math.min(v.mariaExtra.length, MARIA_TEXT.length);
+    versions[0].ivanBase = v.ivanBase;
+    ivanIdx = Math.min(v.ivanExtra.length, IVAN_TEXT.length);
+    if (studentPara && typeof v.student === 'string') {
+      studentPara.textContent = v.student;
+    }
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    versions.splice(1, 0, {
+      id: 'restored-' + Date.now(),
+      label: 'Възстановена: ' + v.label,
+      time: hh + ':' + mm,
+      author: 'Ти (Ученик)',
+      mariaBase: v.mariaBase,
+      mariaExtra: v.mariaExtra,
+      ivanBase: v.ivanBase,
+      ivanExtra: v.ivanExtra,
+      student: v.student || ''
+    });
+    simPaused = true;
+    if (toggleSimBtn) toggleSimBtn.innerHTML = '<i class="fas fa-play"></i> Пусни';
+    exitVersionPreview();
+    flashSaving('');
+  });
+
+  exitPreviewBtn?.addEventListener('click', exitVersionPreview);
+
+  renderVersions();
+  simTimer = setTimeout(stepSimulation, 350);
+}
+
+function renderOnlineSessionGuide() {
+  const capabilities = [
+    { icon: 'fas fa-video', color: '#2563eb', btn: 'cam', title: 'Аудио и видеоразговор', desc: 'Общуване с глас и картина в реално време' },
+    { icon: 'fas fa-comments', color: '#059669', btn: 'chat', title: 'Чат на срещата', desc: 'Въпроси, отговори и кратки съобщения' },
+    { icon: 'fas fa-desktop', color: '#7c3aed', btn: 'share', title: 'Споделяне на екран', desc: 'Цял екран, отделен прозорец или раздел на браузъра' },
+    { icon: 'fas fa-file-powerpoint', color: '#d97706', btn: 'share', title: 'Показване на материали', desc: 'Презентация, документ, изображение или уеб страница' },
+    { icon: 'fas fa-microphone', color: '#0284c7', btn: 'mic', title: 'Микрофон и камера', desc: 'Бързо включване и изключване според ситуацията' },
+    { icon: 'fas fa-users-cog', color: '#0d9488', btn: 'hand', title: 'Управление на права', desc: 'Контрол на участниците, чакалнята и реда за думата' },
+    { icon: 'fas fa-record-vinyl', color: '#dc2626', btn: 'rec', title: 'Запис на сесията', desc: 'Когато платформата и правилата го позволяват' }
+  ];
+
+  const phases = [
+    {
+      tone: 'blue',
+      step: '1',
+      title: 'Преди срещата',
+      icon: 'fas fa-paper-plane',
+      rules: [
+        'Поканата и връзката се изпращат само на определените участници.',
+        'В началото се представят целта, редът и продължителността на срещата.'
+      ]
+    },
+    {
+      tone: 'green',
+      step: '2',
+      title: 'По време на срещата',
+      icon: 'fas fa-hand-paper',
+      rules: [
+        'Участниците изключват микрофона, когато не говорят.',
+        'За въпроси се използва чат, вдигане на ръка или друг договорен начин.',
+        'Водещият следи за уважително поведение и прекратява злоупотреби.',
+        'Не се показват лични данни, пароли или поверителни документи.'
+      ]
+    },
+    {
+      tone: 'orange',
+      step: '3',
+      title: 'След края',
+      icon: 'fas fa-lock',
+      rules: [
+        'След края се прекратява достъпът, когато връзката повече не е необходима.'
+      ]
+    }
+  ];
+
+  const recChips = [
+    { icon: 'fas fa-volume-up', label: 'Звук' },
+    { icon: 'fas fa-image', label: 'Изображение' },
+    { icon: 'fas fa-desktop', label: 'Споделен екран' },
+    { icon: 'fas fa-comment-dots', label: 'Чат' }
+  ];
+
+  const recRules = [
+    { num: '1', icon: 'fas fa-bullhorn', title: 'Предварително уведомяване', desc: 'Всички участници трябва предварително да знаят, че ще се прави запис.' },
+    { num: '2', icon: 'fas fa-bullseye', title: 'Ясна цел', desc: 'Запис се прави само при ясна учебна или организационна цел.' },
+    { num: '3', icon: 'fas fa-user-clock', title: 'Достъп и срок', desc: 'Трябва да е определено кой има достъп и колко време ще се съхранява файлът.' },
+    { num: '4', icon: 'fas fa-ban', title: 'Без препращане навън', desc: 'Записът не се публикува и не се препраща извън определената група без разрешение.' },
+    { num: '5', icon: 'fas fa-trash-alt', title: 'Навременно изтриване', desc: 'При липса на необходимост записът се изтрива по установения ред.' }
+  ];
+
+  return '<div class="osg-root">'
+    + '<p class="osg-intro"><strong>Онлайн сесия</strong> е среща в реално време чрез платформа за видеоконференции или виртуална класна стая. Тя позволява участниците да разговарят, да използват чат, да показват материали и да работят съвместно, без да се намират на едно място.</p>'
+    + '<div class="osg-meeting">'
+    + '<div class="osg-meeting-top">'
+    + '<div class="osg-meeting-title"><i class="fas fa-video"></i> Урок 1.2 - Виртуална класна стая</div>'
+    + '<div class="osg-meeting-meta">'
+    + '<span class="osg-rec-pill" data-osg-rec-banner hidden><span class="osg-rec-dot"></span> REC - Записът е активен (всички са уведомени)</span>'
+    + '<span class="osg-part-count"><i class="fas fa-users"></i> 4 участници</span>'
+    + '</div>'
+    + '</div>'
+    + '<div class="osg-stage">'
+    + '<div class="osg-stage-main">'
+    + '<div class="osg-share-preview is-safe" data-osg-share-preview>'
+    + '<div class="osg-share-badge"><i class="fas fa-shield-alt"></i> Безопасно споделяне - само прозорецът с урока</div>'
+    + '<div class="osg-share-window">'
+    + '<div class="osg-win-bar"><span></span><span></span><span></span><small>Презентация - Облачни технологии.pptx</small></div>'
+    + '<div class="osg-win-body">'
+    + '<i class="fas fa-chalkboard-teacher"></i>'
+    + '<strong>Споделен учебен материал</strong>'
+    + '<span>Показвате само необходимия прозорец без лични файлове и известия.</span>'
+    + '</div>'
+    + '</div>'
+    + '</div>'
+    + '<div class="osg-participants">'
+    + '<div class="osg-tile is-host"><div class="osg-avatar">У</div><span>Учител (Водещ)</span><small class="osg-tile-state"><i class="fas fa-microphone"></i></small></div>'
+    + '<div class="osg-tile"><div class="osg-avatar" style="background:#10b981;">М</div><span>Мария</span><small class="osg-tile-state is-muted"><i class="fas fa-microphone-slash"></i></small></div>'
+    + '<div class="osg-tile"><div class="osg-avatar" style="background:#8b5cf6;">И</div><span>Иван</span><small class="osg-tile-state is-muted"><i class="fas fa-microphone-slash"></i></small></div>'
+    + '<div class="osg-tile is-you" data-osg-you-tile><div class="osg-avatar" style="background:#2563eb;">Т</div><span>Ти</span><small class="osg-tile-state is-muted" data-osg-you-mic><i class="fas fa-microphone-slash"></i></small><span class="osg-hand-badge" data-osg-you-hand hidden><i class="fas fa-hand-paper"></i></span></div>'
+    + '</div>'
+    + '</div>'
+    + '<aside class="osg-chat-drawer" data-osg-chat-drawer hidden>'
+    + '<div class="osg-chat-head"><i class="fas fa-comments"></i> Чат на сесията</div>'
+    + '<div class="osg-chat-msgs">'
+    + '<div class="osg-chat-msg"><b>Мария:</b> Вижда ли се добре слайд 3?</div>'
+    + '<div class="osg-chat-msg"><b>Учител:</b> Да, благодаря! Вдигнете ръка при въпрос.</div>'
+    + '</div>'
+    + '</aside>'
+    + '</div>'
+    + '<div class="osg-controls">'
+    + '<button type="button" class="osg-ctrl-btn is-off" data-osg-btn="mic"><i class="fas fa-microphone-slash"></i><span>Микрофон</span></button>'
+    + '<button type="button" class="osg-ctrl-btn is-on" data-osg-btn="cam"><i class="fas fa-video"></i><span>Камера</span></button>'
+    + '<button type="button" class="osg-ctrl-btn is-on" data-osg-btn="share"><i class="fas fa-desktop"></i><span>Споделяне</span></button>'
+    + '<button type="button" class="osg-ctrl-btn" data-osg-btn="hand"><i class="fas fa-hand-paper"></i><span>Вдигни ръка</span></button>'
+    + '<button type="button" class="osg-ctrl-btn" data-osg-btn="chat"><i class="fas fa-comments"></i><span>Чат</span></button>'
+    + '<button type="button" class="osg-ctrl-btn" data-osg-btn="rec"><i class="fas fa-record-vinyl"></i><span>Запис</span></button>'
+    + '</div>'
+    + '</div>'
+    + '<div class="osg-section-head"><i class="fas fa-sliders-h"></i> Основни възможности</div>'
+    + '<div class="osg-cap-grid">'
+    + capabilities.map(c =>
+      '<button type="button" class="osg-cap-card" data-osg-cap="' + esc(c.btn) + '">'
+      + '<span class="osg-cap-ico" style="background:' + esc(c.color) + '1a;color:' + esc(c.color) + '"><i class="' + esc(c.icon) + '"></i></span>'
+      + '<div class="osg-cap-copy"><strong>' + esc(c.title) + '</strong><span>' + esc(c.desc) + '</span></div>'
+      + '</button>'
+    ).join('')
+    + '</div>'
+    + '<div class="osg-share-compare">'
+    + '<button type="button" class="osg-compare-card is-safe active" data-osg-share-mode="safe">'
+    + '<div class="osg-compare-title"><i class="fas fa-check-circle"></i> Важно - покажете само необходимия прозорец</div>'
+    + '<p>При споделяне на екран е по-безопасно да показвате само нужния прозорец или раздел, а не целия работен плот.</p>'
+    + '</button>'
+    + '<button type="button" class="osg-compare-card is-risky" data-osg-share-mode="risky">'
+    + '<div class="osg-compare-title"><i class="fas fa-exclamation-triangle"></i> Избягвайте целия работен плот</div>'
+    + '<p>Предварително затворете лични съобщения, електронна поща, файлове и известия, които не са за участниците.</p>'
+    + '</button>'
+    + '</div>'
+    + '<div class="osg-section-head"><i class="fas fa-shield-alt"></i> Правила за модериране</div>'
+    + '<div class="osg-phases">'
+    + phases.map(p =>
+      '<div class="osg-phase-card tone-' + esc(p.tone) + '">'
+      + '<div class="osg-phase-head"><span class="osg-phase-num">' + esc(p.step) + '</span><i class="' + esc(p.icon) + '"></i><strong>' + esc(p.title) + '</strong></div>'
+      + '<ul class="osg-phase-list">' + p.rules.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>'
+      + '</div>'
+    ).join('')
+    + '</div>'
+    + '<div class="osg-section-head"><i class="fas fa-film"></i> Аудио- и видеозапис</div>'
+    + '<div class="osg-rec-intro">'
+    + '<p>Записът на онлайн сесия съхранява важни елементи от срещата. Това е полезно за преговор или за отсъстващи участници, но записът съдържа лични данни и трябва да се използва отговорно.</p>'
+    + '<div class="osg-rec-chips">'
+    + recChips.map(ch => '<span class="osg-rec-chip"><i class="' + esc(ch.icon) + '"></i> ' + esc(ch.label) + '</span>').join('')
+    + '</div>'
+    + '</div>'
+    + '<div class="osg-rec-grid">'
+    + recRules.map(rr =>
+      '<div class="osg-rec-card">'
+      + '<span class="osg-rec-num">' + esc(rr.num) + '</span>'
+      + '<div class="osg-rec-body">'
+      + '<div class="osg-rec-title"><i class="' + esc(rr.icon) + '"></i> ' + esc(rr.title) + '</div>'
+      + '<div class="osg-rec-desc">' + esc(rr.desc) + '</div>'
+      + '</div>'
+      + '</div>'
+    ).join('')
+    + '</div>'
+    + '</div>';
+}
+
+function initOnlineSessionGuide(el) {
+  if (!el || el.dataset.osgBound === '1') return;
+  el.dataset.osgBound = '1';
+
+  const recBanner = el.querySelector('[data-osg-rec-banner]');
+  const sharePreview = el.querySelector('[data-osg-share-preview]');
+  const youMic = el.querySelector('[data-osg-you-mic]');
+  const youHand = el.querySelector('[data-osg-you-hand]');
+  const chatDrawer = el.querySelector('[data-osg-chat-drawer]');
+
+  const micBtn = el.querySelector('[data-osg-btn="mic"]');
+  const camBtn = el.querySelector('[data-osg-btn="cam"]');
+  const shareBtn = el.querySelector('[data-osg-btn="share"]');
+  const handBtn = el.querySelector('[data-osg-btn="hand"]');
+  const chatBtn = el.querySelector('[data-osg-btn="chat"]');
+  const recBtn = el.querySelector('[data-osg-btn="rec"]');
+
+  let micOn = false;
+  let camOn = true;
+  let shareMode = 'safe';
+  let handOn = false;
+  let chatOn = false;
+  let recOn = false;
+
+  function renderSharePreview() {
+    if (!sharePreview) return;
+    const isSafe = shareMode === 'safe';
+    sharePreview.classList.toggle('is-safe', isSafe);
+    sharePreview.classList.toggle('is-risky', !isSafe);
+    sharePreview.innerHTML = isSafe
+      ? '<div class="osg-share-badge"><i class="fas fa-shield-alt"></i> Безопасно споделяне - само прозорецът с урока</div>'
+        + '<div class="osg-share-window">'
+        + '<div class="osg-win-bar"><span></span><span></span><span></span><small>Презентация - Облачни технологии.pptx</small></div>'
+        + '<div class="osg-win-body"><i class="fas fa-chalkboard-teacher"></i><strong>Споделен учебен материал</strong><span>Показвате само необходимия прозорец без лични файлове и известия.</span></div>'
+        + '</div>'
+      : '<div class="osg-share-badge is-warn"><i class="fas fa-exclamation-triangle"></i> Риск - споделен е целият работен плот</div>'
+        + '<div class="osg-share-window is-risky-win">'
+        + '<div class="osg-win-bar"><span></span><span></span><span></span><small>Работен плот - всички отворени прозорци</small></div>'
+        + '<div class="osg-win-body"><i class="fas fa-envelope-open-text"></i><strong>Виждат се личен чат, поща и известия</strong><span>Превключете към споделяне само на един прозорец за по-голяма сигурност.</span></div>'
+        + '</div>';
+    el.querySelectorAll('[data-osg-share-mode]').forEach(card => {
+      card.classList.toggle('active', card.dataset.osgShareMode === shareMode);
+    });
+  }
+
+  micBtn?.addEventListener('click', () => {
+    micOn = !micOn;
+    micBtn.classList.toggle('is-on', micOn);
+    micBtn.classList.toggle('is-off', !micOn);
+    micBtn.innerHTML = micOn
+      ? '<i class="fas fa-microphone"></i><span>Микрофон</span>'
+      : '<i class="fas fa-microphone-slash"></i><span>Микрофон</span>';
+    if (youMic) {
+      youMic.classList.toggle('is-muted', !micOn);
+      youMic.innerHTML = micOn ? '<i class="fas fa-microphone"></i>' : '<i class="fas fa-microphone-slash"></i>';
+    }
+  });
+
+  camBtn?.addEventListener('click', () => {
+    camOn = !camOn;
+    camBtn.classList.toggle('is-on', camOn);
+    camBtn.classList.toggle('is-off', !camOn);
+    camBtn.innerHTML = camOn
+      ? '<i class="fas fa-video"></i><span>Камера</span>'
+      : '<i class="fas fa-video-slash"></i><span>Камера</span>';
+  });
+
+  shareBtn?.addEventListener('click', () => {
+    shareMode = shareMode === 'safe' ? 'risky' : 'safe';
+    renderSharePreview();
+  });
+
+  handBtn?.addEventListener('click', () => {
+    handOn = !handOn;
+    handBtn.classList.toggle('is-on', handOn);
+    if (youHand) youHand.hidden = !handOn;
+  });
+
+  chatBtn?.addEventListener('click', () => {
+    chatOn = !chatOn;
+    chatBtn.classList.toggle('is-on', chatOn);
+    if (chatDrawer) chatDrawer.hidden = !chatOn;
+  });
+
+  recBtn?.addEventListener('click', () => {
+    recOn = !recOn;
+    recBtn.classList.toggle('is-danger', recOn);
+    if (recBanner) recBanner.hidden = !recOn;
+  });
+
+  el.querySelectorAll('[data-osg-share-mode]').forEach(card => {
+    card.addEventListener('click', () => {
+      shareMode = card.dataset.osgShareMode === 'risky' ? 'risky' : 'safe';
+      renderSharePreview();
+    });
+  });
+
+  el.querySelectorAll('[data-osg-cap]').forEach(card => {
+    card.addEventListener('click', () => {
+      const target = card.dataset.osgCap;
+      const btn = el.querySelector('[data-osg-btn="' + target + '"]');
+      btn?.click();
+    });
+  });
+}
+
+export function initRichBlock(b, root = document) {
+  if (!b || !b.id) return;
+  const spec = b.mediaSpec || {};
+  if (b.type === 'ui-mockup' && (spec.component === 'RealtimeDocumentEditor' || spec.component === 'RealtimeDocumentEditorUI')) {
+    const scope = (root && root.querySelector('#' + b.id)) || document.getElementById(b.id);
+    const editor = scope ? scope.querySelector('.rt-live-editor') : null;
+    if (editor) initRealtimeDocEditor(editor);
+  } else if (b.type === 'ui-mockup' && spec.component === 'OnlineSessionGuide') {
+    const scope = (root && root.querySelector('#' + b.id)) || document.getElementById(b.id);
+    const guide = scope ? scope.querySelector('.osg-root') : null;
+    if (guide) initOnlineSessionGuide(guide);
+  }
 }

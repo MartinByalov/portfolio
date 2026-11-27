@@ -100,6 +100,39 @@
   margin-bottom: 0;
 }
 
+.python-gtts-article .pg-code-body-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.python-gtts-article .pg-code-body-wrap .code-body {
+  flex: 1;
+  margin-bottom: 0;
+  padding-right: 48px;
+}
+
+.python-gtts-article .code-copy-btn.code-copy-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.python-gtts-article .code-copy-btn.code-copy-icon.is-copied {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.14);
+}
+
 /* INTERACTIVE TASKS */
 .python-gtts-article .pg-task {
   background: var(--pg-white);
@@ -130,6 +163,14 @@
 .python-gtts-article .pg-task-body { display: block; padding: 20px; }
 .python-gtts-article .pg-task-lead { font-size: 13.5px; color: var(--pg-muted); margin: 0 0 14px; }
 
+.python-gtts-article .sh-badge {
+  background: var(--tut-green);
+}
+
+.python-gtts-article .tut-summary .sh-badge {
+  background: var(--tut-blue);
+}
+
 /* STEPS & CALLOUTS */
 .python-gtts-article .pg-steps {
   list-style: none;
@@ -142,30 +183,14 @@
 
 .python-gtts-article .pg-steps li {
   position: relative;
-  padding: 7px 12px 7px 26px;
+  padding: 8px 14px;
   background: var(--pg-light);
-  border-left: 3px solid var(--pg-blue);
+  border-left: 3px solid var(--tut-green, var(--pg-green));
   border-radius: 0 8px 8px 0;
   font-size: 13px;
   color: var(--pg-text);
   line-height: 1.5;
 }
-
-.python-gtts-article .pg-steps li::before {
-  content: '•';
-  position: absolute;
-  left: 10px;
-  top: 7px;
-  color: var(--pg-blue);
-  font-weight: 900;
-}
-
-.python-gtts-article .pg-steps li.green { border-left-color: var(--pg-green); }
-.python-gtts-article .pg-steps li.green::before { color: var(--pg-green); }
-.python-gtts-article .pg-steps li.purple { border-left-color: var(--pg-purple); }
-.python-gtts-article .pg-steps li.purple::before { color: var(--pg-purple); }
-.python-gtts-article .pg-steps li.orange { border-left-color: var(--pg-orange); }
-.python-gtts-article .pg-steps li.orange::before { color: var(--pg-orange); }
 
 .python-gtts-article .pg-callout {
   border-radius: 10px;
@@ -193,6 +218,10 @@
   border-radius: 10px;
   padding: 14px 16px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .python-gtts-article .pg-concept-head {
@@ -207,6 +236,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
+  background: var(--tut-green, var(--pg-green));
   color: #ffffff;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
@@ -268,36 +298,12 @@
 .python-gtts-article textarea.pg-editor[hidden],
 .python-gtts-article .pg-code-fill[hidden] { display: none; }
 
-.python-gtts-article .pg-ed-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.python-gtts-article .pg-ed-mode-btn {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  border-radius: 6px;
-  padding: 3px 9px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-
-.python-gtts-article .pg-ed-mode-btn:hover {
-  background: rgba(96, 165, 250, 0.18);
-  color: #ffffff;
-  border-color: #60a5fa;
-}
-
 .python-gtts-article .pg-code-fill {
   background: var(--pg-code-bg);
   color: var(--pg-code-text);
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.75;
   padding: 16px 18px;
   overflow-x: auto;
   white-space: pre;
@@ -306,7 +312,7 @@
 
 .python-gtts-article .pg-code-line {
   display: block;
-  min-height: 1.9em;
+  min-height: 1.75em;
 }
 
 .python-gtts-article .pg-ln {
@@ -318,38 +324,44 @@
   text-align: right;
 }
 
-.python-gtts-article input.pg-blank {
+.python-gtts-article .pg-code-fill input.pg-blank {
   display: inline-block;
-  width: 6ch;
+  width: 5ch;
   min-width: 4ch;
   max-width: 100%;
-  vertical-align: baseline;
-  padding: 1px 7px;
+  height: 22px;
+  vertical-align: middle;
+  padding: 0 5px;
   margin: 0 2px;
-  border-radius: 5px;
-  border: 1.5px dashed #60a5fa;
+  border-radius: 4px;
+  border: 1px dashed #60a5fa;
   background: rgba(96, 165, 250, 0.14);
   color: #f8fafc;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 20px;
+  text-align: center;
   outline: none;
-  box-sizing: content-box;
+  box-sizing: border-box;
   transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
-.python-gtts-article input.pg-blank::placeholder {
+.python-gtts-article .pg-code-fill input.pg-blank:not(:placeholder-shown) {
+  text-align: left;
+}
+
+.python-gtts-article .pg-code-fill input.pg-blank::placeholder {
   color: rgba(148, 163, 184, 0.65);
 }
 
-.python-gtts-article input.pg-blank:focus {
+.python-gtts-article .pg-code-fill input.pg-blank:focus {
   border-style: solid;
   border-color: #93c5fd;
   background: rgba(96, 165, 250, 0.24);
   box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
 }
 
-.python-gtts-article input.pg-blank.filled {
+.python-gtts-article .pg-code-fill input.pg-blank.filled {
   border-style: solid;
   border-color: #34d399;
   background: rgba(52, 211, 153, 0.14);
@@ -358,25 +370,33 @@
 
 /* HINT */
 .python-gtts-article .pg-hint-toggle {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--pg-muted);
-  background: none;
-  border: 1px solid var(--pg-border);
-  border-radius: 6px;
-  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pg-text);
+  background: var(--pg-blue-bg);
+  border: 1px solid var(--pg-blue-bd);
+  border-radius: 10px;
+  padding: 8px 14px;
   cursor: pointer;
-  margin-bottom: 10px;
-  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: 12px;
+  transition: background 0.15s, border-color 0.15s;
 }
 
-.python-gtts-article .pg-hint-toggle:hover { color: var(--pg-blue); border-color: var(--pg-blue-bd); }
+.python-gtts-article .pg-hint-toggle:hover {
+  background: #e0eaff;
+  border-color: #93b4fc;
+  color: var(--pg-text);
+}
 
 .python-gtts-article .pg-hint-box {
   display: none;
-  background: var(--pg-light);
-  border: 1px solid var(--pg-border);
-  border-radius: 8px;
+  background: var(--pg-blue-bg);
+  border: 1px solid var(--pg-blue-bd);
+  border-radius: 10px;
   padding: 12px 14px;
   margin-bottom: 12px;
   font-family: 'JetBrains Mono', monospace;
@@ -427,8 +447,10 @@
 .python-gtts-article .pg-btn-dl:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 .python-gtts-article .pg-btn-clear { background: var(--pg-light); color: var(--pg-muted); border: 1px solid var(--pg-border); }
 .python-gtts-article .pg-btn-clear:hover { color: var(--pg-text); border-color: var(--pg-border2); }
-.python-gtts-article .pg-btn-deep { margin-left: auto; background: linear-gradient(135deg, #7c3aed, #2563eb); color: #ffffff; }
+.python-gtts-article .pg-btn-deep { margin-left: 0; background: var(--tut-green, var(--pg-green)); color: #ffffff; }
+.python-gtts-article .pg-btn-deep:hover { background: #047857; transform: translateY(-1px); }
 .python-gtts-article .pg-btn-deep.is-running { background: #dc2626; }
+.python-gtts-article .pg-btn-deep.is-running:hover { background: #b91c1c; }
 
 /* WAVE OVERLAY ON SPEAKER ICON (NO BUTTON RESIZE) */
 .python-gtts-article .pg-speak-icon-slot {
@@ -515,6 +537,39 @@
 .python-gtts-article .pg-outbox.err { color: #fca5a5; }
 .python-gtts-article .pg-outbox.empty { color: #94a3b8; font-style: italic; }
 
+.python-gtts-article .pg-out-wrap {
+  position: relative;
+}
+
+.python-gtts-article .pg-out-wrap .pg-outbox {
+  padding-right: 112px;
+}
+
+.python-gtts-article .pg-out-clear {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.python-gtts-article .pg-out-clear:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(203, 213, 225, 0.5);
+}
+
 /* LIVE TTS DEMO */
 .python-gtts-article .pg-tts-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
 .python-gtts-article .pg-tts-field { flex: 1; min-width: 180px; }
@@ -526,7 +581,7 @@
 }
 .python-gtts-article label.pg-lbl { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--pg-muted); letter-spacing: 0.5px; margin-bottom: 5px; }
 
-.python-gtts-article input[type="text"],
+.python-gtts-article input[type="text"]:not(.pg-blank),
 .python-gtts-article select {
   width: 100%;
   box-sizing: border-box;
@@ -541,7 +596,7 @@
   transition: border-color 0.2s;
 }
 
-.python-gtts-article input[type="text"]:focus,
+.python-gtts-article input[type="text"]:not(.pg-blank):focus,
 .python-gtts-article select:focus { border-color: var(--pg-blue); }
 
 .python-gtts-article select {
@@ -568,40 +623,31 @@
 .python-gtts-article .pg-divider { height: 1px; background: var(--pg-border); margin: 24px 0; }
 
 /* FLAPPY BIRD + DL PANELS */
-.python-gtts-article .pg-game-layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; margin-bottom: 22px; }
-.python-gtts-article .pg-game-card { background: var(--pg-white); border: 1px solid var(--pg-border); border-radius: var(--pg-radius); overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07); }
-.python-gtts-article .pg-game-topbar { background: var(--pg-green); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
-.python-gtts-article .pg-game-controls { padding: 12px 14px; display: flex; gap: 8px; border-top: 1px solid var(--pg-border); background: var(--pg-light); align-items: center; flex-wrap: wrap; }
-.python-gtts-article .pg-concepts-col { display: flex; flex-direction: column; gap: 12px; }
+.python-gtts-article .pg-game-layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: stretch; margin-bottom: 22px; }
+.python-gtts-article .pg-game-card { background: var(--pg-white); border: 1px solid var(--pg-border); border-radius: var(--pg-radius); overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07); display: flex; flex-direction: column; }
+.python-gtts-article .pg-game-topbar { background: var(--tut-green, var(--pg-green)); padding: 10px 16px; display: flex; align-items: center; justify-content: flex-start; }
+.python-gtts-article #pg-gameCanvas { flex: 1; width: 100%; display: block; }
+.python-gtts-article .pg-game-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--pg-border); background: var(--pg-light); margin-top: auto; }
+.python-gtts-article .pg-game-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.python-gtts-article .pg-game-actions .pg-btn { min-height: 36px; padding: 6px 12px; font-size: 11.5px; white-space: nowrap; }
+.python-gtts-article .pg-game-actions .pg-btn-deep { width: 100%; }
+.python-gtts-article .pg-game-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.python-gtts-article .pg-mini-stat { background: var(--pg-white); border: 1px solid var(--pg-border); border-radius: 7px; padding: 6px 4px; text-align: center; }
+.python-gtts-article .pg-mini-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--pg-text); line-height: 1.2; }
+.python-gtts-article .pg-mini-val.is-best { color: var(--tut-green, var(--pg-green)); }
+.python-gtts-article .pg-mini-lbl { font-size: 9.5px; color: var(--pg-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.python-gtts-article .pg-bird-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.python-gtts-article .pg-concepts-col { display: flex; flex-direction: column; gap: 12px; height: 100%; }
 
-.python-gtts-article .pg-dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-.python-gtts-article .pg-panel-box { background: var(--pg-white); border: 1px solid var(--pg-border); border-radius: var(--pg-radius); padding: 16px; }
-.python-gtts-article .pg-panel-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--pg-muted); font-weight: 700; margin-bottom: 10px; letter-spacing: 0.5px; }
-.python-gtts-article .pg-dl-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.python-gtts-article .pg-stat-box { border-radius: 9px; padding: 12px; text-align: center; }
-.python-gtts-article .pg-stat-val { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; }
-.python-gtts-article .pg-stat-lbl { font-size: 11px; color: var(--pg-muted); margin-top: 2px; }
-
-.python-gtts-article .pg-download-banner {
-  margin-top: 20px;
-  background: linear-gradient(135deg, var(--pg-green-bg), var(--pg-blue-bg));
-  border: 1px solid var(--pg-green-bd);
-  border-radius: var(--pg-radius);
-  padding: 20px 22px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
+.python-gtts-article .pg-dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.python-gtts-article .pg-panel-box { background: var(--pg-white); border: 1px solid var(--pg-border); border-radius: var(--pg-radius); padding: 14px 16px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04); }
+.python-gtts-article .pg-panel-label { font-family: 'Poppins', sans-serif; font-size: 12px; color: var(--pg-muted); font-weight: 700; margin-bottom: 10px; letter-spacing: 0.4px; }
 
 @media (max-width: 820px) {
   .python-gtts-article .pg-recall-grid,
   .python-gtts-article .pg-game-layout,
   .python-gtts-article .pg-dl-grid {
     grid-template-columns: 1fr;
-  }
-  .python-gtts-article .pg-dl-stats {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

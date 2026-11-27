@@ -81,23 +81,24 @@ function ensureStyles() {
       font-weight: 600;
     }
     .nft-close-btn {
-      background: transparent;
+      background: var(--accent-orange, #f17a3e);
       border: none;
-      color: #94a3b8;
-      font-size: 26px;
+      color: #ffffff;
+      font-size: 20px;
       line-height: 1;
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
     .nft-close-btn:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.1);
+      background: #d96429;
+      transform: scale(1.08);
     }
     .nft-body {
       padding: 20px;

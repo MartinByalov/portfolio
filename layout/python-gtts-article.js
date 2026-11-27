@@ -1,5 +1,17 @@
 // Blog article: Модули и изкуствен интелект - Текст в говор с gTTS + Flappy Bird Deep Learning
-import { snippet, section, summary, block, callout } from './game-article-parts.js';
+import { escapeHtml, section, block, callout } from './game-article-parts.js';
+
+const GAME_BIRD_SVG = `<svg class="pg-bird-ico" viewBox="0 0 42 36" width="22" height="19" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FFD700"/><ellipse cx="14" cy="23" rx="9" ry="4.5" transform="rotate(-16 14 23)" fill="rgba(0,0,0,0.16)"/><circle cx="24" cy="14" r="4.8" fill="#ffffff"/><circle cx="25.5" cy="14" r="2.3" fill="#111111"/><polygon points="31,16 39,18 31,21" fill="#FF6B00"/></svg>`;
+
+function codeSnippet(id, title, code) {
+  return `<div class="code-wrap">
+            <div class="code-bar"><div class="code-bar-left"><div class="code-dots"><div class="code-dot d-r"></div><div class="code-dot d-y"></div><div class="code-dot d-g"></div></div></div><span class="code-fname">${escapeHtml(title)}</span></div>
+            <div class="pg-code-body-wrap">
+              <pre class="code-body" id="${id}">${escapeHtml(code)}</pre>
+              <button type="button" class="code-copy-btn code-copy-icon" data-target="${id}" title="Копирай кода" aria-label="Копирай кода"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+            </div>
+          </div>`;
+}
 
 let pgAbortController = null;
 let pgTimerIds = [];
@@ -91,7 +103,6 @@ export function renderPythonGttsArticle() {
               <a href="#pg-demo" class="tut-header-pill">3. Говорител</a>
               <a href="#pg-tasks" class="tut-header-pill">4. Упражнения</a>
               <a href="#pg-flappy" class="tut-header-pill">5. Flappy Bird</a>
-              <a href="#pg-dl" class="tut-header-pill">6. Deep Learning</a>
               <a href="https://martinbyalov.github.io/python/pycharm.html" target="_blank" rel="noopener" class="tut-header-pill">⚙ PyCharm</a>
             </div>
           </div>
@@ -123,11 +134,11 @@ export function renderPythonGttsArticle() {
           block('Функции с print и return', `<div class="pg-recall-grid">
               <div>
                 <p><strong>Функция с <code>print</code></strong> - отпечатва по-голямото от две числа:</p>
-                ${snippet('pg-recall-print', 'bigger_print.py', "def bigger(a, b):\n    if a > b:\n        print(a, 'е по-голямо')\n    else:\n        print(b, 'е по-голямо')")}
+                ${codeSnippet('pg-recall-print', 'bigger_print.py', "def bigger(a, b):\n    if a > b:\n        print(a, 'е по-голямо')\n    else:\n        print(b, 'е по-голямо')")}
               </div>
               <div>
                 <p><strong>Функция с <code>return</code></strong> - връща стойността без да я печата:</p>
-                ${snippet('pg-recall-return', 'bigger_return.py', "def bigger2(a, b):\n    if a > b:\n        return a\n    return b\n\nprint(bigger2(32, 45))\nx = bigger2(12, -25)\nprint(x)")}
+                ${codeSnippet('pg-recall-return', 'bigger_return.py', "def bigger2(a, b):\n    if a > b:\n        return a\n    return b\n\nprint(bigger2(32, 45))\nx = bigger2(12, -25)\nprint(x)")}
               </div>
             </div>`)
         ].join('\n'))}
@@ -186,7 +197,7 @@ export function renderPythonGttsArticle() {
               <li>На ред 1 импортираме библиотеката - напишете <code>gtts</code></li>
               <li>На ред 2 извикваме функцията - напишете текста <code>'Hello from Bulgaria'</code></li>
               <li>На ред 3 запазваме файла - напишете <code>'hello.mp3'</code></li>
-              <li class="green">Натиснете ▶ Изпълни, после 🔊 Изговори и ⬇ .mp3</li>
+              <li class="green">Натиснете ▶ Изпълни, после 🔊 Изговори</li>
             </ul>
             <button type="button" class="pg-hint-toggle" data-toggle-hint="pg-h1">💡 Покажи подсказка</button>
             <div class="pg-hint-box" id="pg-h1">import gtts
@@ -201,19 +212,19 @@ output.save(___)</textarea>
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c1:pg-o1">▶ Изпълни</button>
               <button type="button" class="pg-btn pg-btn-speak" id="pg-btn1" data-speak="pg-c1:pg-btn1:pg-w1"><span class="pg-speak-icon-slot" aria-hidden="true"><span class="pg-speaker-icon">🔊</span><span class="pg-wave" id="pg-w1"><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span></span></span><span>Изговори</span></button>
-              <button type="button" class="pg-btn pg-btn-dl" id="pg-dl1" data-dl="pg-c1:pg-dl1" disabled>⬇ .mp3</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c1:pg-o1:pg-dl1">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o1">Натиснете ▶ Изпълни...</div>
-            <div class="pg-callout pg-c-green" style="margin-top:12px;"><strong>Очакван резултат:</strong> Съобщение за записан файл. При 🔊 Изговори чувате „Hello from Bulgaria". При ⬇ .mp3 изтегляте аудиофайла.</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o1">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c1:pg-o1">✕ Изчисти</button>
+            </div>
           </div>
         </div>
 
         <!-- ЗАДАЧА 2 -->
         <div class="pg-task" id="pg-task2">
           <div class="pg-task-header">
-            <span class="pg-task-title">Функцията bigger() - припомняне</span>
+            <span class="pg-task-title">Функцията bigger()</span>
           </div>
           <div class="pg-task-body">
             <p class="pg-task-lead">Кодът е почти готов. Допишете <strong>условието</strong> и <strong>return реда</strong> в bigger2().</p>
@@ -249,10 +260,12 @@ print(x)</textarea>
             </div>
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c2:pg-o2">▶ Изпълни</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c2:pg-o2:">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o2">Натиснете ▶ Изпълни...</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o2">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c2:pg-o2">✕ Изчисти</button>
+            </div>
           </div>
         </div>
 
@@ -262,12 +275,12 @@ print(x)</textarea>
             <span class="pg-task-title">Различни езици и параметри</span>
           </div>
           <div class="pg-task-body">
-            <p class="pg-task-lead">Допишете <strong>езиковите кодове</strong> и <strong>стойностите на slow</strong>. После изговорете и изтеглете.</p>
+            <p class="pg-task-lead">Допишете <strong>езиковите кодове</strong> и <strong>стойностите на slow</strong>. После изпълнете и изговорете.</p>
             <ul class="pg-steps">
               <li>Ред 4 - допишете езиковия код за <strong>английски</strong>: <code>lang='___'</code></li>
               <li>Ред 9 - допишете езиковия код за <strong>български</strong>: <code>lang='___'</code></li>
               <li class="purple">Ред 14 - допишете <code>slow=___</code> за забавен говор (True или False?)</li>
-              <li class="purple">Натиснете 🔊 Изговори - разкоментирайте различни редове и сравнете</li>
+              <li class="purple">Натиснете 🔊 Изговори - променете езика и стойността на <code>slow</code> и сравнете звученето</li>
             </ul>
             <button type="button" class="pg-hint-toggle" data-toggle-hint="pg-h3">💡 Покажи подсказка</button>
             <div class="pg-hint-box" id="pg-h3">lang='en'   # английски
@@ -299,11 +312,12 @@ print('Записан: slow.mp3')</textarea>
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c3:pg-o3">▶ Изпълни</button>
               <button type="button" class="pg-btn pg-btn-speak" id="pg-btn3" data-speak="pg-c3:pg-btn3:pg-w3"><span class="pg-speak-icon-slot" aria-hidden="true"><span class="pg-speaker-icon">🔊</span><span class="pg-wave" id="pg-w3"><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span></span></span><span>Изговори</span></button>
-              <button type="button" class="pg-btn pg-btn-dl" id="pg-dl3" data-dl="pg-c3:pg-dl3" disabled>⬇ .mp3</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c3:pg-o3:pg-dl3">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o3">Натиснете ▶ Изпълни...</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o3">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c3:pg-o3">✕ Изчисти</button>
+            </div>
           </div>
         </div>
 
@@ -355,11 +369,12 @@ print('Изговорено:', text)</textarea>
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c4:pg-o4">▶ Изпълни</button>
               <button type="button" class="pg-btn pg-btn-speak" id="pg-btn4" data-speak="pg-c4:pg-btn4:pg-w4"><span class="pg-speak-icon-slot" aria-hidden="true"><span class="pg-speaker-icon">🔊</span><span class="pg-wave" id="pg-w4"><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span></span></span><span>Изговори</span></button>
-              <button type="button" class="pg-btn pg-btn-dl" id="pg-dl4" data-dl="pg-c4:pg-dl4" disabled>⬇ .mp3</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c4:pg-o4:pg-dl4">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o4">Натиснете ▶ Изпълни...</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o4">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c4:pg-o4">✕ Изчисти</button>
+            </div>
             <div class="pg-callout pg-c-blue" style="margin-top:12px;"><strong>💡 BytesIO</strong> е виртуален файл в паметта · <strong>write_to_fp()</strong> записва аудиото в него · <strong>get_busy()</strong> изчаква говорът да свърши</div>
           </div>
         </div>
@@ -407,11 +422,12 @@ say("___", '___')</textarea>
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c5:pg-o5">▶ Изпълни</button>
               <button type="button" class="pg-btn pg-btn-speak" id="pg-btn5" data-speak="pg-c5:pg-btn5:pg-w5"><span class="pg-speak-icon-slot" aria-hidden="true"><span class="pg-speaker-icon">🔊</span><span class="pg-wave" id="pg-w5"><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span></span></span><span>Изговори</span></button>
-              <button type="button" class="pg-btn pg-btn-dl" id="pg-dl5" data-dl="pg-c5:pg-dl5" disabled>⬇ .mp3</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c5:pg-o5:pg-dl5">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o5">Натиснете ▶ Изпълни...</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o5">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c5:pg-o5">✕ Изчисти</button>
+            </div>
           </div>
         </div>
 
@@ -423,7 +439,7 @@ say("___", '___')</textarea>
           <div class="pg-task-body">
             <p class="pg-task-lead">Заменете всички <code>print()</code> с <code>say()</code>. Допишете липсващите извиквания.</p>
 
-            <p style="font-size:13px;font-weight:800;color:var(--pg-blue);margin:0 0 10px;">Пример А - Говорящ поздрав</p>
+            <p style="font-size:13px;font-weight:800;color:var(--pg-text);margin:0 0 10px;">Пример А - Говорящ поздрав</p>
             <ul class="pg-steps">
               <li>Ред 17 - заменете: вместо <code>print("Здравей, " + ime)</code> извикайте <code>say(...)</code> с поздрава</li>
             </ul>
@@ -452,15 +468,16 @@ ___(___)</textarea>
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c6a:pg-o6a">▶ Изпълни</button>
               <button type="button" class="pg-btn pg-btn-speak" id="pg-btn6a" data-speak="pg-c6a:pg-btn6a:pg-w6a"><span class="pg-speak-icon-slot" aria-hidden="true"><span class="pg-speaker-icon">🔊</span><span class="pg-wave" id="pg-w6a"><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span></span></span><span>Изговори</span></button>
-              <button type="button" class="pg-btn pg-btn-dl" id="pg-dl6a" data-dl="pg-c6a:pg-dl6a" disabled>⬇ .mp3</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c6a:pg-o6a:pg-dl6a">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o6a">Натиснете ▶ Изпълни...</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o6a">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c6a:pg-o6a">✕ Изчисти</button>
+            </div>
 
             <div class="pg-divider"></div>
 
-            <p style="font-size:13px;font-weight:800;color:var(--pg-purple);margin:0 0 10px;">Пример Б - Говорящ математически тест</p>
+            <p style="font-size:13px;font-weight:800;color:var(--pg-text);margin:0 0 10px;">Пример Б - Говорящ математически тест</p>
             <ul class="pg-steps">
               <li>Ред 19 - допишете: <code>say(f"Колко е {a} плюс {b}?")</code></li>
               <li class="purple">Редове 24-26 - заменете print() с say() за всеки отговор</li>
@@ -501,11 +518,12 @@ else:
             <div class="pg-btn-row">
               <button type="button" class="pg-btn pg-btn-run" data-run="pg-c6b:pg-o6b">▶ Изпълни</button>
               <button type="button" class="pg-btn pg-btn-speak" id="pg-btn6b" data-speak="pg-c6b:pg-btn6b:pg-w6b"><span class="pg-speak-icon-slot" aria-hidden="true"><span class="pg-speaker-icon">🔊</span><span class="pg-wave" id="pg-w6b"><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span><span class="pg-wb"></span></span></span><span>Изговори</span></button>
-              <button type="button" class="pg-btn pg-btn-dl" id="pg-dl6b" data-dl="pg-c6b:pg-dl6b" disabled>⬇ .mp3</button>
-              <button type="button" class="pg-btn pg-btn-clear" data-clear="pg-c6b:pg-o6b:pg-dl6b">✕ Изчисти</button>
             </div>
             <div class="pg-out-label">ИЗХОД</div>
-            <div class="pg-outbox empty" id="pg-o6b">Натиснете ▶ Изпълни...</div>
+            <div class="pg-out-wrap">
+              <div class="pg-outbox empty" id="pg-o6b">...</div>
+              <button type="button" class="pg-out-clear" data-clear="pg-c6b:pg-o6b">✕ Изчисти</button>
+            </div>
           </div>
         </div>
 
@@ -513,55 +531,84 @@ else:
 
         <!-- ══ ЗАДАЧА 7: FLAPPY BIRD ══ -->
         <section class="tut-section gp-section" id="pg-flappy">
-          <div class="sh"><span class="sh-badge bg-orange">Стъпка 5</span><h2>🐦 Flappy Bird - Програмиране на игра</h2><div class="line"></div></div>
+          <div class="sh"><span class="sh-badge bg-orange">Стъпка 5</span><h2 style="display:flex;align-items:center;gap:8px;">${GAME_BIRD_SVG} Flappy Bird</h2><div class="line"></div></div>
 
-          ${callout(2, '<strong>📖 Как работи?</strong> Кодът на играта е почти готов. Вашата задача е да разберете как работи и да попълните липсващите части. Всяка промяна се вижда <strong>веднага в играта</strong>!')}
+          ${callout(2, '<strong>Как работи?</strong> Кодът на играта е почти готов. Вашата задача е да разберете как работи и да попълните липсващите части. Всяка промяна се вижда <strong>веднага в играта</strong>!')}
 
         <!-- GAME + CONCEPTS -->
         <div class="pg-game-layout">
           <div class="pg-game-card">
             <div class="pg-game-topbar">
-              <span style="color:#fff;font-weight:800;font-size:13px;">🐦 Flappy Bird</span>
-              <small style="color:rgba(255,255,255,.8);font-size:11px;font-family:'JetBrains Mono',monospace;">SPACE / ТАП за скок</small>
+              <span style="color:#fff;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:7px;">${GAME_BIRD_SVG} Flappy Bird</span>
             </div>
             <canvas id="pg-gameCanvas" width="340" height="480" tabindex="0" style="display:block;width:100%;cursor:pointer;background:#87CEEB;outline:none;"></canvas>
             <div class="pg-game-controls">
-              <button type="button" class="pg-btn pg-btn-clear" id="pg-resetBtn">↺ Рестарт</button>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--pg-muted);">Резултат: <strong id="pg-scoreDisplay">0</strong></span>
-              <span id="pg-dlGenDisplay" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pg-purple);display:none;">Gen <strong id="pg-dlGen">0</strong> · Alive: <strong id="pg-dlAlive">0</strong></span>
-              <button type="button" class="pg-btn pg-btn-deep" id="pg-dlBtn">🧠 Deep Learning</button>
-              <button type="button" class="pg-btn pg-btn-clear" id="pg-resetAIBtn" title="Изтрива запазената мрежа и започва отначало">🗑 Reset AI</button>
+              <div class="pg-game-metrics" id="pg-dlStats">
+                <div class="pg-mini-stat">
+                  <div class="pg-mini-val" id="pg-statGen">0</div>
+                  <div class="pg-mini-lbl">Поколения</div>
+                </div>
+                <div class="pg-mini-stat">
+                  <div class="pg-mini-val is-best" id="pg-statBest">0</div>
+                  <div class="pg-mini-lbl">Най-добър</div>
+                </div>
+                <div class="pg-mini-stat">
+                  <div class="pg-mini-val" id="pg-statAvg">0</div>
+                  <div class="pg-mini-lbl">Среден</div>
+                </div>
+                <div class="pg-mini-stat">
+                  <div class="pg-mini-val" id="pg-statPop">20</div>
+                  <div class="pg-mini-lbl">Популация</div>
+                </div>
+              </div>
+              <div class="pg-game-actions">
+                <button type="button" class="pg-btn pg-btn-deep" id="pg-dlBtn">🧠 Deep Learning</button>
+                <button type="button" class="pg-btn pg-btn-clear" id="pg-resetAIBtn" title="Изтрива запазената мрежа и започва отначало">🗑 Reset AI</button>
+              </div>
             </div>
           </div>
 
           <div class="pg-concepts-col">
             <div class="pg-concept-card">
               <div class="pg-concept-head">
-                <div class="pg-concept-num" style="background:var(--pg-blue);">1</div>
+                <div class="pg-concept-num">1</div>
                 <strong style="font-size:13px;">Променливи - позиция на птицата</strong>
               </div>
               <div class="pg-concept-body">Птицата има <strong style="color:var(--pg-text);">birdY</strong> координата. Тя пада от <strong style="color:var(--pg-text);">гравитация</strong> и скача при натискане на Space.</div>
             </div>
             <div class="pg-concept-card">
               <div class="pg-concept-head">
-                <div class="pg-concept-num" style="background:var(--pg-purple);">2</div>
+                <div class="pg-concept-num">2</div>
                 <strong style="font-size:13px;">Условия - проверка за сблъсък</strong>
               </div>
               <div class="pg-concept-body">Използваме <code>if</code> за да проверим дали птицата <strong style="color:var(--pg-text);">докосва тръба</strong> или излиза от екрана.</div>
             </div>
             <div class="pg-concept-card">
               <div class="pg-concept-head">
-                <div class="pg-concept-num" style="background:var(--pg-green);">3</div>
+                <div class="pg-concept-num">3</div>
                 <strong style="font-size:13px;">Цикъл - game loop</strong>
               </div>
               <div class="pg-concept-body">Играта се обновява 60 пъти/сек. Всяко кадърче <strong style="color:var(--pg-text);">изчертава сцената</strong> и <strong style="color:var(--pg-text);">движи обектите</strong>.</div>
             </div>
             <div class="pg-concept-card">
               <div class="pg-concept-head">
-                <div class="pg-concept-num" style="background:var(--pg-orange);">4</div>
+                <div class="pg-concept-num">4</div>
                 <strong style="font-size:13px;">Функции - организация на кода</strong>
               </div>
               <div class="pg-concept-body"><code>drawBird()</code>, <code>checkCollision()</code> - всяка функция прави <strong style="color:var(--pg-text);">едно нещо</strong>. Точно като <code>say()</code> от по-горе!</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pg-dlPanel" style="display:none;margin-bottom:22px;">
+          <div class="pg-dl-grid">
+            <div class="pg-panel-box">
+              <div class="pg-panel-label">НЕВРОННА МРЕЖА - НАЙ-ДОБРАТА ПТИЦА</div>
+              <canvas id="pg-nnCanvas" width="960" height="680" style="width:100%;height:auto;border-radius:10px;display:block;"></canvas>
+            </div>
+            <div class="pg-panel-box">
+              <div class="pg-panel-label">УСПЕВАЕМОСТ ПО ПОКОЛЕНИЯ</div>
+              <canvas id="pg-statsCanvas" width="960" height="680" style="width:100%;height:auto;border-radius:10px;display:block;"></canvas>
             </div>
           </div>
         </div>
@@ -730,65 +777,20 @@ ctx.fill();</textarea>
           </div>
         </div>
 
-        </section>
-
-        <!-- ══ DL PANEL ══ -->
-        <section class="tut-section gp-section" id="pg-dl">
-          <div class="sh"><span class="sh-badge bg-purple">Стъпка 6</span><h2>Deep Learning - Невронна мрежа и NEAT</h2><div class="line"></div></div>
-
-          <div id="pg-dlPanel" style="display:none;margin-bottom:18px;">
-            <div class="pg-dl-grid">
-              <div class="pg-panel-box">
-                <div class="pg-panel-label">НЕВРОННА МРЕЖА - НАЙ-ДОБРАТА ПТИЦА</div>
-                <canvas id="pg-nnCanvas" width="360" height="260" style="width:100%;border-radius:8px;background:#0f172a;display:block;"></canvas>
-              </div>
-              <div class="pg-panel-box">
-                <div class="pg-panel-label">УСПЕВАЕМОСТ ПО ПОКОЛЕНИЯ</div>
-                <canvas id="pg-statsCanvas" width="420" height="280" style="width:100%;border-radius:8px;background:#0f172a;display:block;"></canvas>
-              </div>
-            </div>
-            <div class="pg-panel-box">
-              <div class="pg-panel-label">СТАТИСТИКА</div>
-              <div class="pg-dl-stats" id="pg-dlStats">
-                <div class="pg-stat-box" style="background:var(--pg-purple-bg);border:1px solid var(--pg-purple-bd);">
-                  <div class="pg-stat-val" style="color:var(--pg-purple);" id="pg-statGen">0</div>
-                  <div class="pg-stat-lbl">Поколения</div>
-                </div>
-                <div class="pg-stat-box" style="background:var(--pg-green-bg);border:1px solid var(--pg-green-bd);">
-                  <div class="pg-stat-val" style="color:var(--pg-green);" id="pg-statBest">0</div>
-                  <div class="pg-stat-lbl">Най-добър резултат</div>
-                </div>
-                <div class="pg-stat-box" style="background:var(--pg-blue-bg);border:1px solid var(--pg-blue-bd);">
-                  <div class="pg-stat-val" style="color:var(--pg-blue);" id="pg-statAvg">0</div>
-                  <div class="pg-stat-lbl">Среден резултат</div>
-                </div>
-                <div class="pg-stat-box" style="background:var(--pg-orange-bg);border:1px solid var(--pg-orange-bd);">
-                  <div class="pg-stat-val" style="color:var(--pg-orange);" id="pg-statPop">20</div>
-                  <div class="pg-stat-lbl">Популация</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           ${block('Какво е невронна мрежа и как работи тук?', `<div class="overview">
               <div class="ov-card"><div class="icon">🧬</div><h3>Невронна мрежа</h3><p>Математически модел, вдъхновен от мозъка. Получава данни (входове), обработва ги в скрит слой и дава решение (изход). Тук: <strong>5 входа → 6 скрити неврона → 1 изход</strong>.</p></div>
               <div class="ov-card"><div class="icon">🔄</div><h3>NEAT алгоритъм</h3><p>20 птици летят паралелно с различни мрежи. Слабите умират, <strong>силните се кръстосват и мутират</strong> - като еволюция в природата. Всяко поколение е по-добро.</p></div>
               <div class="ov-card"><div class="icon">📊</div><h3>Как се учи?</h3><p>Оценката (fitness) = <strong>преминати колони × 1000 + кадри жив</strong>. Колоните са главната цел. Птиците, преминали повече колони, предават гените си на следващото поколение.</p></div>
               <div class="ov-card"><div class="icon">⬆️</div><h3>Защо отрицателна скорост?</h3><p>В компютърната графика <strong>Y=0 е горе</strong>, Y нараства надолу. Скок = <code>velocity = -9</code> → птицата се движи нагоре (Y намалява). Гравитацията добавя +0.5 всеки кадър.</p></div>
             </div>
-            ${callout(3, '<strong>Входовете на мрежата:</strong> позиция на птицата (горе/долу) · скорост (пада/се издига) · разстояние до тръбата · разстояние до горния отвор · разстояние до долния отвор. Ако изходът &gt; 0.5 → птицата <strong>скача</strong>. След ~15 поколения птицата лети безкрайно.')}`)}
+            ${callout(4, '<strong>Входовете на мрежата:</strong> позиция на птицата (горе/долу) · скорост (пада/се издига) · разстояние до тръбата · разстояние до горния отвор · разстояние до долния отвор. Ако изходът &gt; 0.5 → птицата <strong>скача</strong>. След ~15 поколения птицата лети безкрайно.')}`)}
 
-          ${block('Изтеглете целия код на Flappy Bird', `<div class="pg-download-banner" style="margin-top:0;">
-              <div style="font-size:40px;">💾</div>
-              <div style="flex:1;min-width:220px;">
-                <div style="font-size:15px;font-weight:800;margin-bottom:4px;">Самостоятелен HTML файл</div>
-                <div style="font-size:13px;color:var(--pg-muted);">HTML файл с пълния код на играта - Canvas, физика, Deep Learning и визуализации</div>
-              </div>
-              <button type="button" class="pg-btn pg-btn-run" id="pg-downloadGameBtn" style="flex-shrink:0;padding:12px 22px;font-size:13px;">⬇ Изтегли .html</button>
-            </div>`)}
         </section>
 
-        ${summary('Какво научихте?', '<p>Вече знаете как да импортирате модули в Python, как да преобразувате текст в говор с <strong>gTTS</strong> и <strong>pygame</strong>, как работят променливите, условията и циклите в <strong>Flappy Bird</strong> и как еволюционната невронна мрежа (<strong>NEAT</strong>) се научава да играе сама.</p>')}
+        <section class="tut-section gp-section tut-summary">
+          <div class="sh"><span class="sh-badge bg-blue">Обобщение</span><div class="line"></div></div>
+          <div class="step-block"><div class="step-body"><p>Вече знаете как да импортирате модули в Python, как да преобразувате текст в говор с <strong>gTTS</strong> и <strong>pygame</strong>, как работят променливите, условията и циклите в <strong>Flappy Bird</strong> и как еволюционната невронна мрежа (<strong>NEAT</strong>) се научава да играе сама.</p></div></div>
+        </section>
       </main>
     </div>
   `;
@@ -932,6 +934,8 @@ export function initPythonGttsArticle() {
     drawStatsChart();
   }
   loadBestNet();
+  const initBestEl = root.querySelector('#pg-statBest');
+  if (initBestEl) initBestEl.textContent = String(bestScore);
 
   function spawnPipe(pipeArr) {
     const minTop = 60;
@@ -1007,7 +1011,7 @@ export function initPythonGttsArticle() {
     });
   }
 
-  function drawBirdAt(by, color = '#FFD700', alpha = 1) {
+  function drawBirdAt(by, color = '#FFD700', alpha = 1, vel = 0, phase = 0) {
     if (customDrawBird && !dlMode) {
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -1015,17 +1019,35 @@ export function initPythonGttsArticle() {
       ctx.restore();
       return;
     }
+    const flapSpeed = vel < 0 ? 0.55 : 0.25;
+    const flap = Math.sin(phase * flapSpeed);
+    const tilt = Math.max(-0.42, Math.min(0.6, vel * 0.05));
+
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(BIRD_X, by);
+    ctx.rotate(tilt);
+
+    // Тяло
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.arc(0, 0, BIRD_R, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+
+    // Махащо крило
+    ctx.save();
+    ctx.translate(-5, 3 + flap * 3);
+    ctx.rotate(-0.25 + flap * 0.55);
+    ctx.fillStyle = 'rgba(255,255,255,0.42)';
     ctx.beginPath();
-    ctx.ellipse(-4, 6, 10, 5, -0.3, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 10, 5.2, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Око и зеница
     ctx.fillStyle = 'white';
     ctx.beginPath();
     ctx.arc(6, -4, 5, 0, Math.PI * 2);
@@ -1034,6 +1056,8 @@ export function initPythonGttsArticle() {
     ctx.beginPath();
     ctx.arc(7.5, -4, 2.5, 0, Math.PI * 2);
     ctx.fill();
+
+    // Клюн
     ctx.fillStyle = '#FF6B00';
     ctx.beginPath();
     ctx.moveTo(13, -2);
@@ -1045,21 +1069,32 @@ export function initPythonGttsArticle() {
   }
 
   function drawScoreBox(txt, sub = '') {
-    ctx.fillStyle = 'rgba(0,0,0,0.32)';
-    ctx.beginPath();
-    ctx.roundRect(CW / 2 - 64, 8, 128, sub ? 42 : 30, 6);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
+    ctx.save();
     ctx.font = 'bold 19px Nunito,sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(txt, CW / 2, 28);
+    const mainW = ctx.measureText(String(txt)).width;
+    let subW = 0;
     if (sub) {
       ctx.font = '11px JetBrains Mono,monospace';
-      ctx.fillStyle = 'rgba(255,255,255,0.8)';
-      ctx.fillText(sub, CW / 2, 43);
+      subW = ctx.measureText(String(sub)).width;
     }
-    const sd = root.querySelector('#pg-scoreDisplay');
-    if (sd) sd.textContent = typeof txt === 'number' ? String(txt) : String(score);
+    const boxW = Math.min(CW - 16, Math.max(96, Math.ceil(Math.max(mainW, subW)) + 28));
+    const boxH = sub ? 44 : 30;
+    const boxX = (CW - boxW) / 2;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.34)';
+    ctx.beginPath();
+    ctx.roundRect(boxX, 8, boxW, boxH, 7);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 19px "Poppins", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(txt), CW / 2, 28);
+    if (sub) {
+      ctx.font = '600 11px "Poppins", system-ui, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillText(String(sub), CW / 2, 44);
+    }
+    ctx.restore();
   }
 
   /* ════════════════════════════════════════════════
@@ -1092,7 +1127,7 @@ export function initPythonGttsArticle() {
     }
     drawBG(frameCount);
     drawPipeSet(pipes);
-    drawBirdAt(birdY);
+    drawBirdAt(birdY, '#FFD700', 1, velocity, frameCount);
     drawScoreBox(score);
     pgAnimId = window.requestAnimationFrame(gameLoop);
   }
@@ -1122,14 +1157,12 @@ export function initPythonGttsArticle() {
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(0, 0, CW, CH);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 28px Nunito,sans-serif';
+    ctx.font = '700 26px "Poppins", system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Край!', CW / 2, CH / 2 - 30);
-    ctx.font = '16px Nunito,sans-serif';
-    ctx.fillText('Резултат: ' + score, CW / 2, CH / 2 + 5);
-    ctx.font = '13px Nunito,sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    ctx.fillText('Натиснете ↺ Рестарт', CW / 2, CH / 2 + 32);
+    ctx.fillText('Резултат: ' + score, CW / 2, CH / 2 - 14);
+    ctx.font = '500 14px "Poppins", system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.fillText('Натиснете SPACE за нов опит', CW / 2, CH / 2 + 18);
   }
 
   function resetGame() {
@@ -1149,17 +1182,12 @@ export function initPythonGttsArticle() {
     ctx.fillStyle = 'rgba(0,0,0,0.42)';
     ctx.fillRect(0, 0, CW, CH);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 24px Nunito,sans-serif';
+    ctx.font = '700 24px "Poppins", system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🐦 Flappy Bird', CW / 2, CH / 2 - 24);
-    ctx.font = '15px Nunito,sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillText('Кликнете тук за скок', CW / 2, CH / 2 + 10);
-    ctx.font = '12px JetBrains Mono,monospace';
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.fillText('или SPACE', CW / 2, CH / 2 + 32);
-    const sd = root.querySelector('#pg-scoreDisplay');
-    if (sd) sd.textContent = '0';
+    ctx.fillText('Flappy Bird', CW / 2, CH / 2 - 16);
+    ctx.font = '500 14px "Poppins", system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText('Натиснете SPACE за скок', CW / 2, CH / 2 + 16);
   }
 
   canvas.addEventListener('click', () => {
@@ -1175,11 +1203,14 @@ export function initPythonGttsArticle() {
       active.tagName === 'INPUT' ||
       active.tagName === 'TEXTAREA' ||
       active.tagName === 'SELECT' ||
+      active.tagName === 'BUTTON' ||
       active.isContentEditable
     )) {
       return;
     }
-    if (!dlMode && (gameRunning || active === canvas)) {
+    const rect = canvas.getBoundingClientRect();
+    const canvasVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+    if (!dlMode && (gameRunning || active === canvas || canvasVisible)) {
       e.preventDefault();
       if (!gameRunning) startGame();
       else jump();
@@ -1277,19 +1308,16 @@ export function initPythonGttsArticle() {
 
     drawBG(dlFrame);
     drawPipeSet(dlPipes);
-    population.filter((b) => !b.alive).forEach((b) => drawBirdAt(b.birdY, '#aaa', 0.15));
-    population.filter((b) => b.alive).forEach((b) => drawBirdAt(b.birdY, b.color, 0.85));
-    if (bestThisFrame) drawBirdAt(bestThisFrame.birdY, '#FFD700', 1);
+    population.forEach((b, idx) => {
+      if (!b.alive) drawBirdAt(b.birdY, '#aaa', 0.15, b.vel, 0);
+    });
+    population.forEach((b, idx) => {
+      if (b.alive) drawBirdAt(b.birdY, b.color, 0.85, b.vel, dlFrame + idx * 3);
+    });
+    if (bestThisFrame) drawBirdAt(bestThisFrame.birdY, '#FFD700', 1, bestThisFrame.vel, dlFrame);
 
     const topPipes = Math.max(...population.map((b) => b.pipes));
     drawScoreBox(topPipes, `Поколение ${generation} · ${aliveCount}/${POP_SIZE} живи`);
-
-    const dlGen = root.querySelector('#pg-dlGen');
-    const dlAlive = root.querySelector('#pg-dlAlive');
-    const dlGenDisp = root.querySelector('#pg-dlGenDisplay');
-    if (dlGen) dlGen.textContent = String(generation);
-    if (dlAlive) dlAlive.textContent = String(aliveCount);
-    if (dlGenDisp) dlGenDisp.style.display = 'inline';
 
     if (aliveCount === 0) {
       evolve();
@@ -1438,14 +1466,12 @@ export function initPythonGttsArticle() {
 
     const dlBtn = root.querySelector('#pg-dlBtn');
     const dlPanel = root.querySelector('#pg-dlPanel');
-    const dlGenDisp = root.querySelector('#pg-dlGenDisplay');
     const statBest = root.querySelector('#pg-statBest');
     if (dlBtn) {
       dlBtn.textContent = '⏹ Стоп DL';
       dlBtn.classList.add('is-running');
     }
     if (dlPanel) dlPanel.style.display = 'block';
-    if (dlGenDisp) dlGenDisp.style.display = 'inline';
     if (statBest) statBest.textContent = String(bestScore);
 
     initPopulation();
@@ -1464,7 +1490,6 @@ export function initPythonGttsArticle() {
       pgDlAnimId = null;
     }
     const dlBtn = root.querySelector('#pg-dlBtn');
-    const dlGenDisp = root.querySelector('#pg-dlGenDisplay');
     const dlPanel = root.querySelector('#pg-dlPanel');
     const statGen = root.querySelector('#pg-statGen');
     const statBest = root.querySelector('#pg-statBest');
@@ -1474,7 +1499,6 @@ export function initPythonGttsArticle() {
       dlBtn.textContent = '🧠 Deep Learning';
       dlBtn.classList.remove('is-running');
     }
-    if (dlGenDisp) dlGenDisp.style.display = 'none';
     if (dlPanel) dlPanel.style.display = 'block';
     if (statGen) statGen.textContent = String(generation);
     if (statBest) statBest.textContent = String(bestScore);
@@ -1491,19 +1515,26 @@ export function initPythonGttsArticle() {
     const c = root.querySelector('#pg-nnCanvas');
     if (!c) return;
     const x = c.getContext('2d');
-    const W = c.width, H = c.height;
+    const W = 480, H = 340;
+    const dpr = c.width / W;
+    x.save();
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    x.fillStyle = '#0d1117';
+    x.fillStyle = '#f8fafc';
     x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#e2e8f0';
+    x.lineWidth = 1;
+    x.strokeRect(0.5, 0.5, W - 1, H - 1);
 
     if (!lastNNState && !bestNet) {
-      x.fillStyle = 'rgba(255,255,255,0.55)';
-      x.font = 'bold 13px Nunito,sans-serif';
+      x.fillStyle = '#475569';
+      x.font = '700 14px "Poppins", system-ui, sans-serif';
       x.textAlign = 'center';
       x.fillText('Стартирайте Deep Learning', W / 2, H / 2 - 8);
-      x.font = '11px Nunito,sans-serif';
-      x.fillStyle = 'rgba(255,255,255,0.35)';
-      x.fillText('за да видите невронната мрежа', W / 2, H / 2 + 12);
+      x.font = '500 12px "Poppins", system-ui, sans-serif';
+      x.fillStyle = '#64748b';
+      x.fillText('за да видите невронната мрежа', W / 2, H / 2 + 14);
+      x.restore();
       return;
     }
 
@@ -1514,26 +1545,16 @@ export function initPythonGttsArticle() {
     const hNorm = hids.map((v) => v / hMax);
 
     const IN_LABELS = ['Позиция', 'Скорост', 'Разст.', 'Горе', 'Долу'];
-    const layerColors = ['#3b82f6', '#a78bfa', '#f59e0b'];
-    const layerTitles = ['ВХОД', 'СКРИТ', 'ИЗХОД'];
+    const layerColors = ['#2563eb', '#059669', '#d97706'];
+    const layerTitles = ['ВХОД', 'СКРИТ СЛОЙ', 'ИЗХОД'];
     const layers = [5, 6, 1];
 
-    const TITLE_H = 18;
-    const LABEL_W = 56;
-    const OUT_W = 62;
-    const BAR_H = 24;
-    const LEG_H = 16;
-    const PAD = 6;
-
-    const netX0 = PAD + LABEL_W;
-    const netX1 = W - PAD - OUT_W;
-    const netW = netX1 - netX0;
-    const netY0 = PAD + TITLE_H + 4;
-    const netY1 = H - BAR_H - LEG_H - 8;
+    const PAD = 16;
+    const netY0 = 38;
+    const netY1 = H - 58;
     const netH = netY1 - netY0;
-
-    const NODE_R = Math.min(13, Math.floor((netH / 6) * 0.42));
-    const LAYER_X = [netX0 + netW * 0.12, netX0 + netW * 0.50, netX0 + netW * 0.88];
+    const NODE_R = 17.5;
+    const LAYER_X = [116, 248, 372];
 
     const nodePos = layers.map((n, li) => {
       const spacing = netH / (n + 1);
@@ -1544,10 +1565,10 @@ export function initPythonGttsArticle() {
     });
 
     layerTitles.forEach((t, i) => {
-      x.fillStyle = layerColors[i];
-      x.font = 'bold 8px JetBrains Mono,monospace';
+      x.fillStyle = '#475569';
+      x.font = '700 11px "Poppins", system-ui, sans-serif';
       x.textAlign = 'center';
-      x.fillText(t, LAYER_X[i], PAD + TITLE_H - 3);
+      x.fillText(t, LAYER_X[i], 23);
     });
 
     const net = (lastNNState && lastNNState.net) || bestNet || NeuralNet.random();
@@ -1557,12 +1578,12 @@ export function initPythonGttsArticle() {
         for (let j = 0; j < layers[li + 1]; j++) {
           const w = wArr[i * layers[li + 1] + j] || 0;
           const strength = Math.min(Math.abs(w) / 1.5, 1);
-          const alpha = 0.07 + strength * 0.5;
+          const alpha = 0.14 + strength * 0.62;
           x.beginPath();
           x.moveTo(nodePos[li][i].x + NODE_R, nodePos[li][i].y);
           x.lineTo(nodePos[li + 1][j].x - NODE_R, nodePos[li + 1][j].y);
-          x.strokeStyle = w > 0 ? `rgba(52,211,153,${alpha})` : `rgba(248,113,113,${alpha})`;
-          x.lineWidth = 0.5 + strength * 2;
+          x.strokeStyle = w > 0 ? `rgba(5,150,105,${alpha})` : `rgba(220,38,38,${alpha})`;
+          x.lineWidth = 0.8 + strength * 2.1;
           x.stroke();
         }
       }
@@ -1575,99 +1596,117 @@ export function initPythonGttsArticle() {
       nodePos[li].forEach((p, ni) => {
         const visualAct = Math.max(0, Math.min(1, normActs[li][ni] || 0));
         const rawVal = rawActs[li][ni] ?? 0;
+        const accent = layerColors[li];
 
-        if (visualAct > 0.55) {
-          x.beginPath();
-          x.arc(p.x, p.y, NODE_R + 5, 0, Math.PI * 2);
-          const glowAlpha = Math.round(visualAct * 35).toString(16).padStart(2, '0');
-          x.fillStyle = layerColors[li] + glowAlpha;
-          x.fill();
-        }
-
-        const grd = x.createRadialGradient(p.x - NODE_R * 0.3, p.y - NODE_R * 0.3, 1, p.x, p.y, NODE_R);
-        grd.addColorStop(0, layerColors[li] + 'ff');
-        grd.addColorStop(1, layerColors[li] + '33');
         x.beginPath();
         x.arc(p.x, p.y, NODE_R, 0, Math.PI * 2);
-        x.fillStyle = grd;
-        x.globalAlpha = 0.25 + visualAct * 0.75;
+        x.fillStyle = '#ffffff';
+        x.fill();
+
+        x.beginPath();
+        x.arc(p.x, p.y, NODE_R, 0, Math.PI * 2);
+        x.fillStyle = accent;
+        x.globalAlpha = 0.08 + visualAct * 0.24;
         x.fill();
         x.globalAlpha = 1;
 
         x.beginPath();
         x.arc(p.x, p.y, NODE_R, 0, Math.PI * 2);
-        x.strokeStyle = layerColors[li] + 'bb';
-        x.lineWidth = 1.5;
+        x.strokeStyle = accent;
+        x.lineWidth = 1.8;
         x.stroke();
 
-        x.fillStyle = '#ffffff';
-        x.font = `bold ${NODE_R >= 12 ? 9 : 8}px JetBrains Mono,monospace`;
+        x.fillStyle = '#0f172a';
+        x.font = '600 10.5px "Poppins", system-ui, sans-serif';
         x.textAlign = 'center';
-        x.fillText(rawVal.toFixed(2), p.x, p.y + 3.5);
+        x.fillText(rawVal.toFixed(2), p.x, p.y + 3.8);
 
         if (li === 0) {
           x.textAlign = 'right';
-          x.fillStyle = '#ffffff';
-          x.font = 'bold 9px Nunito,sans-serif';
-          x.fillText(IN_LABELS[ni], p.x - NODE_R - 5, p.y + 3);
+          x.fillStyle = '#0f172a';
+          x.font = '600 12.5px "Poppins", system-ui, sans-serif';
+          x.fillText(IN_LABELS[ni], p.x - NODE_R - 8, p.y + 4.5);
         } else if (li === 1) {
           x.textAlign = 'left';
-          x.fillStyle = 'rgba(200,180,255,0.9)';
-          x.font = 'bold 8px JetBrains Mono,monospace';
-          x.fillText('H' + (ni + 1), p.x + NODE_R + 4, p.y + 3);
+          x.fillStyle = '#64748b';
+          x.font = '600 11px "Poppins", system-ui, sans-serif';
+          x.fillText('H' + (ni + 1), p.x + NODE_R + 6, p.y + 4);
         } else {
           x.textAlign = 'left';
-          x.fillStyle = oact > 0.5 ? '#fbbf24' : '#93c5fd';
-          x.font = 'bold 10px Nunito,sans-serif';
-          x.fillText(oact > 0.5 ? 'СКОК ↑' : 'не скача', p.x + NODE_R + 5, p.y + 3);
+          x.fillStyle = oact > 0.5 ? '#059669' : '#64748b';
+          x.font = '700 12.5px "Poppins", system-ui, sans-serif';
+          x.fillText(oact > 0.5 ? 'СКОК ↑' : 'не скача', p.x + NODE_R + 8, p.y + 4.5);
         }
       });
     });
 
-    const ly = H - BAR_H - LEG_H + 2;
-    x.fillStyle = 'rgba(52,211,153,0.85)';
-    x.fillRect(PAD, ly, 18, 4);
-    x.fillStyle = '#ffffff';
-    x.font = '8px Nunito,sans-serif';
+    const legY = H - 36;
+    x.fillStyle = '#059669';
+    x.fillRect(PAD, legY - 4, 16, 4);
+    x.fillStyle = '#334155';
+    x.font = '600 11.5px "Poppins", system-ui, sans-serif';
     x.textAlign = 'left';
-    x.fillText('+ връзка', PAD + 22, ly + 4);
-    x.fillStyle = 'rgba(248,113,113,0.85)';
-    x.fillRect(PAD + 72, ly, 18, 4);
-    x.fillStyle = '#ffffff';
-    x.fillText('− връзка', PAD + 94, ly + 4);
+    x.fillText('+ положителна', PAD + 22, legY);
 
-    const barY = H - BAR_H + 4;
+    x.fillStyle = '#dc2626';
+    x.fillRect(PAD + 132, legY - 4, 16, 4);
+    x.fillStyle = '#334155';
+    x.fillText('- отрицателна', PAD + 154, legY);
+
+    x.textAlign = 'right';
+    x.fillStyle = '#0f172a';
+    x.font = '600 11.5px "Poppins", system-ui, sans-serif';
+    x.fillText(`изход = ${oact.toFixed(3)}`, W - PAD, legY);
+
+    const barY = H - 20;
     const barW = W - PAD * 2, barH = 10;
-    x.fillStyle = 'rgba(255,255,255,0.08)';
-    x.fillRect(PAD, barY, barW, barH);
-    x.fillStyle = oact > 0.5 ? '#fbbf24' : '#3b82f6';
-    x.fillRect(PAD, barY, barW * oact, barH);
-    x.fillStyle = '#ffffff';
-    x.font = 'bold 8px JetBrains Mono,monospace';
-    x.textAlign = 'center';
-    x.fillText(`изход = ${oact.toFixed(3)}   ${oact > 0.5 ? '→ СКОК' : '→ не скача'}`, W / 2, barY - 2);
+    x.fillStyle = '#e2e8f0';
+    x.beginPath();
+    x.roundRect(PAD, barY, barW, barH, 5);
+    x.fill();
+
+    x.fillStyle = oact > 0.5 ? '#059669' : '#2563eb';
+    x.beginPath();
+    x.roundRect(PAD, barY, Math.max(8, barW * oact), barH, 5);
+    x.fill();
+
+    x.strokeStyle = '#64748b';
+    x.lineWidth = 1.5;
+    x.beginPath();
+    x.moveTo(PAD + barW * 0.5, barY - 2);
+    x.lineTo(PAD + barW * 0.5, barY + barH + 2);
+    x.stroke();
+    x.restore();
   }
 
   function drawStatsChart() {
     const c = root.querySelector('#pg-statsCanvas');
     if (!c) return;
     const x = c.getContext('2d');
-    const W = c.width, H = c.height;
-    x.fillStyle = '#0d1117';
+    const W = 480, H = 340;
+    const dpr = c.width / W;
+    x.save();
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    x.fillStyle = '#f8fafc';
     x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#e2e8f0';
+    x.lineWidth = 1;
+    x.strokeRect(0.5, 0.5, W - 1, H - 1);
 
     if (generationHistory.length < 2) {
-      x.fillStyle = 'rgba(255,255,255,0.35)';
-      x.font = '13px Nunito,sans-serif';
+      x.fillStyle = '#475569';
+      x.font = '700 14px "Poppins", system-ui, sans-serif';
       x.textAlign = 'center';
       x.fillText('Нужни са поне 2 поколения', W / 2, H / 2 - 8);
-      x.font = '11px Nunito,sans-serif';
-      x.fillStyle = 'rgba(255,255,255,0.2)';
-      x.fillText('продължете Deep Learning...', W / 2, H / 2 + 12);
+      x.font = '500 12px "Poppins", system-ui, sans-serif';
+      x.fillStyle = '#64748b';
+      x.fillText('продължете Deep Learning...', W / 2, H / 2 + 14);
+      x.restore();
       return;
     }
 
-    const PAD = { t: 28, r: 16, b: 38, l: 42 };
+    const PAD = { t: 40, r: 24, b: 38, l: 48 };
     const cW = W - PAD.l - PAD.r, cH = H - PAD.t - PAD.b;
     const maxVal = Math.max(...generationHistory.map((d) => d.best), 1);
     const minGen = generationHistory[0].gen;
@@ -1678,32 +1717,33 @@ export function initPythonGttsArticle() {
 
     for (let i = 0; i <= 4; i++) {
       const y2 = PAD.t + (i / 4) * cH;
-      x.strokeStyle = 'rgba(255,255,255,0.06)';
+      x.strokeStyle = '#e2e8f0';
       x.lineWidth = 1;
       x.beginPath();
       x.moveTo(PAD.l, y2);
       x.lineTo(PAD.l + cW, y2);
       x.stroke();
-      x.fillStyle = 'rgba(255,255,255,0.35)';
-      x.font = '9px JetBrains Mono,monospace';
+      x.fillStyle = '#475569';
+      x.font = '500 11px "Poppins", system-ui, sans-serif';
       x.textAlign = 'right';
-      x.fillText(String(Math.round(maxVal * (1 - i / 4))), PAD.l - 6, y2 + 3);
+      x.fillText(String(Math.round(maxVal * (1 - i / 4))), PAD.l - 8, y2 + 4);
     }
 
-    x.strokeStyle = 'rgba(255,255,255,0.15)';
-    x.lineWidth = 1;
+    x.strokeStyle = '#cbd5e1';
+    x.lineWidth = 1.2;
     x.beginPath();
-    x.moveTo(PAD.l, PAD.t + cH);
+    x.moveTo(PAD.l, PAD.t);
+    x.lineTo(PAD.l, PAD.t + cH);
     x.lineTo(PAD.l + cW, PAD.t + cH);
     x.stroke();
 
     x.save();
-    x.translate(12, PAD.t + cH / 2);
+    x.translate(15, PAD.t + cH / 2);
     x.rotate(-Math.PI / 2);
-    x.fillStyle = 'rgba(255,255,255,0.35)';
-    x.font = '9px JetBrains Mono,monospace';
+    x.fillStyle = '#64748b';
+    x.font = '700 10px "Poppins", system-ui, sans-serif';
     x.textAlign = 'center';
-    x.fillText('ПРЕМИНАТИ КОЛОНИ', 0, 0);
+    x.fillText('КОЛОНИ', 0, 0);
     x.restore();
 
     x.beginPath();
@@ -1711,13 +1751,13 @@ export function initPythonGttsArticle() {
     x.lineTo(toX(maxGen), PAD.t + cH);
     x.lineTo(PAD.l, PAD.t + cH);
     x.closePath();
-    x.fillStyle = 'rgba(99,102,241,0.15)';
+    x.fillStyle = 'rgba(37,99,235,0.10)';
     x.fill();
 
     x.beginPath();
     generationHistory.forEach((d, i) => (i === 0 ? x.moveTo(toX(d.gen), toY(d.avg)) : x.lineTo(toX(d.gen), toY(d.avg))));
-    x.strokeStyle = 'rgba(139,92,246,0.7)';
-    x.lineWidth = 1.5;
+    x.strokeStyle = '#2563eb';
+    x.lineWidth = 1.8;
     x.stroke();
 
     x.beginPath();
@@ -1725,46 +1765,55 @@ export function initPythonGttsArticle() {
     x.lineTo(toX(maxGen), PAD.t + cH);
     x.lineTo(PAD.l, PAD.t + cH);
     x.closePath();
-    x.fillStyle = 'rgba(52,211,153,0.12)';
+    x.fillStyle = 'rgba(5,150,105,0.12)';
     x.fill();
 
     x.beginPath();
     generationHistory.forEach((d, i) => (i === 0 ? x.moveTo(toX(d.gen), toY(d.best)) : x.lineTo(toX(d.gen), toY(d.best))));
-    x.strokeStyle = '#34d399';
-    x.lineWidth = 2.2;
+    x.strokeStyle = '#059669';
+    x.lineWidth = 2.5;
     x.stroke();
 
-    generationHistory.forEach((d) => {
+    const labelStep = Math.max(1, Math.ceil(generationHistory.length / 8));
+    generationHistory.forEach((d, idx) => {
+      const px = toX(d.gen), py = toY(d.best);
       x.beginPath();
-      x.arc(toX(d.gen), toY(d.best), 3.5, 0, Math.PI * 2);
-      x.fillStyle = '#34d399';
+      x.arc(px, py, 4, 0, Math.PI * 2);
+      x.fillStyle = '#059669';
       x.fill();
-      if (d.best > 0) {
-        x.fillStyle = 'rgba(52,211,153,0.75)';
-        x.font = '8px JetBrains Mono,monospace';
+      x.strokeStyle = '#ffffff';
+      x.lineWidth = 1.5;
+      x.stroke();
+      if (d.best > 0 && (idx % labelStep === 0 || idx === generationHistory.length - 1)) {
+        x.fillStyle = '#047857';
+        x.font = '700 11px "Poppins", system-ui, sans-serif';
         x.textAlign = 'center';
-        x.fillText(String(d.best), toX(d.gen), toY(d.best) - 6);
+        x.fillText(String(d.best), px, Math.max(PAD.t - 6, py - 8));
       }
     });
 
-    const step = Math.max(1, Math.floor(generationHistory.length / 6));
-    generationHistory.filter((_, i) => i % step === 0).forEach((d) => {
-      x.fillStyle = 'rgba(255,255,255,0.35)';
-      x.font = '9px JetBrains Mono,monospace';
-      x.textAlign = 'center';
-      x.fillText('G' + d.gen, toX(d.gen), H - PAD.b + 12);
+    const step = Math.max(1, Math.ceil(generationHistory.length / 6));
+    generationHistory.forEach((d, i) => {
+      if (i % step === 0 || i === generationHistory.length - 1) {
+        x.fillStyle = '#475569';
+        x.font = '500 11px "Poppins", system-ui, sans-serif';
+        x.textAlign = 'center';
+        x.fillText('G' + d.gen, toX(d.gen), H - 12);
+      }
     });
 
-    x.font = 'bold 9px JetBrains Mono,monospace';
+    x.font = '600 12px "Poppins", system-ui, sans-serif';
     x.textAlign = 'left';
-    x.fillStyle = '#34d399';
-    x.fillRect(PAD.l, 10, 14, 7);
-    x.fillStyle = 'rgba(255,255,255,0.65)';
-    x.fillText('НАЙ-ДОБЪР резултат', PAD.l + 18, 17);
-    x.fillStyle = 'rgba(139,92,246,0.7)';
-    x.fillRect(PAD.l + 145, 10, 14, 7);
-    x.fillStyle = 'rgba(255,255,255,0.65)';
-    x.fillText('СРЕДЕН', PAD.l + 163, 17);
+    x.fillStyle = '#059669';
+    x.fillRect(PAD.l, 14, 12, 8);
+    x.fillStyle = '#0f172a';
+    x.fillText('Най-добър', PAD.l + 18, 22);
+
+    x.fillStyle = '#2563eb';
+    x.fillRect(PAD.l + 116, 14, 12, 8);
+    x.fillStyle = '#0f172a';
+    x.fillText('Среден', PAD.l + 134, 22);
+    x.restore();
   }
 
   setPgInterval(() => {
@@ -1773,9 +1822,8 @@ export function initPythonGttsArticle() {
       drawNNViz();
       if (generationHistory.length >= 2) drawStatsChart();
     }
-  }, 800);
+  }, 300);
 
-  root.querySelector('#pg-resetBtn')?.addEventListener('click', resetGame, { signal });
   root.querySelector('#pg-dlBtn')?.addEventListener('click', () => (dlMode ? stopDL(true) : startDL()), { signal });
   root.querySelector('#pg-resetAIBtn')?.addEventListener('click', resetBestNet, { signal });
 
@@ -1936,96 +1984,6 @@ export function initPythonGttsArticle() {
     if (gameRunning) spawnPipe(pipes);
     if (dlMode) spawnPipe(dlPipes);
     resetTaskBox('pg-g75', 'pg-og75');
-  }, { signal });
-
-  /* ════════════════════════════════════════════════
-     DOWNLOAD SELF-CONTAINED FLAPPY BIRD HTML
-  ════════════════════════════════════════════════ */
-  root.querySelector('#pg-downloadGameBtn')?.addEventListener('click', () => {
-    const html = `<!DOCTYPE html>
-<html lang="bg">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flappy Bird + Deep Learning (NEAT)</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0d1117;color:#fff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
-h1{font-size:22px;font-weight:900;margin-bottom:4px}
-.sub{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:18px;font-family:monospace}
-.game-wrap{background:#1e2535;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.6);margin-bottom:18px}
-canvas#gameCanvas{display:block;width:340px;height:480px;cursor:pointer}
-.ctrl{display:flex;gap:8px;align-items:center;padding:12px 14px;background:#2a3245;flex-wrap:wrap}
-.btn{font-family:monospace;font-size:12px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer}
-.b-reset{background:#374151;color:#e5e7eb}
-.b-dl{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff}
-#scoreDisplay{font-family:monospace;font-size:12px;color:rgba(255,255,255,.75)}
-.info{font-family:monospace;font-size:11px;color:rgba(255,255,255,.4);margin-top:8px;text-align:center}
-</style>
-</head>
-<body>
-<h1>🐦 Flappy Bird + Deep Learning</h1>
-<div class="sub">NEAT алгоритъм · невронна мрежа · еволюция</div>
-<div class="game-wrap">
-  <canvas id="gameCanvas" width="340" height="480"></canvas>
-  <div class="ctrl">
-    <button class="btn b-reset" onclick="resetGame()">↺ Рестарт</button>
-    <span id="scoreDisplay">Резултат: 0</span>
-    <button class="btn b-dl" id="dlBtn" onclick="toggleDL()">🧠 Deep Learning</button>
-  </div>
-</div>
-<div class="info">SPACE / клик = скок при ръчна игра · Deep Learning = AI учи сам</div>
-<script>
-const CW=340,CH=480,BIRD_X=80,BIRD_R=16,PIPE_W=52,PIPE_SPEED=2.8,GAP=160,POP=20;
-const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
-let birdY=CH/2,vel=0,gravity=0.5,jumpForce=-9,score=0,running=false,dlMode=false,pipes=[],frame=0,gen=0,pop=[],bestNet=null,bestScore=0,bestFit=0,anim=null;
-class Net{
-  constructor(w){this.w=w;}
-  forward(inp){
-    const h=[];for(let j=0;j<6;j++){let s=this.w[30+j];for(let i=0;i<5;i++)s+=inp[i]*this.w[i*6+j];h.push(Math.max(0,s));}
-    let o=this.w[42];for(let j=0;j<6;j++)o+=h[j]*this.w[36+j];
-    return 1/(1+Math.exp(-o));
-  }
-  static random(){const s=Math.sqrt(2/5);return new Net(Array.from({length:43},()=>(Math.random()*2-1)*s));}
-  mutate(r=0.2,s=0.45){return new Net(this.w.map(v=>Math.random()<r?Math.max(-4,Math.min(4,v+(Math.random()*2-1)*s)):v));}
-  crossover(o){const c=Math.floor(Math.random()*43);return new Net(this.w.map((v,i)=>i<c?v:o.w[i]));}
-}
-function spawn(){pipes.push({x:CW+10,top:60+Math.random()*(CH-GAP-120),passed:false,seen:new Set()});}
-function hit(y){if(y<BIRD_R||y>CH-BIRD_R)return true;for(const p of pipes)if(BIRD_X+BIRD_R>p.x&&BIRD_X-BIRD_R<p.x+PIPE_W&&(y-BIRD_R<p.top||y+BIRD_R>p.top+GAP))return true;return false;}
-function draw(y,c='#FFD700',a=1){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(BIRD_X,y,BIRD_R,0,Math.PI*2);ctx.fill();ctx.restore();}
-function drawScene(){ctx.fillStyle='#87CEEB';ctx.fillRect(0,0,CW,CH);ctx.fillStyle='#2d9e4f';pipes.forEach(p=>{ctx.fillRect(p.x,0,PIPE_W,p.top);ctx.fillRect(p.x,p.top+GAP,PIPE_W,CH-p.top-GAP);});}
-function loop(){
-  frame++;if(frame%88===0)spawn();pipes.forEach(p=>p.x-=PIPE_SPEED);pipes=pipes.filter(p=>p.x>-PIPE_W-10);
-  pipes.forEach(p=>{if(!p.passed&&p.x+PIPE_W<BIRD_X){p.passed=true;if(!dlMode)score++;}});
-  if(!dlMode){vel+=gravity;birdY+=vel;if(hit(birdY)){running=false;return;}drawScene();draw(birdY);document.getElementById('scoreDisplay').textContent='Резултат: '+score;anim=requestAnimationFrame(loop);return;}
-  let alive=0;
-  pop.forEach((b)=>{if(!b.alive)return;alive++;b.f++;pipes.forEach((p)=>{if(p.passed&&!b.seen.has(p)){b.seen.add(p);b.p++;}});b.fit=b.p*1000+b.f;if(b.p>bestScore||(b.p===bestScore&&b.fit>bestFit)){bestScore=b.p;bestFit=b.fit;bestNet=b.net;}
-    const np=pipes.find(p=>p.x+PIPE_W>BIRD_X-BIRD_R)||{x:CW,top:CH/2-GAP/2};
-    if(b.net.forward([(b.y-CH/2)/(CH/2),b.v/12,(np.x-BIRD_X)/CW,(b.y-np.top)/CH,(b.y-np.top-GAP)/CH])>0.5)b.v=jumpForce;
-    b.v+=gravity;b.y+=b.v;if(hit(b.y))b.alive=false;
-  });
-  drawScene();pop.filter(b=>b.alive).forEach(b=>draw(b.y,'#FFD700',0.85));
-  document.getElementById('scoreDisplay').textContent='Gen '+gen+' | Best: '+bestScore+' | Alive: '+alive;
-  if(alive===0){gen++;pop.sort((a,b)=>b.fit-a.fit);const next=[{net:bestNet?new Net([...bestNet.w]):pop[0].net,y:CH/2,v:0,alive:true,p:0,f:0,fit:0,seen:new Set()}];while(next.length<POP)next.push({net:pop[0].net.crossover(pop[1].net).mutate(),y:CH/2,v:0,alive:true,p:0,f:0,fit:0,seen:new Set()});pop=next;pipes=[];frame=0;spawn();}
-  anim=requestAnimationFrame(loop);
-}
-function resetGame(){cancelAnimationFrame(anim);dlMode=false;running=false;pipes=[];score=0;birdY=CH/2;vel=0;drawScene();draw(birdY);document.getElementById('dlBtn').textContent='🧠 Deep Learning';}
-function toggleDL(){if(dlMode){resetGame();return;}cancelAnimationFrame(anim);dlMode=true;running=false;gen=0;frame=0;pipes=[];spawn();pop=Array.from({length:POP},(_,i)=>({net:bestNet?(i===0?new Net([...bestNet.w]):bestNet.mutate()):Net.random(),y:CH/2,v:0,alive:true,p:0,f:0,fit:0,seen:new Set()}));document.getElementById('dlBtn').textContent='⏹ Стоп DL';anim=requestAnimationFrame(loop);}
-canvas.addEventListener('click',()=>{if(dlMode)return;if(!running){running=true;pipes=[];frame=0;score=0;birdY=CH/2;vel=0;spawn();anim=requestAnimationFrame(loop);}else vel=jumpForce;});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!dlMode){e.preventDefault();if(!running){running=true;pipes=[];frame=0;score=0;birdY=CH/2;vel=0;spawn();anim=requestAnimationFrame(loop);}else vel=jumpForce;}});
-resetGame();
-<\/script>
-</body>
-</html>`;
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'flappy_bird_deep_learning.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setPgTimeout(() => URL.revokeObjectURL(url), 5000);
   }, { signal });
 
   /* ════════════════════════════════════════════════
@@ -2221,9 +2179,6 @@ def say(tekst, ezik='bg'):
         out.className = 'pg-outbox empty';
         out.textContent = '✓ Изпълнено без изход.';
       }
-      const dlId = cid.replace('pg-c', 'pg-dl');
-      const dlBtn = root.querySelector('#' + dlId);
-      if (dlBtn) dlBtn.disabled = false;
     }).catch((e) => {
       const msg = e.toString();
       if (msg.includes('__PG_INPUT_CANCELLED__')) {
@@ -2585,43 +2540,18 @@ def say(tekst, ezik='bg'):
         items = parsed.items;
       }
       speakQueue(items, btnId, waveId, outId);
-      const dlBtn = root.querySelector('#' + cid.replace('pg-c', 'pg-dl'));
-      if (dlBtn) dlBtn.disabled = false;
-    }, { signal });
-  });
-
-  root.querySelectorAll('[data-dl]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const [cid, btnId] = btn.dataset.dl.split(':');
-      const ed = root.querySelector('#' + cid);
-      if (!ed || !ed.value.trim()) return;
-      const outId = cid.replace('pg-c', 'pg-o');
-      const cached = lastRunSpeech.get(cid);
-      const item = (cached && cached.code === ed.value.trim() && cached.items.length)
-        ? cached.items[0]
-        : extractSpeechQueue(ed.value).items[0];
-      if (!item) {
-        showSpeakFeedback('⚠️ Първо попълнете празните полета в кода.', outId);
-        return;
-      }
-      openTtsMp3(item.text, item.lang, item.slow, btnId);
     }, { signal });
   });
 
   root.querySelectorAll('[data-clear]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const [cid, oid, dlid] = btn.dataset.clear.split(':');
-      const ta = root.querySelector('#' + cid);
+      const [cid, oid] = btn.dataset.clear.split(':');
       const out = root.querySelector('#' + oid);
       lastRunSpeech.delete(cid);
       resetFillEditor(cid);
       if (out) {
-        out.textContent = 'Натиснете ▶ Изпълни...';
+        out.textContent = '...';
         out.className = 'pg-outbox empty';
-      }
-      if (dlid) {
-        const dlBtn = root.querySelector('#' + dlid);
-        if (dlBtn) dlBtn.disabled = true;
       }
     }, { signal });
   });
@@ -2693,9 +2623,6 @@ def say(tekst, ezik='bg'):
       inp.classList.remove('filled');
       inp.style.width = `${minCh}ch`;
     });
-    entry.fillEl.hidden = false;
-    entry.ta.hidden = true;
-    entry.modeBtn.textContent = '✎ Пълен код';
   }
 
   function initFillEditors() {
@@ -2705,10 +2632,6 @@ def say(tekst, ezik='bg'):
       const parts = tpl.split(/_{3,}/g);
       const matches = tpl.match(/_{3,}/g);
       if (!matches || !matches.length) return;
-
-      const wrap = ta.closest('.pg-editor-wrap');
-      const topbar = wrap?.querySelector('.pg-editor-topbar');
-      const fname = topbar?.querySelector('.pg-ed-fname');
 
       const fillEl = document.createElement('div');
       fillEl.className = 'pg-code-fill';
@@ -2729,13 +2652,13 @@ def say(tekst, ezik='bg'):
         const segs = line.split(/(_{3,})/g);
         segs.forEach((seg) => {
           if (/^_{3,}$/.test(seg)) {
-            const minCh = seg.length > 10 ? 28 : 6;
+            const minCh = seg.length > 10 ? 24 : 5;
             const inp = document.createElement('input');
             inp.type = 'text';
             inp.className = 'pg-blank';
             inp.autocomplete = 'off';
             inp.spellcheck = false;
-            inp.placeholder = seg.length > 10 ? 'Напишете отговор...' : '...';
+            inp.placeholder = seg.length > 10 ? 'Напишете отговор...' : '···';
             inp.style.width = `${minCh}ch`;
             inp.setAttribute('aria-label', `Поле ${blankIdx + 1}`);
             inputs.push({ inp, minCh });
@@ -2778,36 +2701,9 @@ def say(tekst, ezik='bg'):
         if (target) target.focus();
       }, { signal });
 
-      const modeBtn = document.createElement('button');
-      modeBtn.type = 'button';
-      modeBtn.className = 'pg-ed-mode-btn';
-      modeBtn.textContent = '✎ Пълен код';
-      if (topbar && fname) {
-        const right = document.createElement('div');
-        right.className = 'pg-ed-right';
-        right.appendChild(fname);
-        right.appendChild(modeBtn);
-        topbar.appendChild(right);
-      }
-
-      modeBtn.addEventListener('click', () => {
-        const showingRaw = !ta.hidden;
-        if (showingRaw) {
-          ta.hidden = true;
-          fillEl.hidden = false;
-          modeBtn.textContent = '✎ Пълен код';
-        } else {
-          syncToTextarea();
-          fillEl.hidden = true;
-          ta.hidden = false;
-          modeBtn.textContent = '☐ Полета';
-          ta.focus();
-        }
-      }, { signal });
-
       ta.hidden = true;
       ta.parentNode.insertBefore(fillEl, ta);
-      fillEditors.set(ta.id, { fillEl, ta, inputs, modeBtn });
+      fillEditors.set(ta.id, { fillEl, ta, inputs });
     });
   }
   initFillEditors();

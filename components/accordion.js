@@ -420,7 +420,7 @@ export function render(comp) {
 function initBlock(b, root) {
   if (!b) return;
   initComponent(b);
-  if (b.type === 'ui-mockup') initRichBlock(b, root);
+  if (b.type === 'ui-mockup' || b.type === 'visualization') initRichBlock(b, root);
   if (b.type === 'quiz' && b.id) initQuizBlock(root, b);
   if (b.type === 'accordion') init(b);
   if (b.type === 'subsection' && Array.isArray(b.content)) {

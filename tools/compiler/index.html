@@ -41,6 +41,7 @@
             --oc-primary: oklch(59% .22 268.7);
             --oc-folder: oklch(79.5% .184 86.047);
             --oc-radius: .65rem;
+            --site-orange: #f17a3e;
 
             /* Задават се от compiler.js според ширината и състоянието на Explorer/Search. */
             --oc-panel-width: 220px;
@@ -664,7 +665,7 @@
             padding: 0;
             border: 0;
             border-radius: calc(var(--oc-radius) - 2px);
-            background: var(--site-orange);
+            background: var(--site-orange, #f17a3e);
             color: #fff;
             font-family: ui-sans-serif, system-ui, sans-serif;
             font-size: 13px;

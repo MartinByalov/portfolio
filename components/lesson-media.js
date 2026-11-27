@@ -951,6 +951,9 @@ export function renderRichBlock(b) {
       case 'permission-matrix':      return vizWrapper(b, renderPermissionMatrix(spec));
       case 'flowchart-steps':        return vizWrapper(b, renderFlowchartSteps(spec));
       case 'session-rules':         return vizWrapper(b, renderSessionRules(spec));
+      case 'online-session-screenshare-ill': return vizWrapper(b, renderOnlineSessionScreenshareIll());
+      case 'online-session-moderation-ill':  return vizWrapper(b, renderOnlineSessionModerationIll());
+      case 'online-session-recording-ill':   return vizWrapper(b, renderOnlineSessionRecordingIll());
       default: return '<!-- unknown visualType: ' + esc(b.visualType) + ' -->';
     }
   }
@@ -965,7 +968,6 @@ export function renderRichBlock(b) {
     else if (spec.component === 'GoogleFormsQuestionTypesUI') inner = renderGoogleFormsQuestionTypesUI(spec);
     else if (spec.component === 'GoogleFormsAnswerKeyUI') inner = renderGoogleFormsAnswerKeyUI(spec);
     else if (spec.component === 'GoogleFormsShareLinkUI') inner = renderGoogleFormsShareLinkUI(spec);
-    else if (spec.component === 'OnlineSessionGuide') inner = renderOnlineSessionGuide(spec);
     else return '<!-- unknown ui-mockup component: ' + esc(spec.component) + ' -->';
     return vizWrapper(b, inner);
   }
@@ -1353,266 +1355,246 @@ function initRealtimeDocEditor(el) {
   simTimer = setTimeout(stepSimulation, 350);
 }
 
-function renderOnlineSessionGuide() {
-  const capabilities = [
-    { icon: 'fas fa-video', color: '#2563eb', btn: 'cam', title: 'Аудио и видеоразговор', desc: 'Общуване с глас и картина в реално време' },
-    { icon: 'fas fa-comments', color: '#059669', btn: 'chat', title: 'Чат на срещата', desc: 'Въпроси, отговори и кратки съобщения' },
-    { icon: 'fas fa-desktop', color: '#7c3aed', btn: 'share', title: 'Споделяне на екран', desc: 'Цял екран, отделен прозорец или раздел на браузъра' },
-    { icon: 'fas fa-file-powerpoint', color: '#d97706', btn: 'share', title: 'Показване на материали', desc: 'Презентация, документ, изображение или уеб страница' },
-    { icon: 'fas fa-microphone', color: '#0284c7', btn: 'mic', title: 'Микрофон и камера', desc: 'Бързо включване и изключване според ситуацията' },
-    { icon: 'fas fa-users-cog', color: '#0d9488', btn: 'hand', title: 'Управление на права', desc: 'Контрол на участниците, чакалнята и реда за думата' },
-    { icon: 'fas fa-record-vinyl', color: '#dc2626', btn: 'rec', title: 'Запис на сесията', desc: 'Когато платформата и правилата го позволяват' }
+function renderOnlineSessionScreenshareIll() {
+  return '<div class="os-ill-wrap">'
+    + '<svg class="os-ill-svg" viewBox="0 0 760 220" role="img" aria-label="Сравнение между безопасно споделяне на един прозорец и рисково споделяне на целия работен плот" font-family="Poppins, system-ui, sans-serif">'
+    + '<rect x="0" y="0" width="760" height="220" rx="12" fill="#f8fafc"/>'
+    + '<rect x="16" y="16" width="352" height="188" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>'
+    + '<circle cx="40" cy="40" r="12" fill="#059669"/>'
+    + '<path d="M34 40 l4 4 l8 -8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="60" y="45" font-size="13.5" font-weight="700" fill="#065f46">Само необходимият прозорец</text>'
+    + '<rect x="40" y="64" width="304" height="114" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>'
+    + '<rect x="40" y="64" width="304" height="24" rx="8" fill="#d1fae5"/>'
+    + '<rect x="40" y="80" width="304" height="8" fill="#d1fae5"/>'
+    + '<circle cx="56" cy="76" r="3.5" fill="#10b981"/>'
+    + '<circle cx="68" cy="76" r="3.5" fill="#34d399"/>'
+    + '<circle cx="80" cy="76" r="3.5" fill="#6ee7b7"/>'
+    + '<text x="96" y="80" font-size="10.5" font-weight="600" fill="#065f46">Учебна презентация.pptx</text>'
+    + '<rect x="60" y="102" width="136" height="12" rx="4" fill="#2563eb" opacity="0.18"/>'
+    + '<rect x="60" y="122" width="185" height="8" rx="4" fill="#cbd5e1"/>'
+    + '<rect x="60" y="138" width="165" height="8" rx="4" fill="#cbd5e1"/>'
+    + '<rect x="60" y="154" width="130" height="8" rx="4" fill="#cbd5e1"/>'
+    + '<rect x="260" y="100" width="66" height="58" rx="6" fill="#eff6ff" stroke="#93c5fd"/>'
+    + '<circle cx="293" cy="122" r="10" fill="#3b82f6" opacity="0.25"/>'
+    + '<path d="M276 148 q17 -14 34 0" fill="none" stroke="#2563eb" stroke-width="2"/>'
+    + '<text x="192" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Личните съобщения и пощата остават скрити</text>'
+    + '<rect x="392" y="16" width="352" height="188" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>'
+    + '<circle cx="416" cy="40" r="12" fill="#dc2626"/>'
+    + '<path d="M411 35 l10 10 M421 35 l-10 10" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<text x="436" y="45" font-size="13.5" font-weight="700" fill="#991b1b">Целият работен плот</text>'
+    + '<rect x="416" y="64" width="304" height="114" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>'
+    + '<rect x="428" y="76" width="150" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1"/>'
+    + '<rect x="428" y="76" width="150" height="18" rx="6" fill="#e2e8f0"/>'
+    + '<text x="438" y="89" font-size="9.5" font-weight="700" fill="#334155">Презентация</text>'
+    + '<rect x="440" y="104" width="110" height="7" rx="3" fill="#cbd5e1"/>'
+    + '<rect x="440" y="118" width="90" height="7" rx="3" fill="#cbd5e1"/>'
+    + '<rect x="540" y="86" width="166" height="58" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/>'
+    + '<rect x="540" y="86" width="166" height="18" rx="6" fill="#fecaca"/>'
+    + '<text x="550" y="99" font-size="9.5" font-weight="700" fill="#991b1b">Лична поща</text>'
+    + '<rect x="552" y="112" width="130" height="7" rx="3" fill="#fca5a5"/>'
+    + '<rect x="552" y="126" width="95" height="7" rx="3" fill="#fecaca"/>'
+    + '<rect x="442" y="138" width="232" height="32" rx="6" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>'
+    + '<text x="558" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Известие: Ново лично съобщение</text>'
+    + '<text x="568" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">Виждат се чужди прозорци и известия</text>'
+    + '</svg>'
+    + '</div>';
+}
+
+function renderOnlineSessionModerationIll() {
+  const students = [
+    { id: 'maria', initial: 'М', name: 'Мария', color: '#10b981', hand: false },
+    { id: 'ivan', initial: 'И', name: 'Иван', color: '#8b5cf6', hand: true },
+    { id: 'elena', initial: 'Е', name: 'Елена', color: '#0284c7', hand: false },
+    { id: 'petar', initial: 'П', name: 'Петър', color: '#ec4899', hand: false }
   ];
 
-  const phases = [
-    {
-      tone: 'blue',
-      step: '1',
-      title: 'Преди срещата',
-      icon: 'fas fa-paper-plane',
-      rules: [
-        'Поканата и връзката се изпращат само на определените участници.',
-        'В началото се представят целта, редът и продължителността на срещата.'
-      ]
-    },
-    {
-      tone: 'green',
-      step: '2',
-      title: 'По време на срещата',
-      icon: 'fas fa-hand-paper',
-      rules: [
-        'Участниците изключват микрофона, когато не говорят.',
-        'За въпроси се използва чат, вдигане на ръка или друг договорен начин.',
-        'Водещият следи за уважително поведение и прекратява злоупотреби.',
-        'Не се показват лични данни, пароли или поверителни документи.'
-      ]
-    },
-    {
-      tone: 'orange',
-      step: '3',
-      title: 'След края',
-      icon: 'fas fa-lock',
-      rules: [
-        'След края се прекратява достъпът, когато връзката повече не е необходима.'
-      ]
-    }
-  ];
+  const studentCards = students.map(s =>
+    '<div class="mod-student-card' + (s.hand ? ' has-hand' : '') + '" data-mod-participant="' + esc(s.id) + '" title="Кликнете, за да дадете думата">'
+    + '<div class="mod-student-top">'
+    + '<div class="mod-avatar" style="background:' + esc(s.color) + '">' + esc(s.initial) + '</div>'
+    + '<div class="mod-person-name">' + esc(s.name) + '</div>'
+    + '<button type="button" class="mod-hand-btn' + (s.hand ? ' active' : '') + '" data-mod-hand="' + esc(s.id) + '" title="Вдигни / Свали ръка"><i class="fas fa-hand-paper"></i></button>'
+    + '</div>'
+    + '<div class="mod-person-status" data-mod-status>'
+    + (s.hand ? '<span class="mod-hand-pill">Вдигната ръка</span>' : 'Заглушен')
+    + '</div>'
+    + '</div>'
+  ).join('');
 
-  const recChips = [
-    { icon: 'fas fa-volume-up', label: 'Звук' },
-    { icon: 'fas fa-image', label: 'Изображение' },
-    { icon: 'fas fa-desktop', label: 'Споделен екран' },
-    { icon: 'fas fa-comment-dots', label: 'Чат' }
-  ];
-
-  const recRules = [
-    { num: '1', icon: 'fas fa-bullhorn', title: 'Предварително уведомяване', desc: 'Всички участници трябва предварително да знаят, че ще се прави запис.' },
-    { num: '2', icon: 'fas fa-bullseye', title: 'Ясна цел', desc: 'Запис се прави само при ясна учебна или организационна цел.' },
-    { num: '3', icon: 'fas fa-user-clock', title: 'Достъп и срок', desc: 'Трябва да е определено кой има достъп и колко време ще се съхранява файлът.' },
-    { num: '4', icon: 'fas fa-ban', title: 'Без препращане навън', desc: 'Записът не се публикува и не се препраща извън определената група без разрешение.' },
-    { num: '5', icon: 'fas fa-trash-alt', title: 'Навременно изтриване', desc: 'При липса на необходимост записът се изтрива по установения ред.' }
-  ];
-
-  return '<div class="osg-root">'
-    + '<p class="osg-intro"><strong>Онлайн сесия</strong> е среща в реално време чрез платформа за видеоконференции или виртуална класна стая. Тя позволява участниците да разговарят, да използват чат, да показват материали и да работят съвместно, без да се намират на едно място.</p>'
-    + '<div class="osg-meeting">'
-    + '<div class="osg-meeting-top">'
-    + '<div class="osg-meeting-title"><i class="fas fa-video"></i> Урок 1.2 - Виртуална класна стая</div>'
-    + '<div class="osg-meeting-meta">'
-    + '<span class="osg-rec-pill" data-osg-rec-banner hidden><span class="osg-rec-dot"></span> REC - Записът е активен (всички са уведомени)</span>'
-    + '<span class="osg-part-count"><i class="fas fa-users"></i> 4 участници</span>'
+  return '<div class="mod-meeting" data-mod-meeting="1">'
+    + '<div class="mod-top">'
+    + '<div class="mod-top-title"><span class="rt-live-dot"></span> Модерирана онлайн среща</div>'
+    + '<div class="mod-top-actions">'
+    + '<button type="button" class="mod-action-btn" data-mod-mute-all><i class="fas fa-microphone-slash"></i> Заглуши всички</button>'
+    + '<button type="button" class="mod-lock-pill" data-mod-lock><i class="fas fa-user-check"></i> Достъп само с покана</button>'
     + '</div>'
     + '</div>'
-    + '<div class="osg-stage">'
-    + '<div class="osg-stage-main">'
-    + '<div class="osg-share-preview is-safe" data-osg-share-preview>'
-    + '<div class="osg-share-badge"><i class="fas fa-shield-alt"></i> Безопасно споделяне - само прозорецът с урока</div>'
-    + '<div class="osg-share-window">'
-    + '<div class="osg-win-bar"><span></span><span></span><span></span><small>Презентация - Облачни технологии.pptx</small></div>'
-    + '<div class="osg-win-body">'
-    + '<i class="fas fa-chalkboard-teacher"></i>'
-    + '<strong>Споделен учебен материал</strong>'
-    + '<span>Показвате само необходимия прозорец без лични файлове и известия.</span>'
+    + '<div class="mod-grid">'
+    + '<div class="mod-host-tile is-speaking" data-mod-participant="host" title="Кликнете за микрофон на водещия">'
+    + '<div class="mod-avatar mod-avatar-lg" style="background:#2563eb">У</div>'
+    + '<div class="mod-host-bar">'
+    + '<span class="mod-host-label" data-mod-host-label>Водещ (говори)</span>'
+    + '<span class="mod-eq" data-mod-host-eq><i></i><i></i><i></i><i></i></span>'
     + '</div>'
     + '</div>'
+    + '<div class="mod-students">' + studentCards + '</div>'
+    + '<aside class="mod-chat">'
+    + '<div class="mod-chat-head"><i class="fas fa-comments"></i> Чат за въпроси</div>'
+    + '<div class="mod-chat-list" data-mod-chat-list>'
+    + '<div class="mod-chat-msg"><strong style="color:#7c3aed">Иван:</strong> Може ли пример за слайд 4?</div>'
+    + '<div class="mod-chat-msg"><strong style="color:#2563eb">Водещ:</strong> Да, вижте споделения екран.</div>'
     + '</div>'
-    + '<div class="osg-participants">'
-    + '<div class="osg-tile is-host"><div class="osg-avatar">У</div><span>Учител (Водещ)</span><small class="osg-tile-state"><i class="fas fa-microphone"></i></small></div>'
-    + '<div class="osg-tile"><div class="osg-avatar" style="background:#10b981;">М</div><span>Мария</span><small class="osg-tile-state is-muted"><i class="fas fa-microphone-slash"></i></small></div>'
-    + '<div class="osg-tile"><div class="osg-avatar" style="background:#8b5cf6;">И</div><span>Иван</span><small class="osg-tile-state is-muted"><i class="fas fa-microphone-slash"></i></small></div>'
-    + '<div class="osg-tile is-you" data-osg-you-tile><div class="osg-avatar" style="background:#2563eb;">Т</div><span>Ти</span><small class="osg-tile-state is-muted" data-osg-you-mic><i class="fas fa-microphone-slash"></i></small><span class="osg-hand-badge" data-osg-you-hand hidden><i class="fas fa-hand-paper"></i></span></div>'
-    + '</div>'
-    + '</div>'
-    + '<aside class="osg-chat-drawer" data-osg-chat-drawer hidden>'
-    + '<div class="osg-chat-head"><i class="fas fa-comments"></i> Чат на сесията</div>'
-    + '<div class="osg-chat-msgs">'
-    + '<div class="osg-chat-msg"><b>Мария:</b> Вижда ли се добре слайд 3?</div>'
-    + '<div class="osg-chat-msg"><b>Учител:</b> Да, благодаря! Вдигнете ръка при въпрос.</div>'
-    + '</div>'
+    + '<form class="mod-chat-form" data-mod-chat-form>'
+    + '<input type="text" class="mod-chat-input" data-mod-chat-input placeholder="Напиши въпрос..." maxlength="140">'
+    + '<button type="submit" class="mod-chat-send" title="Изпрати"><i class="fas fa-paper-plane"></i></button>'
+    + '</form>'
     + '</aside>'
-    + '</div>'
-    + '<div class="osg-controls">'
-    + '<button type="button" class="osg-ctrl-btn is-off" data-osg-btn="mic"><i class="fas fa-microphone-slash"></i><span>Микрофон</span></button>'
-    + '<button type="button" class="osg-ctrl-btn is-on" data-osg-btn="cam"><i class="fas fa-video"></i><span>Камера</span></button>'
-    + '<button type="button" class="osg-ctrl-btn is-on" data-osg-btn="share"><i class="fas fa-desktop"></i><span>Споделяне</span></button>'
-    + '<button type="button" class="osg-ctrl-btn" data-osg-btn="hand"><i class="fas fa-hand-paper"></i><span>Вдигни ръка</span></button>'
-    + '<button type="button" class="osg-ctrl-btn" data-osg-btn="chat"><i class="fas fa-comments"></i><span>Чат</span></button>'
-    + '<button type="button" class="osg-ctrl-btn" data-osg-btn="rec"><i class="fas fa-record-vinyl"></i><span>Запис</span></button>'
-    + '</div>'
-    + '</div>'
-    + '<div class="osg-section-head"><i class="fas fa-sliders-h"></i> Основни възможности</div>'
-    + '<div class="osg-cap-grid">'
-    + capabilities.map(c =>
-      '<button type="button" class="osg-cap-card" data-osg-cap="' + esc(c.btn) + '">'
-      + '<span class="osg-cap-ico" style="background:' + esc(c.color) + '1a;color:' + esc(c.color) + '"><i class="' + esc(c.icon) + '"></i></span>'
-      + '<div class="osg-cap-copy"><strong>' + esc(c.title) + '</strong><span>' + esc(c.desc) + '</span></div>'
-      + '</button>'
-    ).join('')
-    + '</div>'
-    + '<div class="osg-share-compare">'
-    + '<button type="button" class="osg-compare-card is-safe active" data-osg-share-mode="safe">'
-    + '<div class="osg-compare-title"><i class="fas fa-check-circle"></i> Важно - покажете само необходимия прозорец</div>'
-    + '<p>При споделяне на екран е по-безопасно да показвате само нужния прозорец или раздел, а не целия работен плот.</p>'
-    + '</button>'
-    + '<button type="button" class="osg-compare-card is-risky" data-osg-share-mode="risky">'
-    + '<div class="osg-compare-title"><i class="fas fa-exclamation-triangle"></i> Избягвайте целия работен плот</div>'
-    + '<p>Предварително затворете лични съобщения, електронна поща, файлове и известия, които не са за участниците.</p>'
-    + '</button>'
-    + '</div>'
-    + '<div class="osg-section-head"><i class="fas fa-shield-alt"></i> Правила за модериране</div>'
-    + '<div class="osg-phases">'
-    + phases.map(p =>
-      '<div class="osg-phase-card tone-' + esc(p.tone) + '">'
-      + '<div class="osg-phase-head"><span class="osg-phase-num">' + esc(p.step) + '</span><i class="' + esc(p.icon) + '"></i><strong>' + esc(p.title) + '</strong></div>'
-      + '<ul class="osg-phase-list">' + p.rules.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>'
-      + '</div>'
-    ).join('')
-    + '</div>'
-    + '<div class="osg-section-head"><i class="fas fa-film"></i> Аудио- и видеозапис</div>'
-    + '<div class="osg-rec-intro">'
-    + '<p>Записът на онлайн сесия съхранява важни елементи от срещата. Това е полезно за преговор или за отсъстващи участници, но записът съдържа лични данни и трябва да се използва отговорно.</p>'
-    + '<div class="osg-rec-chips">'
-    + recChips.map(ch => '<span class="osg-rec-chip"><i class="' + esc(ch.icon) + '"></i> ' + esc(ch.label) + '</span>').join('')
-    + '</div>'
-    + '</div>'
-    + '<div class="osg-rec-grid">'
-    + recRules.map(rr =>
-      '<div class="osg-rec-card">'
-      + '<span class="osg-rec-num">' + esc(rr.num) + '</span>'
-      + '<div class="osg-rec-body">'
-      + '<div class="osg-rec-title"><i class="' + esc(rr.icon) + '"></i> ' + esc(rr.title) + '</div>'
-      + '<div class="osg-rec-desc">' + esc(rr.desc) + '</div>'
-      + '</div>'
-      + '</div>'
-    ).join('')
     + '</div>'
     + '</div>';
 }
 
-function initOnlineSessionGuide(el) {
-  if (!el || el.dataset.osgBound === '1') return;
-  el.dataset.osgBound = '1';
+function initOnlineSessionModeration(el) {
+  if (!el || el.dataset.modBound === '1') return;
+  el.dataset.modBound = '1';
 
-  const recBanner = el.querySelector('[data-osg-rec-banner]');
-  const sharePreview = el.querySelector('[data-osg-share-preview]');
-  const youMic = el.querySelector('[data-osg-you-mic]');
-  const youHand = el.querySelector('[data-osg-you-hand]');
-  const chatDrawer = el.querySelector('[data-osg-chat-drawer]');
+  const hostTile = el.querySelector('[data-mod-participant="host"]');
+  const hostLabel = el.querySelector('[data-mod-host-label]');
+  const hostEq = el.querySelector('[data-mod-host-eq]');
+  const lockBtn = el.querySelector('[data-mod-lock]');
+  const muteAllBtn = el.querySelector('[data-mod-mute-all]');
+  const chatList = el.querySelector('[data-mod-chat-list]');
+  const chatForm = el.querySelector('[data-mod-chat-form]');
+  const chatInput = el.querySelector('[data-mod-chat-input]');
 
-  const micBtn = el.querySelector('[data-osg-btn="mic"]');
-  const camBtn = el.querySelector('[data-osg-btn="cam"]');
-  const shareBtn = el.querySelector('[data-osg-btn="share"]');
-  const handBtn = el.querySelector('[data-osg-btn="hand"]');
-  const chatBtn = el.querySelector('[data-osg-btn="chat"]');
-  const recBtn = el.querySelector('[data-osg-btn="rec"]');
+  let hostSpeaking = true;
+  let locked = false;
+  let allMuted = false;
 
-  let micOn = false;
-  let camOn = true;
-  let shareMode = 'safe';
-  let handOn = false;
-  let chatOn = false;
-  let recOn = false;
-
-  function renderSharePreview() {
-    if (!sharePreview) return;
-    const isSafe = shareMode === 'safe';
-    sharePreview.classList.toggle('is-safe', isSafe);
-    sharePreview.classList.toggle('is-risky', !isSafe);
-    sharePreview.innerHTML = isSafe
-      ? '<div class="osg-share-badge"><i class="fas fa-shield-alt"></i> Безопасно споделяне - само прозорецът с урока</div>'
-        + '<div class="osg-share-window">'
-        + '<div class="osg-win-bar"><span></span><span></span><span></span><small>Презентация - Облачни технологии.pptx</small></div>'
-        + '<div class="osg-win-body"><i class="fas fa-chalkboard-teacher"></i><strong>Споделен учебен материал</strong><span>Показвате само необходимия прозорец без лични файлове и известия.</span></div>'
-        + '</div>'
-      : '<div class="osg-share-badge is-warn"><i class="fas fa-exclamation-triangle"></i> Риск - споделен е целият работен плот</div>'
-        + '<div class="osg-share-window is-risky-win">'
-        + '<div class="osg-win-bar"><span></span><span></span><span></span><small>Работен плот - всички отворени прозорци</small></div>'
-        + '<div class="osg-win-body"><i class="fas fa-envelope-open-text"></i><strong>Виждат се личен чат, поща и известия</strong><span>Превключете към споделяне само на един прозорец за по-голяма сигурност.</span></div>'
-        + '</div>';
-    el.querySelectorAll('[data-osg-share-mode]').forEach(card => {
-      card.classList.toggle('active', card.dataset.osgShareMode === shareMode);
-    });
+  function setStudentStatus(card, speaking, handRaised, forcedMuted = false) {
+    card.classList.toggle('is-speaking', speaking);
+    card.classList.toggle('has-hand', !speaking && handRaised);
+    const handBtn = card.querySelector('[data-mod-hand]');
+    if (handBtn) handBtn.classList.toggle('active', !speaking && handRaised);
+    const statusEl = card.querySelector('[data-mod-status]');
+    if (!statusEl) return;
+    if (speaking) {
+      statusEl.innerHTML = '<span class="mod-speaking-tag">Говори <span class="mod-eq"><i></i><i></i><i></i></span></span>';
+    } else if (handRaised) {
+      statusEl.innerHTML = '<span class="mod-hand-pill">Вдигната ръка</span>';
+    } else if (forcedMuted) {
+      statusEl.innerHTML = '<span class="mod-blocked-tag"><i class="fas fa-microphone-slash"></i> Блокиран</span>';
+    } else {
+      statusEl.textContent = 'Заглушен';
+    }
   }
 
-  micBtn?.addEventListener('click', () => {
-    micOn = !micOn;
-    micBtn.classList.toggle('is-on', micOn);
-    micBtn.classList.toggle('is-off', !micOn);
-    micBtn.innerHTML = micOn
-      ? '<i class="fas fa-microphone"></i><span>Микрофон</span>'
-      : '<i class="fas fa-microphone-slash"></i><span>Микрофон</span>';
-    if (youMic) {
-      youMic.classList.toggle('is-muted', !micOn);
-      youMic.innerHTML = micOn ? '<i class="fas fa-microphone"></i>' : '<i class="fas fa-microphone-slash"></i>';
-    }
+  function updateMuteAllButton() {
+    if (!muteAllBtn) return;
+    muteAllBtn.classList.toggle('is-active', allMuted);
+    muteAllBtn.innerHTML = allMuted
+      ? '<i class="fas fa-microphone"></i> Отблокирай микрофоните'
+      : '<i class="fas fa-microphone-slash"></i> Заглуши всички';
+  }
+
+  hostTile?.addEventListener('click', () => {
+    hostSpeaking = !hostSpeaking;
+    hostTile.classList.toggle('is-speaking', hostSpeaking);
+    if (hostLabel) hostLabel.textContent = hostSpeaking ? 'Водещ (говори)' : 'Водещ (заглушен)';
+    if (hostEq) hostEq.hidden = !hostSpeaking;
   });
 
-  camBtn?.addEventListener('click', () => {
-    camOn = !camOn;
-    camBtn.classList.toggle('is-on', camOn);
-    camBtn.classList.toggle('is-off', !camOn);
-    camBtn.innerHTML = camOn
-      ? '<i class="fas fa-video"></i><span>Камера</span>'
-      : '<i class="fas fa-video-slash"></i><span>Камера</span>';
-  });
-
-  shareBtn?.addEventListener('click', () => {
-    shareMode = shareMode === 'safe' ? 'risky' : 'safe';
-    renderSharePreview();
-  });
-
-  handBtn?.addEventListener('click', () => {
-    handOn = !handOn;
-    handBtn.classList.toggle('is-on', handOn);
-    if (youHand) youHand.hidden = !handOn;
-  });
-
-  chatBtn?.addEventListener('click', () => {
-    chatOn = !chatOn;
-    chatBtn.classList.toggle('is-on', chatOn);
-    if (chatDrawer) chatDrawer.hidden = !chatOn;
-  });
-
-  recBtn?.addEventListener('click', () => {
-    recOn = !recOn;
-    recBtn.classList.toggle('is-danger', recOn);
-    if (recBanner) recBanner.hidden = !recOn;
-  });
-
-  el.querySelectorAll('[data-osg-share-mode]').forEach(card => {
-    card.addEventListener('click', () => {
-      shareMode = card.dataset.osgShareMode === 'risky' ? 'risky' : 'safe';
-      renderSharePreview();
+  el.querySelectorAll('.mod-student-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-mod-hand]')) return;
+      const willSpeak = !card.classList.contains('is-speaking');
+      if (willSpeak && allMuted) {
+        allMuted = false;
+        updateMuteAllButton();
+      }
+      el.querySelectorAll('.mod-student-card').forEach(other => {
+        if (other !== card) {
+          setStudentStatus(other, false, other.classList.contains('has-hand'), allMuted);
+        }
+      });
+      setStudentStatus(card, willSpeak, false, !willSpeak && allMuted);
     });
   });
 
-  el.querySelectorAll('[data-osg-cap]').forEach(card => {
-    card.addEventListener('click', () => {
-      const target = card.dataset.osgCap;
-      const btn = el.querySelector('[data-osg-btn="' + target + '"]');
-      btn?.click();
+  el.querySelectorAll('[data-mod-hand]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = btn.closest('.mod-student-card');
+      if (!card) return;
+      const nextHand = !card.classList.contains('has-hand');
+      setStudentStatus(card, false, nextHand, allMuted);
     });
   });
+
+  muteAllBtn?.addEventListener('click', () => {
+    allMuted = !allMuted;
+    updateMuteAllButton();
+    el.querySelectorAll('.mod-student-card').forEach(card => {
+      setStudentStatus(card, false, card.classList.contains('has-hand'), allMuted);
+    });
+  });
+
+  lockBtn?.addEventListener('click', () => {
+    locked = !locked;
+    lockBtn.classList.toggle('is-locked', locked);
+    lockBtn.innerHTML = locked
+      ? '<i class="fas fa-lock"></i> Срещата е заключена'
+      : '<i class="fas fa-user-check"></i> Достъп само с покана';
+  });
+
+  if (chatForm && chatInput && chatList) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      const item = document.createElement('div');
+      item.className = 'mod-chat-msg';
+      item.innerHTML = '<strong style="color:#059669">Ти:</strong> ' + esc(val);
+      chatList.appendChild(item);
+      chatInput.value = '';
+      item.scrollIntoView({ block: 'nearest' });
+    });
+  }
+}
+
+function renderOnlineSessionRecordingIll() {
+  return '<div class="os-ill-wrap">'
+    + '<svg class="os-ill-svg" viewBox="0 0 760 175" role="img" aria-label="Жизнен цикъл на аудио- и видеозапис: 1. Уведомяване, 2. Запис (REC), 3. Защитен архив, 4. Изтриване" font-family="Poppins, system-ui, sans-serif">'
+    + '<rect x="0" y="0" width="760" height="175" rx="12" fill="#f8fafc"/>'
+    + '<rect x="16" y="20" width="160" height="135" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>'
+    + '<circle cx="96" cy="52" r="18" fill="#eff6ff"/>'
+    + '<path d="M89 55 a7 7 0 0 1 14 0 v4 h-14 z M96 42 v3 M93 61 h6" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="96" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. Уведомяване</text>'
+    + '<text x="96" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Всички знаят преди</text>'
+    + '<text x="96" y="130" text-anchor="middle" font-size="10.5" fill="#475569">старта на записа</text>'
+    + '<path d="M180 88 h20 m-5 -4 l5 4 l-5 4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<rect x="204" y="20" width="160" height="135" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>'
+    + '<circle cx="284" cy="52" r="18" fill="#fef2f2"/>'
+    + '<circle cx="284" cy="52" r="7" fill="#dc2626"/>'
+    + '<text x="284" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">2. Запис (REC)</text>'
+    + '<text x="284" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Звук, видео, екран</text>'
+    + '<text x="284" y="130" text-anchor="middle" font-size="10.5" fill="#475569">и чат с ясна цел</text>'
+    + '<path d="M368 88 h20 m-5 -4 l5 4 l-5 4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<rect x="392" y="20" width="160" height="135" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>'
+    + '<circle cx="472" cy="52" r="18" fill="#ecfdf5"/>'
+    + '<rect x="464" y="50" width="16" height="12" rx="2" fill="none" stroke="#059669" stroke-width="2"/>'
+    + '<path d="M468 50 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#059669" stroke-width="2"/>'
+    + '<text x="472" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">3. Защитен архив</text>'
+    + '<text x="472" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Достъп само в групата</text>'
+    + '<text x="472" y="130" text-anchor="middle" font-size="10.5" fill="#475569">за определен срок</text>'
+    + '<path d="M556 88 h20 m-5 -4 l5 4 l-5 4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<rect x="580" y="20" width="164" height="135" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>'
+    + '<circle cx="662" cy="52" r="18" fill="#fffbeb"/>'
+    + '<path d="M654 47 h16 m-13 0 v12 a1 1 0 0 0 1 1 h8 a1 1 0 0 0 1 -1 v-12 m-8 -3 h4" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="662" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">4. Изтриване</text>'
+    + '<text x="662" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Премахва се, когато</text>'
+    + '<text x="662" y="130" text-anchor="middle" font-size="10.5" fill="#475569">вече не е нужен</text>'
+    + '</svg>'
+    + '</div>';
 }
 
 export function initRichBlock(b, root = document) {
@@ -1622,9 +1604,9 @@ export function initRichBlock(b, root = document) {
     const scope = (root && root.querySelector('#' + b.id)) || document.getElementById(b.id);
     const editor = scope ? scope.querySelector('.rt-live-editor') : null;
     if (editor) initRealtimeDocEditor(editor);
-  } else if (b.type === 'ui-mockup' && spec.component === 'OnlineSessionGuide') {
+  } else if (b.type === 'visualization' && b.visualType === 'online-session-moderation-ill') {
     const scope = (root && root.querySelector('#' + b.id)) || document.getElementById(b.id);
-    const guide = scope ? scope.querySelector('.osg-root') : null;
-    if (guide) initOnlineSessionGuide(guide);
+    const mod = scope ? scope.querySelector('[data-mod-meeting]') : null;
+    if (mod) initOnlineSessionModeration(mod);
   }
 }

@@ -21,7 +21,7 @@ export function render(comp) {
   ).join('');
 
   const progress = '<div class="step-progress-wrapper">'
-    + '<div class="step-progress-meta"><span>Готовност за предаване:</span>'
+    + '<div class="step-progress-meta"><span>' + esc(comp.progressLabel || 'Готовност за предаване:') + '</span>'
     + '<strong class="step-progress-counter">0 от ' + items.length + ' изпълнени</strong></div>'
     + '<div class="step-progress-track"><div class="step-progress-bar" style="width: 0%;"></div></div>'
     + '</div>';
@@ -68,7 +68,7 @@ export function init(comp) {
     });
     if (result) {
       if (done === boxes.length && boxes.length > 0) {
-        result.innerHTML = '<i class="fas fa-circle-check"></i> Отлично! Готови сте да предадете задачата - всички точки са изпълнени.';
+        result.innerHTML = '<i class="fas fa-circle-check"></i> ' + esc(comp.doneText || 'Отлично! Готови сте да предадете задачата - всички точки са изпълнени.');
         result.className = 'check-q-result checklist-result result-success';
         result.style.display = 'block';
       } else {

@@ -1,0 +1,479 @@
+{
+  "id": "python-5-3",
+  "courseId": "python",
+  "style": "article",
+  "title": "5.3 Модули и дати",
+  "meta": "PYTHON // ФУНКЦИИ И МОДУЛИ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-puzzle-piece",
+  "sections": [
+    {
+      "id": "python-5-3-s1",
+      "kind": "content",
+      "title": "Внасяне на модули",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-3-s1-c1",
+          "title": "Три начина",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Модулът** е файл с готови функции и стойности. Стандартната библиотека на Python идва с много модули, така че не е нужно да пишете всичко сами. Преди да ги използвате, ги внасяте с `import`."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Запис",
+                "Как се използва"
+              ],
+              "rows": [
+                [
+                  "`import math`",
+                  "`math.sqrt(9)`"
+                ],
+                [
+                  "`from math import sqrt`",
+                  "`sqrt(9)`"
+                ],
+                [
+                  "`import math as m`",
+                  "`m.sqrt(9)`"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Първият начин показва откъде идва функцията. Вторият е по-кратък, а с `as` давате **псевдоним**."
+            },
+            {
+              "type": "text",
+              "text": "Внасянията се пишат в началото на файла, за да се вижда веднага от какво зависи програмата. Записът с име на модул пред точката не оставя съмнение откъде идва извикваната функция."
+            },
+            {
+              "type": "predict",
+              "question": "И трите реда смятат корен. Какво ще се отпечата?",
+              "output": "3.0\n4.0\n5.0",
+              "explanation": "Трите записа стигат до една и съща функция, а коренът винаги е `float`."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-3-p1",
+              "mode": "live",
+              "language": "python",
+              "title": "Три записа",
+              "code": "import math\nfrom math import sqrt\nimport math as m\nprint(math.sqrt(9))\nprint(sqrt(16))\nprint(m.sqrt(25))"
+            },
+            {
+              "type": "try",
+              "text": "Махнете първия ред. Кой от редовете с `print` спира програмата?"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-5-3-s1-c2",
+          "title": "Закръгляне с math",
+          "body": [
+            {
+              "type": "text",
+              "text": "`math.floor()` закръгля надолу, а `math.ceil()` нагоре. `round()` е вградена функция и не се нуждае от модул."
+            },
+            {
+              "type": "pair",
+              "question": "Числата са близки до различни цели. Какво ще отпечата всеки прозорец?",
+              "explanation": "`floor` взима по-малкото цяло число, а `ceil` по-голямото, независимо колко близо е то.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-5-3-p2",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "floor",
+                  "code": "from math import floor\nprint(floor(3.7))"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-5-3-p3",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "ceil",
+                  "code": "from math import ceil\nprint(ceil(3.2))"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Опитайте двете функции с числото -2.5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-3-s2",
+      "kind": "content",
+      "title": "Случайни стойности",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-3-s2-c1",
+          "title": "Модулът random",
+          "body": [
+            {
+              "type": "text",
+              "text": "`random.randint(a, b)` дава случайно цяло число от `a` до `b` включително, а `random.choice()` избира елемент от списък. Резултатите са различни при всяко изпълнение."
+            },
+            {
+              "type": "text",
+              "text": "С `random.seed()` задавате начална точка: тогава редицата от „случайни“ числа се повтаря. Това помага при проверка на програми."
+            },
+            {
+              "type": "predict",
+              "question": "Две хвърляния след един и същ `seed`: ще бъдат ли равни?",
+              "output": "True",
+              "explanation": "Еднаквата начална точка дава еднакви числа, макар да не знаете кои са те."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-3-p4",
+              "mode": "live",
+              "language": "python",
+              "title": "Повторима случайност",
+              "code": "import random\nrandom.seed(5)\nfirst = random.randint(1, 100)\nrandom.seed(5)\nsecond = random.randint(1, 100)\nprint(first == second)"
+            },
+            {
+              "type": "try",
+              "text": "Сменете втория `seed` на 6 и добавете отпечатване на двете числа."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-5-3-s2-c2",
+          "title": "Напишете сами",
+          "body": [
+            {
+              "type": "text",
+              "text": "Хвърлянето на зар е случайно число от 1 до 6."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-3-p5",
+              "mode": "live",
+              "language": "python",
+              "title": "Десет хвърляния",
+              "code": "import random\n# Отпечатайте 10 хвърляния на зар,\n# всяко на нов ред\n",
+              "checks": [
+                {
+                  "label": "Десет реда с числа от 1 до 6",
+                  "hint": "Кой цикъл повтаря точно десет пъти и коя функция дава число в граници?",
+                  "outputRegex": "(?<![\\s\\S])(?:[1-6]\\n){9}[1-6]\\n?(?![\\s\\S])",
+                  "expected": "10 реда, на всеки число от 1 до 6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-3-s3",
+      "kind": "content",
+      "title": "Дати",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-3-s3-c1",
+          "title": "Модулът datetime",
+          "body": [
+            {
+              "type": "text",
+              "text": "`date(година, месец, ден)` създава дата. Две дати могат да се извадят: резултатът пази броя дни в `days`. С `timedelta` добавяте или изваждате период."
+            },
+            {
+              "type": "text",
+              "text": "Датата не е низ: тя знае колко дни има всеки месец и коя година е високосна, така че не се налага да смятате това сами. Частите ѝ се четат с `year`, `month` и `day`."
+            },
+            {
+              "type": "predict",
+              "question": "Колко дни има от 15 септември 2026 до 30 юни 2027?",
+              "output": "288",
+              "explanation": "Изваждането на две дати дава периода между тях, а `days` е броят дни."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-3-p6",
+              "mode": "live",
+              "language": "python",
+              "title": "Учебната година",
+              "code": "from datetime import date\nstart = date(2026, 9, 15)\nend = date(2027, 6, 30)\nprint((end - start).days)"
+            },
+            {
+              "type": "try",
+              "text": "Пресметнете дните от 1 януари 2027 до 1 март 2027."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-5-3-s3-c2",
+          "title": "Показване на дата",
+          "body": [
+            {
+              "type": "text",
+              "text": "Методът `strftime()` превръща датата в текст по зададен образец: `%d` е денят, `%m` месецът, а `%Y` годината с четири цифри."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-3-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Попълнете датата",
+              "code": "from datetime import date\nday = date(___, ___, ___)\nprint(day.strftime(\"%d.%m.%Y\"))",
+              "task": "Попълнете така, че да се отпечата `24.12.2026`.",
+              "checks": [
+                {
+                  "label": "Датата е 24.12.2026",
+                  "hint": "В какъв ред `date()` приема годината, месеца и деня?",
+                  "outputRegex": "(?<![\\d.])24\\.12\\.2026(?![\\d])",
+                  "expected": "24.12.2026"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Добавете към датата 7 дни с `timedelta`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-3-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-3-s4-c1",
+          "title": "Объркани внасяния",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да отпечата корена на 16 и последния ден на февруари 2027 г. Тя спира два пъти."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-3-p8",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "from math import sqrt\nfrom datetime import date\nprint(\"Корен:\", math.sqrt(16))\nday = date(2027, 2, 30)\nprint(\"Дата:\", day.strftime(\"%d.%m.%Y\"))",
+              "checks": [
+                {
+                  "label": "Коренът е отпечатан",
+                  "hint": "Как е внесена функцията и как трябва да се извика?",
+                  "outputRegex": "Корен: (?<![\\d.])4\\.0(?![\\d])",
+                  "expected": "Корен: 4.0"
+                },
+                {
+                  "label": "Датата е последният ден от февруари",
+                  "hint": "Колко дни има февруари през 2027 г.?",
+                  "outputRegex": "Дата: (?<![\\d.])28\\.02\\.2027(?![\\d])",
+                  "expected": "Дата: 28.02.2027"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-3-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Планировчик на проект",
+          "lead": "Проектът започва на 1 март 2027 г. и трае две седмици.",
+          "steps": [
+            "Отпечатайте `Краен срок:` и датата след 14 дни във вида ден.месец.година.",
+            "Отпечатайте `Дни:` и броя дни от началото до 1 април 2027 г.",
+            "Внесете `sqrt` с `from` и отпечатайте `Корен:` на 144."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-5-3-p9",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "from datetime import date, timedelta\nstart = date(2027, 3, 1)\n",
+            "checks": [
+              {
+                "label": "Крайният срок е верен",
+                "hint": "Добавете период от 14 дни и форматирайте датата.",
+                "outputRegex": "Краен срок: (?<![\\d.])15\\.03\\.2027(?![\\d])",
+                "expected": "Краен срок: 15.03.2027"
+              },
+              {
+                "label": "Броят дни е верен",
+                "hint": "Разликата между две дати пази дните в `days`.",
+                "outputRegex": "Дни: (?<![\\d.])31(?![\\d])",
+                "expected": "Дни: 31"
+              },
+              {
+                "label": "Коренът е верен",
+                "hint": "От кой модул идва `sqrt`?",
+                "outputRegex": "Корен: (?<![\\d.])12\\.0(?![\\d])",
+                "expected": "Корен: 12.0"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-5-3-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "from math import ceil\nprint(ceil(2.1))",
+              "options": [
+                "`3`",
+                "`2`",
+                "`2.1`",
+                "Грешка `NameError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`ceil` закръгля нагоре."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import math as m\nprint(m.floor(9.9))",
+              "options": [
+                "`9`",
+                "`10`",
+                "`9.9`",
+                "Грешка `NameError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`floor` закръгля надолу."
+            },
+            {
+              "question": "Какво се случва при изпълнение?",
+              "code": "from math import sqrt\nprint(math.sqrt(4))",
+              "options": [
+                "Грешка `NameError`",
+                "`2.0`",
+                "`2`",
+                "`4`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Внесена е само функцията, не и името `math`."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "from datetime import date\nprint(date(2027, 1, 31).month)",
+              "options": [
+                "`1`",
+                "`31`",
+                "`2027`",
+                "`january`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Вторият аргумент е месецът."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "from datetime import date\ngap = date(2027, 3, 1) - date(2027, 2, 1)\nprint(gap.days)",
+              "options": [
+                "`28`",
+                "`30`",
+                "`31`",
+                "`1`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Февруари 2027 има 28 дни."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import random\nrandom.seed(2)\na = random.randint(1, 9)\nrandom.seed(2)\nprint(a == random.randint(1, 9))",
+              "options": [
+                "`True`",
+                "`False`",
+                "Различно всеки път",
+                "Грешка `TypeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Същият `seed` повтаря редицата."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-5-3-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-5-3-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-5-3-glossary",
+              "items": [
+                {
+                  "term": "Модул",
+                  "definition": "Файл с готови функции и стойности."
+                },
+                {
+                  "term": "import",
+                  "definition": "Внася модул, за да се използва."
+                },
+                {
+                  "term": "Псевдоним",
+                  "definition": "Друго име за модул, зададено с as."
+                },
+                {
+                  "term": "random.seed",
+                  "definition": "Задава начална точка на случайните числа."
+                },
+                {
+                  "term": "date",
+                  "definition": "Тип за календарна дата."
+                },
+                {
+                  "term": "timedelta",
+                  "definition": "Период от време, който се добавя към дата."
+                },
+                {
+                  "term": "strftime",
+                  "definition": "Метод, който показва дата като текст по образец."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

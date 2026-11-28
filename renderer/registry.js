@@ -106,6 +106,7 @@ import * as ArchiveBrief from '../components/archive-brief.js';
 import * as CopyPlaces from '../components/copy-places.js';
 import * as WorkBoard from '../components/work-board.js';
 import * as FaultFinder from '../components/fault-finder.js';
+import * as CodePlayground from '../components/code-playground.js';
 
 
 const registry = {
@@ -218,6 +219,7 @@ const registry = {
 
   'step-block': StepBlock,
 
+  'code-playground': CodePlayground,
   'it10-sandbox': It10Sandbox,
   'live-sandbox-block': It10Sandbox,
 

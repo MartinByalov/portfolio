@@ -1,0 +1,506 @@
+{
+  "id": "python-1-2",
+  "courseId": "python",
+  "style": "article",
+  "title": "1.2 Инсталация на Python и PyCharm",
+  "meta": "PYTHON // НАЧАЛО",
+  "themeClass": "theme-blue",
+  "icon": "fa-brands fa-python",
+  "intro": [
+    {
+      "type": "interactive-checklist",
+      "id": "python-1-2-progress",
+      "title": "Напредък - отбележете изпълнените стъпки",
+      "progressLabel": "Напредък:",
+      "doneText": "Отлично! Средата за програмиране е готова.",
+      "checkItems": [
+        "Изтеглих Python",
+        "Инсталирах Python",
+        "Изтеглих PyCharm",
+        "Инсталирах PyCharm",
+        "Създадох нов проект",
+        "Стартирах първа програма",
+        "Инсталирах библиотека с pip"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "python-1-2-s1",
+      "kind": "content",
+      "title": "1. Какво ще инсталираме?",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-1-2-t1-card",
+          "title": "Езикът и редакторът",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Python - езикът за програмиране",
+                  "text": "Интерпретаторът, който чете и изпълнява кода. Безплатен от python.org. Изберете последната стабилна версия 3.x. Включва `pip` за инсталиране на библиотеки."
+                },
+                {
+                  "title": "PyCharm - средата за разработка",
+                  "text": "Редакторът, в който пишете кода: оцветява синтаксиса, показва грешки, допълва автоматично и стартира програмите. Създаден от JetBrains."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Python не е PyCharm:",
+              "text": "Python е езикът, а PyCharm е редакторът. Нужни са и двете, защото PyCharm използва Python, но не го включва автоматично."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-s2",
+      "kind": "content",
+      "title": "2. Изтегляне и инсталиране на Python",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-1-2-t2-card",
+          "title": "Инсталация на Python",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Изтегляне",
+                  "text": "Отворете python.org/downloads и натиснете бутона Download Python. Сайтът разпознава операционната система. На съвременен компютър изберете 64-битовата версия."
+                },
+                {
+                  "title": "Инсталатор",
+                  "text": "Отворете изтегления файл. На първия екран задължително отметнете **Add python.exe to PATH**."
+                },
+                {
+                  "title": "Завършване",
+                  "text": "Натиснете Install Now, изчакайте съобщението за успешна инсталация и затворете прозореца."
+                },
+                {
+                  "title": "Проверка",
+                  "text": "Отворете Command Prompt (напишете cmd в менюто Start) и въведете командата по-долу."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Най-честата грешка:",
+              "text": "Ако пропуснете отметката за `PATH`, PyCharm може да не намери Python и да покаже No Python interpreter configured. Тогава деинсталирайте Python и го инсталирайте отново с отметката. Екраните може леко да се различават според версията."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-1-2-p1",
+              "mode": "static",
+              "title": "Command Prompt",
+              "code": "C:\\Users\\Ученик> python --version\nPython 3.x.x\n\nC:\\Users\\Ученик> pip --version\npip ... (python 3.x)"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "python.org/downloads",
+                  "url": "https://www.python.org/downloads/",
+                  "icon": "fab fa-python"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-s3",
+      "kind": "content",
+      "title": "3. Изтегляне и инсталиране на PyCharm",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-1-2-t3-card",
+          "title": "Инсталация на PyCharm",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Изтегляне",
+                  "text": "Отворете jetbrains.com/pycharm/download и изтеглете PyCharm."
+                },
+                {
+                  "title": "Инсталатор",
+                  "text": "Отворете файла и натиснете Next при избора на папка."
+                },
+                {
+                  "title": "Опции",
+                  "text": "Отметнете Create Desktop Shortcut, Add Open Folder as Project и асоцииране на `.py` файловете."
+                },
+                {
+                  "title": "Завършване",
+                  "text": "Next, Install, изчакайте и натиснете Finish."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Важно за версиите:",
+              "text": "От 2025 г. отделното издание Community вече не се разпространява. Има един продукт PyCharm: основните функции са безплатни, а платените Pro функции имат пробен период. За обучението платен абонамент не е нужен."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "jetbrains.com/pycharm/download",
+                  "url": "https://www.jetbrains.com/pycharm/download/",
+                  "icon": "fas fa-download"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-s4",
+      "kind": "content",
+      "title": "4. Нов проект и първа програма",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-1-2-t4-card",
+          "title": "Първият проект",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Нов проект",
+                  "text": "Стартирайте PyCharm и изберете New Project, тип Pure Python."
+                },
+                {
+                  "title": "Местоположение",
+                  "text": "Например `C:\\Users\\Ученик\\Desktop\\python`."
+                },
+                {
+                  "title": "Интерпретатор",
+                  "text": "Изберете нова виртуална среда (Virtualenv). В Base interpreter трябва да се вижда пътят до `python.exe`. После натиснете Create."
+                },
+                {
+                  "title": "Нов файл",
+                  "text": "Десен бутон върху папката на проекта, New, Python File, име hello."
+                },
+                {
+                  "title": "Стартиране",
+                  "text": "Зеленият бутон горе вдясно, Shift + F10 или десен бутон и Run hello."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Готово:",
+              "text": "Съобщението Process finished with exit code 0 означава, че средата работи правилно. Ако Base interpreter е празно, посочете `python.exe` ръчно, обикновено в папка `AppData\\Local\\Programs\\Python`."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-1-2-p2",
+              "mode": "static",
+              "title": "hello.py",
+              "code": "print(\"Здравей, свят!\")\nprint(\"Аз пиша на Python!\")\nime = input(\"Как се казваш? \")\nprint(\"Здравей,\", ime)"
+            },
+            {
+              "type": "code-playground",
+              "id": "python-1-2-p3",
+              "mode": "static",
+              "title": "Изход в прозореца Run",
+              "code": "Здравей, свят!\nАз пиша на Python!\nКак се казваш? Мария\nЗдравей, Мария\n\nProcess finished with exit code 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-s5",
+      "kind": "content",
+      "title": "5. Виртуална среда и библиотеки",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-1-2-venv-card",
+          "title": "Виртуална среда",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Виртуалната среда** е отделна папка на проекта, обикновено `.venv`, със собствен интерпретатор и собствени библиотеки. Така два проекта могат да ползват различни версии на една библиотека, без да си пречат."
+            },
+            {
+              "type": "text",
+              "text": "PyCharm я създава заедно с новия проект, а терминалът му я включва сам. Затова в началото на реда виждате `(.venv)`. Пакетите, инсталирани там, не се появяват в другите проекти."
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Пакетът уж е инсталиран",
+              "text": "Ако получите `ModuleNotFoundError`, проверете дали пред реда в терминала стои `(.venv)` и дали сте в същия проект."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-1-2-t5-card",
+          "title": "Терминал и пакети",
+          "body": [
+            {
+              "type": "text",
+              "text": "Библиотеките се инсталират в терминала на PyCharm (долната лента, раздел Terminal, или Alt + F12). Преди реда трябва да виждате (`.venv`)."
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Без терминал:",
+              "text": "File, Settings, Project, Python Interpreter, бутонът +, потърсете пакета и натиснете Install Package. Ако не виждате (`.venv`), затворете и отворете отново терминала и проверете интерпретатора."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-1-2-p4",
+              "mode": "static",
+              "title": "Terminal в PyCharm",
+              "code": "pip install gtts\npip install pygame\n\n# списък на инсталираните пакети\npip list"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-s6",
+      "kind": "content",
+      "title": "6. Клавишни комбинации и чести проблеми",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-1-2-t6-card",
+          "title": "Справка",
+          "body": [
+            {
+              "type": "table",
+              "columns": [
+                "Комбинация",
+                "Действие"
+              ],
+              "rows": [
+                [
+                  "`Shift + F10`",
+                  "Стартира програмата"
+                ],
+                [
+                  "`Ctrl + F2`",
+                  "Спира програмата"
+                ],
+                [
+                  "`Ctrl + S`",
+                  "Запазва файла"
+                ],
+                [
+                  "`Ctrl + Z`",
+                  "Отменя последното действие"
+                ],
+                [
+                  "`Ctrl + F`",
+                  "Търсене в кода"
+                ],
+                [
+                  "`Ctrl + D`",
+                  "Дублира реда"
+                ],
+                [
+                  "`Ctrl + /`",
+                  "Коментира или разкоментира ред"
+                ],
+                [
+                  "`Alt + F12`",
+                  "Отваря Terminal"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Проблем",
+                "Решение"
+              ],
+              "rows": [
+                [
+                  "No Python interpreter configured",
+                  "File, Settings, Python Interpreter: посочете `python.exe`."
+                ],
+                [
+                  "`ModuleNotFoundError: No module named 'gtts'`",
+                  "Изпълнете `pip install gtts` в терминала, като виждате (`.venv`)."
+                ],
+                [
+                  "`pip` is not recognized",
+                  "Python не е в `PATH`. Инсталирайте го отново с отметката."
+                ],
+                [
+                  "Прозорецът с програмата се затваря веднага",
+                  "Добавете `input()` накрая или стартирайте от терминала."
+                ],
+                [
+                  "Кирилицата се показва като ?????",
+                  "Запазете файла като UTF-8 (File, File Encoding, UTF-8)."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-task",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Работеща среда",
+          "lead": "Подгответе компютъра си за курса.",
+          "steps": [
+            "Инсталирайте Python и проверете версията в Command Prompt.",
+            "Инсталирайте PyCharm и създайте проект с виртуална среда.",
+            "Напишете `hello.py`, който пита за име и клас и поздравява с тях.",
+            "Отворете терминала в PyCharm и проверете, че пред реда стои `(.venv)`.",
+            "Изпълнете `pip list`, после `pip install gtts` и пак `pip list`. Кои редове са нови?",
+            "Намерете папката `.venv` в дървото на проекта."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-1-2-questions",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Въпроси с избор",
+          "questions": [
+            {
+              "question": "Какво показва този изход?",
+              "code": "> python --version\nPython 3.14.0",
+              "options": [
+                "Python е инсталиран и системата го намира",
+                "PyCharm е инсталиран",
+                "Проектът има виртуална среда",
+                "Библиотеките са обновени"
+              ],
+              "correctIndex": 0,
+              "explanation": "Командата пита интерпретатора за версията му."
+            },
+            {
+              "question": "Какво означава `(.venv)` в началото на реда?",
+              "code": "(.venv) > pip list",
+              "options": [
+                "Командите работят с виртуалната среда на проекта",
+                "Python не е намерен",
+                "Терминалът е на друг компютър",
+                "Проектът е изтрит"
+              ],
+              "correctIndex": 0,
+              "explanation": "Пакетите се търсят и инсталират в средата на този проект."
+            },
+            {
+              "question": "Какво ще видите след втората команда?",
+              "code": "(.venv) > pip install pygame\n(.venv) > pip list",
+              "options": [
+                "Списък с инсталираните пакети, сред които `pygame`",
+                "Само версията на Python",
+                "Кода на библиотеката `pygame`",
+                "Празен екран, защото списъкът се изчиства"
+              ],
+              "correctIndex": 0,
+              "explanation": "`pip list` изброява пакетите в текущата среда."
+            },
+            {
+              "question": "Програмата спира с това съобщение. Какво ще направите?",
+              "code": "ModuleNotFoundError: No module named 'gtts'",
+              "options": [
+                "`pip install gtts` в терминала на проекта",
+                "Преинсталирам Windows",
+                "Преименувам файла на `gtts.py`",
+                "Изтривам папката `.venv` и стартирам пак"
+              ],
+              "correctIndex": 0,
+              "explanation": "Библиотеката липсва в средата, с която се изпълнява проектът."
+            },
+            {
+              "question": "Два проекта искат различни версии на една библиотека. Кое решава проблема?",
+              "options": [
+                "Всеки проект има своя виртуална среда",
+                "Инсталират се двете версии една върху друга",
+                "Преименува се едната библиотека",
+                "Двата проекта се обединяват"
+              ],
+              "correctIndex": 0,
+              "explanation": "Средите пазят библиотеките разделени."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-1-2-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-1-2-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-1-2-glossary",
+              "items": [
+                {
+                  "term": "Интерпретатор",
+                  "definition": "Програма, която изпълнява кода на Python."
+                },
+                {
+                  "term": "IDE",
+                  "definition": "Интегрирана среда за разработка с редактор и инструменти."
+                },
+                {
+                  "term": "Виртуална среда",
+                  "definition": "Отделен набор от библиотеки за един проект."
+                },
+                {
+                  "term": "pip",
+                  "definition": "Инструмент за инсталиране на библиотеки."
+                },
+                {
+                  "term": "PATH",
+                  "definition": "Списък с папки, в които системата търси програми."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "id": "html-7-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "7.1 Box Model - кутиен модел",
+  "meta": "HTML/CSS // CSS ПОДРЕДБА",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-vector-square",
+  "sections": [
+    {
+      "id": "html-7-1-s1",
+      "kind": "content",
+      "title": "Четирите слоя",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-7-1-s1-c1",
+          "title": "Слоевете на кутията",
+          "body": [
+            {
+              "type": "text",
+              "text": "Браузърът рисува всеки елемент като правоъгълна кутия. Ако разбирате от какво се състои тя, спирате да налучквате защо нещо не се побира или стои твърде близо до съседа си. Отвътре навън слоевете са четири:"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Content",
+                  "text": "Самото съдържание, с размери `width` и `height`."
+                },
+                {
+                  "title": "Padding",
+                  "text": "Вътрешно разстояние между съдържанието и рамката. Има фона на елемента."
+                },
+                {
+                  "title": "Border",
+                  "text": "Рамката около кутията."
+                },
+                {
+                  "title": "Margin",
+                  "text": "Външно разстояние до съседните елементи. Винаги е прозрачно."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Използвайте `padding`, когато искате въздух вътре в картата, и `margin`, когато искате разстояние между две карти."
+            },
+            {
+              "type": "text",
+              "text": "Вертикалните `margin` на два съседни блока не се събират, а се сливат: между тях остава по-голямото. Това изненадва, когато разстоянието излезе по-малко от очакваното."
+            },
+            {
+              "type": "predict",
+              "question": "Синята кутия има `width: 180px`. Колко широка ще се вижда?",
+              "explanation": "`232px`: 180 за съдържанието, по 20 вътрешно разстояние от двете страни и по 6 рамка. `margin` е извън нея."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-7-1-p1",
+              "mode": "live",
+              "title": "Видимият кутиен модел",
+              "code": "<div class=\"outer\">\n  <div class=\"product-card\">Съдържание</div>\n</div>\n<style>\n  body {\n    font-family: Arial, sans-serif;\n  }\n  .outer {\n    background: #fde68a;\n    display: inline-block;\n  }\n  .product-card {\n    width: 180px;\n    padding: 20px;\n    border: 6px solid #1a2744;\n    border-radius: 12px;\n    margin: 24px;\n    background: #bfdbfe;\n  }\n</style>"
+            },
+            {
+              "type": "try",
+              "text": "Увеличете `margin` на `48px` и наблюдавайте жълтото поле около кутията."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-7-1-s1-c2",
+          "title": "Трите разстояния",
+          "body": [
+            {
+              "type": "text",
+              "text": "Едно и също число изглежда различно според слоя, в който го сложите."
+            },
+            {
+              "type": "text",
+              "text": "Когато нещо не стои където очаквате, изберете го с F12: схемата показва четирите слоя с различни цветове и техните размери."
+            },
+            {
+              "type": "text",
+              "text": "Пресмятайте от вътре навън: съдържание, после два пъти вътрешното разстояние и два пъти рамката. Външното разстояние не влиза в размера на кутията, но заема място на страницата. Ако две карти не се побират една до друга, проверете точно тази сметка."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-7-1-p2",
+              "mode": "live",
+              "title": "Попълнете имената",
+              "code": "<div class=\"card\">Процесор</div>\n<style>\n  .card {\n    background: #bfdbfe;\n    ___: 16px;\n    ___: 2px solid #1a2744;\n    ___: 24px;\n  }\n</style>",
+              "task": "Попълнете трите свойства: вътрешно разстояние `16px`, рамка и външно разстояние `24px`.",
+              "checks": [
+                {
+                  "label": "Вътрешно разстояние",
+                  "hint": "Кой слой е между съдържанието и рамката?",
+                  "selector": ".card",
+                  "style": {
+                    "padding-top": "16px"
+                  }
+                },
+                {
+                  "label": "Рамка",
+                  "hint": "Кое свойство приема дебелина, стил и цвят?",
+                  "selector": ".card",
+                  "style": {
+                    "border-top-width": "2px",
+                    "border-top-style": "solid"
+                  }
+                },
+                {
+                  "label": "Външно разстояние",
+                  "hint": "Кой слой отделя кутията от съседите?",
+                  "selector": ".card",
+                  "style": {
+                    "margin-top": "24px"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-7-1-s2",
+      "kind": "content",
+      "title": "Кратки записи и box-sizing",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-7-1-s2-c1",
+          "title": "Кратки записи",
+          "body": [
+            {
+              "type": "text",
+              "text": "`margin` и `padding` приемат една, две или четири стойности. Една важи за всички страни. Две са за горе и долу, после за ляво и дясно. Четири вървят по часовниковата стрелка: горе, дясно, долу, ляво. `margin: 0 auto` центрира блок, на който е зададена ширина."
+            },
+            {
+              "type": "text",
+              "text": "Рамката също има кратък запис: дебелина, стил и цвят, например `2px solid navy`. Без стил рамка не се вижда."
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Нулиране",
+              "text": "Проектът започва с правилото `*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }`, за да изравни разликите между браузърите."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-7-1-card",
+              "mode": "static",
+              "title": "Продуктовата карта в style.css",
+              "code": ".product-card {\n  /* ширина */\n  width: 280px;\n  /* всички страни */\n  padding: 20px;\n  /* горе/долу, ляво/дясно: замества горния ред */\n  padding: 16px 20px;\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n  /* разстоянията идват от gap */\n  margin: 0;\n  /* padding влиза в ширината */\n  box-sizing: border-box;\n}"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-7-1-s2-c2",
+          "title": "content-box срещу border-box",
+          "body": [
+            {
+              "type": "text",
+              "text": "По подразбиране `width` описва само съдържанието (`content-box`), а `padding` и рамката се добавят отгоре. С `border-box` зададената ширина е цялата видима кутия, затова размерите се смятат наум."
+            },
+            {
+              "type": "text",
+              "text": "Затова проектът задава `border-box` на всички елементи: карта с `width: 280px` остава точно толкова, каквото и вътрешно разстояние да получи."
+            },
+            {
+              "type": "pair",
+              "question": "И двете кутии имат `width: 220px`. Защо лявата е по-широка?",
+              "explanation": "Отляво към 220 се добавят 40 вътрешно разстояние и 10 рамка: общо 270. Отдясно всичко се побира в 220.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-7-1-p3",
+                  "mode": "live",
+                  "title": "content-box",
+                  "code": "<div>220px</div>\n<style>\n  div {\n    width: 220px;\n    padding: 20px;\n    border: 5px solid #2563eb;\n    box-sizing: content-box;\n  }\n</style>",
+                  "layout": "stacked",
+                  "height": 110
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-7-1-p4",
+                  "mode": "live",
+                  "title": "border-box",
+                  "code": "<div>220px</div>\n<style>\n  div {\n    width: 220px;\n    padding: 20px;\n    border: 5px solid #2563eb;\n    box-sizing: border-box;\n  }\n</style>",
+                  "layout": "stacked",
+                  "height": 110
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В левия прозорец сменете `content-box` на `border-box`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-7-1-s2-c3",
+          "title": "Центриране на колона",
+          "body": [
+            {
+              "type": "text",
+              "text": "Широкият ред текст се чете трудно, затова съдържанието обикновено стои в колона с `max-width` по средата на екрана. На тесен екран колоната сама се свива."
+            },
+            {
+              "type": "text",
+              "text": "Важно е да е `max-width`, а не `width`: постоянната ширина би накарала телефона да превърта настрани."
+            },
+            {
+              "type": "predict",
+              "question": "Къде ще застане кутията?",
+              "explanation": "По средата: `auto` разделя свободното място поравно отляво и отдясно."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-7-1-p5",
+              "mode": "live",
+              "title": "Колоната",
+              "code": "<div class=\"container\">Съдържание</div>\n<style>\n  .container {\n    max-width: 260px;\n    margin: 0 auto;\n    padding: 16px;\n    background: #bfdbfe;\n  }\n</style>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-7-1-s3",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-7-1-s3-c1",
+          "title": "Картата излиза от колоната",
+          "body": [
+            {
+              "type": "text",
+              "text": "Картите трябва да са широки точно колкото колоната (`240px`) и да имат `12px` разстояние отдолу."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-7-1-p6",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<div class=\"column\">\n  <div class=\"card\">RTX 4070</div>\n  <div class=\"card\">Ryzen 7</div>\n</div>\n<style>\n  .column { width: 240px; background: #eee; }\n  .card {\n    width: 100%;\n    padding: 20px;\n    border: 4px solid navy;\n    margin-botom: 12px;\n  }\n</style>",
+              "checks": [
+                {
+                  "label": "Картата се побира",
+                  "hint": "Към ширината 100% се добавят `padding` и рамката. Кое свойство променя това?",
+                  "selector": ".card",
+                  "size": {
+                    "width": 240
+                  }
+                },
+                {
+                  "label": "Разстояние отдолу",
+                  "hint": "Прочетете името на свойството буква по буква.",
+                  "selector": ".card",
+                  "style": {
+                    "margin-bottom": "12px"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-7-1-s4",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Разстояния в сайта",
+          "lead": "Приложете кутийния модел върху своя проект.",
+          "steps": [
+            "Добавете нулиращото правило в началото на стиловете.",
+            "Създайте клас `.container` с `max-width: 1100px`, `margin: 0 auto` и `padding: 0 24px`.",
+            "Дайте на секциите вертикален `padding` `64px`.",
+            "Оформете `.product-card` с рамка `1px solid`, ъгли `12px` и `padding` `20px`.",
+            "Пренесете кода в `style.css` и с F12 разгледайте схемата на кутийния модел на една карта."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-7-1-p7",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<section>\n  <div class=\"container\">\n    <article class=\"product-card\">AMD Ryzen 7</article>\n  </div>\n</section>\n<style>\n  /* нулиращо правило, .container, section\n     и .product-card */\n</style>",
+            "checks": [
+              {
+                "label": "Нулиращо правило",
+                "hint": "Звездичката избира всички елементи; задайте им начина на смятане.",
+                "selector": ".product-card",
+                "style": {
+                  "box-sizing": "border-box"
+                }
+              },
+              {
+                "label": "Колона",
+                "hint": "Две свойства: най-голяма ширина и странично вътрешно разстояние.",
+                "selector": ".container",
+                "style": {
+                  "max-width": "1100px",
+                  "padding-left": "24px"
+                }
+              },
+              {
+                "label": "Разстояние в секциите",
+                "hint": "Първата от двете стойности е за горе и долу.",
+                "selector": "section",
+                "style": {
+                  "padding-top": "64px",
+                  "padding-bottom": "64px"
+                }
+              },
+              {
+                "label": "Рамка на картата",
+                "hint": "Рамка, закръглени ъгли и вътрешно разстояние на класа.",
+                "selector": ".product-card",
+                "style": {
+                  "border-top-width": "1px",
+                  "border-top-left-radius": "12px",
+                  "padding-left": "20px"
+                }
+              }
+            ],
+            "height": 225
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-7-1-s5",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Кое разстояние е вътре в рамката?",
+              "options": [
+                "`padding`",
+                "`margin`",
+                "`border`",
+                "`width`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`padding` е между съдържанието и рамката."
+            },
+            {
+              "question": "Колко широк е елементът?",
+              "code": "div { width: 200px; padding: 20px; }",
+              "options": [
+                "`240px`",
+                "`200px`",
+                "`220px`",
+                "`160px`"
+              ],
+              "correctIndex": 0,
+              "explanation": "По 20 от двете страни."
+            },
+            {
+              "question": "А тук?",
+              "code": "div { width: 200px; padding: 20px;\n      box-sizing: border-box; }",
+              "options": [
+                "`200px`",
+                "`240px`",
+                "`160px`",
+                "`220px`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`padding` влиза в ширината."
+            },
+            {
+              "question": "Колко е разстоянието отляво?",
+              "code": "p { margin: 10px 20px; }",
+              "options": [
+                "`20px`",
+                "`10px`",
+                "`30px`",
+                "`0`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Втората стойност е за ляво и дясно."
+            },
+            {
+              "question": "Колко е долното разстояние?",
+              "code": "p { padding: 1px 2px 3px 4px; }",
+              "options": [
+                "`3px`",
+                "`1px`",
+                "`2px`",
+                "`4px`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Редът е горе, дясно, долу, ляво."
+            },
+            {
+              "question": "Какъв е редът отвътре навън?",
+              "options": [
+                "`content`, `padding`, `border`, `margin`",
+                "`margin`, `border`, `padding`, `content`",
+                "`content`, `margin`, `border`, `padding`",
+                "`padding`, `content`, `border`, `margin`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Това е кутийният модел."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-7-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-7-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-7-1-glossary",
+              "items": [
+                {
+                  "term": "Box Model",
+                  "definition": "Моделът, по който всеки елемент е кутия от четири слоя."
+                },
+                {
+                  "term": "padding",
+                  "definition": "Вътрешното разстояние между съдържанието и рамката."
+                },
+                {
+                  "term": "border",
+                  "definition": "Рамката около кутията."
+                },
+                {
+                  "term": "margin",
+                  "definition": "Външното разстояние до съседните елементи."
+                },
+                {
+                  "term": "box-sizing",
+                  "definition": "Свойство, което определя кое влиза в ширината."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

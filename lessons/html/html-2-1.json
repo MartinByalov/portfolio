@@ -1,0 +1,467 @@
+{
+  "id": "html-2-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "2.1 Скелет на HTML документ",
+  "meta": "HTML/CSS // ВЪВЕДЕНИЕ В HTML",
+  "themeClass": "theme-blue",
+  "icon": "fa-brands fa-html5",
+  "sections": [
+    {
+      "id": "html-2-1-s1",
+      "kind": "content",
+      "title": "Таг, елемент и атрибут",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-2-1-s1-c1",
+          "title": "Как се записва елемент",
+          "body": [
+            {
+              "type": "text",
+              "text": "HTML описва страницата с **тагове** в ъглови скоби. Отварящият таг, съдържанието и затварящият таг заедно образуват **елемент**. Затварящият се познава по наклонената черта. Някои елементи нямат съдържание и затова нямат затварящ таг: `<br>` прави нов ред, а `<img>` показва картинка."
+            },
+            {
+              "type": "text",
+              "text": "Посетителят не вижда таговете. Браузърът ги прочита и по тях решава как да подреди съдържанието, затова един и същ текст изглежда различно като заглавие и като абзац."
+            },
+            {
+              "type": "text",
+              "text": "**Атрибутът** добавя информация към елемента. Пише се в отварящия таг като име и стойност в кавички, например `title=\"Подсказка\"` или `href=\"products.html\"`."
+            },
+            {
+              "type": "predict",
+              "question": "Къде ще се види текстът от атрибута `title`?",
+              "explanation": "Не се изписва на страницата. Появява се като подсказка, когато задържите мишката върху реда."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-2-1-p1",
+              "mode": "live",
+              "title": "Първи елементи",
+              "code": "<h1>Моята първа страница</h1>\n<p>Това е <strong>параграф</strong>.</p>\n<p title=\"Подсказка\">Задръжте мишката тук.</p>",
+              "height": 209
+            },
+            {
+              "type": "try",
+              "text": "Сменете `strong` с `em`, тага за наблягане, на двете места."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-2-1-s1-c2",
+          "title": "Вложеност",
+          "body": [
+            {
+              "type": "text",
+              "text": "Елементите се влагат един в друг. Вътрешният трябва да се затвори преди външния, както скобите в математиката. Това се нарича **вложеност**."
+            },
+            {
+              "type": "text",
+              "text": "Отстъпите в кода показват кой елемент в кой стои. Браузърът не ги изисква, но с тях грешките се намират много по-лесно, особено когато страницата стане дълга."
+            },
+            {
+              "type": "pair",
+              "question": "В десния код липсва един таг. Какво се променя?",
+              "explanation": "Без `</strong>` удебеляването не спира след първата дума и обхваща остатъка от реда. Браузърът не показва грешка, а гадае.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-2-1-p2",
+                  "mode": "live",
+                  "title": "Затворен",
+                  "code": "<p><strong>Нова</strong> стока</p>",
+                  "layout": "stacked",
+                  "height": 90
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-2-1-p3",
+                  "mode": "live",
+                  "title": "Незатворен",
+                  "code": "<p><strong>Нова стока</p>",
+                  "layout": "stacked",
+                  "height": 90
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Честа грешка",
+              "text": "Кръстосани тагове като `<p><strong>Текст</p></strong>`. Затваряйте в обратен ред на отварянето."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-2-1-s1-c3",
+          "title": "Попълнете атрибутите",
+          "body": [
+            {
+              "type": "text",
+              "text": "Името на атрибута казва какъв вид информация следва."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-2-1-p4",
+              "mode": "live",
+              "title": "Два атрибута",
+              "code": "<p ___=\"Цена с ДДС\">270 €</p>\n<a ___=\"products.html\">Продукти</a>",
+              "task": "Първият ред трябва да показва подсказка, а вторият да води към `products.html`.",
+              "checks": [
+                {
+                  "label": "Цената има подсказка",
+                  "hint": "Кой атрибут показва текст при задържане на мишката?",
+                  "selector": "p[title=\"Цена с ДДС\"]"
+                },
+                {
+                  "label": "Връзката има адрес",
+                  "hint": "Кой атрибут казва накъде води връзката?",
+                  "selector": "a[href=\"products.html\"]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-2-1-s2",
+      "kind": "content",
+      "title": "Задължителна структура",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-2-1-s2-c1",
+          "title": "Скелетът на документа",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всяка страница има един и същ скелет. `<!DOCTYPE html>` казва на браузъра, че документът е HTML5; без него той минава в режим за стари сайтове и размерите може да се объркат. Всичко останало е в елемента `html`, чийто атрибут `lang` посочва езика."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "head",
+                  "text": "Информация за страницата, която не се показва в нея."
+                },
+                {
+                  "title": "body",
+                  "text": "Всичко, което посетителят вижда."
+                },
+                {
+                  "title": "meta charset",
+                  "text": "**Кодировката** UTF-8. Без нея кирилицата може да се покаже като неразбираеми знаци."
+                },
+                {
+                  "title": "meta viewport",
+                  "text": "Казва на телефона да нагласи ширината спрямо екрана си."
+                },
+                {
+                  "title": "title",
+                  "text": "Името на раздела в браузъра и заглавието в търсачките."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "`header`, `main` и `footer` са горната част, основното съдържание и долната лента. `script` стои последен в `body`, за да са създадени елементите, преди скриптът да ги потърси."
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Честа грешка",
+              "text": "Видим елемент, например `h1`, поставен в `head`. Браузърът приема, че тази част е свършила, и всичко след него отива в `body`."
+            },
+            {
+              "type": "text",
+              "text": "В TechParts BG двете страници, `index.html` и `products.html`, имат един и същ скелет. Различават се по заглавието на раздела и по съдържанието в `main`."
+            },
+            {
+              "type": "predict",
+              "question": "Появява ли се в прозореца текстът от `title`?",
+              "explanation": "Не. `title` е в `head` и се показва само в раздела на браузъра."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-2-1-p5",
+              "mode": "live",
+              "title": "index.html",
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\"\n    content=\"width=device-width,\n    initial-scale=1.0\">\n  <title>TechParts BG - Начало</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <header>Навигация и лого</header>\n  <main>Основно съдържание</main>\n  <footer>Долна лента</footer>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+            },
+            {
+              "type": "try",
+              "text": "Сменете текста и в `header`, и в `title`. Кой от двата виждате в прозореца?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-2-1-s3",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-2-1-s3-c1",
+          "title": "Объркан скелет",
+          "body": [
+            {
+              "type": "text",
+              "text": "Страницата трябва да е на български, а кодировката и заглавието на раздела да са в `head`. Главното заглавие се вижда на страницата, значи мястото му е другаде."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-2-1-p6",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <h1>TechParts BG</h1>\n  <meta charset=\"UTF-8\">\n</head>\n<body>\n  <title>Магазин</title>\n  <main>Добре дошли!</main>\n</body>\n</html>",
+              "checks": [
+                {
+                  "label": "Езикът е български",
+                  "hint": "Кой атрибут на `html` посочва езика?",
+                  "selector": "html[lang=\"bg\"]:not([data-preview])"
+                },
+                {
+                  "label": "Заглавието на раздела е в head",
+                  "hint": "Коя част пази информацията за страницата?",
+                  "selector": "head > title"
+                },
+                {
+                  "label": "Кодировката остава в head",
+                  "hint": "Видим елемент в `head` приключва тази част преждевременно.",
+                  "selector": "head > meta[charset]:not([data-preview])"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-2-1-s4",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Скелетът на TechParts BG",
+          "lead": "Напишете структурата на началната страница, после я запазете в своя файл `index.html`.",
+          "steps": [
+            "Добавете `<!DOCTYPE html>` и елемент `html` с `lang=\"bg\"`.",
+            "В `head` поставете `meta charset`, `meta viewport`, `title` и връзка към `style.css`.",
+            "В `body` поставете `header`, `main` и `footer` с по един ред текст.",
+            "Преди затварящия `body` добавете `script` с `src=\"script.js\"`.",
+            "Отворете файла в браузър и проверете името на раздела."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-2-1-p7",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<!-- Напишете цялата структура на страницата -->\n",
+            "checks": [
+              {
+                "label": "DOCTYPE и български език",
+                "hint": "Кой ред стои пръв и кой елемент носи езика?",
+                "selector": "html[lang=\"bg\"]:not([data-preview])",
+                "doctype": true
+              },
+              {
+                "label": "Кодировка",
+                "hint": "Нужен е `meta` с атрибута за знаците.",
+                "selector": "head > meta[charset]:not([data-preview])"
+              },
+              {
+                "label": "Viewport",
+                "hint": "Вторият `meta` описва ширината на екрана.",
+                "selector": "head > meta[name=\"viewport\"][content]"
+              },
+              {
+                "label": "Име на раздела",
+                "hint": "Кой елемент в `head` дава името?",
+                "selector": "head > title:not(:empty)"
+              },
+              {
+                "label": "Връзка към стиловете",
+                "hint": "Външният стил се свързва в `head`.",
+                "selector": "head > link[rel=\"stylesheet\"][href=\"style.css\"]"
+              },
+              {
+                "label": "Горна част",
+                "hint": "Видимите части са в `body`.",
+                "selector": "body > header:not(:empty)"
+              },
+              {
+                "label": "Основно съдържание",
+                "hint": "Кой елемент е за главното съдържание?",
+                "selector": "body > main:not(:empty)"
+              },
+              {
+                "label": "Долна лента",
+                "hint": "Остава третата видима част.",
+                "selector": "body > footer:not(:empty)"
+              },
+              {
+                "label": "Скрипт",
+                "hint": "Скриптът е последен в `body` и сочи файл.",
+                "selector": "body > script[src=\"script.js\"]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-2-1-s5",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Къде се вижда текстът `Магазин`?",
+              "code": "<head>\n  <title>Магазин</title>\n</head>",
+              "options": [
+                "В раздела на браузъра",
+                "Най-горе на страницата",
+                "В долната лента",
+                "Никъде"
+              ],
+              "correctIndex": 0,
+              "explanation": "`title` дава името на раздела."
+            },
+            {
+              "question": "Какво се вижда на страницата?",
+              "code": "<p title=\"Нова\">Диск</p>",
+              "options": [
+                "`Диск`",
+                "`Нова`",
+                "`Нова Диск`",
+                "`title=\"Нова\"`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Атрибутът не се изписва."
+            },
+            {
+              "question": "Коя дума е удебелена?",
+              "code": "<p><strong>А</strong> Б</p>",
+              "options": [
+                "Само `А`",
+                "Само `Б`",
+                "И двете",
+                "Нито една"
+              ],
+              "correctIndex": 0,
+              "explanation": "`strong` затваря след `А`."
+            },
+            {
+              "question": "Кой запис е правилно вложен?",
+              "options": [
+                "`<p><em>Хей</em></p>`",
+                "`<p><em>Хей</p></em>`",
+                "`<p><em>Хей</em><p>`",
+                "`</p><em>Хей</em><p>`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Вътрешният елемент се затваря първи."
+            },
+            {
+              "question": "Колко атрибута има този елемент?",
+              "code": "<img src=\"cpu.png\" alt=\"CPU\">",
+              "options": [
+                "Два",
+                "Един",
+                "Три",
+                "Нито един"
+              ],
+              "correctIndex": 0,
+              "explanation": "`src` и `alt`."
+            },
+            {
+              "question": "Защо е нужен редът `meta charset=\"UTF-8\"`?",
+              "options": [
+                "За да се показва правилно кирилицата",
+                "За да се зареди CSS",
+                "За да се центрира текстът",
+                "За да се изпълни скриптът"
+              ],
+              "correctIndex": 0,
+              "explanation": "Кодировката определя как се четат знаците."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-2-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-2-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-2-1-glossary",
+              "items": [
+                {
+                  "term": "Таг",
+                  "definition": "Означение в ъглови скоби, което описва част от документа."
+                },
+                {
+                  "term": "Елемент",
+                  "definition": "Отварящ таг, съдържание и затварящ таг заедно."
+                },
+                {
+                  "term": "Атрибут",
+                  "definition": "Допълнителна информация в отварящия таг."
+                },
+                {
+                  "term": "Вложеност",
+                  "definition": "Поставяне на един елемент вътре в друг."
+                },
+                {
+                  "term": "DOCTYPE",
+                  "definition": "Декларация, че документът е HTML5."
+                },
+                {
+                  "term": "head",
+                  "definition": "Частта с информация за страницата."
+                },
+                {
+                  "term": "body",
+                  "definition": "Частта с видимото съдържание."
+                },
+                {
+                  "term": "title",
+                  "definition": "Името на страницата в раздела на браузъра."
+                },
+                {
+                  "term": "Кодировка",
+                  "definition": "Начинът, по който знаците се записват и четат."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

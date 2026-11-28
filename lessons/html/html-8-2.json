@@ -1,0 +1,454 @@
+{
+  "id": "html-8-2",
+  "courseId": "html",
+  "style": "article",
+  "title": "8.2 Мобилно меню, филтър и проверка на форма",
+  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS BG",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-sliders",
+  "sections": [
+    {
+      "id": "html-8-2-s1",
+      "kind": "content",
+      "title": "Мобилно меню",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-2-s1-c1",
+          "title": "Отваряне и затваряне",
+          "body": [
+            {
+              "type": "text",
+              "text": "На телефон няма място за всички връзки в ред, затова TechParts BG ги скрива зад бутон `☰`. Разделението на труда е важно: **CSS** решава кое се вижда, а **JavaScript** само добавя и маха класа `open`. `classList.toggle()` връща `true`, когато е добавил класа, и така веднага знаете коя икона да покажете."
+            },
+            {
+              "type": "text",
+              "text": "Скриптът не сменя стилове един по един. Достатъчен е един клас, а CSS решава останалото, затова същият код работи и ако утре менюто се появява с анимация. Преди да ползвате елемент, проверявайте дали го има: `if (menuBtn && navLinks)`. Един и същ `script.js` се зарежда на двете страници."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-menu-css",
+              "mode": "static",
+              "title": "Стиловете на менюто",
+              "code": "#navLinks {\n  display: none;\n}\n#navLinks.open {\n  display: block;\n}"
+            },
+            {
+              "type": "text",
+              "text": "`forEach` изпълнява дадена функция за всеки намерен елемент: тук всяка връзка получава свой слушател, който затваря менюто."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще стане при натискане на бутона, а после на връзка?",
+              "explanation": "Менюто се отваря и бутонът става `✕`. Изборът на връзка затваря менюто и връща `☰`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p1",
+              "mode": "live",
+              "title": "Мобилно меню",
+              "code": "<button id=\"menuBtn\">☰</button>\n<ul id=\"navLinks\">\n  <li><a href=\"#\">Начало</a></li>\n  <li><a href=\"#\">Контакти</a></li>\n</ul>\n<script>\n  const menuBtn = document.querySelector('#menuBtn');\n  const navLinks =\n    document.querySelector('#navLinks');\n  menuBtn.addEventListener('click', () => {\n    const open = navLinks.classList.toggle('open');\n    menuBtn.textContent = open ? '✕' : '☰';\n  });\n  document.querySelectorAll('#navLinks a')\n    .forEach(link => {\n      link.addEventListener('click', () => {\n        navLinks.classList.remove('open');\n        menuBtn.textContent = '☰';\n      });\n    });\n</script>",
+              "setup": "<style>#navLinks { display: none; } #navLinks.open { display: block; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Сменете знака `✕` с думата `Затвори` и отворете менюто."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s2",
+      "kind": "content",
+      "title": "Филтър на продукти",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-2-s2-c1",
+          "title": "Показване по категория",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всяка карта носи `data-category`, а всеки бутон `data-filter`. Скриптът ги сравнява и показва или скрива картите. `dataset.category` чете атрибута `data-category`, също както `getAttribute()`. Нова категория не изисква промяна в скрипта: достатъчни са бутон и карти със същата стойност."
+            },
+            {
+              "type": "text",
+              "text": "Забележете схемата: събитие, прочитане на избора, обхождане и промяна на всеки елемент. По нея работят повечето филтри и раздели."
+            },
+            {
+              "type": "predict",
+              "question": "Кои карти ще останат след натискане на „Процесори“?",
+              "explanation": "Само картата с `data-category=\"cpu\"`. Другата получава `display: none`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p2",
+              "mode": "live",
+              "title": "Филтър по категория",
+              "code": "<button data-filter=\"all\">Всички</button>\n<button data-filter=\"cpu\">Процесори</button>\n<button data-filter=\"gpu\">Видеокарти</button>\n<div data-category=\"cpu\">Ryzen 7 7800X3D</div>\n<div data-category=\"gpu\">RTX 4070</div>\n<script>\n  const buttons = document.querySelectorAll('button');\n  const cards =\n    document.querySelectorAll('[data-category]');\n  buttons.forEach(button => {\n    button.addEventListener('click', () => {\n      buttons.forEach(b => b.className = '');\n      button.className = 'active';\n      const wanted = button.dataset.filter;\n      cards.forEach(card => {\n        const own = card.dataset.category;\n        const show = wanted === 'all' || wanted === own;\n        card.style.display = show ? '' : 'none';\n      });\n    });\n  });\n</script>",
+              "setup": "<style>.active { background: #1a2744; color: #fff; } [data-category] { padding: 8px; margin-top: 6px; background: #eff4ff; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Добавете категория `ram`: бутон и карта. Променяли ли сте JavaScript?"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-8-2-s2-c2",
+          "title": "Сърцето на филтъра",
+          "body": [
+            {
+              "type": "text",
+              "text": "Целият филтър е едно сравнение, повторено за всяка карта."
+            },
+            {
+              "type": "text",
+              "text": "Сравнението с `===` е вярно само ако двата низа съвпадат буква по буква, затова пишете категориите еднакво в бутона и в картите."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p3",
+              "mode": "live",
+              "title": "Попълнете скрипта",
+              "code": "<button data-filter=\"cpu\">Процесори</button>\n<div data-category=\"cpu\">Ryzen 7</div>\n<div data-category=\"gpu\">RTX 4070</div>\n<script>\n  const button = document.querySelector('button');\n  button.addEventListener('___', () => {\n    const cards = document.querySelectorAll('div');\n    cards.forEach(card => {\n      const show = card.dataset.___ === 'cpu';\n      card.style.display = show ? '' : 'none';\n    });\n  });\n</script>",
+              "task": "Заменете двете `___`: скриптът да реагира на натискане и да чете категорията на картата.",
+              "checks": [
+                {
+                  "label": "Другата карта се скрива",
+                  "hint": "Кое е името на събитието при натискане?",
+                  "selector": "[data-category=\"gpu\"]",
+                  "click": "button",
+                  "style": {
+                    "display": "none"
+                  }
+                },
+                {
+                  "label": "Процесорът остава",
+                  "hint": "Коя част от `data-category` се пише след `dataset.`?",
+                  "selector": "[data-category=\"cpu\"]",
+                  "style": {
+                    "display": "block"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s3",
+      "kind": "content",
+      "title": "Проверка на контактната форма",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-2-s3-c1",
+          "title": "Проверка преди изпращане",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Валидацията** проверява въведеното, преди да се използва. Браузърът умее простите проверки, но с JavaScript пишете свои съобщения и свои правила. `e.preventDefault()` спира изпращането, `trim()` маха интервалите в двата края, а `return` прекъсва проверката при първата грешка. Низ в обратни апострофи е **шаблонен низ**: `${name}` в него се заменя със стойността."
+            },
+            {
+              "type": "text",
+              "text": "Проверките са подредени от най-общата към най-конкретната и всяка казва ясно какво да се поправи. Те помагат на посетителя, но ако сайтът имаше сървър, той трябваше да провери данните отново."
+            },
+            {
+              "type": "text",
+              "text": "Пишете и проверявайте по една функция: първо менюто, после филтъра и накрая формата. Така, ако нещо се счупи, знаете коя е причината, а конзолата показва реда."
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "novalidate",
+              "text": "Атрибутът изключва вградената проверка на браузъра, за да виждате съобщенията от своя код."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-form",
+              "mode": "static",
+              "title": "Подготвено за вас: формата и помощните функции",
+              "code": "<form id=\"contactForm\" novalidate>\n  <input id=\"name\" placeholder=\"Вашето име\">\n  <input id=\"email\" type=\"email\" placeholder=\"Имейл\">\n  <textarea id=\"message\" placeholder=\"Съобщение...\"></textarea>\n  <button type=\"submit\">Изпрати</button>\n</form>\n<p id=\"formMsg\"></p>\n\n<script>\n  const form = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n  const read = id => form.querySelector(id).value.trim();\n  function showMsg(text, type) {\n    msgEl.textContent = text;\n    msgEl.className = type;\n    setTimeout(() => { msgEl.textContent = ''; }, 5000);\n  }\n</script>"
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще се покаже, ако натиснете „Изпрати“ при празни полета?",
+              "explanation": "Съобщението „Попълнете всички полета!“, оцветено като грешка."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p4",
+              "mode": "live",
+              "title": "Проверката",
+              "code": "<script>\n  form.addEventListener('submit', e => {\n    e.preventDefault();\n    const name = read('#name');\n    const email = read('#email');\n    const message = read('#message');\n    if (!name || !email || !message) {\n      showMsg('Попълнете всички полета!', 'error');\n      return;\n    }\n    if (!email.includes('@')) {\n      showMsg('Въведете валиден имейл!', 'error');\n      return;\n    }\n    showMsg(`Благодарим, ${name}!`, 'success');\n    form.reset();\n  });\n</script>",
+              "setup": "<form id=\"contactForm\" novalidate>  <input id=\"name\" placeholder=\"Вашето име\">  <input id=\"email\" type=\"email\" placeholder=\"Имейл\">  <textarea id=\"message\" placeholder=\"Съобщение...\"></textarea>  <button type=\"submit\">Изпрати</button></form><p id=\"formMsg\"></p><style>form > * { display: block; margin-bottom: 8px; } .error { color: #dc2626; } .success { color: #059669; }</style><script>\n  const form = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n  const read = id => form.querySelector(id).value.trim();\n  function showMsg(text, type) {\n    msgEl.textContent = text;\n    msgEl.className = type;\n    setTimeout(() => { msgEl.textContent = ''; }, 5000);\n  }\n</script>",
+              "task": "Добавете проверка дали съобщението е поне 10 знака.",
+              "checks": [
+                {
+                  "label": "Късо съобщение е грешка",
+                  "hint": "Сравнете дължината на текста с границата и прекъснете с `return`.",
+                  "selector": "#formMsg.error",
+                  "fill": {
+                    "#name": "Ани",
+                    "#email": "ani@mail.bg",
+                    "#message": "Кратко"
+                  },
+                  "click": "button"
+                },
+                {
+                  "label": "Дълго съобщение минава",
+                  "hint": "Проверката не бива да спира достатъчно дългите съобщения.",
+                  "selector": "#formMsg.success",
+                  "fill": {
+                    "#name": "Ани",
+                    "#email": "ani@mail.bg",
+                    "#message": "Търся нова видеокарта."
+                  },
+                  "click": "button"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-2-s4-c1",
+          "title": "Филтърът не филтрира",
+          "body": [
+            {
+              "type": "text",
+              "text": "След натискане на „Видеокарти“ трябва да остане само видеокартата. В скрипта има две грешки."
+            },
+            {
+              "type": "text",
+              "text": "Печатна грешка в име на свойство често не дава съобщение, а само стойност `undefined`, затова сравнението тихо излиза невярно."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p5",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<button data-filter=\"gpu\">Видеокарти</button>\n<div data-category=\"cpu\">Ryzen 7</div>\n<div data-category=\"gpu\">RTX 4070</div>\n<script>\n  const button = document.querySelector('button');\n  button.addEventListener('click', () => {\n    const wanted = button.dataset.filter;\n    document.querySelectorAll('div').forEach(card => {\n      const own = card.dataset.categroy;\n      card.style.display = own === wanted ? '' : 'hidden';\n    });\n  });\n</script>",
+              "setup": "<style>.active { background: #1a2744; color: #fff; } [data-category] { padding: 8px; margin-top: 6px; background: #eff4ff; }</style>",
+              "checks": [
+                {
+                  "label": "Процесорът се скрива",
+                  "hint": "Коя стойност на `display` скрива елемент?",
+                  "selector": "[data-category=\"cpu\"]",
+                  "click": "button",
+                  "style": {
+                    "display": "none"
+                  }
+                },
+                {
+                  "label": "Видеокартата остава",
+                  "hint": "Прочетете буква по буква името след `dataset.`.",
+                  "selector": "[data-category=\"gpu\"]",
+                  "style": {
+                    "display": "block"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Завършете script.js",
+          "lead": "HTML и стиловете са готови: `#menuBtn`, `#navLinks`, бутони `.filter-btn`, карти `.product-card`, форма `#contactForm` с полета `#name`, `#email`, `#message` и абзац `#formMsg`. Напишете трите функции.",
+          "steps": [
+            "Добавете мобилното меню: бутонът добавя и маха клас `open`.",
+            "Добавете филтъра на продуктите.",
+            "Добавете проверка на формата: при имейл без `@` дайте на `#formMsg` клас `error`.",
+            "Проверявайте дали елементите съществуват, преди да ги ползвате.",
+            "Пренесете кода в `script.js`, отворете двете страници и проверете конзолата за грешки."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-8-2-p6",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<script>\n  document.addEventListener('DOMContentLoaded', () => {\n    // 1. мобилно меню\n\n    // 2. филтър на продуктите\n\n    // 3. проверка на формата\n\n  });\n</script>",
+            "setup": "<button id=\"menuBtn\">☰</button><ul id=\"navLinks\"><li>Начало</li></ul><button class=\"filter-btn\" data-filter=\"all\">Всички</button><button class=\"filter-btn\" data-filter=\"gpu\">Видеокарти</button><div class=\"product-card\" data-category=\"cpu\">Ryzen 7</div><div class=\"product-card\" data-category=\"gpu\">RTX 4070</div><form id=\"contactForm\" novalidate>  <input id=\"name\" placeholder=\"Вашето име\">  <input id=\"email\" type=\"email\" placeholder=\"Имейл\">  <textarea id=\"message\" placeholder=\"Съобщение...\"></textarea>  <button type=\"submit\">Изпрати</button></form><p id=\"formMsg\"></p><style>#navLinks { display: none; } #navLinks.open { display: block; } form > * { display: block; margin-bottom: 8px; } .error { color: #dc2626; } .success { color: #059669; }</style>",
+            "checks": [
+              {
+                "label": "Менюто се отваря",
+                "hint": "Намерете бутона и списъка и сменяйте класа при клик.",
+                "selector": "#navLinks.open",
+                "click": "#menuBtn"
+              },
+              {
+                "label": "Филтърът скрива",
+                "hint": "Всеки бутон сравнява своя `data-filter` с категорията на картите.",
+                "selector": "[data-category=\"cpu\"]",
+                "click": "[data-filter=\"gpu\"]",
+                "style": {
+                  "display": "none"
+                }
+              },
+              {
+                "label": "Грешен имейл",
+                "hint": "Спрете изпращането и проверете за знака `@`.",
+                "selector": "#formMsg.error",
+                "fill": {
+                  "#name": "Ани",
+                  "#email": "ani.bg",
+                  "#message": "Здравейте, имам въпрос."
+                },
+                "click": "#contactForm button"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Кой отговаря за скриването на менюто на телефон?",
+              "options": [
+                "CSS, а JavaScript добавя класа `open`",
+                "Само HTML",
+                "Само сървърът",
+                "Самият бутон"
+              ],
+              "correctIndex": 0,
+              "explanation": "CSS решава кое се вижда."
+            },
+            {
+              "question": "Какво връща последният ред?",
+              "code": "<button data-filter=\"gpu\">\nbutton.dataset.filter",
+              "options": [
+                "`gpu`",
+                "`filter`",
+                "`data-filter`",
+                "`button`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`dataset.filter` чете `data-filter`."
+            },
+            {
+              "question": "Колко знака има резултатът?",
+              "code": "'  Ани  '.trim()",
+              "options": [
+                "`3`",
+                "`7`",
+                "`5`",
+                "`0`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Интервалите в двата края отпадат."
+            },
+            {
+              "question": "Какво връща изразът?",
+              "code": "'ani.bg'.includes('@')",
+              "options": [
+                "`false`",
+                "`true`",
+                "`0`",
+                "`null`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Знакът липсва."
+            },
+            {
+              "question": "Какво отпечатва?",
+              "code": "const name = 'Ани';\nconsole.log(`Здравей, ${name}!`);",
+              "options": [
+                "`Здравей, Ани!`",
+                "`Здравей, ${name}!`",
+                "`Здравей, name!`",
+                "Грешка"
+              ],
+              "correctIndex": 0,
+              "explanation": "Шаблонният низ вмъква стойността."
+            },
+            {
+              "question": "Защо проверяваме `if (form && msgEl)`?",
+              "options": [
+                "Един и същ скрипт се зарежда и на страница без форма",
+                "За да е по-бърз сървърът",
+                "За да се смени цветът",
+                "За да се изтрие формата"
+              ],
+              "correctIndex": 0,
+              "explanation": "Без проверката скриптът ще спре с грешка."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-8-2-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-8-2-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-8-2-glossary",
+              "items": [
+                {
+                  "term": "Валидация",
+                  "definition": "Проверка на въведените данни."
+                },
+                {
+                  "term": "Филтриране",
+                  "definition": "Показване само на елементите, отговарящи на условие."
+                },
+                {
+                  "term": "forEach",
+                  "definition": "Изпълнява функция за всеки елемент от списък."
+                },
+                {
+                  "term": "Шаблонен низ",
+                  "definition": "Низ в обратни апострофи, в който се вмъкват стойности."
+                },
+                {
+                  "term": "dataset",
+                  "definition": "Достъп до data атрибутите на елемент."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

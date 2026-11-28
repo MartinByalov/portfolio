@@ -1,0 +1,847 @@
+{
+  "id": "html-1-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "1.1 Въведение в HTML, CSS и JavaScript",
+  "meta": "HTML/CSS // КАК РАБОТИ УЕБЪТ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-globe",
+  "sections": [
+    {
+      "id": "html-1-1-s1",
+      "kind": "content",
+      "title": "Три езика, един резултат",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-1-1-s1-c1",
+          "title": "Роля на всеки език",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всяка уеб страница се сглобява от три неща, които браузърът прочита заедно. Разделянето има смисъл: можете да смените целия дизайн, без да пренаписвате текстовете. В проекта **TechParts BG**, сайт на магазин за компютърни компоненти, ще използвате и трите."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "HTML - структура",
+                  "text": "Казва **какво** има на страницата: заглавия, абзаци, бутони."
+                },
+                {
+                  "title": "CSS - стил",
+                  "text": "Казва **как изглежда** всеки елемент: цвят, размер, място."
+                },
+                {
+                  "title": "JavaScript - поведение",
+                  "text": "Казва **какво се случва**, когато човек натисне, напише или изчака."
+                }
+              ]
+            },
+            {
+              "type": "pair",
+              "question": "HTML кодът е един и същ. Защо двата резултата изглеждат различно?",
+              "explanation": "Вдясно е добавен `style` блок с две CSS правила. Съдържанието не е променено, променен е само видът му.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-1-1-p1",
+                  "mode": "live",
+                  "title": "Само HTML",
+                  "code": "<h1>TechParts BG</h1>\n<p>Части за вашия компютър.</p>",
+                  "layout": "stacked",
+                  "height": 130
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-1-1-p2",
+                  "mode": "live",
+                  "title": "HTML и CSS",
+                  "code": "<h1>TechParts BG</h1>\n<p>Части за вашия компютър.</p>\n<style>\n  h1 { color: #2563eb; }\n  p { font-style: italic; }\n</style>",
+                  "layout": "stacked",
+                  "height": 130
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В левия прозорец добавете `style` блок, който прави заглавието зелено."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s2",
+      "kind": "content",
+      "title": "HTML",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-1-1-s2-c1",
+          "title": "Тагове и структура",
+          "body": [
+            {
+              "type": "text",
+              "text": "HTML се пише с **тагове** в ъглови скоби. Повечето идват по двойки: отварящ `<p>`, съдържание и затварящ `</p>`. Таговете описват значението: `h1` казва, че това е главното заглавие, а не просто голям текст."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Таг",
+                "Предназначение"
+              ],
+              "rows": [
+                [
+                  "`<h1>` до `<h6>`",
+                  "Заглавия, `h1` е най-главното"
+                ],
+                [
+                  "`<p>`",
+                  "Абзац"
+                ],
+                [
+                  "`<a href=\"...\">`",
+                  "Връзка към друга страница"
+                ],
+                [
+                  "`<ul>`, `<ol>`, `<li>`",
+                  "Списък с точки или с номера и негов елемент"
+                ],
+                [
+                  "`<img src=\"...\">`",
+                  "Картинка"
+                ],
+                [
+                  "`<strong>`",
+                  "Важен, удебелен текст"
+                ],
+                [
+                  "`<div>`",
+                  "Блоков контейнер, който групира елементи"
+                ],
+                [
+                  "`<span>`",
+                  "Контейнер за част от ред"
+                ],
+                [
+                  "`<button>`",
+                  "Бутон"
+                ],
+                [
+                  "`<input>`",
+                  "Поле за въвеждане"
+                ],
+                [
+                  "`<br>`",
+                  "Нов ред, без затварящ таг"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "**Атрибутите** добавят информация към тага: `href` задава адреса на връзка, `src` файла на картинка, а `id` и `class` служат за стил и за достъп от JavaScript."
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Честа грешка",
+              "text": "Забравен затварящ таг. Браузърът не спира със съобщение, а гадае къде свършва елементът, и стилът „изтича“ върху следващия текст."
+            },
+            {
+              "type": "predict",
+              "question": "Кои части ще бъдат удебелени и къде ще има точки?",
+              "explanation": "Удебелени са заглавието и думата „отстъпка“. Точки има пред двата елемента `li`, защото са в неномериран списък `ul`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p3",
+              "mode": "live",
+              "title": "Магазин",
+              "code": "<h1>Магазин</h1>\n<p>Днес има <strong>отстъпка</strong>.</p>\n<ul>\n  <li>Памет</li>\n  <li>Диск</li>\n</ul>",
+              "height": 187
+            },
+            {
+              "type": "try",
+              "text": "Сменете `ul` с `ol` на двете места и вижте какво се появява пред редовете."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s2-c2",
+          "title": "Скелет на страницата",
+          "body": [
+            {
+              "type": "text",
+              "text": "Пълната страница има части: `head` носи информация, която не се вижда, а `body` съдържанието на екрана. Подробно ще ги разгледате в 2.1."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-skeleton",
+              "mode": "static",
+              "title": "index.html",
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Заглавие на страницата</title>\n</head>\n<body>\n  <h1>Здравей, свят!</h1>\n  <p>Това е абзац с текст.</p>\n  <a href=\"https://example.com\">Кликни тук</a>\n</body>\n</html>"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s2-c3",
+          "title": "Напишете сами",
+          "body": [
+            {
+              "type": "text",
+              "text": "Списъкът се състои от външен елемент и по един `li` за всеки ред."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p4",
+              "mode": "live",
+              "title": "Моите любими",
+              "code": "<h1>Моите любими</h1>\n<!-- Добавете абзац и неномериран\n     списък с три неща -->",
+              "checks": [
+                {
+                  "label": "Има абзац",
+                  "hint": "Кой таг описва обикновен абзац?",
+                  "selector": "p"
+                },
+                {
+                  "label": "Списъкът има три елемента",
+                  "hint": "Всеки ред в списъка е отделен елемент вътре в `ul`.",
+                  "selector": "ul li:nth-of-type(3)"
+                }
+              ],
+              "height": 208
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s3",
+      "kind": "content",
+      "title": "CSS",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-1-1-s3-c1",
+          "title": "Селектори и свойства",
+          "body": [
+            {
+              "type": "text",
+              "text": "CSS правилото има две части. **Селекторът** казва кои елементи се оформят, а в къдравите скоби стоят двойки свойство и стойност, разделени с точка и запетая. Селектор може да е име на таг (`p`), клас с точка (`.price`) или `id` с диез (`#main`)."
+            },
+            {
+              "type": "text",
+              "text": "Класът е за много елементи, а един `id` се среща само веднъж на страницата."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Свойство",
+                "Какво прави"
+              ],
+              "rows": [
+                [
+                  "`color`",
+                  "Цвят на текста"
+                ],
+                [
+                  "`background`",
+                  "Фон"
+                ],
+                [
+                  "`font-size`",
+                  "Размер на шрифта"
+                ],
+                [
+                  "`padding`, `margin`",
+                  "Вътрешно и външно разстояние"
+                ],
+                [
+                  "`border`, `border-radius`",
+                  "Рамка и заоблени ъгли"
+                ],
+                [
+                  "`display: flex`",
+                  "Гъвкава наредба (Flexbox), в 7.2"
+                ]
+              ]
+            },
+            {
+              "type": "predict",
+              "question": "Кой елемент ще получи син фон?",
+              "explanation": "Само `div` с клас `btn`. Правилото `#main` важи за външния контейнер и ограничава ширината му."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p5",
+              "mode": "live",
+              "title": "Селектори",
+              "code": "<div id=\"main\">\n  <p>Обикновен абзац.</p>\n  <div class=\"btn\">Бутон</div>\n  <div class=\"card\">Карта</div>\n</div>\n<style>\n  p { color: #666; }\n  .btn { background: #2563eb; color: white;\n         padding: 8px 14px; width: 80px;\n         border-radius: 8px; }\n  .card { border: 1px solid #ccc;\n          padding: 16px; margin: 12px 0; }\n  #main { max-width: 400px; margin: 0 auto; }\n</style>"
+            },
+            {
+              "type": "try",
+              "text": "Увеличете `padding` на бутона на `20px`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s3-c2",
+          "title": "Кое правило печели",
+          "body": [
+            {
+              "type": "text",
+              "text": "Ако две правила задават едно и също свойство на един елемент, печели по-точният селектор: клас пред име на таг, а `id` пред клас. Редът в кода тук не помага на по-слабото правило."
+            },
+            {
+              "type": "pair",
+              "question": "Правилото за `p` стои последно и в двата прозореца. Какъв ще е цветът във всеки?",
+              "explanation": "Отляво зелен: класът печели над името на тага. Отдясно червен: `id` печели и над класа.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-1-1-p6",
+                  "mode": "live",
+                  "title": "Клас и таг",
+                  "code": "<p class=\"note\">Здравей</p>\n<style>\n  .note { color: green; }\n  p { color: blue; }\n</style>",
+                  "layout": "stacked",
+                  "height": 90
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-1-1-p7",
+                  "mode": "live",
+                  "title": "id, клас и таг",
+                  "code": "<p class=\"note\" id=\"first\">Здравей</p>\n<style>\n  #first { color: red; }\n  .note { color: green; }\n  p { color: blue; }\n</style>",
+                  "layout": "stacked",
+                  "height": 90
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s3-c3",
+          "title": "Попълнете правилото",
+          "body": [
+            {
+              "type": "text",
+              "text": "Клас използвате, когато само някои от абзаците трябва да изглеждат различно."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p8",
+              "mode": "live",
+              "title": "Цената",
+              "code": "<p class=\"price\">270 €</p>\n<p>с включено ДДС</p>\n<style>\n  ___ {\n    color: green;\n    font-weight: ___;\n  }\n</style>",
+              "task": "Попълнете двете места така, че само цената да е зелена и удебелена.",
+              "checks": [
+                {
+                  "label": "Цената е зелена",
+                  "hint": "Как се пише селектор за клас?",
+                  "selector": ".price",
+                  "style": {
+                    "color": "green"
+                  }
+                },
+                {
+                  "label": "Цената е удебелена",
+                  "hint": "Коя стойност на `font-weight` прави текста дебел?",
+                  "selector": ".price",
+                  "style": {
+                    "font-weight": "bold"
+                  }
+                },
+                {
+                  "label": "Другият абзац остава обикновен",
+                  "hint": "Правилото трябва да важи само за елементите с класа.",
+                  "selector": "p:not(.price)",
+                  "style": {
+                    "font-weight": "normal"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s3-c4",
+          "title": "Три начина за включване",
+          "body": [
+            {
+              "type": "text",
+              "text": "Стилът може да стои на три места. **Inline** стилът, в атрибута `style`, важи за един елемент и бързо става трудно за поддръжка. **Вътрешният** блок `style` е удобен за една страница. **Външният** файл се свързва с `link` и един дизайн обслужва всички страници. Така работи TechParts BG."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-ways",
+              "mode": "static",
+              "title": "Три начина",
+              "code": "<!-- Inline: само за този елемент -->\n<p style=\"color: red\">Текст</p>\n\n<!-- Вътрешен: за една страница -->\n<style>\n  p { color: red; }\n</style>\n\n<!-- Външен файл: за целия сайт -->\n<link rel=\"stylesheet\" href=\"style.css\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s4",
+      "kind": "content",
+      "title": "JavaScript",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-1-1-s4-c1",
+          "title": "Интерактивност",
+          "body": [
+            {
+              "type": "text",
+              "text": "JavaScript е програмен език, който браузърът изпълнява, без да инсталирате нещо. Браузърът пази прочетената страница като дърво от обекти, наречено **DOM**. Когато скриптът промени обект в него, екранът се обновява веднага."
+            },
+            {
+              "type": "text",
+              "text": "`document.getElementById()` намира елемент по неговото `id`, а `textContent` е текстът в него. **Променливата** пази стойност под име, а **функцията** е блок от код, който се изпълнява при нужда. `addEventListener()` задава коя функция да се изпълни при събитие, например клик."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще пише до бутона след три клика?",
+              "explanation": "3. Всеки клик увеличава променливата `clicks` с 1 и записва новата стойност в `span`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p9",
+              "mode": "live",
+              "title": "Брояч",
+              "code": "<button id=\"btn\">Кликни ме</button>\n<span id=\"out\">0</span> кликвания\n<script>\n  let clicks = 0;\n  const btn = document.getElementById('btn');\n  btn.addEventListener('click', () => {\n    clicks = clicks + 1;\n    document.getElementById('out')\n      .textContent = clicks;\n  });\n</script>"
+            },
+            {
+              "type": "try",
+              "text": "Накарайте брояча да расте с 5 при всеки клик."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s4-c2",
+          "title": "Функция и условие",
+          "body": [
+            {
+              "type": "text",
+              "text": "Условието `if` изпълнява код само когато проверката е вярна. `counter++` увеличава с 1, а `===` проверява дали две стойности са равни. Тук функцията има име и се подава на `addEventListener()`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-script",
+              "mode": "static",
+              "title": "script.js",
+              "code": "let counter = 0;\n\nfunction increment() {\n  counter++;\n  document.getElementById('output')\n    .textContent = counter;\n  if (counter === 10) {\n    alert('Браво! Кликнахте 10 пъти!');\n  }\n}\n\nconst btn = document.getElementById('myBtn');\nbtn.addEventListener('click', increment);"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s4-c3",
+          "title": "Попълнете скрипта",
+          "body": [
+            {
+              "type": "text",
+              "text": "Една грешна буква в `id` е достатъчна, за да не намери скриптът нищо."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p10",
+              "mode": "live",
+              "title": "Брой и съобщение",
+              "code": "<button id=\"go\">Покажи</button>\n<p>Кликове: <span id=\"count\">0</span></p>\n<p id=\"msg\">...</p>\n<script>\n  let clicks = 0;\n  document.getElementById('go')\n    .addEventListener('click', () => {\n      clicks = clicks + ___;\n      document.getElementById('count')\n        .textContent = clicks;\n      document.getElementById('___')\n        .textContent = 'Готово!';\n    });\n</script>",
+              "task": "Попълнете двете места: броячът расте с 1, а под него се появява „Готово!“.",
+              "checks": [
+                {
+                  "label": "След клик броят е 1",
+                  "hint": "С колко трябва да расте променливата?",
+                  "selector": "#count",
+                  "click": "#go",
+                  "equals": "1"
+                },
+                {
+                  "label": "Появява се „Готово!“",
+                  "hint": "Прочетете кое `id` има абзацът за съобщението.",
+                  "selector": "#msg",
+                  "equals": "Готово!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s5",
+      "kind": "content",
+      "title": "Типове данни и полезни функции",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-1-1-s5-c1",
+          "title": "Видове стойности",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всяка стойност в JavaScript има тип и типът определя поведението ѝ: `2 + 3` дава 5, а `\"2\" + \"3\"` дава текста `23`."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Тип",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "`number`",
+                  "`42`, `3.14`"
+                ],
+                [
+                  "`string`",
+                  "`\"Здравей\"`"
+                ],
+                [
+                  "`boolean`",
+                  "`true` или `false`"
+                ],
+                [
+                  "`array`",
+                  "`[1, 2, 3]`"
+                ],
+                [
+                  "`object`",
+                  "`{ x: 10, y: 20 }`"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "**Масивът** (`array`) е подреден списък от стойности, например `[1, 2, 3]`. **Обектът** (`object`) събира стойности под имена, например `{ x: 10, y: 20 }`."
+            },
+            {
+              "type": "text",
+              "text": "Когато нещо не работи, натиснете F12 и отворете **Console**. Там `console.log()` отпечатва стойности, а грешките се показват с номера на реда."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-1-1-s5-c2",
+          "title": "Полезни функции",
+          "body": [
+            {
+              "type": "table",
+              "columns": [
+                "Функция",
+                "Предназначение"
+              ],
+              "rows": [
+                [
+                  "`console.log()`",
+                  "Отпечатва в конзолата (F12)"
+                ],
+                [
+                  "`alert()`",
+                  "Показва съобщение в прозорец"
+                ],
+                [
+                  "`addEventListener()`",
+                  "Слуша за събитие, например клик или клавиш"
+                ],
+                [
+                  "`setTimeout(fn, ms)`",
+                  "Изпълнява функцията след `ms` милисекунди"
+                ],
+                [
+                  "`Math.random()`",
+                  "Случайно число от 0 до 1, без самото 1"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Прозорците на `alert()` са изключени в прегледа тук: опитайте ги в свой файл."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще стане веднага след клика и какво половин секунда по-късно?",
+              "explanation": "Веднага на страницата нищо не се променя, само конзолата получава съобщение. След около половин секунда се появява случайно число между 0 и 1."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p11",
+              "mode": "live",
+              "title": "Случайно число",
+              "code": "<button id=\"roll\">Тегли число</button>\n<p id=\"result\">Още няма число.</p>\n<script>\n  document.getElementById('roll')\n    .addEventListener('click', () => {\n      console.log('Теглене...');\n      setTimeout(() => {\n        document.getElementById('result')\n          .textContent = Math.random();\n      }, 500);\n    });\n</script>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s6",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-1-1-s6-c1",
+          "title": "Бутонът не реагира",
+          "body": [
+            {
+              "type": "text",
+              "text": "Заглавието трябва да е червено, абзацът с размер `20px`, а бутонът да записва „Здравейте!“ в абзаца. Нито едно от трите не работи."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-1-1-p12",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<h1 class=\"title\">TechParts BG</h1>\n<p id=\"info\">Отворено всеки ден.</p>\n<button id=\"hello\">Поздрави</button>\n<style>\n  #title { color: red; }\n  .info { font-size: 20px; }\n</style>\n<script>\n  document.getElementById('hello')\n    .addEventListener('click', () => {\n      document.getElementById('Info')\n        .textContent = 'Здравейте!';\n    });\n</script>",
+              "checks": [
+                {
+                  "label": "Заглавието е червено",
+                  "hint": "Заглавието има клас или `id`? Селекторът трябва да отговаря.",
+                  "selector": "h1",
+                  "style": {
+                    "color": "red"
+                  }
+                },
+                {
+                  "label": "Абзацът е 20px",
+                  "hint": "Проверете дали точката или диезът са на мястото си.",
+                  "selector": "#info",
+                  "style": {
+                    "font-size": "20px"
+                  }
+                },
+                {
+                  "label": "Бутонът поздравява",
+                  "hint": "Главните и малките букви в `id` имат значение.",
+                  "selector": "#info",
+                  "click": "#hello",
+                  "equals": "Здравейте!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s7",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Първата ви страница",
+          "lead": "Приложете трите езика в един файл `index.html`.",
+          "steps": [
+            "Добавете заглавие `h1`, абзац и връзка с `href`.",
+            "В блока `style` оцветете заглавието в `#2563eb`.",
+            "Добавете бутон.",
+            "При клик върху бутона текстът на заглавието да стане `Готово!`."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-1-1-p13",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Моята първа страница</title>\n  <style>\n    /* Вашите стилове */\n  </style>\n</head>\n<body>\n  <!-- Заглавие, абзац, връзка и бутон -->\n\n  <script>\n    // Вашият JavaScript\n  </script>\n</body>\n</html>",
+            "checks": [
+              {
+                "label": "Има заглавие",
+                "hint": "Кой таг е за главното заглавие?",
+                "selector": "h1"
+              },
+              {
+                "label": "Има абзац",
+                "hint": "Обикновеният текст стои в собствен таг.",
+                "selector": "p"
+              },
+              {
+                "label": "Има връзка",
+                "hint": "Връзката се нуждае от адрес в атрибут.",
+                "selector": "a[href]"
+              },
+              {
+                "label": "Заглавието е синьо",
+                "hint": "Напишете правило за `h1` в блока `style`.",
+                "selector": "h1",
+                "style": {
+                  "color": "#2563eb"
+                }
+              },
+              {
+                "label": "Бутонът сменя заглавието",
+                "hint": "Намерете бутона, слушайте за клик и променете `textContent` на заглавието.",
+                "selector": "h1",
+                "click": "button",
+                "equals": "Готово!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-1-1-s8",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Коя част от реда ще бъде удебелена?",
+              "code": "<p>Цена: <strong>270 €</strong></p>",
+              "options": [
+                "Само `270 €`",
+                "Целият ред",
+                "Само `Цена:`",
+                "Нищо"
+              ],
+              "correctIndex": 0,
+              "explanation": "`strong` обхваща само сумата."
+            },
+            {
+              "question": "Кой елемент се оформя от правилото `.btn { color: red; }`?",
+              "options": [
+                "`<button class=\"btn\">`",
+                "`<btn>`",
+                "`<button id=\"btn\">`",
+                "`<div name=\"btn\">`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Точката означава клас."
+            },
+            {
+              "question": "Какъв цвят ще бъде абзацът?",
+              "code": "<p id=\"note\">Здравей</p>\n<style>\n  #note { color: green; }\n  p { color: blue; }\n</style>",
+              "options": [
+                "Зелен",
+                "Син",
+                "Черен",
+                "Смес от двата"
+              ],
+              "correctIndex": 0,
+              "explanation": "`id` селекторът е по-силен, макар да е записан преди другия."
+            },
+            {
+              "question": "Какво отпечатва конзолата?",
+              "code": "let c = 2;\nc = c + 3;\nconsole.log(c);",
+              "options": [
+                "`5`",
+                "`2`",
+                "`23`",
+                "`c`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Към 2 се добавя 3."
+            },
+            {
+              "question": "Какво се променя на страницата?",
+              "code": "document.getElementById('out')\n  .textContent = 'Да';",
+              "options": [
+                "Текстът на елемента с `id=\"out\"`",
+                "Заглавието на раздела",
+                "Всички елементи с клас `out`",
+                "Името на файла"
+              ],
+              "correctIndex": 0,
+              "explanation": "Търси се един елемент по `id`."
+            },
+            {
+              "question": "Какъв е типът на стойността `\"42\"`?",
+              "options": [
+                "`string`",
+                "`number`",
+                "`boolean`",
+                "`array`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Кавичките я правят текст."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-1-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-1-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-1-1-glossary",
+              "items": [
+                {
+                  "term": "HTML",
+                  "definition": "Език за структурата и съдържанието на уеб страница."
+                },
+                {
+                  "term": "CSS",
+                  "definition": "Език за външния вид на уеб страница."
+                },
+                {
+                  "term": "JavaScript",
+                  "definition": "Програмен език за поведението на страницата в браузъра."
+                },
+                {
+                  "term": "Таг",
+                  "definition": "Означение в ъглови скоби, което описва част от страницата."
+                },
+                {
+                  "term": "Селектор",
+                  "definition": "Частта от CSS правило, която избира елементите."
+                },
+                {
+                  "term": "DOM",
+                  "definition": "Страницата като дърво от обекти в браузъра."
+                },
+                {
+                  "term": "Променлива",
+                  "definition": "Име, под което пазим стойност."
+                },
+                {
+                  "term": "Функция",
+                  "definition": "Именуван или записан блок от код, който се изпълнява при нужда."
+                },
+                {
+                  "term": "Масив",
+                  "definition": "Подреден списък от стойности."
+                },
+                {
+                  "term": "Обект",
+                  "definition": "Стойности, събрани под имена."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

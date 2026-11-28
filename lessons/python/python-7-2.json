@@ -1,0 +1,554 @@
+{
+  "id": "python-7-2",
+  "courseId": "python",
+  "style": "article",
+  "title": "7.2 Наследяване, полиморфизъм и капсулиране",
+  "meta": "PYTHON // ОБЕКТИ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-sitemap",
+  "sections": [
+    {
+      "id": "python-7-2-s1",
+      "kind": "content",
+      "title": "Наследяване",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-2-s1-c1",
+          "title": "Клас, който надгражда",
+          "body": [
+            {
+              "type": "text",
+              "text": "Когато два класа имат общи неща, не ги пишете два пъти. **Наследяването** прави нов клас от съществуващ: **подкласът** получава атрибутите и методите на **родителския клас** и добавя свои. Родителят се пише в скоби след името."
+            },
+            {
+              "type": "text",
+              "text": "Кучето е животно: има име и може да се представи, а освен това лае. Обратното не е вярно, защото не всяко животно лае."
+            },
+            {
+              "type": "predict",
+              "question": "`Dog` няма метод `introduce`. Какво ще се отпечата?",
+              "output": "Аз съм Рекс\nБау!",
+              "explanation": "Python не намира метода в `Dog` и го взема от родителя. `bark()` е собствен метод."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p1",
+              "mode": "live",
+              "language": "python",
+              "title": "Куче и животно",
+              "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def introduce(self):\n        print(\"Аз съм\", self.name)\nclass Dog(Animal):\n    def bark(self):\n        print(\"Бау!\")\nrex = Dog(\"Рекс\")\nrex.introduce()\nrex.bark()"
+            },
+            {
+              "type": "try",
+              "text": "Създайте `Animal(\"Тото\")` и извикайте `bark()` за него. Прочетете грешката."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-7-2-s1-c2",
+          "title": "super()",
+          "body": [
+            {
+              "type": "text",
+              "text": "Ако подкласът има свой `__init__`, родителският не се изпълнява сам. Извиквате го със `super()`, за да не повтаряте присвояванията, и после добавяте новите атрибути."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p2",
+              "mode": "live",
+              "language": "python",
+              "title": "Спестовна сметка",
+              "code": "class Account:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\nclass SavingsAccount(Account):\n    def __init__(self, owner, balance, rate):\n        ___.__init__(owner, balance)\n        self.rate = rate\naccount = SavingsAccount(\"Ани\", 100, 5)\nprint(account.owner, account.balance, account.rate)",
+              "task": "Попълнете `___` така, че родителят да запише притежателя и наличността.",
+              "checks": [
+                {
+                  "label": "Трите атрибута са записани",
+                  "hint": "Коя функция дава достъп до родителския клас?",
+                  "outputRegex": "^Ани (?<![\\d.])100(?![\\d]) (?<![\\d.])5(?![\\d])$",
+                  "expected": "Ани 100 5"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Изтрийте целия ред с извикването на родителя и прочетете грешката."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-2-s2",
+      "kind": "content",
+      "title": "Полиморфизъм",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-2-s2-c1",
+          "title": "Предефиниране",
+          "body": [
+            {
+              "type": "text",
+              "text": "Подкласът може да напише метод със същото име като в родителя. Това се нарича **предефиниране**: за обектите на подкласа работи новият метод. Думата `pass` означава празен блок, в който не добавяте нищо."
+            },
+            {
+              "type": "pair",
+              "question": "И в двата прозореца се създава куче. Какъв глас ще се отпечата във всеки?",
+              "explanation": "Отляво `Dog` не добавя нищо и ползва метода на родителя. Отдясно собственият метод го заменя.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-7-2-p3",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Без свой метод",
+                  "code": "class Animal:\n    def speak(self):\n        return \"...\"\nclass Dog(Animal):\n    pass\nprint(Dog().speak())"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-7-2-p4",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Със свой метод",
+                  "code": "class Animal:\n    def speak(self):\n        return \"...\"\nclass Dog(Animal):\n    def speak(self):\n        return \"Бау!\"\nprint(Dog().speak())"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В десния прозорец добавете накрая `print(Animal().speak())`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-7-2-s2-c2",
+          "title": "Един цикъл, различни обекти",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Полиморфизъм** означава, че едно и също извикване върши различна работа според обекта. Цикълът не пита какво е животното, а само му казва `speak()`. Нов вид животно се добавя, без да променяте цикъла."
+            },
+            {
+              "type": "predict",
+              "question": "Проследете трите повторения. Кой метод `speak` се изпълнява всеки път?",
+              "output": "Рекс Бау!\nМара Мяу!\nТото ...",
+              "explanation": "Всеки обект носи своя клас. `Animal` отговаря с метода на родителя.",
+              "table": {
+                "columns": [
+                  "Повторение",
+                  "Клас на `pet`",
+                  "Изпълнен метод"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "`Dog`",
+                    "`Dog.speak`"
+                  ],
+                  [
+                    "2",
+                    "`Cat`",
+                    "`Cat.speak`"
+                  ],
+                  [
+                    "3",
+                    "`Animal`",
+                    "`Animal.speak`"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p5",
+              "mode": "live",
+              "language": "python",
+              "title": "Зоопарк",
+              "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\nclass Dog(Animal):\n    def speak(self):\n        return \"Бау!\"\nclass Cat(Animal):\n    def speak(self):\n        return \"Мяу!\"\nfor pet in [Dog(\"Рекс\"), Cat(\"Мара\"), Animal(\"Тото\")]:\n    print(pet.name, pet.speak())"
+            },
+            {
+              "type": "try",
+              "text": "Добавете клас `Cow` с глас `Муу!` и крава в списъка след `Тото`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-2-s3",
+      "kind": "content",
+      "title": "Капсулиране",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-2-s3-c1",
+          "title": "Вътрешни атрибути",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Капсулирането** пази данните на обекта от случайна намеса. Долна черта в началото, например `_balance`, е уговорка: „това е вътрешно, не го пипайте отвън“. Python не забранява достъпа."
+            },
+            {
+              "type": "predict",
+              "question": "Ще спре ли програмата при четене на `_balance` отвън?",
+              "output": "50",
+              "explanation": "Не. Долната черта е само знак към другите програмисти."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p6",
+              "mode": "live",
+              "language": "python",
+              "title": "Уговорка, не забрана",
+              "code": "class Account:\n    def __init__(self):\n        self._balance = 50\naccount = Account()\nprint(account._balance)"
+            },
+            {
+              "type": "try",
+              "text": "Преди отпечатването задайте `account._balance = -10`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-7-2-s3-c2",
+          "title": "Свойство с @property",
+          "body": [
+            {
+              "type": "text",
+              "text": "С `@property` над метод го четете като атрибут, без скоби. Така показвате стойност, изчислена от вътрешните данни, без да позволявате да се променя отвън."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Напишете сами",
+              "code": "class Temperature:\n    def __init__(self, celsius):\n        self._celsius = celsius\n    # Добавете свойство fahrenheit с @property:\n    # градусите по Целзий по 9 / 5, плюс 32\n\nwater = Temperature(100)\nprint(water.fahrenheit)",
+              "checks": [
+                {
+                  "label": "Водата кипи на 212.0 по Фаренхайт",
+                  "hint": "Кой ред над метода позволява да го четете без скоби?",
+                  "outputRegex": "^(?<![\\d.])212\\.0(?![\\d])$",
+                  "expected": "212.0"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "След като свойството работи, добавете накрая `water.fahrenheit = 0`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-2-s4",
+      "kind": "content",
+      "title": "Магически методи",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-2-s4-c1",
+          "title": "__eq__",
+          "body": [
+            {
+              "type": "text",
+              "text": "Имената с по две долни черти, като `__init__` и `__str__`, са **магически методи**: Python ги извиква сам. `__eq__` определя кога два обекта са равни при `==`. Без него обектът е равен само на себе си."
+            },
+            {
+              "type": "pair",
+              "question": "Две карти с една и съща стойност. Равни ли са във всеки прозорец?",
+              "explanation": "Отляво се сравняват два различни обекта. Отдясно `__eq__` сравнява стойностите.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-7-2-p8",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Без __eq__",
+                  "code": "class Card:\n    def __init__(self, value):\n        self.value = value\nprint(Card(7) == Card(7))"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-7-2-p9",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Със __eq__",
+                  "code": "class Card:\n    def __init__(self, value):\n        self.value = value\n    def __eq__(self, other):\n        return self.value == other.value\nprint(Card(7) == Card(7))"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В десния прозорец сравнете `Card(7)` с `Card(8)`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-7-2-s4-c2",
+          "title": "__len__",
+          "body": [
+            {
+              "type": "text",
+              "text": "С `__len__` вашият обект работи с вградената функция `len()`."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще върне `len()` за списъка с песни?",
+              "output": "2",
+              "explanation": "`len(mix)` извиква `mix.__len__()`, а той брои песните."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p10",
+              "mode": "live",
+              "language": "python",
+              "title": "Списък с песни",
+              "code": "class Playlist:\n    def __init__(self):\n        self.songs = []\n    def __len__(self):\n        return len(self.songs)\nmix = Playlist()\nmix.songs.append(\"A\")\nmix.songs.append(\"B\")\nprint(len(mix))"
+            },
+            {
+              "type": "try",
+              "text": "Добавете трета песен преди отпечатването."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-2-s5",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-2-s5-c1",
+          "title": "Лицето на квадрата",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да отпечата `Квадрат: 9`. Тя спира, а след първата поправка показва грешно лице."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-2-p11",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "class Shape:\n    def __init__(self, name):\n        self.name = name\n    def area(self):\n        return 0\n    def __str__(self):\n        return f\"{self.name}: {self.area()}\"\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    def Area(self):\n        return self.side * self.side\nprint(Square(3))",
+              "checks": [
+                {
+                  "label": "Името се показва",
+                  "hint": "Кой записва `name`, когато подкласът има свой `__init__`?",
+                  "outputRegex": "^Квадрат: ",
+                  "expected": "Квадрат: …"
+                },
+                {
+                  "label": "Лицето е вярно",
+                  "hint": "За да се предефинира метод, имената трябва да съвпадат точно.",
+                  "outputRegex": "Квадрат: (?<![\\d.])9(?![\\d])",
+                  "expected": "Квадрат: 9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-2-s6",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Служители",
+          "lead": "Класът `Manager` е вид служител с годишен бонус. Редовете, които ги използват, са дадени.",
+          "steps": [
+            "`Employee` пази `name` и `salary`, а `yearly()` връща 12 заплати.",
+            "`Manager` наследява `Employee`, приема и `bonus` и извиква родителя със `super()`.",
+            "`yearly()` в `Manager` добавя бонуса към резултата на родителя."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-7-2-p12",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "# Вашите два класа тук\n\nstaff = [Employee(\"Ани\", 1000), Manager(\"Боби\", 1500, 2000)]\nfor person in staff:\n    print(f\"{person.name}: {person.yearly()} €\")",
+            "checks": [
+              {
+                "label": "Годишната сума на служител",
+                "hint": "Колко месечни заплати има в една година?",
+                "outputRegex": "Ани: (?<![\\d.])12000(?![\\d]) €",
+                "expected": "Ани: 12000 €"
+              },
+              {
+                "label": "Годишната сума на мениджър",
+                "hint": "Предефинирайте метода и вземете родителската сума със `super()`.",
+                "outputRegex": "Боби: (?<![\\d.])20000(?![\\d]) €",
+                "expected": "Боби: 20000 €"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-7-2-s7",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return 2\nprint(B().f(), A().f())",
+              "options": [
+                "`2 1`",
+                "`1 2`",
+                "`2 2`",
+                "`1 1`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Предефинирането важи само за подкласа."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class A:\n    def f(self):\n        return 5\nclass B(A):\n    def f(self):\n        return super().f() + 1\nprint(B().f())",
+              "options": [
+                "`6`",
+                "`5`",
+                "`1`",
+                "Грешка `TypeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`super().f()` връща 5, а подкласът добавя 1."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class A:\n    def f(self):\n        return \"a\"\nclass B(A):\n    pass\nfor x in [B(), A()]:\n    print(x.f())",
+              "options": [
+                "`a` и `a` на два реда",
+                "`b` и `a` на два реда",
+                "Само `a`",
+                "Грешка `AttributeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`B` ползва метода на родителя."
+            },
+            {
+              "question": "Какво се случва при изпълнение?",
+              "code": "class A:\n    def __init__(self):\n        self.x = 1\nclass B(A):\n    def __init__(self):\n        self.y = 2\nprint(B().x)",
+              "options": [
+                "Грешка `AttributeError`",
+                "`1`",
+                "`2`",
+                "`None`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Родителският `__init__` не е извикан, затова `x` липсва."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    @property\n    def v(self):\n        return 4\nprint(C().v + 1)",
+              "options": [
+                "`5`",
+                "`4`",
+                "`v + 1`",
+                "Грешка `TypeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Свойството се чете без скоби и дава 4."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    def __len__(self):\n        return 5\nprint(len(C()))",
+              "options": [
+                "`5`",
+                "`0`",
+                "`C`",
+                "Грешка `TypeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`len()` извиква `__len__`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-7-2-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-7-2-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-7-2-glossary",
+              "items": [
+                {
+                  "term": "Наследяване",
+                  "definition": "Създаване на клас на основата на друг клас."
+                },
+                {
+                  "term": "Родителски клас",
+                  "definition": "Класът, от който се наследява."
+                },
+                {
+                  "term": "Подклас",
+                  "definition": "Класът, който наследява и добавя или променя."
+                },
+                {
+                  "term": "super",
+                  "definition": "Функция за достъп до методите на родителския клас."
+                },
+                {
+                  "term": "pass",
+                  "definition": "Празен блок, в който не се прави нищо."
+                },
+                {
+                  "term": "Предефиниране",
+                  "definition": "Метод в подклас със същото име като в родителя."
+                },
+                {
+                  "term": "Полиморфизъм",
+                  "definition": "Едно извикване с различно поведение според обекта."
+                },
+                {
+                  "term": "Капсулиране",
+                  "definition": "Пазене на вътрешните данни на обекта."
+                },
+                {
+                  "term": "property",
+                  "definition": "Метод, който се чете като атрибут."
+                },
+                {
+                  "term": "Магически метод",
+                  "definition": "Метод с две долни черти, извикван от Python."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

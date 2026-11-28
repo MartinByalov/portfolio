@@ -1,0 +1,513 @@
+{
+  "id": "python-8-2",
+  "courseId": "python",
+  "style": "article",
+  "title": "8.2 Бази данни със SQLite",
+  "meta": "PYTHON // ПРИЛОЖЕНИЯ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-database",
+  "sections": [
+    {
+      "id": "python-8-2-s1",
+      "kind": "content",
+      "title": "Таблица",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-2-s1-c1",
+          "title": "База в паметта",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Базата данни** пази информацията в **таблици** с колони и редове. **SQLite** е малка база, вградена в Python чрез модула `sqlite3`, без отделен сървър. Командите към нея се пишат на езика **SQL**."
+            },
+            {
+              "type": "text",
+              "text": "`connect()` отваря база. Името `\":memory:\"` създава временна база в паметта. `execute()` изпълнява **заявка**, а `fetchall()` връща всички намерени редове като списък от кортежи."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще върне `fetchall()`?",
+              "output": "[('Под игото', 1894)]",
+              "explanation": "Таблицата има един ред, а той се връща като кортеж с две стойности."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-2-p1",
+              "mode": "live",
+              "language": "python",
+              "title": "Първа книга",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (title TEXT, year INTEGER)\")\ndb.execute(\"INSERT INTO books VALUES ('Под игото', 1894)\")\nprint(db.execute(\"SELECT * FROM books\").fetchall())"
+            },
+            {
+              "type": "try",
+              "text": "Добавете втори ред: `Тютюн`, 1951, преди отпечатването."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-2-s1-c2",
+          "title": "Команди и типове",
+          "body": [
+            {
+              "type": "table",
+              "columns": [
+                "SQL",
+                "Какво прави"
+              ],
+              "rows": [
+                [
+                  "`CREATE TABLE`",
+                  "Създава таблица"
+                ],
+                [
+                  "`INSERT INTO`",
+                  "Добавя ред"
+                ],
+                [
+                  "`SELECT`",
+                  "Чете редове"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Всяка колона има тип: `TEXT` за текст, `INTEGER` за цяло число и `REAL` за десетично. Звездичката в `SELECT *` означава всички колони."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-2-s1-c3",
+          "title": "Файл и commit",
+          "body": [
+            {
+              "type": "text",
+              "text": "Ако вместо `\":memory:\"` напишете име на файл, данните се запазват в него. Добавените редове се записват окончателно с `commit()`. `close()` затваря връзката."
+            },
+            {
+              "type": "predict",
+              "question": "Базата се затваря и отваря отново. Ще има ли ред в нея?",
+              "output": "[('чай',)]",
+              "explanation": "`commit()` е записал реда във файла, преди връзката да се затвори."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-2-p2",
+              "mode": "live",
+              "language": "python",
+              "title": "База във файл",
+              "code": "import sqlite3\ndb = sqlite3.connect(\"shop.db\")\ndb.execute(\"CREATE TABLE items (name TEXT)\")\ndb.execute(\"INSERT INTO items VALUES ('чай')\")\ndb.commit()\ndb.close()\ndb = sqlite3.connect(\"shop.db\")\nprint(db.execute(\"SELECT * FROM items\").fetchall())"
+            },
+            {
+              "type": "try",
+              "text": "Изтрийте реда с `db.commit()` и изпълнете пак."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-2-s2",
+      "kind": "content",
+      "title": "Параметри",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-2-s2-c1",
+          "title": "Стойности с ?",
+          "body": [
+            {
+              "type": "text",
+              "text": "Не слепвайте стойности от потребител в текста на заявката. Пишете `?` на тяхно място и ги подавайте в кортеж като втори аргумент. Иначе специално подбран вход променя самата заявка: това е **SQL инжекция**."
+            },
+            {
+              "type": "pair",
+              "question": "Вместо име е въведен хитър текст. Кой прозорец ще върне чужди редове?",
+              "explanation": "Отляво текстът става част от условието и то е винаги вярно. Отдясно целият текст се търси като име и такова няма.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-8-2-p3",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Слепен низ",
+                  "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (name TEXT)\")\ndb.execute(\"INSERT INTO users VALUES ('Ани')\")\ndb.execute(\"INSERT INTO users VALUES ('Боби')\")\nname = \"x' OR '1'='1\"\nq = f\"SELECT * FROM users WHERE name = '{name}'\"\nprint(db.execute(q).fetchall())"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-8-2-p4",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Параметър",
+                  "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (name TEXT)\")\ndb.execute(\"INSERT INTO users VALUES ('Ани')\")\ndb.execute(\"INSERT INTO users VALUES ('Боби')\")\nname = \"x' OR '1'='1\"\nq = \"SELECT * FROM users WHERE name = ?\"\nprint(db.execute(q, (name,)).fetchall())"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В десния прозорец сменете стойността на `name` с `\"Ани\"`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-2-s2-c2",
+          "title": "Много редове наведнъж",
+          "body": [
+            {
+              "type": "text",
+              "text": "`executemany()` изпълнява една заявка за всеки кортеж в списък. Броят на въпросителните е равен на броя на стойностите в кортежа."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-2-p5",
+              "mode": "live",
+              "language": "python",
+              "title": "Попълнете параметрите",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE scores (name TEXT, points INTEGER)\")\ndata = [(\"Ани\", 12), (\"Боби\", 9)]\ndb.executemany(\"INSERT INTO scores VALUES (___, ___)\", data)\nprint(db.execute(\"SELECT * FROM scores\").fetchall())",
+              "task": "Заменете двете `___` така, че стойностите да идват от `data`.",
+              "checks": [
+                {
+                  "label": "Двата реда са в таблицата",
+                  "hint": "Кой знак пази място за стойност в заявката?",
+                  "outputRegex": "^\\[\\('Ани', (?<![\\d.])12(?![\\d])\\), \\('Боби', (?<![\\d.])9(?![\\d])\\)\\]$",
+                  "expected": "[('Ани', 12), ('Боби', 9)]"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "След като работи, добавете в `data` трети кортеж: `Ели` с 15 точки."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-2-s3",
+      "kind": "content",
+      "title": "Заявки",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-2-s3-c1",
+          "title": "WHERE и ORDER BY",
+          "body": [
+            {
+              "type": "text",
+              "text": "`WHERE` оставя само редовете, които отговарят на условие. `ORDER BY` ги подрежда по колона: `ASC` е възходящо и се подразбира, `DESC` е низходящо."
+            },
+            {
+              "type": "predict",
+              "question": "Кои артикули ще се върнат и в какъв ред?",
+              "output": "[('сок',), ('кафе',)]",
+              "explanation": "Чаят не е над 1.5 евро. Останалите са от най-скъпия надолу.",
+              "table": {
+                "columns": [
+                  "`name`",
+                  "`price`",
+                  "`price > 1.5`"
+                ],
+                "rows": [
+                  [
+                    "чай",
+                    "1.20",
+                    "не"
+                  ],
+                  [
+                    "кафе",
+                    "1.80",
+                    "да"
+                  ],
+                  [
+                    "сок",
+                    "2.50",
+                    "да"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-2-p6",
+              "mode": "live",
+              "language": "python",
+              "title": "Над 1.5 евро",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (name TEXT, price REAL)\")\ndb.executemany(\"INSERT INTO items VALUES (?, ?)\",\n               [(\"чай\", 1.20), (\"кафе\", 1.80), (\"сок\", 2.50)])\nq = \"SELECT name FROM items WHERE price > 1.5\"\nrows = db.execute(q + \" ORDER BY price DESC\")\nprint(rows.fetchall())"
+            },
+            {
+              "type": "try",
+              "text": "Сменете `DESC` с `ASC`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-2-s3-c2",
+          "title": "Напишете сами",
+          "body": [
+            {
+              "type": "text",
+              "text": "Резултатът от `execute()` може да се обхожда с `for`. Всеки ред е кортеж, а първата му стойност е с индекс 0."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-2-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Евтините артикули",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (name TEXT, price REAL)\")\ndb.executemany(\"INSERT INTO items VALUES (?, ?)\",\n               [(\"чай\", 1.20), (\"кафе\", 1.80), (\"сок\", 2.50)])\n# Отпечатайте имената на артикулите под 2 евро,\n# подредени по име, всяко на нов ред\n",
+              "checks": [
+                {
+                  "label": "Двете имена по азбучен ред",
+                  "hint": "Нужни са и условие, и подреждане; отпечатайте само името.",
+                  "outputRegex": "^кафе\nчай$",
+                  "expected": "кафе\nчай"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-2-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-2-s4-c1",
+          "title": "Каталогът с игри",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да отпечата игрите под 10 евро. В двете заявки има по една грешка."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-2-p8",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE games (title TEXT, price REAL)\")\ngames = [(\"Шах\", 12.0), (\"Домино\", 7.5)]\ndb.executemany(\"INSERT INTO games VALUES (?)\", games)\nrows = db.execute(\"SELECT title FROM game WHERE price < 10\")\nprint(rows.fetchall())",
+              "checks": [
+                {
+                  "label": "Отпечатва евтината игра",
+                  "hint": "Сравнете броя на въпросителните с колоните и проверете името на таблицата.",
+                  "outputRegex": "^\\[\\('Домино',\\)\\]$",
+                  "expected": "[('Домино',)]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-2-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Домашна библиотека",
+          "lead": "Книгите са дадени в списък. Авторът за търсене идва от полето „Вход“.",
+          "steps": [
+            "Създайте таблица `books` с колони `title`, `author` и `year` в паметта.",
+            "Добавете книгите с `executemany()` и `?`.",
+            "Отпечатайте заглавията след 1900 година, по едно на ред, подредени по година.",
+            "Прочетете автор и отпечатайте `Книги:` и броя на книгите му, като използвате параметър."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-8-2-p9",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "import sqlite3\nbooks = [(\"Под игото\", \"Вазов\", 1894),\n         (\"Тютюн\", \"Димов\", 1951),\n         (\"Железният светилник\", \"Талев\", 1952),\n         (\"Немили-недраги\", \"Вазов\", 1883)]\n",
+            "stdin": [
+              "Вазов"
+            ],
+            "checks": [
+              {
+                "label": "Заглавията след 1900",
+                "hint": "Условието е за годината, а подреждането е по същата колона.",
+                "stdin": [
+                  "Вазов"
+                ],
+                "outputRegex": "^Тютюн\nЖелезният светилник$",
+                "expected": "Тютюн\nЖелезният светилник"
+              },
+              {
+                "label": "Книгите на Вазов",
+                "hint": "Подайте автора в кортеж и пребройте върнатите редове.",
+                "stdin": [
+                  "Вазов"
+                ],
+                "outputRegex": "Книги: (?<![\\d.])2(?![\\d])",
+                "expected": "Книги: 2"
+              },
+              {
+                "label": "Книгите на Димов",
+                "hint": "Броят трябва да идва от заявката, а не да е записан в кода.",
+                "stdin": [
+                  "Димов"
+                ],
+                "outputRegex": "Книги: (?<![\\d.])1(?![\\d])",
+                "expected": "Книги: 1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-8-2-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (x INTEGER)\")\ndb.execute(\"INSERT INTO t VALUES (2)\")\ndb.execute(\"INSERT INTO t VALUES (1)\")\nq = \"SELECT x FROM t ORDER BY x\"\nprint(db.execute(q).fetchall())",
+              "options": [
+                "`[(1,), (2,)]`",
+                "`[(2,), (1,)]`",
+                "`[1, 2]`",
+                "`(1, 2)`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Редовете са подредени и всеки е кортеж."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (x INTEGER)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(1,), (2,), (3,)])\nq = \"SELECT x FROM t WHERE x > 1\"\nprint(len(db.execute(q).fetchall()))",
+              "options": [
+                "`2`",
+                "`3`",
+                "`1`",
+                "`5`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Над 1 са две стойности."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (x INTEGER)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(4,), (9,)])\nq = \"SELECT x FROM t ORDER BY x DESC\"\nprint(db.execute(q).fetchall()[0][0])",
+              "options": [
+                "`9`",
+                "`4`",
+                "`(9,)`",
+                "`0`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`DESC` поставя най-голямото число първо."
+            },
+            {
+              "question": "Какво се случва при изпълнение?",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (x INTEGER)\")\ndb.execute(\"SELECT * FROM missing\")",
+              "options": [
+                "Грешка: няма такава таблица",
+                "Връща празен списък",
+                "Създава таблицата",
+                "Отпечатва `None`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Заявка към несъществуваща таблица предизвиква грешка."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (x INTEGER)\")\ndb.execute(\"INSERT INTO t VALUES (1)\")\nq = \"SELECT x FROM t WHERE x = ?\"\nprint(db.execute(q, (\"1 OR 1=1\",)).fetchall())",
+              "options": [
+                "`[]`",
+                "`[(1,)]`",
+                "Всички редове",
+                "Грешка `SyntaxError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Параметърът се сравнява като стойност и не променя заявката."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (x INTEGER)\")\nprint(db.execute(\"SELECT * FROM t\").fetchall())",
+              "options": [
+                "`[]`",
+                "`None`",
+                "`0`",
+                "Грешка: празна таблица"
+              ],
+              "correctIndex": 0,
+              "explanation": "Таблицата няма редове."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-8-2-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-8-2-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-8-2-glossary",
+              "items": [
+                {
+                  "term": "База данни",
+                  "definition": "Организирано съхранение на данни."
+                },
+                {
+                  "term": "Таблица",
+                  "definition": "Данни, подредени в колони и редове."
+                },
+                {
+                  "term": "SQLite",
+                  "definition": "Малка база данни без отделен сървър."
+                },
+                {
+                  "term": "SQL",
+                  "definition": "Език за заявки към бази данни."
+                },
+                {
+                  "term": "Заявка",
+                  "definition": "Команда към базата данни."
+                },
+                {
+                  "term": "fetchall",
+                  "definition": "Връща всички редове от резултата."
+                },
+                {
+                  "term": "commit",
+                  "definition": "Записва окончателно направените промени."
+                },
+                {
+                  "term": "SQL инжекция",
+                  "definition": "Вход, който променя смисъла на заявка."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import * as Sidebar from './layout/sidebar.js';
 import * as Footer from './layout/footer.js';
 import * as CourseShell from './layout/course-shell.js';
 import * as CourseList from './layout/course-list.js';
+import * as CourseArticle from './layout/course-article.js';
 import * as Home from './layout/home.js';
 import * as Portfolio from './layout/portfolio.js';
 import * as Experience from './layout/experience.js';
@@ -105,6 +106,13 @@ async function renderLessonView(courseId, lessonId) {
   Header.setTitle(lessonDisplayTitle, 'fa-solid fa-file-lines');
   document.title = lessonDisplayTitle;
 
+  if (lesson.style === 'article') {
+    document.getElementById('view-root').innerHTML = CourseArticle.render(lesson);
+    document.querySelector('#view-root .tut-main').insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
+    CourseArticle.init(lesson);
+    return;
+  }
+
   const { headerHtml, bodyHtml, navItems } = buildLesson(lesson);
   const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
   const mainHtml = headerHtml + `<div class="lesson-body">${bodyHtml}</div>` + renderLessonNavTags(course, lessonMeta.id);
@@ -136,7 +144,8 @@ function getLessonNumLabel(item) {
 }
 
 // Navigation tags at the end of a lesson pointing to previous and next lessons
-function renderLessonNavTags(course, lessonId) {
+function renderLessonNavTags(course, lessonId, useTitles = false) {
+  const label = item => (useTitles ? item.title : getLessonNumLabel(item));
   const allLessons = (course.sections || []).flatMap(s => s.lessons || []);
   const currentIndex = allLessons.findIndex(l => l.id === lessonId);
   if (currentIndex === -1) return '';
@@ -146,7 +155,7 @@ function renderLessonNavTags(course, lessonId) {
 
   let prevHtml = '';
   if (prev && prev.lessonPath) {
-    const prevLabel = getLessonNumLabel(prev);
+    const prevLabel = label(prev);
     prevHtml = `
       <a class="lesson-nav-tag prev-lesson-tag" href="#/lesson/${course.id}/${prev.id}">
         <i class="fas fa-arrow-left lesson-nav-arrow"></i>
@@ -156,7 +165,7 @@ function renderLessonNavTags(course, lessonId) {
 
   let nextHtml = '';
   if (next && next.lessonPath) {
-    const nextLabel = getLessonNumLabel(next);
+    const nextLabel = label(next);
     nextHtml = `
       <a class="lesson-nav-tag next-lesson-tag" href="#/lesson/${course.id}/${next.id}">
         <span class="lesson-nav-title">${nextLabel}</span>

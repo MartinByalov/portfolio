@@ -10677,3 +10677,180 @@ body.dark-mode .lesson-styled-table td {
 @media (max-width: 860px) {
   .mod-grid { grid-template-columns: 1fr; }
 }
+
+/* Course articles in the blog style (layout/course-article.js, components/code-playground.js) */
+.course-article {
+  /* one accent per course; every colour below comes from these tokens or the theme variables */
+  --ca-accent: #2563eb;
+  --ca-accent-strong: #1d4ed8;
+  --ca-icon: #60a5fa;
+  --ca-on-accent: #ffffff;
+  --ca-ok: #047857;
+  --ca-ok-bg: rgba(5, 150, 105, 0.1);
+  --ca-bad: #b91c1c;
+  --ca-bad-bg: rgba(220, 38, 38, 0.08);
+  --ca-code-bg: var(--tut-code-bg, #111827);
+  --ca-code-text: var(--tut-code-text, #e2e8f0);
+  --ca-code-line: #2d3748;
+  --ca-code-number: #64748b;
+  --ca-code-bar: #1e293b;
+  --ca-code-error: #fca5a5;
+  --ca-code-hint: #fde68a;
+  --ca-code-echo: #93c5fd;
+  --ca-code-font: 12.8px/1.7 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+.course-article.course-html { --ca-accent: #c2410c; --ca-accent-strong: #9a3412; --ca-icon: #fb923c; }
+
+.course-article .tut-header-logo { color: var(--ca-icon); }
+.course-article .sh-badge.ca-badge { background: var(--ca-accent); }
+.course-article .step-block { scroll-margin-top: 90px; }
+.course-article .step-body > p, .course-article .ca-task-lead { margin: 0 0 14px; font-size: 15px; line-height: 1.8; color: var(--text-main); }
+.course-article .step-body > :last-child, .course-article .ca-task-lead:last-child { margin-bottom: 0; }
+.course-article .ilist.ca-list li { font-size: 15px; }
+.course-article .ilist.ca-list li::before { background: var(--ca-accent); }
+
+.course-article .ca-table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--card-border); border-radius: 12px; }
+.course-article .ca-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.course-article .ca-table th { padding: 10px 16px; background: var(--section-bg); border-bottom: 1px solid var(--card-border); color: var(--text-muted); font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+.course-article .ca-table th code { text-transform: none; }
+.course-article .ca-table td { padding: 11px 16px; border-bottom: 1px solid var(--card-border); color: var(--text-main); vertical-align: top; }
+.course-article .ca-table tr:last-child td { border-bottom: 0; }
+
+.course-article .code-playground { margin: 0 0 18px; }
+.course-article .code-playground .code-wrap { margin: 0; }
+.course-article .cp-task { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 10px; padding: 10px 14px; border-radius: 8px; background: var(--section-bg); color: var(--text-main); font-size: 14.5px; line-height: 1.7; }
+.course-article .cp-task i { margin-top: 5px; color: var(--ca-accent); }
+.course-article .cp-actions { display: flex; gap: 6px; }
+.course-article .cp-scroll { display: flex; align-items: flex-start; max-height: 480px; overflow: auto; background: var(--ca-code-bg); }
+.course-article .cp-gutter { flex: none; margin: 0; padding: 14px 10px; min-width: 2.2em; text-align: right; white-space: pre; user-select: none; background: var(--ca-code-bg); color: var(--ca-code-number); border-right: 1px solid var(--ca-code-line); font: var(--ca-code-font); }
+.course-article .cp-scroll .cp-gutter { position: sticky; left: 0; }
+.course-article .code-body.cp-code { flex: 1; overflow: visible; padding: 14px 16px; font: var(--ca-code-font); }
+.course-article .cp-split { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.course-article .cp-split.cp-stacked { grid-template-columns: minmax(0, 1fr); }
+.course-article .cp-edit { display: flex; min-width: 0; background: var(--ca-code-bg); }
+/* the numbers scroll with the editor and never make the row taller than it */
+.course-article .cp-edit .cp-gutter { height: 0; min-height: 100%; overflow: hidden; box-sizing: border-box; }
+.course-article .cp-editor { flex: 1; min-width: 0; box-sizing: border-box; display: block; margin: 0; padding: 14px 12px; border: 0; border-radius: 0; background: var(--ca-code-bg); color: var(--ca-code-text); font: var(--ca-code-font); tab-size: 2; resize: vertical; white-space: pre; overflow: auto; }
+.course-article .cp-editor:focus-visible { outline: 2px solid var(--ca-icon); outline-offset: -2px; }
+.course-article .cp-preview { display: flex; flex-direction: column; min-width: 0; background: var(--card-bg); border-left: 1px solid var(--ca-code-line); }
+.course-article .cp-stacked .cp-preview { border-left: 0; border-top: 1px solid var(--ca-code-line); }
+.course-article .cp-preview-label { padding: 4px 12px; background: var(--section-bg); color: var(--text-muted); font: 700 11.5px 'JetBrains Mono', monospace; letter-spacing: 0.5px; text-transform: uppercase; }
+/* preview width buttons (media query demos) */
+.course-article .cp-widths { float: right; display: inline-flex; gap: 4px; text-transform: none; letter-spacing: 0; }
+.course-article .cp-width { border: 1px solid var(--ca-code-line); border-radius: 6px; background: transparent; color: inherit; padding: 0 8px; font: inherit; cursor: pointer; }
+.course-article .cp-width[aria-pressed="true"] { background: var(--ca-accent); border-color: var(--ca-accent); color: var(--ca-on-accent); }
+.course-article .cp-stage.is-sized { overflow: auto; background: #cbd5e1; }
+.course-article .cp-stage { position: relative; flex: 1 0 auto; }
+.course-article .cp-split:not(.cp-stacked) .cp-stage { flex: 1 1 0; }
+.course-article .cp-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--ca-on-accent); }
+
+.course-article .ca-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.course-article .ca-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px; background: var(--ca-accent); color: var(--ca-on-accent); font-size: 14px; font-weight: 700; text-decoration: none; }
+.course-article .ca-link:hover { background: var(--ca-accent-strong); }
+.course-article .ca-question { margin-bottom: 10px; padding: 11px 15px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 14.5px; }
+.course-article .ca-question summary { cursor: pointer; font-weight: 700; color: var(--text-main); }
+.course-article .ca-question p { margin: 8px 0 0; color: var(--text-muted); }
+.course-article .interactive-checklist-card { margin: 0 0 22px; }
+
+.course-article .ca-steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.course-article .ca-steps label { display: flex; align-items: flex-start; gap: 10px; padding: 9px 14px; background: var(--section-bg); border-left: 3px solid var(--ca-ok); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.6; color: var(--text-main); cursor: pointer; }
+.course-article .ca-steps input { margin-top: 5px; accent-color: var(--ca-ok); }
+.course-article .ca-steps input:checked + span { text-decoration: line-through; color: var(--text-muted); }
+
+.course-article .ca-quiz { padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid var(--card-border); }
+.course-article .ca-quiz-question { margin: 0 0 10px; font-weight: 800; font-size: 15px; color: var(--text-main); }
+.course-article .ca-quiz-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.course-article .ca-quiz-options.ca-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.course-article .ca-option { min-height: 44px; text-align: left; padding: 9px 14px; border: 1px solid var(--card-border); border-radius: 8px; background: transparent; color: var(--text-main); font: inherit; font-size: 14.5px; cursor: pointer; }
+.course-article .ca-option:hover { border-color: var(--ca-accent); }
+.course-article .ca-option.is-right { border-color: var(--ca-ok); background: var(--ca-ok-bg); }
+.course-article .ca-option.is-wrong { border-color: var(--ca-bad); background: var(--ca-bad-bg); }
+.course-article .ca-quiz-feedback { display: flex; gap: 8px; align-items: baseline; margin: 10px 0 0; font-size: 14px; color: var(--text-main); }
+.course-article .ca-quiz-feedback.is-right i { color: var(--ca-ok); }
+.course-article .ca-quiz-feedback.is-wrong i { color: var(--ca-bad); }
+.course-article .ca-quiz-feedback:empty, .course-article .ca-quiz-result:empty { display: none; }
+.course-article .ca-quiz-result { margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main); }
+
+.course-article .tut-header { border-bottom-color: var(--ca-accent); }
+.course-article .cp-editor, .course-article .cp-scroll { scrollbar-color: var(--ca-code-number) var(--ca-code-bg); }
+
+.course-article .cp-actions { flex-wrap: wrap; justify-content: flex-end; }
+.course-article .code-copy-btn:disabled { opacity: 0.45; cursor: default; }
+.course-article .cp-stdin { display: block; border-top: 1px solid var(--ca-code-line); }
+.course-article .cp-stdin .cp-preview-label { display: block; }
+.course-article .cp-input { display: block; width: 100%; box-sizing: border-box; padding: 10px 16px; border: 0; background: var(--ca-code-bg); color: var(--ca-code-echo); font: var(--ca-code-font); resize: vertical; }
+.course-article .cp-input:focus-visible { outline: 2px solid var(--ca-icon); outline-offset: -2px; }
+.course-article .cp-status { padding: 6px 16px; border-top: 1px solid var(--ca-code-line); background: var(--ca-code-bar); color: var(--ca-code-text); font-size: 13px; }
+.course-article .cp-status:empty { display: none; }
+.course-article .cp-output { border-top: 1px solid var(--ca-code-line); }
+.course-article .cp-out { min-height: 2.6em; max-height: 320px; overflow: auto; margin: 0; padding: 10px 16px; background: var(--ca-code-bg); color: var(--ca-code-text); font: var(--ca-code-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.course-article .cp-figures:empty, .course-article .cp-out:empty:has(+ .cp-figures:not(:empty)) { display: none; }
+.course-article .cp-figures { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 12px 16px; background: var(--ca-code-bg); }
+.course-article .cp-figure { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+/* the two actions the reader is meant to use stand out */
+.course-article .code-copy-btn.cp-run, .course-article .code-copy-btn.cp-check { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--ca-accent); border-color: var(--ca-accent); color: var(--ca-on-accent); font-weight: 700; }
+.course-article .code-copy-btn.cp-run:hover:not(:disabled), .course-article .code-copy-btn.cp-check:hover:not(:disabled) { background: var(--ca-accent-strong); border-color: var(--ca-accent-strong); }
+.course-article .cp-compare { display: flex; gap: 8px; margin-top: 4px; align-items: baseline; font-family: 'Nunito', sans-serif; }
+.course-article .cp-compare b { font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--text-muted); }
+.course-article .cp-compare code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.course-article .ca-code, .course-article .ca-output { margin: 0 0 10px; padding: 12px 16px; border-radius: 8px; background: var(--ca-code-bg); color: var(--ca-code-text); font: var(--ca-code-font); white-space: pre-wrap; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.course-article .ca-question .ca-output { margin: 10px 0 0; }
+.course-article .step-body > .ca-question { margin-bottom: 14px; }
+.course-article .ca-quiz-options code { white-space: pre-wrap; }
+.course-article .ca-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: start; }
+.course-article .ca-pair .code-playground { margin: 0; min-width: 0; }
+.course-article .ca-pair .code-bar { flex-wrap: wrap; gap: 8px; }
+.course-article .ca-question .ca-table-wrap { margin: 10px 0 0; }
+.course-article .cp-file { border-top: 1px solid var(--ca-code-line); }
+.course-article .cp-file .cp-preview-label { display: block; }
+.course-article .cp-file .cp-file-name { font: inherit; letter-spacing: inherit; text-transform: none; }
+.course-article .cp-file-text { max-height: 160px; overflow: auto; margin: 0; padding: 8px 16px; background: var(--ca-code-bg); color: var(--ca-code-echo); font: var(--ca-code-font); white-space: pre; }
+/* the site font rule reaches every span, so the output parts take the code font from their box */
+.course-article .cp-out span { font: inherit; }
+.course-article .cp-err { color: var(--ca-code-error); }
+.course-article .cp-hint { color: var(--ca-code-hint); }
+.course-article .cp-echo { color: var(--ca-code-echo); }
+.course-article .cp-checks:empty { display: none; }
+.course-article .cp-checks { margin-top: 10px; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; }
+.course-article .cp-checks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.course-article .cp-checks li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--text-main); }
+.course-article .cp-checks li.is-right i { color: var(--ca-ok); }
+.course-article .cp-checks li.is-wrong i { color: var(--ca-bad); }
+.course-article .cp-checks small { display: block; font-size: 13px; color: var(--text-muted); }
+.course-article .cp-check-note { margin: 8px 0 0; font-size: 14px; font-weight: 800; color: var(--text-main); }
+.course-article .cp-check-note:first-child { margin: 0; }
+.course-article .cp-status, .course-article .cp-checks li, .course-article .cp-checks li span, .course-article .cp-checks small, .course-article .cp-check-note { font-family: 'Nunito', sans-serif; }
+.course-article .cp-input, .course-article .cp-out { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* One font for body text, so paragraphs, lists and callouts in a card match */
+.course-article .step-body > p,
+.course-article .step-body > p strong,
+.course-article .ca-list li,
+.course-article .ca-list li span,
+.course-article .ca-list li strong,
+.course-article .callout,
+.course-article .callout strong,
+.course-article .ca-task-lead,
+.course-article .ca-steps label,
+.course-article .ca-steps span,
+.course-article .cp-task,
+.course-article .cp-task span,
+.course-article .ca-quiz-question,
+.course-article .ca-option,
+.course-article .ca-quiz-feedback,
+.course-article .ca-quiz-feedback span,
+.course-article .ca-quiz-feedback strong,
+.course-article .ca-quiz-result,
+.course-article .ca-question,
+.course-article .ca-question summary,
+.course-article .ca-question p,
+.course-article .ca-table th,
+.course-article .ca-table td,
+.course-article .ca-link,
+.course-article .step-text-label,
+.course-article .step-progress-meta span,
+.course-article .step-progress-counter,
+.course-article .checklist-result { font-family: 'Nunito', sans-serif; }
+
+/* Last on purpose: the font shorthand above would turn ligatures back on */
+.course-article .code-body.cp-code, .course-article .cp-edit .cp-editor, .course-article .cp-scroll .cp-gutter, .course-article .cp-edit .cp-gutter, .course-article code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

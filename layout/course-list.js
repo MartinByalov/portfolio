@@ -4,7 +4,7 @@ import { initAccordion } from '../components/accordion-behavior.js';
 
 export function render(course) {
   const sections = (course.sections || []).map(section => {
-    const isPending = ['it-8', 'it-10'].includes(course.id) &&
+    const isPending = ['it-8', 'it-10', 'python'].includes(course.id) &&
       !section.lessons.some(lesson => lesson.lessonPath);
     const items = section.lessons.map(lesson => {
       if (lesson.lessonPath) {
@@ -40,7 +40,7 @@ export function render(course) {
   return `
     <div class="course-header-info">
       <h1 class="page-title">${course.title}</h1>
-      <p class="page-description">${course.description || ''}</p>
+      ${course.description ? `<p class="page-description">${course.description}</p>` : ''}
       ${resourceBtns}
     </div>
     <div class="accordion">${sections}</div>

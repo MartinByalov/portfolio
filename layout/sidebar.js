@@ -1,6 +1,7 @@
 // Sidebar navigation drawer component
 
 import * as SchoolCalendar from './school-calendar.js';
+import * as LessonPlans from './lesson-plans.js';
 
 export const MODE_STORAGE_KEY = 'platform-mode';
 let sidebarListeners = null;
@@ -30,10 +31,11 @@ export function setStoredMode(mode) {
 function getNavItems(mode) {
   if (mode === 'portfolio') {
     return [
-      { icon: 'bx bx-book-reader',  label: 'Учителско Портфолио', href: '#/portfolio', 'data-nav': 'portfolio' },
+      { icon: 'bx bx-book-reader',  label: 'Учителско портфолио', href: '#/portfolio', 'data-nav': 'portfolio' },
+      { icon: 'bx bx-briefcase-alt',label: 'Професионален опит',  href: '#/experience', 'data-nav': 'portfolio' },
       { icon: 'bx bx-home-alt',     label: 'Учебни ресурси',      href: '#/',          'data-nav': 'portfolio' },
       { icon: 'bx bx-wrench',       label: 'Инструменти',         href: 'tools/index.html?mode=learning', 'data-nav': 'portfolio' },
-      { icon: 'bx bx-briefcase-alt',label: 'Професионален опит',  href: '#/experience', 'data-nav': 'portfolio' }
+      { icon: 'bx bx-spreadsheet',  label: 'Тематични разпределения', href: '#lesson-plans', 'data-nav': 'portfolio' }
     ];
   } else {
     return [
@@ -104,7 +106,8 @@ export function init() {
   const logoutBtn = document.getElementById('bx-logout');
   const userLink = document.getElementById('menu-toggle');
   const calendarLink = document.querySelector('#platform-sidebar .nav-links a[href="#calendar"]');
-  const nftTrigger = document.getElementById('sidebar-nft-trigger') || document.querySelector('#platform-sidebar .profile-role-separator');
+  const plansLink = document.querySelector('#platform-sidebar .nav-links a[href="#lesson-plans"]');
+  const nftTrigger = document.getElementById('sidebar-nft-trigger') ||document.querySelector('#platform-sidebar .profile-role-separator');
 
   if (nftTrigger) {
     nftTrigger.style.cursor = 'pointer';
@@ -140,6 +143,11 @@ export function init() {
   calendarLink?.addEventListener('click', (e) => {
     e.preventDefault();
     SchoolCalendar.open();
+  }, { signal });
+
+  plansLink?.addEventListener('click', (e) => {
+    e.preventDefault();
+    LessonPlans.open();
   }, { signal });
 
   userLink?.addEventListener('mouseenter', () => {

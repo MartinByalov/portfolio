@@ -1,0 +1,496 @@
+{
+  "id": "html-8-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "8.1 JavaScript: DOM и събития",
+  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS BG",
+  "themeClass": "theme-blue",
+  "icon": "fa-brands fa-js",
+  "sections": [
+    {
+      "id": "html-8-1-s1",
+      "kind": "content",
+      "title": "Vanilla JavaScript и DOM",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-1-s1-c1",
+          "title": "Дървото на страницата",
+          "body": [
+            {
+              "type": "text",
+              "text": "HTML описва страницата веднъж, а потребителят действа по всяко време: натиска, пише, превърта. Тук идва JavaScript."
+            },
+            {
+              "type": "text",
+              "text": "Всеки таг става възел в дървото, а вложените в него са негови деца. Затова вложеността, позната от 2.1, определя и какво намира скриптът."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Vanilla JavaScript",
+                  "text": "Самият език, вграден в браузъра, без React, jQuery и други библиотеки. Нищо не се инсталира."
+                },
+                {
+                  "title": "Библиотеки",
+                  "text": "React, Vue и jQuery помагат в сложни приложения, но искат допълнителни инструменти и нови понятия."
+                },
+                {
+                  "title": "DOM",
+                  "text": "Когато браузърът прочете HTML, го превръща в дърво от обекти. Промените в тях веднага се виждат."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Включване",
+              "text": "Добавете `<script src=\"script.js\"></script>` точно преди затварящия `</body>`, за да са създадени елементите, когато скриптът ги потърси."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-tree",
+              "mode": "static",
+              "title": "DOM дървото на TechParts BG",
+              "code": "document\n└── html\n    ├── head\n    │   └── title  \"TechParts BG\"\n    └── body\n        ├── header\n        │   └── nav.navbar\n        │       ├── a  \"Начало\"\n        │       └── button#menuBtn  \"☰\"\n        ├── main\n        │   ├── section.hero\n        │   └── section.products-grid\n        │       ├── article  data-category=\"cpu\"\n        │       └── article  data-category=\"gpu\"\n        └── footer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-1-s2",
+      "kind": "content",
+      "title": "Намиране на елементи",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-1-s2-c1",
+          "title": "Методи за търсене",
+          "body": [
+            {
+              "type": "text",
+              "text": "Преди да промените нещо, трябва да го намерите. И двата метода приемат CSS селектор, затова знаете как да ги ползвате: `#id`, `.клас` или име на таг. `querySelector()` връща първия съвпадащ елемент или `null`, а `querySelectorAll()` всички, подредени в **NodeList**, който прилича на масив и има `length`."
+            },
+            {
+              "type": "text",
+              "text": "Ако `querySelector()` върне `null` и поискате негово свойство, скриптът спира с грешка в конзолата и редовете след нея не се изпълняват."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Метод",
+                "Връща"
+              ],
+              "rows": [
+                [
+                  "`document.querySelector('#id')`",
+                  "Елемента с това `id` или `null`"
+                ],
+                [
+                  "`document.querySelector('.class')`",
+                  "Първия с този клас или `null`"
+                ],
+                [
+                  "`document.querySelectorAll('.class')`",
+                  "Всички с този клас"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Честа грешка",
+              "text": "Забравена точка или диез. `querySelector('menu')` търси таг с име `menu`, а не елемент с такова `id`."
+            },
+            {
+              "type": "predict",
+              "question": "Колко елемента ще преброи скриптът и кой ще стане червен?",
+              "explanation": "Преброява два. Червен става само първият, защото `querySelector()` връща един елемент."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-p1",
+              "mode": "live",
+              "title": "querySelector в действие",
+              "code": "<h2 id=\"head\">Продукти</h2>\n<p class=\"item\">Процесор</p>\n<p class=\"item\">Видеокарта</p>\n<p id=\"info\"></p>\n<script>\n  const cards = document.querySelectorAll('.item');\n  const info = document.querySelector('#info');\n  info.textContent = 'Намерени: ' + cards.length;\n  document.querySelector('.item').style.color = 'red';\n</script>"
+            },
+            {
+              "type": "try",
+              "text": "Добавете трети елемент с клас `item`. Кой става червен и защо?"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-8-1-s2-c2",
+          "title": "Напишете търсенето",
+          "body": [
+            {
+              "type": "text",
+              "text": "Един елемент и всички елементи се търсят с различни методи."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-p2",
+              "mode": "live",
+              "title": "Заглавие и брой",
+              "code": "<h2 id=\"title\">Каталог</h2>\n<p class=\"item\">Процесор</p>\n<p class=\"item\">Видеокарта</p>\n<p id=\"count\"></p>\n<script>\n  const title = document.querySelector('___');\n  title.textContent = 'Продукти';\n  const items = document.___('.item');\n  document.querySelector('#count')\n    .textContent = items.length;\n</script>",
+              "task": "Заменете двете `___`: намерете заглавието по неговия `id` и вземете всички елементи с клас `item`.",
+              "checks": [
+                {
+                  "label": "Заглавието е сменено",
+                  "hint": "Какъв знак стои пред `id` в селектор?",
+                  "selector": "#title",
+                  "equals": "Продукти"
+                },
+                {
+                  "label": "Броят е изписан",
+                  "hint": "Кой метод връща всички съвпадения?",
+                  "selector": "#count",
+                  "equals": "2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-1-s3",
+      "kind": "content",
+      "title": "Класове и събития",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-1-s3-c1",
+          "title": "classList и събития",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Събитие** е нещо, което се случва на страницата: клик, натискане на клавиш, изпращане на форма. С `addEventListener()` казвате коя функция да се изпълни тогава. Вместо да пишете стилове в JavaScript, сменяйте класове: видът остава в CSS, а скриптът само включва и изключва състоянието."
+            },
+            {
+              "type": "text",
+              "text": "Функцията, подадена на `addEventListener()`, не се изпълнява веднага: браузърът я пази и я извиква при всяко ново събитие."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Събитие",
+                "Кога се случва"
+              ],
+              "rows": [
+                [
+                  "`click`",
+                  "Натискане или докосване"
+                ],
+                [
+                  "`submit`",
+                  "Изпращане на форма"
+                ],
+                [
+                  "`input`",
+                  "При всяко въвеждане в поле"
+                ],
+                [
+                  "`DOMContentLoaded`",
+                  "Когато HTML е прочетен"
+                ]
+              ]
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще стане след първия и след втория клик?",
+              "explanation": "Първият добавя класа `active` и кутията посинява. Вторият го маха."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-p3",
+              "mode": "live",
+              "title": "classList",
+              "code": "<div id=\"box\" class=\"card\">Кутия</div>\n<button id=\"toggle\">Превключи</button>\n<style>\n  .card {\n    padding: 20px;\n    background: #e2e8f0;\n    margin-bottom: 10px;\n  }\n  .card.active {\n    background: #2563eb;\n    color: #fff;\n  }\n</style>\n<script>\n  const box = document.querySelector('#box');\n  const button = document.querySelector('#toggle');\n  button.addEventListener('click', () => {\n    box.classList.toggle('active');\n  });\n</script>"
+            },
+            {
+              "type": "try",
+              "text": "Заменете `toggle` с `add`, после с `remove`. Каква е разликата?"
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-methods",
+              "mode": "static",
+              "title": "Методи на classList",
+              "code": "el.classList.add('active');       // добавя\nel.classList.remove('hidden');    // маха\nel.classList.toggle('open');      // добавя или маха\nel.classList.contains('active');  // true или false\n\n// при форма спираме презареждането\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n});"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-8-1-s3-c2",
+          "title": "Реагирайте на писане",
+          "body": [
+            {
+              "type": "text",
+              "text": "Събитието `input` се случва при всяка промяна в полето, а `value` е текстът в него."
+            },
+            {
+              "type": "text",
+              "text": "Записвайте въведеното с `textContent`: ако посетител напише таг, той ще се покаже като обикновени знаци, а няма да стане елемент."
+            },
+            {
+              "type": "text",
+              "text": "Разделете работата на три въпроса: кой елемент ми трябва, кога да реагирам и какво да променя. Ако отговорите са ясни, скриптът обикновено се побира в няколко реда. Пробвайте всяка стъпка в конзолата на браузъра, преди да я запишете във файла."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-p4",
+              "mode": "live",
+              "title": "Брояч на знаци",
+              "code": "<input id=\"q\" placeholder=\"Търсене\">\n<p id=\"out\">0</p>\n<script>\n  const field = document.querySelector('#q');\n  const out = document.querySelector('#out');\n  // при всяко въвеждане изпишете в out\n  // колко знака има в полето\n</script>",
+              "checks": [
+                {
+                  "label": "Три знака",
+                  "hint": "Слушайте полето за събитието при въвеждане и изпишете дължината на стойността.",
+                  "selector": "#out",
+                  "fill": {
+                    "#q": "abc"
+                  },
+                  "equals": "3"
+                },
+                {
+                  "label": "Пет знака",
+                  "hint": "Числото трябва да се обновява при всяка промяна.",
+                  "selector": "#out",
+                  "fill": {
+                    "#q": "abcde"
+                  },
+                  "equals": "5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-1-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-1-s4-c1",
+          "title": "Бутонът мълчи",
+          "body": [
+            {
+              "type": "text",
+              "text": "При натискане трябва да се появи „Добавено“, а бутонът да получи клас `added`. В скрипта има три грешки."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-1-p5",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<button id=\"buy\">Купи</button>\n<p id=\"msg\"></p>\n<script>\n  const button = document.querySelector('buy');\n  button.addEventListener('onclick', () => {\n    document.querySelector('#msg')\n      .textContent = 'Добавено';\n    button.classList.add('Added');\n  });\n</script>",
+              "checks": [
+                {
+                  "label": "Появява се съобщението",
+                  "hint": "Проверете селектора и точното име на събитието.",
+                  "selector": "#msg",
+                  "click": "#buy",
+                  "equals": "Добавено"
+                },
+                {
+                  "label": "Бутонът получава клас",
+                  "hint": "Имената на класове различават главни и малки букви.",
+                  "selector": "#buy.added"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-1-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Първи скрипт",
+          "lead": "Започнете файла `script.js` на проекта. Кодът стои в слушател за `DOMContentLoaded`.",
+          "steps": [
+            "Изведете в `#log` колко продуктови карти `.product-card` има.",
+            "При клик върху `#menuBtn` добавяйте и махайте клас `open` на `#navLinks`.",
+            "При клик върху бутон за филтър му дайте клас `active`.",
+            "Махнете класа `active` от останалите бутони за филтър.",
+            "Пренесете скрипта в `script.js` и проверете конзолата за грешки."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-8-1-p6",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<button id=\"menuBtn\">☰</button>\n<ul id=\"navLinks\"><li>Начало</li></ul>\n<button class=\"filter-btn active\">Всички</button>\n<button class=\"filter-btn\">Процесори</button>\n<div class=\"product-card\">Ryzen 7</div>\n<div class=\"product-card\">RTX 4070</div>\n<p id=\"log\"></p>\n<style>\n  .active {\n    background: #1a2744;\n    color: #fff;\n  }\n</style>\n<script>\n  document.addEventListener('DOMContentLoaded', () => {\n    // изведете броя на картите в #log\n  });\n</script>",
+            "checks": [
+              {
+                "label": "Броят на картите",
+                "hint": "Намерете всички карти и изпишете дължината на списъка.",
+                "selector": "#log",
+                "equals": "2"
+              },
+              {
+                "label": "Менюто се отваря",
+                "hint": "Кой метод на `classList` добавя и маха?",
+                "selector": "#navLinks.open",
+                "click": "#menuBtn"
+              },
+              {
+                "label": "Само натиснатият е активен",
+                "hint": "Първо махнете класа от всички, после го добавете на натиснатия.",
+                "selector": ".filter-btn:not(.active) ~ .filter-btn.active",
+                "click": ".filter-btn ~ .filter-btn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-8-1-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Какво дава последният ред?",
+              "code": "<p class=\"a\">1</p><p class=\"a\">2</p>\ndocument.querySelectorAll('.a').length",
+              "options": [
+                "`2`",
+                "`1`",
+                "`0`",
+                "Първия абзац"
+              ],
+              "correctIndex": 0,
+              "explanation": "Връщат се всички съвпадения."
+            },
+            {
+              "question": "Кой текст се връща?",
+              "code": "<p class=\"a\">1</p><p class=\"a\">2</p>\ndocument.querySelector('.a').textContent",
+              "options": [
+                "`1`",
+                "`2`",
+                "`12`",
+                "`null`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`querySelector()` връща първия."
+            },
+            {
+              "question": "Има ли елементът клас `open` накрая?",
+              "code": "el.classList.toggle('open');\nel.classList.toggle('open');",
+              "options": [
+                "Не",
+                "Да",
+                "Два пъти",
+                "Възниква грешка"
+              ],
+              "correctIndex": 0,
+              "explanation": "Първото добавя, второто маха."
+            },
+            {
+              "question": "Какво връща `querySelector()`, когато нищо не съвпада?",
+              "options": [
+                "`null`",
+                "`0`",
+                "Празен низ",
+                "Първия елемент на страницата"
+              ],
+              "correctIndex": 0,
+              "explanation": "Няма намерен елемент."
+            },
+            {
+              "question": "Защо извикваме `e.preventDefault()` при `submit`?",
+              "options": [
+                "За да не се презарежда страницата",
+                "За да се изтрие формата",
+                "За да се скрие бутонът",
+                "За да се смени цветът"
+              ],
+              "correctIndex": 0,
+              "explanation": "Браузърът по подразбиране изпраща формата."
+            },
+            {
+              "question": "Кое събитие означава, че HTML е прочетен?",
+              "options": [
+                "`DOMContentLoaded`",
+                "`click`",
+                "`input`",
+                "`submit`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Тогава елементите вече съществуват."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-8-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-8-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-8-1-glossary",
+              "items": [
+                {
+                  "term": "Vanilla JavaScript",
+                  "definition": "Чист JavaScript без външни библиотеки."
+                },
+                {
+                  "term": "DOM",
+                  "definition": "Страницата като дърво от обекти."
+                },
+                {
+                  "term": "NodeList",
+                  "definition": "Списък от намерени елементи."
+                },
+                {
+                  "term": "Събитие",
+                  "definition": "Нещо, което се случва на страницата."
+                },
+                {
+                  "term": "addEventListener",
+                  "definition": "Задава функция, която реагира на събитие."
+                },
+                {
+                  "term": "classList",
+                  "definition": "Инструмент за работа с класовете на елемент."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

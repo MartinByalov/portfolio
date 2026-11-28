@@ -1,0 +1,507 @@
+{
+  "id": "html-4-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "4.1 Линкове, изображения и навигация",
+  "meta": "HTML/CSS // ОЩЕ HTML ТАГОВЕ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-link",
+  "sections": [
+    {
+      "id": "html-4-1-s1",
+      "kind": "content",
+      "title": "Линкове и изображения",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-4-1-s1-c1",
+          "title": "Видове връзки",
+          "body": [
+            {
+              "type": "text",
+              "text": "Връзките свързват страниците в сайт. **Хипервръзка** е елементът `a`, а атрибутът `href` казва накъде води. **Абсолютният адрес** съдържа протокол и домейн и води навсякъде в интернет. **Относителният път** тръгва от папката на текущата страница и е удобен вътре в сайта."
+            },
+            {
+              "type": "text",
+              "text": "Вътре в сайта предпочитайте относителни пътища: те продължават да работят, когато преместите сайта на друг адрес. Текстът на връзката трябва да казва къде води: „Вижте продуктите“ е по-ясно от „натиснете тук“."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Таг",
+                "Предназначение"
+              ],
+              "rows": [
+                [
+                  "`<a href=\"...\">`",
+                  "Връзка към страница, раздел, телефон или имейл"
+                ],
+                [
+                  "`<img src=\"...\" alt=\"...\">`",
+                  "Изображение с описание"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Диезът води до елемент с даден `id` на същата страница. `tel:` отваря телефонно обаждане, а `mailto:` нов имейл. Прегледът тук не отваря връзките."
+            },
+            {
+              "type": "predict",
+              "question": "Кои от петте връзки водят към друга страница на същия сайт?",
+              "explanation": "Само `products.html`. Първата води към външен сайт, третата остава на същата страница, а последните две отварят други програми."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-4-1-p1",
+              "mode": "live",
+              "title": "Видове връзки",
+              "code": "<p><a href=\"https://github.com\">Външен сайт</a></p>\n<p><a href=\"products.html\">Продукти</a></p>\n<p><a href=\"#contact\">Към раздел contact</a></p>\n<p><a href=\"tel:+359888123456\">+359 888 123 456</a></p>\n<p><a href=\"mailto:info@techparts.bg\">Имейл</a></p>",
+              "height": 244
+            },
+            {
+              "type": "try",
+              "text": "Добавете връзка „Начало“ към `index.html`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-4-1-s1-c2",
+          "title": "Изображения",
+          "body": [
+            {
+              "type": "text",
+              "text": "`img` няма затварящ таг. `src` посочва файла, `width` и `height` запазват мястото му, преди да се зареди, а `alt` го описва."
+            },
+            {
+              "type": "text",
+              "text": "Тежките снимки бавят страницата. Намалете ги до размера, в който ще се виждат, и ги пазете в папка `images` с ясни имена. Ако картинката е само украса, оставете `alt` празен, за да я пропусне екранният четец."
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Атрибутът alt",
+              "text": "Чете се от екранни четци и се показва, ако картинката не се зареди. Пишете какво се вижда, а не просто „снимка“."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще се покаже, ако в `src` сгрешите името на файла?",
+              "explanation": "Вместо картинката остава мястото ѝ с описанието от `alt`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-4-1-p2",
+              "mode": "live",
+              "title": "Картинка",
+              "code": "<img src=\"images/cpu.png\"\n     alt=\"Процесор AMD Ryzen\"\n     width=\"240\" height=\"120\">",
+              "setup": "<script>new MutationObserver(() => document.querySelectorAll('img[src=\"images/cpu.png\"]:not([srcset])').forEach(image => { image.srcset = \"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'120'%3E%3Crect%20width%3D'240'%20height%3D'120'%20rx%3D'10'%20fill%3D'%231e3a8a'%2F%3E%3Crect%20x%3D'88'%20y%3D'28'%20width%3D'64'%20height%3D'64'%20fill%3D'%23fbbf24'%2F%3E%3Ctext%20x%3D'120'%20y%3D'66'%20font-family%3D'sans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%231e3a8a'%3ECPU%3C%2Ftext%3E%3C%2Fsvg%3E\"; })).observe(document.documentElement, { childList: true, subtree: true });</script>",
+              "height": 218
+            },
+            {
+              "type": "try",
+              "text": "Сменете `cpu.png` с `cpu.jpg`: такъв файл няма."
+            },
+            {
+              "type": "try",
+              "text": "Увеличете `width` на `360` и `height` на `180`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-4-1-s1-c3",
+          "title": "Попълнете атрибутите",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всяка връзка и картинка се нуждае от своите атрибути."
+            },
+            {
+              "type": "text",
+              "text": "Най-честата грешка тук е объркването на `href` и `src`: `href` казва накъде води връзката, а `src` кой файл да се покаже. Връзка към несъществуващ файл завършва с грешка 404."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-4-1-p3",
+              "mode": "live",
+              "title": "Контакти",
+              "code": "<a ___=\"#contact\">Контакти</a>\n<a href=\"___\">+359 888 123 456</a>\n<img src=\"images/cpu.png\" ___=\"Процесор\">\n<h2 id=\"___\">Свържете се с нас</h2>",
+              "setup": "<script>new MutationObserver(() => document.querySelectorAll('img[src=\"images/cpu.png\"]:not([srcset])').forEach(image => { image.srcset = \"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'120'%3E%3Crect%20width%3D'240'%20height%3D'120'%20rx%3D'10'%20fill%3D'%231e3a8a'%2F%3E%3Crect%20x%3D'88'%20y%3D'28'%20width%3D'64'%20height%3D'64'%20fill%3D'%23fbbf24'%2F%3E%3Ctext%20x%3D'120'%20y%3D'66'%20font-family%3D'sans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%231e3a8a'%3ECPU%3C%2Ftext%3E%3C%2Fsvg%3E\"; })).observe(document.documentElement, { childList: true, subtree: true });</script>",
+              "task": "Свържете „Контакти“ с раздела долу, направете номера телефонна връзка и опишете картинката.",
+              "checks": [
+                {
+                  "label": "Връзка към раздела",
+                  "hint": "Кой атрибут носи адреса на връзка?",
+                  "selector": "a[href=\"#contact\"]"
+                },
+                {
+                  "label": "Телефонна връзка",
+                  "hint": "Адресът започва с думата за телефон и двоеточие, после номерът без интервали.",
+                  "selector": "a[href=\"tel:+359888123456\"]"
+                },
+                {
+                  "label": "Описание на картинката",
+                  "hint": "Кой атрибут описва картинка с думи?",
+                  "selector": "img[alt=\"Процесор\"]"
+                },
+                {
+                  "label": "Разделът има име",
+                  "hint": "Стойността трябва да съвпада с тази след диеза.",
+                  "selector": "h2#contact"
+                }
+              ],
+              "height": 237
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-4-1-s2",
+      "kind": "content",
+      "title": "Навигация на TechParts BG",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-4-1-s2-c1",
+          "title": "Менюто на сайта",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Навигацията** е еднаква в `index.html` и `products.html`. Само `class=\"active\"` се премества върху текущата страница, за да личи къде е посетителят."
+            },
+            {
+              "type": "text",
+              "text": "Менюто се прави като списък, защото наистина е списък от връзки. Логото води към началната страница, както очакват посетителите. Бутонът `☰` ще отваря менюто на телефон в 8.2."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Таг",
+                "Предназначение"
+              ],
+              "rows": [
+                [
+                  "`<nav>`",
+                  "Навигационен блок"
+                ],
+                [
+                  "`<ul>` и `<li>`",
+                  "Списък с връзките"
+                ],
+                [
+                  "`<button>`",
+                  "Бутон за натискане"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Без стил",
+              "text": "Засега менюто изглежда като обикновен списък. Ще го подредите с Flexbox в 7.2."
+            },
+            {
+              "type": "predict",
+              "question": "Как ще изглежда менюто без нито един стил?",
+              "explanation": "Логото е обикновена връзка, под него е списък с точки, а най-долу малък бутон."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-4-1-p4",
+              "mode": "live",
+              "title": "header с навигация",
+              "code": "<header>\n  <nav class=\"navbar\">\n    <!-- Лого с връзка към началото -->\n    <a href=\"index.html\" class=\"logo\">TechParts BG</a>\n    <ul class=\"nav-links\" id=\"navLinks\">\n      <li>\n        <a href=\"index.html\" class=\"active\">Начало</a>\n      </li>\n      <li><a href=\"products.html\">Продукти</a></li>\n      <li><a href=\"#contact\">Контакти</a></li>\n    </ul>\n    <!-- За телефон, управлява се с JavaScript -->\n    <button class=\"menu-btn\" id=\"menuBtn\">☰</button>\n  </nav>\n</header>"
+            },
+            {
+              "type": "try",
+              "text": "Добавете четвърта връзка „За нас“ към раздел с `id=\"about\"`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-4-1-s2-c2",
+          "title": "div или nav",
+          "body": [
+            {
+              "type": "text",
+              "text": "`div` е контейнер без значение, а `nav` казва, че вътре е менюто."
+            },
+            {
+              "type": "pair",
+              "question": "Виждате ли разлика между двата резултата? Защо тогава се предпочита `nav`?",
+              "explanation": "Визуално разлика няма. `nav` носи смисъл: екранните четци и търсачките разбират, че това е менюто.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-4-1-p5",
+                  "mode": "live",
+                  "title": "div",
+                  "code": "<div>\n  <a href=\"index.html\">Начало</a>\n  <a href=\"products.html\">Продукти</a>\n</div>",
+                  "layout": "stacked",
+                  "height": 70
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-4-1-p6",
+                  "mode": "live",
+                  "title": "nav",
+                  "code": "<nav>\n  <a href=\"index.html\">Начало</a>\n  <a href=\"products.html\">Продукти</a>\n</nav>",
+                  "layout": "stacked",
+                  "height": 70
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-4-1-s3",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-4-1-s3-c1",
+          "title": "Счупеното меню",
+          "body": [
+            {
+              "type": "text",
+              "text": "Трите връзки трябва да водят към началото, към `products.html` и към раздела „Контакти“ на тази страница. Картинката се нуждае от описание."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-4-1-p7",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<nav>\n  <ul>\n    <li><a src=\"index.html\">Начало</a></li>\n    <li><a href=\"product.html\">Продукти</a></li>\n    <li><a href=\"contact\">Контакти</a></li>\n  </ul>\n</nav>\n<img src=\"images/cpu.png\">\n<h2 id=\"contact\">Контакти</h2>",
+              "setup": "<script>new MutationObserver(() => document.querySelectorAll('img[src=\"images/cpu.png\"]:not([srcset])').forEach(image => { image.srcset = \"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'120'%3E%3Crect%20width%3D'240'%20height%3D'120'%20rx%3D'10'%20fill%3D'%231e3a8a'%2F%3E%3Crect%20x%3D'88'%20y%3D'28'%20width%3D'64'%20height%3D'64'%20fill%3D'%23fbbf24'%2F%3E%3Ctext%20x%3D'120'%20y%3D'66'%20font-family%3D'sans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%231e3a8a'%3ECPU%3C%2Ftext%3E%3C%2Fsvg%3E\"; })).observe(document.documentElement, { childList: true, subtree: true });</script>",
+              "checks": [
+                {
+                  "label": "Начало работи",
+                  "hint": "Кой атрибут е за връзки и кой за файлове на картинки?",
+                  "selector": "a[href=\"index.html\"]"
+                },
+                {
+                  "label": "Продукти работи",
+                  "hint": "Сравнете името на файла буква по буква.",
+                  "selector": "a[href=\"products.html\"]"
+                },
+                {
+                  "label": "Контакти води в страницата",
+                  "hint": "Как се сочи елемент с `id` на същата страница?",
+                  "selector": "a[href=\"#contact\"]"
+                },
+                {
+                  "label": "Картинката е описана",
+                  "hint": "Липсва един атрибут на `img`.",
+                  "selector": "img[alt]:not([alt=\"\"])"
+                }
+              ],
+              "height": 297
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-4-1-s4",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Навигацията на сайта",
+          "lead": "Добавете навигацията в двата HTML файла.",
+          "steps": [
+            "В редактора направете `header` с `nav`: лого `class=\"logo\"` към `index.html`, списък с „Начало“, „Продукти“ и „Контакти“ и бутон.",
+            "Означете „Начало“ с `class=\"active\"` и добавете картинката `images/cpu.png` с подходящ `alt`.",
+            "Копирайте кода в `index.html` и `products.html` и преместете `class=\"active\"` върху „Продукти“.",
+            "В `products.html` насочете „Контакти“ към `index.html#contact`.",
+            "Проверете, че преминаването между двете страници работи."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-4-1-p8",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<header>\n  <nav class=\"navbar\">\n    <!-- лого, списък с връзки и бутон -->\n  </nav>\n</header>\n\n<!-- картинка с alt -->",
+            "setup": "<script>new MutationObserver(() => document.querySelectorAll('img[src=\"images/cpu.png\"]:not([srcset])').forEach(image => { image.srcset = \"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'120'%3E%3Crect%20width%3D'240'%20height%3D'120'%20rx%3D'10'%20fill%3D'%231e3a8a'%2F%3E%3Crect%20x%3D'88'%20y%3D'28'%20width%3D'64'%20height%3D'64'%20fill%3D'%23fbbf24'%2F%3E%3Ctext%20x%3D'120'%20y%3D'66'%20font-family%3D'sans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%231e3a8a'%3ECPU%3C%2Ftext%3E%3C%2Fsvg%3E\"; })).observe(document.documentElement, { childList: true, subtree: true });</script>",
+            "checks": [
+              {
+                "label": "Лого към началото",
+                "hint": "Връзка с клас за логото, вътре в менюто.",
+                "selector": "nav a.logo[href=\"index.html\"]"
+              },
+              {
+                "label": "Три елемента в списъка",
+                "hint": "Всяка връзка стои в свой `li`.",
+                "selector": "nav ul li ~ li ~ li a"
+              },
+              {
+                "label": "Връзка към продуктите",
+                "hint": "Относителен път до другата страница.",
+                "selector": "nav li a[href=\"products.html\"]"
+              },
+              {
+                "label": "Връзка към контактите",
+                "hint": "Раздел на същата страница се сочи с диез.",
+                "selector": "nav li a[href=\"#contact\"]"
+              },
+              {
+                "label": "Текущата страница",
+                "hint": "Кой клас отбелязва връзката „Начало“?",
+                "selector": "nav li a.active[href=\"index.html\"]"
+              },
+              {
+                "label": "Бутон за телефон",
+                "hint": "Менюто завършва с бутон.",
+                "selector": "nav button"
+              },
+              {
+                "label": "Картинка с описание",
+                "hint": "Пътят минава през папка `images`.",
+                "selector": "img[src=\"images/cpu.png\"][alt]:not([alt=\"\"])"
+              }
+            ],
+            "height": 297
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-4-1-s5",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Кой атрибут задава адреса на връзка?",
+              "options": [
+                "`href`",
+                "`src`",
+                "`alt`",
+                "`link`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`href` е за връзки, а `src` за файла на картинка или скрипт."
+            },
+            {
+              "question": "Накъде води тази връзка?",
+              "code": "<a href=\"#contact\">Пишете ни</a>",
+              "options": [
+                "Към елемента с `id=\"contact\"` на същата страница",
+                "Към файл `contact.html`",
+                "Към външен сайт",
+                "Към имейл програмата"
+              ],
+              "correctIndex": 0,
+              "explanation": "Диезът сочи `id` в същата страница."
+            },
+            {
+              "question": "Страницата е `site/index.html`. Кой файл отваря връзката?",
+              "code": "<a href=\"products.html\">Продукти</a>",
+              "options": [
+                "`site/products.html`",
+                "`products.html` от друг сайт",
+                "`site/index.html/products`",
+                "`images/products.html`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Относителният път тръгва от папката на страницата."
+            },
+            {
+              "question": "Картинката липсва. Какво вижда посетителят?",
+              "code": "<img src=\"x.png\" alt=\"Видеокарта\">",
+              "options": [
+                "Текста `Видеокарта`",
+                "Името `x.png`",
+                "Празна страница",
+                "Съобщение за грешка в прозорец"
+              ],
+              "correctIndex": 0,
+              "explanation": "Тогава се показва `alt`."
+            },
+            {
+              "question": "Какво прави връзката?",
+              "code": "<a href=\"tel:+359888123456\">Звънни</a>",
+              "options": [
+                "Отваря телефонно обаждане",
+                "Отваря имейл",
+                "Изтегля файл",
+                "Скролира до раздел"
+              ],
+              "correctIndex": 0,
+              "explanation": "`tel:` е за телефон."
+            },
+            {
+              "question": "Кой таг означава менюто на сайта?",
+              "options": [
+                "`<nav>`",
+                "`<menu-bar>`",
+                "`<link>`",
+                "`<div>`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`nav` е семантичният таг за навигация."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-4-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-4-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-4-1-glossary",
+              "items": [
+                {
+                  "term": "Хипервръзка",
+                  "definition": "Елемент, който води към друг ресурс."
+                },
+                {
+                  "term": "Относителен път",
+                  "definition": "Адрес спрямо папката на текущата страница."
+                },
+                {
+                  "term": "Абсолютен адрес",
+                  "definition": "Пълен адрес с протокол и домейн."
+                },
+                {
+                  "term": "alt",
+                  "definition": "Атрибут с текстово описание на изображение."
+                },
+                {
+                  "term": "Навигация",
+                  "definition": "Група връзки за придвижване в сайта."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

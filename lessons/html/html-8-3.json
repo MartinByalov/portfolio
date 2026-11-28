@@ -1,0 +1,543 @@
+{
+  "id": "html-8-3",
+  "courseId": "html",
+  "style": "article",
+  "title": "8.3 Сглобяване и публикуване на сайта",
+  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS BG",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-rocket",
+  "sections": [
+    {
+      "id": "html-8-3-s1",
+      "kind": "content",
+      "title": "Условие на задачата",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-3-s1-c1",
+          "title": "Изисквания",
+          "body": [
+            {
+              "type": "text",
+              "text": "Крайната задача събира всичко от курса: да се изгради двустраничен статичен сайт за фирмата за компютърна техника **TechParts BG** само с HTML, CSS и чист JavaScript. Прочетете изискванията, преди да копирате код: по тях ще проверите своя сайт."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Файлове",
+                  "text": "`index.html`, `products.html`, `style.css` и `script.js` в папка `techparts-site`."
+                },
+                {
+                  "title": "Начална страница",
+                  "text": "Hero секция, раздел „За нас“, контактна форма и `footer`."
+                },
+                {
+                  "title": "Продукти",
+                  "text": "Поне 6 карти с категория, описание, цена и бутон, с филтър чрез data атрибути."
+                },
+                {
+                  "title": "Интерактивност",
+                  "text": "Мобилно меню с `classList.toggle()` и проверка на формата без презареждане."
+                },
+                {
+                  "title": "Оформление",
+                  "text": "CSS Grid за продуктите и Flexbox за навигацията и вътрешните елементи."
+                },
+                {
+                  "title": "Публикуване",
+                  "text": "Безплатно чрез GitHub Pages."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s2",
+      "kind": "content",
+      "title": "Как изглежда готовият сайт",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-3-s2-c1",
+          "title": "Двете страници",
+          "body": [
+            {
+              "type": "text",
+              "text": "Двата прегледа са сглобени от пълния код, затова бутоните, филтърът и формата работят. Връзките между страниците тук не се отварят. Стеснете прегледа до `360px`: така проверявате как сайтът изглежда на телефон."
+            },
+            {
+              "type": "text",
+              "text": "Сравнете видяното с изискванията: навигация, раздели, форма и долна лента."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще се промени в менюто при ширина `360px`?",
+              "explanation": "Връзките се скриват и се появява бутонът `☰`, който ги отваря."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-view-index",
+              "mode": "preview",
+              "title": "index.html - начална страница",
+              "height": 520,
+              "widths": [
+                360,
+                800
+              ],
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>TechParts BG — Компютърна техника</title>\n  <style>\n/* ══════════════════════════════════════════════\n   style.css — TechParts BG\n   ══════════════════════════════════════════════ */\n\n/* ── CSS Променливи ── */\n:root {\n  --navy:      #1a2744;\n  --navy-dark: #0f1a3a;\n  --blue:      #4f8ef7;\n  --blue-dark: #2563eb;\n  --text:      #1e2535;\n  --muted:     #6b7a99;\n  --bg:        #f5f7fa;\n  --white:     #ffffff;\n  --border:    #e2e7ef;\n  --radius:    12px;\n}\n\n/* ── Reset ── */\n*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }\nhtml  { scroll-behavior: smooth; }\nbody  { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--bg); }\na     { color: inherit; text-decoration: none; }\nimg   { max-width: 100%; display: block; }\nul    { list-style: none; }\n\n/* ── Контейнер ── */\n.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }\n\n/* ══ НАВИГАЦИЯ ══ */\n.navbar {\n  background: var(--navy);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0 24px;\n  position: sticky; top: 0; z-index: 100;\n  box-shadow: 0 2px 12px rgba(0,0,0,.2);\n}\n.logo       { color: var(--blue); font-weight: 700; font-size: 18px; padding: 16px 0; }\n.nav-links  { display: flex; gap: 4px; }\n.nav-links a {\n  color: #aab; padding: 16px 14px; font-size: 14px;\n  border-bottom: 2px solid transparent; transition: color .15s;\n}\n.nav-links a:hover,\n.nav-links a.active { color: #fff; border-bottom-color: var(--blue); }\n.menu-btn {\n  display: none; background: transparent; border: none;\n  color: #fff; font-size: 22px; cursor: pointer; padding: 8px;\n}\n\n/* ══ HERO ══ */\n.hero {\n  background: linear-gradient(135deg, var(--navy-dark), var(--navy));\n  color: #fff; padding: 80px 0; text-align: center;\n}\n.hero h1        { font-size: clamp(26px, 4vw, 48px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }\n.hero h1 span   { color: var(--blue); }\n.hero p         { font-size: 16px; color: #aab; line-height: 1.7; margin-bottom: 28px; }\n.btn-primary {\n  display: inline-block; background: var(--blue); color: #fff;\n  padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 15px;\n  transition: background .2s, transform .2s;\n}\n.btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }\n\n/* ══ ЗА НАС ══ */\n.about       { padding: 64px 0; }\n.about h2    { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 32px; }\n.about-grid  { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }\n.about-card  {\n  background: var(--white); border: 1px solid var(--border);\n  border-radius: var(--radius); padding: 24px 20px; text-align: center;\n  transition: transform .2s, box-shadow .2s;\n}\n.about-card:hover  { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }\n.about-icon        { font-size: 36px; margin-bottom: 12px; }\n.about-card h3     { font-size: 15px; font-weight: 800; margin-bottom: 8px; }\n.about-card p      { font-size: 13px; color: var(--muted); }\n\n/* ══ ПРОДУКТИ ══ */\n.products-page     { padding: 48px 0; }\n.products-page h1  { font-size: 32px; font-weight: 800; margin-bottom: 8px; }\n.subtitle          { color: var(--muted); margin-bottom: 24px; }\n\n.filter-bar  { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }\n.filter-btn  {\n  padding: 8px 18px; border: 1px solid var(--border); border-radius: 20px;\n  background: var(--white); font-size: 13px; font-weight: 600;\n  cursor: pointer; transition: all .15s;\n}\n.filter-btn.active,\n.filter-btn:hover  { background: var(--navy); color: #fff; border-color: var(--navy); }\n\n.products-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));\n  gap: 24px;\n}\n.product-card {\n  background: var(--white); border: 1px solid var(--border);\n  border-radius: var(--radius); overflow: hidden;\n  display: flex; flex-direction: column;\n  transition: transform .2s, box-shadow .2s;\n}\n.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.1); }\n.card-img    {\n  height: 120px; display: flex; align-items: center; justify-content: center;\n  background: linear-gradient(135deg, var(--navy-dark), var(--navy)); font-size: 48px;\n}\n.card-body   { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }\n.card-body h3 { font-size: 15px; font-weight: 800; margin: 8px 0 6px; }\n.card-body p  { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }\n.card-footer  { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }\n.price        { font-size: 20px; font-weight: 800; color: var(--navy); }\n.btn-buy      {\n  background: var(--blue); color: #fff; border: none;\n  padding: 8px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;\n  transition: background .15s;\n}\n.btn-buy:hover { background: var(--blue-dark); }\n.badge         { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }\n.badge-cpu     { background: #eff4ff; color: #2563eb; }\n.badge-gpu     { background: #f3efff; color: #7c3aed; }\n.badge-ram     { background: #ecfdf5; color: #059669; }\n.badge-storage { background: #fffbeb; color: #d97706; }\n.badge-board   { background: #fdf2f8; color: #be185d; }\n.badge-power   { background: #f1f5f9; color: #475569; }\n\n/* ══ КОНТАКТИ ══ */\n.contact       { padding: 64px 0; background: var(--white); }\n.contact h2    { font-size: 28px; font-weight: 800; margin-bottom: 28px; }\n.contact-grid  { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }\n.contact-info p { margin-bottom: 12px; font-size: 15px; line-height: 1.7; }\n.contact-form  { display: flex; flex-direction: column; gap: 12px; }\n.contact-form input,\n.contact-form textarea {\n  width: 100%; padding: 12px 16px;\n  border: 1px solid var(--border); border-radius: 8px;\n  font-size: 14px; font-family: inherit; transition: border-color .15s;\n}\n.contact-form input:focus,\n.contact-form textarea:focus { outline: none; border-color: var(--blue); }\n.contact-form button {\n  background: var(--navy); color: #fff; padding: 13px; border: none;\n  border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer;\n  transition: background .2s;\n}\n.contact-form button:hover { background: var(--blue-dark); }\n.form-msg         { font-weight: 700; padding: 8px; border-radius: 6px; font-size: 14px; min-height: 28px; }\n.form-msg.success { background: #ecfdf5; color: #059669; }\n.form-msg.error   { background: #fef2f2; color: #dc2626; }\n\n/* ══ FOOTER ══ */\n.site-footer   { background: var(--navy-dark); color: #aab; padding: 44px 0 20px; }\n.footer-grid   { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 28px; }\n.footer-grid h4   { color: #fff; margin-bottom: 12px; font-size: 15px; }\n.footer-grid p,\n.footer-grid li   { font-size: 13px; line-height: 1.9; }\n.footer-grid a:hover { color: var(--blue); }\n.footer-bottom {\n  border-top: 1px solid rgba(255,255,255,.08);\n  padding-top: 18px; text-align: center; font-size: 12px;\n}\n\n/* ══ RESPONSIVE ══ */\n@media (max-width: 768px) {\n  .menu-btn  { display: block; }\n  .nav-links {\n    display: none; flex-direction: column;\n    position: absolute; top: 56px; left: 0; width: 100%;\n    background: var(--navy); padding: 8px 0;\n  }\n  .nav-links.open { display: flex; }\n  .navbar         { position: relative; }\n  .hero           { padding: 48px 0; }\n  .contact-grid,\n  .footer-grid    { grid-template-columns: 1fr; }\n}\n  </style>\n</head>\n<body>\n\n<!-- ══ НАВИГАЦИЯ ══ -->\n<header>\n  <nav class=\"navbar\">\n    <a href=\"index.html\" class=\"logo\">⚙️ TechParts BG</a>\n    <ul class=\"nav-links\" id=\"navLinks\">\n      <li><a href=\"index.html\" class=\"active\">Начало</a></li>\n      <li><a href=\"products.html\">Продукти</a></li>\n      <li><a href=\"#contact\">Контакти</a></li>\n    </ul>\n    <button class=\"menu-btn\" id=\"menuBtn\">☰</button>\n  </nav>\n</header>\n\n<main>\n\n  <!-- ══ HERO ══ -->\n  <section class=\"hero\">\n    <div class=\"container\">\n      <h1>Компютърна техника<br>\n          <span>с качество и доверие</span>\n      </h1>\n      <p>Водещ доставчик на компютърни компоненти в България.<br>\n         Процесори · Видеокарти · RAM · SSD · Дънни платки</p>\n      <a href=\"products.html\" class=\"btn-primary\">Разгледай продуктите →</a>\n    </div>\n  </section>\n\n  <!-- ══ ЗА НАС ══ -->\n  <section class=\"about\">\n    <div class=\"container\">\n      <h2>Защо TechParts BG?</h2>\n      <div class=\"about-grid\">\n        <div class=\"about-card\">\n          <div class=\"about-icon\">🏆</div>\n          <h3>10+ години опит</h3>\n          <p>Предлагаме качествена компютърна техника от 2014 г.</p>\n        </div>\n        <div class=\"about-card\">\n          <div class=\"about-icon\">🚚</div>\n          <h3>Бърза доставка</h3>\n          <p>До 24 часа в цяла България чрез Speedy и Econt.</p>\n        </div>\n        <div class=\"about-card\">\n          <div class=\"about-icon\">🛡️</div>\n          <h3>Гаранция 2 години</h3>\n          <p>Всички продукти с официална производителска гаранция.</p>\n        </div>\n        <div class=\"about-card\">\n          <div class=\"about-icon\">💰</div>\n          <h3>Конкурентни цени</h3>\n          <p>Директен внос от производители. Редовни промоции.</p>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <!-- ══ КОНТАКТИ ══ -->\n  <section class=\"contact\" id=\"contact\">\n    <div class=\"container\">\n      <h2>Свържете се с нас</h2>\n      <div class=\"contact-grid\">\n        <div class=\"contact-info\">\n          <p>📍 бул. Цариградско шосе, 1000 София</p>\n          <p>📞 <a href=\"tel:+359888123456\">+359 888 123 456</a></p>\n          <p>✉️ <a href=\"mailto:info@techparts.bg\">info@techparts.bg</a></p>\n          <p>⏰ Пон–Пет: 9:00–18:00</p>\n        </div>\n        <form id=\"contactForm\" class=\"contact-form\">\n          <input type=\"text\"  id=\"name\"    placeholder=\"Вашето ime\"   required>\n          <input type=\"email\" id=\"email\"   placeholder=\"Вашият имейл\" required>\n          <textarea id=\"message\" rows=\"4\"  placeholder=\"Съобщение...\"  required></textarea>\n          <button type=\"submit\">Изпрати ✉️</button>\n          <div id=\"formMsg\" class=\"form-msg\"></div>\n        </form>\n      </div>\n    </div>\n  </section>\n\n</main>\n\n<!-- ══ FOOTER ══ -->\n<footer class=\"site-footer\">\n  <div class=\"container\">\n    <div class=\"footer-grid\">\n      <div>\n        <h4>⚙️ TechParts BG</h4>\n        <p>Водещ доставчик на компютърна техника в България от 2014 г.</p>\n      </div>\n      <div>\n        <h4>Навигация</h4>\n        <ul>\n          <li><a href=\"index.html\">Начало</a></li>\n          <li><a href=\"products.html\">Продукти</a></li>\n          <li><a href=\"#contact\">Контакти</a></li>\n        </ul>\n      </div>\n      <div>\n        <h4>Контакти</h4>\n        <p>📞 +359 888 123 456</p>\n        <p>✉️ info@techparts.bg</p>\n        <p>⏰ Пон–Пет: 9:00–18:00</p>\n      </div>\n    </div>\n    <div class=\"footer-bottom\">© 2026 TechParts BG — Всички права запазени</div>\n  </div>\n</footer>\n\n<script>\n'use strict';\n\ndocument.addEventListener('DOMContentLoaded', () => {\n\n  // ── 1. МОБИЛНО МЕНЮ ─────────────────────────────────────\n  const menuBtn  = document.querySelector('#menuBtn');\n  const navLinks = document.querySelector('#navLinks');\n\n  if (menuBtn && navLinks) {\n    menuBtn.addEventListener('click', () => {\n      navLinks.classList.toggle('open');\n      menuBtn.textContent =\n        navLinks.classList.contains('open') ? '✕' : '☰';\n    });\n    document.querySelectorAll('#navLinks a').forEach(l =>\n      l.addEventListener('click', () => {\n        navLinks.classList.remove('open');\n        menuBtn.textContent = '☰';\n      })\n    );\n  }\n\n  // ── 2. ФИЛТЪР НА ПРОДУКТИ ───────────────────────────────\n  const filterBtns = document.querySelectorAll('.filter-btn');\n  const cards      = document.querySelectorAll('.product-card');\n\n  if (filterBtns.length) {\n    filterBtns.forEach(btn => {\n      btn.addEventListener('click', () => {\n        filterBtns.forEach(b => b.classList.remove('active'));\n        btn.classList.add('active');\n        const f = btn.getAttribute('data-filter');\n        cards.forEach(c => {\n          c.style.display =\n            (f === 'all' || f === c.getAttribute('data-category'))\n              ? 'flex' : 'none';\n        });\n      });\n    });\n  }\n\n  // ── 3. КОНТАКТНА ФОРМА ──────────────────────────────────\n  const form  = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n\n  if (form && msgEl) {\n    form.addEventListener('submit', e => {\n      e.preventDefault();\n      const name    = form.querySelector('#name').value.trim();\n      const email   = form.querySelector('#email').value.trim();\n      const message = form.querySelector('#message').value.trim();\n\n      if (!name || !email || !message) {\n        showMsg('❌ Моля, попълнете всички полета!', 'error'); return;\n      }\n      if (!email.includes('@')) {\n        showMsg('❌ Въведете валиден имейл адрес!', 'error'); return;\n      }\n\n      showMsg(`✅ Благодарим, ${name}! Ще се свържем с Вас скоро.`, 'success');\n      form.reset();\n    });\n\n    function showMsg(text, type) {\n      msgEl.textContent = text;\n      msgEl.className   = 'form-msg ' + type;\n      setTimeout(() => {\n        msgEl.textContent = '';\n        msgEl.className   = 'form-msg';\n      }, 5000);\n    }\n  }\n\n}); // DOMContentLoaded\n</script>\n</body>\n</html>"
+            },
+            {
+              "type": "predict",
+              "question": "Кои карти ще останат след натискане на „Дънни платки“?",
+              "explanation": "Само дънната платка: всяка категория има свой бутон и свои карти."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-view-products",
+              "mode": "preview",
+              "title": "products.html - продукти с филтър",
+              "height": 520,
+              "widths": [
+                360,
+                800
+              ],
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>TechParts BG — Продукти</title>\n  <style>\n/* ══════════════════════════════════════════════\n   style.css — TechParts BG\n   ══════════════════════════════════════════════ */\n\n/* ── CSS Променливи ── */\n:root {\n  --navy:      #1a2744;\n  --navy-dark: #0f1a3a;\n  --blue:      #4f8ef7;\n  --blue-dark: #2563eb;\n  --text:      #1e2535;\n  --muted:     #6b7a99;\n  --bg:        #f5f7fa;\n  --white:     #ffffff;\n  --border:    #e2e7ef;\n  --radius:    12px;\n}\n\n/* ── Reset ── */\n*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }\nhtml  { scroll-behavior: smooth; }\nbody  { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--bg); }\na     { color: inherit; text-decoration: none; }\nimg   { max-width: 100%; display: block; }\nul    { list-style: none; }\n\n/* ── Контейнер ── */\n.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }\n\n/* ══ НАВИГАЦИЯ ══ */\n.navbar {\n  background: var(--navy);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0 24px;\n  position: sticky; top: 0; z-index: 100;\n  box-shadow: 0 2px 12px rgba(0,0,0,.2);\n}\n.logo       { color: var(--blue); font-weight: 700; font-size: 18px; padding: 16px 0; }\n.nav-links  { display: flex; gap: 4px; }\n.nav-links a {\n  color: #aab; padding: 16px 14px; font-size: 14px;\n  border-bottom: 2px solid transparent; transition: color .15s;\n}\n.nav-links a:hover,\n.nav-links a.active { color: #fff; border-bottom-color: var(--blue); }\n.menu-btn {\n  display: none; background: transparent; border: none;\n  color: #fff; font-size: 22px; cursor: pointer; padding: 8px;\n}\n\n/* ══ HERO ══ */\n.hero {\n  background: linear-gradient(135deg, var(--navy-dark), var(--navy));\n  color: #fff; padding: 80px 0; text-align: center;\n}\n.hero h1        { font-size: clamp(26px, 4vw, 48px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }\n.hero h1 span   { color: var(--blue); }\n.hero p         { font-size: 16px; color: #aab; line-height: 1.7; margin-bottom: 28px; }\n.btn-primary {\n  display: inline-block; background: var(--blue); color: #fff;\n  padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 15px;\n  transition: background .2s, transform .2s;\n}\n.btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }\n\n/* ══ ЗА НАС ══ */\n.about       { padding: 64px 0; }\n.about h2    { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 32px; }\n.about-grid  { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }\n.about-card  {\n  background: var(--white); border: 1px solid var(--border);\n  border-radius: var(--radius); padding: 24px 20px; text-align: center;\n  transition: transform .2s, box-shadow .2s;\n}\n.about-card:hover  { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }\n.about-icon        { font-size: 36px; margin-bottom: 12px; }\n.about-card h3     { font-size: 15px; font-weight: 800; margin-bottom: 8px; }\n.about-card p      { font-size: 13px; color: var(--muted); }\n\n/* ══ ПРОДУКТИ ══ */\n.products-page     { padding: 48px 0; }\n.products-page h1  { font-size: 32px; font-weight: 800; margin-bottom: 8px; }\n.subtitle          { color: var(--muted); margin-bottom: 24px; }\n\n.filter-bar  { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }\n.filter-btn  {\n  padding: 8px 18px; border: 1px solid var(--border); border-radius: 20px;\n  background: var(--white); font-size: 13px; font-weight: 600;\n  cursor: pointer; transition: all .15s;\n}\n.filter-btn.active,\n.filter-btn:hover  { background: var(--navy); color: #fff; border-color: var(--navy); }\n\n.products-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));\n  gap: 24px;\n}\n.product-card {\n  background: var(--white); border: 1px solid var(--border);\n  border-radius: var(--radius); overflow: hidden;\n  display: flex; flex-direction: column;\n  transition: transform .2s, box-shadow .2s;\n}\n.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.1); }\n.card-img    {\n  height: 120px; display: flex; align-items: center; justify-content: center;\n  background: linear-gradient(135deg, var(--navy-dark), var(--navy)); font-size: 48px;\n}\n.card-body   { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }\n.card-body h3 { font-size: 15px; font-weight: 800; margin: 8px 0 6px; }\n.card-body p  { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }\n.card-footer  { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }\n.price        { font-size: 20px; font-weight: 800; color: var(--navy); }\n.btn-buy      {\n  background: var(--blue); color: #fff; border: none;\n  padding: 8px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;\n  transition: background .15s;\n}\n.btn-buy:hover { background: var(--blue-dark); }\n.badge         { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }\n.badge-cpu     { background: #eff4ff; color: #2563eb; }\n.badge-gpu     { background: #f3efff; color: #7c3aed; }\n.badge-ram     { background: #ecfdf5; color: #059669; }\n.badge-storage { background: #fffbeb; color: #d97706; }\n.badge-board   { background: #fdf2f8; color: #be185d; }\n.badge-power   { background: #f1f5f9; color: #475569; }\n\n/* ══ КОНТАКТИ ══ */\n.contact       { padding: 64px 0; background: var(--white); }\n.contact h2    { font-size: 28px; font-weight: 800; margin-bottom: 28px; }\n.contact-grid  { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }\n.contact-info p { margin-bottom: 12px; font-size: 15px; line-height: 1.7; }\n.contact-form  { display: flex; flex-direction: column; gap: 12px; }\n.contact-form input,\n.contact-form textarea {\n  width: 100%; padding: 12px 16px;\n  border: 1px solid var(--border); border-radius: 8px;\n  font-size: 14px; font-family: inherit; transition: border-color .15s;\n}\n.contact-form input:focus,\n.contact-form textarea:focus { outline: none; border-color: var(--blue); }\n.contact-form button {\n  background: var(--navy); color: #fff; padding: 13px; border: none;\n  border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer;\n  transition: background .2s;\n}\n.contact-form button:hover { background: var(--blue-dark); }\n.form-msg         { font-weight: 700; padding: 8px; border-radius: 6px; font-size: 14px; min-height: 28px; }\n.form-msg.success { background: #ecfdf5; color: #059669; }\n.form-msg.error   { background: #fef2f2; color: #dc2626; }\n\n/* ══ FOOTER ══ */\n.site-footer   { background: var(--navy-dark); color: #aab; padding: 44px 0 20px; }\n.footer-grid   { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 28px; }\n.footer-grid h4   { color: #fff; margin-bottom: 12px; font-size: 15px; }\n.footer-grid p,\n.footer-grid li   { font-size: 13px; line-height: 1.9; }\n.footer-grid a:hover { color: var(--blue); }\n.footer-bottom {\n  border-top: 1px solid rgba(255,255,255,.08);\n  padding-top: 18px; text-align: center; font-size: 12px;\n}\n\n/* ══ RESPONSIVE ══ */\n@media (max-width: 768px) {\n  .menu-btn  { display: block; }\n  .nav-links {\n    display: none; flex-direction: column;\n    position: absolute; top: 56px; left: 0; width: 100%;\n    background: var(--navy); padding: 8px 0;\n  }\n  .nav-links.open { display: flex; }\n  .navbar         { position: relative; }\n  .hero           { padding: 48px 0; }\n  .contact-grid,\n  .footer-grid    { grid-template-columns: 1fr; }\n}\n  </style>\n</head>\n<body>\n\n<header>\n  <nav class=\"navbar\">\n    <a href=\"index.html\" class=\"logo\">⚙️ TechParts BG</a>\n    <ul class=\"nav-links\" id=\"navLinks\">\n      <li><a href=\"index.html\">Начало</a></li>\n      <li><a href=\"products.html\" class=\"active\">Продукти</a></li>\n      <li><a href=\"index.html#contact\">Контакти</a></li>\n    </ul>\n    <button class=\"menu-btn\" id=\"menuBtn\">☰</button>\n  </nav>\n</header>\n\n<main>\n  <section class=\"products-page\">\n    <div class=\"container\">\n      <h1>Нашите продукти</h1>\n      <p class=\"subtitle\">Качествена техника за всяка нужда и бюджет</p>\n\n      <!-- Филтър бутони -->\n      <div class=\"filter-bar\">\n        <button class=\"filter-btn active\" data-filter=\"all\">Всички</button>\n        <button class=\"filter-btn\" data-filter=\"cpu\">Процесори</button>\n        <button class=\"filter-btn\" data-filter=\"gpu\">Видеокарти</button>\n        <button class=\"filter-btn\" data-filter=\"ram\">RAM</button>\n        <button class=\"filter-btn\" data-filter=\"storage\">Съхранение</button>\n        <button class=\"filter-btn\" data-filter=\"board\">Дънни платки</button>\n        <button class=\"filter-btn\" data-filter=\"power\">Захранване</button>\n      </div>\n\n      <!-- Продуктова мрежа -->\n      <section class=\"products-grid\">\n\n        <article class=\"product-card\" data-category=\"cpu\">\n          <div class=\"card-img\">🔲</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-cpu\">Процесор</span>\n            <h3>AMD Ryzen 7 7800X3D</h3>\n            <p>8 ядра / 16 нишки, 5.0GHz, AM5 сокет, 3D V-Cache технология. Идеален за гейминг.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">270 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"gpu\">\n          <div class=\"card-img\">🎮</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-gpu\">Видеокарта</span>\n            <h3>NVIDIA GeForce RTX 4070</h3>\n            <p>12GB GDDR6X, DLSS 3, Ray Tracing. 4K гейминг с висок FPS.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">449 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"storage\">\n          <div class=\"card-img\">💾</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-storage\">SSD</span>\n            <h3>Samsung 990 Pro 1TB NVMe</h3>\n            <p>7450 MB/s четене, PCIe 4.0, M.2 2280. Лидер в скоростта.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">81 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"ram\">\n          <div class=\"card-img\">🧱</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-ram\">RAM</span>\n            <h3>Corsair Vengeance 32GB DDR5</h3>\n            <p>2×16GB, 6000MHz, CL36, RGB подсветка, AMD EXPO профил.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">97 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"board\">\n          <div class=\"card-img\">🔷</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-board\">Дънна платка</span>\n            <h3>ASUS ROG Strix B650-E</h3>\n            <p>AM5, DDR5, PCIe 5.0, WiFi 6E, ATX формат. За Ryzen 7000.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">168 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"power\">\n          <div class=\"card-img\">⚡</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-power\">Захранване</span>\n            <h3>be quiet! Dark Power 13 850W</h3>\n            <p>850W, 80+ Titanium сертификат, напълно модулно, безшумно.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">132 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n      </section>\n    </div>\n  </section>\n</main>\n\n<footer class=\"site-footer\">\n  <div class=\"container footer-bottom\">\n    © 2026 TechParts BG — Всички права запазени\n  </div>\n</footer>\n\n<script>\n'use strict';\n\ndocument.addEventListener('DOMContentLoaded', () => {\n\n  // ── 1. МОБИЛНО МЕНЮ ─────────────────────────────────────\n  const menuBtn  = document.querySelector('#menuBtn');\n  const navLinks = document.querySelector('#navLinks');\n\n  if (menuBtn && navLinks) {\n    menuBtn.addEventListener('click', () => {\n      navLinks.classList.toggle('open');\n      menuBtn.textContent =\n        navLinks.classList.contains('open') ? '✕' : '☰';\n    });\n    document.querySelectorAll('#navLinks a').forEach(l =>\n      l.addEventListener('click', () => {\n        navLinks.classList.remove('open');\n        menuBtn.textContent = '☰';\n      })\n    );\n  }\n\n  // ── 2. ФИЛТЪР НА ПРОДУКТИ ───────────────────────────────\n  const filterBtns = document.querySelectorAll('.filter-btn');\n  const cards      = document.querySelectorAll('.product-card');\n\n  if (filterBtns.length) {\n    filterBtns.forEach(btn => {\n      btn.addEventListener('click', () => {\n        filterBtns.forEach(b => b.classList.remove('active'));\n        btn.classList.add('active');\n        const f = btn.getAttribute('data-filter');\n        cards.forEach(c => {\n          c.style.display =\n            (f === 'all' || f === c.getAttribute('data-category'))\n              ? 'flex' : 'none';\n        });\n      });\n    });\n  }\n\n  // ── 3. КОНТАКТНА ФОРМА ──────────────────────────────────\n  const form  = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n\n  if (form && msgEl) {\n    form.addEventListener('submit', e => {\n      e.preventDefault();\n      const name    = form.querySelector('#name').value.trim();\n      const email   = form.querySelector('#email').value.trim();\n      const message = form.querySelector('#message').value.trim();\n\n      if (!name || !email || !message) {\n        showMsg('❌ Моля, попълнете всички полета!', 'error'); return;\n      }\n      if (!email.includes('@')) {\n        showMsg('❌ Въведете валиден имейл адрес!', 'error'); return;\n      }\n\n      showMsg(`✅ Благодарим, ${name}! Ще се свържем с Вас скоро.`, 'success');\n      form.reset();\n    });\n\n    function showMsg(text, type) {\n      msgEl.textContent = text;\n      msgEl.className   = 'form-msg ' + type;\n      setTimeout(() => {\n        msgEl.textContent = '';\n        msgEl.className   = 'form-msg';\n      }, 5000);\n    }\n  }\n\n}); // DOMContentLoaded\n</script>\n</body>\n</html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s3",
+      "kind": "content",
+      "title": "Пълен код на проекта",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-3-s3-c1",
+          "title": "Четирите файла",
+          "body": [
+            {
+              "type": "text",
+              "text": "Прочетете всеки файл и го запазете с точно посоченото име в папката `techparts-site`. Четете от структурата към стила и накрая към поведението: за всеки клас в HTML намерете правилото му в CSS. Цените са в евро."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-file-index",
+              "mode": "static",
+              "title": "index.html",
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>TechParts BG — Компютърна техника</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n\n<!-- ══ НАВИГАЦИЯ ══ -->\n<header>\n  <nav class=\"navbar\">\n    <a href=\"index.html\" class=\"logo\">⚙️ TechParts BG</a>\n    <ul class=\"nav-links\" id=\"navLinks\">\n      <li><a href=\"index.html\" class=\"active\">Начало</a></li>\n      <li><a href=\"products.html\">Продукти</a></li>\n      <li><a href=\"#contact\">Контакти</a></li>\n    </ul>\n    <button class=\"menu-btn\" id=\"menuBtn\">☰</button>\n  </nav>\n</header>\n\n<main>\n\n  <!-- ══ HERO ══ -->\n  <section class=\"hero\">\n    <div class=\"container\">\n      <h1>Компютърна техника<br>\n          <span>с качество и доверие</span>\n      </h1>\n      <p>Водещ доставчик на компютърни компоненти в България.<br>\n         Процесори · Видеокарти · RAM · SSD · Дънни платки</p>\n      <a href=\"products.html\" class=\"btn-primary\">Разгледай продуктите →</a>\n    </div>\n  </section>\n\n  <!-- ══ ЗА НАС ══ -->\n  <section class=\"about\">\n    <div class=\"container\">\n      <h2>Защо TechParts BG?</h2>\n      <div class=\"about-grid\">\n        <div class=\"about-card\">\n          <div class=\"about-icon\">🏆</div>\n          <h3>10+ години опит</h3>\n          <p>Предлагаме качествена компютърна техника от 2014 г.</p>\n        </div>\n        <div class=\"about-card\">\n          <div class=\"about-icon\">🚚</div>\n          <h3>Бърза доставка</h3>\n          <p>До 24 часа в цяла България чрез Speedy и Econt.</p>\n        </div>\n        <div class=\"about-card\">\n          <div class=\"about-icon\">🛡️</div>\n          <h3>Гаранция 2 години</h3>\n          <p>Всички продукти с официална производителска гаранция.</p>\n        </div>\n        <div class=\"about-card\">\n          <div class=\"about-icon\">💰</div>\n          <h3>Конкурентни цени</h3>\n          <p>Директен внос от производители. Редовни промоции.</p>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <!-- ══ КОНТАКТИ ══ -->\n  <section class=\"contact\" id=\"contact\">\n    <div class=\"container\">\n      <h2>Свържете се с нас</h2>\n      <div class=\"contact-grid\">\n        <div class=\"contact-info\">\n          <p>📍 бул. Цариградско шосе, 1000 София</p>\n          <p>📞 <a href=\"tel:+359888123456\">+359 888 123 456</a></p>\n          <p>✉️ <a href=\"mailto:info@techparts.bg\">info@techparts.bg</a></p>\n          <p>⏰ Пон–Пет: 9:00–18:00</p>\n        </div>\n        <form id=\"contactForm\" class=\"contact-form\">\n          <input type=\"text\"  id=\"name\"    placeholder=\"Вашето ime\"   required>\n          <input type=\"email\" id=\"email\"   placeholder=\"Вашият имейл\" required>\n          <textarea id=\"message\" rows=\"4\"  placeholder=\"Съобщение...\"  required></textarea>\n          <button type=\"submit\">Изпрати ✉️</button>\n          <div id=\"formMsg\" class=\"form-msg\"></div>\n        </form>\n      </div>\n    </div>\n  </section>\n\n</main>\n\n<!-- ══ FOOTER ══ -->\n<footer class=\"site-footer\">\n  <div class=\"container\">\n    <div class=\"footer-grid\">\n      <div>\n        <h4>⚙️ TechParts BG</h4>\n        <p>Водещ доставчик на компютърна техника в България от 2014 г.</p>\n      </div>\n      <div>\n        <h4>Навигация</h4>\n        <ul>\n          <li><a href=\"index.html\">Начало</a></li>\n          <li><a href=\"products.html\">Продукти</a></li>\n          <li><a href=\"#contact\">Контакти</a></li>\n        </ul>\n      </div>\n      <div>\n        <h4>Контакти</h4>\n        <p>📞 +359 888 123 456</p>\n        <p>✉️ info@techparts.bg</p>\n        <p>⏰ Пон–Пет: 9:00–18:00</p>\n      </div>\n    </div>\n    <div class=\"footer-bottom\">© 2026 TechParts BG — Всички права запазени</div>\n  </div>\n</footer>\n\n<script src=\"script.js\"></script>\n</body>\n</html>",
+              "task": "`header` съдържа навигацията, а връзката към `#contact` превърта до формата. Скриптът е последен в `body`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-file-products",
+              "mode": "static",
+              "title": "products.html",
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>TechParts BG — Продукти</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n\n<header>\n  <nav class=\"navbar\">\n    <a href=\"index.html\" class=\"logo\">⚙️ TechParts BG</a>\n    <ul class=\"nav-links\" id=\"navLinks\">\n      <li><a href=\"index.html\">Начало</a></li>\n      <li><a href=\"products.html\" class=\"active\">Продукти</a></li>\n      <li><a href=\"index.html#contact\">Контакти</a></li>\n    </ul>\n    <button class=\"menu-btn\" id=\"menuBtn\">☰</button>\n  </nav>\n</header>\n\n<main>\n  <section class=\"products-page\">\n    <div class=\"container\">\n      <h1>Нашите продукти</h1>\n      <p class=\"subtitle\">Качествена техника за всяка нужда и бюджет</p>\n\n      <!-- Филтър бутони -->\n      <div class=\"filter-bar\">\n        <button class=\"filter-btn active\" data-filter=\"all\">Всички</button>\n        <button class=\"filter-btn\" data-filter=\"cpu\">Процесори</button>\n        <button class=\"filter-btn\" data-filter=\"gpu\">Видеокарти</button>\n        <button class=\"filter-btn\" data-filter=\"ram\">RAM</button>\n        <button class=\"filter-btn\" data-filter=\"storage\">Съхранение</button>\n        <button class=\"filter-btn\" data-filter=\"board\">Дънни платки</button>\n        <button class=\"filter-btn\" data-filter=\"power\">Захранване</button>\n      </div>\n\n      <!-- Продуктова мрежа -->\n      <section class=\"products-grid\">\n\n        <article class=\"product-card\" data-category=\"cpu\">\n          <div class=\"card-img\">🔲</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-cpu\">Процесор</span>\n            <h3>AMD Ryzen 7 7800X3D</h3>\n            <p>8 ядра / 16 нишки, 5.0GHz, AM5 сокет, 3D V-Cache технология. Идеален за гейминг.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">270 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"gpu\">\n          <div class=\"card-img\">🎮</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-gpu\">Видеокарта</span>\n            <h3>NVIDIA GeForce RTX 4070</h3>\n            <p>12GB GDDR6X, DLSS 3, Ray Tracing. 4K гейминг с висок FPS.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">449 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"storage\">\n          <div class=\"card-img\">💾</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-storage\">SSD</span>\n            <h3>Samsung 990 Pro 1TB NVMe</h3>\n            <p>7450 MB/s четене, PCIe 4.0, M.2 2280. Лидер в скоростта.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">81 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"ram\">\n          <div class=\"card-img\">🧱</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-ram\">RAM</span>\n            <h3>Corsair Vengeance 32GB DDR5</h3>\n            <p>2×16GB, 6000MHz, CL36, RGB подсветка, AMD EXPO профил.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">97 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"board\">\n          <div class=\"card-img\">🔷</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-board\">Дънна платка</span>\n            <h3>ASUS ROG Strix B650-E</h3>\n            <p>AM5, DDR5, PCIe 5.0, WiFi 6E, ATX формат. За Ryzen 7000.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">168 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n        <article class=\"product-card\" data-category=\"power\">\n          <div class=\"card-img\">⚡</div>\n          <div class=\"card-body\">\n            <span class=\"badge badge-power\">Захранване</span>\n            <h3>be quiet! Dark Power 13 850W</h3>\n            <p>850W, 80+ Titanium сертификат, напълно модулно, безшумно.</p>\n            <div class=\"card-footer\">\n              <span class=\"price\">132 €</span>\n              <button class=\"btn-buy\">Купи</button>\n            </div>\n          </div>\n        </article>\n\n      </section>\n    </div>\n  </section>\n</main>\n\n<footer class=\"site-footer\">\n  <div class=\"container footer-bottom\">\n    © 2026 TechParts BG — Всички права запазени\n  </div>\n</footer>\n\n<script src=\"script.js\"></script>\n</body>\n</html>",
+              "task": "Всяка карта е `article` с `data-category`. Класовете badge оцветяват етикетите, а card-footer разделя цената и бутона."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-file-style",
+              "mode": "static",
+              "title": "style.css",
+              "code": "/* ══════════════════════════════════════════════\n   style.css — TechParts BG\n   ══════════════════════════════════════════════ */\n\n/* ── CSS Променливи ── */\n:root {\n  --navy:      #1a2744;\n  --navy-dark: #0f1a3a;\n  --blue:      #4f8ef7;\n  --blue-dark: #2563eb;\n  --text:      #1e2535;\n  --muted:     #6b7a99;\n  --bg:        #f5f7fa;\n  --white:     #ffffff;\n  --border:    #e2e7ef;\n  --radius:    12px;\n}\n\n/* ── Reset ── */\n*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }\nhtml  { scroll-behavior: smooth; }\nbody  { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--bg); }\na     { color: inherit; text-decoration: none; }\nimg   { max-width: 100%; display: block; }\nul    { list-style: none; }\n\n/* ── Контейнер ── */\n.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }\n\n/* ══ НАВИГАЦИЯ ══ */\n.navbar {\n  background: var(--navy);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0 24px;\n  position: sticky; top: 0; z-index: 100;\n  box-shadow: 0 2px 12px rgba(0,0,0,.2);\n}\n.logo       { color: var(--blue); font-weight: 700; font-size: 18px; padding: 16px 0; }\n.nav-links  { display: flex; gap: 4px; }\n.nav-links a {\n  color: #aab; padding: 16px 14px; font-size: 14px;\n  border-bottom: 2px solid transparent; transition: color .15s;\n}\n.nav-links a:hover,\n.nav-links a.active { color: #fff; border-bottom-color: var(--blue); }\n.menu-btn {\n  display: none; background: transparent; border: none;\n  color: #fff; font-size: 22px; cursor: pointer; padding: 8px;\n}\n\n/* ══ HERO ══ */\n.hero {\n  background: linear-gradient(135deg, var(--navy-dark), var(--navy));\n  color: #fff; padding: 80px 0; text-align: center;\n}\n.hero h1        { font-size: clamp(26px, 4vw, 48px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }\n.hero h1 span   { color: var(--blue); }\n.hero p         { font-size: 16px; color: #aab; line-height: 1.7; margin-bottom: 28px; }\n.btn-primary {\n  display: inline-block; background: var(--blue); color: #fff;\n  padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 15px;\n  transition: background .2s, transform .2s;\n}\n.btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }\n\n/* ══ ЗА НАС ══ */\n.about       { padding: 64px 0; }\n.about h2    { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 32px; }\n.about-grid  { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }\n.about-card  {\n  background: var(--white); border: 1px solid var(--border);\n  border-radius: var(--radius); padding: 24px 20px; text-align: center;\n  transition: transform .2s, box-shadow .2s;\n}\n.about-card:hover  { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }\n.about-icon        { font-size: 36px; margin-bottom: 12px; }\n.about-card h3     { font-size: 15px; font-weight: 800; margin-bottom: 8px; }\n.about-card p      { font-size: 13px; color: var(--muted); }\n\n/* ══ ПРОДУКТИ ══ */\n.products-page     { padding: 48px 0; }\n.products-page h1  { font-size: 32px; font-weight: 800; margin-bottom: 8px; }\n.subtitle          { color: var(--muted); margin-bottom: 24px; }\n\n.filter-bar  { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }\n.filter-btn  {\n  padding: 8px 18px; border: 1px solid var(--border); border-radius: 20px;\n  background: var(--white); font-size: 13px; font-weight: 600;\n  cursor: pointer; transition: all .15s;\n}\n.filter-btn.active,\n.filter-btn:hover  { background: var(--navy); color: #fff; border-color: var(--navy); }\n\n.products-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));\n  gap: 24px;\n}\n.product-card {\n  background: var(--white); border: 1px solid var(--border);\n  border-radius: var(--radius); overflow: hidden;\n  display: flex; flex-direction: column;\n  transition: transform .2s, box-shadow .2s;\n}\n.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.1); }\n.card-img    {\n  height: 120px; display: flex; align-items: center; justify-content: center;\n  background: linear-gradient(135deg, var(--navy-dark), var(--navy)); font-size: 48px;\n}\n.card-body   { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }\n.card-body h3 { font-size: 15px; font-weight: 800; margin: 8px 0 6px; }\n.card-body p  { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }\n.card-footer  { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }\n.price        { font-size: 20px; font-weight: 800; color: var(--navy); }\n.btn-buy      {\n  background: var(--blue); color: #fff; border: none;\n  padding: 8px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;\n  transition: background .15s;\n}\n.btn-buy:hover { background: var(--blue-dark); }\n.badge         { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }\n.badge-cpu     { background: #eff4ff; color: #2563eb; }\n.badge-gpu     { background: #f3efff; color: #7c3aed; }\n.badge-ram     { background: #ecfdf5; color: #059669; }\n.badge-storage { background: #fffbeb; color: #d97706; }\n.badge-board   { background: #fdf2f8; color: #be185d; }\n.badge-power   { background: #f1f5f9; color: #475569; }\n\n/* ══ КОНТАКТИ ══ */\n.contact       { padding: 64px 0; background: var(--white); }\n.contact h2    { font-size: 28px; font-weight: 800; margin-bottom: 28px; }\n.contact-grid  { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }\n.contact-info p { margin-bottom: 12px; font-size: 15px; line-height: 1.7; }\n.contact-form  { display: flex; flex-direction: column; gap: 12px; }\n.contact-form input,\n.contact-form textarea {\n  width: 100%; padding: 12px 16px;\n  border: 1px solid var(--border); border-radius: 8px;\n  font-size: 14px; font-family: inherit; transition: border-color .15s;\n}\n.contact-form input:focus,\n.contact-form textarea:focus { outline: none; border-color: var(--blue); }\n.contact-form button {\n  background: var(--navy); color: #fff; padding: 13px; border: none;\n  border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer;\n  transition: background .2s;\n}\n.contact-form button:hover { background: var(--blue-dark); }\n.form-msg         { font-weight: 700; padding: 8px; border-radius: 6px; font-size: 14px; min-height: 28px; }\n.form-msg.success { background: #ecfdf5; color: #059669; }\n.form-msg.error   { background: #fef2f2; color: #dc2626; }\n\n/* ══ FOOTER ══ */\n.site-footer   { background: var(--navy-dark); color: #aab; padding: 44px 0 20px; }\n.footer-grid   { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 28px; }\n.footer-grid h4   { color: #fff; margin-bottom: 12px; font-size: 15px; }\n.footer-grid p,\n.footer-grid li   { font-size: 13px; line-height: 1.9; }\n.footer-grid a:hover { color: var(--blue); }\n.footer-bottom {\n  border-top: 1px solid rgba(255,255,255,.08);\n  padding-top: 18px; text-align: center; font-size: 12px;\n}\n\n/* ══ RESPONSIVE ══ */\n@media (max-width: 768px) {\n  .menu-btn  { display: block; }\n  .nav-links {\n    display: none; flex-direction: column;\n    position: absolute; top: 56px; left: 0; width: 100%;\n    background: var(--navy); padding: 8px 0;\n  }\n  .nav-links.open { display: flex; }\n  .navbar         { position: relative; }\n  .hero           { padding: 48px 0; }\n  .contact-grid,\n  .footer-grid    { grid-template-columns: 1fr; }\n}",
+              "task": "Променливите в `:root` управляват цветовете, а `@media` добавя мобилното оформление."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-file-script",
+              "mode": "static",
+              "title": "script.js",
+              "code": "'use strict';\n\ndocument.addEventListener('DOMContentLoaded', () => {\n\n  // ── 1. МОБИЛНО МЕНЮ ─────────────────────────────────────\n  const menuBtn  = document.querySelector('#menuBtn');\n  const navLinks = document.querySelector('#navLinks');\n\n  if (menuBtn && navLinks) {\n    menuBtn.addEventListener('click', () => {\n      navLinks.classList.toggle('open');\n      menuBtn.textContent =\n        navLinks.classList.contains('open') ? '✕' : '☰';\n    });\n    document.querySelectorAll('#navLinks a').forEach(l =>\n      l.addEventListener('click', () => {\n        navLinks.classList.remove('open');\n        menuBtn.textContent = '☰';\n      })\n    );\n  }\n\n  // ── 2. ФИЛТЪР НА ПРОДУКТИ ───────────────────────────────\n  const filterBtns = document.querySelectorAll('.filter-btn');\n  const cards      = document.querySelectorAll('.product-card');\n\n  if (filterBtns.length) {\n    filterBtns.forEach(btn => {\n      btn.addEventListener('click', () => {\n        filterBtns.forEach(b => b.classList.remove('active'));\n        btn.classList.add('active');\n        const f = btn.getAttribute('data-filter');\n        cards.forEach(c => {\n          c.style.display =\n            (f === 'all' || f === c.getAttribute('data-category'))\n              ? 'flex' : 'none';\n        });\n      });\n    });\n  }\n\n  // ── 3. КОНТАКТНА ФОРМА ──────────────────────────────────\n  const form  = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n\n  if (form && msgEl) {\n    form.addEventListener('submit', e => {\n      e.preventDefault();\n      const name    = form.querySelector('#name').value.trim();\n      const email   = form.querySelector('#email').value.trim();\n      const message = form.querySelector('#message').value.trim();\n\n      if (!name || !email || !message) {\n        showMsg('❌ Моля, попълнете всички полета!', 'error'); return;\n      }\n      if (!email.includes('@')) {\n        showMsg('❌ Въведете валиден имейл адрес!', 'error'); return;\n      }\n\n      showMsg(`✅ Благодарим, ${name}! Ще се свържем с Вас скоро.`, 'success');\n      form.reset();\n    });\n\n    function showMsg(text, type) {\n      msgEl.textContent = text;\n      msgEl.className   = 'form-msg ' + type;\n      setTimeout(() => {\n        msgEl.textContent = '';\n        msgEl.className   = 'form-msg';\n      }, 5000);\n    }\n  }\n\n}); // DOMContentLoaded",
+              "task": "Три блока: мобилно меню, филтър на продукти и проверка на формата."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "Изтегли techparts-site.zip",
+                  "url": "https://github.com/MartinByalov/web/raw/main/techparts-site.zip",
+                  "icon": "fas fa-file-zipper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-8-3-s3-c2",
+          "title": "Нов продукт",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всеки нов продукт повтаря същите части: категория за филтъра, етикет и цена."
+            },
+            {
+              "type": "text",
+              "text": "Филтърът не знае нищо за конкретните продукти, затова нова карта с вярна категория работи веднага, без промяна в `script.js`."
+            },
+            {
+              "type": "text",
+              "text": "Преди да качите сайта, отворете двете страници една след друга, натиснете всеки филтър и опитайте формата с празни и с грешни данни."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-p1",
+              "mode": "live",
+              "title": "Попълнете картата",
+              "code": "<article class=\"product-card\" data-category=\"___\">\n  <span class=\"badge badge-___\">SSD</span>\n  <h3>Samsung 990 Pro 1TB</h3>\n  <span class=\"price\">___</span>\n</article>",
+              "setup": "<style>.badge-storage { background: #fffbeb; color: #d97706; padding: 2px 10px; border-radius: 20px; }</style>",
+              "task": "Дискът е от категорията `storage` и струва 81 евро.",
+              "checks": [
+                {
+                  "label": "Категорията за филтъра",
+                  "hint": "Стойността трябва да съвпада с `data-filter` на бутона за съхранение.",
+                  "selector": "article[data-category=\"storage\"]"
+                },
+                {
+                  "label": "Цветният етикет",
+                  "hint": "Класът на етикета завършва със същата дума.",
+                  "selector": ".badge.badge-storage"
+                },
+                {
+                  "label": "Цената в евро",
+                  "hint": "Числото, интервал и знакът за евро.",
+                  "selector": ".price",
+                  "equals": "81 €"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s4",
+      "kind": "content",
+      "title": "Анализ на каталога с Chart.js",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-3-s4-c1",
+          "title": "Диаграма на цените",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Chart.js** е библиотека за диаграми. Добавя се с един ред `script`, после поставяте `canvas` и създавате `new Chart` с вид, данни и настройки."
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Нужен е интернет",
+              "text": "Тази демонстрация изтегля библиотеката от мрежата. Без връзка вместо диаграмата излиза съобщение."
+            },
+            {
+              "type": "predict",
+              "question": "Колко стълба ще има диаграмата и кой ще е най-висок?",
+              "explanation": "Шест, по един за всеки продукт. Най-висок е за видеокартата: 449 евро."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-p2",
+              "mode": "live",
+              "title": "Сравнение на цените",
+              "code": "<canvas id=\"prices\"></canvas>\n<p id=\"offline\"></p>\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js\">\n</script>\n<script>\n  if (typeof Chart === 'undefined') {\n    document.querySelector('#offline').textContent =\n      'Chart.js не се зареди: нужен е интернет.';\n  } else {\n    new Chart(document.querySelector('#prices'), {\n      type: 'bar',\n      data: {\n        labels: ['Ryzen 7', 'RTX 4070', '990 Pro',\n          'DDR5 32GB', 'B650-E', '850W'],\n        datasets: [{\n          label: 'евро',\n          data: [270, 449, 81, 97, 168, 132],\n          backgroundColor: ['#4f8ef7', '#7c3aed',\n            '#059669', '#d97706', '#be185d', '#475569']\n        }]\n      }\n    });\n  }\n</script>",
+              "height": 470,
+              "setup": "<style>body { max-width: 420px; margin: 14px auto; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Сменете `type` с `line`."
+            },
+            {
+              "type": "try",
+              "text": "Направете `doughnut` и вижте каква част от общата сума взема всеки продукт."
+            },
+            {
+              "type": "try",
+              "text": "Направете `radar` с оценки 4.8, 4.7, 4.9, 4.6, 4.5 и 4.7 и сменете `label` на `оценка`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s5",
+      "kind": "content",
+      "title": "Публикуване в GitHub Pages",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-3-s5-c1",
+          "title": "Стъпка по стъпка",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Акаунт",
+                  "text": "Отидете на github.com и се регистрирайте. Потребителското име става част от адреса на сайта."
+                },
+                {
+                  "title": "Хранилище",
+                  "text": "Натиснете New, наречете го `techparts-site`, изберете Public и Create repository."
+                },
+                {
+                  "title": "Качване",
+                  "text": "Add file, Upload files: плъзнете четирите файла и натиснете Commit changes."
+                },
+                {
+                  "title": "GitHub Pages",
+                  "text": "Settings, Pages: при Branch изберете `main` и папка / (root), после Save."
+                },
+                {
+                  "title": "Адрес",
+                  "text": "След минута-две в Pages се появява `https://вашето-име.github.io/techparts-site/`. Сайтът е публичен."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "При промяна",
+              "text": "Качете обновения файл и сайтът се обновява. Внимавайте с главните и малките букви: на сървъра `index.html` и `Index.html` са различни."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s6",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-3-s6-c1",
+          "title": "Филтърът крие всичко",
+          "body": [
+            {
+              "type": "text",
+              "text": "След натискане на „Процесори“ трябва да остане процесорът. В кода има две грешки."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-3-p3",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<button data-filter=\"cpu\">Процесори</button>\n<article data-category=\"CPU\">Ryzen 7</article>\n<article data-category=\"gpu\">RTX 4070</article>\n<script>\n  const button = document.querySelector('button');\n  button.addEventListener('click', () => {\n    document.querySelectorAll('article')\n      .forEach(card => {\n        const own = card.getAttribute('data-categroy');\n        card.style.display =\n          own === button.dataset.filter ? '' : 'none';\n      });\n  });\n</script>",
+              "checks": [
+                {
+                  "label": "Процесорът остава",
+                  "hint": "Сравнете буква по буква името на атрибута и стойността на категорията.",
+                  "selector": "article",
+                  "click": "button",
+                  "style": {
+                    "display": "block"
+                  }
+                },
+                {
+                  "label": "Видеокартата се скрива",
+                  "hint": "Картите от другите категории не бива да се виждат.",
+                  "selector": "article ~ article",
+                  "style": {
+                    "display": "none"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s7",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Публикувайте своя сайт",
+          "lead": "Крайна задача на курса.",
+          "steps": [
+            "В редактора сменете `--blue` на `#e11d48` и добавете втора продуктова карта с категория, цена в евро и бутон.",
+            "Сглобете четирите файла и ги отворете локално.",
+            "Сменете фирмата, продуктите и цветовете с ваши.",
+            "Проверете мобилния изглед с F12.",
+            "Публикувайте в GitHub Pages и изпратете адреса на учителя."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-8-3-p4",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<article class=\"product-card\" data-category=\"cpu\">\n  <h3>AMD Ryzen 7</h3>\n  <span class=\"price\">270 €</span>\n  <button class=\"btn-buy\">Купи</button>\n</article>\n<!-- Вашата карта -->\n<style>\n  :root { --blue: #4f8ef7; }\n  .btn-buy { background: var(--blue); color: #fff; }\n</style>",
+            "checks": [
+              {
+                "label": "Вашият цвят",
+                "hint": "Променливата се дефинира в `:root`.",
+                "selector": "html",
+                "style": {
+                  "--blue": "#e11d48"
+                }
+              },
+              {
+                "label": "Втора карта с категория",
+                "hint": "Новата карта има същия клас и свой `data-category`.",
+                "selector": "article.product-card ~ article.product-card[data-category]"
+              },
+              {
+                "label": "Цена в евро",
+                "hint": "Цената стои в елемент с клас `price`.",
+                "selector": "article ~ article .price",
+                "text": "€"
+              },
+              {
+                "label": "Бутон за покупка",
+                "hint": "Бутонът носи същия клас като в първата карта.",
+                "selector": "article ~ article .btn-buy"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-8-3-s8",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Кой файл отваря сървърът сам при посещение на адреса?",
+              "options": [
+                "`index.html`",
+                "`main.css`",
+                "`start.js`",
+                "`products.zip`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Това е главната страница."
+            },
+            {
+              "question": "Къде се включва GitHub Pages?",
+              "options": [
+                "Settings, раздел Pages",
+                "Само в терминала",
+                "Issues",
+                "Не може да се включи"
+              ],
+              "correctIndex": 0,
+              "explanation": "Настройките на хранилището."
+            },
+            {
+              "question": "Защо `name.JPG` и `name.jpg` може да са проблем онлайн?",
+              "options": [
+                "Сървърът различава главните и малките букви",
+                "Браузърът не показва `jpg`",
+                "GitHub изтрива снимките",
+                "CSS не поддържа точки"
+              ],
+              "correctIndex": 0,
+              "explanation": "За сървъра това са два различни файла."
+            },
+            {
+              "question": "Какво връща изразът?",
+              "code": "<article data-category=\"board\">\ncard.getAttribute('data-category')",
+              "options": [
+                "`board`",
+                "`cpu`",
+                "`data-category`",
+                "`null`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Връща се стойността на атрибута."
+            },
+            {
+              "question": "Кой селектор намира картите на дънни платки?",
+              "options": [
+                "`[data-category=\"board\"]`",
+                "`.data-category=board`",
+                "`#board`",
+                "`board`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Квадратните скоби избират по атрибут."
+            },
+            {
+              "question": "Какво е `commit` в GitHub?",
+              "options": [
+                "Записана промяна с описание",
+                "Паролата на акаунта",
+                "Адресът на сайта",
+                "Вид диаграма"
+              ],
+              "correctIndex": 0,
+              "explanation": "Така се пазят версиите на файловете."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-8-3-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-8-3-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-8-3-glossary",
+              "items": [
+                {
+                  "term": "Repository",
+                  "definition": "Хранилище в GitHub, в което се пазят файловете на проект."
+                },
+                {
+                  "term": "Commit",
+                  "definition": "Записана промяна в хранилището с описание."
+                },
+                {
+                  "term": "Branch",
+                  "definition": "Клон: отделна линия от версии на проекта."
+                },
+                {
+                  "term": "Deploy",
+                  "definition": "Публикуване на сайта, за да е достъпен онлайн."
+                },
+                {
+                  "term": "GitHub Pages",
+                  "definition": "Услуга за безплатно публикуване на статични сайтове от хранилище."
+                },
+                {
+                  "term": "Chart.js",
+                  "definition": "Библиотека за чертане на диаграми с JavaScript."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

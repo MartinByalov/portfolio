@@ -1,0 +1,447 @@
+{
+  "id": "python-8-3",
+  "courseId": "python",
+  "style": "article",
+  "title": "8.3 Графика с Turtle и Tkinter",
+  "meta": "PYTHON // ПРИЛОЖЕНИЯ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-pen-ruler",
+  "sections": [
+    {
+      "id": "python-8-3-s1",
+      "kind": "content",
+      "title": "Turtle",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-3-s1-c1",
+          "title": "Костенурката",
+          "body": [
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Работи се в PyCharm",
+              "text": "Turtle и Tkinter отварят собствен прозорец, затова не се изпълняват в браузъра. Копирайте кода в PyCharm и го стартирайте там."
+            },
+            {
+              "type": "text",
+              "text": "Модулът `turtle` управлява перо, наречено костенурка. `forward()` я придвижва напред на толкова пиксела, а `left()` и `right()` я завъртат на толкова градуса. `turtle.done()` държи прозореца отворен."
+            },
+            {
+              "type": "predict",
+              "question": "Каква фигура ще нарисува кодът?",
+              "explanation": "Квадрат със страна 100: четири пъти отсечка и завой на 90 градуса."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-3-p1",
+              "mode": "static",
+              "language": "python",
+              "title": "Квадрат",
+              "code": "import turtle\n\npen = turtle.Turtle()\nfor side in range(4):\n    pen.forward(100)\n    pen.left(90)\nturtle.done()"
+            },
+            {
+              "id": "python-8-3-img1",
+              "type": "image-placeholder",
+              "label": "Квадрат с Turtle",
+              "description": "Прозорец на Turtle с нарисуван квадрат и стрелка на костенурката в началната точка.",
+              "src": "python-8-3/turtle-square.png"
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Име на файла",
+              "text": "Не кръщавайте своя файл `turtle.py` или `tkinter.py`: тогава `import` внася вашия файл вместо библиотеката."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-3-s1-c2",
+          "title": "Ъгли и цикли",
+          "body": [
+            {
+              "type": "text",
+              "text": "За правилен многоъгълник костенурката прави общо пълен кръг от 360 градуса. Затова завоят е 360, разделено на броя на страните. Повтарящите се стъпки се описват с цикъл, а за няколко различни фигури си струва да напишете функция."
+            },
+            {
+              "type": "predict",
+              "question": "Проследете триъгълника. Накъде гледа костенурката накрая?",
+              "explanation": "Накъдето и в началото: трите завоя правят 360 градуса.",
+              "table": {
+                "columns": [
+                  "Страна",
+                  "Завой",
+                  "Общо завъртане"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "120",
+                    "120"
+                  ],
+                  [
+                    "2",
+                    "120",
+                    "240"
+                  ],
+                  [
+                    "3",
+                    "120",
+                    "360"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-3-p2",
+              "mode": "static",
+              "language": "python",
+              "title": "Триъгълник",
+              "code": "import turtle\n\npen = turtle.Turtle()\nfor side in range(3):\n    pen.forward(100)\n    pen.left(120)\nturtle.done()"
+            },
+            {
+              "type": "try",
+              "text": "В PyCharm променете кода така, че да се получи шестоъгълник."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-3-s1-c3",
+          "title": "Перо и цвят",
+          "body": [
+            {
+              "type": "text",
+              "text": "`penup()` вдига перото и движението не оставя следа, а `pendown()` го спуска. `color()` сменя цвета, а `pensize()` дебелината."
+            },
+            {
+              "type": "pair",
+              "question": "Двата кода местят костенурката еднакво. Какво ще се различава на екрана?",
+              "explanation": "Отляво е една непрекъсната линия. Отдясно средната част липсва, защото перото е вдигнато.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-8-3-p3",
+                  "mode": "static",
+                  "language": "python",
+                  "title": "Перо долу",
+                  "code": "import turtle\n\npen = turtle.Turtle()\npen.forward(50)\npen.forward(50)\npen.forward(50)\nturtle.done()"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-8-3-p4",
+                  "mode": "static",
+                  "language": "python",
+                  "title": "Перо горе",
+                  "code": "import turtle\n\npen = turtle.Turtle()\npen.forward(50)\npen.penup()\npen.forward(50)\npen.pendown()\npen.forward(50)\nturtle.done()"
+                }
+              ]
+            },
+            {
+              "id": "python-8-3-img2",
+              "type": "image-placeholder",
+              "label": "Линия със и без прекъсване",
+              "description": "Два прозореца един до друг: плътна линия и линия с празнина в средата.",
+              "src": "python-8-3/turtle-pen.png"
+            },
+            {
+              "type": "try",
+              "text": "В PyCharm направете линията червена и с дебелина 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-3-s2",
+      "kind": "content",
+      "title": "Tkinter",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-3-s2-c1",
+          "title": "Прозорец с бутон",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Tkinter** създава прозорци с **уиджети**: етикети, полета и бутони. `tk.Tk()` е главният прозорец. `pack()` поставя уиджета в него, а без него той не се вижда. `mainloop()` чака действията на потребителя."
+            },
+            {
+              "type": "predict",
+              "question": "Кога ще се изпълни функцията `greet`?",
+              "explanation": "Само при натискане на бутона. `command` пази функцията, за да бъде извикана по-късно."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-3-p5",
+              "mode": "static",
+              "language": "python",
+              "title": "Поздрав",
+              "code": "import tkinter as tk\n\ndef greet():\n    label.config(text=\"Здравей, \" + entry.get())\n\nroot = tk.Tk()\nroot.title(\"Поздрав\")\nentry = tk.Entry(root)\nentry.pack()\ntk.Button(root, text=\"Поздрави\", command=greet).pack()\nlabel = tk.Label(root, text=\"\")\nlabel.pack()\nroot.mainloop()"
+            },
+            {
+              "id": "python-8-3-img3",
+              "type": "image-placeholder",
+              "label": "Прозорец за поздрав",
+              "description": "Прозорец със заглавие „Поздрав“, поле с въведено име, бутон „Поздрави“ и надпис с поздрава под него.",
+              "src": "python-8-3/tkinter-greeting.png"
+            },
+            {
+              "type": "try",
+              "text": "В PyCharm задайте на прозореца размер с `root.geometry(\"300x150\")`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-3-s2-c2",
+          "title": "command без скоби",
+          "body": [
+            {
+              "type": "text",
+              "text": "На `command` се подава името на функцията. Скобите я извикват веднага. Ако функцията трябва да промени променлива, създадена извън нея, в началото ѝ се пише `global` и името."
+            },
+            {
+              "type": "pair",
+              "question": "Кой бутон отпечатва поздрав при натискане?",
+              "explanation": "Левият. Отдясно `hello()` се изпълнява веднъж още при създаването, а бутонът получава `None` и не прави нищо.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-8-3-p6",
+                  "mode": "static",
+                  "language": "python",
+                  "title": "Име",
+                  "code": "import tkinter as tk\n\ndef hello():\n    print(\"Здравей\")\n\nroot = tk.Tk()\ntk.Button(root, text=\"OK\",\n          command=hello).pack()\nroot.mainloop()"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-8-3-p7",
+                  "mode": "static",
+                  "language": "python",
+                  "title": "Извикване",
+                  "code": "import tkinter as tk\n\ndef hello():\n    print(\"Здравей\")\n\nroot = tk.Tk()\ntk.Button(root, text=\"OK\",\n          command=hello()).pack()\nroot.mainloop()"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-3-s3",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-3-s3-c1",
+          "title": "Броячът",
+          "body": [
+            {
+              "type": "text",
+              "text": "Бутонът трябва да увеличава числото в етикета при всяко натискане. Копирайте кода в PyCharm, изпълнете го и поправете двете грешки."
+            },
+            {
+              "type": "predict",
+              "question": "Проверете се: кои са двете грешки?",
+              "explanation": "Първо, `command=add()` извиква функцията веднага: пише се `command=add`. Второ, в `add` липсва `global count`."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-3-p8",
+              "mode": "static",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "import tkinter as tk\n\ncount = 0\n\ndef add():\n    count += 1\n    label.config(text=count)\n\nroot = tk.Tk()\nlabel = tk.Label(root, text=\"0\")\nlabel.pack()\ntk.Button(root, text=\"+1\", command=add()).pack()\nroot.mainloop()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-3-s4",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Фигури и прозорец",
+          "lead": "Изпълнете задачата в PyCharm и сравнете резултата с примерните изображения.",
+          "steps": [
+            "Създайте файл `drawing.py` и нарисувайте квадрат със страна 100.",
+            "Преместете костенурката без следа и нарисувайте триъгълник встрани.",
+            "Напишете функция `polygon(sides, length)` и с нея нарисувайте шестоъгълник.",
+            "Създайте файл `window.py` с поле, бутон и етикет.",
+            "При натискане етикетът да показва въведения текст с главни букви чрез `upper()`."
+          ]
+        },
+        {
+          "id": "python-8-3-img4",
+          "type": "image-placeholder",
+          "label": "Трите фигури",
+          "description": "Квадрат, триъгълник и шестоъгълник, разположени един до друг без свързващи линии.",
+          "src": "python-8-3/turtle-shapes.png"
+        },
+        {
+          "id": "python-8-3-img5",
+          "type": "image-placeholder",
+          "label": "Прозорец с главни букви",
+          "description": "Поле с текст с малки букви, бутон и етикет със същия текст с главни букви.",
+          "src": "python-8-3/tkinter-upper.png"
+        }
+      ]
+    },
+    {
+      "id": "python-8-3-s5",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво ще нарисува кодът?",
+              "code": "for side in range(4):\n    pen.forward(50)\n    pen.left(90)",
+              "options": [
+                "Квадрат със страна 50",
+                "Триъгълник",
+                "Права линия",
+                "Кръг"
+              ],
+              "correctIndex": 0,
+              "explanation": "Четири равни страни и прави ъгли."
+            },
+            {
+              "question": "Какво ще нарисува кодът?",
+              "code": "for side in range(6):\n    pen.forward(40)\n    pen.left(60)",
+              "options": [
+                "Шестоъгълник",
+                "Квадрат",
+                "Триъгълник",
+                "Шест успоредни линии"
+              ],
+              "correctIndex": 0,
+              "explanation": "Шест завоя по 60 градуса правят пълен кръг."
+            },
+            {
+              "question": "Какво ще се види?",
+              "code": "pen.forward(50)\npen.penup()\npen.forward(50)",
+              "options": [
+                "Една отсечка с дължина 50",
+                "Една отсечка с дължина 100",
+                "Две отсечки",
+                "Нищо"
+              ],
+              "correctIndex": 0,
+              "explanation": "Второто движение е с вдигнато перо."
+            },
+            {
+              "question": "Какво ще нарисува кодът?",
+              "code": "for side in range(3):\n    pen.forward(80)\n    pen.left(60)",
+              "options": [
+                "Незатворена фигура от три отсечки",
+                "Равностранен триъгълник",
+                "Квадрат",
+                "Права линия"
+              ],
+              "correctIndex": 0,
+              "explanation": "Три завоя по 60 правят само половин кръг."
+            },
+            {
+              "question": "Какво ще се види?",
+              "code": "root = tk.Tk()\nlabel = tk.Label(root, text=\"Здравей\")\nroot.mainloop()",
+              "options": [
+                "Прозорец без видим надпис",
+                "Прозорец с надпис „Здравей“",
+                "Отпечатан текст в конзолата",
+                "Нищо не се отваря"
+              ],
+              "correctIndex": 0,
+              "explanation": "Етикетът не е поставен с `pack()`."
+            },
+            {
+              "question": "Кога се отпечатва поздравът?",
+              "code": "def hello():\n    print(\"Здравей\")\ntk.Button(root, text=\"OK\", command=hello()).pack()",
+              "options": [
+                "Отпечатва веднъж, още преди натискане",
+                "Отпечатва при всяко натискане",
+                "Не отпечатва никога",
+                "Отпечатва два пъти при натискане"
+              ],
+              "correctIndex": 0,
+              "explanation": "Скобите извикват функцията при създаването на бутона."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-8-3-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-8-3-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-8-3-glossary",
+              "items": [
+                {
+                  "term": "Turtle",
+                  "definition": "Модул за рисуване с управляемо перо."
+                },
+                {
+                  "term": "forward",
+                  "definition": "Придвижва костенурката напред."
+                },
+                {
+                  "term": "left",
+                  "definition": "Завърта костенурката наляво."
+                },
+                {
+                  "term": "penup",
+                  "definition": "Вдига перото, за да не остава следа."
+                },
+                {
+                  "term": "Tkinter",
+                  "definition": "Модул за прозорци с уиджети."
+                },
+                {
+                  "term": "Уиджет",
+                  "definition": "Елемент в прозорец: етикет, поле или бутон."
+                },
+                {
+                  "term": "command",
+                  "definition": "Функцията, която бутонът извиква."
+                },
+                {
+                  "term": "mainloop",
+                  "definition": "Цикълът, който чака действия в прозореца."
+                },
+                {
+                  "term": "global",
+                  "definition": "Позволява функция да променя външна променлива."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

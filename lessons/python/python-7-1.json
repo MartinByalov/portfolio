@@ -1,0 +1,456 @@
+{
+  "id": "python-7-1",
+  "courseId": "python",
+  "style": "article",
+  "title": "7.1 Класове и обекти",
+  "meta": "PYTHON // ОБЕКТИ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-shapes",
+  "sections": [
+    {
+      "id": "python-7-1-s1",
+      "kind": "content",
+      "title": "Клас и обект",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-1-s1-c1",
+          "title": "Образец и екземпляри",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Класът** е образец, а **обектът** е конкретен екземпляр по него. Банковата сметка например има притежател и наличност. Класът описва какво имат всички сметки, а всеки обект пази своите стойности."
+            },
+            {
+              "type": "text",
+              "text": "Имената на класовете по традиция започват с главна буква, а имената на променливи и функции са с малки. Обект се създава с името на класа и скоби, в които подавате началните стойности."
+            },
+            {
+              "type": "text",
+              "text": "Методът `__init__` се изпълнява при създаването на обект и му задава **атрибутите**. Параметърът `self` е самият обект, който се създава."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще отпечатат двата реда?",
+              "output": "Ани\n50",
+              "explanation": "`BankAccount(\"Ани\", 50)` извиква `__init__`, който записва двете стойности в обекта."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-1-p1",
+              "mode": "live",
+              "language": "python",
+              "title": "Първата сметка",
+              "code": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\naccount = BankAccount(\"Ани\", 50)\nprint(account.owner)\nprint(account.balance)"
+            },
+            {
+              "type": "try",
+              "text": "Създайте втора сметка на Боби с 20 евро и отпечатайте наличността ѝ."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-7-1-s1-c2",
+          "title": "Всеки обект пази свои данни",
+          "body": [
+            {
+              "type": "text",
+              "text": "Два обекта от един клас са независими. Промяната на атрибут в единия не засяга другия."
+            },
+            {
+              "type": "text",
+              "text": "Присвояването на обект на друга променлива обаче не прави копие: и двете имена сочат един и същ обект, както при списъците."
+            },
+            {
+              "type": "predict",
+              "question": "Проследете двете наличности. Какво ще се отпечата?",
+              "output": "60 20",
+              "explanation": "Увеличава се само наличността на първия обект.",
+              "table": {
+                "columns": [
+                  "Момент",
+                  "`a.balance`",
+                  "`b.balance`"
+                ],
+                "rows": [
+                  [
+                    "след създаването",
+                    "`50`",
+                    "`20`"
+                  ],
+                  [
+                    "след увеличението",
+                    "`60`",
+                    "`20`"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-1-p2",
+              "mode": "live",
+              "language": "python",
+              "title": "Две сметки",
+              "code": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\na = BankAccount(\"Ани\", 50)\nb = BankAccount(\"Боби\", 20)\na.balance += 10\nprint(a.balance, b.balance)"
+            },
+            {
+              "type": "try",
+              "text": "Присвоете `b = a` преди увеличението и вижте изхода."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-1-s2",
+      "kind": "content",
+      "title": "Методи",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-1-s2-c1",
+          "title": "Действия на обекта",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Методът** е функция вътре в класа. Първият му параметър е `self`, а при извикване не го подавате: Python го попълва с обекта преди точката. Така методът работи с данните на точно този обект."
+            },
+            {
+              "type": "text",
+              "text": "Записът `account.deposit(25)` означава „внеси 25 в тази сметка“. Python извиква функцията `deposit` от класа, като поставя `account` на мястото на `self`, а 25 на мястото на `amount`."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-1-p3",
+              "mode": "live",
+              "language": "python",
+              "title": "Попълнете self",
+              "code": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n    def deposit(___, amount):\n        self.balance += ___\naccount = BankAccount(\"Ани\", 50)\naccount.deposit(25)\nprint(account.balance)",
+              "task": "Попълнете двете празни места: първия параметър на метода и сумата, с която расте наличността.",
+              "checks": [
+                {
+                  "label": "Наличността е 75",
+                  "hint": "Кой параметър получава обекта и в кой е подадената сума?",
+                  "outputRegex": "^(?<![\\d.])75(?![\\d])$",
+                  "expected": "75"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Внесете още 5 евро и отпечатайте наличността."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-7-1-s2-c2",
+          "title": "Напишете сами",
+          "body": [
+            {
+              "type": "text",
+              "text": "Методът може да пази обекта от невалидни действия, например теглене над наличността."
+            },
+            {
+              "type": "text",
+              "text": "Така правилата стоят на едно място. Ако всеки, който тегли пари, трябваше сам да проверява наличността, рано или късно някой щеше да забрави."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-1-p4",
+              "mode": "live",
+              "language": "python",
+              "title": "Теглене",
+              "code": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n    # Добавете метод withdraw(self, amount):\n    # при достатъчна наличност я намалява,\n    # иначе отпечатва Недостатъчна наличност\n\naccount = BankAccount(\"Ани\", 50)\naccount.withdraw(30)\naccount.withdraw(40)\nprint(account.balance)",
+              "checks": [
+                {
+                  "label": "Второто теглене е отказано",
+                  "hint": "Сравнете исканата сума с наличността, преди да я намалите.",
+                  "outputRegex": "Недостатъчна наличност",
+                  "expected": "Недостатъчна наличност"
+                },
+                {
+                  "label": "Остават 20 евро",
+                  "hint": "Наличността се променя само при успешно теглене.",
+                  "outputRegex": "^Недостатъчна наличност\n(?<![\\d.])20(?![\\d])$",
+                  "expected": "Недостатъчна наличност\n20"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-1-s3",
+      "kind": "content",
+      "title": "Как се показва обектът",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-1-s3-c1",
+          "title": "Методът __str__",
+          "body": [
+            {
+              "type": "text",
+              "text": "Ако отпечатате обект, Python показва служебен запис с адрес в паметта. Методът `__str__` връща разбираем текст, който `print()` използва."
+            },
+            {
+              "type": "text",
+              "text": "Имената с по две долни черти от двете страни са специални: Python ги извиква сам в определен момент. `__str__` само връща низ, без да го отпечатва."
+            },
+            {
+              "type": "pair",
+              "question": "Двата класа пазят едни и същи данни. Какво ще покаже `print(account)` във всеки?",
+              "explanation": "Без `__str__` се вижда служебният запис, различен при всяко изпълнение. С него се показва вашият текст.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-7-1-p5",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Без __str__",
+                  "code": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\naccount = BankAccount(\"Ани\", 50)\nprint(account)"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-7-1-p6",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Със __str__",
+                  "code": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n    def __str__(self):\n        text = f\"{self.owner}: \"\n        return text + f\"{self.balance:.2f} €\"\naccount = BankAccount(\"Ани\", 50)\nprint(account)"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Променете `__str__` така, че да започва с думата „Сметка“."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-1-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-7-1-s4-c1",
+          "title": "Сметката на Боби",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да отпечата `Боби: 25 €`. В класа има три грешки."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-7-1-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "class Account:\n    def __init__(owner, balance):\n        owner = owner\n        self.balance = balance\n    def deposit(self, amount):\n        balance += amount\naccount = Account(\"Боби\", 20)\naccount.deposit(5)\nprint(f\"{account.owner}: {account.balance} €\")",
+              "checks": [
+                {
+                  "label": "Притежателят и наличността са верни",
+                  "hint": "Кой е първият параметър на метод и как се записва атрибут в обекта?",
+                  "outputRegex": "Боби: (?<![\\d.])25(?![\\d]) €",
+                  "expected": "Боби: 25 €"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-7-1-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Продукт в количката",
+          "lead": "Напишете клас `Product`. Редовете, които го използват, са дадени.",
+          "steps": [
+            "В `__init__` запазете име, единична цена и брой.",
+            "Метод `total()` връща цената по броя.",
+            "Метод `__str__` връща текст от вида `Тетрадка x3 = 4.50 €`."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-7-1-p8",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "# Вашият клас тук\n\np = Product(\"Тетрадка\", 1.5, 3)\nprint(p)\nprint(f\"{p.total():.2f} €\")\nprint(Product(\"Химикал\", 0.8, 2))",
+            "checks": [
+              {
+                "label": "Обектът се показва четимо",
+                "hint": "Кой специален метод използва `print()`?",
+                "outputRegex": "Тетрадка x(?<![\\d.])3(?![\\d]) = (?<![\\d.])4\\.50(?![\\d]) €",
+                "expected": "Тетрадка x3 = 4.50 €"
+              },
+              {
+                "label": "Общата цена е вярна",
+                "hint": "Методът трябва да връща произведението.",
+                "outputRegex": "^(?<![\\d.])4\\.50(?![\\d]) €$",
+                "expected": "4.50 €"
+              },
+              {
+                "label": "Работи и за втори продукт",
+                "hint": "Използвайте атрибутите на обекта, а не конкретни стойности.",
+                "outputRegex": "Химикал x(?<![\\d.])2(?![\\d]) = (?<![\\d.])1\\.60(?![\\d]) €",
+                "expected": "Химикал x2 = 1.60 €"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-7-1-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    def __init__(self, x):\n        self.x = x\nprint(C(3).x)",
+              "options": [
+                "`3`",
+                "`x`",
+                "`None`",
+                "Грешка `NameError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Стойността се записва в атрибута `x`."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    def __init__(self, x):\n        self.x = x\na = C(1)\nb = C(2)\na.x = 7\nprint(b.x)",
+              "options": [
+                "`2`",
+                "`7`",
+                "`1`",
+                "`3`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Обектите са независими."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    def __init__(self, x):\n        self.x = x\n    def twice(self):\n        return self.x * 2\nprint(C(4).twice())",
+              "options": [
+                "`8`",
+                "`4`",
+                "`None`",
+                "Грешка `TypeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Методът смята с атрибута на обекта."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    def __str__(self):\n        return \"обект\"\nprint(C())",
+              "options": [
+                "`обект`",
+                "`C`",
+                "`None`",
+                "Служебен запис с адрес"
+              ],
+              "correctIndex": 0,
+              "explanation": "`print()` използва `__str__`."
+            },
+            {
+              "question": "Какво се случва при изпълнение?",
+              "code": "class C:\n    def hello():\n        print(\"x\")\nC().hello()",
+              "options": [
+                "Грешка `TypeError`",
+                "`x`",
+                "Нищо",
+                "Грешка `NameError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Липсва параметърът `self`."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "class C:\n    def __init__(self):\n        self.x = 1\na = C()\nb = a\nb.x = 9\nprint(a.x)",
+              "options": [
+                "`9`",
+                "`1`",
+                "`10`",
+                "Грешка `AttributeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`a` и `b` сочат един и същ обект."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-7-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-7-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-7-1-glossary",
+              "items": [
+                {
+                  "term": "Клас",
+                  "definition": "Образец, по който се създават обекти."
+                },
+                {
+                  "term": "Обект",
+                  "definition": "Конкретен екземпляр на клас със свои данни."
+                },
+                {
+                  "term": "__init__",
+                  "definition": "Метод, който се изпълнява при създаване на обект."
+                },
+                {
+                  "term": "self",
+                  "definition": "Обектът, с който методът работи."
+                },
+                {
+                  "term": "Атрибут",
+                  "definition": "Променлива, принадлежаща на обект."
+                },
+                {
+                  "term": "Метод",
+                  "definition": "Функция вътре в клас."
+                },
+                {
+                  "term": "__str__",
+                  "definition": "Метод, който връща текста, показван от print."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

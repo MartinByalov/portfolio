@@ -1,0 +1,533 @@
+{
+  "id": "html-5-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "5.1 Текст, фон, рамки и ефекти",
+  "meta": "HTML/CSS // CSS СВОЙСТВА ЗА ТЕКСТ И ВИЗИЯ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-palette",
+  "sections": [
+    {
+      "id": "html-5-1-s1",
+      "kind": "content",
+      "title": "Текст и шрифт",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-5-1-s1-c1",
+          "title": "Свойства за текст",
+          "body": [
+            {
+              "type": "text",
+              "text": "Първото, което посетителят прави, е да чете. Затова шрифтът, размерът и разстоянието между редовете са по-важни от украсата. Задайте ги веднъж на `body` и те се наследяват от текста в цялата страница, а заглавията променяйте само там, където се налага."
+            },
+            {
+              "type": "text",
+              "text": "Йерархията се прави с размер, дебелина и цвят: най-важното е най-голямо и най-контрастно. В TechParts BG заглавието е едро, акцентът е син, а редът с категориите е по-блед."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Свойство",
+                "Примерна стойност"
+              ],
+              "rows": [
+                [
+                  "`color`",
+                  "`#1e2535` или `var(--navy)`"
+                ],
+                [
+                  "`font-size`",
+                  "`15px` или `clamp(24px, 4vw, 48px)`"
+                ],
+                [
+                  "`font-weight`",
+                  "`400`, `700`, `800`"
+                ],
+                [
+                  "`line-height`",
+                  "`1.7` (без единица означава множител)"
+                ],
+                [
+                  "`text-align`",
+                  "`center`, `left`"
+                ],
+                [
+                  "`text-decoration`",
+                  "`none` (за връзки без подчертаване)"
+                ],
+                [
+                  "`font-family`",
+                  "`'Segoe UI', Arial, sans-serif`"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "`clamp()` приема три стойности: най-малка, предпочитана и най-голяма. Така заглавието расте с ширината на прозореца, но не става дребно на телефон и огромно на голям монитор."
+            },
+            {
+              "type": "text",
+              "text": "Има две основни групи мерки. `px` е постоянен размер, а `rem` се смята спрямо шрифта на коренния елемент, обикновено `16px`. Когато посетителят увеличи основния шрифт, размерите в `rem` растат с него."
+            },
+            {
+              "type": "predict",
+              "question": "Коя част от заглавието ще е синя и къде ще застане текстът?",
+              "explanation": "Синя е частта в `span`. Целият текст е в средата, защото `text-align` на `body` се наследява."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-5-1-p1",
+              "mode": "live",
+              "title": "Заглавието от hero секцията",
+              "code": "<h1>\n  Компютърна техника <span>с качество и доверие</span>\n</h1>\n<p>Процесори · Видеокарти · RAM · SSD</p>\n<style>\n  body {\n    text-align: center;\n  }\n  h1 {\n    font-size: clamp(22px, 5vw, 40px);\n    font-weight: 800;\n    line-height: 1.2;\n  }\n  h1 span {\n    color: #4f8ef7;\n  }\n  p {\n    color: #6b7a99;\n    line-height: 1.7;\n  }\n</style>",
+              "setup": "<style>body { font-family: 'Segoe UI', Arial, sans-serif; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Сменете `text-align` на `left` и `font-weight` на `400`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-5-1-s1-c2",
+          "title": "Разстояние между редовете",
+          "body": [
+            {
+              "type": "text",
+              "text": "Твърде сбитите редове уморяват окото. За абзаци обикновено се избира стойност около `1.5` до `1.7`, а за едри заглавия по-малка."
+            },
+            {
+              "type": "text",
+              "text": "Честа грешка е `line-height` да се зададе в пиксели: при по-едър шрифт редовете започват да се застъпват. Множител без единица сам следва размера на буквите."
+            },
+            {
+              "type": "pair",
+              "question": "Текстът е един и същ. Защо десният абзац е по-висок и кой се чете по-лесно?",
+              "explanation": "Вдясно `line-height` е по-голям, затова между редовете има въздух. Размерът на буквите не е променен.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-5-1-p2",
+                  "mode": "live",
+                  "title": "line-height 1",
+                  "code": "<p>Всяка поръчка се проверява, опакова се\nвнимателно и се изпраща до адреса ви.\nПолучавате гаранция и помощ при монтажа.</p>\n<style>\n  p { line-height: 1; max-width: 220px; }\n</style>",
+                  "layout": "stacked",
+                  "height": 120
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-5-1-p3",
+                  "mode": "live",
+                  "title": "line-height 1.9",
+                  "code": "<p>Всяка поръчка се проверява, опакова се\nвнимателно и се изпраща до адреса ви.\nПолучавате гаранция и помощ при монтажа.</p>\n<style>\n  p { line-height: 1.9; max-width: 220px; }\n</style>",
+                  "layout": "stacked",
+                  "height": 190
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-5-1-s2",
+      "kind": "content",
+      "title": "Фон, рамки и сенки",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-5-1-s2-c1",
+          "title": "Свойства за визия",
+          "body": [
+            {
+              "type": "text",
+              "text": "Фонът, рамката и сянката отделят едно съдържание от друго. В TechParts BG всяко предимство е в своя карта: така окото веднага вижда колко са и къде свършва всяко. Мярката е важна: ако всичко има сянка, нищо не изпъква."
+            },
+            {
+              "type": "text",
+              "text": "Градиентът всъщност е изображение, затова се задава с `background` или `background-image`, а не с `background-color`. Посоката се дава в градуси: `135deg` върви от горния ляв към долния десен ъгъл. Сянката има отместване, размиване и цвят, а мек полупрозрачен черен изглежда естествено."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Свойство",
+                "Примерна стойност"
+              ],
+              "rows": [
+                [
+                  "`background`",
+                  "`#fff` или `linear-gradient(...)`"
+                ],
+                [
+                  "`border`",
+                  "`1px solid #e2e7ef`"
+                ],
+                [
+                  "`border-radius`",
+                  "`12px`, а `50%` прави кръг от квадрат"
+                ],
+                [
+                  "`box-shadow`",
+                  "`0 4px 20px rgba(0,0,0,.1)`"
+                ],
+                [
+                  "`overflow`",
+                  "`hidden` (изрязва излизащото съдържание)"
+                ],
+                [
+                  "`transition`",
+                  "`transform .2s, box-shadow .2s`"
+                ],
+                [
+                  "`transform`",
+                  "`translateY(-4px)`"
+                ],
+                [
+                  "`cursor`",
+                  "`pointer` (за бутони и други активни елементи)"
+                ]
+              ]
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще се случи, когато посочите картата с мишката?",
+              "explanation": "Картата се повдига с 4 пиксела и получава сянка. `transition` прави промяната плавна, вместо мигновена."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-5-1-p4",
+              "mode": "live",
+              "title": "Карта, която се повдига",
+              "code": "<div class=\"about-card\">\n  <div class=\"icon\">🏆</div>\n  <h3>10+ години опит</h3>\n  <p>Предлагаме техника от 2014 г.</p>\n</div>\n<style>\n  .about-card {\n    background: #ffffff;\n    border: 1px solid #e2e7ef;\n    border-radius: 12px;\n    padding: 24px 20px;\n    transition: transform .2s, box-shadow .2s;\n  }\n  .about-card:hover {\n    transform: translateY(-4px);\n    box-shadow: 0 8px 24px rgba(0, 0, 0, .1);\n  }\n</style>",
+              "setup": "<style>body { font-family: Arial, sans-serif; background: #f5f7fa; } .about-card { max-width: 220px; text-align: center; } .icon { font-size: 36px; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Направете картата по-закръглена (`24px`) и сменете фона с градиент `linear-gradient(135deg, #eff4ff, #ffffff)`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-5-1-s2-c2",
+          "title": "Бутон, който личи",
+          "body": [
+            {
+              "type": "text",
+              "text": "Един бутон трябва да изглежда като нещо, което може да се натисне: ясен фон, достатъчно място около надписа и показалец при посочване."
+            },
+            {
+              "type": "text",
+              "text": "Промяната при посочване е обратна връзка: посетителят разбира, че елементът реагира. Не разчитайте само на нея, защото на телефон няма мишка."
+            },
+            {
+              "type": "text",
+              "text": "Преди да добавите ефект, преценете дали помага. В TechParts BG повдигането показва коя карта е под мишката, а две десети от секундата се усещат плавни, без да бавят посетителя. Дългите анимации дразнят, когато се повтарят. Проверете страницата и без мишка: всичко важно трябва да личи, дори когато никой нищо не посочва."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-5-1-p5",
+              "mode": "live",
+              "title": "Попълнете свойствата",
+              "code": "<button class=\"btn\">Купи</button>\n<style>\n  .btn {\n    ___: 8px;\n    ___: pointer;\n    background: #2563eb;\n    color: #fff;\n    padding: 10px 20px;\n    border: none;\n  }\n</style>",
+              "task": "Попълнете двете свойства: ъглите да са закръглени, а при посочване да се появява ръчичка.",
+              "checks": [
+                {
+                  "label": "Закръглени ъгли",
+                  "hint": "Кое свойство закръгля ъглите на кутия?",
+                  "selector": ".btn",
+                  "style": {
+                    "border-top-left-radius": "8px"
+                  }
+                },
+                {
+                  "label": "Показалец ръчичка",
+                  "hint": "Кое свойство избира вида на показалеца?",
+                  "selector": ".btn",
+                  "style": {
+                    "cursor": "pointer"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-5-1-s3",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-5-1-s3-c1",
+          "title": "Бутонът изглежда грешно",
+          "body": [
+            {
+              "type": "text",
+              "text": "Връзката трябва да изглежда като бутон: бял надпис без подчертаване и ъгли с радиус `8px`. Три декларации не действат."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-5-1-p6",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<a href=\"#\" class=\"btn\">Разгледай</a>\n<style>\n  .btn {\n    colour: #ffffff;\n    background: #2563eb;\n    text-decoration: no;\n    border-radius: 8;\n    padding: 10px 20px;\n  }\n</style>",
+              "checks": [
+                {
+                  "label": "Надписът е бял",
+                  "hint": "CSS ползва американски правопис на имената.",
+                  "selector": ".btn",
+                  "style": {
+                    "color": "#ffffff"
+                  }
+                },
+                {
+                  "label": "Няма подчертаване",
+                  "hint": "Коя стойност означава „никакво“?",
+                  "selector": ".btn",
+                  "style": {
+                    "text-decoration-line": "none"
+                  }
+                },
+                {
+                  "label": "Ъгли 8px",
+                  "hint": "Дължина, различна от нула, се нуждае от мерна единица.",
+                  "selector": ".btn",
+                  "style": {
+                    "border-top-left-radius": "8px"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-5-1-s4",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Оформете hero секцията и картите",
+          "lead": "Добавете визия на началната страница.",
+          "steps": [
+            "Задайте на `.hero` тъмен градиентен фон с `linear-gradient`, бял текст и центриране.",
+            "Оцветете `span` в заглавието в `#4f8ef7`.",
+            "Дайте на бутона `.btn-primary` ъгли с радиус `8px`.",
+            "Дайте на `.about-card` бял фон, рамка `1px solid #e2e7ef` и `padding` `24px`.",
+            "Добавете `transition` с продължителност `.2s` и правило `.about-card:hover`."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-5-1-p7",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<section class=\"hero\">\n  <h1>\n    Компютърна техника <span>с качество и доверие</span>\n  </h1>\n  <a href=\"#\" class=\"btn-primary\">Разгледай продуктите</a>\n</section>\n<div class=\"about-card\">\n  <h3>Бърза доставка</h3>\n  <p>До 24 часа.</p>\n</div>\n<style>\n  /* Вашите стилове */\n</style>",
+            "checks": [
+              {
+                "label": "Градиентен фон",
+                "hint": "Градиентът се задава като фон на секцията.",
+                "selector": ".hero",
+                "includes": {
+                  "background-image": "linear-gradient"
+                }
+              },
+              {
+                "label": "Бял и центриран текст",
+                "hint": "Две свойства: за цвета и за подравняването.",
+                "selector": ".hero",
+                "style": {
+                  "color": "rgb(255, 255, 255)",
+                  "text-align": "center"
+                }
+              },
+              {
+                "label": "Цветният акцент",
+                "hint": "Селектор за `span`, който е в заглавието.",
+                "selector": "h1 span",
+                "style": {
+                  "color": "#4f8ef7"
+                }
+              },
+              {
+                "label": "Закръглен бутон",
+                "hint": "Изберете бутона по класа му.",
+                "selector": ".btn-primary",
+                "style": {
+                  "border-top-left-radius": "8px"
+                }
+              },
+              {
+                "label": "Бяла карта с рамка",
+                "hint": "Фон и рамка на класа за картата.",
+                "selector": ".about-card",
+                "style": {
+                  "background-color": "rgb(255, 255, 255)",
+                  "border-top-width": "1px",
+                  "padding-top": "24px"
+                }
+              },
+              {
+                "label": "Плавна промяна",
+                "hint": "Продължителността се дава в секунди.",
+                "selector": ".about-card",
+                "includes": {
+                  "transition-duration": "0.2s"
+                }
+              },
+              {
+                "label": "Ефект при посочване",
+                "hint": "Нужно е второ правило с псевдокласа за мишката.",
+                "selector": ".about-card",
+                "rule": ".about-card:hover"
+              }
+            ],
+            "height": 459
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-5-1-s5",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Колко пиксела е височината на реда?",
+              "code": "p { font-size: 20px; line-height: 1.7; }",
+              "options": [
+                "`34px`",
+                "`1.7px`",
+                "`20px`",
+                "`170px`"
+              ],
+              "correctIndex": 0,
+              "explanation": "1.7 пъти размера на шрифта."
+            },
+            {
+              "question": "Каква форма ще има елементът?",
+              "code": ".x { width: 80px; height: 80px;\n     border-radius: 50%; }",
+              "options": [
+                "Кръг",
+                "Квадрат",
+                "Триъгълник",
+                "Правоъгълник с две заоблени страни"
+              ],
+              "correctIndex": 0,
+              "explanation": "При квадрат радиус 50% дава кръг."
+            },
+            {
+              "question": "Колко е размерът на шрифта в прозорец, широк `700px`?",
+              "code": "h1 { font-size: clamp(16px, 5vw, 20px); }",
+              "options": [
+                "`20px`",
+                "`35px`",
+                "`16px`",
+                "`700px`"
+              ],
+              "correctIndex": 0,
+              "explanation": "5vw е 35px, но горната граница е 20px."
+            },
+            {
+              "question": "Какъв цвят ще има текстът в абзаца?",
+              "code": "body { color: green; }\n<body><p>Здравей</p></body>",
+              "options": [
+                "Зелен",
+                "Черен",
+                "Син",
+                "Прозрачен"
+              ],
+              "correctIndex": 0,
+              "explanation": "`color` се наследява."
+            },
+            {
+              "question": "Кое свойство прави промяната при посочване плавна?",
+              "options": [
+                "`transition`",
+                "`cursor`",
+                "`overflow`",
+                "`text-align`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`transition` задава за колко време се сменя стойността."
+            },
+            {
+              "question": "Какво прави тази декларация?",
+              "code": "text-decoration: none;",
+              "options": [
+                "Маха подчертаването",
+                "Скрива текста",
+                "Маха цвета",
+                "Центрира текста"
+              ],
+              "correctIndex": 0,
+              "explanation": "Използва се за връзки без подчертаване."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-5-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-5-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-5-1-glossary",
+              "items": [
+                {
+                  "term": "Градиент",
+                  "definition": "Плавен преход между цветове."
+                },
+                {
+                  "term": "Сянка",
+                  "definition": "Ефект около кутията, зададен с box-shadow."
+                },
+                {
+                  "term": "transition",
+                  "definition": "Плавна промяна на стойност за зададено време."
+                },
+                {
+                  "term": "transform",
+                  "definition": "Преместване, завъртане или мащабиране на елемент."
+                },
+                {
+                  "term": "clamp",
+                  "definition": "Стойност с долна и горна граница."
+                },
+                {
+                  "term": "line-height",
+                  "definition": "Разстоянието между редовете."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

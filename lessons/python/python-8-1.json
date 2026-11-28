@@ -1,0 +1,550 @@
+{
+  "id": "python-8-1",
+  "courseId": "python",
+  "style": "article",
+  "title": "8.1 Данни с NumPy, Pandas и Matplotlib",
+  "meta": "PYTHON // ПРИЛОЖЕНИЯ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-chart-column",
+  "sections": [
+    {
+      "id": "python-8-1-s1",
+      "kind": "content",
+      "title": "NumPy",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-1-s1-c1",
+          "title": "Масиви",
+          "body": [
+            {
+              "type": "text",
+              "text": "**Библиотеките** са готов код от други разработчици. **NumPy** работи бързо с числа, **Pandas** с таблици, а **Matplotlib** чертае диаграми. В PyCharm ги инсталирате от панела Python Packages. Тук се изтеглят при първото изпълнение, затова то отнема повече време."
+            },
+            {
+              "type": "text",
+              "text": "**Масивът** на NumPy прилича на списък, но действие върху него се прилага към всеки елемент."
+            },
+            {
+              "type": "pair",
+              "question": "Едни и същи числа, умножени по 2. Какво ще отпечата всеки прозорец?",
+              "explanation": "Списъкът се повтаря два пъти. Масивът умножава всяко число.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-8-1-p1",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Списък",
+                  "code": "numbers = [1, 2, 3]\nprint(numbers * 2)"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-8-1-p2",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Масив",
+                  "code": "import numpy as np\nnumbers = np.array([1, 2, 3])\nprint(numbers * 2)"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В десния прозорец отпечатайте и масива, увеличен с 10."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-1-s1-c2",
+          "title": "Обобщения",
+          "body": [
+            {
+              "type": "text",
+              "text": "Масивът има готови методи: `sum()`, `min()`, `max()` и `mean()` за средна стойност."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p3",
+              "mode": "live",
+              "language": "python",
+              "title": "Температурите",
+              "code": "import numpy as np\ntemps = np.array([18, 21, 25, 19, 22])\nprint(temps.___())\nprint(temps.___())",
+              "task": "Попълнете така, че първо да се отпечата средната температура, а после най-високата.",
+              "checks": [
+                {
+                  "label": "Средната и най-високата",
+                  "hint": "Кой метод дава средна стойност и кой най-голяма?",
+                  "outputRegex": "^(?<![\\d.])21\\.0(?![\\d])\n(?<![\\d.])25(?![\\d])$",
+                  "expected": "21.0\n25"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Отпечатайте и сбора на температурите."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-1-s1-c3",
+          "title": "Филтриране",
+          "body": [
+            {
+              "type": "text",
+              "text": "Сравнение с масив дава масив от `True` и `False`. Поставен в квадратни скоби, той оставя само елементите с `True`."
+            },
+            {
+              "type": "predict",
+              "question": "Кои температури ще останат?",
+              "output": "[21 25 22]",
+              "explanation": "Остават стойностите над 20, в същия ред.",
+              "table": {
+                "columns": [
+                  "`temps`",
+                  "`temps > 20`"
+                ],
+                "rows": [
+                  [
+                    "18",
+                    "`False`"
+                  ],
+                  [
+                    "21",
+                    "`True`"
+                  ],
+                  [
+                    "25",
+                    "`True`"
+                  ],
+                  [
+                    "19",
+                    "`False`"
+                  ],
+                  [
+                    "22",
+                    "`True`"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p4",
+              "mode": "live",
+              "language": "python",
+              "title": "Топлите дни",
+              "code": "import numpy as np\ntemps = np.array([18, 21, 25, 19, 22])\nprint(temps[temps > 20])"
+            },
+            {
+              "type": "try",
+              "text": "Отпечатайте колко са топлите дни с `(temps > 20).sum()`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-1-s2",
+      "kind": "content",
+      "title": "Pandas",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-1-s2-c1",
+          "title": "Таблици",
+          "body": [
+            {
+              "type": "text",
+              "text": "**DataFrame** е таблица с редове и именувани колони. Колона се взема по име в квадратни скоби и има методи като тези на масивите. `shape` дава броя на редовете и колоните."
+            },
+            {
+              "type": "predict",
+              "question": "Колко реда и колони има таблицата и колко е сборът на точките?",
+              "output": "(2, 2)\n21",
+              "explanation": "Два реда и две колони. Сборът е 12 + 9."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p5",
+              "mode": "live",
+              "language": "python",
+              "title": "Първа таблица",
+              "code": "import pandas as pd\ndata = pd.DataFrame({\"name\": [\"Ани\", \"Боби\"], \"points\": [12, 9]})\nprint(data.shape)\nprint(data[\"points\"].sum())"
+            },
+            {
+              "type": "try",
+              "text": "Отпечатайте средната стойност на колоната `points`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-1-s2-c2",
+          "title": "Данни от CSV",
+          "body": [
+            {
+              "type": "text",
+              "text": "**CSV** е текстов файл, в който стойностите са разделени със запетаи, а първият ред съдържа имената на колоните. `pd.read_csv()` го превръща в таблица. С условие в квадратни скоби избирате редове, а `tolist()` дава обикновен списък."
+            },
+            {
+              "type": "predict",
+              "question": "Кои продукти струват повече от 1 евро?",
+              "output": "['Тетрадка', 'Раница']",
+              "explanation": "Химикалът е 0.80 евро и отпада."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p6",
+              "mode": "live",
+              "language": "python",
+              "title": "Продажби",
+              "code": "import pandas as pd\nsales = pd.read_csv(\"sales.csv\")\nexpensive = sales[sales[\"price\"] > 1]\nprint(expensive[\"product\"].tolist())",
+              "files": {
+                "sales.csv": "product,price,sold\nТетрадка,1.50,40\nХимикал,0.80,120\nРаница,25.00,6\n"
+              }
+            },
+            {
+              "type": "try",
+              "text": "Отпечатайте продуктите с повече от 30 продажби."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-1-s2-c3",
+          "title": "Напишете сами",
+          "body": [
+            {
+              "type": "text",
+              "text": "Нова колона се създава с присвояване. Изчислението между колони става ред по ред."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Приходи",
+              "code": "import pandas as pd\nsales = pd.read_csv(\"sales.csv\")\n# Добавете колона total = price * sold\n# и отпечатайте общия приход с два знака и €\n",
+              "files": {
+                "sales.csv": "product,price,sold\nТетрадка,1.50,40\nХимикал,0.80,120\nРаница,25.00,6\n"
+              },
+              "checks": [
+                {
+                  "label": "Общият приход",
+                  "hint": "Първо умножете двете колони, после съберете новата.",
+                  "outputRegex": "(?<![\\d.])306\\.00(?![\\d]) €",
+                  "expected": "306.00 €"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-1-s3",
+      "kind": "content",
+      "title": "Matplotlib",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-1-s3-c1",
+          "title": "Диаграма",
+          "body": [
+            {
+              "type": "text",
+              "text": "Модулът `matplotlib.pyplot` чертае диаграми. `plt.show()` ги показва: тук картината излиза под изхода, а в PyCharm се отваря прозорец."
+            },
+            {
+              "type": "predict",
+              "question": "Колко колони ще има и коя ще е най-висока?",
+              "explanation": "Три колони, по една за ден. Най-висока е за вторник: 18 посещения."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p8",
+              "mode": "live",
+              "language": "python",
+              "title": "Посещения",
+              "code": "import matplotlib.pyplot as plt\n\ndays = [\"пн\", \"вт\", \"ср\"]\nvisits = [12, 18, 9]\nplt.bar(days, visits)\nplt.show()"
+            },
+            {
+              "type": "try",
+              "text": "Добавете заглавие с `plt.title(\"Посещения\")` преди `plt.show()`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-8-1-s3-c2",
+          "title": "Колони или линия",
+          "body": [
+            {
+              "type": "text",
+              "text": "Изборът на диаграма зависи от въпроса, на който тя отговаря."
+            },
+            {
+              "type": "pair",
+              "question": "Едни и същи данни, две функции. Какво ще се различава?",
+              "explanation": "`bar` чертае колони и е удобна за сравнение. `plot` свързва точките с линия и показва изменение.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-8-1-p9",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "bar",
+                  "code": "import matplotlib.pyplot as plt\n\ndays = [\"пн\", \"вт\", \"ср\"]\nvisits = [12, 18, 9]\nplt.bar(days, visits)\nplt.show()"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-8-1-p10",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "plot",
+                  "code": "import matplotlib.pyplot as plt\n\ndays = [\"пн\", \"вт\", \"ср\"]\nvisits = [12, 18, 9]\nplt.plot(days, visits)\nplt.show()"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "В десния прозорец добавете надпис на вертикалната ос с `plt.ylabel(\"брой\")`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-1-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-8-1-s4-c1",
+          "title": "Успехът на класа",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да отпечата учениците с оценка поне 5 и средния успех. Първият ред излиза непълен, а после тя спира."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-8-1-p11",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "import pandas as pd\ngrades = pd.DataFrame({\"name\": [\"Ани\", \"Боби\", \"Вики\"],\n                       \"grade\": [6, 4, 5]})\ngood = grades[grades[\"grade\"] > 5]\nprint(\"Поне 5:\", good[\"name\"].tolist())\nprint(\"Среден успех:\", grades[\"Grade\"].mean())",
+              "checks": [
+                {
+                  "label": "Учениците с поне 5",
+                  "hint": "„Поне 5“ включва ли самата петица?",
+                  "outputRegex": "Поне (?<![\\d.])5(?![\\d]): \\['Ани', 'Вики'\\]",
+                  "expected": "Поне 5: ['Ани', 'Вики']"
+                },
+                {
+                  "label": "Средният успех",
+                  "hint": "Сравнете името на колоната буква по буква.",
+                  "outputRegex": "Среден успех: (?<![\\d.])5\\.0(?![\\d])",
+                  "expected": "Среден успех: 5.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-8-1-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Разходи за седмицата",
+          "lead": "Файлът `costs.csv` съдържа разходите по дни в евро.",
+          "steps": [
+            "Прочетете файла и отпечатайте `Общо:` и сумата с два знака и `€`.",
+            "Отпечатайте `Средно:` по същия начин.",
+            "Отпечатайте `Над средното:` и списък с дните, в които разходът е над средния.",
+            "Начертайте колонна диаграма на разходите по дни."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-8-1-p12",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n",
+            "files": {
+              "costs.csv": "day,amount\nпн,4.50\nвт,2.00\nср,7.25\nчт,3.25\nпт,8.00\n"
+            },
+            "checks": [
+              {
+                "label": "Общата сума",
+                "hint": "Кой метод събира стойностите в колона?",
+                "outputRegex": "Общо: (?<![\\d.])25\\.00(?![\\d]) €",
+                "expected": "Общо: 25.00 €"
+              },
+              {
+                "label": "Средният разход",
+                "hint": "Коя дума в Pandas означава средна стойност?",
+                "outputRegex": "Средно: (?<![\\d.])5\\.00(?![\\d]) €",
+                "expected": "Средно: 5.00 €"
+              },
+              {
+                "label": "Дните над средното",
+                "hint": "Изберете редовете с условие и вземете колоната `day` като списък.",
+                "outputRegex": "Над средното: \\['ср', 'пт'\\]",
+                "expected": "Над средното: ['ср', 'пт']"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-8-1-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import numpy as np\nprint(np.array([1, 2]) * 3)",
+              "options": [
+                "`[3 6]`",
+                "`[1, 2, 1, 2, 1, 2]`",
+                "`9`",
+                "Грешка `TypeError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Всеки елемент се умножава."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "print([1, 2] * 2)",
+              "options": [
+                "`[1, 2, 1, 2]`",
+                "`[2, 4]`",
+                "`[2 4]`",
+                "`6`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Обикновен списък се повтаря."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import numpy as np\nprint(np.array([2, 4, 6]).mean())",
+              "options": [
+                "`4.0`",
+                "`12`",
+                "`6`",
+                "`3`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Средната стойност е десетично число."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import numpy as np\na = np.array([1, 5, 3])\nprint(a[a > 2])",
+              "options": [
+                "`[5 3]`",
+                "`[False True True]`",
+                "`[1]`",
+                "`2`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Остават елементите над 2."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3]})\nprint(len(df))",
+              "options": [
+                "`3`",
+                "`1`",
+                "`6`",
+                "`x`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Дължината на таблица е броят на редовете."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3]})\nprint(df[df[\"x\"] > 1][\"x\"].sum())",
+              "options": [
+                "`5`",
+                "`6`",
+                "`2`",
+                "`1`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Избират се 2 и 3 и се събират."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-8-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-8-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-8-1-glossary",
+              "items": [
+                {
+                  "term": "Библиотека",
+                  "definition": "Готов код, който внасяте и използвате."
+                },
+                {
+                  "term": "NumPy",
+                  "definition": "Библиотека за бързи изчисления с масиви."
+                },
+                {
+                  "term": "Масив",
+                  "definition": "Подредени стойности, с които се смята наведнъж."
+                },
+                {
+                  "term": "Pandas",
+                  "definition": "Библиотека за работа с таблици."
+                },
+                {
+                  "term": "DataFrame",
+                  "definition": "Таблица с редове и именувани колони."
+                },
+                {
+                  "term": "CSV",
+                  "definition": "Текстов файл със стойности, разделени със запетаи."
+                },
+                {
+                  "term": "Matplotlib",
+                  "definition": "Библиотека за чертане на диаграми."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

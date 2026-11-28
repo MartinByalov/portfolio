@@ -1,0 +1,532 @@
+{
+  "id": "html-3-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "3.1 CSS синтаксис и начини за включване",
+  "meta": "HTML/CSS // ВЪВЕДЕНИЕ В CSS",
+  "themeClass": "theme-blue",
+  "icon": "fa-brands fa-css3-alt",
+  "sections": [
+    {
+      "id": "html-3-1-s1",
+      "kind": "content",
+      "title": "Как се пише CSS правило",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-3-1-s1-c1",
+          "title": "Анатомия на правилото",
+          "body": [
+            {
+              "type": "text",
+              "text": "CSS правилото има вида **селектор { свойство: стойност; }**. Така един ред стил може да оформи десетки елементи наведнъж, а HTML кодът остава чист."
+            },
+            {
+              "type": "text",
+              "text": "Стилът и съдържанието са разделени нарочно: видът на TechParts BG се променя, без да се пипат текстовете. Браузърът чете правилата отгоре надолу, а непознато свойство пропуска, без да съобщава."
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Селектор",
+                  "text": "Казва кои елементи се оформят."
+                },
+                {
+                  "title": "Декларация",
+                  "text": "Една двойка свойство и стойност, завършваща с точка и запетая."
+                },
+                {
+                  "title": "Свойство",
+                  "text": "Какво се променя, например `color`."
+                },
+                {
+                  "title": "Стойност",
+                  "text": "Как се променя, например `red`."
+                }
+              ]
+            },
+            {
+              "type": "predict",
+              "question": "Колко абзаца ще оцвети правилото `p`?",
+              "explanation": "И двата: селектор по име на таг избира всички такива елементи на страницата."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-3-1-p1",
+              "mode": "live",
+              "title": "Първо правило",
+              "code": "<h1>TechParts BG</h1>\n<p>Компютърна техника с качество.</p>\n<p>Процесори, видеокарти, RAM и SSD.</p>\n<style>\n  h1 {\n    color: #1a2744;\n  }\n  p {\n    color: #6b7a99;\n    font-size: 15px;\n    line-height: 1.7;\n  }\n</style>"
+            },
+            {
+              "type": "try",
+              "text": "Сменете цвета на заглавието и увеличете шрифта на параграфите на `18px`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-3-1-s1-c2",
+          "title": "Една точка и запетая",
+          "body": [
+            {
+              "type": "text",
+              "text": "Декларациите се разделят с `;`. След последната тя не е задължителна, но е добър навик, защото после добавяте нови редове."
+            },
+            {
+              "type": "text",
+              "text": "Когато стил не действа, проверете по ред: вярно ли е името в селектора, затворени ли са скобите, има ли двоеточие и точка и запетая. Инструментите за разработчици (F12) отбелязват декларациите, които браузърът не разбира."
+            },
+            {
+              "type": "pair",
+              "question": "Кодовете се различават с един знак. Защо отдясно изчезват и цветът, и размерът?",
+              "explanation": "Без `;` браузърът чете двата реда като една декларация. Тя е невалидна и се пропуска изцяло, без съобщение за грешка.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-3-1-p2",
+                  "mode": "live",
+                  "title": "С точка и запетая",
+                  "code": "<p>Намаление</p>\n<style>\n  p {\n    color: red;\n    font-size: 24px;\n  }\n</style>",
+                  "layout": "stacked",
+                  "height": 90
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-3-1-p3",
+                  "mode": "live",
+                  "title": "Без точка и запетая",
+                  "code": "<p>Намаление</p>\n<style>\n  p {\n    color: red\n    font-size: 24px;\n  }\n</style>",
+                  "layout": "stacked",
+                  "height": 90
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-3-1-s2",
+      "kind": "content",
+      "title": "Три начина за включване",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-3-1-s2-c1",
+          "title": "Къде пишем стиловете",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Inline - в самия таг",
+                  "text": "Атрибутът `style` действа само за един елемент. Бързо става трудно за поддръжка."
+                },
+                {
+                  "title": "Вътрешен - в елемент `style`",
+                  "text": "Обикновено в `head`. Важи само за тази страница, удобен за учебни примери."
+                },
+                {
+                  "title": "Външен файл - препоръчан",
+                  "text": "Един CSS файл за всички страници, свързан с `link`. Промяната се прави на едно място."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "TechParts BG",
+              "text": "Двете страници използват общ файл `style.css`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-3-1-ways",
+              "mode": "static",
+              "title": "Трите начина",
+              "code": "<!-- 1. Inline -->\n<p style=\"color: red; font-size: 16px\">Този ред</p>\n\n<!-- 2. Вътрешен, в head -->\n<style>\n  p {\n    color: red;\n  }\n</style>\n\n<!-- 3. Външен файл, в head -->\n<link rel=\"stylesheet\" href=\"style.css\">"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-3-1-s2-c2",
+          "title": "Inline срещу style",
+          "body": [
+            {
+              "type": "text",
+              "text": "Когато inline стил и правило в `style` задават едно свойство, печели inline стилът. Затова той трудно се променя отвън."
+            },
+            {
+              "type": "text",
+              "text": "Ползвайте го само за бърза проба, а в проекта премествайте стила в правило."
+            },
+            {
+              "type": "predict",
+              "question": "Какъв цвят ще бъде всеки от двата реда?",
+              "explanation": "Първият е червен, защото inline стилът печели. Вторият е син."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-3-1-p4",
+              "mode": "live",
+              "title": "Кой печели",
+              "code": "<p style=\"color: red\">Само този ред</p>\n<p>Другият ред</p>\n<style>\n  p { color: blue; }\n</style>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-3-1-s3",
+      "kind": "content",
+      "title": "Основни селектори",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-3-1-s3-c1",
+          "title": "Таг, клас и ID",
+          "body": [
+            {
+              "type": "table",
+              "columns": [
+                "Селектор",
+                "Записва се",
+                "Избира"
+              ],
+              "rows": [
+                [
+                  "Таг",
+                  "`p`",
+                  "Всички параграфи"
+                ],
+                [
+                  "Клас",
+                  "`.sale`",
+                  "Всички елементи с `class=\"sale\"`"
+                ],
+                [
+                  "ID",
+                  "`#offer`",
+                  "Единствения елемент с `id=\"offer\"`"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Клас давате на колкото елементи искате. Стойността на `id` се среща само веднъж на страницата."
+            },
+            {
+              "type": "text",
+              "text": "Добрият ред е общите неща да се оформят по таг, а изключенията с клас. `id` пазете за едно конкретно място, например формата за контакти. Външният файл спестява и време: браузърът може да го запази и да го ползва за следващата страница."
+            },
+            {
+              "type": "predict",
+              "question": "Кои редове ще бъдат червени?",
+              "explanation": "Двата с клас `sale`. Първият абзац остава тъмен, а заглавието получава светъл фон."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-3-1-p5",
+              "mode": "live",
+              "title": "Таг, клас и ID",
+              "code": "<h2 id=\"offer\">Оферта на деня</h2>\n<p>Обикновен текст.</p>\n<p class=\"sale\">Намалена цена!</p>\n<p class=\"sale\">Безплатна доставка!</p>\n<style>\n  p {\n    color: #1e2535;\n  }\n  .sale {\n    color: #dc2626;\n    font-weight: 700;\n  }\n  #offer {\n    background: #eff4ff;\n    padding: 8px;\n  }\n</style>"
+            },
+            {
+              "type": "try",
+              "text": "Дайте клас `sale` и на първия параграф."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-3-1-s3-c2",
+          "title": "Напишете селекторите",
+          "body": [
+            {
+              "type": "text",
+              "text": "Знакът пред името казва дали търсите клас или `id`."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-3-1-p6",
+              "mode": "live",
+              "title": "Оферта",
+              "code": "<h2 id=\"offer\">Оферта</h2>\n<p class=\"sale\">270 €</p>\n<style>\n  ___ { background-color: yellow; }\n  ___ { color: red; }\n</style>",
+              "task": "Първото правило да избира заглавието по неговия `id`, а второто цената по класа ѝ.",
+              "checks": [
+                {
+                  "label": "Заглавието е с жълт фон",
+                  "hint": "Кой знак стои пред `id` в селектор?",
+                  "selector": "#offer",
+                  "style": {
+                    "background-color": "yellow"
+                  }
+                },
+                {
+                  "label": "Цената е червена",
+                  "hint": "Кой знак стои пред клас?",
+                  "selector": ".sale",
+                  "style": {
+                    "color": "red"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-3-1-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-3-1-s4-c1",
+          "title": "Правилата не действат",
+          "body": [
+            {
+              "type": "text",
+              "text": "Абзацът трябва да е зелен, удебелен и с размер `18px`. В кода има две малки грешки."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-3-1-p7",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<h2>Контакти</h2>\n<p class=\"info\">Работим всеки ден.</p>\n<style>\n  h2 { color: #1a2744 }\n  info {\n    color: green;\n    font-size: 18px\n    font-weight: bold;\n  }\n</style>",
+              "checks": [
+                {
+                  "label": "Цветът е зелен",
+                  "hint": "Избира ли селекторът клас, или търси таг с това име?",
+                  "selector": ".info",
+                  "style": {
+                    "color": "green"
+                  }
+                },
+                {
+                  "label": "Размерът е 18px",
+                  "hint": "Проверете с какво завършва всяка декларация.",
+                  "selector": ".info",
+                  "style": {
+                    "font-size": "18px"
+                  }
+                },
+                {
+                  "label": "Текстът е удебелен",
+                  "hint": "Невалидна декларация повлича и реда след нея.",
+                  "selector": ".info",
+                  "style": {
+                    "font-weight": "bold"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-3-1-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Вашият style.css",
+          "lead": "Подгответе общите стилове на двете страници.",
+          "steps": [
+            "Проверете, че в `head` на двете страници има `link` към `style.css`.",
+            "В редактора задайте на `body` цвят `#333333` и шрифт `Arial`.",
+            "Оцветете всички заглавия `h2` в `#2563eb` с правило по таг.",
+            "Дайте на класа `subtitle` по-светъл цвят `#6b7a99`.",
+            "Пренесете правилата в `style.css`, сменете един цвят и проверете, че се променя и на двете страници."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-3-1-p8",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<h2>TechParts BG</h2>\n<p class=\"subtitle\">Компютърна техника от 2014 г.</p>\n<h2>Контакти</h2>\n<style>\n  /* body, h2 и .subtitle */\n</style>",
+            "checks": [
+              {
+                "label": "Цвят на текста",
+                "hint": "Свойствата на `body` се предават на текста в страницата.",
+                "selector": "body",
+                "style": {
+                  "color": "#333333"
+                }
+              },
+              {
+                "label": "Шрифт",
+                "hint": "Кое свойство избира шрифтовото семейство?",
+                "selector": "body",
+                "style": {
+                  "font-family": "Arial"
+                }
+              },
+              {
+                "label": "Цвят на h2",
+                "hint": "Селектор по име на таг, без точка.",
+                "selector": "h2",
+                "style": {
+                  "color": "#2563eb"
+                }
+              },
+              {
+                "label": "Подзаглавието",
+                "hint": "Класът се избира с точка.",
+                "selector": ".subtitle",
+                "style": {
+                  "color": "#6b7a99"
+                }
+              }
+            ],
+            "height": 171
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-3-1-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Кой запис е правилно CSS правило?",
+              "options": [
+                "`p { color: red; }`",
+                "`p = color: red`",
+                "`<p color red>`",
+                "`p ( color red )`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Селектор, къдрави скоби, свойство, двоеточие и стойност."
+            },
+            {
+              "question": "Какъв цвят ще бъде абзацът?",
+              "code": "<p class=\"x\">Здравей</p>\n<style>\n  .x { color: green; }\n  p { color: red; }\n</style>",
+              "options": [
+                "Зелен",
+                "Червен",
+                "Черен",
+                "Син"
+              ],
+              "correctIndex": 0,
+              "explanation": "Класът е по-точен от името на таг."
+            },
+            {
+              "question": "А тук?",
+              "code": "<p style=\"color: red\">Здравей</p>\n<style>\n  p { color: blue; }\n</style>",
+              "options": [
+                "Червен",
+                "Син",
+                "Лилав",
+                "Черен"
+              ],
+              "correctIndex": 0,
+              "explanation": "Inline стилът печели."
+            },
+            {
+              "question": "Кои елементи се оформят?",
+              "code": "#offer { color: red; }",
+              "options": [
+                "Елементът с `id=\"offer\"`",
+                "Всички елементи с клас `offer`",
+                "Всички тагове `offer`",
+                "Всички параграфи"
+              ],
+              "correctIndex": 0,
+              "explanation": "Диезът означава `id`."
+            },
+            {
+              "question": "Какъв ще е цветът на абзаца?",
+              "code": "p {\n  color: red\n  font-size: 20px;\n}",
+              "options": [
+                "Цветът по подразбиране",
+                "Червен",
+                "`20px` червен",
+                "Страницата няма да се покаже"
+              ],
+              "correctIndex": 0,
+              "explanation": "Липсва `;`, затова декларацията е невалидна."
+            },
+            {
+              "question": "Кой начин е най-удобен за сайт с много страници?",
+              "options": [
+                "Външен CSS файл",
+                "Inline стилове",
+                "Вътрешен блок `style` във всяка страница",
+                "Атрибут `color`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Един файл управлява всички страници."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-3-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-3-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-3-1-glossary",
+              "items": [
+                {
+                  "term": "Селектор",
+                  "definition": "Частта от правилото, която посочва кои елементи се оформят."
+                },
+                {
+                  "term": "Декларация",
+                  "definition": "Двойка свойство и стойност в правило."
+                },
+                {
+                  "term": "Свойство",
+                  "definition": "Характеристиката, която променяме, например color."
+                },
+                {
+                  "term": "Стойност",
+                  "definition": "Настройката на свойството, например red."
+                },
+                {
+                  "term": "Inline стил",
+                  "definition": "Стил в атрибута style на един елемент."
+                },
+                {
+                  "term": "Вътрешен стил",
+                  "definition": "Правила в елемент style на самата страница."
+                },
+                {
+                  "term": "Външен стилов файл",
+                  "definition": "Отделен css файл, свързан с елемент link."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

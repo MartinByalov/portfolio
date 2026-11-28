@@ -1,0 +1,502 @@
+{
+  "id": "python-5-2",
+  "courseId": "python",
+  "style": "article",
+  "title": "5.2 Грешки и изключения",
+  "meta": "PYTHON // ФУНКЦИИ И МОДУЛИ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-bug",
+  "sections": [
+    {
+      "id": "python-5-2-s1",
+      "kind": "content",
+      "title": "Изключения",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-2-s1-c1",
+          "title": "Съобщението е следа",
+          "body": [
+            {
+              "type": "text",
+              "text": "Грешка по време на изпълнение се нарича **изключение**. Ако никой не я обработи, програмата спира и показва **traceback**: мястото, където е възникнала, и видът ѝ. Последният ред казва какво се е случило."
+            },
+            {
+              "type": "text",
+              "text": "Не се плашете от съобщението. Прочетете вида, после номера на реда, и проверете какви стойности има там."
+            },
+            {
+              "type": "predict",
+              "question": "Списъкът има два елемента. Какво ще стане с третия ред?",
+              "output": "1\nIndexError: ...",
+              "explanation": "Индекс 2 сочи трети елемент, какъвто няма, затова програмата спира."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-2-p1",
+              "mode": "live",
+              "language": "python",
+              "title": "Прочетете грешката",
+              "code": "numbers = [1, 2]\nprint(numbers[0])\nprint(numbers[2])"
+            },
+            {
+              "type": "try",
+              "text": "Поправете индекса, така че да се отпечата вторият елемент."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-2-s2",
+      "kind": "content",
+      "title": "try и except",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-2-s2-c1",
+          "title": "Очакваната грешка",
+          "body": [
+            {
+              "type": "text",
+              "text": "В блока `try` стои кодът, който може да не успее. Ако възникне посоченото изключение, изпълнението преминава в `except`, и програмата продължава. Посочвайте конкретния вид грешка."
+            },
+            {
+              "type": "text",
+              "text": "Често срещани видове са `ValueError` при неподходяща стойност, `ZeroDivisionError` при деление на нула, както и `KeyError` или `IndexError` при липсващ елемент. Голо `except:` без вид лови всичко, дори правописна грешка в име, и така скрива проблема."
+            },
+            {
+              "type": "pair",
+              "question": "И двата прозореца опитват да преобразуват дума в число. Кой ще стигне до „край“?",
+              "explanation": "Без `try` програмата спира на първия ред. С `try` грешката се обработва и следващите редове се изпълняват.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-5-2-p2",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Без try",
+                  "code": "number = int(\"пет\")\nprint(\"край\")"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-5-2-p3",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "С try",
+                  "code": "try:\n    number = int(\"пет\")\nexcept ValueError:\n    print(\"Не е число\")\nprint(\"край\")"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Сменете `\"пет\"` с `\"5\"` в десния прозорец. Кои редове се отпечатват?"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-5-2-s2-c2",
+          "title": "Кои редове се пропускат",
+          "body": [
+            {
+              "type": "text",
+              "text": "Щом възникне изключение, останалите редове в `try` не се изпълняват."
+            },
+            {
+              "type": "predict",
+              "question": "Коя буква няма да се отпечата?",
+              "output": "A\nC\nD",
+              "explanation": "Делението на нула прекъсва блока преди `B`. Изпълнява се `except`, а после кодът след него."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-2-p4",
+              "mode": "live",
+              "language": "python",
+              "title": "Пътят на програмата",
+              "code": "try:\n    print(\"A\")\n    x = 1 / 0\n    print(\"B\")\nexcept ZeroDivisionError:\n    print(\"C\")\nprint(\"D\")"
+            },
+            {
+              "type": "try",
+              "text": "Сменете делителя на 1."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-5-2-s2-c3",
+          "title": "Попълнете ключовите думи",
+          "body": [
+            {
+              "type": "text",
+              "text": "Една `try` конструкция описва опита и какво да стане при провал."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-2-p5",
+              "mode": "live",
+              "language": "python",
+              "title": "Безопасно деление",
+              "code": "___:\n    print(10 / int(input()))\n___ ZeroDivisionError:\n    print(\"Деление на нула\")",
+              "stdin": [
+                "0"
+              ],
+              "task": "Заменете двете `___` така, че при вход 0 програмата да не спира.",
+              "checks": [
+                {
+                  "label": "При 0 има съобщение",
+                  "hint": "С коя дума започва опитът и с коя се обработва грешката?",
+                  "stdin": [
+                    "0"
+                  ],
+                  "outputRegex": "^Деление на нула$",
+                  "expected": "Деление на нула"
+                },
+                {
+                  "label": "При 2 се смята",
+                  "hint": "Кодът в опита трябва да остане непроменен.",
+                  "stdin": [
+                    "2"
+                  ],
+                  "outputRegex": "^(?<![\\d.])5\\.0(?![\\d])$",
+                  "expected": "5.0"
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Въведете дума вместо число. Обработва ли се тази грешка?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-2-s3",
+      "kind": "content",
+      "title": "else, finally и raise",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-2-s3-c1",
+          "title": "Допълнителни блокове",
+          "body": [
+            {
+              "type": "text",
+              "text": "`else` се изпълнява само ако в `try` не е имало грешка. `finally` се изпълнява винаги, независимо от резултата, и е удобен за приключване на работата."
+            },
+            {
+              "type": "text",
+              "text": "Редът на блоковете е постоянен: `try`, `except`, `else`, `finally`."
+            },
+            {
+              "type": "predict",
+              "question": "Числото е валидно. Кои два реда ще се отпечатат?",
+              "output": "успех: 7\nкрай",
+              "explanation": "Няма грешка, затова `except` се пропуска, а `else` и `finally` се изпълняват."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-2-p6",
+              "mode": "live",
+              "language": "python",
+              "title": "Четири блока",
+              "code": "try:\n    number = int(\"7\")\nexcept ValueError:\n    print(\"грешка\")\nelse:\n    print(\"успех:\", number)\nfinally:\n    print(\"край\")"
+            },
+            {
+              "type": "try",
+              "text": "Сменете `\"7\"` с `\"x\"`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-5-2-s3-c2",
+          "title": "Предизвикване на грешка",
+          "body": [
+            {
+              "type": "text",
+              "text": "С `raise` вашият код сам съобщава, че данните са неприемливи. Добавяте разбираемо съобщение, а който извиква функцията, решава как да реагира. С `as` вземате обекта на грешката."
+            },
+            {
+              "type": "text",
+              "text": "Добра практика е да проверявате данните в началото на функцията и да спирате веднага, ако са неверни. Така грешната стойност не стига до по-нататъшните изчисления, където причината се открива трудно."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще отпечата `except` блокът?",
+              "output": "Възрастта не може да е отрицателна",
+              "explanation": "`raise` прекъсва функцията и предава съобщението, а `print(error)` го показва."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-2-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Проверка на възраст",
+              "code": "def check_age(age):\n    if age < 0:\n        raise ValueError(\"Възрастта не може да е отрицателна\")\n    return age\ntry:\n    check_age(-1)\nexcept ValueError as error:\n    print(error)"
+            },
+            {
+              "type": "try",
+              "text": "Извикайте `check_age(5)` и отпечатайте резултата."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-2-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-5-2-s4-c1",
+          "title": "Скритата грешка",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да пропусне само невалидната цена и да отпечата обща сума 3.70 €. Тя не спира, но пропуска всичко: голото `except:` крие истинския проблем."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-5-2-p8",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "prices = [\"2.50\", \"няма\", \"1.20\"]\ntotal = 0\nfor price in prices:\n    try:\n        total += float(prise)\n    except:\n        print(\"Пропуснат:\", price)\nprint(f\"Общо: {total:.2f} €\")",
+              "checks": [
+                {
+                  "label": "Пропуска се само невалидната цена",
+                  "hint": "Какво крие `except` без посочен вид? Посочете очакваната грешка и прочетете новото съобщение.",
+                  "outputRegex": "^Пропуснат: няма\nОбщо: (?<![\\d.])3\\.70(?![\\d]) €$",
+                  "expected": "Пропуснат: няма\nОбщо: 3.70 €"
+                },
+                {
+                  "label": "Общата сума е вярна",
+                  "hint": "Проверете имената на променливите вътре в опита.",
+                  "outputRegex": "Общо: (?<![\\d.])3\\.70(?![\\d]) €",
+                  "expected": "Общо: 3.70 €"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-5-2-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Калкулатор, който не се чупи",
+          "lead": "Програмата чете две цели числа и дели първото на второто.",
+          "steps": [
+            "При вход, който не е число, отпечатайте `Невалиден вход`.",
+            "При делител нула отпечатайте `Деление на нула`.",
+            "При успех отпечатайте `Резултат:` и частното.",
+            "Накрая винаги отпечатвайте `Край`."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-5-2-p9",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "# Първи ред: делимо, втори ред: делител\n",
+            "stdin": [
+              "10",
+              "4"
+            ],
+            "checks": [
+              {
+                "label": "Вярно деление",
+                "hint": "Кой блок се изпълнява, когато няма грешка?",
+                "stdin": [
+                  "10",
+                  "4"
+                ],
+                "outputRegex": "Резултат: (?<![\\d.])2\\.5(?![\\d])",
+                "expected": "Резултат: 2.5"
+              },
+              {
+                "label": "Делител нула",
+                "hint": "За всеки вид грешка напишете отделен `except`.",
+                "stdin": [
+                  "10",
+                  "0"
+                ],
+                "outputRegex": "Деление на нула",
+                "expected": "Деление на нула"
+              },
+              {
+                "label": "Невалиден вход",
+                "hint": "Преобразуването също трябва да е вътре в опита.",
+                "stdin": [
+                  "десет",
+                  "2"
+                ],
+                "outputRegex": "Невалиден вход",
+                "expected": "Невалиден вход"
+              },
+              {
+                "label": "Краят се отпечатва",
+                "hint": "Кой блок се изпълнява винаги?",
+                "stdin": [
+                  "10",
+                  "4"
+                ],
+                "outputRegex": "Край",
+                "expected": "Край"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-5-2-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "try:\n    print(int(\"7\"))\nexcept ValueError:\n    print(\"x\")",
+              "options": [
+                "`7`",
+                "`x`",
+                "`7` и `x`",
+                "Нищо"
+              ],
+              "correctIndex": 0,
+              "explanation": "Няма грешка, `except` се пропуска."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "try:\n    int(\"a\")\nexcept ValueError:\n    print(\"x\")\nelse:\n    print(\"y\")",
+              "options": [
+                "`x`",
+                "`y`",
+                "`x` и `y`",
+                "Грешка `ValueError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`else` не се изпълнява след грешка."
+            },
+            {
+              "question": "Какво се случва при изпълнение?",
+              "code": "try:\n    print(1 / 0)\nexcept ValueError:\n    print(\"v\")",
+              "options": [
+                "Грешка `ZeroDivisionError`",
+                "`v`",
+                "`0`",
+                "Нищо"
+              ],
+              "correctIndex": 0,
+              "explanation": "Този `except` лови друг вид грешка."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "try:\n    print(1)\nfinally:\n    print(2)",
+              "options": [
+                "`1` и `2` на два реда",
+                "Само `1`",
+                "Само `2`",
+                "Грешка `SyntaxError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`finally` се изпълнява винаги."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "try:\n    raise ValueError(\"стоп\")\nexcept ValueError as e:\n    print(e)",
+              "options": [
+                "`стоп`",
+                "`ValueError`",
+                "`e`",
+                "Нищо"
+              ],
+              "correctIndex": 0,
+              "explanation": "Отпечатва се съобщението на грешката."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "try:\n    [1][3]\nexcept IndexError:\n    print(\"i\")\nprint(\"край\")",
+              "options": [
+                "`i` и `край` на два реда",
+                "Само `i`",
+                "Само `край`",
+                "Грешка `IndexError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "След обработката програмата продължава."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-5-2-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-5-2-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-5-2-glossary",
+              "items": [
+                {
+                  "term": "Изключение",
+                  "definition": "Грешка по време на изпълнение."
+                },
+                {
+                  "term": "Traceback",
+                  "definition": "Съобщението, което показва къде и каква грешка е възникнала."
+                },
+                {
+                  "term": "try",
+                  "definition": "Блок с код, който може да предизвика грешка."
+                },
+                {
+                  "term": "except",
+                  "definition": "Блок, който обработва посочен вид грешка."
+                },
+                {
+                  "term": "else",
+                  "definition": "Блок след try, изпълняван само без грешка."
+                },
+                {
+                  "term": "finally",
+                  "definition": "Блок, който се изпълнява винаги."
+                },
+                {
+                  "term": "raise",
+                  "definition": "Предизвиква изключение със съобщение."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

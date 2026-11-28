@@ -1,0 +1,478 @@
+{
+  "id": "html-6-1",
+  "courseId": "html",
+  "style": "article",
+  "title": "6.1 Комбинирани селектори и CSS променливи",
+  "meta": "HTML/CSS // ОЩЕ CSS СЕЛЕКТОРИ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-crosshairs",
+  "sections": [
+    {
+      "id": "html-6-1-s1",
+      "kind": "content",
+      "title": "Комбинирани селектори и псевдокласове",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-6-1-s1-c1",
+          "title": "Как да се прицелим точно",
+          "body": [
+            {
+              "type": "text",
+              "text": "Колкото по-голям става един сайт, толкова по-важно е правилото да засяга само каквото трябва. **Наследник** е елемент вътре в друг: интервалът между два селектора означава „вътре в“. Запетаята изброява няколко селектора с едно и също правило. **Псевдокласът** описва състояние, например посочване с мишката."
+            },
+            {
+              "type": "text",
+              "text": "Без такива селектори бихте слагали клас на всяка връзка. С `.navbar a` стилът следва мястото: нова връзка в менюто веднага изглежда като останалите. Псевдокласът се пише с двоеточие, залепено за селектора."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Запис",
+                "Избира"
+              ],
+              "rows": [
+                [
+                  "`.navbar a`",
+                  "Само връзките вътре в `.navbar`"
+                ],
+                [
+                  "`h2, h3`",
+                  "Едновременно двата вида заглавия"
+                ],
+                [
+                  "`.btn:hover`",
+                  "Бутона, докато мишката е върху него"
+                ],
+                [
+                  "`input:focus`",
+                  "Полето, в което се пише"
+                ],
+                [
+                  "`.nav-links a.active`",
+                  "Активната връзка в менюто"
+                ]
+              ]
+            },
+            {
+              "type": "predict",
+              "question": "Кои връзки ще са бели още преди да посочите нещо?",
+              "explanation": "Само активната „Начало“. Другите две в менюто са сиво-сини, а връзката в абзаца остава с обичайния си цвят."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-6-1-p1",
+              "mode": "live",
+              "title": "Прицелни селектори",
+              "code": "<nav class=\"navbar\">\n  <a href=\"#\" class=\"active\">Начало</a>\n  <a href=\"#\">Продукти</a>\n  <a href=\"#\">Контакти</a>\n</nav>\n<p>Този <a href=\"#\">линк</a> е извън менюто.</p>\n<input type=\"text\" placeholder=\"Кликнете тук\">\n<style>\n  .navbar a {\n    color: #aabbcc;\n    text-decoration: none;\n    margin-right: 14px;\n  }\n  .navbar a:hover, .navbar a.active {\n    color: #ffffff;\n  }\n  input:focus {\n    outline: none;\n    border: 2px solid #4f8ef7;\n  }\n</style>",
+              "setup": "<style>body { font-family: Arial, sans-serif; } .navbar { background: #1a2744; padding: 12px; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Направете връзката извън менюто зелена, без да променяте менюто."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-6-1-s1-c2",
+          "title": "Специфичност",
+          "body": [
+            {
+              "type": "text",
+              "text": "Когато две правила си противоречат, печели по-конкретният селектор: `id` е по-силен от клас, а клас от име на таг. Това се нарича **специфичност**. При равна сила печели правилото, записано по-късно."
+            },
+            {
+              "type": "text",
+              "text": "Когато правило не действа, често някъде има по-силен селектор. Преди да усилвате своя, отворете F12 и вижте кое правило е зачертано."
+            },
+            {
+              "type": "pair",
+              "question": "Абзацът има и двата класа. Двата кода се различават само по реда на правилата. Кой цвят ще се види?",
+              "explanation": "Двата селектора са еднакво силни, затова печели последният: отляво червен, отдясно зелен.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "html-6-1-p2",
+                  "mode": "live",
+                  "title": "a, после b",
+                  "code": "<p class=\"a b\">Кой цвят?</p>\n<style>\n  .a { color: green; }\n  .b { color: red; }\n</style>",
+                  "layout": "stacked",
+                  "height": 80
+                },
+                {
+                  "type": "code-playground",
+                  "id": "html-6-1-p3",
+                  "mode": "live",
+                  "title": "b, после a",
+                  "code": "<p class=\"a b\">Кой цвят?</p>\n<style>\n  .b { color: red; }\n  .a { color: green; }\n</style>",
+                  "layout": "stacked",
+                  "height": 80
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-6-1-s1-c3",
+          "title": "Напишете селекторите",
+          "body": [
+            {
+              "type": "text",
+              "text": "Първото правило трябва да хване само връзката в менюто, а второто само полето, в което се пише."
+            },
+            {
+              "type": "text",
+              "text": "`:focus` помага и на хората, които се движат с клавиатурата, защото показва къде се намират. Не махайте обичайната рамка, без да сложите друг ясен знак."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-6-1-p4",
+              "mode": "live",
+              "title": "Менюто и полето",
+              "code": "<nav class=\"menu\">\n  <a href=\"#\">Начало</a>\n</nav>\n<a href=\"#\">Друга връзка</a>\n<input type=\"text\">\n<style>\n  ___ { color: green; }\n  input___ { border-color: red; }\n</style>",
+              "task": "Заменете двете `___`: зелена да е само връзката в `.menu`, а червената рамка да се появява само при писане.",
+              "checks": [
+                {
+                  "label": "Зелена връзка в менюто",
+                  "hint": "Как се записва „връзка вътре в елемент с клас menu“?",
+                  "selector": ".menu a",
+                  "style": {
+                    "color": "green"
+                  }
+                },
+                {
+                  "label": "Връзката извън менюто не е зелена",
+                  "hint": "Селекторът не бива да избира всички връзки.",
+                  "selector": "body > a",
+                  "style": {
+                    "color": "rgb(0, 0, 238)"
+                  }
+                },
+                {
+                  "label": "Състояние при писане",
+                  "hint": "Кой псевдоклас описва полето, в което е курсорът?",
+                  "selector": "input",
+                  "rule": "input:focus"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-6-1-s2",
+      "kind": "content",
+      "title": "CSS променливи",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-6-1-s2-c1",
+          "title": "Стойности на едно място",
+          "body": [
+            {
+              "type": "text",
+              "text": "**CSS променливите** пазят стойност под име. Дефинират се с две тирета в `:root`, което означава коренния елемент на страницата, а се четат с `var()`. Ползвайте ги за всичко, което се повтаря: цветове, радиус на ъглите, разстояния. Така смяната на темата на TechParts BG е промяна на един ред, вместо търсене в стотици."
+            },
+            {
+              "type": "text",
+              "text": "Променливата от `:root` се вижда навсякъде. Може да я дефинирате отново в по-малък елемент, например в долната лента: тогава новата стойност важи само вътре в него, а останалата страница не се променя."
+            },
+            {
+              "type": "text",
+              "text": "Радиусът на ъглите, разстоянията и сенките също са добри кандидати. Правилото е просто: ако една и съща стойност стои на три места и трябва да се сменя заедно, тя заслужава име. Стойност, която се среща веднъж, може спокойно да остане записана направо в правилото."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-6-1-vars",
+              "mode": "static",
+              "title": "Променливите на TechParts BG",
+              "code": ":root {\n  /* навигация и footer */\n  --navy: #1a2744;\n  /* по-тъмен вариант за hero */\n  --navy-dark: #0f1a3a;\n  /* основен акцент */\n  --blue: #4f8ef7;\n  /* при посочване */\n  --blue-dark: #2563eb;\n  /* основен текст */\n  --text: #1e2535;\n  /* по-светъл текст */\n  --muted: #6b7a99;\n  /* фон на страницата */\n  --bg: #f5f7fa;\n  --white: #ffffff;\n  /* рамки */\n  --border: #e2e7ef;\n  /* закръглени ъгли */\n  --radius: 12px;\n}"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-6-1-s2-c2",
+          "title": "Смяна на темата с един ред",
+          "body": [
+            {
+              "type": "text",
+              "text": "Името на променливата различава главни и малки букви. Честа грешка е да се забрави `var()` или двете тирета: тогава браузърът пропуска декларацията."
+            },
+            {
+              "type": "text",
+              "text": "Давайте имена според ролята: `--accent` остава вярно и след като цветът стане червен, а `--blue` вече ще подвежда."
+            },
+            {
+              "type": "predict",
+              "question": "Ако смените само `--blue`, кои два елемента ще се обновят?",
+              "explanation": "Цветът на логото и фонът на бутона: и двата четат същата променлива."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-6-1-p5",
+              "mode": "live",
+              "title": "Две употреби",
+              "code": "<div class=\"logo\">TechParts BG</div>\n<button class=\"btn-buy\">Купи</button>\n<style>\n  :root {\n    --blue: #4f8ef7;\n    --radius: 12px;\n  }\n  .logo {\n    color: var(--blue);\n  }\n  .btn-buy {\n    background: var(--blue);\n    color: #fff;\n    border-radius: var(--radius);\n  }\n</style>",
+              "setup": "<style>body { font-family: Arial, sans-serif; } .logo { font-size: 22px; font-weight: 700; } .btn-buy { margin-top: 12px; border: none; padding: 10px 20px; }</style>"
+            },
+            {
+              "type": "try",
+              "text": "Сменете само стойността на `--blue` на `#e11d48`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-6-1-s3",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-6-1-s3-c1",
+          "title": "Темата не работи",
+          "body": [
+            {
+              "type": "text",
+              "text": "Заглавието и фонът на бутона трябва да следват променливата `--blue`. И двете правила я четат грешно."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-6-1-p6",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<h2 class=\"title\">TechParts BG</h2>\n<button class=\"btn\">Купи</button>\n<style>\n  :root {\n    --blue: #2563eb;\n  }\n  .title { color: var(blue); }\n  .btn { background: --blue; color: white; }\n</style>",
+              "checks": [
+                {
+                  "label": "Заглавието е синьо",
+                  "hint": "Как се изписва пълното име на променливата?",
+                  "selector": ".title",
+                  "style": {
+                    "color": "#2563eb"
+                  }
+                },
+                {
+                  "label": "Бутонът е син",
+                  "hint": "Коя функция чете стойността на променлива?",
+                  "selector": ".btn",
+                  "style": {
+                    "background-color": "#2563eb"
+                  }
+                },
+                {
+                  "label": "Бутонът следва променливата",
+                  "hint": "Стойността трябва да идва от `--blue`, а не да е записана наново.",
+                  "selector": ".btn",
+                  "root": {
+                    "--blue": "#010203"
+                  },
+                  "style": {
+                    "background-color": "#010203"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-6-1-s4",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Темата на сайта",
+          "lead": "Заменете повтарящите се стойности с променливи.",
+          "steps": [
+            "В блока `:root` добавете и `--radius: 8px`.",
+            "Оцветете връзките само в `.navbar` с `var(--blue)` и добавете правило `.navbar a:hover`.",
+            "Дайте на всички `.filter-btn` ъгли `var(--radius)`.",
+            "Оформете активния бутон `.filter-btn.active` с фон `var(--blue)`.",
+            "Пренесете блока `:root` в началото на `style.css`, заменете повтарящите се цветове и проверете двете страници."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "html-6-1-p7",
+            "mode": "live",
+            "title": "Решете задачата тук",
+            "code": "<nav class=\"navbar\">\n  <a href=\"#\">Начало</a>\n  <a href=\"#\">Продукти</a>\n</nav>\n<button class=\"filter-btn active\">Всички</button>\n<button class=\"filter-btn\">RAM</button>\n<style>\n  :root {\n    --blue: #4f8ef7;\n  }\n  /* .navbar a, :hover и .filter-btn */\n</style>",
+            "checks": [
+              {
+                "label": "Закръглени бутони",
+                "hint": "Дефинирайте променливата и я използвайте за всички бутони.",
+                "selector": ".filter-btn:not(.active)",
+                "style": {
+                  "border-top-left-radius": "8px"
+                }
+              },
+              {
+                "label": "Ефект при посочване",
+                "hint": "Нужно е правило с псевдоклас за връзките в менюто.",
+                "selector": ".navbar a",
+                "rule": ".navbar a:hover"
+              },
+              {
+                "label": "Връзките следват темата",
+                "hint": "Цветът им трябва да идва от променливата.",
+                "selector": ".navbar a",
+                "root": {
+                  "--blue": "#010203"
+                },
+                "style": {
+                  "color": "#010203"
+                }
+              },
+              {
+                "label": "Активният бутон следва темата",
+                "hint": "Селекторът съчетава два класа без интервал.",
+                "selector": ".filter-btn.active",
+                "root": {
+                  "--blue": "#030201"
+                },
+                "style": {
+                  "background-color": "#030201"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-6-1-s5",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Изберете верния отговор",
+          "questions": [
+            {
+              "question": "Какво избира селекторът `.navbar a`?",
+              "options": [
+                "Връзките вътре в елемент с клас `navbar`",
+                "Всички връзки",
+                "Елемента с `id=\"navbar\"`",
+                "Връзки с клас `navbar`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Интервалът означава „вътре в“."
+            },
+            {
+              "question": "Кои елементи стават червени?",
+              "code": "h2, h3 { color: red; }",
+              "options": [
+                "Всички `h2` и всички `h3`",
+                "Само `h3` вътре в `h2`",
+                "Само първият `h2`",
+                "Само `h2`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Запетаята изброява селектори."
+            },
+            {
+              "question": "Какъв цвят ще има абзацът?",
+              "code": ".x { color: red; }\n.x { color: blue; }",
+              "options": [
+                "Син",
+                "Червен",
+                "Лилав",
+                "Черен"
+              ],
+              "correctIndex": 0,
+              "explanation": "При равна сила печели последното правило."
+            },
+            {
+              "question": "Кой запис чете CSS променлива?",
+              "options": [
+                "`var(--blue)`",
+                "`var(blue)`",
+                "`--blue()`",
+                "`$blue`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Името с двете тирета стои в `var()`."
+            },
+            {
+              "question": "Кога действа `.btn:hover`?",
+              "options": [
+                "Докато мишката е върху бутона",
+                "След натискане завинаги",
+                "При зареждане",
+                "Само на телефон"
+              ],
+              "correctIndex": 0,
+              "explanation": "Псевдокласът описва посочване."
+            },
+            {
+              "question": "Кой селектор е най-силен?",
+              "options": [
+                "`#menu`",
+                "`.menu`",
+                "`nav`",
+                "Всички са равни"
+              ],
+              "correctIndex": 0,
+              "explanation": "`id` побеждава клас и таг."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "html-6-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "html-6-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "html-6-1-glossary",
+              "items": [
+                {
+                  "term": "Наследник",
+                  "definition": "Елемент, който се намира вътре в друг елемент."
+                },
+                {
+                  "term": "Псевдоклас",
+                  "definition": "Част от селектор, описваща състояние, например :hover."
+                },
+                {
+                  "term": "Специфичност",
+                  "definition": "Силата на селектор при противоречащи правила."
+                },
+                {
+                  "term": "CSS променлива",
+                  "definition": "Именувана стойност, четена с var()."
+                },
+                {
+                  "term": ":root",
+                  "definition": "Селектор за коренния елемент на страницата."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

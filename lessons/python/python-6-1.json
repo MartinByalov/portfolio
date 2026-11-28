@@ -1,0 +1,497 @@
+{
+  "id": "python-6-1",
+  "courseId": "python",
+  "style": "article",
+  "title": "6.1 Четене, запис и изтриване на файлове",
+  "meta": "PYTHON // ФАЙЛОВЕ",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-file-lines",
+  "sections": [
+    {
+      "id": "python-6-1-s1",
+      "kind": "content",
+      "title": "Четене",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-6-1-s1-c1",
+          "title": "Отваряне с with",
+          "body": [
+            {
+              "type": "text",
+              "text": "Данните в променливите изчезват, когато програмата свърши. **Файлът** ги запазва. С `open()` го отваряте, а конструкцията `with` го затваря автоматично накрая, дори ако възникне грешка."
+            },
+            {
+              "type": "text",
+              "text": "Винаги задавайте `encoding=\"utf-8\"`, когато текстът е на кирилица. Всяко изпълнение тук започва в празна папка с посочените начални файлове."
+            },
+            {
+              "type": "text",
+              "text": "Името `\"menu.txt\"` без път означава файл в текущата папка на програмата. В PyCharm това обикновено е папката на изпълнявания файл, а тук е временна папка, която изчезва след изпълнението."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще покаже `read()` за дадения файл?",
+              "output": "Супа\nСалата\nДесерт",
+              "explanation": "`read()` връща цялото съдържание като един низ, заедно с новите редове."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-6-1-p1",
+              "mode": "live",
+              "language": "python",
+              "title": "Целият файл",
+              "code": "with open(\"menu.txt\", encoding=\"utf-8\") as file:\n    print(file.read())",
+              "files": {
+                "menu.txt": "Супа\nСалата\nДесерт\n"
+              }
+            },
+            {
+              "type": "try",
+              "text": "Отпечатайте броя на знаците в съдържанието с `len()`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-6-1-s1-c2",
+          "title": "Ред по ред",
+          "body": [
+            {
+              "type": "text",
+              "text": "`readline()` чете един ред, а `readlines()` връща списък с всички редове. Всеки ред завършва със знака за нов ред, който `strip()` премахва."
+            },
+            {
+              "type": "pair",
+              "question": "Двата метода четат различно количество. Какво ще отпечата всеки прозорец?",
+              "explanation": "`readline()` дава само първия ред, а `strip()` маха края му. `readlines()` дава списък, в който новите редове се виждат като `\\n`.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-6-1-p2",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Един ред",
+                  "code": "with open(\"menu.txt\", encoding=\"utf-8\") as file:\n    print(file.readline().strip())",
+                  "files": {
+                    "menu.txt": "Супа\nСалата\nДесерт\n"
+                  }
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-6-1-p3",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Всички редове",
+                  "code": "with open(\"menu.txt\", encoding=\"utf-8\") as file:\n    print(file.readlines())",
+                  "files": {
+                    "menu.txt": "Супа\nСалата\nДесерт\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Извикайте `readline()` два пъти в левия прозорец."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-6-1-s1-c3",
+          "title": "Обхождане на файл",
+          "body": [
+            {
+              "type": "text",
+              "text": "Отвореният файл може да се обхожда направо с `for`: на всяко повторение получавате следващия ред."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-6-1-p4",
+              "mode": "live",
+              "language": "python",
+              "title": "Номерирано меню",
+              "code": "number = 0\nwith open(\"menu.txt\", encoding=\"utf-8\") as file:\n    for line in ___:\n        number += 1\n        print(number, line.___())",
+              "files": {
+                "menu.txt": "Супа\nСалата\nДесерт\n"
+              },
+              "task": "Попълнете двете празни места така, че редовете да са номерирани и без празни редове между тях.",
+              "checks": [
+                {
+                  "label": "Трите реда са номерирани",
+                  "hint": "Какво обхожда цикълът и кой метод маха знака за нов ред?",
+                  "outputRegex": "^(?<![\\d.])1(?![\\d]) Супа\n(?<![\\d.])2(?![\\d]) Салата\n(?<![\\d.])3(?![\\d]) Десерт$",
+                  "expected": "1 Супа\n2 Салата\n3 Десерт"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-6-1-s2",
+      "kind": "content",
+      "title": "Запис",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-6-1-s2-c1",
+          "title": "Режими w и a",
+          "body": [
+            {
+              "type": "text",
+              "text": "Вторият аргумент на `open()` е **режимът**. `\"w\"` създава файла наново и изтрива старото съдържание. `\"a\"` добавя в края. Методът `write()` не слага нов ред сам: пишете `\\n`."
+            },
+            {
+              "type": "text",
+              "text": "Без втори аргумент файлът се отваря за четене, режим `\"r\"`. `write()` приема само низ, затова числата се преобразуват с `str()` или с форматиран низ."
+            },
+            {
+              "type": "pair",
+              "question": "Файлът вече има три реда. Какво ще остане в него след всеки запис?",
+              "explanation": "Режим `w` заменя всичко с новия ред. Режим `a` пази старите редове и добавя нов накрая.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "python-6-1-p5",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Режим w",
+                  "code": "with open(\"menu.txt\", \"w\",\n          encoding=\"utf-8\") as file:\n    file.write(\"Чай\\n\")\nwith open(\"menu.txt\", encoding=\"utf-8\") as file:\n    print(file.read())",
+                  "files": {
+                    "menu.txt": "Супа\nСалата\nДесерт\n"
+                  }
+                },
+                {
+                  "type": "code-playground",
+                  "id": "python-6-1-p6",
+                  "mode": "live",
+                  "language": "python",
+                  "title": "Режим a",
+                  "code": "with open(\"menu.txt\", \"a\",\n          encoding=\"utf-8\") as file:\n    file.write(\"Чай\\n\")\nwith open(\"menu.txt\", encoding=\"utf-8\") as file:\n    print(file.read())",
+                  "files": {
+                    "menu.txt": "Супа\nСалата\nДесерт\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Изгубени данни",
+              "text": "Режим `w` изтрива файла още при отварянето. Ако искате да пазите старото, използвайте `a`."
+            },
+            {
+              "type": "try",
+              "text": "Запишете два реда един след друг с режим `a`."
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "python-6-1-s2-c2",
+          "title": "Напишете сами",
+          "body": [
+            {
+              "type": "text",
+              "text": "Първо записвате, после отваряте отново за четене."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-6-1-p7",
+              "mode": "live",
+              "language": "python",
+              "title": "Списък във файл",
+              "code": "# Запишете три реда във файл list.txt,\n# после ги прочетете и отпечатайте\n# \"Редове:\" и техния брой\n",
+              "checks": [
+                {
+                  "label": "Файлът има три реда",
+                  "hint": "Всеки запис трябва да завършва със знака за нов ред.",
+                  "outputRegex": "Редове: (?<![\\d.])3(?![\\d])",
+                  "expected": "Редове: 3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-6-1-s3",
+      "kind": "content",
+      "title": "Проверка и триене",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-6-1-s3-c1",
+          "title": "Модулът os",
+          "body": [
+            {
+              "type": "text",
+              "text": "`os.path.exists()` казва дали файл съществува, а `os.remove()` го изтрива. Триенето е окончателно, затова проверявайте името. Отварянето за четене на липсващ файл дава `FileNotFoundError`."
+            },
+            {
+              "type": "text",
+              "text": "Проверката преди четене или триене ви пази от тази грешка: пишете `if os.path.exists(\"menu.txt\"):` и действието поставяте в отместения блок."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще покажат двете проверки?",
+              "output": "True\nFalse",
+              "explanation": "Преди триенето файлът е налице, а след него вече не."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-6-1-p8",
+              "mode": "live",
+              "language": "python",
+              "title": "Има ли го",
+              "code": "import os\nprint(os.path.exists(\"menu.txt\"))\nos.remove(\"menu.txt\")\nprint(os.path.exists(\"menu.txt\"))",
+              "files": {
+                "menu.txt": "Супа\nСалата\nДесерт\n"
+              }
+            },
+            {
+              "type": "try",
+              "text": "Опитайте да отворите изтрития файл за четене."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-6-1-s4",
+      "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "python-6-1-s4-c1",
+          "title": "Добавяне към менюто",
+          "body": [
+            {
+              "type": "text",
+              "text": "Програмата трябва да добави „Сок“ към менюто и да отпечата всички четири реда. Тя губи старите редове и после спира."
+            },
+            {
+              "type": "code-playground",
+              "id": "python-6-1-p9",
+              "mode": "live",
+              "language": "python",
+              "title": "Поправете кода",
+              "code": "with open(\"menu.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Сок\\n\")\nwith open(\"menus.txt\", encoding=\"utf-8\") as file:\n    print(file.read())",
+              "files": {
+                "menu.txt": "Супа\nСалата\nДесерт\n"
+              },
+              "checks": [
+                {
+                  "label": "Четирите реда са в изхода",
+                  "hint": "Сравнете двете имена на файла знак по знак. Кой режим добавя, без да трие?",
+                  "outputRegex": "^Супа\nСалата\nДесерт\nСок$",
+                  "expected": "Супа\nСалата\nДесерт\nСок"
+                },
+                {
+                  "label": "Старото меню е запазено",
+                  "hint": "Кой режим добавя, без да трие?",
+                  "outputRegex": "Десерт",
+                  "expected": "Десерт"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-6-1-s5",
+      "kind": "task",
+      "title": "Задача за практика",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Отчет за разходите",
+          "lead": "Файлът `prices.txt` съдържа по една цена на ред в евро.",
+          "steps": [
+            "Прочетете редовете и отпечатайте `Редове:` и броя им.",
+            "Съберете цените и запишете `Общо:` със сбора и `€` във файл `total.txt`.",
+            "Прочетете новия файл и отпечатайте съдържанието му.",
+            "Отпечатайте `Записан:` и дали файлът съществува."
+          ],
+          "editor": {
+            "type": "code-playground",
+            "id": "python-6-1-p10",
+            "mode": "live",
+            "language": "python",
+            "title": "Вашата програма",
+            "code": "import os\n",
+            "files": {
+              "prices.txt": "2.50\n1.20\n0.80\n"
+            },
+            "checks": [
+              {
+                "label": "Редовете са преброени",
+                "hint": "Кой метод дава списък с всички редове?",
+                "outputRegex": "Редове: (?<![\\d.])3(?![\\d])",
+                "expected": "Редове: 3"
+              },
+              {
+                "label": "Сборът е записан и прочетен",
+                "hint": "Преобразувайте всеки ред в число, преди да събирате.",
+                "outputRegex": "Общо: (?<![\\d.])4\\.50(?![\\d]) €",
+                "expected": "Общо: 4.50 €"
+              },
+              {
+                "label": "Новият файл съществува",
+                "hint": "Коя функция проверява дали файл е налице?",
+                "outputRegex": "Записан: True",
+                "expected": "Записан: True"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-6-1-s6",
+      "kind": "quiz",
+      "title": "Проверете се",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "title": "Прочетете кода и изберете",
+          "questions": [
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"x\")\n    f.write(\"y\")\nwith open(\"a.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
+              "options": [
+                "`xy`",
+                "`y`",
+                "`x` и `y` на два реда",
+                "`x`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Двата записа са в едно отваряне и без нов ред."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "for word in [\"x\", \"y\"]:\n    with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n        f.write(word)\nwith open(\"a.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
+              "options": [
+                "`y`",
+                "`xy`",
+                "`x`",
+                "Празен ред"
+              ],
+              "correctIndex": 0,
+              "explanation": "Всяко отваряне с `w` изтрива предишното."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "for word in [\"1\", \"2\"]:\n    with open(\"a.txt\", \"a\", encoding=\"utf-8\") as f:\n        f.write(word)\nwith open(\"a.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
+              "options": [
+                "`12`",
+                "`2`",
+                "`1`",
+                "`3`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Режим `a` добавя в края."
+            },
+            {
+              "question": "Какво се случва при изпълнение?",
+              "code": "with open(\"няма.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
+              "options": [
+                "Грешка `FileNotFoundError`",
+                "Създава празен файл",
+                "Връща `None`",
+                "Нищо не се случва"
+              ],
+              "correctIndex": 0,
+              "explanation": "Файлът липсва, а режимът по подразбиране е четене."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"a\\nb\\n\")\nwith open(\"a.txt\", encoding=\"utf-8\") as f:\n    print(len(f.readlines()))",
+              "options": [
+                "`2`",
+                "`4`",
+                "`1`",
+                "`3`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Два реда, всеки с нов ред накрая."
+            },
+            {
+              "question": "Какво отпечатва този код?",
+              "code": "import os\nprint(os.path.exists(\"няма.txt\"))",
+              "options": [
+                "`False`",
+                "`True`",
+                "`None`",
+                "Грешка `FileNotFoundError`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Проверката не предизвиква грешка."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "python-6-1-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "python-6-1-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "python-6-1-glossary",
+              "items": [
+                {
+                  "term": "Файл",
+                  "definition": "Данни, записани под име, които остават след програмата."
+                },
+                {
+                  "term": "open",
+                  "definition": "Функция, която отваря файл."
+                },
+                {
+                  "term": "with",
+                  "definition": "Конструкция, която затваря файла автоматично."
+                },
+                {
+                  "term": "Режим",
+                  "definition": "Начинът на отваряне: четене, запис или добавяне."
+                },
+                {
+                  "term": "encoding",
+                  "definition": "Начинът, по който знаците се записват като байтове."
+                },
+                {
+                  "term": "readlines",
+                  "definition": "Метод, който връща списък с редовете."
+                },
+                {
+                  "term": "FileNotFoundError",
+                  "definition": "Грешка при отваряне на липсващ файл."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

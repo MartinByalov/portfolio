@@ -66,7 +66,7 @@
       "courses": [
         {
           "id": "html",
-          "title": "HTML",
+          "title": "HTML/CSS",
           "description": "Основи на HTML, CSS и изграждане на уеб страници.",
           "available": true
         },

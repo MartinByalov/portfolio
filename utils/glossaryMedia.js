@@ -248,7 +248,42 @@ export const GLOSSARY_TERM_MAP = {
   'Wi-Fi Direct (Quick Share / AirDrop)': 'wi-fi-direct-quick-share-airdrop.png',
   'Wi-Fi Direct': 'wi-fi-direct-quick-share-airdrop.png',
   'Quick Share': 'wi-fi-direct-quick-share-airdrop.png',
-  'AirDrop': 'wi-fi-direct-quick-share-airdrop.png'
+  'AirDrop': 'wi-fi-direct-quick-share-airdrop.png',
+  'Безопасно премахване (Safely Remove Hardware)': 'bezopasno-premahvane-safely-remove.png',
+  'SoC (System on Chip)': 'soc-system-on-a-chip.png',
+  'Plug-and-Play': 'plug-and-play-pnp.png',
+  'Топология Mesh (Хиперкуб)': 'topologiya-mesh.png',
+  'Топология Tree (Дърво)': 'topologiya-tree.png',
+  'Циркулярно писмо': 'tsirkulyarno-pismo-mail-merge.png',
+  'Екип': 'ekip-team.png',
+  'Търговски софтуер (Commercial)': 'proprietaren-targovski-softuer.png',
+  'Грид технологии (Grid Computing)': 'grid-tehnologii.png',
+  'Екип (Екипна работа в ИТ проект)': 'ekip-team.png',
+  'Интерфейс (Хардуерен / Софтуерен)': 'interfeys.png',
+  'Коаксиален кабел (Coaxial Cable)': 'koaksialen-kabel.png',
+  'Контролер (Хардуерен контролер / I/O)': 'kontroler.png',
+  'Модем (Modem)': 'modem.png',
+  'Мрежова карта (NIC - Network Interface Card)': 'mrezhova-karta-nic.png',
+  'Мрежова маска (Subnet Mask)': 'mrezhova-maska.png',
+  'Поколение мрежа (G - Generation)': 'pokolenie-mrezha-g.png',
+  'Порт (Входно-изходен порт / Конектор)': 'port.png',
+  'Рутер (Маршрутизатор / Router)': 'ruter-marshrutizator.png',
+  'Споделен ресурс (Shared Resource)': 'spodelen-resurs.png',
+  'Суич (Комутатор / Network Switch)': 'suich-komutator.png',
+  'Суперкомпютър (Supercomputer)': 'superkompyutar.png',
+  'Тактова честота (Clock Speed / GHz)': 'taktova-chestota.png',
+  'Топология Mesh (Пълносвързана / Хиперкуб)': 'topologiya-mesh.png',
+  'Точка за достъп (WAP - Wireless Access Point)': 'tochka-za-dostap-wap.png',
+  'Усукана двойка (UTP кабел / RJ-45)': 'usukana-dvoyka-utp.png',
+  'Формуляр (Form / Дигитален формуляр)': 'formulyar-form.png',
+  'Хъб (Концентратор / Network Hub)': 'hab-kontsentrator.png',
+  'DHCP (Dynamic Host Configuration Protocol)': 'dhcp.png',
+  'FLOPS (Floating Point Operations Per Second)': 'flops.png',
+  'FTP (File Transfer Protocol)': 'ftp.png',
+  'SMTP (Simple Mail Transfer Protocol)': 'smtp.png',
+  'Subtotal (Междинни суми в електронни таблици)': 'subtotal.png',
+  'TCP (Transmission Control Protocol)': 'tcp.png',
+  'WWW (World Wide Web)': 'www.png'
 };
 
 // Resolve a glossary term or phrase to its matching .png filename in assets/glossary/
@@ -268,12 +303,8 @@ export function getGlossaryFilename(term) {
     if (slugify(k) === slug || v.replace('.png', '') === slug) return v;
   }
 
-  // Check prefix or partial match
-  for (const [k, v] of Object.entries(GLOSSARY_TERM_MAP)) {
-    const kSlug = slugify(k);
-    if (kSlug.includes(slug) || slug.includes(kSlug)) return v;
-  }
-
+  // No partial matching: it picked unrelated images (e.g. "len" -> 5g.png).
+  // A term without a map entry uses its own file name.
   return `${slug}.png`;
 }
 

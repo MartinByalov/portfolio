@@ -20,7 +20,7 @@
           "id": "it-9",
           "title": "9 клас - ИТ",
           "description": "Компютърни системи и мрежи, приложни програми, създаване и обработка на дигитално съдържание и работа по проекти.",
-          "available": false
+          "available": true
         }
       ]
     },
@@ -44,13 +44,13 @@
           "id": "up-ii-12",
           "title": "12 клас - УП ИИ",
           "description": "Информационни системи в бизнеса и управлението.",
-          "available": false
+          "available": true
         },
         {
           "id": "programming-12",
           "title": "12 клас - Програмиране",
           "description": "Програмиране на Python и структури от данни.",
-          "available": false
+          "available": true
         },
         {
           "id": "kaos-12",

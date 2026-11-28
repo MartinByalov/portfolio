@@ -17,7 +17,7 @@ export function render(asideHtml, mainHtml) {
 export function renderClassPicker(catalog, activeCourseId) {
   const links = (catalog?.grades || []).flatMap(grade => grade.courses).map(course => {
     const activeClass = course.id === activeCourseId ? ' active' : '';
-    const isAvailable = course.available && !['it-9', 'kaos-12'].includes(course.id);
+    const isAvailable = course.available;
     if (!isAvailable) {
       return `<span class="course-link course-link-disabled" aria-disabled="true"><i class='bx bx-chevron-right'></i> ${course.title}</span>`;
     }

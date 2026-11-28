@@ -227,7 +227,7 @@
         {
           "icon": "fa-solid fa-file-zipper",
           "label": "trip_files.zip",
-          "href": "lessons/it-8/it-8-3-3/trip_files.zip"
+          "href": "https://drive.usercontent.google.com/download?id=14YH5NyEByQIPQ1bcZfgcPiyQ2ETP5Ztu&export=download&confirm=t"
         }
       ],
       "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изпълнете следните стъпки с архивиращата програма на вашия компютър и сравнете резултатите със секция 1 на урока:</p><ol><li>Изтеглете ресурсния архив <code>trip_files.zip</code> и го разархивирайте в отделна папка чрез <b>Extract to trip_files\\</b>. Разгледайте шестте файла в папката.</li><li>Маркирайте шестте файла, изберете <b>Add to archive...</b> и създайте архив с име <code>trip_store.zip</code>, формат <b>ZIP</b> и метод на компресия <b>Store</b> (без компресия).</li><li>Повторете действието, като този път изберете стандартен метод на компресия <b>Normal</b> и име на архива <code>trip_normal.zip</code>.</li><li>Отворете двата архива в архиватора и сравнете колоните <b>Size</b> (оригинален размер) и <b>Packed</b> (компресиран размер) за всеки файл. Кои файлове са се свили най-силно и кои почти не са променили обема си?</li><li>Маркирайте архива <code>trip_normal.zip</code> и натиснете бутона <b>Test</b> от лентата с инструменти, за да проверите целостта на файловете.</li><li>Разархивирайте <code>trip_normal.zip</code> в нова папка и се уверете, че всички документи и снимки се отварят нормално.</li></ol></div>"

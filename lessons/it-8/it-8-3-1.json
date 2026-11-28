@@ -439,8 +439,8 @@
               "type": "image-placeholder",
               "id": "img-installed-apps",
               "label": "Деинсталиране на приложение през Installed apps",
-              "src": "it-8-3-1/installed-apps-uninstall.png",
-              "description": "Екранна снимка на Windows 11 (Settings -> Apps -> Installed apps) с отворено меню до избрана програма и командата Uninstall.",
+              "src": "it-8-3-1/installed-apps-uninstall.mp4",
+              "description": "Видео от Windows 11: отваряне на Settings -> Apps -> Installed apps, менюто до избрана програма и командата Uninstall.",
               "icon": "fas fa-trash-can"
             },
             {
@@ -507,8 +507,8 @@
               "type": "image-placeholder",
               "id": "img-windows-update",
               "label": "Системни актуализации през Windows Update",
-              "src": "it-8-3-1/windows-update.png",
-              "description": "Екранна снимка на Windows 11 (Settings -> Windows Update) със списък на наличните актуализации за сигурност и бутон Download & install.",
+              "src": "it-8-3-1/windows-update.mp4",
+              "description": "Видео от Windows 11: отваряне на Settings -> Windows Update, налична актуализация и командата Download & install.",
               "icon": "fas fa-arrows-rotate"
             },
             {

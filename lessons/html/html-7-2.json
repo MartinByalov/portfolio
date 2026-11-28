@@ -10,24 +10,24 @@
     {
       "id": "html-7-2-s1",
       "kind": "content",
-      "title": "display: flex",
+      "title": "Свойството display: flex",
       "blocks": [
         {
           "type": "card",
           "id": "html-7-2-s1-c1",
-          "title": "Подреждане по основната ос",
+          "title": "Как да подредим елементите в ред",
           "body": [
             {
               "type": "text",
-              "text": "Блоковите елементи сами застават един под друг. Когато искате да стоят в ред, да са равномерно разпръснати или подравнени по средата, дайте на родителя им `display: flex`. Така той става **Flex контейнер**, а преките му деца са **Flex елементи**. Елементите, вложени по-дълбоко, не се подреждат от този контейнер."
+              "text": "Блоковите елементи сами застават един под друг. Ако искате да стоят в ред, да са равномерно разпределени или подравнени по средата, дайте на родителя им `display: flex`. Тогава той става **Flex контейнер**, а преките му деца стават **Flex елементи**. Елементите, които са вложени по-дълбоко, не се подреждат от този контейнер."
             },
             {
               "type": "text",
-              "text": "Няколко декларации на родителя решават задачата, а HTML кодът остава непроменен. По подразбиране `flex-wrap` е `nowrap`, затова елементите се свиват, вместо да минат на нов ред, а `align-items` е `stretch` и ги разтяга по височината на реда."
+              "text": "Всичко се постига с няколко декларации на родителя, без да пипате HTML кода. Ако не зададете друго, `flex-wrap` е `nowrap` и затова елементите се свиват, вместо да минат на нов ред. Освен това `align-items` е `stretch` и ги разтяга по височината на реда."
             },
             {
               "type": "text",
-              "text": "Започвайте от въпроса „кой е родителят“. Изберете елемента, който обхваща нещата за подреждане, дайте му `display: flex` и чак тогава добавяйте разпределяне, подравняване и разстояния, едно по едно. След всяка стъпка гледайте резултата: така веднага личи коя декларация какво е променила."
+              "text": "Започнете с въпроса кой е родителят. Изберете елемента, в който са нещата за подреждане, дайте му `display: flex` и чак тогава добавяйте едно по едно разпределяне, подравняване и разстояния. След всяка стъпка гледайте резултата, за да видите веднага коя декларация какво е променила."
             },
             {
               "type": "table",
@@ -50,7 +50,7 @@
                 ],
                 [
                   "`space-between`",
-                  "Крайните са в краищата, с разстояния между тях"
+                  "Крайните са в двата края, а между елементите има разстояние"
                 ],
                 [
                   "`space-evenly`",
@@ -61,13 +61,13 @@
             {
               "type": "predict",
               "question": "Къде ще застанат трите квадрата?",
-              "explanation": "В един ред: първият вляво, последният вдясно и вторият по средата. По височина са центрирани."
+              "explanation": "Ще застанат в един ред. Първият ще е вляво, вторият по средата, а последният вдясно, и всички ще са центрирани по височина."
             },
             {
               "type": "code-playground",
               "id": "html-7-2-p1",
               "mode": "live",
-              "title": "Лаборатория за Flexbox",
+              "title": "Изпробвайте Flexbox",
               "code": "<div class=\"row\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n</div>\n<style>\n  .row {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    gap: 8px;\n    height: 140px;\n    background: #eff4ff;\n    padding: 10px;\n  }\n</style>",
               "setup": "<style>body { font-family: Arial, sans-serif; } .row div { background: #2563eb; color: #fff; padding: 6px 16px; border-radius: 8px; }</style>"
             },
@@ -84,20 +84,20 @@
         {
           "type": "card",
           "id": "html-7-2-s1-c2",
-          "title": "Двете оси",
+          "title": "Основна и напречна ос",
           "body": [
             {
               "type": "text",
-              "text": "**Основната ос** следва посоката на подреждане, а **напречната** е перпендикулярна на нея. `justify-content` работи по основната, `align-items` по напречната. Смените ли посоката, двете оси се разменят. `gap` задава разстоянието между елементите, без да добавя поле в краищата."
+              "text": "**Основната ос** следва посоката, в която се нареждат елементите, а **напречната** е перпендикулярна на нея. С `justify-content` подреждаме по основната ос, а с `align-items` по напречната. Ако смените посоката, двете оси си разменят местата. С `gap` задаваме разстоянието между елементите, без да остава празно място в краищата."
             },
             {
               "type": "text",
-              "text": "При колона `align-items: center` центрира хоризонтално. Затова не помнете свойствата като „ляво-дясно“, а като „по основната“ и „по напречната“ ос."
+              "text": "Когато елементите са в колона, `align-items: center` ги центрира хоризонтално. Затова е по-добре да не помните свойствата като „ляво-дясно“, а като „по основната“ и „по напречната“ ос."
             },
             {
               "type": "pair",
-              "question": "Кодовете се различават по една дума. Как ще изглежда всеки?",
-              "explanation": "`row` нарежда елементите един до друг, а `column` един под друг и ги разтяга по цялата ширина.",
+              "question": "Двата кода се различават само по една дума. Как ще изглежда всеки от тях?",
+              "explanation": "С `row` елементите се нареждат един до друг, а с `column` застават един под друг и се разтягат по цялата ширина.",
               "windows": [
                 {
                   "type": "code-playground",
@@ -126,7 +126,7 @@
     {
       "id": "html-7-2-s2",
       "kind": "content",
-      "title": "Flexbox в TechParts BG",
+      "title": "Flexbox в TechParts",
       "blocks": [
         {
           "type": "card",
@@ -135,23 +135,23 @@
           "body": [
             {
               "type": "text",
-              "text": "Менюто е два Flex контейнера: `.navbar` разделя логото и връзките, а `.nav-links` нарежда самите връзки."
+              "text": "В горната лента има два Flex контейнера. С `.header-inner` в един ред се нареждат логото, менюто, търсенето и количката, а с `.main-nav` самите връзки. Декларацията `margin-left: auto` на търсенето взима цялото свободно място пред него и така избутва търсенето и количката вдясно."
             },
             {
               "type": "text",
-              "text": "Ако добавите трета група, например бутон, `space-between` ще раздели свободното място между трите. Честа грешка е свойствата за подреждане да се напишат на децата вместо на контейнера."
+              "text": "Ако махнете `margin-left: auto`, всички части ще се съберат една до друга вляво. Често свойствата за подреждане се пишат на децата, вместо на контейнера."
             },
             {
               "type": "code-playground",
               "id": "html-7-2-p4",
               "mode": "live",
-              "title": "Навигация",
-              "code": "<nav class=\"navbar\">\n  <a class=\"logo\" href=\"#\">TechParts BG</a>\n  <ul class=\"nav-links\">\n    <li><a href=\"#\">Начало</a></li>\n    <li><a href=\"#\">Продукти</a></li>\n  </ul>\n</nav>\n<style>\n  /* лого вляво, връзки вдясно */\n  .navbar {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n  }\n  .nav-links {\n    display: flex;\n    gap: 16px;\n  }\n</style>",
-              "setup": "<style>body { font-family: Arial, sans-serif; margin: 0; } a { color: inherit; text-decoration: none; } .navbar { padding: 0 24px; background: #1a2744; color: #fff; } .nav-links { list-style: none; padding: 0; }</style>"
+              "title": "Горната лента",
+              "code": "<header class=\"header-inner\">\n  <a class=\"logo\" href=\"#\">TechParts</a>\n  <nav class=\"main-nav\">\n    <a href=\"#\">Начало</a>\n    <a href=\"#\">Продукти</a>\n  </nav>\n  <input class=\"header-search\" placeholder=\"Търсене\">\n  <a class=\"cart-link\" href=\"#\">Количка</a>\n</header>\n<style>\n  /* всичко в един ред, центрирано по височина */\n  .header-inner {\n    display: flex;\n    align-items: center;\n    gap: 32px;\n  }\n  .main-nav {\n    display: flex;\n    gap: 24px;\n  }\n  /* свободното място застава пред търсенето */\n  .header-search {\n    margin-left: auto;\n  }\n</style>",
+              "setup": "<style>body { font-family: Arial, sans-serif; margin: 0; } a { color: inherit; text-decoration: none; } .header-inner { padding: 12px 24px; border-bottom: 1px solid #d4d4d8; } .logo { font-weight: 800; } .header-search { width: 120px; } .cart-link { background: #0a0a0a; color: #fff; padding: 8px 14px; }</style>"
             },
             {
               "type": "try",
-              "text": "Сменете `justify-content` на `center` и вижте какво става с логото и връзките."
+              "text": "Изтрийте реда с `margin-left: auto` и вижте къде застават търсенето и количката."
             }
           ]
         },
@@ -162,24 +162,24 @@
           "body": [
             {
               "type": "text",
-              "text": "Същият похват поставя цената вляво и бутона вдясно, колкото и широка да е картата."
+              "text": "По същия начин цената застава вляво, а бутонът вдясно, колкото и широка да е картата."
             },
             {
               "type": "text",
-              "text": "Flexbox се прилага на малки части от страницата, не само на цялата: всяка карта в продуктовата мрежа има своя долна лента."
+              "text": "Flexbox се използва и за малки части от страницата, не само за цялата. Например всяка карта в мрежата с продукти има своя долна част `.product-bottom`."
             },
             {
               "type": "predict",
               "question": "Какво ще стане с цената и бутона при `flex-end`?",
-              "explanation": "И двете отиват в десния край, един до друг."
+              "explanation": "И двете ще отидат в десния край и ще застанат една до друга."
             },
             {
               "type": "code-playground",
               "id": "html-7-2-p5",
               "mode": "live",
               "title": "Долна част на карта",
-              "code": "<div class=\"card-footer\">\n  <span class=\"price\">270 €</span>\n  <button>Купи</button>\n</div>\n<style>\n  /* цена вляво, бутон вдясно */\n  .card-footer {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n  }\n</style>",
-              "setup": "<style>body { font-family: Arial, sans-serif; } .card-footer { max-width: 240px; margin: 20px; }</style>"
+              "code": "<div class=\"product-bottom\">\n  <p class=\"price\">270,00 €</p>\n  <button>Добави</button>\n</div>\n<style>\n  /* цена вляво, бутон вдясно */\n  .product-bottom {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n  }\n</style>",
+              "setup": "<style>body { font-family: Arial, sans-serif; } .product-bottom { max-width: 240px; margin: 20px; } .price { margin: 0; font-weight: 800; }</style>"
             },
             {
               "type": "try",
@@ -194,35 +194,36 @@
           "body": [
             {
               "type": "text",
-              "text": "Контактната форма е колона. Лентата с бутони за филтър пък трябва да минава на нов ред, когато мястото не стига: за това служи `flex-wrap: wrap`. Без него бутоните се свиват и излизат извън лентата."
+              "text": "Контактната форма е подредена в колона. Бутоните под заглавието на банера пък трябва да минават на нов ред, когато мястото не стига, и точно за това служи `flex-wrap: wrap`. Без него бутоните се свиват и излизат извън реда."
             },
             {
               "type": "text",
-              "text": "`gap` работи еднакво в ред и в колона и замества отделните `margin`, които иначе трябва да махате от последния елемент."
+              "text": "Свойството `gap` работи по един и същ начин и в ред, и в колона. То заменя отделните `margin`, които иначе трябва да махате от последния елемент."
             },
             {
               "type": "text",
-              "text": "Лентата с филтри и долната част на картата са двата похвата, които ще повторите в проекта най-често."
+              "text": "Редът с бутони и долната част на картата са двата начина на подреждане, които ще повтаряте най-често в проекта."
             },
             {
               "type": "code-playground",
               "id": "html-7-2-form",
               "mode": "static",
               "title": "Контактната форма в колона",
-              "code": ".contact-form {\n  display: flex;\n  /* посока: колона */\n  flex-direction: column;\n  gap: 12px;\n}"
+              "code": ".form {\n  display: flex;\n  /* посока: колона */\n  flex-direction: column;\n  gap: 14px;\n}"
             },
             {
               "type": "code-playground",
               "id": "html-7-2-p6",
+              "hint": "Контейнерът първо трябва да включи гъвкавото подреждане, после да позволи нов ред и накрая да раздалечи бутоните. И трите се задават на родителя.",
               "mode": "live",
-              "title": "Попълнете лентата",
-              "code": "<div class=\"filter-bar\">\n  <button>Всички</button>\n  <button>Процесори</button>\n  <button>Видеокарти</button>\n  <button>RAM</button>\n  <button>Съхранение</button>\n</div>\n<style>\n  .filter-bar {\n    display: ___;\n    flex-___: wrap;\n    ___: 8px;\n    max-width: 220px;\n  }\n</style>",
-              "task": "Попълнете трите `___` така, че бутоните да се нареждат в редове с разстояние `8px`.",
+              "title": "Попълнете реда с бутони",
+              "code": "<div class=\"hero-actions\">\n  <button>Разгледай видеокартите</button>\n  <button>Виж промоциите</button>\n</div>\n<style>\n  .hero-actions {\n    display: ___;\n    flex-___: wrap;\n    ___: 12px;\n    max-width: 240px;\n  }\n</style>",
+              "task": "Попълнете трите `___` така, че бутоните да се нареждат в редове с разстояние `12px`.",
               "checks": [
                 {
                   "label": "Flex контейнер",
                   "hint": "Коя стойност на `display` включва Flexbox?",
-                  "selector": ".filter-bar",
+                  "selector": ".hero-actions",
                   "style": {
                     "display": "flex"
                   }
@@ -230,7 +231,7 @@
                 {
                   "label": "Пренасяне на нов ред",
                   "hint": "Свойството е `flex-` и още една дума.",
-                  "selector": ".filter-bar",
+                  "selector": ".hero-actions",
                   "style": {
                     "flex-wrap": "wrap"
                   }
@@ -238,10 +239,10 @@
                 {
                   "label": "Разстояние между бутоните",
                   "hint": "Кое свойство задава разстоянието между Flex елементите?",
-                  "selector": ".filter-bar",
+                  "selector": ".hero-actions",
                   "style": {
-                    "row-gap": "8px",
-                    "column-gap": "8px"
+                    "row-gap": "12px",
+                    "column-gap": "12px"
                   }
                 }
               ]
@@ -258,23 +259,24 @@
         {
           "type": "card",
           "id": "html-7-2-s3-c1",
-          "title": "Менюто е разпиляно",
+          "title": "Менюто се е разпиляло",
           "body": [
             {
               "type": "text",
-              "text": "Логото трябва да е вляво, връзките вдясно и в един ред, с `16px` разстояние между тях."
+              "text": "Логото трябва да е вляво, а връзките вдясно и в един ред, с `24px` разстояние между тях."
             },
             {
               "type": "code-playground",
               "id": "html-7-2-p7",
+              "hint": "Проверете всяка декларация в двете правила. Гледайте правописа на стойностите, посоката на подреждане и мерните единици.",
               "mode": "live",
               "title": "Поправете кода",
-              "code": "<nav class=\"navbar\">\n  <span>TechParts BG</span>\n  <ul class=\"nav-links\">\n    <li>Начало</li>\n    <li>Продукти</li>\n  </ul>\n</nav>\n<style>\n  .navbar {\n    display: flex;\n    align-items: center;\n    justify-content: space-betwen;\n  }\n  .nav-links {\n    display: flex;\n    flex-direction: column;\n    gap: 16;\n    list-style: none;\n  }\n</style>",
+              "code": "<header class=\"header-inner\">\n  <span class=\"logo\">TechParts</span>\n  <nav class=\"main-nav\">\n    <a href=\"#\">Начало</a>\n    <a href=\"#\">Продукти</a>\n  </nav>\n</header>\n<style>\n  .header-inner {\n    display: flex;\n    align-items: center;\n    justify-content: space-betwen;\n  }\n  .main-nav {\n    display: flex;\n    flex-direction: column;\n    gap: 24;\n  }\n</style>",
               "checks": [
                 {
                   "label": "Лого и връзки в двата края",
                   "hint": "Проверете правописа на стойността.",
-                  "selector": ".navbar",
+                  "selector": ".header-inner",
                   "style": {
                     "justify-content": "space-between"
                   }
@@ -282,17 +284,17 @@
                 {
                   "label": "Връзките са в ред",
                   "hint": "Коя декларация ги нарежда една под друга?",
-                  "selector": ".nav-links",
+                  "selector": ".main-nav",
                   "style": {
                     "flex-direction": "row"
                   }
                 },
                 {
-                  "label": "Разстояние 16px",
+                  "label": "Разстояние 24px",
                   "hint": "Дължина без мерна единица не се приема.",
-                  "selector": ".nav-links",
+                  "selector": ".main-nav",
                   "style": {
-                    "column-gap": "16px"
+                    "column-gap": "24px"
                   }
                 }
               ]
@@ -308,63 +310,65 @@
       "blocks": [
         {
           "type": "task",
-          "title": "Навигация, форма и филтър",
+          "title": "Горна лента, форма и бутони",
           "lead": "Подредете елементите на сайта с Flexbox.",
           "steps": [
-            "Направете `.navbar` Flex контейнер с лого вляво и връзки вдясно.",
-            "Подредете `.nav-links` хоризонтално с `gap` `16px`.",
-            "Направете `.contact-form` колона с `gap` `12px`.",
-            "В `.card-footer` сложете цената вляво и бутона вдясно.",
-            "Подредете `.filter-bar` с `flex-wrap: wrap`."
+            "Направете `.header-inner` Flex контейнер, центриран по височина, с `gap` `32px`.",
+            "Подредете `.main-nav` хоризонтално с `gap` `24px`, а на `.cart-link` дайте `margin-left: auto`.",
+            "Направете `.form` колона с `gap` `14px`.",
+            "В `.product-bottom` сложете цената вляво и бутона вдясно.",
+            "Подредете `.hero-actions` с `flex-wrap: wrap`."
           ],
           "editor": {
             "type": "code-playground",
             "id": "html-7-2-p8",
+            "hint": "Свойствата за подреждане се задават на родителя на елементите, които подреждате. За всяко изискване намерете родителя и решете какво да стане по главната и по напречната ос.",
             "mode": "live",
             "title": "Решете задачата тук",
-            "code": "<nav class=\"navbar\">\n  <a class=\"logo\" href=\"#\">TechParts BG</a>\n  <ul class=\"nav-links\">\n    <li>Начало</li>\n    <li>Продукти</li>\n  </ul>\n</nav>\n<form class=\"contact-form\">\n  <input placeholder=\"Име\">\n  <input placeholder=\"Имейл\">\n  <button>Изпрати</button>\n</form>\n<div class=\"card-footer\">\n  <span>81 €</span>\n  <button>Купи</button>\n</div>\n<div class=\"filter-bar\">\n  <button>Всички</button>\n  <button>RAM</button>\n</div>\n<style>\n  /* Flexbox */\n</style>",
+            "code": "<header class=\"header-inner\">\n  <a class=\"logo\" href=\"#\">TechParts</a>\n  <nav class=\"main-nav\">\n    <a href=\"#\">Начало</a>\n    <a href=\"#\">Продукти</a>\n  </nav>\n  <a class=\"cart-link\" href=\"#\">Количка</a>\n</header>\n<form class=\"form\">\n  <input placeholder=\"Име\">\n  <input placeholder=\"Имейл\">\n  <button>Изпрати</button>\n</form>\n<div class=\"product-bottom\">\n  <span>81,00 €</span>\n  <button>Добави</button>\n</div>\n<div class=\"hero-actions\">\n  <button>Разгледай видеокартите</button>\n  <button>Виж промоциите</button>\n</div>\n<style>\n  /* Flexbox */\n</style>",
             "checks": [
               {
-                "label": "Навигацията",
-                "hint": "Два реда в правилото: включване и разпределяне по основната ос.",
-                "selector": ".navbar",
+                "label": "Горната лента",
+                "hint": "На контейнера са нужни три свойства, с които включвате Flexbox, подравнявате по височина и задавате разстояние.",
+                "selector": ".header-inner",
                 "style": {
                   "display": "flex",
-                  "justify-content": "space-between"
+                  "align-items": "center",
+                  "column-gap": "32px"
                 }
               },
               {
                 "label": "Връзките в ред",
-                "hint": "Списъкът също трябва да стане Flex контейнер.",
-                "selector": ".nav-links",
+                "hint": "Менюто също трябва да стане Flex контейнер.",
+                "selector": ".main-nav",
                 "style": {
                   "display": "flex",
-                  "column-gap": "16px"
+                  "column-gap": "24px"
                 }
               },
               {
                 "label": "Формата в колона",
                 "hint": "Сменете посоката на основната ос.",
-                "selector": ".contact-form",
+                "selector": ".form",
                 "style": {
                   "display": "flex",
                   "flex-direction": "column",
-                  "row-gap": "12px"
+                  "row-gap": "14px"
                 }
               },
               {
                 "label": "Цена и бутон",
-                "hint": "Същият начин като при навигацията.",
-                "selector": ".card-footer",
+                "hint": "Разпределете свободното място между двата елемента.",
+                "selector": ".product-bottom",
                 "style": {
                   "display": "flex",
                   "justify-content": "space-between"
                 }
               },
               {
-                "label": "Лентата се пренася",
+                "label": "Бутоните се пренасят",
                 "hint": "Едно свойство позволява нов ред.",
-                "selector": ".filter-bar",
+                "selector": ".hero-actions",
                 "style": {
                   "display": "flex",
                   "flex-wrap": "wrap"
@@ -405,7 +409,7 @@
                 "Скрити"
               ],
               "correctIndex": 0,
-              "explanation": "`column` обръща основната ос надолу."
+              "explanation": "С `column` основната ос тръгва надолу."
             },
             {
               "question": "Кое свойство центрира по напречната ос?",
@@ -416,7 +420,7 @@
                 "`flex-wrap`"
               ],
               "correctIndex": 0,
-              "explanation": "При ред напречната ос е вертикална."
+              "explanation": "Когато елементите са в ред, напречната ос е вертикална."
             },
             {
               "question": "Къде е вторият елемент?",
@@ -428,7 +432,7 @@
                 "На нов ред"
               ],
               "correctIndex": 0,
-              "explanation": "Крайните отиват в краищата."
+              "explanation": "Крайните елементи отиват в двата края."
             },
             {
               "question": "Как ще са двата абзаца?",
@@ -440,7 +444,7 @@
                 "Скрити"
               ],
               "correctIndex": 0,
-              "explanation": "Flex подрежда само преките деца, а абзаците са по-дълбоко."
+              "explanation": "Flexbox подрежда само преките деца, а абзаците са по-дълбоко."
             },
             {
               "question": "Колко е разстоянието между двете кутии?",
@@ -452,7 +456,7 @@
                 "`0`"
               ],
               "correctIndex": 0,
-              "explanation": "`gap` е разстоянието между елементите."
+              "explanation": "С `gap` задаваме разстоянието между елементите."
             }
           ]
         }
@@ -482,7 +486,7 @@
               "items": [
                 {
                   "term": "Flex контейнер",
-                  "definition": "Елемент с display flex, който подрежда децата си."
+                  "definition": "Елемент с display flex, който подрежда своите деца."
                 },
                 {
                   "term": "Flex елемент",

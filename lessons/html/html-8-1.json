@@ -3,14 +3,14 @@
   "courseId": "html",
   "style": "article",
   "title": "8.1 JavaScript: DOM и събития",
-  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS BG",
+  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS",
   "themeClass": "theme-blue",
   "icon": "fa-brands fa-js",
   "sections": [
     {
       "id": "html-8-1-s1",
       "kind": "content",
-      "title": "Vanilla JavaScript и DOM",
+      "title": "Чист JavaScript и DOM",
       "blocks": [
         {
           "type": "card",
@@ -19,41 +19,41 @@
           "body": [
             {
               "type": "text",
-              "text": "HTML описва страницата веднъж, а потребителят действа по всяко време: натиска, пише, превърта. Тук идва JavaScript."
+              "text": "HTML описва страницата само веднъж, а посетителят прави нещо по всяко време, натиска, пише или превърта. Точно тук идва на помощ JavaScript."
             },
             {
               "type": "text",
-              "text": "Всеки таг става възел в дървото, а вложените в него са негови деца. Затова вложеността, позната от 2.1, определя и какво намира скриптът."
+              "text": "Всеки таг става възел в това дърво, а вложените в него тагове са негови деца. Затова вложеността, за която говорихме в тема 2.1, определя и какво ще намери скриптът."
             },
             {
               "type": "list",
               "items": [
                 {
                   "title": "Vanilla JavaScript",
-                  "text": "Самият език, вграден в браузъра, без React, jQuery и други библиотеки. Нищо не се инсталира."
+                  "text": "Така наричаме самия език, който е вграден в браузъра, без React, jQuery и други библиотеки. Не се налага да инсталирате нищо."
                 },
                 {
                   "title": "Библиотеки",
-                  "text": "React, Vue и jQuery помагат в сложни приложения, но искат допълнителни инструменти и нови понятия."
+                  "text": "React, Vue и jQuery помагат при сложни приложения, но изискват допълнителни инструменти и нови понятия."
                 },
                 {
                   "title": "DOM",
-                  "text": "Когато браузърът прочете HTML, го превръща в дърво от обекти. Промените в тях веднага се виждат."
+                  "text": "Когато прочете HTML кода, браузърът го превръща в дърво от обекти. Всяка промяна в тях веднага се вижда на екрана."
                 }
               ]
             },
             {
               "type": "callout",
               "tone": "blue",
-              "title": "Включване",
-              "text": "Добавете `<script src=\"script.js\"></script>` точно преди затварящия `</body>`, за да са създадени елементите, когато скриптът ги потърси."
+              "title": "Къде се слага скриптът",
+              "text": "Добавяйте скриптовете точно преди затварящия `</body>`, например `<script src=\"js/ui.js\"></script>`, за да са създадени елементите, когато скриптът ги потърси."
             },
             {
               "type": "code-playground",
               "id": "html-8-1-tree",
               "mode": "static",
-              "title": "DOM дървото на TechParts BG",
-              "code": "document\n└── html\n    ├── head\n    │   └── title  \"TechParts BG\"\n    └── body\n        ├── header\n        │   └── nav.navbar\n        │       ├── a  \"Начало\"\n        │       └── button#menuBtn  \"☰\"\n        ├── main\n        │   ├── section.hero\n        │   └── section.products-grid\n        │       ├── article  data-category=\"cpu\"\n        │       └── article  data-category=\"gpu\"\n        └── footer"
+              "title": "DOM дървото на TechParts",
+              "code": "document\n└── html\n    ├── head\n    │   └── title  \"TechParts | Компютърни компоненти\"\n    └── body\n        ├── header.site-header\n        │   ├── a.logo  \"TechParts\"\n        │   ├── nav.main-nav\n        │   │   ├── a  \"Начало\"\n        │   │   └── a  \"Продукти\"\n        │   └── a.cart-link  \"Количка\"\n        │       └── span  data-cart-count\n        ├── main\n        │   ├── section.hero\n        │   └── section.section-dark\n        │       └── div#saleGrid  (картите идват от JS)\n        ├── footer.site-footer\n        └── div#toast"
             }
           ]
         }
@@ -67,15 +67,15 @@
         {
           "type": "card",
           "id": "html-8-1-s2-c1",
-          "title": "Методи за търсене",
+          "title": "Как да намерим елемент",
           "body": [
             {
               "type": "text",
-              "text": "Преди да промените нещо, трябва да го намерите. И двата метода приемат CSS селектор, затова знаете как да ги ползвате: `#id`, `.клас` или име на таг. `querySelector()` връща първия съвпадащ елемент или `null`, а `querySelectorAll()` всички, подредени в **NodeList**, който прилича на масив и има `length`."
+              "text": "Преди да промените нещо, трябва да го намерите. И двата метода приемат CSS селектор, така че вече знаете как се ползват, с `#id`, `.клас` или име на таг. `querySelector()` връща първия елемент, който отговаря, или `null`. `querySelectorAll()` връща всички, подредени в **NodeList**, който прилича на масив и има `length`."
             },
             {
               "type": "text",
-              "text": "Ако `querySelector()` върне `null` и поискате негово свойство, скриптът спира с грешка в конзолата и редовете след нея не се изпълняват."
+              "text": "Ако `querySelector()` върне `null` и после поискате свойство на този резултат, скриптът спира с грешка в конзолата и следващите редове не се изпълняват."
             },
             {
               "type": "table",
@@ -102,18 +102,18 @@
               "type": "callout",
               "tone": "orange",
               "title": "Честа грешка",
-              "text": "Забравена точка или диез. `querySelector('menu')` търси таг с име `menu`, а не елемент с такова `id`."
+              "text": "Често се забравят точката или диезът. С `querySelector('menu')` търсите таг с име `menu`, а не елемент с такова `id`."
             },
             {
               "type": "predict",
-              "question": "Колко елемента ще преброи скриптът и кой ще стане червен?",
-              "explanation": "Преброява два. Червен става само първият, защото `querySelector()` връща един елемент."
+              "question": "Колко елемента ще преброи скриптът и кой от тях ще стане червен?",
+              "explanation": "Ще преброи два, но червен ще стане само първият, защото `querySelector()` връща само един елемент."
             },
             {
               "type": "code-playground",
               "id": "html-8-1-p1",
               "mode": "live",
-              "title": "querySelector в действие",
+              "title": "Изпробвайте querySelector",
               "code": "<h2 id=\"head\">Продукти</h2>\n<p class=\"item\">Процесор</p>\n<p class=\"item\">Видеокарта</p>\n<p id=\"info\"></p>\n<script>\n  const cards = document.querySelectorAll('.item');\n  const info = document.querySelector('#info');\n  info.textContent = 'Намерени: ' + cards.length;\n  document.querySelector('.item').style.color = 'red';\n</script>"
             },
             {
@@ -129,15 +129,16 @@
           "body": [
             {
               "type": "text",
-              "text": "Един елемент и всички елементи се търсят с различни методи."
+              "text": "За един елемент и за всички елементи има различни методи."
             },
             {
               "type": "code-playground",
               "id": "html-8-1-p2",
+              "hint": "Двете търсения се различават по това дали връщат един елемент, или всички съвпадения. Селекторите в скрипта се пишат както в CSS.",
               "mode": "live",
               "title": "Заглавие и брой",
               "code": "<h2 id=\"title\">Каталог</h2>\n<p class=\"item\">Процесор</p>\n<p class=\"item\">Видеокарта</p>\n<p id=\"count\"></p>\n<script>\n  const title = document.querySelector('___');\n  title.textContent = 'Продукти';\n  const items = document.___('.item');\n  document.querySelector('#count')\n    .textContent = items.length;\n</script>",
-              "task": "Заменете двете `___`: намерете заглавието по неговия `id` и вземете всички елементи с клас `item`.",
+              "task": "Заменете двете `___` така, че да намерите заглавието по неговия `id` и да вземете всички елементи с клас `item`.",
               "checks": [
                 {
                   "label": "Заглавието е сменено",
@@ -165,15 +166,15 @@
         {
           "type": "card",
           "id": "html-8-1-s3-c1",
-          "title": "classList и събития",
+          "title": "Работа с класове и събития",
           "body": [
             {
               "type": "text",
-              "text": "**Събитие** е нещо, което се случва на страницата: клик, натискане на клавиш, изпращане на форма. С `addEventListener()` казвате коя функция да се изпълни тогава. Вместо да пишете стилове в JavaScript, сменяйте класове: видът остава в CSS, а скриптът само включва и изключва състоянието."
+              "text": "**Събитие** наричаме нещо, което се случва на страницата, например клик, натискане на клавиш или изпращане на форма. С `addEventListener()` казвате коя функция да се изпълни тогава. Вместо да пишете стилове в JavaScript, сменяйте класове. Така видът си остава в CSS, а скриптът само включва и изключва дадено състояние."
             },
             {
               "type": "text",
-              "text": "Функцията, подадена на `addEventListener()`, не се изпълнява веднага: браузърът я пази и я извиква при всяко ново събитие."
+              "text": "Функцията, която подавате на `addEventListener()`, не се изпълнява веднага. Браузърът я запомня и я извиква всеки път, когато събитието се случи."
             },
             {
               "type": "table",
@@ -203,7 +204,7 @@
             {
               "type": "predict",
               "question": "Какво ще стане след първия и след втория клик?",
-              "explanation": "Първият добавя класа `active` и кутията посинява. Вторият го маха."
+              "explanation": "Първият клик добавя класа `active` и кутията посинява, а вторият го маха."
             },
             {
               "type": "code-playground",
@@ -214,7 +215,7 @@
             },
             {
               "type": "try",
-              "text": "Заменете `toggle` с `add`, после с `remove`. Каква е разликата?"
+              "text": "Заменете `toggle` с `add`, а после с `remove`. Каква е разликата?"
             },
             {
               "type": "code-playground",
@@ -232,19 +233,20 @@
           "body": [
             {
               "type": "text",
-              "text": "Събитието `input` се случва при всяка промяна в полето, а `value` е текстът в него."
+              "text": "Събитието `input` се случва при всяка промяна в полето, а в `value` стои написаният текст."
             },
             {
               "type": "text",
-              "text": "Записвайте въведеното с `textContent`: ако посетител напише таг, той ще се покаже като обикновени знаци, а няма да стане елемент."
+              "text": "Записвайте написаното с `textContent`. Така, ако посетител напише таг, той ще се покаже като обикновен текст, а няма да се превърне в елемент."
             },
             {
               "type": "text",
-              "text": "Разделете работата на три въпроса: кой елемент ми трябва, кога да реагирам и какво да променя. Ако отговорите са ясни, скриптът обикновено се побира в няколко реда. Пробвайте всяка стъпка в конзолата на браузъра, преди да я запишете във файла."
+              "text": "Когато пишете скрипт, задайте си три въпроса. Кой елемент ми трябва, кога да реагирам и какво да променя. Ако знаете отговорите, скриптът обикновено се събира в няколко реда. Изпробвайте всяка стъпка в конзолата на браузъра, преди да я запишете във файла."
             },
             {
               "type": "code-playground",
               "id": "html-8-1-p4",
+              "hint": "Изберете събитие, което настъпва при всяка промяна в полето. Когато то се случи, прочетете стойността и покажете колко е дълга.",
               "mode": "live",
               "title": "Брояч на знаци",
               "code": "<input id=\"q\" placeholder=\"Търсене\">\n<p id=\"out\">0</p>\n<script>\n  const field = document.querySelector('#q');\n  const out = document.querySelector('#out');\n  // при всяко въвеждане изпишете в out\n  // колко знака има в полето\n</script>",
@@ -290,6 +292,7 @@
             {
               "type": "code-playground",
               "id": "html-8-1-p5",
+              "hint": "Проследете скрипта ред по ред и вижте кой елемент търси, кое събитие слуша и кой клас добавя. Сравнете трите имена с условието и с HTML кода.",
               "mode": "live",
               "title": "Поправете кода",
               "code": "<button id=\"buy\">Купи</button>\n<p id=\"msg\"></p>\n<script>\n  const button = document.querySelector('buy');\n  button.addEventListener('onclick', () => {\n    document.querySelector('#msg')\n      .textContent = 'Добавено';\n    button.classList.add('Added');\n  });\n</script>",
@@ -320,20 +323,21 @@
         {
           "type": "task",
           "title": "Първи скрипт",
-          "lead": "Започнете файла `script.js` на проекта. Кодът стои в слушател за `DOMContentLoaded`.",
+          "lead": "Упражнете трите действия, на които се крепи `js/ui.js`, а именно намиране на елементи, слушане за клик и смяна на клас.",
           "steps": [
             "Изведете в `#log` колко продуктови карти `.product-card` има.",
-            "При клик върху `#menuBtn` добавяйте и махайте клас `open` на `#navLinks`.",
-            "При клик върху бутон за филтър му дайте клас `active`.",
-            "Махнете класа `active` от останалите бутони за филтър.",
-            "Пренесете скрипта в `script.js` и проверете конзолата за грешки."
+            "При клик върху бутон `[data-add]` увеличете числото в `[data-cart-count]` с единица.",
+            "При същия клик добавете клас `show` на `#toast`.",
+            "Закачете слушателя на всички бутони `[data-add]` с `forEach`.",
+            "Отворете `js/ui.js` от проекта и намерете същите три действия."
           ],
           "editor": {
             "type": "code-playground",
             "id": "html-8-1-p6",
+            "hint": "Решете задачата на малки части, като първо преброите, после реагирате на клика и накрая покажете съобщението. За всяка част решете кой елемент ви трябва, кога реагирате и какво променяте.",
             "mode": "live",
             "title": "Решете задачата тук",
-            "code": "<button id=\"menuBtn\">☰</button>\n<ul id=\"navLinks\"><li>Начало</li></ul>\n<button class=\"filter-btn active\">Всички</button>\n<button class=\"filter-btn\">Процесори</button>\n<div class=\"product-card\">Ryzen 7</div>\n<div class=\"product-card\">RTX 4070</div>\n<p id=\"log\"></p>\n<style>\n  .active {\n    background: #1a2744;\n    color: #fff;\n  }\n</style>\n<script>\n  document.addEventListener('DOMContentLoaded', () => {\n    // изведете броя на картите в #log\n  });\n</script>",
+            "code": "<a href=\"#\" class=\"cart-link\">\n  Количка <span data-cart-count>0</span>\n</a>\n<div class=\"product-card\">\n  Ryzen 7 <button data-add=\"ryzen\">Добави</button>\n</div>\n<div class=\"product-card\">\n  RTX 4070 <button data-add=\"rtx\">Добави</button>\n</div>\n<div id=\"toast\" class=\"toast\">Продуктът е добавен в количката.</div>\n<p id=\"log\"></p>\n<style>\n  .toast { display: none; }\n  .toast.show { display: block; }\n</style>\n<script>\n  // изведете броя на картите в #log\n</script>",
             "checks": [
               {
                 "label": "Броят на картите",
@@ -342,16 +346,23 @@
                 "equals": "2"
               },
               {
-                "label": "Менюто се отваря",
-                "hint": "Кой метод на `classList` добавя и маха?",
-                "selector": "#navLinks.open",
-                "click": "#menuBtn"
+                "label": "Броячът расте",
+                "hint": "Прочетете числото с `Number()`, добавете единица и го запишете обратно в `textContent`.",
+                "selector": "[data-cart-count]",
+                "equals": "1",
+                "click": "[data-add]"
               },
               {
-                "label": "Само натиснатият е активен",
-                "hint": "Първо махнете класа от всички, после го добавете на натиснатия.",
-                "selector": ".filter-btn:not(.active) ~ .filter-btn.active",
-                "click": ".filter-btn ~ .filter-btn"
+                "label": "Съобщението се показва",
+                "hint": "Кой метод на `classList` добавя клас?",
+                "selector": "#toast.show"
+              },
+              {
+                "label": "И вторият бутон работи",
+                "hint": "Слушател трябва да има всеки бутон, а не само първият.",
+                "selector": "[data-cart-count]",
+                "equals": "2",
+                "click": ".product-card ~ .product-card [data-add]"
               }
             ]
           }
@@ -377,7 +388,7 @@
                 "Първия абзац"
               ],
               "correctIndex": 0,
-              "explanation": "Връщат се всички съвпадения."
+              "explanation": "Връщат се всички елементи, които отговарят."
             },
             {
               "question": "Кой текст се връща?",
@@ -389,7 +400,7 @@
                 "`null`"
               ],
               "correctIndex": 0,
-              "explanation": "`querySelector()` връща първия."
+              "explanation": "С `querySelector()` получаваме само първия."
             },
             {
               "question": "Има ли елементът клас `open` накрая?",
@@ -401,7 +412,7 @@
                 "Възниква грешка"
               ],
               "correctIndex": 0,
-              "explanation": "Първото добавя, второто маха."
+              "explanation": "Първият ред добавя класа, а вторият го маха."
             },
             {
               "question": "Какво връща `querySelector()`, когато нищо не съвпада?",
@@ -412,7 +423,7 @@
                 "Първия елемент на страницата"
               ],
               "correctIndex": 0,
-              "explanation": "Няма намерен елемент."
+              "explanation": "Не е намерен нито един елемент."
             },
             {
               "question": "Защо извикваме `e.preventDefault()` при `submit`?",
@@ -423,7 +434,7 @@
                 "За да се смени цветът"
               ],
               "correctIndex": 0,
-              "explanation": "Браузърът по подразбиране изпраща формата."
+              "explanation": "Ако не го спрем, браузърът изпраща формата."
             },
             {
               "question": "Кое събитие означава, че HTML е прочетен?",
@@ -434,7 +445,7 @@
                 "`submit`"
               ],
               "correctIndex": 0,
-              "explanation": "Тогава елементите вече съществуват."
+              "explanation": "Тогава елементите вече са създадени."
             }
           ]
         }
@@ -464,15 +475,15 @@
               "items": [
                 {
                   "term": "Vanilla JavaScript",
-                  "definition": "Чист JavaScript без външни библиотеки."
+                  "definition": "Чистият JavaScript, без външни библиотеки."
                 },
                 {
                   "term": "DOM",
-                  "definition": "Страницата като дърво от обекти."
+                  "definition": "Страницата, представена като дърво от обекти."
                 },
                 {
                   "term": "NodeList",
-                  "definition": "Списък от намерени елементи."
+                  "definition": "Списък с намерените елементи."
                 },
                 {
                   "term": "Събитие",
@@ -480,11 +491,11 @@
                 },
                 {
                   "term": "addEventListener",
-                  "definition": "Задава функция, която реагира на събитие."
+                  "definition": "Задава функция, която да реагира на събитие."
                 },
                 {
                   "term": "classList",
-                  "definition": "Инструмент за работа с класовете на елемент."
+                  "definition": "Инструмент, с който работим с класовете на елемент."
                 }
               ]
             }

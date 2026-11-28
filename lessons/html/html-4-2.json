@@ -15,15 +15,15 @@
         {
           "type": "card",
           "id": "html-4-2-s1-c1",
-          "title": "Части на страницата",
+          "title": "От какви части е страницата",
           "body": [
             {
               "type": "text",
-              "text": "**Семантичните тагове** казват каква роля има всяка част. Страницата изглежда същата и с много `div`, но с правилните имена кодът се чете лесно, а търсачките и екранните четци намират главното."
+              "text": "Със **семантичните тагове** казваме каква роля има всяка част от страницата. Тя може да изглежда по същия начин и само с `div`, но с правилните имена кодът се чете по-лесно, а търсачките и екранните четци намират най-важното."
             },
             {
               "type": "text",
-              "text": "В TechParts BG `header` носи менюто, `main` банера, предимствата и контактите, а `footer` данните на фирмата. Честа грешка е `section` да служи за обикновена кутия за стил: за това е `div`."
+              "text": "В TechParts в `header` са логото, менюто и количката. В `main` са банерът, категориите, промоциите, предимствата и контактите, а във `footer` данните за фирмата. Често `section` се използва само като кутия за стил, но за това служи `div`."
             },
             {
               "type": "table",
@@ -55,7 +55,7 @@
                 ],
                 [
                   "`<div>`",
-                  "Контейнер без значение",
+                  "Кутия, която сама не означава нищо",
                   "`<div class=\"container\">`"
                 ],
                 [
@@ -67,15 +67,15 @@
             },
             {
               "type": "predict",
-              "question": "Колко раздела има в `main` и къде стои долната лента?",
-              "explanation": "Три раздела: `hero`, `about` и `contact`. `footer` е след затварящия `main`, защото не е част от основното съдържание."
+              "question": "Колко раздела има в `main` и къде се намира долната лента?",
+              "explanation": "Разделите са пет, а именно банер, категории, промоции, предимства и контакти. `footer` идва след затварящия `main`, защото не е част от основното съдържание."
             },
             {
               "type": "code-playground",
               "id": "html-4-2-structure",
               "mode": "static",
               "title": "main в index.html",
-              "code": "<main>\n  <section class=\"hero\">      <!-- банер с бутон -->\n  </section>\n  <section class=\"about\">     <!-- 4 карти -->\n  </section>\n  <!-- форма и информация -->\n  <section class=\"contact\" id=\"contact\">\n  </section>\n</main>\n<footer class=\"site-footer\">  <!-- долна лента -->\n</footer>"
+              "code": "<main>\n  <section class=\"hero\">        <!-- банер с два бутона -->\n  </section>\n  <section class=\"section\">     <!-- категории -->\n  </section>\n  <section class=\"section section-dark\">  <!-- промоции -->\n  </section>\n  <section class=\"section\">     <!-- предимства -->\n  </section>\n  <section class=\"section section-muted\" id=\"contact\">\n    <!-- контакти и форма -->\n  </section>\n</main>\n<footer class=\"site-footer\">  <!-- долна лента -->\n</footer>"
             }
           ]
         },
@@ -91,9 +91,10 @@
             {
               "type": "code-playground",
               "id": "html-4-2-p1",
+              "hint": "Помислете каква роля има всяка от трите части на страницата. Имената на семантичните тагове описват точно тези роли.",
               "mode": "live",
               "title": "Три части",
-              "code": "<___>\n  <nav><a href=\"index.html\">TechParts BG</a></nav>\n</___>\n<___>\n  <section class=\"hero\"><h1>Техника</h1></section>\n</___>\n<___>&copy; 2026 TechParts BG</___>",
+              "code": "<___>\n  <nav><a href=\"index.html\">TechParts</a></nav>\n</___>\n<___>\n  <section class=\"hero\"><h1>Техника</h1></section>\n</___>\n<___>&copy; 2026 TechParts</___>",
               "task": "Заменете всички `___` с трите подходящи семантични тага.",
               "checks": [
                 {
@@ -131,27 +132,27 @@
           "body": [
             {
               "type": "text",
-              "text": "Всяка продуктова карта е `article` с атрибут `data-category`. Атрибутите с представка `data-` са ваши: HTML не ги използва, но JavaScript може да ги чете. Така ще работи филтърът с бутоните `data-filter`."
+              "text": "Всяка продуктова карта е `article`, а бутонът „Добави“ в нея има атрибут `data-add` с номера на продукта. Атрибутите, които започват с `data-`, измисляте самите вие. HTML не ги използва, но JavaScript може да ги прочете. Така скриптът разбира кой продукт да сложи в количката."
             },
             {
               "type": "text",
-              "text": "Бутонът казва коя категория иска посетителят, а всяка карта носи своята. Скриптът ще сравнява двете стойности и ще скрива картите, които не съвпадат, затова буквите им трябва да са едни и същи."
+              "text": "Всеки бутон на филтъра казва коя категория иска посетителят, а всяка карта носи своята. Скриптът ще сравнява двете и ще скрива картите, които не съвпадат, затова ги пишете с едни и същи букви."
             },
             {
               "type": "predict",
-              "question": "Ще се вижда ли стойността на `data-category` на страницата?",
-              "explanation": "Не. Тя е скрита информация за програмата."
+              "question": "Ще се вижда ли стойността на `data-add` на страницата?",
+              "explanation": "Не. Тази информация е скрита и е само за програмата."
             },
             {
               "type": "code-playground",
               "id": "html-4-2-p2",
               "mode": "live",
               "title": "Филтър и карта",
-              "code": "<div class=\"filter-bar\">\n  <button class=\"filter-btn active\"\n          data-filter=\"all\">Всички</button>\n  <button class=\"filter-btn\"\n          data-filter=\"cpu\">Процесори</button>\n  <button class=\"filter-btn\"\n          data-filter=\"gpu\">Видеокарти</button>\n</div>\n<section class=\"products-grid\">\n  <article class=\"product-card\"\n           data-category=\"cpu\">\n    <h3>AMD Ryzen 7 7800X3D</h3>\n    <p>8 ядра / 16 нишки, AM5</p>\n    <span class=\"price\">270 €</span>\n    <button class=\"btn-buy\">Купи</button>\n  </article>\n</section>"
+              "code": "<article class=\"product-card\">\n  <p class=\"product-brand\">AMD</p>\n  <h3>AMD Ryzen 7 7800X3D</h3>\n  <p class=\"price\">270,00 €</p>\n  <button type=\"button\" class=\"btn\"\n          data-add=\"ryzen-7-7800x3d\">Добави</button>\n</article>\n<a href=\"cart.html\">\n  Количка <span data-cart-count>0</span>\n</a>"
             },
             {
               "type": "try",
-              "text": "Добавете втора карта с `data-category=\"gpu\"`."
+              "text": "Добавете втора карта за Samsung 990 Pro 1TB NVMe с `data-add=\"samsung-990-pro-1tb\"`."
             }
           ]
         },
@@ -162,19 +163,20 @@
           "body": [
             {
               "type": "text",
-              "text": "`document.querySelector()` намира първия елемент по CSS селектор, а `getAttribute()` връща стойността на атрибута му."
+              "text": "С `document.querySelector()` намираме първия елемент, който отговаря на даден CSS селектор, а с `getAttribute()` взимаме стойността на негов атрибут."
             },
             {
               "type": "text",
-              "text": "Резултатът е текст. Ако такъв атрибут няма, получавате `null` и на страницата може да се изпише точно тази дума."
+              "text": "Получавате текст. Ако такъв атрибут няма, резултатът е `null` и на страницата може да се изпише точно тази дума."
             },
             {
               "type": "code-playground",
               "id": "html-4-2-p3",
+              "hint": "Едното празно място е собствен атрибут на картата, а другото е метод, с който скриптът чете атрибути. Вижте какво име търси скриптът в скобите.",
               "mode": "live",
               "title": "Категорията",
               "code": "<article class=\"product-card\"\n         ___=\"ssd\">\n  <h3>SSD 1 TB</h3>\n  <p id=\"info\"></p>\n</article>\n<script>\n  const card = document.querySelector('.product-card');\n  document.getElementById('info')\n    .textContent = card.___('data-category');\n</script>",
-              "task": "Заменете двете `___`: картата да носи категорията, а скриптът да я прочете и изпише под заглавието.",
+              "task": "Заменете двете `___` така, че картата да носи категорията, а скриптът да я прочете и да я изпише под заглавието.",
               "checks": [
                 {
                   "label": "Картата носи категория",
@@ -201,15 +203,15 @@
         {
           "type": "card",
           "id": "html-4-2-s3-c1",
-          "title": "Полета и бутони",
+          "title": "Полета и бутон",
           "body": [
             {
               "type": "text",
-              "text": "**Формата** събира това, което посетителят въвежда. Браузърът сам проверява някои неща, преди да изпрати данните."
+              "text": "С **форма** събираме това, което посетителят въвежда. Браузърът сам проверява някои неща, преди данните да бъдат изпратени."
             },
             {
               "type": "text",
-              "text": "Изберете за всяко поле подходящ тип: на телефон полето за имейл обикновено показва клавиатура със знак `@`. `placeholder` изчезва при писане, затова не разчитайте само на него за важни указания. Проверката в браузъра помага на посетителя, но не замества проверка на сървъра."
+              "text": "Изберете подходящ тип за всяко поле. Например за поле за имейл телефонът обикновено показва клавиатура със знака `@`. Текстът от `placeholder` изчезва, щом започнете да пишете, затова не разчитайте само на него за важните указания. Проверката в браузъра помага на посетителя, но не замества проверката на сървъра."
             },
             {
               "type": "table",
@@ -221,6 +223,10 @@
                 [
                   "`<form id=\"...\">`",
                   "Контейнер за форма"
+                ],
+                [
+                  "`<label>`",
+                  "Надпис на полето. Щом щракнете върху него, курсорът отива в полето"
                 ],
                 [
                   "`<input type=\"text\">`",
@@ -250,16 +256,16 @@
             },
             {
               "type": "predict",
-              "question": "Какво става, ако натиснете „Изпрати“ при празни полета?",
-              "explanation": "Браузърът спира изпращането и показва съобщение при първото задължително поле."
+              "question": "Какво ще стане, ако натиснете „Изпрати“, без да сте попълнили нищо?",
+              "explanation": "Браузърът спира изпращането и показва съобщение до първото задължително поле."
             },
             {
               "type": "code-playground",
               "id": "html-4-2-p4",
               "mode": "live",
               "title": "Контактна форма",
-              "code": "<form id=\"contactForm\" class=\"contact-form\">\n  <input type=\"text\" id=\"name\"\n         placeholder=\"Вашето име\" required>\n  <input type=\"email\" id=\"email\"\n         placeholder=\"Вашият имейл\" required>\n  <textarea id=\"message\" rows=\"3\"\n            placeholder=\"Съобщение...\"\n            required></textarea>\n  <button type=\"submit\">Изпрати</button>\n  <div id=\"formMsg\" class=\"form-msg\"></div>\n</form>",
-              "setup": "<style>.contact-form > * { display: block; margin-bottom: 10px; }</style>"
+              "code": "<form id=\"contactForm\" class=\"form\">\n  <label>Име\n    <input type=\"text\" name=\"name\" required></label>\n  <label>Имейл\n    <input type=\"email\" name=\"email\" required></label>\n  <label>Съобщение\n    <textarea name=\"message\" rows=\"3\" required></textarea></label>\n  <button type=\"submit\">Изпрати</button>\n  <p id=\"formMsg\" class=\"form-msg\"></p>\n</form>",
+              "setup": "<style>.form label { display: block; margin-bottom: 10px; } .form input, .form textarea { display: block; margin-top: 4px; }</style>"
             },
             {
               "type": "try",
@@ -269,7 +275,7 @@
               "type": "callout",
               "tone": "blue",
               "title": "Къде отиват данните",
-              "text": "Този сайт е статичен и няма сървър, който да ги приеме. Изпратената форма не записва нищо."
+              "text": "Нашият сайт е статичен и няма сървър, който да приеме данните. Затова изпратената форма не записва нищо."
             }
           ]
         },
@@ -284,12 +290,12 @@
             },
             {
               "type": "text",
-              "text": "Същите правила важат и за `products.html`: там картите са повече, а филтърът стои над тях. Когато проверявате формата, опитайте празно поле, грешен имейл и вярно попълнени данни. Ако браузърът пропусне грешна стойност, вижте типа и атрибутите на полето."
+              "text": "Същите правила важат и за формата за поръчка в `cart.html`, само че там полетата са повече. Когато проверявате една форма, опитайте с празно поле, с грешен имейл и с вярно попълнени данни. Ако браузърът пропусне грешна стойност, проверете типа и атрибутите на полето."
             },
             {
               "type": "pair",
-              "question": "И в двете полета пише `abc`. Натиснете „Изпрати“ под всяко: кое ще спре изпращането?",
-              "explanation": "Дясното. Полето за имейл очаква адрес със знак `@`, а текстовото приема всичко.",
+              "question": "И в двете полета пише `abc`. Натиснете „Изпрати“ под всяко от тях. Кое според вас ще спре изпращането?",
+              "explanation": "Дясното. Полето за имейл очаква адрес със знака `@`, а текстовото поле приема всичко.",
               "windows": [
                 {
                   "type": "code-playground",
@@ -323,15 +329,16 @@
         {
           "type": "card",
           "id": "html-4-2-s4-c1",
-          "title": "Формата не пази",
+          "title": "Формата пропуска грешки",
           "body": [
             {
               "type": "text",
-              "text": "Трите полета трябва да са задължителни, имейлът да се проверява, а бутонът да изпраща формата."
+              "text": "Трите полета трябва да са задължителни, имейлът трябва да се проверява, а бутонът да изпраща формата."
             },
             {
               "type": "code-playground",
               "id": "html-4-2-p7",
+              "hint": "Сравнете всяко поле с изискванията и вижте дали е задължително и от какъв тип трябва да бъде. Проверете и вида на бутона, и правописа на имената на атрибутите.",
               "mode": "live",
               "title": "Поправете кода",
               "code": "<form class=\"contact-form\">\n  <input type=\"text\" id=\"name\" \n         placeholder=\"Име\">\n  <input type=\"text\" id=\"email\" required\n         placeholder=\"Имейл\">\n  <textarea id=\"message\" require></textarea>\n  <button type=\"button\">Изпрати</button>\n</form>",
@@ -371,21 +378,22 @@
         {
           "type": "task",
           "title": "Довършете HTML кода",
-          "lead": "Сглобете съдържанието на двете страници.",
+          "lead": "Сглобете съдържанието на началната страница.",
           "steps": [
-            "В редактора: раздели `hero` със заглавие, `about` и `contact` във `main`.",
+            "Направете в редактора във `main` раздел `hero` със заглавие `h1`, раздел за продуктите и раздел `contact`.",
             "В `contact` направете форма със задължителни поле за имейл и `textarea` и бутон за изпращане.",
-            "В `about` добавете лента `filter-bar` с три бутона с `data-filter` и две карти `product-card` с `data-category`.",
-            "Добавете `footer` с три блока `div`: фирма, навигация и контакти.",
-            "Пренесете кода в `index.html`. В `products.html` направете по един бутон за филтър за всяка категория и поне шест карти, с точно един `main` на всяка страница."
+            "В раздела за продуктите добавете две карти `article` с клас `product-card`, всяка с `h3` и бутон с атрибут `data-add`.",
+            "Добавете `footer` с три блока `div` за фирмата, магазина и контактите.",
+            "Пренесете кода в `index.html` и проверете дали всяка страница има точно един `main`."
           ],
           "editor": {
             "type": "code-playground",
             "id": "html-4-2-p8",
+            "hint": "Сглобявайте страницата раздел по раздел отгоре надолу. Примерите по-горе за семантични контейнери, продуктови карти и форма показват нужните части.",
             "mode": "live",
             "title": "Решете задачата тук",
-            "code": "<main>\n  <section class=\"hero\"></section>\n  <section class=\"about\"></section>\n  <section class=\"contact\" id=\"contact\">\n    <!-- контактна форма -->\n  </section>\n</main>\n<footer></footer>",
-            "setup": "<style>.contact-form > * { display: block; margin-bottom: 10px; }</style>",
+            "code": "<main>\n  <section class=\"hero\"></section>\n  <section class=\"section\">\n    <!-- продуктови карти -->\n  </section>\n  <section class=\"section\" id=\"contact\">\n    <!-- контактна форма -->\n  </section>\n</main>\n<footer></footer>",
+            "setup": "<style>form > * { display: block; margin-bottom: 10px; }</style>",
             "checks": [
               {
                 "label": "Заглавие в банера",
@@ -408,14 +416,14 @@
                 "selector": "#contact form button[type=\"submit\"]"
               },
               {
-                "label": "Три бутона за филтър",
-                "hint": "Всеки бутон носи собствен `data-filter`.",
-                "selector": ".filter-bar button[data-filter] ~ button[data-filter] ~ button[data-filter]"
+                "label": "Две продуктови карти",
+                "hint": "Картата е самостоятелно съдържание и има клас.",
+                "selector": "article.product-card ~ article.product-card"
               },
               {
-                "label": "Две продуктови карти",
-                "hint": "Картата е самостоятелно съдържание с категория.",
-                "selector": "article.product-card[data-category] ~ article.product-card[data-category]"
+                "label": "Бутон с номер на продукта",
+                "hint": "Собственият атрибут започва с `data-` и носи номера на продукта.",
+                "selector": "article.product-card ~ article.product-card button[data-add]:not([data-add=\"\"])"
               },
               {
                 "label": "Долна лента с три колони",
@@ -446,7 +454,7 @@
                 "Нито един"
               ],
               "correctIndex": 0,
-              "explanation": "`main` е основното съдържание."
+              "explanation": "В `main` стои основното съдържание."
             },
             {
               "question": "Кой таг е подходящ за самостоятелна продуктова карта?",
@@ -457,7 +465,7 @@
                 "`<nav>`"
               ],
               "correctIndex": 0,
-              "explanation": "`article` е самостоятелно съдържание."
+              "explanation": "В `article` слагаме съдържание, което има смисъл и самостоятелно."
             },
             {
               "question": "Полето е празно. Какво прави `required`?",
@@ -469,7 +477,7 @@
                 "Прави текста червен"
               ],
               "correctIndex": 0,
-              "explanation": "Задължителното поле не може да е празно."
+              "explanation": "Поле с `required` не може да остане празно."
             },
             {
               "question": "Ще се изпрати ли формата?",
@@ -481,7 +489,7 @@
                 "Само с главни букви"
               ],
               "correctIndex": 0,
-              "explanation": "Липсва `@`."
+              "explanation": "В стойността липсва `@`."
             },
             {
               "question": "Какво връща последният ред?",
@@ -493,7 +501,7 @@
                 "Нищо"
               ],
               "correctIndex": 0,
-              "explanation": "Връща се стойността на атрибута."
+              "explanation": "Връща стойността на атрибута."
             },
             {
               "question": "Какво показва страницата?",
@@ -535,19 +543,19 @@
               "items": [
                 {
                   "term": "Семантичен таг",
-                  "definition": "Таг, чието име описва ролята на съдържанието."
+                  "definition": "Таг, по чието име личи каква роля има съдържанието."
                 },
                 {
                   "term": "Контейнер",
-                  "definition": "Елемент, който групира други елементи."
+                  "definition": "Елемент, който събира в себе си други елементи."
                 },
                 {
                   "term": "Форма",
-                  "definition": "Група полета за въвеждане и изпращане на данни."
+                  "definition": "Група от полета, с които въвеждаме и изпращаме данни."
                 },
                 {
                   "term": "data атрибут",
-                  "definition": "Собствен атрибут с представка data за допълнителни данни."
+                  "definition": "Атрибут, който сами измисляме, с представка data, за да пазим допълнителни данни."
                 },
                 {
                   "term": "required",
@@ -555,7 +563,7 @@
                 },
                 {
                   "term": "placeholder",
-                  "definition": "Примерен текст в празно поле."
+                  "definition": "Примерен текст, който се вижда в празно поле."
                 }
               ]
             }

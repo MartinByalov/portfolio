@@ -63,15 +63,26 @@ export function render(comp) {
       <div class="cp-preview-label">Резултат${widths}</div>
       <div class="cp-stage"${fixed}><iframe class="cp-frame" sandbox="allow-scripts allow-forms" title="Преглед на резултата"></iframe></div>
     </div>`;
-  let body = `<div class="cp-scroll">
-      <pre class="cp-gutter" aria-hidden="true">${numbers(code)}</pre>
-      <pre class="code-body cp-code">${escapeText(code)}</pre>
+  // sits in the top right corner of the code pane
+  const copy = '<button type="button" class="cp-copy" title="Копирай" aria-label="Копирай"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>';
+  // "hint" is text the reader opens only when stuck
+  const help = comp.hint
+    ? `<button type="button" class="cp-help-toggle" aria-expanded="false" aria-controls="${escapeText(comp.id)}-help">💡 Покажи подсказка</button>
+      <div class="cp-help-box" id="${escapeText(comp.id)}-help" hidden>${formatInline(comp.hint)}</div>`
+    : '';
+  let body = `<div class="cp-pane">
+      <div class="cp-scroll">
+        <pre class="cp-gutter" aria-hidden="true">${numbers(code)}</pre>
+        <pre class="code-body cp-code">${escapeText(code)}</pre>
+      </div>
+      ${copy}
     </div>`;
   if (live) {
     body = `<div class="cp-split${stacked ? ' cp-stacked' : ''}">
         <div class="cp-edit">
           <pre class="cp-gutter" aria-hidden="true">${numbers(code)}</pre>
           <textarea class="cp-editor" rows="${rows}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Редактор на код">${escapeText(code)}</textarea>
+          ${copy}
         </div>
         ${isPython ? '' : result}
       </div>`;
@@ -93,6 +104,7 @@ export function render(comp) {
   return `
     <div class="code-playground" id="${escapeText(comp.id)}">
       ${comp.task ? `<p class="cp-task"><i class="fas fa-pen-to-square" aria-hidden="true"></i><span>${formatInline(comp.task)}</span></p>` : ''}
+      ${help}
       <div class="code-wrap">
         <div class="code-bar">
           <div class="code-bar-left">
@@ -100,10 +112,9 @@ export function render(comp) {
             <span class="code-fname">${escapeText(comp.title || 'Код')}</span>
           </div>
           <div class="cp-actions">
-            ${isPython ? '<button type="button" class="code-copy-btn cp-run" title="Ctrl + Enter"><i class="fas fa-play" aria-hidden="true"></i> Изпълни</button><button type="button" class="code-copy-btn cp-stop" disabled>Спри</button>' : ''}
-            ${checks ? '<button type="button" class="code-copy-btn cp-check"><i class="fas fa-check" aria-hidden="true"></i> Провери</button>' : ''}
-            ${live ? '<button type="button" class="code-copy-btn cp-reset">Начален код</button>' : ''}
-            ${preview ? '' : '<button type="button" class="code-copy-btn cp-copy">Копирай</button>'}
+            ${live ? '<button type="button" class="code-copy-btn cp-reset"><span class="cp-label">Начален код</span></button>' : ''}
+            ${isPython ? '<button type="button" class="code-copy-btn cp-stop" disabled><span class="cp-label">Спри</span></button><button type="button" class="cp-primary cp-run" title="Ctrl + Enter"><i class="fas fa-play" aria-hidden="true"></i><span class="cp-label">Изпълни</span></button>' : ''}
+            ${checks ? '<button type="button" class="cp-primary cp-check"><i class="fas fa-check" aria-hidden="true"></i><span class="cp-label">Провери</span></button>' : ''}
           </div>
         </div>
         ${body}
@@ -259,14 +270,50 @@ export function init(comp) {
   const copyBtn = root.querySelector('.cp-copy');
   const current = () => (editor ? editor.value : comp.code || '');
 
+  let copyTimer = null;
+  const showCopy = (icon, label) => {
+    copyBtn.querySelector('i').className = icon;
+    copyBtn.title = label;
+    copyBtn.setAttribute('aria-label', label);
+  };
   copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(current());
-      copyBtn.textContent = 'Копирано!';
+      showCopy('fa-solid fa-check', 'Копирано');
     } catch (err) {
-      copyBtn.textContent = 'Неуспешно';
+      showCopy('fa-solid fa-xmark', 'Неуспешно копиране');
     }
-    setTimeout(() => { copyBtn.textContent = 'Копирай'; }, 1800);
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => showCopy('fa-regular fa-copy', 'Копирай'), 1500);
+  });
+
+  // The copy icon sits beside the first line. Where that line is long enough to reach it, or the code
+  // scrolls up and down, the code starts below the icon instead, so no code is ever covered.
+  const pane = copyBtn?.parentElement;
+  const scroller = root.querySelector('.cp-editor, .cp-scroll');
+  const text = editor || root.querySelector('.cp-code');
+  const ruler = document.createElement('canvas').getContext('2d');
+  const codeFont = () => `${getComputedStyle(text).fontSize} ${getComputedStyle(text).fontFamily}`;
+  const placeCopy = () => {
+    if (!pane || !scroller.clientWidth) return;
+    ruler.font = codeFont();
+    // where the first line ends when nothing is scrolled sideways (a static window moves its text as it scrolls)
+    const start = text.getBoundingClientRect().left + (editor ? 0 : scroller.scrollLeft) + parseFloat(getComputedStyle(text).paddingLeft);
+    const reaches = start + ruler.measureText(current().split('\n')[0]).width + 4 > copyBtn.getBoundingClientRect().left;
+    pane.classList.toggle('cp-clear', reaches || scroller.scrollHeight - scroller.clientHeight > 1);
+  };
+  if (pane) {
+    new ResizeObserver(placeCopy).observe(scroller);
+    // measure again once the code font has arrived
+    document.fonts.load(codeFont(), current()).then(placeCopy);
+  }
+
+  const helpBtn = root.querySelector('.cp-help-toggle');
+  helpBtn?.addEventListener('click', () => {
+    const box = root.querySelector('.cp-help-box');
+    box.hidden = !box.hidden;
+    helpBtn.setAttribute('aria-expanded', String(!box.hidden));
+    helpBtn.textContent = box.hidden ? '💡 Покажи подсказка' : '💡 Скрий подсказка';
   });
 
   const run = () => { if (frame) frame.srcdoc = buildDocument(current(), comp.setup); };
@@ -298,6 +345,7 @@ export function init(comp) {
     gutter.textContent = numbers(editor.value);
     gutter.scrollTop = editor.scrollTop;
     if (editor.closest('.cp-stacked')) editor.rows = Math.max(editor.value.split('\n').length, MIN_ROWS);
+    placeCopy();
   };
   editor.addEventListener('scroll', () => { gutter.scrollTop = editor.scrollTop; });
 

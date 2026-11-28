@@ -19,30 +19,30 @@
           "body": [
             {
               "type": "text",
-              "text": "**CSS Grid** подрежда едновременно в редове и колони. Flexbox е удобен, когато нещата вървят в една посока, а Grid, когато искате подравнени колони, като в продуктовата мрежа на TechParts BG. Колоните се описват с `grid-template-columns`. Единицата `fr` означава дял от свободното място, а `repeat(3, 1fr)` пише три равни колони накратко."
+              "text": "**CSS Grid** подрежда елементите едновременно в редове и колони. Flexbox е удобен, когато нещата вървят в една посока, а Grid, когато ви трябват подравнени колони, както в мрежата с продукти на TechParts. Колоните описваме с `grid-template-columns`. С единицата `fr` означаваме дял от свободното място, а `repeat(3, 1fr)` е кратък запис за три равни колони."
             },
             {
               "type": "text",
-              "text": "Колоните може да смесват мерки: `200px 1fr` дава странична лента с постоянна ширина и съдържание в останалото. Редовете обикновено не описвате, мрежата ги добавя сама. `minmax(280px, 1fr)` пък значи колона поне `280px`, която расте, ако има място, и така броят на колоните се нагласява без `@media`."
+              "text": "В колоните можете да смесвате мерки. С `240px 1fr` получавате странична лента с постоянна ширина, а съдържанието заема останалото, както е в каталога на TechParts. Редовете обикновено не се описват, защото мрежата ги добавя сама. С `minmax(230px, 1fr)` пък всяка колона е широка поне `230px` и расте, ако има място, така че броят на колоните се нагласява и без `@media`."
             },
             {
               "type": "callout",
               "tone": "blue",
               "title": "auto-fill и auto-fit",
-              "text": "И двете сами определят броя на колоните. `auto-fill` запазва празните колони, а `auto-fit` разтяга съществуващите елементи."
+              "text": "И двете стойности сами определят колко да са колоните. С `auto-fill` празните колони се запазват, а с `auto-fit` наличните елементи се разтягат."
             },
             {
               "type": "predict",
-              "question": "Колко колони ще се съберат в широк и в тесен преглед?",
-              "explanation": "Колкото колони по поне `120px` се поберат: повече при `800px` и по-малко при `360px`. Изпробвайте с бутоните над резултата."
+              "question": "Колко колони според вас ще се съберат в широк и колко в тесен преглед?",
+              "explanation": "Ще се съберат толкова колони, колкото могат да са широки поне `120px`. При `800px` са повече, а при `360px` по-малко. Изпробвайте с бутоните над резултата."
             },
             {
               "type": "code-playground",
               "id": "html-7-3-p1",
               "mode": "live",
               "title": "Продуктова мрежа",
-              "code": "<section class=\"products-grid\">\n  <article>Процесор</article>\n  <article>Видеокарта</article>\n  <article>SSD</article>\n  <article>RAM</article>\n  <article>Дънна платка</article>\n  <article>Захранване</article>\n</section>\n<style>\n  .products-grid {\n    display: grid;\n    /* колко колони, колкото се съберат */\n    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n    gap: 12px;\n  }\n</style>",
-              "setup": "<style>body { font-family: Arial, sans-serif; } article { background: #1a2744; color: #fff; padding: 20px 8px; text-align: center; border-radius: 12px; }</style>",
+              "code": "<section class=\"product-grid\">\n  <article>Процесор</article>\n  <article>Видеокарта</article>\n  <article>SSD</article>\n  <article>RAM</article>\n  <article>Дънна платка</article>\n  <article>Захранване</article>\n</section>\n<style>\n  .product-grid {\n    display: grid;\n    /* колко колони, колкото се съберат */\n    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n    gap: 12px;\n  }\n</style>",
+              "setup": "<style>body { font-family: Arial, sans-serif; } article { background: #0a0a0a; color: #fff; padding: 20px 8px; text-align: center; border-radius: 4px; }</style>",
               "layout": "stacked",
               "widths": [
                 360,
@@ -62,7 +62,7 @@
         {
           "type": "card",
           "id": "html-7-3-s1-c2",
-          "title": "Дялове",
+          "title": "Дялове от мястото",
           "body": [
             {
               "type": "text",
@@ -70,8 +70,8 @@
             },
             {
               "type": "pair",
-              "question": "Кодовете се различават по едно число. Как ще изглежда първата колона?",
-              "explanation": "Отляво трите колони са равни. Отдясно първата е два пъти по-широка от всяка от другите.",
+              "question": "Двата кода се различават само по едно число. Как ще изглежда първата колона?",
+              "explanation": "Вляво трите колони са равни. Вдясно първата е два пъти по-широка от всяка от другите две.",
               "windows": [
                 {
                   "type": "code-playground",
@@ -96,7 +96,7 @@
             {
               "type": "pair",
               "question": "Има само два елемента. Кой прозорец ще остави празно място отдясно?",
-              "explanation": "`auto-fill` пази трета, празна колона. `auto-fit` я свива и двата елемента заемат целия ред.",
+              "explanation": "С `auto-fill` се пази трета, празна колона. С `auto-fit` тя се свива и двата елемента заемат целия ред.",
               "windows": [
                 {
                   "type": "code-playground",
@@ -123,7 +123,7 @@
               "id": "html-7-3-grids",
               "mode": "static",
               "title": "Мрежите на проекта",
-              "code": ".products-grid {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fill, minmax(280px, 1fr));\n  gap: 24px;\n}\n\n.about-grid {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(200px, 1fr));\n  gap: 20px;\n}\n\n.contact-grid {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n  gap: 40px;\n}\n\n.footer-grid {\n  display: grid;\n  grid-template-columns: 2fr 1fr 1fr;\n  gap: 32px;\n}"
+              "code": ".product-grid {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fill, minmax(230px, 1fr));\n  gap: 20px;\n}\n\n/* шест плочки с категории в един ред */\n.category-grid {\n  display: grid;\n  grid-template-columns: repeat(6, 1fr);\n  gap: 16px;\n}\n\n/* филтри вляво, продукти вдясно */\n.catalog {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  gap: 40px;\n}\n\n.footer-grid {\n  display: grid;\n  grid-template-columns: 2fr 1fr 1fr;\n  gap: 32px;\n}"
             }
           ]
         }
@@ -137,15 +137,15 @@
         {
           "type": "card",
           "id": "html-7-3-s2-c1",
-          "title": "Свойства за позиция",
+          "title": "Свойства за позицията",
           "body": [
             {
               "type": "text",
-              "text": "Мрежата подрежда частите една спрямо друга, а с `position` определяте как елементът се държи при превъртане. `sticky` е удобен за меню: то се движи със страницата, докато стигне горния край, и остава там."
+              "text": "С мрежата подреждаме частите една спрямо друга, а с `position` казваме как да се държи един елемент, когато страницата се превърта. Стойността `sticky` е удобна за меню, защото то се движи със страницата, докато стигне горния край, и остава там."
             },
             {
               "type": "text",
-              "text": "`relative` оставя елемента на мястото му, но позволява да се отмести и става отправна точка за деца с `absolute`. `z-index` решава кой от позиционираните елементи е отгоре, когато се застъпват."
+              "text": "С `relative` елементът си остава на мястото, но можете да го отместите, и освен това от него се мерят позициите на децата с `absolute`. Когато позиционирани елементи се застъпват, `z-index` решава кой да е отгоре."
             },
             {
               "type": "table",
@@ -158,36 +158,36 @@
                 [
                   "`position`",
                   "`sticky`, `relative`, `absolute`",
-                  "Менюто е `sticky` с `top: 0`"
+                  "Горната лента е `sticky` с `top: 0`"
                 ],
                 [
                   "`width`, `max-width`",
-                  "`100%`, `1100px`",
-                  "`.container` е с `max-width: 1100px`"
+                  "`100%`, `1200px`",
+                  "Съдържанието е най-много `1200px` широко"
                 ],
                 [
                   "`padding`",
-                  "`64px 0`, `0 24px`",
+                  "`72px 0`, `0 24px`",
                   "Вътрешно разстояние на разделите"
                 ],
                 [
                   "`z-index`",
-                  "`100`",
-                  "Менюто стои над другото съдържание"
+                  "`10`",
+                  "Горната лента стои над другото съдържание"
                 ]
               ]
             },
             {
               "type": "predict",
-              "question": "Превъртете резултата надолу. Какво ще стане с тъмната лента?",
-              "explanation": "Ще остане залепена в горния край, а абзаците минават под нея."
+              "question": "Превъртете резултата надолу. Какво ще стане с горната лента?",
+              "explanation": "Тя ще остане залепена в горния край, а абзаците ще минават под нея. Белият ѝ фон ги скрива, докато преминават."
             },
             {
               "type": "code-playground",
               "id": "html-7-3-p6",
               "mode": "live",
-              "title": "Лента, която остава",
-              "code": "<nav class=\"navbar\">TechParts BG</nav>\n<p>Процесори</p>\n<p>Видеокарти</p>\n<p>Памет</p>\n<p>Дискове</p>\n<style>\n  .navbar {\n    position: sticky;\n    top: 0;\n    background: #1a2744;\n    color: #fff;\n    padding: 10px;\n  }\n  p { height: 60px; }\n</style>",
+              "title": "Лента, която не изчезва",
+              "code": "<header class=\"site-header\">TechParts</header>\n<p>Процесори</p>\n<p>Видеокарти</p>\n<p>Памет</p>\n<p>Дискове</p>\n<style>\n  .site-header {\n    position: sticky;\n    top: 0;\n    background: #ffffff;\n    border-bottom: 1px solid #d4d4d8;\n    font-weight: 800;\n    padding: 10px;\n  }\n  p { height: 60px; }\n</style>",
               "layout": "stacked",
               "height": 180
             }
@@ -207,33 +207,33 @@
           "body": [
             {
               "type": "text",
-              "text": "**Адаптивният дизайн** прави една и съща страница удобна на телефон и на монитор. Правилата в `@media` важат само когато условието е изпълнено, например когато прозорецът е по-тесен от `768px`. Тук прозорецът е самият преглед: бутоните над него сменят ширината му. Точката, при която оформлението се сменя, изберете според съдържанието: там, където то започне да се сбива."
+              "text": "С **адаптивен дизайн** една и съща страница е удобна и на телефон, и на монитор. Правилата в `@media` важат само когато е изпълнено дадено условие, например когато прозорецът е по-тесен от `768px`. Тук за прозорец служи самият преглед, чиято ширина сменяте с бутоните над него. Мястото, от което оформлението се сменя, изберете според съдържанието, тоест там, където то започне да се сбива."
             },
             {
               "type": "text",
-              "text": "Първо напишете страницата без `@media`, после стеснявайте прозореца, докато нещо се счупи: там е мястото за правило. Поставяйте го след основните стилове, иначе те ще го заменят. На телефон е нужен и `meta viewport` от 2.1."
+              "text": "Първо напишете страницата без `@media`, а после стеснявайте прозореца, докато нещо се счупи. Точно там има нужда от правило. Пишете го след основните стилове, иначе те ще го заменят. На телефон ви трябва и `meta viewport`, за който стана дума в тема 2.1."
             },
             {
               "type": "text",
-              "text": "В TechParts BG под `768px` менюто се скрива зад бутон, а колоните за контактите и долната лента стават една. Правите само промените, които тясният екран изисква, и всичко останало се наследява."
+              "text": "В TechParts под `960px` банерът, страницата на продукта и количката минават в една колона, а филтрите застават над продуктите. Под `600px` плочките с категории се подреждат по две на ред. Променяте само това, което тесният екран изисква, а всичко останало се запазва."
             },
             {
               "type": "callout",
               "tone": "blue",
               "title": "Два подхода",
-              "text": "При mobile-first пишете основните стилове за телефон и добавяте `@media (min-width: ...)`. Проектът започва от широкия екран, което е по-лесно за начинаещи."
+              "text": "При подхода mobile-first първо пишете стиловете за телефон и после добавяте `@media (min-width: ...)`. Нашият проект тръгва от широкия екран, защото така е по-лесно за начинаещи."
             },
             {
               "type": "code-playground",
               "id": "html-7-3-media",
               "mode": "static",
-              "title": "Мобилни стилове на TechParts BG",
-              "code": "@media (max-width: 768px) {\n  /* показваме бутона ☰ */\n  .menu-btn {\n    display: block;\n  }\n\n  .nav-links {\n    /* скрито по подразбиране */\n    display: none;\n    flex-direction: column;\n    position: absolute;\n    top: 56px;\n    left: 0;\n    width: 100%;\n    background: var(--navy);\n  }\n\n  /* JavaScript добавя .open */\n  .nav-links.open {\n    display: flex;\n  }\n\n  .contact-grid, .footer-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .hero {\n    padding: 48px 0;\n  }\n}"
+              "title": "Адаптивни стилове на TechParts",
+              "code": "@media (max-width: 960px) {\n  /* банер, продукт, количка и контакти\n     в една колона */\n  .hero-inner, .details, .cart-layout,\n  .contact-grid {\n    grid-template-columns: 1fr;\n  }\n\n  /* филтрите застават над продуктите */\n  .catalog {\n    grid-template-columns: 1fr;\n  }\n\n  .category-grid {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}\n\n@media (max-width: 600px) {\n  .category-grid, .footer-grid {\n    grid-template-columns: 1fr 1fr;\n  }\n\n  .form-row {\n    grid-template-columns: 1fr;\n  }\n}"
             },
             {
               "type": "predict",
               "question": "Какъв цвят ще е кутията при ширина `360px` и при `800px`?",
-              "explanation": "При `360px` условието `max-width: 400px` е вярно и кутията е червена. При `800px` е зелена."
+              "explanation": "При `360px` условието `max-width: 400px` е изпълнено и кутията е червена. При `800px` тя е зелена."
             },
             {
               "type": "code-playground",
@@ -260,11 +260,12 @@
           "body": [
             {
               "type": "text",
-              "text": "Първо описвате колоните за широк екран, после ги сменяте в `@media`."
+              "text": "Първо опишете колоните за широк екран и после ги сменете в `@media`."
             },
             {
               "type": "code-playground",
               "id": "html-7-3-p8",
+              "hint": "Първото празно място описва колоните на широк екран, а второто границата, под която важи другото правило. Проверете и двата случая с различна ширина на прегледа.",
               "mode": "live",
               "title": "Попълнете мрежата",
               "code": "<section class=\"grid\">\n  <div>1</div><div>2</div><div>3</div>\n</section>\n<style>\n  .grid {\n    display: grid;\n    grid-template-columns: ___;\n    gap: 8px;\n  }\n  .grid div { background: #bfdbfe; padding: 16px; }\n  @media (max-width: ___) {\n    .grid { grid-template-columns: 1fr 1fr; }\n  }\n</style>",
@@ -273,7 +274,7 @@
                 360,
                 800
               ],
-              "task": "Три равни колони на широк екран и две при ширина до `500px`.",
+              "task": "Направете три равни колони на широк екран и две при ширина до `500px`.",
               "checks": [
                 {
                   "label": "Три колони при 800px",
@@ -314,11 +315,12 @@
           "body": [
             {
               "type": "text",
-              "text": "На широк екран колоните трябва да са в съотношение 1 към 2, а при ширина до `500px` да остане една колона. Сега става обратното."
+              "text": "На широк екран колоните трябва да са в съотношение 1 към 2, а при ширина до `500px` да остане една колона. Сега се получава обратното."
             },
             {
               "type": "code-playground",
               "id": "html-7-3-p9",
+              "hint": "Сравнете колоните в основното правило с тези в `@media` и помислете кога действа всяко. Прочетете внимателно условието в скобите.",
               "mode": "live",
               "title": "Поправете кода",
               "code": "<section class=\"grid\">\n  <div>Информация</div>\n  <div>Форма</div>\n</section>\n<style>\n  .grid {\n    display: grid;\n    grid-template-columns: 1fr 2fr;\n    gap: 12px;\n  }\n  .grid div { background: #bfdbfe; padding: 16px; }\n  @media (min-width: 500px) {\n    .grid { grid-template-columns: 1fr; }\n  }\n</style>",
@@ -330,7 +332,7 @@
               "checks": [
                 {
                   "label": "Две колони при 800px",
-                  "hint": "Кога важи правилото в `@media`: при широк или при тесен прозорец?",
+                  "hint": "Помислете кога важи правилото в `@media`, при широк или при тесен прозорец.",
                   "selector": ".grid",
                   "width": 800,
                   "tracks": [
@@ -361,20 +363,21 @@
         {
           "type": "task",
           "title": "Адаптивният сайт",
-          "lead": "Завършете оформлението. Проверявайте с бутоните за ширина над резултата.",
+          "lead": "Завършете оформлението и го проверявайте с бутоните за ширина над резултата.",
           "steps": [
             "Подредете продуктите в мрежа с `repeat(auto-fill, minmax(150px, 1fr))`.",
-            "Подредете контактната секция в съотношение `1fr 2fr`.",
-            "Направете `.navbar` `sticky` с `top: 0`.",
-            "Добавете `@media` за ширина до `768px`, в което и двете мрежи стават с една колона.",
-            "Пренесете стиловете в `style.css` и проверете с мобилния режим на F12."
+            "Подредете долната лента `.footer-grid` в три колони `2fr 1fr 1fr`.",
+            "Направете `.site-header` `sticky` с `top: 0`.",
+            "Добавете `@media` за ширина до `600px`, в което и двете мрежи стават с една колона.",
+            "Пренесете стиловете в `css/style.css` и проверете с мобилния режим на F12."
           ],
           "editor": {
             "type": "code-playground",
             "id": "html-7-3-p10",
+            "hint": "Започнете с изгледа за широк екран и чак тогава добавете правилото за тесен. Сменяйте ширината на прегледа, за да видите кое правило действа.",
             "mode": "live",
             "title": "Решете задачата тук",
-            "code": "<nav class=\"navbar\">TechParts BG</nav>\n<section class=\"products-grid\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n</section>\n<section class=\"contact-grid\">\n  <div>Информация</div>\n  <div>Форма</div>\n</section>\n<style>\n  article {\n    padding: 30px;\n    background: #e2e8f0;\n  }\n  /* Grid, sticky и @media */\n</style>",
+            "code": "<header class=\"site-header\">TechParts</header>\n<section class=\"product-grid\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n</section>\n<footer class=\"footer-grid\">\n  <div>Фирма</div>\n  <div>Магазин</div>\n  <div>Контакти</div>\n</footer>\n<style>\n  article {\n    padding: 30px;\n    background: #f4f4f5;\n  }\n  /* Grid, sticky и @media */\n</style>",
             "layout": "stacked",
             "widths": [
               360,
@@ -384,24 +387,25 @@
               {
                 "label": "Мрежа от продукти",
                 "hint": "Широкият екран побира поне две колони.",
-                "selector": ".products-grid",
+                "selector": ".product-grid",
                 "width": 800,
                 "minTracks": 2
               },
               {
-                "label": "Контакти 1 към 2",
+                "label": "Долна лента 2 към 1 към 1",
                 "hint": "Дяловете се пишат един след друг.",
-                "selector": ".contact-grid",
+                "selector": ".footer-grid",
                 "width": 800,
                 "tracks": [
+                  2,
                   1,
-                  2
+                  1
                 ]
               },
               {
-                "label": "Лепкава навигация",
-                "hint": "Две свойства: вид на позицията и разстояние от горния край.",
-                "selector": ".navbar",
+                "label": "Лепкава горна лента",
+                "hint": "Трябват две свойства, едно за вида на позицията и едно за разстоянието от горния край.",
+                "selector": ".site-header",
                 "width": 800,
                 "style": {
                   "position": "sticky",
@@ -411,16 +415,16 @@
               {
                 "label": "Една колона с продукти",
                 "hint": "Правилото за тесен екран заменя колоните.",
-                "selector": ".products-grid",
+                "selector": ".product-grid",
                 "width": 360,
                 "tracks": [
                   1
                 ]
               },
               {
-                "label": "Една колона с контакти",
+                "label": "Една колона в долната лента",
                 "hint": "Двете мрежи може да са в един селектор.",
-                "selector": ".contact-grid",
+                "selector": ".footer-grid",
                 "width": 360,
                 "tracks": [
                   1
@@ -451,7 +455,7 @@
                 "`300px`"
               ],
               "correctIndex": 0,
-              "explanation": "Два от три дяла."
+              "explanation": "Тя получава два от общо три дяла."
             },
             {
               "question": "Колко колони има мрежата?",
@@ -463,7 +467,7 @@
                 "Колкото са елементите"
               ],
               "correctIndex": 0,
-              "explanation": "`repeat(3, 1fr)` пише три равни колони."
+              "explanation": "С `repeat(3, 1fr)` накратко пишем три равни колони."
             },
             {
               "question": "Прозорецът е широк `360px`. Какъв цвят е текстът?",
@@ -475,7 +479,7 @@
                 "Лилав"
               ],
               "correctIndex": 0,
-              "explanation": "360 е под 768, затова важи правилото в `@media`."
+              "explanation": "Ширината 360 е под 768, затова важи правилото в `@media`."
             },
             {
               "question": "Същият код, прозорец `1000px`. Какъв цвят е текстът?",
@@ -487,7 +491,7 @@
                 "Прозрачен"
               ],
               "correctIndex": 0,
-              "explanation": "Условието не е изпълнено."
+              "explanation": "Условието в `@media` не е изпълнено."
             },
             {
               "question": "Кога избираме Grid вместо Flexbox?",
@@ -498,7 +502,7 @@
                 "Когато няма стилове"
               ],
               "correctIndex": 0,
-              "explanation": "Grid работи в две посоки."
+              "explanation": "Grid подрежда в две посоки."
             },
             {
               "question": "Какво прави този код?",
@@ -510,7 +514,7 @@
                 "Менюто става прозрачно"
               ],
               "correctIndex": 0,
-              "explanation": "`sticky` залепва елемента при достигане на горния край."
+              "explanation": "С `sticky` елементът залепва, когато стигне горния край."
             }
           ]
         }
@@ -540,7 +544,7 @@
               "items": [
                 {
                   "term": "CSS Grid",
-                  "definition": "Подреждане в редове и колони."
+                  "definition": "Подреждане едновременно в редове и колони."
                 },
                 {
                   "term": "fr",
@@ -556,7 +560,7 @@
                 },
                 {
                   "term": "sticky",
-                  "definition": "Позиция, при която елементът залепва при превъртане."
+                  "definition": "Позиция, при която елементът залепва, докато превъртате."
                 }
               ]
             }

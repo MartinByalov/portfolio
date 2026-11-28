@@ -110,7 +110,7 @@
       ]
     },
     {
-      "title": "8. Проект TechParts BG (JavaScript и публикуване)",
+      "title": "8. Проект TechParts (JavaScript и публикуване)",
       "lessons": [
         {
           "id": "html-8-1",
@@ -119,7 +119,7 @@
         },
         {
           "id": "html-8-2",
-          "title": "8.2 Мобилно меню, филтър и проверка на форма",
+          "title": "8.2 Каталог от данни: филтър, количка и форма",
           "lessonPath": "lessons/html/html-8-2.json"
         },
         {

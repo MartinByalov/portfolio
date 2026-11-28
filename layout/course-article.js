@@ -7,6 +7,8 @@ import * as python from '../utils/python-runner.js';
 
 // Quiz options sit in two columns when every one of them is this short
 const SHORT_OPTION = 28;
+// Steps go through this many colours (ca-tone-0 and up in the stylesheet), then start over
+const STEP_TONES = 10;
 
 const stripNumber = title => String(title || '').replace(/^\d+(\.\d+)*\.?\s+/, '');
 
@@ -149,13 +151,16 @@ export function render(article) {
   const body = sections.map(s => {
     const title = formatInline(stripNumber(s.title));
     let badge = '';
+    // the whole step takes one colour: its badge and everything marked inside the section
+    let tone = '';
     // Only content sections are numbered steps; tasks and questions carry no badge
     if (s.kind === 'content') {
       step += 1;
+      tone = ` ca-step ca-tone-${(step - 1) % STEP_TONES}`;
       badge = `<span class="sh-badge ca-badge">Стъпка ${step}</span>`;
       pills.push(`<a href="#${escapeText(s.id)}" class="tut-header-pill">${step}. ${escapeText(stripNumber(s.title))}</a>`);
     }
-    return `<section class="tut-section gp-section" id="${escapeText(s.id)}">
+    return `<section class="tut-section gp-section${tone}" id="${escapeText(s.id)}">
       <div class="sh">${badge}<h2>${title}</h2><div class="line"></div></div>
       ${(s.blocks || []).map(b => renderBlock(b, { courseId: article.courseId, id: article.id, sectionId: s.id })).join('')}
     </section>`;

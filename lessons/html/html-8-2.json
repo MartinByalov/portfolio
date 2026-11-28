@@ -2,56 +2,89 @@
   "id": "html-8-2",
   "courseId": "html",
   "style": "article",
-  "title": "8.2 Мобилно меню, филтър и проверка на форма",
-  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS BG",
+  "title": "8.2 Каталог от данни: филтър, количка и форма",
+  "meta": "HTML/CSS // ПРОЕКТ TECHPARTS",
   "themeClass": "theme-blue",
   "icon": "fa-solid fa-sliders",
   "sections": [
     {
       "id": "html-8-2-s1",
       "kind": "content",
-      "title": "Мобилно меню",
+      "title": "Продукти от масив",
       "blocks": [
         {
           "type": "card",
           "id": "html-8-2-s1-c1",
-          "title": "Отваряне и затваряне",
+          "title": "Данните стоят отделно от страницата",
           "body": [
             {
               "type": "text",
-              "text": "На телефон няма място за всички връзки в ред, затова TechParts BG ги скрива зад бутон `☰`. Разделението на труда е важно: **CSS** решава кое се вижда, а **JavaScript** само добавя и маха класа `open`. `classList.toggle()` връща `true`, когато е добавил класа, и така веднага знаете коя икона да покажете."
+              "text": "Продуктите на TechParts не са написани в HTML. Те стоят в масива `PRODUCTS` във файла `js/products.js`, а страниците ги рисуват оттам. За да добавите продукт, дописвате един нов обект в масива и каталогът, промоциите и количката сами го виждат."
             },
             {
               "type": "text",
-              "text": "Скриптът не сменя стилове един по един. Достатъчен е един клас, а CSS решава останалото, затова същият код работи и ако утре менюто се появява с анимация. Преди да ползвате елемент, проверявайте дали го има: `if (menuBtn && navLinks)`. Един и същ `script.js` се зарежда на двете страници."
+              "text": "Всеки продукт е **обект**, тоест набор от стойности с имена като `name`, `price` и `stock`. Стойността може да бъде и списък, какъвто е `images` със снимките, или друг обект, какъвто е `specs` с характеристиките. Един масив от обекти прилича на таблица, в която всеки обект е ред, а имената са колоните."
             },
             {
               "type": "code-playground",
-              "id": "html-8-2-menu-css",
+              "id": "html-8-2-data",
               "mode": "static",
-              "title": "Стиловете на менюто",
-              "code": "#navLinks {\n  display: none;\n}\n#navLinks.open {\n  display: block;\n}"
+              "title": "Един продукт от js/products.js",
+              "code": "{\n  id: 'samsung-990-pro-1tb',\n  name: 'Samsung 990 Pro 1TB NVMe',\n  brand: 'Samsung',\n  category: 'storage',\n  price: 81,\n  oldPrice: 99,\n  stock: 12,\n  images: [\n    'images/samsung-990-pro-1tb-1.webp',\n    'images/samsung-990-pro-1tb-2.webp',\n    'images/samsung-990-pro-1tb-3.webp'\n  ],\n  specs: {\n    'Капацитет': '1 TB',\n    'Формат': 'M.2 2280'\n    // тук са и останалите характеристики\n  }\n}"
             },
             {
               "type": "text",
-              "text": "`forEach` изпълнява дадена функция за всеки намерен елемент: тук всяка връзка получава свой слушател, който затваря менюто."
+              "text": "С `map()` превръщаме всеки обект в парче HTML, а с `join('')` слепваме парчетата в един низ. В шаблонния низ, който ограждаме с обратни апострофи, вмъкваме стойности чрез `${...}`."
             },
             {
               "type": "predict",
-              "question": "Какво ще стане при натискане на бутона, а после на връзка?",
-              "explanation": "Менюто се отваря и бутонът става `✕`. Изборът на връзка затваря менюто и връща `☰`."
+              "question": "Колко карти ще се появят и в какъв ред?",
+              "explanation": "Ще се появят три, в реда, в който са в масива. С `map` редът не се променя, а само всеки обект се превръща в нещо друго."
             },
             {
               "type": "code-playground",
               "id": "html-8-2-p1",
               "mode": "live",
-              "title": "Мобилно меню",
-              "code": "<button id=\"menuBtn\">☰</button>\n<ul id=\"navLinks\">\n  <li><a href=\"#\">Начало</a></li>\n  <li><a href=\"#\">Контакти</a></li>\n</ul>\n<script>\n  const menuBtn = document.querySelector('#menuBtn');\n  const navLinks =\n    document.querySelector('#navLinks');\n  menuBtn.addEventListener('click', () => {\n    const open = navLinks.classList.toggle('open');\n    menuBtn.textContent = open ? '✕' : '☰';\n  });\n  document.querySelectorAll('#navLinks a')\n    .forEach(link => {\n      link.addEventListener('click', () => {\n        navLinks.classList.remove('open');\n        menuBtn.textContent = '☰';\n      });\n    });\n</script>",
-              "setup": "<style>#navLinks { display: none; } #navLinks.open { display: block; }</style>"
+              "title": "Рисуване от масив",
+              "code": "<div id=\"grid\"></div>\n<script>\n  const PRODUCTS = [\n    { name: 'AMD Ryzen 7 7800X3D', price: 270 },\n    { name: 'Samsung 990 Pro 1TB NVMe', price: 81 },\n    { name: 'NZXT C850 V2', price: 119 }\n  ];\n\n  function productCard(product) {\n    return `<article class=\"card\">\n      <h3>${product.name}</h3>\n      <p>${product.price} €</p>\n    </article>`;\n  }\n\n  document.querySelector('#grid').innerHTML =\n    PRODUCTS.map(productCard).join('');\n</script>",
+              "setup": "<style>body { font-family: Arial, sans-serif; } #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .card { border: 1px solid #d4d4d8; padding: 8px; } .card h3 { font-size: 14px; margin: 0 0 4px; } .card p { margin: 0; font-weight: 700; }</style>"
             },
             {
               "type": "try",
-              "text": "Сменете знака `✕` с думата `Затвори` и отворете менюто."
+              "text": "Добавете четвърти продукт в масива. Наложи ли се да пипате HTML?"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "html-8-2-s1-c2",
+          "title": "Попълнете рисуването",
+          "body": [
+            {
+              "type": "text",
+              "text": "Остава да допълните една стрелкова функция, която превръща продукта в заглавие."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p2",
+              "hint": "Единият метод превръща всеки продукт в част от HTML кода. Другото празно място е името на поле, което ще намерите в обектите на масива.",
+              "mode": "live",
+              "title": "Попълнете скрипта",
+              "code": "<div id=\"grid\"></div>\n<script>\n  const PRODUCTS = [\n    { name: 'Corsair Vengeance 32GB DDR5', price: 97 },\n    { name: 'Kingston NV2 2TB NVMe', price: 109 }\n  ];\n  const grid = document.querySelector('#grid');\n  grid.innerHTML = PRODUCTS\n    .___(product => `<h3>${product.___}</h3>`)\n    .join('');\n</script>",
+              "task": "Заменете двете `___` така, че всеки продукт да стане заглавие `h3` със своето име.",
+              "checks": [
+                {
+                  "label": "Две заглавия",
+                  "hint": "Кой метод на масива превръща всеки елемент в нещо друго?",
+                  "selector": "#grid h3 ~ h3"
+                },
+                {
+                  "label": "С името на продукта",
+                  "hint": "Как се казва полето с името в обекта?",
+                  "selector": "#grid h3",
+                  "equals": "Corsair Vengeance 32GB DDR5"
+                }
+              ]
             }
           ]
         }
@@ -60,37 +93,62 @@
     {
       "id": "html-8-2-s2",
       "kind": "content",
-      "title": "Филтър на продукти",
+      "title": "Филтър с форма",
       "blocks": [
         {
           "type": "card",
           "id": "html-8-2-s2-c1",
-          "title": "Показване по категория",
+          "title": "При всяка промяна списъкът се смята наново",
           "body": [
             {
               "type": "text",
-              "text": "Всяка карта носи `data-category`, а всеки бутон `data-filter`. Скриптът ги сравнява и показва или скрива картите. `dataset.category` чете атрибута `data-category`, също както `getAttribute()`. Нова категория не изисква промяна в скрипта: достатъчни са бутон и карти със същата стойност."
+              "text": "Целият каталог на TechParts се управлява от една форма с категория, марки, цена, наличност, търсене и подредба. При всяко събитие `input` скриптът прочита всички полета и рисува списъка отначало. Така на екрана винаги стои точно това, което посетителят е избрал."
             },
             {
               "type": "text",
-              "text": "Забележете схемата: събитие, прочитане на избора, обхождане и промяна на всеки елемент. По нея работят повечето филтри и раздели."
+              "text": "С `filter()` остават само елементите, за които функцията върне `true`. С `FormData` четем стойностите на формата по атрибута `name`. Методът `get()` връща една стойност, а `getAll()` връща всички отметнати."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Запис",
+                "Какво прави"
+              ],
+              "rows": [
+                [
+                  "`products.filter(p => p.price <= 100)`",
+                  "Нов масив само с продуктите до 100 €"
+                ],
+                [
+                  "`new FormData(form).get('category')`",
+                  "Избраната категория"
+                ],
+                [
+                  "`data.getAll('brand')`",
+                  "Всички отметнати марки"
+                ],
+                [
+                  "`form.addEventListener('input', update)`",
+                  "Извиква `update` при всяка промяна във формата"
+                ]
+              ]
             },
             {
               "type": "predict",
-              "question": "Кои карти ще останат след натискане на „Процесори“?",
-              "explanation": "Само картата с `data-category=\"cpu\"`. Другата получава `display: none`."
+              "question": "Колко продукта ще останат, ако изберете „Памет“ и плъзнете цената до 60 €?",
+              "explanation": "Ще остане един, защото от двата модула памет само Kingston струва под 60 €."
             },
             {
               "type": "code-playground",
-              "id": "html-8-2-p2",
+              "id": "html-8-2-p3",
               "mode": "live",
-              "title": "Филтър по категория",
-              "code": "<button data-filter=\"all\">Всички</button>\n<button data-filter=\"cpu\">Процесори</button>\n<button data-filter=\"gpu\">Видеокарти</button>\n<div data-category=\"cpu\">Ryzen 7 7800X3D</div>\n<div data-category=\"gpu\">RTX 4070</div>\n<script>\n  const buttons = document.querySelectorAll('button');\n  const cards =\n    document.querySelectorAll('[data-category]');\n  buttons.forEach(button => {\n    button.addEventListener('click', () => {\n      buttons.forEach(b => b.className = '');\n      button.className = 'active';\n      const wanted = button.dataset.filter;\n      cards.forEach(card => {\n        const own = card.dataset.category;\n        const show = wanted === 'all' || wanted === own;\n        card.style.display = show ? '' : 'none';\n      });\n    });\n  });\n</script>",
-              "setup": "<style>.active { background: #1a2744; color: #fff; } [data-category] { padding: 8px; margin-top: 6px; background: #eff4ff; }</style>"
+              "title": "Филтър по категория и цена",
+              "code": "<form id=\"filters\">\n  <label><input type=\"radio\" name=\"category\" value=\"all\" checked> Всички</label>\n  <label><input type=\"radio\" name=\"category\" value=\"ram\"> Памет</label>\n  <label><input type=\"radio\" name=\"category\" value=\"power\"> Захранвания</label>\n  <label>Цена до <input type=\"range\" name=\"maxPrice\" min=\"0\" max=\"250\" step=\"10\" value=\"250\"></label>\n</form>\n<ul id=\"list\"></ul>\n<script>\n  const PRODUCTS = [\n    { name: 'Corsair Vengeance 32GB DDR5', category: 'ram', price: 97 },\n    { name: 'Kingston FURY Impact 16GB', category: 'ram', price: 49 },\n    { name: 'NZXT C850 V2', category: 'power', price: 119 },\n    { name: 'be quiet! Straight Power 12', category: 'power', price: 229 }\n  ];\n  const form = document.querySelector('#filters');\n\n  function update() {\n    const data = new FormData(form);\n    const category = data.get('category');\n    const maxPrice = Number(data.get('maxPrice'));\n    const found = PRODUCTS.filter(product =>\n      (category === 'all' || product.category === category) &&\n      product.price <= maxPrice);\n    document.querySelector('#list').innerHTML = found\n      .map(product => `<li>${product.name}, ${product.price} €</li>`)\n      .join('');\n  }\n\n  form.addEventListener('input', update);\n  update();\n</script>",
+              "setup": "<style>body { font-family: Arial, sans-serif; } label { display: block; }</style>"
             },
             {
               "type": "try",
-              "text": "Добавете категория `ram`: бутон и карта. Променяли ли сте JavaScript?"
+              "text": "Добавете категория `cpu`, тоест един бутон във формата и един продукт в масива. Наложи ли се да пипате функцията `update`?"
             }
           ]
         },
@@ -101,36 +159,32 @@
           "body": [
             {
               "type": "text",
-              "text": "Целият филтър е едно сравнение, повторено за всяка карта."
+              "text": "Целият филтър е едно сравнение, което се повтаря за всеки продукт."
             },
             {
               "type": "text",
-              "text": "Сравнението с `===` е вярно само ако двата низа съвпадат буква по буква, затова пишете категориите еднакво в бутона и в картите."
+              "text": "Сравнението с `===` е вярно само когато двата низа съвпадат буква по буква. Затова пишете категориите по един и същ начин и в данните, и във формата."
             },
             {
               "type": "code-playground",
-              "id": "html-8-2-p3",
+              "id": "html-8-2-p4",
+              "hint": "Нужен е метод, който оставя само елементите, изпълняващи условие. Самото условие проверява дали категорията на продукта съвпада с избраната.",
               "mode": "live",
               "title": "Попълнете скрипта",
-              "code": "<button data-filter=\"cpu\">Процесори</button>\n<div data-category=\"cpu\">Ryzen 7</div>\n<div data-category=\"gpu\">RTX 4070</div>\n<script>\n  const button = document.querySelector('button');\n  button.addEventListener('___', () => {\n    const cards = document.querySelectorAll('div');\n    cards.forEach(card => {\n      const show = card.dataset.___ === 'cpu';\n      card.style.display = show ? '' : 'none';\n    });\n  });\n</script>",
-              "task": "Заменете двете `___`: скриптът да реагира на натискане и да чете категорията на картата.",
+              "code": "<ul id=\"list\"></ul>\n<script>\n  const PRODUCTS = [\n    { name: 'AMD Ryzen 7 7800X3D', category: 'cpu' },\n    { name: 'Gigabyte RTX 4070 Aero OC', category: 'gpu' },\n    { name: 'Intel Core i7-12700K', category: 'cpu' }\n  ];\n  const choice = 'cpu';\n  const found = PRODUCTS.___(product => product.category ___ choice);\n  document.querySelector('#list').innerHTML = found\n    .map(product => `<li>${product.name}</li>`).join('');\n</script>",
+              "task": "Заменете двете `___` така, че да останат само процесорите.",
               "checks": [
                 {
-                  "label": "Другата карта се скрива",
-                  "hint": "Кое е името на събитието при натискане?",
-                  "selector": "[data-category=\"gpu\"]",
-                  "click": "button",
-                  "style": {
-                    "display": "none"
-                  }
+                  "label": "Първият е Ryzen",
+                  "hint": "Кой метод на масива пази само част от елементите?",
+                  "selector": "#list li",
+                  "equals": "AMD Ryzen 7 7800X3D"
                 },
                 {
-                  "label": "Процесорът остава",
-                  "hint": "Коя част от `data-category` се пише след `dataset.`?",
-                  "selector": "[data-category=\"cpu\"]",
-                  "style": {
-                    "display": "block"
-                  }
+                  "label": "Вторият е Intel",
+                  "hint": "Сравнението трябва да е строго равенство на двата низа, а не присвояване.",
+                  "selector": "#list li:nth-child(2)",
+                  "equals": "Intel Core i7-12700K"
                 }
               ]
             }
@@ -141,60 +195,119 @@
     {
       "id": "html-8-2-s3",
       "kind": "content",
-      "title": "Проверка на контактната форма",
+      "title": "Количка в localStorage",
       "blocks": [
         {
           "type": "card",
           "id": "html-8-2-s3-c1",
+          "title": "Паметта на браузъра",
+          "body": [
+            {
+              "type": "text",
+              "text": "Променливите изчезват, щом презаредите страницата. В `localStorage` обаче браузърът пази текст, докато посетителят не го изтрие. TechParts държи там количката и затова тя си остава и след затваряне на раздела."
+            },
+            {
+              "type": "text",
+              "text": "В `localStorage` може да се пише само текст. С `JSON.stringify()` превръщаме масива в текст при запис, а с `JSON.parse()` го връщаме обратно в масив при четене. В количката пазим само `id` и брой. Цената и името винаги взимаме от `PRODUCTS`, за да не остане стара цена. TechParts пази количката на две места. Свойството `window.name` я носи между страниците в същия раздел, дори когато сайтът е отворен направо от диска, а `localStorage` я прави достъпна и за другите раздели, затова всеки запис носи час и четем по-новия."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-cart",
+              "mode": "static",
+              "title": "Сърцето на js/cart.js",
+              "code": "const CART_KEY = 'techparts-cart';\n\n// Пазим количката на две места:\n// window.name остава, докато сменяме страниците в същия раздел, при всеки браузър,\n// дори когато сайтът е отворен направо от диска (file://).\n// localStorage я пази и за другите раздели, но някои браузъри го блокират\n// или не го споделят между файловете на диска.\n// Всеки запис има час (time), за да четем винаги по-новия от двата.\n\nfunction readSaved(text) {\n  try {\n    const saved = JSON.parse(text);\n    return saved && Array.isArray(saved.items) ? saved : null;\n  } catch (error) {\n    return null;\n  }\n}\n\nfunction readLocal() {\n  try {\n    return readSaved(localStorage.getItem(CART_KEY));\n  } catch (error) {\n    return null; // localStorage е блокиран\n  }\n}\n\nfunction readTab() {\n  return window.name.startsWith(CART_KEY) ? readSaved(window.name.slice(CART_KEY.length)) : null;\n}\n\nfunction getCart() {\n  const local = readLocal();\n  const tab = readTab();\n  if (local && tab) return local.time > tab.time ? local.items : tab.items;\n  return (local || tab || { items: [] }).items;\n}\n\nfunction saveCart(cart) {\n  const text = JSON.stringify({ time: Date.now(), items: cart });\n  window.name = CART_KEY + text;\n  try {\n    localStorage.setItem(CART_KEY, text);\n  } catch (error) {\n    // localStorage е блокиран, остава копието в window.name\n  }\n}"
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Честа грешка",
+              "text": "С `localStorage.setItem('cart', cart)` се записва текстът `[object Object]`, а не продуктите. Без `JSON.stringify()` данните се губят."
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще пише под бутона след три натискания?",
+              "explanation": "Ще пише „В количката: 3“, защото при всяко натискане записът се прочита, добавя се единица и се записва отново."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p5",
+              "mode": "live",
+              "title": "Запис и четене",
+              "code": "<button id=\"add\">Добави Ryzen 7</button>\n<p id=\"out\"></p>\n<script>\n  const KEY = 'demo-cart';\n\n  function getCart() {\n    return JSON.parse(localStorage.getItem(KEY)) || [];\n  }\n\n  function render() {\n    const count = getCart().reduce((sum, item) => sum + item.quantity, 0);\n    document.querySelector('#out').textContent = `В количката: ${count}`;\n  }\n\n  document.querySelector('#add').addEventListener('click', () => {\n    const cart = getCart();\n    const item = cart.find(entry => entry.id === 'ryzen');\n    if (item) {\n      item.quantity += 1;\n    } else {\n      cart.push({ id: 'ryzen', quantity: 1 });\n    }\n    localStorage.setItem(KEY, JSON.stringify(cart));\n    render();\n  });\n\n  render();\n</script>",
+              "setup": "<script>try { window.localStorage.getItem('x'); } catch (error) { const data = {}; Object.defineProperty(window, 'localStorage', { configurable: true, value: { getItem: key => (key in data ? data[key] : null), setItem: (key, value) => { data[key] = String(value); }, removeItem: key => { delete data[key]; } } }); }</script><style>body { font-family: Arial, sans-serif; }</style>"
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "В прегледа",
+              "text": "Прегледът тук е изолиран и паметта му се изчиства при всяка промяна на кода. В истинския сайт количката остава и след презареждане."
+            },
+            {
+              "type": "try",
+              "text": "Сменете `+= 1` с `+= 2`. С колко расте броят при всяко натискане?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s4",
+      "kind": "content",
+      "title": "Проверка на формата",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-2-s4-c1",
           "title": "Проверка преди изпращане",
           "body": [
             {
               "type": "text",
-              "text": "**Валидацията** проверява въведеното, преди да се използва. Браузърът умее простите проверки, но с JavaScript пишете свои съобщения и свои правила. `e.preventDefault()` спира изпращането, `trim()` маха интервалите в двата края, а `return` прекъсва проверката при първата грешка. Низ в обратни апострофи е **шаблонен низ**: `${name}` в него се заменя със стойността."
+              "text": "**Валидацията** е проверката на въведеното, преди да го използваме. Браузърът се справя с простите проверки, но с JavaScript можете да напишете свои правила и свои съобщения на български."
             },
             {
               "type": "text",
-              "text": "Проверките са подредени от най-общата към най-конкретната и всяка казва ясно какво да се поправи. Те помагат на посетителя, но ако сайтът имаше сървър, той трябваше да провери данните отново."
+              "text": "Проверките са подредени от най-общата към най-конкретната и всяка казва ясно какво трябва да се поправи. Така работи и формата за поръчка в `cart.html`."
             },
             {
               "type": "text",
-              "text": "Пишете и проверявайте по една функция: първо менюто, после филтъра и накрая формата. Така, ако нещо се счупи, знаете коя е причината, а конзолата показва реда."
+              "text": "Пишете и проверявайте по една част, първо рисуването, после филтъра и накрая формата. Ако нещо се счупи, ще знаете къде да търсите."
             },
             {
               "type": "callout",
               "tone": "blue",
               "title": "novalidate",
-              "text": "Атрибутът изключва вградената проверка на браузъра, за да виждате съобщенията от своя код."
+              "text": "С този атрибут изключваме вградената проверка на браузъра, за да виждаме съобщенията от нашия код."
             },
             {
               "type": "code-playground",
               "id": "html-8-2-form",
               "mode": "static",
-              "title": "Подготвено за вас: формата и помощните функции",
-              "code": "<form id=\"contactForm\" novalidate>\n  <input id=\"name\" placeholder=\"Вашето име\">\n  <input id=\"email\" type=\"email\" placeholder=\"Имейл\">\n  <textarea id=\"message\" placeholder=\"Съобщение...\"></textarea>\n  <button type=\"submit\">Изпрати</button>\n</form>\n<p id=\"formMsg\"></p>\n\n<script>\n  const form = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n  const read = id => form.querySelector(id).value.trim();\n  function showMsg(text, type) {\n    msgEl.textContent = text;\n    msgEl.className = type;\n    setTimeout(() => { msgEl.textContent = ''; }, 5000);\n  }\n</script>"
+              "title": "Формата и помощната функция са готови",
+              "code": "<form id=\"contactForm\" novalidate>\n  <input name=\"name\" placeholder=\"Вашето име\">\n  <input name=\"email\" type=\"email\" placeholder=\"Имейл\">\n  <textarea name=\"message\" placeholder=\"Съобщение\"></textarea>\n  <button type=\"submit\">Изпрати</button>\n</form>\n<p id=\"formMsg\"></p>\n\n<script>\n  const form = document.querySelector('#contactForm');\n  const message = document.querySelector('#formMsg');\n\n  function showMessage(text, type) {\n    message.textContent = text;\n    message.className = `form-msg ${type}`;\n  }\n</script>"
             },
             {
               "type": "predict",
               "question": "Какво ще се покаже, ако натиснете „Изпрати“ при празни полета?",
-              "explanation": "Съобщението „Попълнете всички полета!“, оцветено като грешка."
+              "explanation": "Ще се покаже съобщението „Моля, попълнете всички полета.“, оцветено като грешка."
             },
             {
               "type": "code-playground",
-              "id": "html-8-2-p4",
+              "id": "html-8-2-p6",
+              "hint": "Новата проверка прилича на двете преди нея и трябва да стои преди съобщението за успех. Помислете как се измерва дължината на текст и как се спира изпълнението.",
               "mode": "live",
               "title": "Проверката",
-              "code": "<script>\n  form.addEventListener('submit', e => {\n    e.preventDefault();\n    const name = read('#name');\n    const email = read('#email');\n    const message = read('#message');\n    if (!name || !email || !message) {\n      showMsg('Попълнете всички полета!', 'error');\n      return;\n    }\n    if (!email.includes('@')) {\n      showMsg('Въведете валиден имейл!', 'error');\n      return;\n    }\n    showMsg(`Благодарим, ${name}!`, 'success');\n    form.reset();\n  });\n</script>",
-              "setup": "<form id=\"contactForm\" novalidate>  <input id=\"name\" placeholder=\"Вашето име\">  <input id=\"email\" type=\"email\" placeholder=\"Имейл\">  <textarea id=\"message\" placeholder=\"Съобщение...\"></textarea>  <button type=\"submit\">Изпрати</button></form><p id=\"formMsg\"></p><style>form > * { display: block; margin-bottom: 8px; } .error { color: #dc2626; } .success { color: #059669; }</style><script>\n  const form = document.querySelector('#contactForm');\n  const msgEl = document.querySelector('#formMsg');\n  const read = id => form.querySelector(id).value.trim();\n  function showMsg(text, type) {\n    msgEl.textContent = text;\n    msgEl.className = type;\n    setTimeout(() => { msgEl.textContent = ''; }, 5000);\n  }\n</script>",
+              "code": "<script>\n  form.addEventListener('submit', event => {\n    event.preventDefault();\n    const name = form.elements.name.value.trim();\n    const email = form.elements.email.value.trim();\n    const text = form.elements.message.value.trim();\n\n    if (!name || !email || !text) {\n      showMessage('Моля, попълнете всички полета.', 'error');\n      return;\n    }\n    if (!email.includes('@')) {\n      showMessage('Въведете валиден имейл адрес.', 'error');\n      return;\n    }\n    showMessage(`Благодарим, ${name}. Ще се свържем с вас скоро.`, 'success');\n    form.reset();\n  });\n</script>",
+              "setup": "<form id=\"contactForm\" novalidate><input name=\"name\" placeholder=\"Вашето име\"><input name=\"email\" type=\"email\" placeholder=\"Имейл\"><textarea name=\"message\" placeholder=\"Съобщение\"></textarea><button type=\"submit\">Изпрати</button></form><p id=\"formMsg\"></p><style>body { font-family: Arial, sans-serif; } form > * { display: block; margin-bottom: 8px; } .error { color: #dc2626; } .success { color: #15803d; }</style><script>const form = document.querySelector('#contactForm'); const message = document.querySelector('#formMsg'); function showMessage(text, type) { message.textContent = text; message.className = 'form-msg ' + type; }</script>",
               "task": "Добавете проверка дали съобщението е поне 10 знака.",
               "checks": [
                 {
                   "label": "Късо съобщение е грешка",
-                  "hint": "Сравнете дължината на текста с границата и прекъснете с `return`.",
+                  "hint": "Сравнете дължината на текста с границата и спрете функцията с `return`.",
                   "selector": "#formMsg.error",
                   "fill": {
-                    "#name": "Ани",
-                    "#email": "ani@mail.bg",
-                    "#message": "Кратко"
+                    "[name=\"name\"]": "Ани",
+                    "[name=\"email\"]": "ani@mail.bg",
+                    "[name=\"message\"]": "Кратко"
                   },
                   "click": "button"
                 },
@@ -203,60 +316,11 @@
                   "hint": "Проверката не бива да спира достатъчно дългите съобщения.",
                   "selector": "#formMsg.success",
                   "fill": {
-                    "#name": "Ани",
-                    "#email": "ani@mail.bg",
-                    "#message": "Търся нова видеокарта."
+                    "[name=\"name\"]": "Ани",
+                    "[name=\"email\"]": "ani@mail.bg",
+                    "[name=\"message\"]": "Търся нова видеокарта."
                   },
                   "click": "button"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "html-8-2-s4",
-      "kind": "task",
-      "title": "Поправете грешката",
-      "blocks": [
-        {
-          "type": "card",
-          "id": "html-8-2-s4-c1",
-          "title": "Филтърът не филтрира",
-          "body": [
-            {
-              "type": "text",
-              "text": "След натискане на „Видеокарти“ трябва да остане само видеокартата. В скрипта има две грешки."
-            },
-            {
-              "type": "text",
-              "text": "Печатна грешка в име на свойство често не дава съобщение, а само стойност `undefined`, затова сравнението тихо излиза невярно."
-            },
-            {
-              "type": "code-playground",
-              "id": "html-8-2-p5",
-              "mode": "live",
-              "title": "Поправете кода",
-              "code": "<button data-filter=\"gpu\">Видеокарти</button>\n<div data-category=\"cpu\">Ryzen 7</div>\n<div data-category=\"gpu\">RTX 4070</div>\n<script>\n  const button = document.querySelector('button');\n  button.addEventListener('click', () => {\n    const wanted = button.dataset.filter;\n    document.querySelectorAll('div').forEach(card => {\n      const own = card.dataset.categroy;\n      card.style.display = own === wanted ? '' : 'hidden';\n    });\n  });\n</script>",
-              "setup": "<style>.active { background: #1a2744; color: #fff; } [data-category] { padding: 8px; margin-top: 6px; background: #eff4ff; }</style>",
-              "checks": [
-                {
-                  "label": "Процесорът се скрива",
-                  "hint": "Коя стойност на `display` скрива елемент?",
-                  "selector": "[data-category=\"cpu\"]",
-                  "click": "button",
-                  "style": {
-                    "display": "none"
-                  }
-                },
-                {
-                  "label": "Видеокартата остава",
-                  "hint": "Прочетете буква по буква името след `dataset.`.",
-                  "selector": "[data-category=\"gpu\"]",
-                  "style": {
-                    "display": "block"
-                  }
                 }
               ]
             }
@@ -267,52 +331,103 @@
     {
       "id": "html-8-2-s5",
       "kind": "task",
+      "title": "Поправете грешката",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "html-8-2-s5-c1",
+          "title": "Филтърът не работи",
+          "body": [
+            {
+              "type": "text",
+              "text": "При зареждане трябва да се вижда процесорът, а след като изберете „Видеокарти“, само видеокартата. В скрипта има две грешки."
+            },
+            {
+              "type": "text",
+              "text": "При печатна грешка в име на поле не получавате съобщение, а само стойността `undefined`. Затова сравнението тихо излиза невярно."
+            },
+            {
+              "type": "code-playground",
+              "id": "html-8-2-p7",
+              "hint": "Сравнете имената на полетата в данните с тези в сравнението. Проверете и в кои моменти се извиква функцията `update`.",
+              "mode": "live",
+              "title": "Поправете кода",
+              "code": "<form id=\"filters\">\n  <label><input type=\"radio\" name=\"category\" value=\"cpu\" checked> Процесори</label>\n  <label><input type=\"radio\" name=\"category\" value=\"gpu\"> Видеокарти</label>\n</form>\n<ul id=\"list\"></ul>\n<script>\n  const PRODUCTS = [\n    { name: 'AMD Ryzen 7 7800X3D', category: 'cpu' },\n    { name: 'Gigabyte RTX 4070 Aero OC', category: 'gpu' }\n  ];\n  const form = document.querySelector('#filters');\n\n  function update() {\n    const choice = new FormData(form).get('category');\n    const found = PRODUCTS.filter(product => product.categry === choice);\n    document.querySelector('#list').innerHTML = found\n      .map(product => `<li>${product.name}</li>`).join('');\n  }\n\n  form.addEventListener('input', update);\n</script>",
+              "checks": [
+                {
+                  "label": "В началото се виждат процесорите",
+                  "hint": "Списъкът трябва да се нарисува веднъж още при зареждане, не само при промяна.",
+                  "selector": "#list li",
+                  "equals": "AMD Ryzen 7 7800X3D"
+                },
+                {
+                  "label": "Изборът сменя списъка",
+                  "hint": "Сравнете името на полето в сравнението с това в данните буква по буква.",
+                  "selector": "#list li",
+                  "equals": "Gigabyte RTX 4070 Aero OC",
+                  "click": "input[value=\"gpu\"]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-8-2-s6",
+      "kind": "task",
       "title": "Задача за практика",
       "blocks": [
         {
           "type": "task",
-          "title": "Завършете script.js",
-          "lead": "HTML и стиловете са готови: `#menuBtn`, `#navLinks`, бутони `.filter-btn`, карти `.product-card`, форма `#contactForm` с полета `#name`, `#email`, `#message` и абзац `#formMsg`. Напишете трите функции.",
+          "title": "Малък каталог",
+          "lead": "Сглобете каталог по модела на `js/catalog.js` и `js/ui.js`.",
           "steps": [
-            "Добавете мобилното меню: бутонът добавя и маха клас `open`.",
-            "Добавете филтъра на продуктите.",
-            "Добавете проверка на формата: при имейл без `@` дайте на `#formMsg` клас `error`.",
-            "Проверявайте дали елементите съществуват, преди да ги ползвате.",
-            "Пренесете кода в `script.js`, отворете двете страници и проверете конзолата за грешки."
+            "Нарисувайте всички продукти от `PRODUCTS` в `#grid` като карти `article` с `h3` и бутон с `data-add`.",
+            "Покажете в `#found` колко продукта са намерени, например „Намерени продукти: 3“.",
+            "При всяка промяна във формата `#filters` покажете само продуктите от избраната категория.",
+            "При клик върху бутон `[data-add]` увеличете числото в `#count` с единица.",
+            "Сравнете решението си с `js/catalog.js` и `js/ui.js` от проекта."
           ],
           "editor": {
             "type": "code-playground",
-            "id": "html-8-2-p6",
+            "id": "html-8-2-p8",
+            "hint": "Напишете една функция, която рисува картите от подаден масив. Извикайте я в началото и при всяка смяна на филтъра, а кликовете по новите бутони хващайте от по-горен елемент.",
             "mode": "live",
             "title": "Решете задачата тук",
-            "code": "<script>\n  document.addEventListener('DOMContentLoaded', () => {\n    // 1. мобилно меню\n\n    // 2. филтър на продуктите\n\n    // 3. проверка на формата\n\n  });\n</script>",
-            "setup": "<button id=\"menuBtn\">☰</button><ul id=\"navLinks\"><li>Начало</li></ul><button class=\"filter-btn\" data-filter=\"all\">Всички</button><button class=\"filter-btn\" data-filter=\"gpu\">Видеокарти</button><div class=\"product-card\" data-category=\"cpu\">Ryzen 7</div><div class=\"product-card\" data-category=\"gpu\">RTX 4070</div><form id=\"contactForm\" novalidate>  <input id=\"name\" placeholder=\"Вашето име\">  <input id=\"email\" type=\"email\" placeholder=\"Имейл\">  <textarea id=\"message\" placeholder=\"Съобщение...\"></textarea>  <button type=\"submit\">Изпрати</button></form><p id=\"formMsg\"></p><style>#navLinks { display: none; } #navLinks.open { display: block; } form > * { display: block; margin-bottom: 8px; } .error { color: #dc2626; } .success { color: #059669; }</style>",
+            "code": "<form id=\"filters\">\n  <label><input type=\"radio\" name=\"category\" value=\"all\" checked> Всички</label>\n  <label><input type=\"radio\" name=\"category\" value=\"cpu\"> Процесори</label>\n  <label><input type=\"radio\" name=\"category\" value=\"ram\"> Памет</label>\n</form>\n<p id=\"found\"></p>\n<div id=\"grid\"></div>\n<p>В количката: <span id=\"count\">0</span></p>\n<script>\n  const PRODUCTS = [\n    { id: 'ryzen', name: 'AMD Ryzen 7 7800X3D', category: 'cpu' },\n    { id: 'i7', name: 'Intel Core i7-12700K', category: 'cpu' },\n    { id: 'fury', name: 'Kingston FURY Impact 16GB', category: 'ram' }\n  ];\n  // 1. рисуване, 2. брой, 3. филтър, 4. количка\n</script>",
+            "setup": "<style>body { font-family: Arial, sans-serif; } label { display: block; } #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } article { border: 1px solid #d4d4d8; padding: 8px; }</style>",
             "checks": [
               {
-                "label": "Менюто се отваря",
-                "hint": "Намерете бутона и списъка и сменяйте класа при клик.",
-                "selector": "#navLinks.open",
-                "click": "#menuBtn"
+                "label": "Три карти",
+                "hint": "`map` превръща всеки продукт в карта, а `join` ги слепва.",
+                "selector": "#grid article ~ article ~ article"
               },
               {
-                "label": "Филтърът скрива",
-                "hint": "Всеки бутон сравнява своя `data-filter` с категорията на картите.",
-                "selector": "[data-category=\"cpu\"]",
-                "click": "[data-filter=\"gpu\"]",
-                "style": {
-                  "display": "none"
-                }
+                "label": "Брой намерени",
+                "hint": "Дължината на намерения масив е в `length`.",
+                "selector": "#found",
+                "equals": "Намерени продукти: 3"
               },
               {
-                "label": "Грешен имейл",
-                "hint": "Спрете изпращането и проверете за знака `@`.",
-                "selector": "#formMsg.error",
-                "fill": {
-                  "#name": "Ани",
-                  "#email": "ani.bg",
-                  "#message": "Здравейте, имам въпрос."
-                },
-                "click": "#contactForm button"
+                "label": "Филтър по категория",
+                "hint": "Слушайте за `input` във формата и рисувайте отначало.",
+                "selector": "#found",
+                "equals": "Намерени продукти: 1",
+                "click": "input[value=\"ram\"]"
+              },
+              {
+                "label": "Остава само паметта",
+                "hint": "Сравнете категорията на всеки продукт с избраната.",
+                "selector": "#grid article h3",
+                "equals": "Kingston FURY Impact 16GB"
+              },
+              {
+                "label": "Количката брои",
+                "hint": "Картите се рисуват наново, но един слушател на `document` с `closest` ще хваща и новите бутони.",
+                "selector": "#count",
+                "equals": "1",
+                "click": "[data-add]"
               }
             ]
           }
@@ -320,7 +435,7 @@
       ]
     },
     {
-      "id": "html-8-2-s6",
+      "id": "html-8-2-s7",
       "kind": "quiz",
       "title": "Проверете се",
       "blocks": [
@@ -329,27 +444,51 @@
           "title": "Изберете верния отговор",
           "questions": [
             {
-              "question": "Кой отговаря за скриването на менюто на телефон?",
+              "question": "Какво връща изразът?",
+              "code": "[1, 2, 3].map(n => n * 2)",
               "options": [
-                "CSS, а JavaScript добавя класа `open`",
-                "Само HTML",
-                "Само сървърът",
-                "Самият бутон"
+                "`[2, 4, 6]`",
+                "`[1, 2, 3]`",
+                "`12`",
+                "`6`"
               ],
               "correctIndex": 0,
-              "explanation": "CSS решава кое се вижда."
+              "explanation": "С `map` получаваме нов масив с резултата за всеки елемент."
             },
             {
-              "question": "Какво връща последният ред?",
-              "code": "<button data-filter=\"gpu\">\nbutton.dataset.filter",
+              "question": "Колко елемента остават?",
+              "code": "[49, 97, 119].filter(price => price <= 100)",
               "options": [
-                "`gpu`",
-                "`filter`",
-                "`data-filter`",
-                "`button`"
+                "`2`",
+                "`1`",
+                "`3`",
+                "`0`"
               ],
               "correctIndex": 0,
-              "explanation": "`dataset.filter` чете `data-filter`."
+              "explanation": "И 49, и 97 са до 100."
+            },
+            {
+              "question": "Какво ще запише браузърът?",
+              "code": "localStorage.setItem('cart', [{ id: 'ryzen' }])",
+              "options": [
+                "Текста `[object Object]`",
+                "Масива с продукта",
+                "Нищо",
+                "Текста `ryzen`"
+              ],
+              "correctIndex": 0,
+              "explanation": "Без `JSON.stringify()` масивът се превръща в безполезен текст."
+            },
+            {
+              "question": "Какво връща `JSON.parse('[]')`?",
+              "options": [
+                "Празен масив",
+                "Текста `[]`",
+                "`null`",
+                "`undefined`"
+              ],
+              "correctIndex": 0,
+              "explanation": "`JSON.parse` превръща текста обратно в стойност."
             },
             {
               "question": "Колко знака има резултатът?",
@@ -361,42 +500,30 @@
                 "`0`"
               ],
               "correctIndex": 0,
-              "explanation": "Интервалите в двата края отпадат."
-            },
-            {
-              "question": "Какво връща изразът?",
-              "code": "'ani.bg'.includes('@')",
-              "options": [
-                "`false`",
-                "`true`",
-                "`0`",
-                "`null`"
-              ],
-              "correctIndex": 0,
-              "explanation": "Знакът липсва."
+              "explanation": "Интервалите в двата края се махат."
             },
             {
               "question": "Какво отпечатва?",
-              "code": "const name = 'Ани';\nconsole.log(`Здравей, ${name}!`);",
+              "code": "const name = 'Ани';\nconsole.log(`Здравей, ${name}.`);",
               "options": [
-                "`Здравей, Ани!`",
-                "`Здравей, ${name}!`",
-                "`Здравей, name!`",
+                "`Здравей, Ани.`",
+                "`Здравей, ${name}.`",
+                "`Здравей, name.`",
                 "Грешка"
               ],
               "correctIndex": 0,
-              "explanation": "Шаблонният низ вмъква стойността."
+              "explanation": "В шаблонния низ стойността се вмъква на мястото си."
             },
             {
-              "question": "Защо проверяваме `if (form && msgEl)`?",
+              "question": "Защо в количката се пазят само `id` и брой, а не и цената?",
               "options": [
-                "Един и същ скрипт се зарежда и на страница без форма",
-                "За да е по-бърз сървърът",
-                "За да се смени цветът",
-                "За да се изтрие формата"
+                "Цената се взема от `PRODUCTS` и никога не остава стара",
+                "За да заема записът повече място",
+                "Защото цената е тайна",
+                "Защото браузърът забранява цени"
               ],
               "correctIndex": 0,
-              "explanation": "Без проверката скриптът ще спре с грешка."
+              "explanation": "Ако цената в данните се промени, количката веднага показва новата."
             }
           ]
         }
@@ -425,24 +552,36 @@
               "id": "html-8-2-glossary",
               "items": [
                 {
+                  "term": "Масив от обекти",
+                  "definition": "Списък, в който всеки елемент е обект със стойности под имена."
+                },
+                {
+                  "term": "map",
+                  "definition": "Метод, който превръща всеки елемент на масив в нова стойност."
+                },
+                {
+                  "term": "filter",
+                  "definition": "Метод, който пази само елементите, отговарящи на условие."
+                },
+                {
+                  "term": "FormData",
+                  "definition": "Инструмент, с който четем стойностите на форма по атрибута name на полетата."
+                },
+                {
+                  "term": "localStorage",
+                  "definition": "Памет в браузъра, в която текстът остава и след презареждане."
+                },
+                {
+                  "term": "JSON",
+                  "definition": "Текстов запис на масиви и обекти."
+                },
+                {
                   "term": "Валидация",
                   "definition": "Проверка на въведените данни."
                 },
                 {
-                  "term": "Филтриране",
-                  "definition": "Показване само на елементите, отговарящи на условие."
-                },
-                {
-                  "term": "forEach",
-                  "definition": "Изпълнява функция за всеки елемент от списък."
-                },
-                {
                   "term": "Шаблонен низ",
                   "definition": "Низ в обратни апострофи, в който се вмъкват стойности."
-                },
-                {
-                  "term": "dataset",
-                  "definition": "Достъп до data атрибутите на елемент."
                 }
               ]
             }

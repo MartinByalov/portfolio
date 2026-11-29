@@ -339,6 +339,33 @@ async function route() {
   }
 
   window.scrollTo(0, 0);
+  // "#/lesson/<course>/<lesson>/<element id>" opens the lesson at that element
+  if (parts[0] === 'lesson' && parts[3]) revealLessonElement(parts[3]);
+}
+
+// Opens the accordion items that hide the element and keeps it under the header while the pictures load
+function revealLessonElement(id) {
+  // A quiz inside an accordion has the id of its component followed by "-form"
+  const el = document.getElementById(id) || document.getElementById(`${id}-form`);
+  if (!el) return;
+  const closed = [];
+  for (let item = el.closest('.accordion-item'); item; item = item.parentElement.closest('.accordion-item')) {
+    if (!item.classList.contains('active')) closed.unshift(item);
+  }
+  closed.forEach(item => item.querySelector('.accordion-header').click());
+
+  const scroll = () => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80);
+  const observer = new ResizeObserver(scroll);
+  const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
+  // The first action of the visitor ends the automatic scrolling, and so does the time limit
+  const stop = () => {
+    observer.disconnect();
+    clearTimeout(timer);
+    events.forEach(name => window.removeEventListener(name, stop));
+  };
+  const timer = setTimeout(stop, 5000);
+  events.forEach(name => window.addEventListener(name, stop, { passive: true }));
+  observer.observe(document.getElementById('view-root'));
 }
 
 // Mount chrome components and start router

@@ -26,6 +26,9 @@ async function loadTerms() {
   if (TERMS.length) return TERMS;
   const termsMap = new Map();
 
+  // Lesson the current terms come from: id, title and course, so that the search finds them by lesson
+  let currentLesson = '';
+
   function addTerm(term, definition, tags, image_prompt = '', negative_prompt = '') {
     const cleanTerm = String(term || '').trim();
     const cleanDef = String(definition || '').trim();
@@ -33,6 +36,7 @@ async function loadTerms() {
     const key = cleanTerm.toLowerCase();
     if (termsMap.has(key)) {
       const existing = termsMap.get(key);
+      if (!existing.lessons.includes(currentLesson)) existing.lessons = `${existing.lessons} ${currentLesson}`;
       if (tags && !existing.tags.includes(tags)) {
         existing.tags = `${existing.tags} ${tags}`.trim();
       }
@@ -43,6 +47,7 @@ async function loadTerms() {
       term: cleanTerm,
       definition: cleanDef,
       tags: String(tags || '').trim(),
+      lessons: currentLesson,
       image_prompt: image_prompt || '',
       negative_prompt: negative_prompt || ''
     });
@@ -77,6 +82,8 @@ async function loadTerms() {
                 lesson.grade ? `${lesson.grade} клас` : (courseData.title?.includes('8') ? '8 клас' : (courseData.title?.includes('10') ? '10 клас' : '')),
                 lesson.id || lessonMeta.id || courseId
               ].filter(Boolean).join(' ');
+
+              currentLesson = [lessonMeta.id, lesson.id, lessonMeta.title, lesson.title, courseData.title].filter(Boolean).join(' ');
 
               // 1. Top-level lesson.glossary (e.g. 10th grade format)
               if (Array.isArray(lesson.glossary)) {
@@ -138,9 +145,20 @@ function escapeHtmlGlossary(value) {
   }[ch]));
 }
 
+const searchText = term => `${term.term} ${term.definition} ${term.tags} ${term.lessons}`.toLowerCase();
+
+// Matches in the name of the term come first: the same name, then a name starting with the query, then containing it
+const searchRank = (term, query) => {
+  const name = term.term.toLowerCase();
+  if (!query) return 0;
+  if (name === query) return 0;
+  if (name.startsWith(query)) return 1;
+  return name.includes(query) ? 2 : 3;
+};
+
 function renderTermCard(term) {
   const tags = term.tags.split(' ').filter(Boolean).map(tag => `<span>#${escapeHtmlGlossary(tag)}</span>`).join('');
-  const search = escapeHtmlGlossary((term.term + ' ' + term.definition + ' ' + term.tags).toLowerCase());
+  const search = escapeHtmlGlossary(searchText(term));
   return `
     <article class="glossary-card" data-letter="${term.term[0].toUpperCase()}" data-search="${search}">
       <h3>${escapeHtmlGlossary(term.term)}</h3>
@@ -161,7 +179,7 @@ export function renderGlossaryPage() {
               <button type="button" class="glossary-mode active" data-mode="list"><i class="fas fa-list"></i> Списък</button>
               <button type="button" class="glossary-mode" data-mode="flash"><i class="fas fa-layer-group"></i> Флаш карти</button>
             </div>
-            <input type="text" id="glossary-filter" class="glossary-filter" placeholder="Търсене на термин или понятие...">
+            <input type="text" id="glossary-filter" class="glossary-filter" placeholder="Търсене по термин, понятие или урок...">
             <div class="glossary-alphabet" id="glossary-alphabet">
               <button type="button" class="glossary-letter active" data-letter="">Всички</button>
             </div>
@@ -177,7 +195,7 @@ export function renderGlossaryPage() {
 }
 
 function renderFlashCard(term, idx) {
-  const search = escapeHtmlGlossary((term.term + ' ' + term.definition + ' ' + term.tags).toLowerCase());
+  const search = escapeHtmlGlossary(searchText(term));
   return `
     <button type="button" class="flash-card" data-idx="${idx}" data-letter="${term.term[0].toUpperCase()}" data-search="${search}">
       <span class="flash-card-term">${escapeHtmlGlossary(term.term)}</span>
@@ -219,19 +237,29 @@ export function initGlossaryPage() {
       `<button type="button" class="glossary-letter" data-letter="${letter}">${letter}</button>`).join(''));
     grid.innerHTML = terms.map(renderTermCard).join('');
     apply();
+    alignSearch();
+    document.fonts?.ready.then(alignSearch); // the letters change width when the font arrives
   });
+
+  // The search field ends exactly where the letter "Е" ends in the row below it
+  function alignSearch() {
+    const letter = alphabet.querySelector('.glossary-letter[data-letter="Е"]');
+    if (!letter?.offsetWidth) return;
+    input.style.width = `${letter.getBoundingClientRect().right - input.getBoundingClientRect().left}px`;
+  }
 
   function visibleTerms() {
     return TERMS.map((t, i) => ({ ...t, idx: i })).filter(t => {
       const matchLetter = !activeLetter || t.term[0].toUpperCase() === activeLetter;
-      const hay = (t.term + ' ' + t.definition + ' ' + t.tags).toLowerCase();
-      return matchLetter && (!query || hay.includes(query));
-    });
+      return matchLetter && (!query || searchText(t).includes(query));
+    }).sort((a, b) => searchRank(a, query) - searchRank(b, query));
   }
 
   function apply() {
     let visible = 0;
-    grid.querySelectorAll('.glossary-card').forEach(card => {
+    grid.querySelectorAll('.glossary-card').forEach((card, index) => {
+      // The cards stay in the page in term order; "order" moves the best matches to the front
+      card.style.order = TERMS[index] ? searchRank(TERMS[index], query) : 0;
       const matchLetter = !activeLetter || card.dataset.letter === activeLetter;
       const matchQuery = !query || (card.dataset.search || '').includes(query);
       const show = matchLetter && matchQuery;
@@ -372,9 +400,9 @@ export function initGlossaryPage() {
   alphabet.addEventListener('click', (e) => {
     const btn = e.target.closest('.glossary-letter');
     if (!btn) return;
-    alphabet.querySelectorAll('.glossary-letter').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeLetter = btn.dataset.letter;
+    // A second click on the selected letter clears the filter
+    activeLetter = btn.dataset.letter === activeLetter ? '' : btn.dataset.letter;
+    alphabet.querySelectorAll('.glossary-letter').forEach(b => b.classList.toggle('active', b.dataset.letter === activeLetter));
     apply();
   });
 }

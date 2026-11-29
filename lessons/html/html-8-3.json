@@ -649,10 +649,6 @@
                 {
                   "term": "Chart.js",
                   "definition": "Библиотека за чертане на диаграми с JavaScript."
-                },
-                {
-                  "term": "URLSearchParams",
-                  "definition": "Чете стойностите след въпросителния знак в адреса на страницата."
                 }
               ]
             }

@@ -3562,8 +3562,9 @@ button.about-btn-primary {
   margin: 18px 0;
 }
 .glossary-filter {
-  width: 100%;
-  max-width: 360px;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
   padding: 10px 16px;
   border: 2px solid #eee;
   border-radius: 12px;

@@ -7,12 +7,9 @@
   "goal": "Учениците разграничават видовете приложен софтуер и лицензионните модели, умеят да инсталират и деинсталират програми безопасно, наблюдават процесите в Task Manager и разпознават хардуерни от софтуерни проблеми.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

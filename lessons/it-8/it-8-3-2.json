@@ -7,12 +7,9 @@
   "goal": "Учениците различават вградена помощна система от самоучител, умеят да намират бързо информация за непознати команди, оценяват достоверността и версията на онлайн ръководства и съставят точни инструкции стъпка по стъпка.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

@@ -25,7 +25,6 @@ let lightbox;
 let lightboxImg;
 let lightboxCloseBtn;
 let importPlanBtn;
-let exportPlanBtn;
 let fileInput;
 let downloadTemplateBtn;
 let startSound;

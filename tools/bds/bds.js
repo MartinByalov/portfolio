@@ -185,7 +185,6 @@ let position = 0;      // Current typed position
 let wrongCharacters = 0;
 let totalKeystrokes = 0;
 let books = [...BUILTIN_BOOKS]; // Initialize with built-in books
-let hasMistake = false;
 
 // Map physical keycodes to BDS characters
 const CODE_TO_BDS = {};

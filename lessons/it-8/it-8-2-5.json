@@ -7,12 +7,9 @@
   "goal": "Учениците придобиват практически умения за хардуерна диагностика на мобилни устройства, изчисляване и избор на скоростни канали за файлов трансфер (MTP, Wi-Fi Direct, облак, Bluetooth), извършване на одит на системните разрешения за сигурност (Permissions & Sandbox) и оптимизация на консумацията на батерията и системната памет.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

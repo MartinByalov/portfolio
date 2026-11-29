@@ -81,15 +81,6 @@ export const sum = (arr, key) => arr.reduce((a, f) => a + f[key], 0);
 export const groupFiles = g => g.files.map(byName);
 export const saved = (size, z) => size > 0 ? 1 - z / size : 0;
 
-// Buckets for how much a group shrinks with Normal (Deflate level 6)
-export const BUCKETS = [
-  { id: 'none', label: 'почти нищо', hint: 'под 10 %' },
-  { id: 'some', label: 'частично', hint: '10 - 70 %' },
-  { id: 'most', label: 'много', hint: 'над 70 %' }
-];
-export function bucketOf(ratio) { return ratio < 0.10 ? 'none' : ratio < 0.70 ? 'some' : 'most'; }
-export function groupRatio(g) { const fs = groupFiles(g); return saved(sum(fs, 'size'), sum(fs, 'z6')); }
-
 export const fmtMB = bytes => (bytes / 1000000).toLocaleString('bg-BG', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB';
 export const fmtKB = bytes => Math.round(bytes / 1000).toLocaleString('bg-BG') + ' KB';
 export const TOTAL = sum(FILES, 'size');

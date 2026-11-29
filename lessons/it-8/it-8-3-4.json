@@ -7,12 +7,9 @@
   "goal": "Учениците прилагат практически умения за създаване на архиви в различни формати и саморазархивиращи се SFX архиви, редактират съдържанието на архив, обединяват и извличат папки и разпознават грешки при многотомни и повредени архиви.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

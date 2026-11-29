@@ -182,16 +182,6 @@ function renderLessonNavTags(course, lessonId, useTitles = false) {
     </div>`;
 }
 
-async function redirectToFirstCourse() {
-  const catalog = await getCatalog();
-  const firstAvailable = catalog.grades.flatMap(g => g.courses).find(c => c.available);
-  if (firstAvailable) {
-    location.hash = `#/course/${firstAvailable.id}`;
-  } else {
-    document.getElementById('view-root').innerHTML = '<p class="error-state">Няма налични курсове.</p>';
-  }
-}
-
 async function route() {
   const parts = parseHash();
   const viewRoot = document.getElementById('view-root');

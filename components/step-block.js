@@ -22,25 +22,6 @@ function getCleanText(text) {
   return text.replace(/(?:[\.\,\s\-\—]*)(?:\(|\[)?(?:Файл|файл|File|file):\s*([a-zA-Z0-9_\-\.\/]+)(?:\)|\])?/gi, '').trim();
 }
 
-function formatCaptionWithFileTag(caption, expectedFileName = '') {
-  if (!caption) {
-    if (expectedFileName) {
-      return `<span class="lesson-media-file-tag" title="Очакван файл"><i class="fas fa-file-image"></i> Файл: ${esc(expectedFileName)}</span>`;
-    }
-    return '';
-  }
-  const formatted = formatContent(caption);
-  let hasTag = false;
-  let res = formatted.replace(/(?:[\.\,\s\-\—]*)(?:\(|\[)?(?:Файл|файл|File|file):\s*([a-zA-Z0-9_\-\.\/]+)(?:\)|\])?/gi, function(match, filename) {
-    hasTag = true;
-    return ` <span class="lesson-media-file-tag" title="Очакван файл"><i class="fas fa-file-image"></i> Файл: ${filename}</span>`;
-  });
-  if (!hasTag && expectedFileName) {
-    res += ` <span class="lesson-media-file-tag" title="Очакван файл"><i class="fas fa-file-image"></i> Файл: ${esc(expectedFileName)}</span>`;
-  }
-  return res;
-}
-
 function renderItemMedia(media) {
   if (!media) return '';
   const rawPath = media.path || media.src || media.fileName || '';
@@ -152,12 +133,6 @@ function renderFloatMedia(media) {
       </div>
     `;
   }).join('');
-}
-
-function displayCleanTitle(title, path) {
-  if (!path) return title;
-  const rawFileName = path.replace(/^https?:\/\/[^\/]+\/(?:[^\/]+\/)*assets\//, '').split('/').pop();
-  return rawFileName && !title.includes(rawFileName) ? `${title} - ${rawFileName}` : title;
 }
 
 export function render(comp) {

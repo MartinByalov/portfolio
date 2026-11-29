@@ -140,10 +140,6 @@ export function toggle() {
   else void play();
 }
 
-export function getIsPlaying() {
-  return isPlaying;
-}
-
 function buttonTitle() {
   if (errorMessage) return errorMessage;
   if (isLoading) return 'Зареждане (Melodia) - натисни за спиране';

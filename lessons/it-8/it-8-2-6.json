@@ -6,12 +6,9 @@
   "goal": "Учениците разбират разликата между порт, интерфейс, контролер и драйвер, знаят предназначението на основните портове, проследяват процеса Plug and Play, умеят да прилагат алгоритъм за инсталиране, извършват диагностика в Device Manager и спазват правилата за безопасност и надеждна работа.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

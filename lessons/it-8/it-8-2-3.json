@@ -7,12 +7,9 @@
   "goal": "Учениците разбират ролята на операционната система като посредник между хардуера, софтуера и човека и могат да свържат основните ѝ функции с наблюдаеми процеси в реалната система.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

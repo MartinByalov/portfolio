@@ -162,7 +162,6 @@ export function initMediaPlaceholders() {
   const bindMediaContainer = (container) => {
     const img = container.querySelector('img');
     if (img) {
-      let retried = false;
 
       const handleSuccess = () => {
         container.classList.add('image-loaded');

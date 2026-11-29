@@ -393,7 +393,6 @@
             <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
             <script>
-                var storyCounter = 0;
                 var originalText = $("#storyParagraph").text();
 
                 $("textarea").on("keyup", function() {
@@ -565,7 +564,6 @@
                 // Слушател за клавиатурата
                 document.addEventListener("keypress", event => {
 
-                    var keyDown = event.code;
                     var keyPressed = event.code;
 
                     var keyElement = document.getElementById(keyPressed);

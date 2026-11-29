@@ -7,11 +7,6 @@ import * as Methodics from './methodics.js';
 export const MODE_STORAGE_KEY = 'platform-mode';
 let sidebarListeners = null;
 
-// Site root URL resolved from layout/ so navigation works at both dev root and /portfolio/
-const SITE_ROOT =
-  (typeof document !== 'undefined' && (document.querySelector('base')?.href || null)) ||
-  new URL('../', import.meta.url).href;
-
 export function getStoredMode() {
   try {
     const params = new URLSearchParams(location.search);

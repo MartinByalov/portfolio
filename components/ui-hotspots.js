@@ -22,7 +22,6 @@ export function render(comp) {
     + '</button>'
   ).join('');
 
-  const first = spots[0] || {};
   return '<div class="ui-hotspots-card" id="' + esc(id) + '">'
     + '<div class="interactive-card-header">'
     + '<div class="interactive-card-badge"><i class="fas fa-hand-pointer"></i><span>' + esc(title) + '</span></div>'

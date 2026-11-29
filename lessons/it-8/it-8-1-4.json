@@ -7,12 +7,9 @@
   "goal": "Овладяване на методи за ефективно търсене на файлове във файловата система на Windows 11 чрез филтри, логически оператори (AND, OR, NOT) и глобални символи (*, ?), работа с търсещи машини в интернет, оператори за точно търсене и критерии за оценка на достоверността.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

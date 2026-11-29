@@ -1,25 +1,8 @@
 // Interactive glossary and flashcards component
-import { resolveGlossaryImageUrl, resolveGlossaryRawUrl, getGlossaryFilename } from '../utils/glossaryMedia.js';
+import { resolveGlossaryImageUrl, getGlossaryFilename } from '../utils/glossaryMedia.js';
 import { openLightbox } from '../components/lightbox.js';
 
 let TERMS = [];
-
-// Extract plain text from HTML content
-function stripHtml(html) {
-  return String(html || '')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function blockToDefinition(content) {
-  const text = (content || [])
-    .filter(b => b && b.type === 'text')
-    .map(b => stripHtml(b.content))
-    .join(' ');
-  return text.length > 320 ? text.slice(0, 317).trimEnd() + '…' : text;
-}
 
 // Load terms from all courses and lessons
 async function loadTerms() {
@@ -281,7 +264,6 @@ export function initGlossaryPage() {
     closeFlash();
 
     const cdnUrl = resolveGlossaryImageUrl(term.term);
-    const rawFallbackUrl = resolveGlossaryRawUrl(term.term);
     const safeTerm = escapeHtmlGlossary(term.term);
     const safeFilename = escapeHtmlGlossary(getGlossaryFilename(term.term));
 

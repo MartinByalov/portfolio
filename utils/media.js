@@ -36,10 +36,6 @@ export function setMediaCdnBaseUrl(baseUrl) {
   mediaCdnBaseUrl = normalizeCdnBaseUrl(baseUrl);
 }
 
-export function getMediaCdnBaseUrl() {
-  return mediaCdnBaseUrl;
-}
-
 const DOWNLOAD_ONLY_EXT_RE = /\.(?:zip|rar|7z|docx?|xlsx?|pptx?|pdf|csv|txt)(?:[?#].*)?$/i;
 
 export function getCdnAssetUrl(relPath) {

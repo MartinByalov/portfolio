@@ -6,12 +6,9 @@
   "goal": "Практическо прилагане на умения за екипна работа в споделен документ, използване на коментари и история на версиите, спазване на правила за съвместна дейност и използване на групов електронен адрес.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

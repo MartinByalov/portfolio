@@ -129,7 +129,6 @@ export function init(comp) {
     rows.forEach(r => {
       const target = r.getAttribute('data-answer') || '';
       const sel = r.querySelector('.fill-select');
-      const ico = r.querySelector('.fill-status-ico');
       sel.disabled = true;
       const val = sel.value.trim().toLowerCase();
       if (val === '') {

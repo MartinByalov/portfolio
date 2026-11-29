@@ -77,7 +77,6 @@ export function init(comp) {
   cardEls.forEach(card => {
     const idx = parseInt(card.dataset.idx, 10);
     const targetMatch = card.dataset.match;
-    const item = items[idx];
     const select = card.querySelector('.person-match-select');
     const fb = card.querySelector('.person-fb-box');
 

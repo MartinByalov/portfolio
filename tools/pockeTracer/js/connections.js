@@ -93,7 +93,6 @@ const Connections = (() => {
       const toPort   = (toDev?.ports  || [])[portIndex];
       const fromType = normalize(fromPort?.type);
       const toType   = normalize(toPort?.type);
-      const isWifi   = currentType === 'wifi';
 
       const isEthernetPair = fromType === 'ethernet' && toType === 'ethernet';
       const isFiberPair    = fromType === 'fiber'    && toType === 'fiber';

@@ -328,8 +328,3 @@ export function initAboutAudio() {
 export function cleanupAboutAudio() {
   if (aboutAudioCleanup) aboutAudioCleanup();
 }
-
-export function cleanupAboutPage() {
-  closeGate();
-  if (aboutAudioCleanup) aboutAudioCleanup();
-}

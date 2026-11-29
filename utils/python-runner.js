@@ -63,7 +63,6 @@ function discard() {
   ready = false;
 }
 
-export const isBusy = () => Boolean(active);
 export const stop = () => active?.finish('stopped', { restart: true });
 
 // Resolves with { status, stdout, stderr, error, images }; status is ok, error, stopped, timeout, load-timeout, load-error or busy.

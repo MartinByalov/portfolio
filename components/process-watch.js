@@ -4,7 +4,7 @@
 // loses its work. In Startup apps the learner disables an entry and restarts the computer, which is
 // the step that actually removes the load. Discoveries go into a notebook below the window.
 
-import { getPc, hasLearnerPc, onPc } from './l31-pc.js';
+import { getPc, onPc } from './l31-pc.js';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

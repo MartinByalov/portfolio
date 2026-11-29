@@ -17,7 +17,6 @@ const referenceTextDisplay = document.getElementById('referenceText');
 const downloadButton = document.getElementById('downloadButton');
 const fileUpload = document.getElementById('fileUpload');
 const wordCountDisplay = document.getElementById('wordCountDisplay');
-const statsContainer = document.querySelector('.stats-container');
 let isTimerRunning = false;
 let startTime = 0;
 let timerInterval = null;

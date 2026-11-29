@@ -4,7 +4,7 @@
 // the installation wrote. Deleting the program folder by hand breaks the uninstaller. "Провери
 // компютъра" lists what is still left (only where to look) and what was removed by mistake.
 
-import { getPc, hasLearnerPc, onPc } from './l31-pc.js';
+import { getPc, onPc } from './l31-pc.js';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({

@@ -7,12 +7,9 @@
   "goal": "Практическо овладяване на техники за разширено търсене в интернет и локалната файлова система, сигурно споделяне на ресурси в облачна среда и критичен анализ на намерената информация чрез решаване на реални практически казуси.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

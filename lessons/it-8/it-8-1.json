@@ -6,12 +6,9 @@
   "goal": "Актуализиране на знанията за компютърните системи, интернет технологиите и приложното програмно осигуряване.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

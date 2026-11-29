@@ -141,7 +141,6 @@ export function init(comp) {
   const explanationEl = root.querySelector(`[id$="-explanation-text"]`);
   const tabButtons = root.querySelectorAll('.sensor-tab-btn');
 
-  let activeSensor = 'accel';
 
   const sensorConfigs = {
     accel: {
@@ -674,7 +673,6 @@ export function init(comp) {
   };
 
   function switchTab(sensorId) {
-    activeSensor = sensorId;
     tabButtons.forEach(btn => {
       const isTarget = btn.getAttribute('data-sensor') === sensorId;
       btn.style.borderColor = isTarget ? 'var(--accent-blue, #3b82f6)' : 'var(--border-color, #e2e8f0)';

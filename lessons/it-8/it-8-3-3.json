@@ -7,12 +7,9 @@
   "goal": "Учениците разграничават архивиране от компресиране и компресия със загуба от компресия без загуба, умеят да избират подходящи настройки на архива според целта и планират надеждно съхранение на резервни копия.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

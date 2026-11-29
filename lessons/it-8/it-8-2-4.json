@@ -6,12 +6,9 @@
   "goal": "Учениците разбират вътрешната архитектура на мобилните устройства (SoC, капацитивни екрани, сензори), принципите на клетъчната комуникация (Handover, 1G-5G) и безжичните технологии (NFC, Bluetooth, Wi-Fi), разликите между Android и iOS и умеят да диагностицират хардуерните параметри на своето устройство и да избират оптимални канали за файлов трансфер.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },

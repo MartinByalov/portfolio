@@ -7,12 +7,9 @@
   "goal": "Овладяване на знания и умения за работа в среди за електронно обучение (LMS), облачни услуги, правилно задаване на права за достъп, съвместно редактиране на документи и провеждане на безопасни онлайн сесии.",
   "layout": {
     "type": "lesson",
-    "contentWidth": "wide",
-    "planType": "accordion",
     "accordion": {
       "itemsAlign": "stretch",
       "titleAlign": "left",
-      "contentInsideItem": true,
       "singleOpen": false
     }
   },
@@ -35,13 +32,11 @@
               "id": "lms-architecture",
               "title": "Система за управление на обучението (LMS)",
               "visualType": "lms-ecosystem-diagram",
-              "mediaInstruction": "(добави безплатна интерактивна диаграма)",
               "mediaSpec": {
                 "aspectRatio": "16:9",
                 "assetPath": "it-8-1-2/classRoom.webp",
                 "centerDevice": {
-                  "title": "Моят курс (LMS)",
-                  "screenPrompt": "Educational UI dashboard showing course units, calendar, assignments, and progress circle"
+                  "title": "Моят курс (LMS)"
                 },
                 "modules": [
                   {
@@ -101,7 +96,6 @@
               "id": "sync-async-comparison",
               "title": "Синхронно vs Асинхронно обучение",
               "visualType": "comparison-cards-sync",
-              "mediaInstruction": "(добави безплатна илюстрация)",
               "mediaSpec": {
                 "cards": [
                   {
@@ -143,7 +137,6 @@
             {
               "type": "ui-mockup",
               "id": "cloud-drive-interface",
-              "mediaInstruction": "(добави безплатно изображение)",
               "mediaSpec": {
                 "component": "CloudStorageMockup",
                 "assetPath": "it-8-1-2/googleDrive.mp4",
@@ -183,7 +176,6 @@
               "type": "infographic",
               "id": "permissions-matrix-view",
               "title": "Права за достъп при споделяне",
-              "mediaInstruction": "(добави безплатна инфографика)",
               "mediaSpec": {
                 "permissions": [
                   {
@@ -207,48 +199,9 @@
                     "color": "#10B981",
                     "icon": "fas fa-pen-to-square"
                   }
-                ],
-                "equalHeight": true,
-                "equalSize": true
+                ]
               },
               "visualType": "comparison-cards-sync"
-            },
-            {
-              "type": "visualization",
-              "id": "sharing-algorithm-flow",
-              "title": "5-стъпков алгоритъм за споделяне на файл или папка",
-              "visualType": "equal-boxes",
-              "mediaInstruction": "(добави безплатна илюстрация)",
-              "mediaSpec": {
-                "steps": [
-                  {
-                    "num": 1,
-                    "label": "Избери файл/папка",
-                    "icon": "fas fa-file"
-                  },
-                  {
-                    "num": 2,
-                    "label": "Отвори „Споделяне“",
-                    "icon": "fas fa-share-alt"
-                  },
-                  {
-                    "num": 3,
-                    "label": "Добави хора / връзка",
-                    "icon": "fas fa-user-plus"
-                  },
-                  {
-                    "num": 4,
-                    "label": "Задай права",
-                    "icon": "fas fa-user-shield"
-                  },
-                  {
-                    "num": 5,
-                    "label": "Изпрати поканата",
-                    "icon": "fas fa-paper-plane"
-                  }
-                ],
-                "warningNotice": "⚠️ Винаги проверявай правата преди изпращане на публична връзка!"
-              }
             }
           ]
         },
@@ -260,7 +213,6 @@
               "type": "ui-mockup",
               "id": "collab-document-editor",
               "title": "Съвместно редактиране",
-              "mediaInstruction": "(добави безплатно изображение)",
               "mediaSpec": {
                 "component": "RealtimeDocumentEditor",
                 "documentTitle": "Проект - Опазване на околната среда.docx",
@@ -309,24 +261,6 @@
                   }
                 ],
                 "featureHighlight": "Историята на версиите (Version History) позволява възстановяване на предишни промени."
-              }
-            },
-            {
-              "type": "visualization",
-              "id": "group-email-architecture",
-              "title": "Групов електронен адрес",
-              "visualType": "group-email-diagram",
-              "mediaInstruction": "(добави безплатна илюстрация)",
-              "mediaSpec": {
-                "centralAddress": "class8a@school.bg",
-                "description": "Един изпратен имейл достига автоматично до всички членове на групата",
-                "recipients": [
-                  "Ученик 1",
-                  "Ученик 2",
-                  "Ученик 3",
-                  "Ученик 4",
-                  "Ученик 5"
-                ]
               }
             },
             {
@@ -394,84 +328,15 @@
               "type": "video",
               "id": "online-session-video",
               "title": "",
-              "mediaInstruction": "(добави безплатно видео)",
               "mediaSpec": {
                 "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1",
                 "duration": "04:10",
-                "thumbnailPrompt": "UI mockup of an online video conference lesson with participants, raised hand icon, screen share focus and a privacy recording banner",
                 "topicsCovered": [
                   "Роли: Организатор, Модератор и Участници",
                   "Безопасно споделяне само на конкретен прозорец (не на целия плот)",
                   "Етични правила за аудио- и видеозапис"
                 ]
               }
-            },
-            {
-              "type": "visualization",
-              "id": "session-rules",
-              "title": "Правила за провеждане на онлайн сесия и запис",
-              "visualType": "session-rules",
-              "mediaInstruction": "(добави безплатна илюстрация)",
-              "mediaSpec": {
-                "rules": [
-                  {
-                    "icon": "fas fa-user-check",
-                    "title": "Идентификация",
-                    "desc": "Всички участници трябва да се идентифицират с истинско име"
-                  },
-                  {
-                    "icon": "fas fa-microphone-slash",
-                    "title": "Заглушаване",
-                    "desc": "Микрофонът се заглушава, когато не се говори"
-                  },
-                  {
-                    "icon": "fas fa-video",
-                    "title": "Камера",
-                    "desc": "Камерата се включва по желание или по указание на преподавателя"
-                  },
-                  {
-                    "icon": "fas fa-hand-paper",
-                    "title": "Вдигане на ръка",
-                    "desc": "За въпроси се използва функцията за вдигане на ръка"
-                  },
-                  {
-                    "icon": "fas fa-comments",
-                    "title": "Чат",
-                    "desc": "Чатът се използва за въпроси и ресурси, не за лични разговори"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "checklist-2x2",
-              "id": "online-session-rules-grid",
-              "title": "Чек-лист за безопасна онлайн сесия и видеозапис",
-              "mediaInstruction": "(добави безплатна инфографика)",
-              "mediaSpec": {
-                "items": [
-                  {
-                    "icon": "fas fa-shield-alt",
-                    "title": "Защитена връзка",
-                    "desc": "Използвайте защитена интернет връзка и актуален браузър"
-                  },
-                  {
-                    "icon": "fas fa-user-check",
-                    "title": "Проверка на участниците",
-                    "desc": "Уверете се, че само оторизирани лица имат достъп"
-                  },
-                  {
-                    "icon": "fas fa-file-signature",
-                    "title": "Съгласие за запис",
-                    "desc": "Получете писмено съгласие от всички участници преди запис"
-                  },
-                  {
-                    "icon": "fas fa-database",
-                    "title": "Съхранение на записите",
-                    "desc": "Съхранявайте записите на защитено място с ограничен достъп"
-                  }
-                ]
-              },
-              "visualType": "checklist-2x2"
             }
           ]
         }

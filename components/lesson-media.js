@@ -95,82 +95,12 @@ function renderFlowchart(spec) {
 
 // Smartphone chat mockup
 
-function renderChatMockup(spec) {
-  const msgs = (spec.messages || []).map(m =>
-    '<div class="chat-bubble" style="background:' + esc(m.bubbleColor || '#DBEAFE') + '">'
-    + '<span class="chat-sender">' + esc(m.sender || '') + '</span>'
-    + '<span class="chat-text">' + esc(m.text || '') + '</span>'
-    + '</div>'
-  ).join('');
-  const side = (spec.sideBarMediaTypes || []).map(t =>
-    '<div class="mockup-side-item">'
-    + '<span class="mockup-side-dot" style="background:' + esc(t.color) + '"></span>'
-    + esc(t.label || '')
-    + '</div>'
-  ).join('');
-  return '<div class="chat-mockup">'
-    + '<div class="mockup-phone">'
-    + '<div class="mockup-screen-header"><i class="fas fa-users"></i> ' + esc(spec.header || '') + '</div>'
-    + '<div class="mockup-messages">' + msgs + '</div>'
-    + '<div class="mockup-input"><span>Напишете съобщение…</span><i class="fas fa-paper-plane"></i></div>'
-    + '</div>'
-    + '<div class="mockup-side">'
-    + '<div class="mockup-side-title">Медийни типове</div>' + side
-    + '</div>'
-    + '</div>';
-}
 
 // Blog page mockup
 
-function renderBlogMockup(spec) {
-  const ph = spec.imagePlaceholder || {};
-  const chips = (spec.mediaTypesUsed || []).map(t =>
-    '<span class="blog-chip">' + esc(t) + '</span>'
-  ).join('');
-  const side = spec.authorSidebar || {};
-  const cb = spec.commentsBlock || {};
-  return '<div class="blog-mockup">'
-    + '<div class="blog-main">'
-    + '<div class="blog-header">' + esc(spec.header || '') + '</div>'
-    + '<div class="blog-post-title">' + esc(spec.postTitle || '') + '</div>'
-    + (spec.date ? '<div class="blog-date">' + esc(spec.date) + '</div>' : '')
-    + '<div class="blog-photo"><i class="fas fa-camera-retro"></i>'
-    + '<span>' + esc(ph.alt || '') + '</span></div>'
-    + (chips ? '<div class="blog-chips">' + chips + '</div>' : '')
-    + '</div>'
-    + '<aside class="blog-side">'
-    + '<div class="blog-author">'
-    + '<span class="blog-avatar" style="background:' + esc(side.avatarColor || '#EC4899') + '">'
-    + '<i class="fas fa-user"></i></span>'
-    + esc(side.name || '')
-    + '</div>'
-    + '<div class="blog-comments"><p>' + esc(cb.text || '') + '</p>'
-    + (cb.badge ? '<span class="blog-badge">' + esc(cb.badge) + '</span>' : '')
-    + (cb.buttonText ? '<span class="blog-btn">' + esc(cb.buttonText) + '</span>' : '')
-    + '</div>'
-    + '</aside>'
-    + '</div>';
-}
 
 // Privacy settings panel mockup
 
-function renderPrivacyMockup(spec) {
-  const fields = (spec.fields || []).map(f =>
-    '<div class="privacy-field">'
-    + '<div class="privacy-label">' + esc(f.label || '') + '</div>'
-    + '<div class="privacy-options">'
-    + (f.options || []).map(o =>
-      '<span class="pp-option' + (o === f.selected ? ' selected' : '') + '">'
-      + '<span class="pp-dot"></span>' + esc(o) + '</span>'
-    ).join('')
-    + '</div>'
-    + '</div>'
-  ).join('');
-  return '<div class="privacy-mockup">'
-    + '<div class="privacy-header"><i class="fas fa-shield-halved"></i> Настройки за поверителност</div>'
-    + fields
-    + '</div>';
-}
 
 // Infographic grid component
 
@@ -460,29 +390,16 @@ function renderPermissionMatrix(spec) {
   return '<div class="perm-matrix-grid">' + cards + '</div>';
 }
 
-// Multi-step flowchart for sharing resources
-function renderFlowchartSteps(spec) {
-  const stepsHtml = (spec.steps || []).map((s, idx, arr) =>
-    '<div class="step-card">'
-    + '<div class="step-num">' + esc(s.num || (idx + 1)) + '</div>'
-    + '<div class="step-ico"><i class="' + esc(s.icon || 'fas fa-check') + '"></i></div>'
-    + '<div class="step-text">' + esc(s.label || '') + '</div>'
-    + '</div>'
-    + (idx < arr.length - 1 ? '<div class="step-arrow"><i class="fas fa-chevron-right"></i></div>' : '')
-  ).join('');
-
-  const warning = spec.warningNotice
-    ? '<div class="flow-warning-box"><i class="fas fa-exclamation-triangle"></i> <span>' + esc(spec.warningNotice) + '</span></div>'
-    : '';
-
-  return '<div class="flowchart-steps-container">'
-    + '<div class="flowchart-steps-track">' + stepsHtml + '</div>'
-    + warning
-    + '</div>';
-}
 
 // Real-time collaborative document editor mockup (live interactive simulation)
+// The three pieces of editorContent: the text Maria starts from, what Maria types, and Ivan's text
+function editorTexts(spec) {
+  const [maria = '', mariaAdds = '', ivan = ''] = (spec.editorContent || []).map(part => part.text);
+  return { maria, mariaAdds, ivan: ivan.trim() };
+}
+
 function renderRealtimeDocEditor(spec) {
+  const text = editorTexts(spec);
   const defaultUsers = [
     { name: 'Мария Иванова', color: '#10B981', avatar: 'M', key: 'maria' },
     { name: 'Иван Петров', color: '#8B5CF6', avatar: 'I', key: 'ivan' }
@@ -566,12 +483,12 @@ function renderRealtimeDocEditor(spec) {
     + '</div>'
     + '<div class="editor-page-content" data-rt-doc>'
     + '<p class="editor-para" data-rt-para="maria">'
-    + '<span data-rt-base="maria">България разполага с богати природни ресурси.</span>'
+    + '<span data-rt-base="maria">' + esc(text.maria) + '</span>'
     + '<span class="rt-typed-chunk" data-rt-typed="maria"></span>'
     + '<span class="live-cursor" style="border-left-color:#10B981"><span class="cursor-flag" style="background:#10B981">Мария</span></span>'
     + '</p>'
     + '<p class="editor-para" data-rt-para="ivan">'
-    + '<span data-rt-base="ivan">Нашата цел е опазване на биологичното разнообразие.</span>'
+    + '<span data-rt-base="ivan">' + esc(text.ivan) + '</span>'
     + '<span class="rt-typed-chunk" data-rt-typed="ivan"></span>'
     + '<span class="live-cursor" style="border-left-color:#8B5CF6"><span class="cursor-flag" style="background:#8B5CF6">Иван</span></span>'
     + '</p>'
@@ -600,33 +517,6 @@ function renderRealtimeDocEditor(spec) {
     + '</div>';
 }
 
-// Group email distribution diagram
-function renderGroupEmailDiagram(spec) {
-  const recipients = (spec.recipients || []).map(r =>
-    '<span class="recipient-pill"><i class="fas fa-user-graduate"></i> ' + esc(r) + '</span>'
-  ).join('');
-
-  return '<div class="group-email-diagram">'
-    + '<div class="email-broadcast-wrap">'
-    + '<div class="email-sender-box">'
-    + '<div class="email-icon"><i class="fas fa-paper-plane"></i></div>'
-    + '<div class="email-sender-title">Подател</div>'
-    + '<div class="email-sender-sub">Учител / Ученик</div>'
-    + '</div>'
-    + '<div class="email-flow-arrow"><i class="fas fa-arrow-right"></i></div>'
-    + '<div class="email-hub-box">'
-    + '<div class="hub-badge"><i class="fas fa-mail-bulk"></i> Групов адрес</div>'
-    + '<div class="hub-address">' + esc(spec.centralAddress || '') + '</div>'
-    + '<div class="hub-desc">' + esc(spec.description || '') + '</div>'
-    + '</div>'
-    + '<div class="email-flow-arrow"><i class="fas fa-arrow-right"></i></div>'
-    + '<div class="email-recipients-box">'
-    + '<div class="recipients-title"><i class="fas fa-users"></i> Получават едновременно:</div>'
-    + '<div class="recipients-grid">' + recipients + '</div>'
-    + '</div>'
-    + '</div>'
-    + '</div>';
-}
 
 // Video lesson preview block
 function renderVideoBlock(b) {
@@ -669,226 +559,9 @@ function renderVideoBlock(b) {
 
 // Google Forms UI Mockups for Lesson 1.3
 
-function renderGoogleFormsQuizSettingsUI(spec) {
-  return `
-    <div class="gforms-mockup">
-      <div class="gforms-topbar">
-        <div class="gforms-left">
-          <i class="fas fa-file-lines gforms-purple-icon"></i>
-          <span class="gforms-title">Тест по Информационни технологии - 8. клас</span>
-          <span class="gforms-folder"><i class="far fa-folder"></i></span>
-          <span class="gforms-star"><i class="far fa-star"></i></span>
-        </div>
-        <div class="gforms-tabs">
-          <span class="gforms-tab">Въпроси</span>
-          <span class="gforms-tab">Отговори <span class="gforms-badge-zero">0</span></span>
-          <span class="gforms-tab active">Настройки</span>
-        </div>
-        <div class="gforms-right">
-          <span class="gforms-btn-preview"><i class="far fa-eye"></i></span>
-          <span class="gforms-btn-send"><i class="fas fa-paper-plane"></i> Изпрати</span>
-        </div>
-      </div>
 
-      <div class="gforms-settings-container">
-        <div class="gforms-setting-card primary-setting">
-          <div class="gforms-setting-row">
-            <div class="gforms-setting-info">
-              <div class="gforms-setting-name"><i class="fas fa-award text-purple-600"></i> Направете това тест (Make this a quiz)</div>
-              <div class="gforms-setting-sub">Задавайте точкови стойности, избирайте верни отговори и осигурете автоматично оценяване на теста.</div>
-            </div>
-            <div class="gforms-switch active"><span class="gforms-switch-knob"></span></div>
-          </div>
-          <div class="gforms-quiz-suboptions">
-            <div class="gforms-sub-header">Публикуване на оценките (Release grades):</div>
-            <label class="gforms-radio-mock checked">
-              <span class="gforms-radio-dot"></span>
-              <span><strong>Веднага след всяко изпращане</strong> (Immediately after each submission)</span>
-            </label>
-            <label class="gforms-radio-mock">
-              <span class="gforms-radio-dot"></span>
-              <span>По-късно, след ръчна проверка (Later, after manual review)</span>
-            </label>
-          </div>
-        </div>
 
-        <div class="gforms-setting-card">
-          <div class="gforms-setting-card-title"><i class="fas fa-shield-halved text-purple-600"></i> Събиране на отговори и сигурност</div>
-          <div class="gforms-setting-row">
-            <div class="gforms-setting-info">
-              <div class="gforms-setting-name">Събиране на имейл адреси (Collect email addresses)</div>
-              <div class="gforms-setting-sub">Задължително идентифициране на учениците от училищната общност.</div>
-            </div>
-            <div class="gforms-badge-on">Проверени (Verified)</div>
-          </div>
-          <div class="gforms-setting-row">
-            <div class="gforms-setting-info">
-              <div class="gforms-setting-name">Ограничаване до 1 отговор (Limit to 1 response)</div>
-              <div class="gforms-setting-sub">Учениците попълват теста само веднъж чрез своя акаунт.</div>
-            </div>
-            <div class="gforms-switch active"><span class="gforms-switch-knob"></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
 
-function renderGoogleFormsQuestionTypesUI(spec) {
-  return `
-    <div class="gforms-mockup">
-      <div class="gforms-topbar">
-        <div class="gforms-left">
-          <i class="fas fa-file-lines gforms-purple-icon"></i>
-          <span class="gforms-title">Тест по Информационни технологии - 8. клас</span>
-        </div>
-        <div class="gforms-tabs">
-          <span class="gforms-tab active">Въпроси</span>
-          <span class="gforms-tab">Отговори</span>
-          <span class="gforms-tab">Настройки</span>
-        </div>
-      </div>
-
-      <div class="gforms-editor-area">
-        <div class="gforms-question-card active">
-          <div class="gforms-q-top">
-            <div class="gforms-q-input-wrap">
-              <input type="text" class="gforms-q-input" value="Кои са главните компоненти на съвременната компютърна система?" readonly>
-            </div>
-            <div class="gforms-q-type-dropdown-preview">
-              <span class="gforms-type-current"><i class="far fa-square-check text-purple-600"></i> Квадратчета (Checkboxes) <i class="fas fa-caret-down"></i></span>
-            </div>
-          </div>
-
-          <!-- Simulated dropdown showcasing types -->
-          <div class="gforms-dropdown-menu-mock">
-            <div class="gforms-menu-title"><i class="fas fa-list-check text-purple-600"></i> Видове въпроси в Google Forms за теста:</div>
-            <div class="gforms-types-grid">
-              <div class="gforms-type-item"><i class="fas fa-align-left text-slate-500"></i> Кратък отговор (Short answer) <span class="gforms-hint-pill">Име, Имейл</span></div>
-              <div class="gforms-type-item"><i class="fas fa-bars-staggered text-slate-500"></i> Абзац (Paragraph) <span class="gforms-hint-pill">Разширен текст</span></div>
-              <div class="gforms-type-item"><i class="far fa-circle-dot text-slate-500"></i> Множествен избор (Multiple choice) <span class="gforms-hint-pill">1 верен отговор</span></div>
-              <div class="gforms-type-item selected"><i class="far fa-square-check text-purple-600"></i> <strong>Квадратчета (Checkboxes)</strong> <span class="gforms-hint-pill purple">няколко верни</span></div>
-              <div class="gforms-type-item"><i class="far fa-circle-down text-slate-500"></i> Падащо меню (Dropdown) <span class="gforms-hint-pill">Избор на клас</span></div>
-              <div class="gforms-type-item"><i class="fas fa-arrows-left-right text-slate-500"></i> Линейна скала (Linear scale) <span class="gforms-hint-pill">Самооценка 1-5</span></div>
-              <div class="gforms-type-item"><i class="fas fa-border-all text-slate-500"></i> Мрежа от квадратчета (Grid) <span class="gforms-hint-pill">Съпоставяне</span></div>
-            </div>
-          </div>
-
-          <div class="gforms-q-media-cta">
-            <span class="gforms-image-btn"><i class="far fa-image text-purple-600"></i> Вмъкване на снимка ('photo_metadata.jpg')</span>
-            <span class="gforms-req-toggle">Задължително (Required) <span class="gforms-switch active"><span class="gforms-switch-knob"></span></span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderGoogleFormsAnswerKeyUI(spec) {
-  return `
-    <div class="gforms-mockup">
-      <div class="gforms-topbar">
-        <div class="gforms-left">
-          <i class="fas fa-file-lines gforms-purple-icon"></i>
-          <span class="gforms-title">Тест по Информационни технологии · Настройка на Answer Key</span>
-        </div>
-      </div>
-
-      <div class="gforms-editor-area">
-        <div class="gforms-question-card answer-key-mode">
-          <div class="gforms-answer-key-banner">
-            <div class="gforms-ak-title"><i class="fas fa-key text-emerald-600"></i> Ключ за верни отговори (Answer Key)</div>
-            <div class="gforms-points-box">
-              <span>Точки:</span>
-              <span class="gforms-points-stepper"><strong>2</strong> т.</span>
-            </div>
-          </div>
-
-          <p class="gforms-q-static">Кои са главните компоненти на съвременната компютърна система?</p>
-
-          <div class="gforms-options-checkable">
-            <div class="gforms-opt-row correct">
-              <i class="fas fa-circle-check text-emerald-600"></i>
-              <span class="gforms-opt-text"><strong>Хардуер (Hardware)</strong> - физическите устройства</span>
-              <span class="gforms-opt-badge-correct">Верен отговор</span>
-            </div>
-            <div class="gforms-opt-row correct">
-              <i class="fas fa-circle-check text-emerald-600"></i>
-              <span class="gforms-opt-text"><strong>Софтуер (Software)</strong> - програмите и ОС</span>
-              <span class="gforms-opt-badge-correct">Верен отговор</span>
-            </div>
-            <div class="gforms-opt-row correct">
-              <i class="fas fa-circle-check text-emerald-600"></i>
-              <span class="gforms-opt-text"><strong>Потребителски данни (Data)</strong> - информацията</span>
-              <span class="gforms-opt-badge-correct">Верен отговор</span>
-            </div>
-            <div class="gforms-opt-row">
-              <i class="far fa-circle text-slate-300"></i>
-              <span class="gforms-opt-text">Електрически трансформатор</span>
-            </div>
-          </div>
-
-          <div class="gforms-feedback-block">
-            <div class="gforms-feedback-header"><i class="fas fa-comment-dots text-purple-600"></i> Обратна връзка при отговаряне:</div>
-            <div class="gforms-feedback-body">„Компютърната система представлява единство от хардуер, софтуер и данни, обработвани от потребителя.“</div>
-          </div>
-
-          <div class="gforms-ak-footer">
-            <button type="button" class="gforms-btn-done"><i class="fas fa-check"></i> Готово (Done)</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderGoogleFormsShareLinkUI(spec) {
-  return `
-    <div class="gforms-mockup">
-      <div class="gforms-send-modal-backdrop">
-        <div class="gforms-send-modal">
-          <div class="gforms-modal-header">
-            <h5><i class="fas fa-share-nodes text-purple-600"></i> Изпращане на формуляр (Send form)</h5>
-            <span class="gforms-modal-close">&times;</span>
-          </div>
-
-          <div class="gforms-send-tabs">
-            <span class="gforms-send-tab"><i class="far fa-envelope"></i> Имейл</span>
-            <span class="gforms-send-tab active"><i class="fas fa-link"></i> Връзка (Link)</span>
-            <span class="gforms-send-tab"><i class="fas fa-code"></i> HTML вграждане</span>
-          </div>
-
-          <div class="gforms-send-body">
-            <label class="gforms-link-label">Връзка за попълване на теста от съучениците:</label>
-            <div class="gforms-link-input-row">
-              <input type="text" class="gforms-link-field" value="https://forms.gle/xK89Qv4Rt2m9IT8" readonly>
-              <button type="button" class="gforms-btn-copy-action"><i class="fas fa-copy"></i> Копиране</button>
-            </div>
-
-            <div class="gforms-shorten-checkbox-row">
-              <label class="gforms-checkbox-custom">
-                <input type="checkbox" checked disabled>
-                <span class="gforms-chk-box"><i class="fas fa-check"></i></span>
-                <span><strong>Скъсяване на URL адреса (Shorten URL)</strong></span>
-              </label>
-              <span class="gforms-tip-pill"><i class="fas fa-wand-magic-sparkles"></i> Препоръчително за лесно споделяне</span>
-            </div>
-
-            <div class="gforms-security-notice">
-              <i class="fas fa-shield-halved text-purple-600"></i>
-              <span>Формулярът автоматично ще изисква вход с училищен Google акаунт и ще запише имейла на респондента.</span>
-            </div>
-          </div>
-
-          <div class="gforms-modal-footer">
-            <button type="button" class="gforms-btn-cancel">Отказ</button>
-            <button type="button" class="gforms-btn-primary"><i class="fas fa-copy"></i> Копирай връзката</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
 
 // 2x2 grid infographic (also supports grid-2x3 / 5-card layouts via same card style)
 function renderInfographicGrid2x2(spec) {
@@ -908,33 +581,6 @@ function renderInfographicGrid2x2(spec) {
   return '<div class="infographic-2x2-grid ' + esc(layoutClass) + '">' + cards + '</div>';
 }
 
-// Session rules cards with optional start button
-function renderSessionRules(spec) {
-  const rules = (spec.rules || []).map(r =>
-    '<div class="session-rule-card">'
-    + '<div class="session-rule-icon">'
-    + '<i class="' + esc(r.icon || 'fas fa-check-circle') + '"></i>'
-    + '</div>'
-    + '<div class="session-rule-body">'
-    + '<div class="session-rule-title">' + esc(r.title || '') + '</div>'
-    + (r.desc ? '<div class="session-rule-desc">' + esc(r.desc || '') + '</div>' : '')
-    + '</div>'
-    + '</div>'
-  ).join('');
-
-  const startBtn = spec.startButton
-    ? '<div class="session-rules-start">'
-    + '<a href="' + esc(spec.startButton.href || '') + '" class="session-start-btn">'
-    + '<i class="fas fa-play"></i> ' + esc(spec.startButton.text || 'Старт')
-    + '</a>'
-    + '</div>'
-    : '';
-
-  return '<div class="session-rules">'
-    + rules
-    + startBtn
-    + '</div>';
-}
 
 // Block dispatcher
 
@@ -948,9 +594,6 @@ export function renderRichBlock(b) {
       case 'flowchart-horizontal':   return vizWrapper(b, renderFlowchart(spec));
       case 'lms-ecosystem-diagram':  return vizWrapper(b, renderLmsEcosystem(spec, b));
       case 'comparison-cards-sync':  return vizWrapper(b, renderComparisonCardsSync(spec));
-      case 'permission-matrix':      return vizWrapper(b, renderPermissionMatrix(spec));
-      case 'flowchart-steps':        return vizWrapper(b, renderFlowchartSteps(spec));
-      case 'session-rules':         return vizWrapper(b, renderSessionRules(spec));
       case 'online-session-screenshare-ill': return vizWrapper(b, renderOnlineSessionScreenshareIll());
       case 'online-session-moderation-ill':  return vizWrapper(b, renderOnlineSessionModerationIll());
       case 'online-session-recording-ill':   return vizWrapper(b, renderOnlineSessionRecordingIll());
@@ -959,15 +602,8 @@ export function renderRichBlock(b) {
   }
   if (b.type === 'ui-mockup') {
     let inner = '';
-    if (spec.component === 'SmartphoneChatMockup')        inner = renderChatMockup(spec);
-    else if (spec.component === 'BlogPageMockup')         inner = renderBlogMockup(spec);
-    else if (spec.component === 'PrivacySettingsPanel')   inner = renderPrivacyMockup(spec);
-    else if (spec.component === 'CloudStorageMockup' || spec.component === 'CloudStorageRealUI') inner = renderCloudStorageMockup(spec, b);
-    else if (spec.component === 'RealtimeDocumentEditor' || spec.component === 'RealtimeDocumentEditorUI') inner = renderRealtimeDocEditor(spec);
-    else if (spec.component === 'GoogleFormsQuizSettingsUI') inner = renderGoogleFormsQuizSettingsUI(spec);
-    else if (spec.component === 'GoogleFormsQuestionTypesUI') inner = renderGoogleFormsQuestionTypesUI(spec);
-    else if (spec.component === 'GoogleFormsAnswerKeyUI') inner = renderGoogleFormsAnswerKeyUI(spec);
-    else if (spec.component === 'GoogleFormsShareLinkUI') inner = renderGoogleFormsShareLinkUI(spec);
+    if (spec.component === 'CloudStorageMockup') inner = renderCloudStorageMockup(spec, b);
+    else if (spec.component === 'RealtimeDocumentEditor') inner = renderRealtimeDocEditor(spec);
     else return '<!-- unknown ui-mockup component: ' + esc(spec.component) + ' -->';
     return vizWrapper(b, inner);
   }
@@ -986,11 +622,12 @@ export function renderRichBlock(b) {
   return '<!-- unknown rich media block: ' + esc(b.type) + ' -->';
 }
 
-function initRealtimeDocEditor(el) {
+function initRealtimeDocEditor(el, spec) {
   if (!el || el.dataset.rtBound === '1') return;
   el.dataset.rtBound = '1';
 
-  const MARIA_TEXT = ' В този проект разглеждаме националните паркове Рила, Пирин и Централен Балкан.';
+  const text = editorTexts(spec);
+  const MARIA_TEXT = text.mariaAdds;
   const IVAN_TEXT = ' Национален парк Рила е най-големият в България и опазва редки видове.';
 
   const saveStatus = el.querySelector('[data-rt-save-status]');
@@ -1033,9 +670,9 @@ function initRealtimeDocEditor(el) {
       label: 'Текуща версия',
       time: 'Сега',
       author: 'Мария и Иван',
-      mariaBase: 'България разполага с богати природни ресурси.',
+      mariaBase: text.maria,
       mariaExtra: MARIA_TEXT,
-      ivanBase: 'Нашата цел е опазване на биологичното разнообразие.',
+      ivanBase: text.ivan,
       ivanExtra: IVAN_TEXT,
       student: ''
     },
@@ -1044,9 +681,9 @@ function initRealtimeDocEditor(el) {
       label: 'Версия 2 - Добавена информация за Рила',
       time: '10:19',
       author: 'Иван Петров',
-      mariaBase: 'България разполага с богати природни ресурси.',
-      mariaExtra: ' В този проект разглеждаме националните паркове.',
-      ivanBase: 'Нашата цел е опазване на биологичното разнообразие.',
+      mariaBase: text.maria,
+      mariaExtra: MARIA_TEXT,
+      ivanBase: text.ivan,
       ivanExtra: ' Национален парк Рила е най-големият в България.',
       student: ''
     },
@@ -1055,9 +692,9 @@ function initRealtimeDocEditor(el) {
       label: 'Версия 1 - Първоначален текст',
       time: '10:12',
       author: 'Мария Иванова',
-      mariaBase: 'България разполага с богати природни ресурси.',
+      mariaBase: text.maria,
       mariaExtra: '',
-      ivanBase: 'Нашата цел е опазване на биологичното разнообразие.',
+      ivanBase: text.ivan,
       ivanExtra: '',
       student: ''
     }
@@ -1600,10 +1237,10 @@ function renderOnlineSessionRecordingIll() {
 export function initRichBlock(b, root = document) {
   if (!b || !b.id) return;
   const spec = b.mediaSpec || {};
-  if (b.type === 'ui-mockup' && (spec.component === 'RealtimeDocumentEditor' || spec.component === 'RealtimeDocumentEditorUI')) {
+  if (b.type === 'ui-mockup' && spec.component === 'RealtimeDocumentEditor') {
     const scope = (root && root.querySelector('#' + b.id)) || document.getElementById(b.id);
     const editor = scope ? scope.querySelector('.rt-live-editor') : null;
-    if (editor) initRealtimeDocEditor(editor);
+    if (editor) initRealtimeDocEditor(editor, spec);
   } else if (b.type === 'visualization' && b.visualType === 'online-session-moderation-ill') {
     const scope = (root && root.querySelector('#' + b.id)) || document.getElementById(b.id);
     const mod = scope ? scope.querySelector('[data-mod-meeting]') : null;

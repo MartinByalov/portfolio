@@ -7,7 +7,7 @@ import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
 import { GoogleGenAI } from '@google/genai';
-import { buildRealisticImagePrompt, generateRealisticPromptWithGemini, STANDARD_NEGATIVE_PROMPT } from './utils/promptGenerator.js';
+import { buildRealisticImagePrompt, generateRealisticPromptWithGemini } from './utils/promptGenerator.js';
 import { resolveGlossaryImageUrl, getGlossaryFilename } from './utils/glossaryMedia.js';
 import { loadDriveMediaManifest } from './utils/media.js';
 import { newsImageCandidates } from './utils/newsImages.js';
@@ -430,43 +430,6 @@ app.post('/api/portfolio/verify', (req, res) => {
   }
   return res.status(403).json({ status: 'error', success: false, message: 'Невалиден код за достъп.' });
 });
-
-// Clean vector illustration fallback for glossary flashcards
-function generateTermFallbackSvg(term, definition) {
-  const safeTerm = String(term || 'ИТ Понятие').replace(/[<>&"']/g, '').trim();
-  const colors = [
-    ['#1e1b4b', '#3b82f6'],
-    ['#064e3b', '#10b981'],
-    ['#4c1d95', '#8b5cf6'],
-    ['#7c2d12', '#f97316'],
-    ['#1e293b', '#06b6d4'],
-    ['#14213d', '#fca311']
-  ];
-  const charCode = safeTerm.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  const [bgDark, accent] = colors[charCode % colors.length];
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
-    <defs>
-      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${bgDark}" />
-        <stop offset="100%" stop-color="#090d16" />
-      </linearGradient>
-      <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#bg)" />
-    <rect width="100%" height="100%" fill="url(#grid)" />
-    <circle cx="320" cy="130" r="60" fill="${accent}" fill-opacity="0.15" />
-    <circle cx="320" cy="130" r="42" fill="none" stroke="${accent}" stroke-width="2.5" stroke-dasharray="6 4" />
-    <circle cx="320" cy="130" r="32" fill="${accent}" fill-opacity="0.25" />
-    <text x="320" y="140" text-anchor="middle" fill="#ffffff" font-size="24" font-family="system-ui, -apple-system, sans-serif" font-weight="bold">IT</text>
-    <text x="320" y="220" text-anchor="middle" fill="#ffffff" font-size="22" font-family="system-ui, -apple-system, sans-serif" font-weight="700">${safeTerm}</text>
-    <rect x="250" y="244" width="140" height="22" rx="11" fill="${accent}" fill-opacity="0.25" />
-    <text x="320" y="259" text-anchor="middle" fill="${accent}" font-size="11" font-family="system-ui, -apple-system, sans-serif" font-weight="700" letter-spacing="1">ИТ РЕЧНИК</text>
-  </svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-}
 
 // Generate realistic educational image prompts based on term & definition
 app.post('/api/glossary/generate-prompt', async (req, res) => {

@@ -40,7 +40,7 @@
             {
               "type": "titled-image",
               "id": "img-search-operators-it8-6",
-              "src": "it-8-1-5/search_operators_mon.webp",
+              "src": "it-8-1-5/search_operators_moes.webp",
               "alt": "Екранна снимка: Комбинирано търсене на официални PDF документи",
               "caption": "Комбинирано търсене на официални PDF документи (site:mon.bg \"правилник\" filetype:pdf)"
             }
@@ -143,7 +143,7 @@
                   "color": "#10B981",
                   "examples": [
                     "тест?.docx ➔ намира тест1.docx и тест2.docx, но НЕ тест10.docx",
-                    "doc?.pdf ➔ намира docA.pdf и doc1.pdf (точно 4 букви преди точката)",
+                    "doc?.pdf ➔ намира docA.pdf и doc1.pdf (точно 4 знака преди точката)",
                     "??.txt ➔ намира файлове с точно два символа в името"
                   ]
                 }
@@ -239,6 +239,15 @@
       ]
     },
     {
+      "type": "tag",
+      "id": "presentation-tag",
+      "icon": "fas fa-file-powerpoint",
+      "text": "Презентация",
+      "href": "https://drive.google.com/file/d/14wnebQ7FFWpPtJFdWW94yMMTcOmVHX2B/view?usp=drive_link",
+      "tone": "orange",
+      "skipNav": true
+    },
+    {
       "type": "accordion",
       "id": "lesson-glossary",
       "options": {
@@ -263,7 +272,7 @@
                 },
                 {
                   "term": "Права за достъп (Permissions)",
-                  "definition": "Нива на разрешение (Преглед, Коментар, Редактиране), определящи какви действия може да извършва даден потребител с споделения ресурс."
+                  "definition": "Нива на разрешение (Преглед, Коментар, Редактиране), определящи какви действия може да извършва даден потребител със споделения ресурс."
                 },
                 {
                   "term": "LMS (Learning Management System)",
@@ -294,11 +303,11 @@
       "type": "exercise-modal",
       "id": "exerciseModalWildcards",
       "title": "Търсене с глобални символи в File Explorer",
-      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Отворете учебната папка в <b>File Explorer</b> и изпълнете следните задачи за търсене:<br><br>1. Използвайте символа <b>&#42;</b> в полето за търсене, за да намерите всички презентации в папката: <code>&#42;.pptx</code><br>2. Намерете всички текстови файлове, които съдържат думата „проект“ в името си: <code>&#42;проект&#42;.docx</code><br>3. Използвайте символа <b>?</b> за намиране на файлове с точно определен брой символи в името: <code>тест?.docx</code> или <code>doc?.pdf</code><br>4. Комбинирайте търсенето по разширение с филтриране по време на промяна (<b>Date modified</b> &rarr; <b>This week / Тази седмица</b>) от лентата с инструменти.</p></div>",
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Отворете учебната папка в <b>File Explorer</b> и изпълнете следните задачи за търсене:<br><br>1. Използвайте символа <b>&#42;</b> в полето за търсене, за да намерите всички презентации в папката: <code>&#42;.pptx</code><br>2. Намерете всички документи на Word, които съдържат думата „проект“ в името си: <code>&#42;проект&#42;.docx</code><br>3. Използвайте символа <b>?</b> за намиране на файлове с точно определен брой символи в името: <code>тест?.docx</code> или <code>doc?.pdf</code><br>4. Комбинирайте търсенето по разширение с филтриране по време на промяна (<b>Date modified</b> &rarr; <b>This week / Тази седмица</b>) от лентата с инструменти.</p></div>",
       "resources": [
         {
           "icon": "fa-solid fa-folder-open",
-          "label": "wildcards_excercise",
+          "label": "wildcards_exercise",
           "href": "https://drive.google.com/drive/folders/1m1JHmVlu-Lb2iJIGRNUPTRfqoYY77d6P?usp=drive_link"
         }
       ]

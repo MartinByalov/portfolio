@@ -8,7 +8,8 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'category-sorter';
-  const title = comp.title || 'Разпределете елементите по категории';
+  // An empty title hides the header, a missing one falls back to the default
+  const title = comp.title ?? 'Разпределете елементите по категории';
   const categories = comp.categories || [];
   const items = comp.items || [];
 
@@ -24,7 +25,7 @@ export function render(comp) {
       </div>
       <div class="sorter-item-select-wrap">
         <select class="sorter-category-select" aria-label="Изберете категория за елемент ${idx + 1}">
-          <option value="">-- Изберете филтър / категория --</option>
+          <option value="">-- Изберете категория --</option>
           ${categoryOptions}
         </select>
         <span class="sorter-status-ico"></span>
@@ -34,9 +35,9 @@ export function render(comp) {
 
   return `
     <div class="interactive-category-sorter-card" id="${esc(id)}">
-      <header class="category-sorter-header">
+      ${title ? `<header class="category-sorter-header">
         <h3>${esc(title)}</h3>
-      </header>
+      </header>` : ''}
 
       <div class="category-sorter-rows-container">
         ${rows}

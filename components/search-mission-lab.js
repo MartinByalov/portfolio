@@ -28,9 +28,9 @@ const MISSIONS = [
     title: 'Казус 2: Филтриране на хобита (Гейминг)',
     badge: '-минус и OR',
     goal: 'Потърсете информация за „нови игри“, но задължително изключете всички резултати за „мобилни“ (-тире), тъй като търсите само за компютър или конзола (OR).',
-    targetSample: '"нови игри" -мобилни OR конзола',
+    targetSample: '"нови игри" компютър OR конзола -мобилни',
     requiredOperators: ['-', 'or', '"'],
-    hint: 'Сложете фразата "нови игри" в кавички, добавете -мобилни и оператор OR.',
+    hint: 'Сложете фразата "нови игри" в кавички, добавете компютър OR конзола и изключете -мобилни.',
     sampleResult: {
       title: 'Топ 10 нови игри за компютър и конзоли за сезона',
       url: 'https://pcgames-bg.com/reviews/new-games-pc-console',
@@ -42,11 +42,11 @@ const MISSIONS = [
   {
     id: 'mission-3',
     title: 'Казус 3: Законно изтегляне на ресурси (Creative Commons)',
-    badge: 'filetype: и NOT',
+    badge: 'filetype: и -минус',
     goal: 'Намерете документи в DOCX или PDF формат за „отворен код“ и „Creative Commons“, като изключите всички страници от Уикипедия.',
-    targetSample: '"отворен код" filetype:docx OR filetype:pdf -wikipedia',
+    targetSample: '"отворен код" "Creative Commons" filetype:docx OR filetype:pdf -wikipedia',
     requiredOperators: ['filetype:', 'wiki', '"'],
-    hint: 'Използвайте кавички за "отворен код", задайте файлов тип и изключете wikipedia (-wikipedia или NOT wikipedia).',
+    hint: 'Сложете "отворен код" и "Creative Commons" в кавички, задайте файлов тип и изключете Уикипедия с -wikipedia.',
     sampleResult: {
       title: 'Ръководство за свободни лицензи и Creative Commons в образованието',
       url: 'https://creativecommons.bg/materials/guide_open_code.pdf',
@@ -139,6 +139,8 @@ export function init(comp) {
   if (!root) return;
 
   let currentIdx = 0;
+  // Queries tested in the current mission: a mission with two queries is solved across both
+  let tried = [];
 
   const tabs = root.querySelectorAll('.sml-tab');
   const goalHeading = root.querySelector('.sml-mission-heading');
@@ -155,6 +157,7 @@ export function init(comp) {
 
   function loadMission(idx) {
     currentIdx = idx;
+    tried = [];
     const m = MISSIONS[idx];
     if (!m) return;
 
@@ -176,7 +179,9 @@ export function init(comp) {
     autofillBtn.addEventListener('click', () => {
       const m = MISSIONS[currentIdx];
       if (m) {
-        queryInput.value = m.targetSample.split('|')[0].trim();
+        const samples = m.targetSample.split('|').map(s => s.trim());
+        const next = samples.find(s => !tried.includes(s.toLowerCase()));
+        queryInput.value = next || samples[0];
         feedbackBox.style.display = 'none';
         queryInput.focus();
       }
@@ -196,24 +201,26 @@ export function init(comp) {
         return;
       }
 
-      const lowerVal = val.toLowerCase();
+      if (m.targetSample.includes('|')) tried.push(val.toLowerCase());
+      else tried = [val.toLowerCase()];
+      const lowerVal = tried.join(' ');
       // Check required operators
       const missing = [];
       m.requiredOperators.forEach(op => {
         if (op === 'or') {
           if (!lowerVal.includes('or') && !lowerVal.includes('или')) missing.push('OR');
         } else if (op === 'wiki') {
-          if (!lowerVal.includes('wiki')) missing.push('-wikipedia или NOT');
+          if (!/(^|\s)-(site:)?\S*wiki/.test(lowerVal)) missing.push('-wikipedia');
         } else if (op === '"') {
-          if (!val.includes('"')) missing.push('кавички (" ")');
+          if (!/"[^"]+"/.test(lowerVal)) missing.push('кавички (" ")');
         } else if (op === '-') {
-          if (!val.includes('-')) missing.push('минус (-)');
+          if (!/(^|\s)-\S/.test(lowerVal)) missing.push('минус (-)');
         } else {
           if (!lowerVal.includes(op.toLowerCase())) missing.push(op);
         }
       });
 
-      if (missing.length > 0 && !val.includes(m.targetSample.split(' ')[0])) {
+      if (missing.length > 0) {
         feedbackBox.style.display = 'block';
         feedbackBox.className = 'sml-feedback-box feedback-warn';
         feedbackBox.innerHTML = `<i class="fas fa-triangle-exclamation"></i> Добра посока, но за пълен ефект добавете: <strong>${esc(missing.join(', '))}</strong>.`;

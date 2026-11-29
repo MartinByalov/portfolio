@@ -27,7 +27,7 @@ export function render(comp) {
   const partGroups = groups.map(group => `
     <div class="sbl-part-group">
       <div class="sbl-part-heading"><i class="${esc(group.icon)}"></i><span><strong>${esc(group.label)}</strong><small>${esc(group.role)}</small></span></div>
-      <div class="sbl-part-options">${optionMarkup(group, group.options[0]?.id)}</div>
+      <div class="sbl-part-options">${optionMarkup(group)}</div>
     </div>
   `).join('');
 
@@ -115,7 +115,9 @@ export function init(comp) {
   const profiles = comp.profiles || [];
   const groups = comp.parts || [];
   let activeProfile = profiles[0];
-  const selections = Object.fromEntries(groups.map(group => [group.id, group.options[0]?.id]));
+  // Nothing is chosen in advance: the student picks every part
+  const selections = {};
+  const buildFeedback = root.querySelector('.sbl-build-feedback');
 
   function showStage(stage) {
     root.querySelectorAll('.sbl-stage').forEach(panel => panel.classList.toggle('active', panel.dataset.stagePanel === stage));
@@ -130,6 +132,9 @@ export function init(comp) {
     root.querySelector('.sbl-brief-title').textContent = activeProfile.label;
     root.querySelector('.sbl-brief-text').textContent = activeProfile.challenge;
     root.querySelector('.sbl-budget-value').textContent = activeProfile.budget;
+    // The last check was for another client
+    buildFeedback.className = 'sbl-build-feedback';
+    buildFeedback.innerHTML = '';
   }));
 
   root.querySelectorAll('.sbl-part').forEach(button => button.addEventListener('click', () => {
@@ -141,15 +146,27 @@ export function init(comp) {
   }));
 
   root.querySelector('.sbl-check-build').addEventListener('click', () => {
-    const feedback = root.querySelector('.sbl-build-feedback');
-    const weak = Object.entries(activeProfile.requirements || {}).filter(([groupId, minimum]) => {
-      const group = groups.find(item => item.id === groupId);
-      const option = group?.options.find(item => item.id === selections[groupId]);
-      return (option?.score || 0) < minimum;
-    });
-    if (weak.length) {
+    const feedback = buildFeedback;
+    const warn = (headline, rest) => {
       feedback.className = 'sbl-build-feedback warning';
-      feedback.innerHTML = `<i class="fas fa-triangle-exclamation"></i><span><strong>Системата ще стартира, но не е балансирана.</strong> Преразгледайте: ${weak.map(([id]) => esc(groups.find(g => g.id === id)?.label)).join(', ')}.</span>`;
+      feedback.innerHTML = `<i class="fas fa-triangle-exclamation"></i><span><strong>${headline}</strong> ${rest}</span>`;
+    };
+    const names = list => list.map(([id]) => esc(groups.find(g => g.id === id)?.label)).join(', ');
+    const missing = groups.filter(group => !selections[group.id]).map(group => [group.id]);
+    if (missing.length) {
+      warn('Конфигурацията не е пълна.', `Изберете: ${names(missing)}.`);
+      return;
+    }
+    const score = groupId => groups.find(item => item.id === groupId)?.options.find(item => item.id === selections[groupId])?.score || 0;
+    const weak = Object.entries(activeProfile.requirements || {}).filter(([groupId, minimum]) => score(groupId) < minimum);
+    if (weak.length) {
+      warn('Системата ще стартира, но не е балансирана.', `Преразгледайте: ${names(weak)}.`);
+      return;
+    }
+    // "limits" is the highest class of a part that the order and its budget justify
+    const over = Object.entries(activeProfile.limits || {}).filter(([groupId, maximum]) => score(groupId) > maximum);
+    if (over.length) {
+      warn('Някои части надхвърлят нуждите и бюджета на клиента.', `Преразгледайте: ${names(over)}.`);
       return;
     }
     feedback.className = 'sbl-build-feedback success';

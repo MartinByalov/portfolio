@@ -1,6 +1,6 @@
 {
   "id": "it-8-1-3",
-  "title": "1.3. ИТ за социално общуване и споделена работа (упражнение)",
+  "title": "Урок 1.3: ИТ за социално общуване и споделена работа (упражнение)",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Практическо прилагане на умения за екипна работа в споделен документ, използване на коментари и история на версиите, спазване на правила за съвместна дейност и използване на групов електронен адрес.",
@@ -220,6 +220,15 @@
       "skipNav": true,
       "instructions": "<div class='exercise-instructions'><p>Посочете три ситуации от училищния живот, в които групов електронен адрес би улеснил комуникацията.</p></div>",
       "resources": []
+    },
+    {
+      "type": "tag",
+      "id": "presentation-tag",
+      "icon": "fas fa-file-powerpoint",
+      "text": "Презентация",
+      "href": "https://drive.google.com/file/d/1l-NiVA_AcPv7rRO8NhinPaJ3yYm-TabG/view?usp=drive_link",
+      "tone": "orange",
+      "skipNav": true
     },
     {
       "type": "accordion",

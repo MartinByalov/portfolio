@@ -472,6 +472,15 @@
       ]
     },
     {
+      "type": "tag",
+      "id": "presentation-tag",
+      "icon": "fas fa-file-powerpoint",
+      "text": "Презентация",
+      "href": "https://drive.google.com/file/d/18p2b_zi284Vw16bu1gFBe_gZ0Ngd3uTa/view?usp=drive_link",
+      "tone": "orange",
+      "skipNav": true
+    },
+    {
       "type": "accordion",
       "id": "lesson-glossary",
       "options": {

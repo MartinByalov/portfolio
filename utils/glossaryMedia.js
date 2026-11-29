@@ -252,7 +252,7 @@ export const GLOSSARY_TERM_MAP = {
   'Безопасно премахване (Safely Remove Hardware)': 'bezopasno-premahvane-safely-remove.webp',
   'SoC (System on Chip)': 'soc-system-on-a-chip.webp',
   'Plug-and-Play': 'plug-and-play-pnp.webp',
-  'Топология Mesh (Хиперкуб)': 'topologiya-mesh.webp',
+  'Топология Mesh': 'topologiya-mesh.webp',
   'Топология Tree (Дърво)': 'topologiya-tree.webp',
   'Циркулярно писмо': 'tsirkulyarno-pismo-mail-merge.webp',
   'Екип': 'ekip-team.webp',

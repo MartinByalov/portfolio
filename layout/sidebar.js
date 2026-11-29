@@ -2,6 +2,7 @@
 
 import * as SchoolCalendar from './school-calendar.js';
 import * as LessonPlans from './lesson-plans.js';
+import * as Methodics from './methodics.js';
 
 export const MODE_STORAGE_KEY = 'platform-mode';
 let sidebarListeners = null;
@@ -35,6 +36,7 @@ function getNavItems(mode) {
       { icon: 'bx bx-briefcase-alt',label: 'Професионален опит',  href: '#/experience', 'data-nav': 'portfolio' },
       { icon: 'bx bx-home-alt',     label: 'Учебни ресурси',      href: '#/',          'data-nav': 'portfolio' },
       { icon: 'bx bx-wrench',       label: 'Инструменти',         href: 'tools/index.html?mode=learning', 'data-nav': 'portfolio' },
+      { icon: 'bx bx-notepad',      label: 'Методически разработки', href: '#methodics', 'data-nav': 'portfolio' },
       { icon: 'bx bx-spreadsheet',  label: 'Тематични разпределения', href: '#lesson-plans', 'data-nav': 'portfolio' }
     ];
   } else {
@@ -107,6 +109,7 @@ export function init() {
   const userLink = document.getElementById('menu-toggle');
   const calendarLink = document.querySelector('#platform-sidebar .nav-links a[href="#calendar"]');
   const plansLink = document.querySelector('#platform-sidebar .nav-links a[href="#lesson-plans"]');
+  const methodicsLink = document.querySelector('#platform-sidebar .nav-links a[href="#methodics"]');
   const nftTrigger = document.getElementById('sidebar-nft-trigger') ||document.querySelector('#platform-sidebar .profile-role-separator');
 
   if (nftTrigger) {
@@ -148,6 +151,11 @@ export function init() {
   plansLink?.addEventListener('click', (e) => {
     e.preventDefault();
     LessonPlans.open();
+  }, { signal });
+
+  methodicsLink?.addEventListener('click', (e) => {
+    e.preventDefault();
+    Methodics.open();
   }, { signal });
 
   userLink?.addEventListener('mouseenter', () => {

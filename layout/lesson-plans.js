@@ -71,7 +71,7 @@ const PLANS_STYLE = `
   .plans-body { overflow-y: auto; padding: 6px 18px 18px; }
   .plans-grade { font-size: 0.95rem; margin: 14px 0 8px; }
   .plans-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .plans-list a {
+  .plans-list a, .plans-item {
     display: flex; align-items: center; gap: 10px;
     padding: 9px 12px; border-radius: 8px;
     border-left: 3px solid #f17a3e; background: #fafafa;
@@ -79,12 +79,15 @@ const PLANS_STYLE = `
     transition: background 0.2s ease;
   }
   .plans-list a:hover, .plans-list a:focus-visible { background: #ffe8da; }
-  .plans-list a span { flex: 1; }
+  .plans-list a span, .plans-item span { flex: 1; }
+  .plans-section { font-size: 0.85rem; font-weight: 600; margin: 10px 0 6px; opacity: 0.75; }
 
   [data-theme="dark"] .plans-popup,
   body.dark-mode .plans-popup { background: #171b2d; border: 1px solid #262e4a; color: #f1f5f9; }
   [data-theme="dark"] .plans-list a,
-  body.dark-mode .plans-list a { background: #1d2238; }
+  body.dark-mode .plans-list a,
+  [data-theme="dark"] .plans-item,
+  body.dark-mode .plans-item { background: #1d2238; }
   [data-theme="dark"] .plans-list a:hover,
   body.dark-mode .plans-list a:hover { background: #262e4a; }
 `;
@@ -116,18 +119,27 @@ function onKeydown(e) {
 }
 
 export function open() {
+  openListModal({
+    title: 'Тематични разпределения',
+    icon: 'fa-table-list',
+    body: LESSON_PLANS.map(renderGroup).join('')
+  });
+}
+
+// Shared list popup, also used by methodics.js
+export function openListModal({ title, icon, body }) {
   if (overlayEl) return;
   ensureStyle();
   overlayEl = document.createElement('div');
   overlayEl.className = 'plans-overlay';
   overlayEl.innerHTML = `
-    <div class="plans-popup" role="dialog" aria-modal="true" aria-label="Тематични разпределения">
+    <div class="plans-popup" role="dialog" aria-modal="true" aria-label="${title}">
       <div class="plans-header">
-        <i class="fas fa-table-list" aria-hidden="true"></i>
-        <span class="plans-title">Тематични разпределения</span>
+        <i class="fas ${icon}" aria-hidden="true"></i>
+        <span class="plans-title">${title}</span>
         <button type="button" class="plans-close" title="Затвори" aria-label="Затвори">&times;</button>
       </div>
-      <div class="plans-body">${LESSON_PLANS.map(renderGroup).join('')}</div>
+      <div class="plans-body">${body}</div>
     </div>`;
   document.body.appendChild(overlayEl);
   requestAnimationFrame(() => overlayEl?.classList.add('open'));

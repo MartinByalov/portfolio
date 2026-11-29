@@ -60,7 +60,7 @@ function renderCard(item, col) {
 
 export function render(comp) {
   const id = comp.id || 'drag-and-drop';
-  const title = comp.title || 'Свържете карти чрез размяна на места';
+  const title = comp.title || '';
   const desc = comp.description || '';
   const items = buildItems(comp);
 

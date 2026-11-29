@@ -65,7 +65,7 @@ const DEFAULT_DEVICES = [
 
 export function render(comp) {
   const id = comp.id || 'peripheral-workbench';
-  const title = comp.title || 'Периферна работна станция: Свързване и роли';
+  const title = comp.title || '';
   const devices = comp.devices || DEFAULT_DEVICES;
 
   return `

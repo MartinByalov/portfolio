@@ -8,8 +8,8 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'comp-battery-opt-' + Math.random().toString(36).substr(2, 9);
-  const title = comp.title || 'Енергиен баланс и оптимизация на батерията';
-  const subtitle = comp.subtitle || 'Експериментирайте с настройките на дисплея, мрежата и сензорите, за да проследите консумацията на ток (mA) и прогнозираните часове автономност.';
+  const title = comp.title || '';
+  const subtitle = comp.subtitle || '';
 
   return `
     <div id="${esc(id)}" class="mobile-battery-opt-wrapper" style="margin: 1.5rem 0; background: var(--surface-alt, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 1.5rem;">

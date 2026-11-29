@@ -71,7 +71,7 @@ const EMOTIONS_MAP = {
 
 export function render(comp) {
   const id = comp.id || 'emotiometer-block';
-  const rawTitle = comp.title || 'Посочете вашето настроение и енергия';
+  const rawTitle = comp.title || '';
   const title = rawTitle.replace(/^Емоциометър:\s*/, '');
   const prompt = comp.prompt || '';
 

@@ -8,7 +8,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'wildcard-visualizer';
-  const title = comp.title || 'Глобални символи при търсене (* и ?) в Windows 11';
+  const title = comp.title || '';
   const symbols = comp.symbols || [];
 
   const cardsHtml = symbols.map((item, idx) => {

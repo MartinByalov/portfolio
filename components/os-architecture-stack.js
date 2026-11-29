@@ -8,8 +8,8 @@ function esc(value) {
 
 export function render(comp) {
   const id = comp.id || 'os-architecture-stack';
-  const title = comp.title || 'Слоевете на компютърната система: Пътят на действието';
-  const subtitle = comp.subtitle || 'Проследете как всяко потребителско действие преминава през софтуерните и хардуерни нива';
+  const title = comp.title || '';
+  const subtitle = comp.subtitle || '';
 
   const scenarios = comp.scenarios || [
     {

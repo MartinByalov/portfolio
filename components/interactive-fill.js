@@ -30,18 +30,12 @@ function extractSentences(comp) {
     }
   }
 
-  if (items.length === 0) {
-    items.push(
-      { text: comp.sentence1 || '', answer: comp.answer1 || 'Асинхронното' },
-      { text: comp.sentence2 || '', answer: comp.answer2 || 'Синхронното' }
-    );
-  }
   return items;
 }
 
 export function render(comp) {
   const id = comp.id || 'interactive-fill';
-  const title = comp.title || 'Попълнете липсващата дума';
+  const title = comp.title || '';
   const sentences = extractSentences(comp);
 
   const rawOptions = comp.options || Array.from(new Set(sentences.map(s => s.answer).filter(Boolean)));

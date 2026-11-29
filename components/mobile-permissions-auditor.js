@@ -8,7 +8,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'comp-perms-auditor-' + Math.random().toString(36).substr(2, 9);
-  const title = comp.title || 'Системни разрешения';
+  const title = comp.title || '';
 
   const apps = [
     {

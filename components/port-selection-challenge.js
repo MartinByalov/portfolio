@@ -72,7 +72,7 @@ export function render(comp) {
   return `
     <section id="${esc(comp.id || 'port-selection-challenge')}" class="component port-selection-challenge">
       <header class="psc-header">
-        <h3>${esc(comp.title || 'Към кой порт ще го свържеш?')}</h3>
+        <h3>${esc(comp.title || '')}</h3>
         <p>${esc(comp.instruction || '')}</p>
       </header>
       <div class="psc-scenario" aria-live="polite"></div>

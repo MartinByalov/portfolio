@@ -51,7 +51,7 @@ const DEFAULT_CLAIMS = [
 
 export function render(comp) {
   const id = comp.id || 'mobile-tech-auditor';
-  const title = comp.title || 'Мобилни технологии: Факт или заблуда?';
+  const title = comp.title || '';
   const claims = comp.claims || DEFAULT_CLAIMS;
 
   return `

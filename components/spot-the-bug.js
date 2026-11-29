@@ -8,7 +8,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'spot-the-bug';
-  const title = comp.title || 'Разпознаване на грешка';
+  const title = comp.title || '';
   const scenario = comp.scenarioDescription || '';
   const bugs = comp.bugsToFind || [];
 

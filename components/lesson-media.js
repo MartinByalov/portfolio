@@ -93,15 +93,6 @@ function renderFlowchart(spec) {
     + (spec.footerWarning ? '<div class="flow-warning">' + esc(spec.footerWarning) + '</div>' : '');
 }
 
-// Smartphone chat mockup
-
-
-// Blog page mockup
-
-
-// Privacy settings panel mockup
-
-
 // Infographic grid component
 
 function renderRiskGrid(spec) {
@@ -214,54 +205,7 @@ function renderGlossaryList(b) {
 
 // LMS ecosystem diagram with central course hub and modules
 function renderLmsEcosystem(spec, b) {
-  const dev = spec.centerDevice || {};
-  const assetPath = spec.assetPath;
-  if (assetPath) {
-    const img = '<img class="lms-ecosystem-img" src="' + esc(assetPath) + '" alt="' + esc((b && b.title) || 'LMS') + '" />';
-    return '<div class="lms-ecosystem">' + img + '</div>';
-  }
-  const defaultModules = [
-    { label: "Материали", desc: "уроци и ресурси", color: "#8B5CF6", icon: "fas fa-book" },
-    { label: "Задачи", desc: "възлагане и предаване", color: "#10B981", icon: "fas fa-tasks" },
-    { label: "Комуникация", desc: "съобщения и дискусии", color: "#3B82F6", icon: "fas fa-comments" },
-    { label: "Календар", desc: "събития и срокове", color: "#F59E0B", icon: "fas fa-calendar-alt" },
-    { label: "Оценяване", desc: "тестове и оценки", color: "#EF4444", icon: "fas fa-star" },
-    { label: "Напредък", desc: "проследяване на резултатите", color: "#06B6D4", icon: "fas fa-chart-line" }
-  ];
-  const list = (spec.modules && spec.modules.length) ? spec.modules : defaultModules;
-  const modules = list.map(m =>
-    '<div class="lms-module-card" style="border-top-color:' + esc(m.color) + '">'
-    + '<div class="lms-module-icon" style="background:' + tint(m.color) + ';color:' + esc(m.color) + '">'
-    + '<i class="' + esc(m.icon || 'fas fa-cube') + '"></i>'
-    + '</div>'
-    + '<div class="lms-module-info">'
-    + '<div class="lms-module-title" style="color:' + esc(m.color) + '">' + esc(m.label || '') + '</div>'
-    + '<div class="lms-module-desc">' + esc(m.desc || '') + '</div>'
-    + '</div>'
-    + '</div>'
-  ).join('');
-
-  return '<div class="lms-ecosystem">'
-    + '<div class="lms-center-laptop">'
-    + '<div class="laptop-screen">'
-    + '<div class="laptop-notch"><span class="laptop-cam"></span></div>'
-    + '<div class="laptop-header">'
-    + '<span class="laptop-dots"><i></i><i></i><i></i></span>'
-    + '<span class="laptop-title"><i class="fas fa-graduation-cap"></i> ' + esc(dev.title || 'LMS Платформа') + '</span>'
-    + '</div>'
-    + '<div class="laptop-body">'
-    + '<div class="laptop-preview-badge"><i class="fas fa-cubes"></i> Система за управление на обучението</div>'
-    + '<div class="laptop-preview-sub">Google Classroom · Microsoft Teams · Moodle</div>'
-    + '<div class="laptop-stats">'
-    + '<div class="stat-pill"><i class="fas fa-check-circle"></i> 6 активни модула</div>'
-    + '<div class="stat-pill"><i class="fas fa-user-graduate"></i> Споделена среда</div>'
-    + '</div>'
-    + '</div>'
-    + '</div>'
-    + '<div class="laptop-base"></div>'
-    + '</div>'
-    + '<div class="lms-modules-grid">' + modules + '</div>'
-    + '</div>';
+  return '<div class="lms-ecosystem"><img class="lms-ecosystem-img" src="' + esc(spec.assetPath) + '" alt="' + esc(b.title) + '" /></div>';
 }
 
 // Comparative cards for synchronous vs asynchronous learning
@@ -290,85 +234,14 @@ function renderComparisonCardsSync(spec) {
 
 // Cloud storage UI mockup
 function renderCloudStorageMockup(spec, b) {
-  const defaultSidebar = ['Моят диск (My Drive)', 'Споделени с мен', 'Скорошни', 'Кошче'];
-  const defaultFolders = [
-    { name: "ИТ_8клас", itemsCount: "5 файла", color: "#FBBF24" },
-    { name: "Проекти_Екип", itemsCount: "12 файла", color: "#60A5FA" },
-    { name: "Учебни_материали", itemsCount: "4 файла", color: "#34D399" }
-  ];
-  const defaultFiles = [
-    { name: "query.docx", type: "word", shared: true },
-    { name: "Доклад_Природа.docx", type: "word", shared: true },
-    { name: "Презентация.pptx", type: "powerpoint", shared: true }
-  ];
-  const sidebarList = (spec.leftSidebar && spec.leftSidebar.length) ? spec.leftSidebar : defaultSidebar;
-  const folderList = (spec.folders && spec.folders.length) ? spec.folders : defaultFolders;
-  const fileList = (spec.files && spec.files.length) ? spec.files : defaultFiles;
-  const cloudAsset = spec.assetPath;
-
-  if (cloudAsset) {
-    const alt = (b && b.title) || 'Облачна услуга';
-    const assetEl = isVideoMediaPath(cloudAsset)
-      ? '<video class="cloud-asset-img-el lesson-video-gif" src="' + esc(cloudAsset) + '" aria-label="' + esc(alt)
-        + '" title="Кликнете за преглед в пълен размер" autoplay loop muted playsinline preload="auto" disablepictureinpicture'
-        + ' onloadeddata="this.play().catch(function(){})"></video>'
-      : '<img class="cloud-asset-img-el" src="' + esc(cloudAsset) + '" alt="' + esc(alt) + '" />';
-    return '<div class="cloud-storage-mockup cloud-asset-img">'
-      + assetEl
-      + '</div>';
-  }
-
-  const navItems = sidebarList.map((item, i) => {
-    const icon = i === 0 ? 'fas fa-hdd' : i === 1 ? 'fas fa-user-friends' : i === 2 ? 'fas fa-clock' : 'fas fa-trash-alt';
-    return '<div class="cloud-nav-item' + (i === 0 ? ' active' : '') + '">'
-      + '<i class="' + icon + '"></i><span>' + esc(item) + '</span>'
-      + '</div>';
-  }).join('');
-
-  const folders = folderList.map(f =>
-    '<div class="cloud-folder-card">'
-    + '<i class="fas fa-folder" style="color:' + esc(f.color || '#FBBF24') + '"></i>'
-    + '<div class="cloud-folder-details">'
-    + '<span class="cloud-folder-name">' + esc(f.name || '') + '</span>'
-    + '<span class="cloud-folder-count">' + esc(f.itemsCount || '') + '</span>'
-    + '</div>'
-    + '<i class="fas fa-ellipsis-v cloud-more"></i>'
-    + '</div>'
-  ).join('');
-
-  const files = fileList.map(fl => {
-    const isDoc = fl.type === 'word' || (fl.name && fl.name.endsWith('.docx'));
-    const icon = isDoc ? 'fas fa-file-word' : 'fas fa-file-powerpoint';
-    const iconColor = isDoc ? '#2563EB' : '#EA580C';
-    const sharedBadge = fl.shared ? '<span class="cloud-badge-shared"><i class="fas fa-user-friends"></i> Споделен</span>' : '';
-
-    return '<div class="cloud-file-row">'
-      + '<i class="' + icon + '" style="color:' + iconColor + '"></i>'
-      + '<span class="cloud-file-name">' + esc(fl.name || '') + '</span>'
-      + sharedBadge
-      + '<span class="cloud-file-time">Редактиран днес</span>'
-      + '</div>';
-  }).join('');
-
-  return '<div class="cloud-storage-mockup">'
-    + '<div class="cloud-toolbar">'
-    + '<div class="cloud-logo"><i class="fas fa-cloud"></i> Google Drive & OneDrive · Облачно хранилище</div>'
-    + '<div class="cloud-search"><i class="fas fa-search"></i> <span>Търсене в Диск...</span></div>'
-    + '<div class="cloud-status"><i class="fas fa-check-circle"></i> Синхронизирано</div>'
-    + '</div>'
-    + '<div class="cloud-body">'
-    + '<aside class="cloud-sidebar">'
-    + '<button type="button" class="cloud-new-btn"><i class="fas fa-plus"></i> Нов файл</button>'
-    + '<div class="cloud-nav-list">' + navItems + '</div>'
-    + '</aside>'
-    + '<main class="cloud-main">'
-    + '<div class="cloud-section-heading">Папки</div>'
-    + '<div class="cloud-folders-grid">' + folders + '</div>'
-    + '<div class="cloud-section-heading">Файлове</div>'
-    + '<div class="cloud-files-list">' + files + '</div>'
-    + '</main>'
-    + '</div>'
-    + '</div>';
+  const alt = b.title || 'Облачна услуга';
+  const asset = spec.assetPath;
+  const el = isVideoMediaPath(asset)
+    ? '<video class="cloud-asset-img-el lesson-video-gif" src="' + esc(asset) + '" aria-label="' + esc(alt)
+      + '" title="Кликнете за преглед в пълен размер" autoplay loop muted playsinline preload="auto" disablepictureinpicture'
+      + ' onloadeddata="this.play().catch(function(){})"></video>'
+    : '<img class="cloud-asset-img-el" src="' + esc(asset) + '" alt="' + esc(alt) + '" />';
+  return '<div class="cloud-storage-mockup cloud-asset-img">' + el + '</div>';
 }
 
 // Permission matrix cards
@@ -390,39 +263,24 @@ function renderPermissionMatrix(spec) {
   return '<div class="perm-matrix-grid">' + cards + '</div>';
 }
 
-
-// Real-time collaborative document editor mockup (live interactive simulation)
 // The three pieces of editorContent: the text Maria starts from, what Maria types, and Ivan's text
 function editorTexts(spec) {
   const [maria = '', mariaAdds = '', ivan = ''] = (spec.editorContent || []).map(part => part.text);
   return { maria, mariaAdds, ivan: ivan.trim() };
 }
 
+// Real-time collaborative document editor mockup (live interactive simulation)
 function renderRealtimeDocEditor(spec) {
   const text = editorTexts(spec);
-  const defaultUsers = [
-    { name: 'Мария Иванова', color: '#10B981', avatar: 'M', key: 'maria' },
-    { name: 'Иван Петров', color: '#8B5CF6', avatar: 'I', key: 'ivan' }
-  ];
-  const rawUsers = (spec.activeUsers && spec.activeUsers.length) ? spec.activeUsers : defaultUsers;
   const userList = [
-    ...rawUsers.map((u, idx) => ({
+    ...spec.activeUsers.map((u, idx) => ({
       ...u,
       key: idx === 0 ? 'maria' : (idx === 1 ? 'ivan' : `u${idx}`)
     })),
     { name: 'Ти (Ученик)', color: '#2563EB', avatar: 'Т', key: 'you' }
   ];
 
-  const defaultComments = [
-    { author: 'Мария', time: '10:15', text: 'Може ли да добавим информация за Рила?', target: 'maria' },
-    { author: 'Иван', time: '10:18', text: 'Добра идея! Добавям я веднага.', target: 'ivan' }
-  ];
-  const commentList = (spec.sideComments && spec.sideComments.length)
-    ? spec.sideComments.map((c, idx) => ({
-        ...c,
-        target: idx === 0 ? 'maria' : 'ivan'
-      }))
-    : defaultComments;
+  const commentList = spec.sideComments.map((c, idx) => ({ ...c, target: idx === 0 ? 'maria' : 'ivan' }));
 
   const avatars = userList.map(u =>
     '<span class="editor-user-avatar" data-rt-avatar="' + esc(u.key) + '" style="background:' + esc(u.color) + '" title="' + esc(u.name) + '">'
@@ -440,9 +298,8 @@ function renderRealtimeDocEditor(spec) {
     + '</div>'
   ).join('');
 
-  const highlightText = spec.featureHighlight || 'Историята на версиите (Version History) позволява възстановяване на предишни промени.';
-  const highlight = highlightText
-    ? '<div class="editor-footer-highlight"><i class="fas fa-history"></i> <span>' + esc(highlightText) + '</span></div>'
+  const highlight = spec.featureHighlight
+    ? '<div class="editor-footer-highlight"><i class="fas fa-history"></i> <span>' + esc(spec.featureHighlight) + '</span></div>'
     : '';
 
   return '<div class="doc-editor-mockup rt-live-editor" data-rt-editor="1">'
@@ -450,7 +307,7 @@ function renderRealtimeDocEditor(spec) {
     + '<div class="editor-title-row">'
     + '<i class="fas fa-file-word editor-doc-icon"></i>'
     + '<div class="editor-title-wrap">'
-    + '<span class="editor-doc-title">' + esc(spec.documentTitle || 'Проект - Опазване на околната среда.docx') + '</span>'
+    + '<span class="editor-doc-title">' + esc(spec.documentTitle) + '</span>'
     + '<span class="editor-saved-status" data-rt-save-status><i class="fas fa-cloud-upload-alt"></i> Всички промени са запазени в Диск</span>'
     + '</div>'
     + '</div>'
@@ -517,7 +374,6 @@ function renderRealtimeDocEditor(spec) {
     + '</div>';
 }
 
-
 // Video lesson preview block
 function renderVideoBlock(b) {
   const spec = b.mediaSpec || {};
@@ -525,7 +381,7 @@ function renderVideoBlock(b) {
     '<div class="topic-item"><i class="fas fa-check-circle"></i><span>' + esc(top) + '</span></div>'
   ).join('');
 
-  const videoUrl = spec.videoUrl || 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1';
+  const videoUrl = spec.videoUrl;
   return '<div class="video-lesson-card">'
     + '<div class="video-screen-banner">'
     + '<a class="video-overlay-play" href="' + esc(videoUrl) + '" target="_blank" rel="noopener" aria-label="Гледай видео упътването" title="Отвори в YouTube">'
@@ -543,7 +399,7 @@ function renderVideoBlock(b) {
     + '</div>'
     + '</div>'
     + '<div class="video-meta-bar">'
-    + '<span class="video-duration"><i class="fas fa-clock"></i> ' + esc(spec.duration || '04:12') + '</span>'
+    + '<span class="video-duration"><i class="fas fa-clock"></i> ' + esc(spec.duration) + '</span>'
     + '<span class="video-quality">1080p Full HD</span>'
     + '</div>'
     + '</div>'
@@ -556,12 +412,6 @@ function renderVideoBlock(b) {
     + '</div>'
     + '</div>';
 }
-
-// Google Forms UI Mockups for Lesson 1.3
-
-
-
-
 
 // 2x2 grid infographic (also supports grid-2x3 / 5-card layouts via same card style)
 function renderInfographicGrid2x2(spec) {
@@ -580,7 +430,6 @@ function renderInfographicGrid2x2(spec) {
   const layoutClass = spec.layout || 'grid-2x2';
   return '<div class="infographic-2x2-grid ' + esc(layoutClass) + '">' + cards + '</div>';
 }
-
 
 // Block dispatcher
 

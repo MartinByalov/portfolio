@@ -5,12 +5,8 @@ import { renderRichBlock, initRichBlock } from './lesson-media.js';
 import { getCleanMediaInfo, isVideoMediaPath } from '../utils/media.js';
 import * as InteractiveMatching from './interactive-matching.js';
 import * as InteractiveFill from './interactive-fill.js';
-import * as InteractiveStepGuide from './interactive-step-guide.js';
-import * as MoodAnimalGenerator from './mood-animal-generator.js';
 import * as Emotiometer from './emotiometer.js';
-import * as ResourceDownloadBox from './resource-download-box.js';
 import * as DragAndDrop from './drag-and-drop.js';
-import * as UiHotspots from './ui-hotspots.js';
 import * as SpotTheBug from './spot-the-bug.js';
 import * as InteractiveChecklist from './interactive-checklist.js';
 import * as TrueFalseSwipe from './true-false-swipe.js';
@@ -20,11 +16,7 @@ import * as BeforeAfterSlider from './before-after-slider.js';
 import * as QueryBuilder from './query-builder.js';
 import * as LiveSearchSandbox from './live-search-sandbox.js';
 import * as CategorySorter from './category-sorter.js';
-import * as ImageWithInstruction from './image-with-instruction.js';
 import * as SearchMissionLab from './search-mission-lab.js';
-import * as InteractiveTimelineMachine from './interactive-timeline-machine.js';
-import * as InventorInvestigationCards from './inventor-investigation-cards.js';
-import * as GenerationHardwareSorter from './generation-hardware-sorter.js';
 import * as AppleVsPravetzComparator from './apple-vs-pravetz-comparator.js';
 import * as Infographic from './infographic.js';
 import * as Tag from './tag.js';
@@ -188,18 +180,6 @@ function renderFeatureListBlock(b) {
     + '</div>';
 }
 
-function renderDiscussionBlock(b) {
-  const paras = (b.paragraphs && b.paragraphs.length ? b.paragraphs : (b.text ? [b.text] : []));
-  const html = paras.map(p => '<p>' + esc(p) + '</p>').join('');
-  const showBadge = b.title !== '' && b.title !== null && b.title !== false;
-  const badgeHtml = showBadge
-    ? '<div class="lb-discussion-badge"><i class="fas fa-comments"></i><span>' + esc(b.title || 'Дискусия') + '</span></div>'
-    : '';
-  return '<div class="lb-discussion"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
-    + badgeHtml
-    + '<div class="lb-discussion-body">' + html + '</div>'
-    + '</div>';
-}
 
 function renderQuizBlock(b) {
   const questions = (b.questions || []).map((q, qi) => {
@@ -328,7 +308,6 @@ function renderBlock(b) {
       const toneCls = b.tone ? ' lb-tone-' + esc(b.tone) : '';
       return '<div class="lb-text' + toneCls + '">' + formatMarkdown(b.content || '') + '</div>';
     case 'feature-list':           return renderFeatureListBlock(b);
-    case 'discussion':             return renderDiscussionBlock(b);
     case 'image':                  return renderImageBlock(b);
     case 'image-placeholder':      return renderImagePlaceholderBlock(b);
     case 'image-gallery':          return renderGalleryBlock(b);
@@ -342,18 +321,12 @@ function renderBlock(b) {
     case 'video':                  return renderRichBlock(b);
     case 'subsection':             return renderSubsectionBlock(b);
     case 'quiz':                   return renderQuizBlock(b);
-    case 'interactive-matching':
-    case 'scattered-matching':
-    case 'match-pairs':            return InteractiveMatching.render(b);
+    case 'interactive-matching':   return InteractiveMatching.render(b);
     case 'interactive-fill':       return InteractiveFill.render(b);
-    case 'interactive-step-guide': return InteractiveStepGuide.render(b);
     case 'emotiometer':            return Emotiometer.render(b);
-    case 'mood-animal-generator':  return MoodAnimalGenerator.render(b);
-    case 'ui-hotspots':            return UiHotspots.render(b);
     case 'spot-the-bug':           return SpotTheBug.render(b);
     case 'interactive-checklist':  return InteractiveChecklist.render(b);
     case 'true-false-swipe':       return TrueFalseSwipe.render(b);
-    case 'resource-download-box':  return ResourceDownloadBox.render(b);
     case 'drag-and-drop':          return DragAndDrop.render(b);
     case 'wildcard-visualizer':    return WildcardVisualizer.render(b);
     case 'venn-logic-diagram':     return VennLogicDiagram.render(b);
@@ -361,11 +334,7 @@ function renderBlock(b) {
     case 'query-builder':          return QueryBuilder.render(b);
     case 'live-search-sandbox':    return LiveSearchSandbox.render(b);
     case 'category-sorter':        return CategorySorter.render(b);
-    case 'image-with-instruction': return ImageWithInstruction.render(b);
     case 'search-mission-lab':     return SearchMissionLab.render(b);
-    case 'interactive-timeline-machine': return InteractiveTimelineMachine.render(b);
-    case 'inventor-investigation-cards': return InventorInvestigationCards.render(b);
-    case 'generation-hardware-sorter':    return GenerationHardwareSorter.render(b);
     case 'apple-vs-pravetz-comparator':   return AppleVsPravetzComparator.render(b);
     case 'tag':                    return Tag.render(b);
     case 'accordion':              return render(b);

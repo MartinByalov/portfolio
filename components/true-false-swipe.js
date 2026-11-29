@@ -8,7 +8,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'true-false-swipe';
-  const title = comp.title || 'Вярно или Лъжа';
+  const title = comp.title || '';
   const cards = comp.cards || [];
 
   const list = cards.map((c, i) =>

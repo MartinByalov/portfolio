@@ -43,7 +43,7 @@ export function render(comp) {
   const id = comp.id || 'live-search-sandbox';
   const showHeader = comp.title !== "" && comp.title !== null && comp.title !== false && comp.showTitle !== false;
   const title = comp.title || 'Търсещ Симулатор (Sandbox): Изпробвайте операторите в реално време';
-  const placeholder = comp.placeholder || 'Въведете заявка (напр. Левски -футбол, site:mon.bg, filetype:pdf)...';
+  const placeholder = comp.placeholder || '';
 
   const headerHtml = showHeader ? `
       <div class="interactive-card-header">

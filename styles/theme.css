@@ -155,7 +155,6 @@ body.dark-mode #lesson-main > .accordion > .accordion-item > .accordion-content 
 [data-theme="dark"] .tool-card,
 [data-theme="dark"] .lesson-card,
 [data-theme="dark"] .lesson-step,
-[data-theme="dark"] .adiagram-card,
 [data-theme="dark"] .glossary-card,
 [data-theme="dark"] .news-card,
 [data-theme="dark"] .subject-card,
@@ -166,7 +165,6 @@ body.dark-mode .resource-card,
 body.dark-mode .tool-card,
 body.dark-mode .lesson-card,
 body.dark-mode .lesson-step,
-body.dark-mode .adiagram-card,
 body.dark-mode .glossary-card,
 body.dark-mode .news-card,
 body.dark-mode .subject-card,
@@ -826,11 +824,7 @@ body.dark-mode .accordion-item.tone-dark .accordion-header {
 [data-theme="dark"] .interactive-query-builder-card,
 [data-theme="dark"] .interactive-sandbox-card,
 [data-theme="dark"] .interactive-category-sorter-card,
-[data-theme="dark"] .resource-download-card,
-[data-theme="dark"] .adiagram-card,
 [data-theme="dark"] .lb-image,
-[data-theme="dark"] .step-card,
-[data-theme="dark"] .step-check-question-card,
 body.dark-mode .interactive-matching-card,
 body.dark-mode .interactive-fill-card,
 body.dark-mode .interactive-step-guide-card,
@@ -842,11 +836,7 @@ body.dark-mode .interactive-slider-card,
 body.dark-mode .interactive-query-builder-card,
 body.dark-mode .interactive-sandbox-card,
 body.dark-mode .interactive-category-sorter-card,
-body.dark-mode .resource-download-card,
-body.dark-mode .adiagram-card,
-body.dark-mode .lb-image,
-body.dark-mode .step-card,
-body.dark-mode .step-check-question-card {
+body.dark-mode .lb-image {
   background: var(--card-bg) !important;
   border-color: var(--card-border) !important;
   color: #e2e8f0 !important;
@@ -860,16 +850,12 @@ body.dark-mode .flow-warning-box {
 }
 
 [data-theme="dark"] .interactive-card-lead,
-[data-theme="dark"] .adiagram-intro,
-[data-theme="dark"] .adiagram-note,
 [data-theme="dark"] .step-text,
 [data-theme="dark"] .step-instruction,
 [data-theme="dark"] .step-text-label,
 [data-theme="dark"] .checklist-sub,
 [data-theme="dark"] .matching-def-text,
 body.dark-mode .interactive-card-lead,
-body.dark-mode .adiagram-intro,
-body.dark-mode .adiagram-note,
 body.dark-mode .step-text,
 body.dark-mode .step-instruction,
 body.dark-mode .step-text-label,
@@ -883,7 +869,6 @@ body.dark-mode .matching-def-text {
 [data-theme="dark"] .step-check-item,
 [data-theme="dark"] .category-sorter-row,
 [data-theme="dark"] .checklist-item,
-[data-theme="dark"] .adiagram-node,
 [data-theme="dark"] .bug-card,
 [data-theme="dark"] .swipe-card,
 [data-theme="dark"] .wildcard-card,
@@ -893,16 +878,11 @@ body.dark-mode .matching-def-text {
 [data-theme="dark"] .qb-palette-area,
 [data-theme="dark"] .qb-target-search-bar,
 [data-theme="dark"] .sandbox-result-card,
-[data-theme="dark"] .hotspots-info,
-[data-theme="dark"] .iwi-preview-box,
-[data-theme="dark"] .iwi-cm-node,
-[data-theme="dark"] .iwi-wc-card,
 body.dark-mode .matching-item,
 body.dark-mode .fill-sentence-row,
 body.dark-mode .step-check-item,
 body.dark-mode .category-sorter-row,
 body.dark-mode .checklist-item,
-body.dark-mode .adiagram-node,
 body.dark-mode .bug-card,
 body.dark-mode .swipe-card,
 body.dark-mode .wildcard-card,
@@ -911,40 +891,28 @@ body.dark-mode .venn-info-panel,
 body.dark-mode .slider-side,
 body.dark-mode .qb-palette-area,
 body.dark-mode .qb-target-search-bar,
-body.dark-mode .sandbox-result-card,
-body.dark-mode .hotspots-info,
-body.dark-mode .iwi-preview-box,
-body.dark-mode .iwi-cm-node,
-body.dark-mode .iwi-wc-card {
+body.dark-mode .sandbox-result-card {
   background: #1e243a !important;
   border-color: #334155 !important;
   color: #e2e8f0 !important;
 }
 
 [data-theme="dark"] .matching-num,
-[data-theme="dark"] .step-num,
 [data-theme="dark"] .bug-card-num,
 [data-theme="dark"] .swipe-num,
 body.dark-mode .matching-num,
-body.dark-mode .step-num,
 body.dark-mode .bug-card-num,
 body.dark-mode .swipe-num {
   background: rgba(241, 122, 62, 0.2) !important;
   color: #fdba74 !important;
 }
 
-[data-theme="dark"] .adiagram-label,
-[data-theme="dark"] .adiagram-title,
-[data-theme="dark"] .hotspots-info-title,
 [data-theme="dark"] .checklist-q,
 [data-theme="dark"] .swipe-statement,
 [data-theme="dark"] .quiz-question-text,
 [data-theme="dark"] .modal-header h3,
 [data-theme="dark"] .activity-card-header,
 [data-theme="dark"] .card-title,
-body.dark-mode .adiagram-label,
-body.dark-mode .adiagram-title,
-body.dark-mode .hotspots-info-title,
 body.dark-mode .checklist-q,
 body.dark-mode .swipe-statement,
 body.dark-mode .quiz-question-text,
@@ -954,9 +922,6 @@ body.dark-mode .card-title {
   color: #ffffff !important;
 }
 
-[data-theme="dark"] .adiagram-sub,
-[data-theme="dark"] .hotspots-info-desc,
-[data-theme="dark"] .hotspots-counter,
 [data-theme="dark"] .bug-progress,
 [data-theme="dark"] .swipe-score,
 [data-theme="dark"] .slider-desc,
@@ -964,15 +929,9 @@ body.dark-mode .card-title {
 [data-theme="dark"] .venn-info-files,
 [data-theme="dark"] .sandbox-snippet,
 [data-theme="dark"] .iwi-instruction-text,
-[data-theme="dark"] .iwi-preview-title,
-[data-theme="dark"] .iwi-tb-sub,
-[data-theme="dark"] .iwi-fe-sub,
 [data-theme="dark"] .activity-card p,
 [data-theme="dark"] .exercise-instructions p,
 [data-theme="dark"] .exercise-instructions li,
-body.dark-mode .adiagram-sub,
-body.dark-mode .hotspots-info-desc,
-body.dark-mode .hotspots-counter,
 body.dark-mode .bug-progress,
 body.dark-mode .swipe-score,
 body.dark-mode .slider-desc,
@@ -980,9 +939,6 @@ body.dark-mode .venn-info-effect,
 body.dark-mode .venn-info-files,
 body.dark-mode .sandbox-snippet,
 body.dark-mode .iwi-instruction-text,
-body.dark-mode .iwi-preview-title,
-body.dark-mode .iwi-tb-sub,
-body.dark-mode .iwi-fe-sub,
 body.dark-mode .activity-card p,
 body.dark-mode .exercise-instructions p,
 body.dark-mode .exercise-instructions li {
@@ -1080,13 +1036,9 @@ body.dark-mode .glossary-tags span {
 
 [data-theme="dark"] .qb-assembled-container,
 [data-theme="dark"] .sandbox-input-box,
-[data-theme="dark"] .hotspots-stage,
-[data-theme="dark"] .hotspots-mockup,
 [data-theme="dark"] .adiagram-image,
 body.dark-mode .qb-assembled-container,
 body.dark-mode .sandbox-input-box,
-body.dark-mode .hotspots-stage,
-body.dark-mode .hotspots-mockup,
 body.dark-mode .adiagram-image {
   background: #151828 !important;
   border-color: #3b4566 !important;

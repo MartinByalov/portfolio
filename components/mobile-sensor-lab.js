@@ -141,7 +141,6 @@ export function init(comp) {
   const explanationEl = root.querySelector(`[id$="-explanation-text"]`);
   const tabButtons = root.querySelectorAll('.sensor-tab-btn');
 
-
   const sensorConfigs = {
     accel: {
       renderControls: () => `

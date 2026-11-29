@@ -8,7 +8,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'venn-logic-diagram';
-  const title = comp.title || 'Интерактивни Вен-диаграми: Логически оператори (AND, OR, NOT) във File Explorer';
+  const title = comp.title || '';
   const operators = comp.operators || [
     {
       name: "AND",

@@ -75,7 +75,7 @@ const MISSIONS = [
 
 export function render(comp) {
   const id = comp.id || 'search-mission-lab';
-  const title = comp.title || 'Лаборатория: Решаване на търсещи казуси (Практикум)';
+  const title = comp.title || '';
 
   const tabsHtml = MISSIONS.map((m, idx) => `
     <button type="button" class="sml-tab ${idx === 0 ? 'active' : ''}" data-mission-index="${idx}">

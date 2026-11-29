@@ -8,7 +8,7 @@ function esc(value) {
 
 export function render(comp) {
   const id = comp.id || 'os-terminal-lab';
-  const title = comp.title || 'Една задача, два интерфейса';
+  const title = comp.title || '';
 
   return `
     <div id="${esc(id)}" class="os-terminal-lab">

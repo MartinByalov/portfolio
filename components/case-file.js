@@ -57,7 +57,7 @@ export function init(comp) {
     const found = boxes().filter(b => b.checked && facts[Number(b.dataset.i)].relevant).length;
     fb.className = 'pil-feedback cf-feedback ' + (wrong === 0 ? 'ok' : 'bad');
     fb.innerHTML = `<strong>Резултат ${found} от ${total}.</strong> ${wrong === 0
-      ? esc(comp.success || 'Отлично! Отделихте всички ключови технически факти от излишната информация.')
+      ? esc(comp.success || '')
       : 'Открити са пропуснати важни следи или са маркирани несъществени факти.'}${lines.length ? `<ul>${lines.join('')}</ul>` : ''}`;
   });
 }

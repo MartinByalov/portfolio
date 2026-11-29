@@ -17,7 +17,7 @@ export function render(comp) {
 
   return `
     <section id="${esc(id)}" class="component pil-card">
-      <h3>${esc(comp.title || 'Инсталирай периферното устройство')}</h3>
+      <h3>${esc(comp.title || '')}</h3>
       <p class="pil-desc">${esc(comp.description || '')}</p>
       <div class="pil-devices" aria-label="Избор на устройство">${cards}</div>
       <div class="pil-stage">

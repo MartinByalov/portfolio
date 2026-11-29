@@ -8,8 +8,8 @@ function esc(value) {
 
 export function render(comp) {
   const id = comp.id || 'os-subsystems-workbench';
-  const title = comp.title || 'Четирите стълба на операционната система';
-  const subtitle = comp.subtitle || 'Изследвайте как всяка подсистема превръща суровия хардуер в организирана, бърза и сигурна работна среда';
+  const title = comp.title || '';
+  const subtitle = comp.subtitle || '';
 
   return `
     <div id="${esc(id)}" class="os-subsystems-workbench">

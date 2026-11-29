@@ -22,7 +22,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'before-after-slider';
-  const title = comp.title || 'Колко се е променил компютърът?';
+  const title = comp.title || '';
   const beforeLabel = comp.beforeLabel || 'Преди';
   const beforeDesc = comp.beforeDescription || '';
   const afterLabel = comp.afterLabel || 'След';

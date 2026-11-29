@@ -8,7 +8,7 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'system-triad-simulator';
-  const title = comp.title || 'Последователност';
+  const title = comp.title || '';
   const scenarios = comp.scenarios || [];
 
   return `

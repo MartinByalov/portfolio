@@ -8,9 +8,9 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'query-builder';
-  const title = comp.title || 'Конструктор на заявки: Сглобете точна търсеща заявка';
+  const title = comp.title || '';
   const instruction = comp.instruction || '';
-  const searchBarLabel = comp.searchBarLabel || 'Поле за търсене (Вашата заявка):';
+  const searchBarLabel = comp.searchBarLabel || '';
   const checkBtnText = comp.checkBtnText || 'Провери';
   const blocks = comp.availableBlocks || [];
 
@@ -70,7 +70,7 @@ export function init(comp) {
   const clearBtn = root.querySelector('.qb-clear-btn');
   const feedback = root.querySelector('.qb-feedback');
   const targetPattern = (comp.targetPattern || ['b1', 'b2', 'b3']).slice();
-  const successMsg = comp.successMessage || 'Браво! Сглобихте точната заявка!';
+  const successMsg = comp.successMessage || '';
 
   if (!assembledContainer || !paletteContainer || !checkBtn) return;
 

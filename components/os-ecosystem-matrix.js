@@ -111,8 +111,8 @@ const consultantCases = [
 
 export function render(comp) {
   const id = comp.id || 'os-ecosystem-matrix';
-  const title = comp.title || 'Семействата съвременни операционни системи';
-  const subtitle = comp.subtitle || 'Сравнете архитектурата, лицензите и предназначението на водещите платформи и решете реални потребителски казуси';
+  const title = comp.title || '';
+  const subtitle = comp.subtitle || '';
 
   return `
     <div id="${esc(id)}" class="os-ecosystem-matrix">

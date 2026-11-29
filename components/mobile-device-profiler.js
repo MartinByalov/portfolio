@@ -8,8 +8,8 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'comp-device-profiler-' + Math.random().toString(36).substr(2, 9);
-  const title = comp.title || 'Хардуерен диагностичен стенд: Четири класа устройства';
-  const subtitle = comp.subtitle || 'Сравнете техническите параметри на четири класа устройства и изберете оптималната конфигурация според целта и бюджета.';
+  const title = comp.title || '';
+  const subtitle = comp.subtitle || '';
 
   const devices = [
     {

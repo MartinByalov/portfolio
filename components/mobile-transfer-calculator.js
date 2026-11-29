@@ -8,8 +8,8 @@ function esc(s) {
 
 export function render(comp) {
   const id = comp.id || 'comp-transfer-calc-' + Math.random().toString(36).substr(2, 9);
-  const title = comp.title || 'Лаборатория за пренос на данни: Калкулатор на скорости';
-  const subtitle = comp.subtitle || 'Изберете обем на файла и комуникационен канал, за да изчислите реалното време за трансфер и да тествате симулатора.';
+  const title = comp.title || '';
+  const subtitle = comp.subtitle || '';
 
   const filePresets = [
     { label: 'Снимка с висока резолюция', sizeMB: 5, icon: 'fas fa-image', desc: '5 MB' },

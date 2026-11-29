@@ -7,7 +7,7 @@ function esc(s) {
 
 export function render(b) {
   const id = b.id || 'pravetz-comparator';
-  const title = b.title || 'Сравнителен симулатор: Правец 82 (1982 г.) vs Съвременен компютър';
+  const title = b.title || '';
 
   const prav = b.pravetzSpec || {};
   const mod = b.modernSpec || {};

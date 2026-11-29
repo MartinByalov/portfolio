@@ -522,8 +522,6 @@ svg.addEventListener("pointerdown", event => {
 });
 
 
-// Pointer move handler (already registered above)
-
 
 // Pointer up handler
 

@@ -44,7 +44,7 @@
               "type": "image-placeholder",
               "id": "img-os-layers-diagram",
               "label": "Слоевете на компютърната система",
-              "src": "it-8-2-3/os-layers-diagram.png",
+              "src": "it-8-2-3/os-layers-diagram.webp",
               "icon": "fas fa-layer-group"
             },
             {
@@ -96,7 +96,7 @@
               "type": "image-placeholder",
               "id": "img-gui-cli-same-task",
               "label": "Една и съща задача през GUI и CLI",
-              "src": "it-8-2-3/gui-cli-comparison.png",
+              "src": "it-8-2-3/gui-cli-comparison.webp",
               "icon": "fas fa-window-restore"
             },
             {
@@ -165,7 +165,7 @@
               "type": "image-placeholder",
               "id": "img-kernel-subsystems-diagram",
               "label": "Ядрото (Kernel) и четирите ключови подсистеми",
-              "src": "it-8-2-3/kernel-subsystems-diagram.png",
+              "src": "it-8-2-3/kernel-subsystems-diagram.webp",
               "icon": "fas fa-microchip"
             },
             {
@@ -259,7 +259,7 @@
               "type": "image-placeholder",
               "id": "img-task-manager-screenshot",
               "label": "Task Manager: процеси и ресурси",
-              "src": "it-8-2-3/task-manager-processes.png",
+              "src": "it-8-2-3/task-manager-processes.webp",
               "hideMetadata": true,
               "icon": "fas fa-gauge-high"
             }
@@ -278,7 +278,7 @@
               "type": "image-placeholder",
               "id": "img-os-families-comparison",
               "label": "Съвременни операционни среди",
-              "src": "it-8-2-3/os-families-overview.png",
+              "src": "it-8-2-3/os-families-overview.webp",
               "icon": "fas fa-display"
             },
             {

@@ -29,7 +29,7 @@ const PRIZE_LADDER = [
 export function render(comp) {
   const id = comp.id || 'millionaire-quiz';
   const title = comp.title || 'Раздел 2: Компютърни системи';
-  const rawBg = comp.backgroundImage || comp.bgImage || 'other/gameBackgr.png';
+  const rawBg = comp.backgroundImage || comp.bgImage || 'other/gameBackgr.webp';
   const bgImg = resolveMediaUrl(rawBg);
 
   return `

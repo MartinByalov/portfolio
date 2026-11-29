@@ -66,7 +66,7 @@
                   "title": "Основни команди в лентата на WinRAR",
                   "description": "Бутоните на главната лента дават бърз достъп до най-важните операции: Add (добавяне в архив), Extract To (извличане в папка), Test (проверка за повреди), View, Delete, Find, Wizard, Info и SFX.",
                   "image": {
-                    "src": "it-8-3-3/winrar-toolbar.png",
+                    "src": "it-8-3-3/winrar-toolbar.webp",
                     "label": "Лента с инструменти на WinRAR",
                     "badge": "Инструменти",
                     "icon": "fas fa-toolbox",
@@ -78,7 +78,7 @@
                   "title": "Съпоставка на колоните Size и Packed",
                   "description": "Сравняването на колоната Size (начален обем) и колоната Packed (обем след компресиране) показва колко ефективно се е свил всеки отделен тип файл.",
                   "image": {
-                    "src": "it-8-3-3/winrar-size-packed.png",
+                    "src": "it-8-3-3/winrar-size-packed.webp",
                     "label": "Колоните Size и Packed в отворен архив",
                     "badge": "Измерване на обема",
                     "icon": "fas fa-table-columns",
@@ -144,7 +144,7 @@
                   "title": "Прозорец с параметри на архива",
                   "description": "В диалоговия прозорец Archive name and parameters се задават форматът (RAR / ZIP), методът на компресия, разделянето на томове, опциите за SFX, тестването и паролата.",
                   "image": {
-                    "src": "it-8-3-3/winrar-archive-dialog.png",
+                    "src": "it-8-3-3/winrar-archive-dialog.webp",
                     "label": "Диалогов прозорец Archive name and parameters",
                     "badge": "Настройки на архива",
                     "icon": "fas fa-sliders",
@@ -156,7 +156,7 @@
                   "title": "Бързи команди в контекстното меню",
                   "description": "Чрез контекстното меню във File Explorer можете бързо да архивирате папка (Add to archive...) или да извлечете архив в собствена подпапка (Extract to <име>\\).",
                   "image": {
-                    "src": "it-8-3-3/explorer-winrar-menu.png",
+                    "src": "it-8-3-3/explorer-winrar-menu.webp",
                     "label": "Команди на WinRAR в контекстното меню на Windows",
                     "badge": "Бързи команди",
                     "icon": "fas fa-bars",
@@ -193,7 +193,7 @@
               "type": "image-placeholder",
               "id": "img-windows-backup",
               "label": "Настройки за автоматично резервно копиране (Windows Backup)",
-              "src": "it-8-3-3/windows-backup-settings.png",
+              "src": "it-8-3-3/windows-backup-settings.webp",
               "description": "Екранна снимка на системния инструмент за резервни копия в Windows с избор на папки, външно устройство и график за автоматично архивиране.",
               "icon": "fas fa-clock-rotate-left"
             },

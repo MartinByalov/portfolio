@@ -38,7 +38,7 @@
               "mediaInstruction": "(добави безплатна интерактивна диаграма)",
               "mediaSpec": {
                 "aspectRatio": "16:9",
-                "assetPath": "it-8-1-2/classRoom.jpg",
+                "assetPath": "it-8-1-2/classRoom.webp",
                 "centerDevice": {
                   "title": "Моят курс (LMS)",
                   "screenPrompt": "Educational UI dashboard showing course units, calendar, assignments, and progress circle"

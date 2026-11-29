@@ -49,7 +49,7 @@
                   "title": "Сравняване на размера в Properties",
                   "description": "Точният размер в байтове и мегабайти на два архива се сравнява най-сигурно чрез прозореца Properties (десен бутон -> Properties) на всеки файл.",
                   "image": {
-                    "src": "it-8-3-4/winrar-properties-size.png",
+                    "src": "it-8-3-4/winrar-properties-size.webp",
                     "label": "Съпоставка на размерите в Properties",
                     "badge": "Сравнение",
                     "icon": "fas fa-scale-unbalanced",
@@ -61,7 +61,7 @@
                   "title": "Създаване на SFX архив (.exe)",
                   "description": "При включване на отметката Create SFX archive в раздел General на WinRAR разширението на архива автоматично се променя на .exe.",
                   "image": {
-                    "src": "it-8-3-4/winrar-sfx-option.png",
+                    "src": "it-8-3-4/winrar-sfx-option.webp",
                     "label": "Опция Create SFX archive във WinRAR",
                     "badge": "SFX модул",
                     "icon": "fas fa-box-open",
@@ -96,7 +96,7 @@
                   "title": "Изтриване на избрани файлове от архив",
                   "description": "В отворения прозорец на WinRAR можете да маркирате конкретни файлове и да ги премахнете от архива чрез бутона Delete от лентата.",
                   "image": {
-                    "src": "it-8-3-4/winrar-delete-entry.png",
+                    "src": "it-8-3-4/winrar-delete-entry.webp",
                     "label": "Изтриване на файлове вътре в архив",
                     "badge": "Редактиране",
                     "icon": "fas fa-trash-can",
@@ -108,7 +108,7 @@
                   "title": "Разархивиране в отделна папка",
                   "description": "При извличане на обединен архив задаването на нова целева папка (напр. arhiv) запазва цялата вътрешна структура от подпапки и файлове.",
                   "image": {
-                    "src": "it-8-3-4/winrar-extract-dialog.png",
+                    "src": "it-8-3-4/winrar-extract-dialog.webp",
                     "label": "Извличане на архив в нова папка",
                     "badge": "Извличане",
                     "icon": "fas fa-folder-open",
@@ -152,7 +152,7 @@
               "type": "image-placeholder",
               "id": "img-next-volume",
               "label": "Съобщение на WinRAR при липсваща част от многотомен архив",
-              "src": "it-8-3-4/winrar-next-volume.png",
+              "src": "it-8-3-4/winrar-next-volume.webp",
               "description": "Екранна снимка на диалоговия прозорец „Next volume is required“ във WinRAR при опит за разархивиране на многотомен архив с липсваща втора част.",
               "icon": "fas fa-triangle-exclamation"
             },

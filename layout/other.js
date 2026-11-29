@@ -85,10 +85,10 @@ export async function initOtherPage(subRoute) {
 // Catalog cards view
 // =============================================================
 function renderCardsCatalog() {
-  const blenderCardBg = resolveMediaUrl('other/blender-knight-card.png');
-  const nftCardBg = resolveMediaUrl('other/avatar.png');
-  const chartsCardBg = resolveMediaUrl('it-8-1/chartTypesPNG.png');
-  const firestoreCardBg = resolveMediaUrl('other/firestore-classroom-bg.svg');
+  const blenderCardBg = resolveMediaUrl('other/blender-knight-card.webp');
+  const nftCardBg = resolveMediaUrl('other/avatar.webp');
+  const chartsCardBg = resolveMediaUrl('it-8-1/chartTypesPNG.webp');
+  const firestoreCardBg = resolveMediaUrl('other/firestore-classroom-bg.webp');
   return `
     <div class="other-catalog-container">
       <div class="other-cards-grid">
@@ -315,7 +315,7 @@ function renderCardsCatalog() {
 // Firestore collections article
 // =============================================================
 function renderFirestoreCollectionsTutorial() {
-  const firestoreHeroSrc = resolveMediaUrl('other/firestore-classroom-bg.svg');
+  const firestoreHeroSrc = resolveMediaUrl('other/firestore-classroom-bg.webp');
   return `
     <div class="tutorial-view-container firestore-article">
       <div class="tutorial-top-bar">
@@ -327,7 +327,7 @@ function renderFirestoreCollectionsTutorial() {
       <header class="tut-header tut-header-split theme-firestore">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${firestoreHeroSrc}" data-media-src="other/firestore-classroom-bg.svg" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" width="900" height="650" alt="Схема на документи в Firestore." />
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${firestoreHeroSrc}" data-media-src="other/firestore-classroom-bg.webp" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" width="900" height="650" alt="Схема на документи в Firestore." />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">FIREBASE // CLOUD FIRESTORE</div>
@@ -514,7 +514,7 @@ function renderNftTutorial() {
       <header class="tut-header tut-header-split">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img src="${resolveMediaUrl('other/avatar.png')}" data-media-src="other/avatar.png" alt="Stonks Avatar" class="tut-header-avatar-large" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" />
+            <img src="${resolveMediaUrl('other/avatar.webp')}" data-media-src="other/avatar.webp" alt="Stonks Avatar" class="tut-header-avatar-large" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // JAVASCRIPT &amp; HTML5 CANVAS // THE STONKS</div>
@@ -840,7 +840,7 @@ function renderChartsTutorial() {
       <header class="tut-header tut-header-split theme-blue">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${resolveMediaUrl('it-8-1/chartTypesPNG.png')}" data-media-src="it-8-1/chartTypesPNG.png" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" alt="Видове диаграми." />
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${resolveMediaUrl('it-8-1/chartTypesPNG.webp')}" data-media-src="it-8-1/chartTypesPNG.webp" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" alt="Видове диаграми." />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // DATA VISUALIZATION // CHART.JS &amp; CANVAS</div>

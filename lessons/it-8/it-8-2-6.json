@@ -38,7 +38,7 @@
               "type": "image-placeholder",
               "id": "img-comm-chain",
               "label": "Схема на комуникационната верига",
-              "src": "it-8-2-6/communication-chain-diagram.png",
+              "src": "it-8-2-6/communication-chain-diagram.webp",
               "icon": "fas fa-diagram-project"
             },
             {
@@ -48,7 +48,7 @@
                 {
                   "title": "Порт",
                   "image": {
-                    "src": "it-8-2-6/computer-port-closeup.png",
+                    "src": "it-8-2-6/computer-port-closeup.webp",
                     "label": "Порт и конектор",
                     "description": "Физическо място (букса / конектор) на корпуса на компютъра за механично включване на кабела.",
                     "badge": "Физическа връзка",
@@ -59,7 +59,7 @@
                 {
                   "title": "Интерфейс",
                   "image": {
-                    "src": "it-8-2-6/interface-data-exchange.png",
+                    "src": "it-8-2-6/interface-data-exchange.webp",
                     "label": "Интерфейс за обмен на данни",
                     "description": "Правила, стандарти и начин за електрически и цифров обмен на данни между устройствата.",
                     "badge": "Правила за обмен",
@@ -70,7 +70,7 @@
                 {
                   "title": "Контролер",
                   "image": {
-                    "src": "it-8-2-6/usb-controller-chip.png",
+                    "src": "it-8-2-6/usb-controller-chip.webp",
                     "label": "Контролер за периферия",
                     "description": "Специализиран хардуерен микрочип (адаптер), управляващ физическите сигнали към порта.",
                     "badge": "Хардуерен адаптер",
@@ -81,7 +81,7 @@
                 {
                   "title": "Драйвер",
                   "image": {
-                    "src": "it-8-2-6/device-driver-software.png",
+                    "src": "it-8-2-6/device-driver-software.webp",
                     "label": "Драйвер между ОС и устройство",
                     "description": "Системен софтуер (преводач), чрез който операционната система управлява конкретното устройство.",
                     "badge": "Софтуерен преводач",
@@ -131,7 +131,7 @@
               "type": "image-placeholder",
               "id": "img-ports-panel",
               "label": "Изображение: преден и заден панел на компютър",
-              "src": "it-8-2-6/ports-hotspots-panel.png",
+              "src": "it-8-2-6/ports-hotspots-panel.webp",
               "icon": "fas fa-computer"
             },
             {
@@ -322,7 +322,7 @@
               "type": "image-placeholder",
               "id": "img-devmgmt-window",
               "label": "Device Manager",
-              "src": "it-8-2-6/device-manager-window.png",
+              "src": "it-8-2-6/device-manager-window.webp",
               "description": "Изглед на прозореца Device Manager в Windows",
               "icon": "fas fa-desktop",
               "size": "mini",

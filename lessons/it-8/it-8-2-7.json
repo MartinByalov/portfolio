@@ -20,7 +20,7 @@
     {
       "type": "titled-image",
       "id": "summary-hero",
-      "src": "it-8-2-7/hero-computer-systems-summary.png",
+      "src": "it-8-2-7/hero-computer-systems-summary.webp",
       "alt": "Обобщаваща визуализация на модул „Компютърни системи“ - от историята на техниката до периферните устройства",
       "caption": "Шест теми, една обща картина: как компютърната система стигна дотук и как работи днес."
     },
@@ -45,7 +45,7 @@
             {
               "type": "titled-image",
               "id": "history-recap-image",
-              "src": "it-8-2-7/history-timeline-recap.png",
+              "src": "it-8-2-7/history-timeline-recap.webp",
               "alt": "Времева лента на развитието на компютърната техника от абак до микропроцесор",
               "caption": "От механичния абак до силициевия чип - четирите епохи на изчислителната техника."
             },
@@ -96,7 +96,7 @@
             {
               "type": "titled-image",
               "id": "modern-system-recap-image",
-              "src": "it-8-2-7/modern-computer-system-recap.png",
+              "src": "it-8-2-7/modern-computer-system-recap.webp",
               "alt": "Схема на съвременна компютърна система с хардуер, софтуер и данни",
               "caption": "Три компонента - едно цяло: хардуерът изпълнява, софтуерът управлява, данните са съдържанието."
             }
@@ -419,7 +419,7 @@
             {
               "type": "titled-image",
               "id": "os-recap-image",
-              "src": "it-8-2-7/os-mediator-recap.png",
+              "src": "it-8-2-7/os-mediator-recap.webp",
               "alt": "Операционната система като посредник между хардуер, приложения и потребител",
               "caption": "Операционната система разпределя ресурсите между всички стартирани програми едновременно."
             }
@@ -452,7 +452,7 @@
             {
               "type": "titled-image",
               "id": "mobile-recap-image",
-              "src": "it-8-2-7/mobile-connectivity-recap.png",
+              "src": "it-8-2-7/mobile-connectivity-recap.webp",
               "alt": "Скала на безжичните технологии по обхват - NFC, Bluetooth, Wi-Fi, клетъчни мрежи",
               "caption": "От NFC до 5G - всяка безжична технология покрива различно разстояние и скорост."
             },
@@ -475,7 +475,7 @@
             {
               "type": "titled-image",
               "id": "peripherals-recap-image",
-              "src": "it-8-2-7/peripheral-ports-recap.png",
+              "src": "it-8-2-7/peripheral-ports-recap.webp",
               "alt": "Компютър с обозначени портове и типични периферни устройства около него",
               "caption": "Всеки порт има специфично предназначение - от USB за почти всичко, до HDMI за видео и звук."
             },
@@ -682,7 +682,7 @@
                   "correctIndex": 0
                 }
               ],
-              "backgroundImage": "other/gameBackgr.png"
+              "backgroundImage": "other/gameBackgr.webp"
             }
           ]
         }

@@ -21,20 +21,20 @@ test('resolves images, glossary illustrations, audio, and video directly from Cl
     files: {}
   });
 
-  assert.deepEqual(getMediaCandidates('it-8-3-1/license-types.png'), [
-    'https://it-media-assets.pages.dev/it-8-3-1/license-types.png'
+  assert.deepEqual(getMediaCandidates('it-8-3-1/license-types.webp'), [
+    'https://it-media-assets.pages.dev/it-8-3-1/license-types.webp'
   ]);
   assert.equal(resolveMediaUrl('it-8-3-1/smartApp.png'), 'https://it-media-assets.pages.dev/it-8-3-1/smartApp.png');
-  assert.equal(resolveGlossaryImageUrl('5G'), 'https://it-media-assets.pages.dev/glossary/5g.png');
-  assert.equal(resolveGlossaryRawUrl('5G'), 'https://it-media-assets.pages.dev/glossary/5g.png');
-  assert.equal(resolveMediaUrl('other/profile.jpg'), 'https://it-media-assets.pages.dev/other/profile.jpg');
+  assert.equal(resolveGlossaryImageUrl('5G'), 'https://it-media-assets.pages.dev/glossary/5g.webp');
+  assert.equal(resolveGlossaryRawUrl('5G'), 'https://it-media-assets.pages.dev/glossary/5g.webp');
+  assert.equal(resolveMediaUrl('other/profile.webp'), 'https://it-media-assets.pages.dev/other/profile.webp');
   assert.equal(isVideoMediaPath('it-8-3-1/demo.mp4'), true);
   assert.deepEqual(getMediaCandidates('it-8-3-1/demo.mp4'), [
     'https://it-media-assets.pages.dev/it-8-3-1/demo.mp4'
   ]);
   assert.equal(
-    resolveOptionalDriveMedia('other/blender-knight-card.png', 'styles/blender-knight-card.png'),
-    'https://it-media-assets.pages.dev/other/blender-knight-card.png'
+    resolveOptionalDriveMedia('other/blender-knight-card.webp', 'styles/blender-knight-card.png'),
+    'https://it-media-assets.pages.dev/other/blender-knight-card.webp'
   );
   assert.equal(
     resolveOptionalDriveMedia('other/background_sound.mp3', 'audio/background_sound.mp3', { type: 'audio' }),

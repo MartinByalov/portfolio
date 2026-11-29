@@ -86,9 +86,6 @@
   transition: transform 0.3s ease;
 }
 
-.source-logo img.drive-svg-blend {
-  mix-blend-mode: multiply;
-}
 
 .source-logo img[hidden],
 .source-logo-fallback[hidden] {

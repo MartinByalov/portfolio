@@ -18,7 +18,7 @@
     {
       "type": "titled-image",
       "id": "history-hero",
-      "src": "it-8-2-1/hero-history-of-computing.png",
+      "src": "it-8-2-1/hero-history-of-computing.webp",
       "alt": "Визуална история на изчислителната техника - от абак и механични машини до съвременен компютър",
       "caption": "От камъчето до микропроцесора - човекът непрекъснато търси по-бърз начин да изчислява."
     },
@@ -52,7 +52,7 @@
                   "tabLabel": "Предмеханичен",
                   "range": "до XV в.",
                   "icon": "fas fa-hand",
-                  "image": "it-8-2-1/abacus-early-counting.png",
+                  "image": "it-8-2-1/abacus-early-counting.webp",
                   "imageCaption": "Абак - до XV в.",
                   "summary": "Пръсти, възли, абак и сметало.",
                   "content": "Преди машините хората използват пръстите си, връвчици с възли и абак. Абакът позволява числата да бъдат представяни с камъчета или мъниста и улеснява търговските изчисления.",
@@ -64,7 +64,7 @@
                   "tabLabel": "Механичен",
                   "range": "XVI-XIX в.",
                   "icon": "fas fa-gears",
-                  "image": "it-8-2-1/pascaline.png",
+                  "image": "it-8-2-1/pascaline.webp",
                   "imageCaption": "Паскалин - XVI-XIX в.",
                   "summary": "Зъбни колела, аритмометри и първи идеи за програмиране.",
                   "content": "Непер въвежда логаритмите. Паскал създава „Паскалин“ през 1642 г. Лайбниц усъвършенства механичното смятане и използва двоичната система. Перфокартите на Жакард показват, че машина може да следва предварително зададени инструкции.",
@@ -76,7 +76,7 @@
                   "tabLabel": "Електромеханичен",
                   "range": "края на XIX - първата половина на XX в.",
                   "icon": "fas fa-bolt",
-                  "image": "it-8-2-1/relay-computer.png",
+                  "image": "it-8-2-1/relay-computer.webp",
                   "imageCaption": "Релейна машина - края на XIX - първата половина на XX в.",
                   "summary": "Електричество + механика + релета.",
                   "content": "Херман Холерит използва перфокарти и създава табулатор за обработка на статистически данни. По-късно се появяват програмируеми машини с електромагнитни релета - Z1, MARK I и машините Bell.",
@@ -88,7 +88,7 @@
                   "tabLabel": "Електронен",
                   "range": "от 1930-те г. нататък",
                   "icon": "fas fa-microchip",
-                  "image": "it-8-2-1/john_atanasoff_abc_computer.png",
+                  "image": "it-8-2-1/john_atanasoff_abc_computer.webp",
                   "imageCaption": "ABC - от 1930-те г. нататък",
                   "summary": "Вакуумни лампи, електронни схеми и съхранена програма.",
                   "content": "ABC на Джон Атанасов и Клифърд Бери използва електронни елементи и двоична система. Появяват се Colossus и ENIAC. Фон Нойман формулира принципа на съхранената програма, а EDSAC реализира тези принципи.",
@@ -111,56 +111,56 @@
                 {
                   "name": "Блез Паскал",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Блез_Паскал",
-                  "image": "it-8-2-1/blaise-pascal.jpg",
+                  "image": "it-8-2-1/blaise-pascal.webp",
                   "fact": "Създава „Паскалин“ през 1642 г.",
                   "match": "механично смятане"
                 },
                 {
                   "name": "Готфрид Лайбниц",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Готфрид_Лайбниц",
-                  "image": "it-8-2-1/gottfried-leibniz.jpg",
+                  "image": "it-8-2-1/gottfried-leibniz.webp",
                   "fact": "Усъвършенства механичното смятане и използва двоичната система.",
                   "match": "двоична система"
                 },
                 {
                   "name": "Чарлз Бабидж",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Чарлз_Бабидж",
-                  "image": "it-8-2-1/charles-babbage.jpg",
+                  "image": "it-8-2-1/charles-babbage.webp",
                   "fact": "Проектира аналитична машина със склад, мелница и управление.",
                   "match": "идея за универсален компютър"
                 },
                 {
                   "name": "Ада Лъвлейс",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Ада_Лъвлейс",
-                  "image": "it-8-2-1/ada-lovelace.jpg",
+                  "image": "it-8-2-1/ada-lovelace.webp",
                   "fact": "Създава метод за изчисление за аналитичната машина.",
                   "match": "първа програма"
                 },
                 {
                   "name": "Херман Холерит",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Херман_Холерит",
-                  "image": "it-8-2-1/herman-hollerith.jpg",
+                  "image": "it-8-2-1/herman-hollerith.webp",
                   "fact": "Използва перфокарти за автоматизирана обработка на данни.",
                   "match": "табулиране на данни"
                 },
                 {
                   "name": "Джон Атанасов",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Джон_Атанасов",
-                  "image": "it-8-2-1/john-atanasoff.jpg",
+                  "image": "it-8-2-1/john-atanasoff.webp",
                   "fact": "Свързан с ABC - електронна машина, използваща двоична система.",
                   "match": "ранен електронен компютър"
                 },
                 {
                   "name": "Алън Тюринг",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Алън_Тюринг",
-                  "image": "it-8-2-1/alan-turing.jpg",
+                  "image": "it-8-2-1/alan-turing.webp",
                   "fact": "Разработва теоретичен модел на изчислителна машина и е свързан с Colossus.",
                   "match": "теория и електронно изчисление"
                 },
                 {
                   "name": "Джон фон Нойман",
                   "wikipedia": "https://bg.wikipedia.org/wiki/Джон_фон_Нойман",
-                  "image": "it-8-2-1/john-von-neumann.jpg",
+                  "image": "it-8-2-1/john-von-neumann.webp",
                   "fact": "Формулира принципите на съхранената програма.",
                   "match": "архитектура на съвременния компютър"
                 }
@@ -173,10 +173,10 @@
               "title": "Колко се е променил компютърът?",
               "skipNav": true,
               "beforeLabel": "ENIAC - 1946 г.",
-              "beforeImage": "it-8-2-1/eniac.jpg",
+              "beforeImage": "it-8-2-1/eniac.webp",
               "beforeDescription": "Около 30 тона, близо 17 000 лампи и огромна зала.",
               "afterLabel": "Съвременен смартфон",
-              "afterImage": "it-8-2-1/modern-smartphone.jpg",
+              "afterImage": "it-8-2-1/modern-smartphone.webp",
               "afterDescription": "Устройство с тегло под 200 грама, което се побира в джоб."
             }
           ]
@@ -195,37 +195,37 @@
                   "title": "0 поколение",
                   "technology": "Релета",
                   "examples": "Z1, MARK I",
-                  "image": "it-8-2-1/relay.png"
+                  "image": "it-8-2-1/relay.webp"
                 },
                 {
                   "title": "1 поколение",
                   "technology": "Електронни лампи",
                   "examples": "ABC, ENIAC",
-                  "image": "it-8-2-1/vacuum-tube.png"
+                  "image": "it-8-2-1/vacuum-tube.webp"
                 },
                 {
                   "title": "2 поколение",
                   "technology": "Транзистори",
                   "examples": "По-малки и надеждни машини",
-                  "image": "it-8-2-1/transistor.png"
+                  "image": "it-8-2-1/transistor.webp"
                 },
                 {
                   "title": "3 поколение",
                   "technology": "Интегрални схеми",
                   "examples": "Много елементи върху един кристал",
-                  "image": "it-8-2-1/integrated-circuit.png"
+                  "image": "it-8-2-1/integrated-circuit.webp"
                 },
                 {
                   "title": "4 поколение",
                   "technology": "Микропроцесори",
                   "examples": "Персонални компютри и съвременни устройства",
-                  "image": "it-8-2-1/microprocessor.png"
+                  "image": "it-8-2-1/microprocessor.webp"
                 },
                 {
                   "title": "5 поколение",
                   "technology": "Изкуствен интелект",
                   "examples": "Системи, които учат, разпознават и вземат решения",
-                  "image": "it-8-2-1/ai-computer.png"
+                  "image": "it-8-2-1/ai-computer.webp"
                 }
               ]
             },

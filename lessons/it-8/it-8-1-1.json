@@ -430,7 +430,7 @@
               "type": "titled-image",
               "id": "privacy-settings-image",
               "title": "Панел с настройки за поверителност",
-              "src": "it-8-1-1/privacyPanel.png",
+              "src": "it-8-1-1/privacyPanel.webp",
               "alt": "Панел с настройки за поверителност - кой вижда публикациите, кой може да пише и да отбелязва"
             },
             {
@@ -494,27 +494,27 @@
       "rightItems": [
         {
           "id": "fb",
-          "image": "it-8-1-1/facebook.png",
+          "image": "it-8-1-1/facebook.webp",
           "alt": "Facebook"
         },
         {
           "id": "ig",
-          "image": "it-8-1-1/instagram.png",
+          "image": "it-8-1-1/instagram.webp",
           "alt": "Instagram"
         },
         {
           "id": "x",
-          "image": "it-8-1-1/x_logo.png",
+          "image": "it-8-1-1/x_logo.webp",
           "alt": "X (Twitter)"
         },
         {
           "id": "li",
-          "image": "it-8-1-1/LinkedIn.png",
+          "image": "it-8-1-1/LinkedIn.webp",
           "alt": "LinkedIn"
         },
         {
           "id": "yt",
-          "image": "it-8-1-1/youtube.png",
+          "image": "it-8-1-1/youtube.webp",
           "alt": "Youtube"
         }
       ]

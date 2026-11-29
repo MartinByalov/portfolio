@@ -45,7 +45,7 @@
               "type": "image-placeholder",
               "id": "img-flyer-target",
               "label": "Целеви вид на завършения плакат в Microsoft Word",
-              "src": "it-8-3-2/flyer-target.png",
+              "src": "it-8-3-2/flyer-target.webp",
               "description": "Екранна снимка на готовия документ club_flyer.docx в Word: страница със светъл цветен фон, заглавие „Клуб Дигитални творци“, буквица на три реда в първия абзац и таблица с графика.",
               "icon": "fas fa-file-word"
             },
@@ -100,7 +100,7 @@
                   "title": "Самоучител и помощна система",
                   "description": "В раздела Help на Word бутонът Show Training отваря последователни уроци за обучение, а бутонът Help (F1) отваря панела за бърза справка по конкретен въпрос.",
                   "image": {
-                    "src": "it-8-3-2/word-help-tab.png",
+                    "src": "it-8-3-2/word-help-tab.webp",
                     "label": "Разделът Help в Microsoft Word",
                     "badge": "Справка и обучение",
                     "icon": "fas fa-circle-question",
@@ -111,7 +111,7 @@
                   "title": "Контекстна подсказка (ScreenTip)",
                   "description": "При задържане на курсора върху бутон се появява подсказка с името на командата, клавишната комбинация и кратко обяснение за нейното действие.",
                   "image": {
-                    "src": "it-8-3-2/word-screentip-table.png",
+                    "src": "it-8-3-2/word-screentip-table.webp",
                     "label": "Изскачаща подсказка на бутона Table",
                     "badge": "Контекстна помощ",
                     "icon": "fas fa-message",
@@ -122,7 +122,7 @@
                   "title": "Съдържание, индекс и търсене",
                   "description": "Справочните системи организират информацията чрез дървовидно съдържание, азбучен индекс, търсене по кратки ключови думи и отметки.",
                   "image": {
-                    "src": "it-8-3-2/openoffice-help-window.png",
+                    "src": "it-8-3-2/openoffice-help-window.webp",
                     "label": "Прозорец на помощна система със Съдържание и Индекс",
                     "badge": "Структура на помощта",
                     "icon": "fas fa-book",
@@ -133,7 +133,7 @@
                   "title": "Онлайн срещу офлайн помощ",
                   "description": "Панелът Help и Show Training зареждат актуални статии и видео от интернет, докато контекстните подсказки върху бутоните работят и без мрежова връзка.",
                   "image": {
-                    "src": "it-8-3-2/word-help-offline.png",
+                    "src": "it-8-3-2/word-help-offline.webp",
                     "label": "Работа на помощните инструменти със и без интернет",
                     "badge": "Онлайн и офлайн",
                     "icon": "fas fa-wifi",
@@ -182,7 +182,7 @@
               "type": "image-placeholder",
               "id": "img-word-2010",
               "label": "Разлика в разположението на Page Color между различни версии на Word",
-              "src": "it-8-3-2/word-2010-page-layout.png",
+              "src": "it-8-3-2/word-2010-page-layout.webp",
               "description": "Съпоставка на две екранни снимки: лентата на Word 2010, където Page Color се намира в раздела Page Layout, и лентата на Word за Microsoft 365, където същата команда е в раздела Design.",
               "icon": "fas fa-code-compare"
             },
@@ -208,7 +208,7 @@
               "type": "image-placeholder",
               "id": "img-drop-cap",
               "label": "Създаване на буквица (Drop Cap) в Microsoft Word",
-              "src": "it-8-3-2/drop-cap-result.png",
+              "src": "it-8-3-2/drop-cap-result.webp",
               "description": "Екранна снимка на абзац с приложена буквица на три реда (Insert -> Drop Cap -> Dropped) и отвореното меню на командата.",
               "icon": "fas fa-font"
             },

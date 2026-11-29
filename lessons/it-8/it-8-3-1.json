@@ -57,7 +57,7 @@
               "type": "image-placeholder",
               "id": "img-licence-models",
               "label": "Основни лицензионни модели при разпространение на софтуер",
-              "src": "it-8-3-1/license-types.png",
+              "src": "it-8-3-1/license-types.webp",
               "description": "Сравнителна инфографика на петте основни модела: Commercial, Freeware, Shareware (Trial / Demo), Open Source и Adware.",
               "icon": "fas fa-scale-balanced",
               "hideMetadata": true
@@ -113,7 +113,7 @@
               "type": "image-placeholder",
               "id": "img-smartscreen",
               "label": "Защитно предупреждение на Microsoft Defender SmartScreen",
-              "src": "it-8-3-1/smartscreen-warning.png",
+              "src": "it-8-3-1/smartscreen-warning.webp",
               "description": "Екранна снимка на прозореца „Windows protected your PC“ в Windows 11 при опит за стартиране на неподписан .exe файл (Publisher: Unknown publisher и бутон Don't run).",
               "icon": "fas fa-shield-halved",
               "hideMetadata": true
@@ -375,7 +375,7 @@
               "type": "image-placeholder",
               "id": "img-bundled-offer",
               "label": "Допълнително партньорско предложение в инсталатор",
-              "src": "it-8-3-1/installer-bundled-offer.png",
+              "src": "it-8-3-1/installer-bundled-offer.webp",
               "description": "Екранна снимка на стъпка от инсталационен съветник с предварително поставени отметки за инсталиране на рекламна лента и смяна на началната страница в браузъра.",
               "icon": "fas fa-square-check",
               "hideMetadata": true
@@ -402,7 +402,7 @@
               "type": "image-placeholder",
               "id": "img-startup-apps",
               "label": "Управление на автоматично стартиращите програми (Startup apps)",
-              "src": "it-8-3-1/task-manager-startup-apps.png",
+              "src": "it-8-3-1/task-manager-startup-apps.webp",
               "description": "Екранна снимка на Task Manager в Windows 11, раздел Startup apps, с колони Name, Publisher, Status, Startup impact и бутон Disable.",
               "icon": "fas fa-power-off",
               "hideMetadata": true
@@ -465,7 +465,7 @@
               "type": "image-placeholder",
               "id": "img-safe-mode",
               "label": "Работен плот на Windows в Safe Mode (Безопасен режим)",
-              "src": "it-8-3-1/safe-mode-desktop.png",
+              "src": "it-8-3-1/safe-mode-desktop.webp",
               "description": "Екранна снимка на Windows 11 в диагностичен режим Safe Mode с черен фон и обозначение „Safe Mode“ в ъглите на екрана.",
               "icon": "fas fa-shield"
             },

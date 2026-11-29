@@ -10830,6 +10830,9 @@ body.dark-mode .lesson-styled-table td {
 .course-article .cp-figures:empty, .course-article .cp-out:empty:has(+ .cp-figures:not(:empty)) { display: none; }
 .course-article .cp-figures { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 12px 16px; background: var(--ca-code-bg); }
 .course-article .cp-figure { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+/* screenshots are shown small (a click enlarges them); the caption belongs only to the missing-image state */
+.course-article .image-placeholder-container.image-loaded img { max-width: min(100%, 520px); }
+.course-article .image-placeholder-container.image-loaded .image-placeholder-caption { display: none; }
 /* every toolbar button has one size and one font; the two actions the reader is meant to use stand out */
 .course-article .cp-actions button { display: inline-flex; box-sizing: border-box; height: 32px; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; font: 600 13px/1 ui-sans-serif, system-ui, sans-serif; white-space: nowrap; }
 .course-article .cp-actions .code-copy-btn { padding: 0 12px; }
@@ -10852,8 +10855,12 @@ body.dark-mode .lesson-styled-table td {
 .course-article .ca-question .ca-output { margin: 10px 0 0; }
 .course-article .step-body > .ca-question { margin-bottom: 14px; }
 .course-article .ca-quiz-options code { white-space: pre-wrap; }
-.course-article .ca-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: start; }
-.course-article .ca-pair .code-playground { margin: 0; min-width: 0; }
+.course-article .ca-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: stretch; }
+/* the two windows are equally tall: the shorter code fills the rest of its window */
+.course-article .ca-pair .code-playground { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.course-article .ca-pair .code-wrap { display: flex; flex: 1; flex-direction: column; }
+.course-article .ca-pair .code-wrap > .cp-pane { display: flex; flex: 1; flex-direction: column; }
+.course-article .ca-pair .cp-pane > .cp-scroll { flex: 1; align-items: stretch; }
 /* one toolbar everywhere: the title on the left, the buttons at the right end of the same row. A long title
    wraps inside its own space; if buttons ever need more than the row, they move down but stay on the right. */
 .course-article .code-bar { flex-wrap: wrap; gap: 10px; min-height: 36px; }

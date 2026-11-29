@@ -1725,6 +1725,14 @@ button.lesson-tag:hover {
   cursor: zoom-in !important;
 }
 
+/* A large screenshot stays inside its card; a small one keeps its own size */
+.image-placeholder-container.image-loaded img,
+.image-placeholder-wrapper.image-loaded img {
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
 .image-placeholder-container.image-loaded video.lesson-placeholder-video,
 .image-placeholder-wrapper.image-loaded video.lesson-placeholder-video,
 .lesson-inline-media-card.image-loaded video.lesson-placeholder-video,

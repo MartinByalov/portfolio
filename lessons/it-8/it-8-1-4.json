@@ -39,12 +39,12 @@
               "title": "Taskbar Search vs File Explorer",
               "items": [
                 {
-                  "src": "it-8-1-4/win11_search_ui.webp",
+                  "src": "it-8-1-4/win11_search_ui-v2.webp",
                   "alt": "Taskbar Search",
                   "title": "Taskbar Search"
                 },
                 {
-                  "src": "it-8-1-4/fileExplorer.webp",
+                  "src": "it-8-1-4/fileExplorer-v2.webp",
                   "alt": "File Explorer",
                   "title": "File Explorer"
                 }

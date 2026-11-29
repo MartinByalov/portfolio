@@ -306,7 +306,7 @@
                 {
                   "type": "image",
                   "id": "internet-packet-journey",
-                  "src": "it-8-1/networkProtocols.webp",
+                  "src": "it-8-1/networkProtocols-v2.webp",
                   "alt": "Internet packet journey - пътуване на пакетите с данни по TCP/IP"
                 }
               ]
@@ -456,7 +456,7 @@
                 {
                   "label": "Представяне",
                   "description": "защита и отговори на въпроси",
-                  "image": "it-8-1/projPresent.webp"
+                  "image": "it-8-1/projPresent-v2.webp"
                 }
               ],
               "diagram": {

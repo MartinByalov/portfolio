@@ -9,7 +9,7 @@
     {
       "type": "titled-image",
       "id": "history-hero",
-      "src": "it-8-2-1/hero-history-of-computing.webp",
+      "src": "it-8-2-1/hero-history-of-computing-v2.webp",
       "alt": "Визуална история на изчислителната техника - от абак и механични машини до съвременен компютър",
       "caption": "От камъчето до микропроцесора - човекът непрекъснато търси по-бърз начин да изчислява."
     },
@@ -209,7 +209,7 @@
                   "title": "4 поколение",
                   "technology": "Микропроцесори",
                   "examples": "Персонални компютри и съвременни устройства",
-                  "image": "it-8-2-1/microprocessor.webp"
+                  "image": "it-8-2-1/microprocessor-v2.webp"
                 },
                 {
                   "title": "5 поколение",

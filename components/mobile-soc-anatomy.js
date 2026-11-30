@@ -19,14 +19,14 @@ export function render(comp) {
     { id: 'modem', name: '5G / 4G Клетъчен модем', short: '5G Модем', desc: 'Преобразува цифровите данни в радиосигнали и обратно, поддържайки високоскоростна връзка с клетъчните кули и сателитите за навигация (GPS).', icon: 'fas fa-tower-cell', color: '#10b981' },
     { id: 'ram', name: 'LPDDR RAM & Памет контролер', short: 'LPDDR RAM', desc: 'Свръхбърза оперативна памет с ниска консумация на напрежение (Low Power DDR), разположена директно върху или до кристала за максимална пропускателна способност.', icon: 'fas fa-memory', color: '#06b6d4' },
     { id: 'security', name: 'Secure Enclave (Защитен чип)', short: 'Сигурност', desc: 'Изолиран криптографски модул за съхранение на биометрични данни (пръстови отпечатъци, Face ID) и ключове за криптиране, недостъпен дори за операционната система.', icon: 'fas fa-shield-halved', color: '#64748b' },
-    { id: 'pmu', name: 'PMU (Контролер на захранването)', short: 'PMU Енергия', desc: 'Динамично регулира напрежението и тактовата честота на всеки блок милиони пъти в секунда за удължаване на живота на батерията.', icon: 'fas fa-bolt', color: '#eab308' }
+    { id: 'pmu', name: 'PMU (Контролер на захранването)', short: 'PMU Енергия', desc: 'Динамично регулира напрежението и тактовата честота на всеки блок милиони пъти в секунда за удължаване на живота на батерията. Обикновено е отделен чип до SoC.', icon: 'fas fa-bolt', color: '#eab308' }
   ];
 
   const modes = [
     { id: 'photo', name: 'Нощна AI снимка', icon: 'fas fa-camera-retro', activeBlocks: ['isp', 'npu', 'cpu', 'ram', 'pmu'], energy: 'Средна', load: 'ISP 95%, NPU 90%, CPU 40%' },
     { id: 'gaming', name: '3D Игра (60+ FPS)', icon: 'fas fa-gamepad', activeBlocks: ['gpu', 'cpu', 'ram', 'pmu'], energy: 'Висока', load: 'GPU 98%, CPU 85%, RAM 75%' },
     { id: 'call', name: '5G Видеоразговор', icon: 'fas fa-video', activeBlocks: ['modem', 'isp', 'gpu', 'cpu', 'ram'], energy: 'Умерена', load: 'Modem 70%, ISP 60%, CPU 50%' },
-    { id: 'idle', name: 'Покой', icon: 'fas fa-moon', activeBlocks: ['pmu', 'security'], energy: 'Минимална', load: 'PMU 5%, Малки ядра CPU 3%' }
+    { id: 'idle', name: 'Покой', icon: 'fas fa-moon', activeBlocks: ['cpu', 'pmu', 'security'], energy: 'Минимална', load: 'PMU 5%, Малки ядра CPU 3%' }
   ];
 
   return `
@@ -147,15 +147,15 @@ export function init(comp) {
     isp: { name: 'ISP (Процесор за изображения)', desc: 'Специализиран сигнален чип за камерата: обработва светкавично оптичните данни, прави многокадрово обединяване (HDR), премахва цветен шум и прилага изчислителна фотография.' },
     modem: { name: '5G / 4G Клетъчен модем', desc: 'Управлява радиочестотните приемо-предаватели, агрегира честотни ленти за гигабитови скорости на сваляне и поддържа връзка с базовите станции и GPS сателитите.' },
     ram: { name: 'LPDDR RAM Контролер', desc: 'Енергоспестяваща оперативна памет (Low Power DDR), осигуряваща скоростен обмен на данни между процесора, графиката и невронния блок.' },
-    security: { name: 'Secure Enclave (Защитен копроцесор)', desc: 'Хардуерно изолиран защитен сейф за криптиране на личните данни, съхранение на биометричните образци (пръстов отпечатък, Face ID) и банкови карти за безконтактни плащания.' },
-    pmu: { name: 'PMU (Управление на захранването)', desc: 'Интелигентен микроконтролер, който измерва температурата на кристала и подава ток само към активните модули за максимална издръжливост на батерията.' }
+    security: { name: 'Secure Enclave (Защитен копроцесор)', desc: 'Хардуерно изолиран защитен сейф за криптиране на личните данни, съхранение на биометричните образци (пръстов отпечатък, Face ID). Данните на банковите карти за безконтактни плащания се пазят в отделен чип (Secure Element).' },
+    pmu: { name: 'PMU (Управление на захранването)', desc: 'Интелигентен микроконтролер, който измерва температурата на кристала и подава ток само към активните модули за максимална издръжливост на батерията. Обикновено е отделен чип до SoC.' }
   };
 
   const modesData = {
     photo: { active: ['isp', 'npu', 'cpu', 'ram', 'pmu'], energy: 'Средна', load: 'ISP 95%, NPU 90%, CPU 40%' },
     gaming: { active: ['gpu', 'cpu', 'ram', 'pmu'], energy: 'Висока', load: 'GPU 98%, CPU 85%, RAM 75%' },
     call: { active: ['modem', 'isp', 'gpu', 'cpu', 'ram'], energy: 'Умерена', load: 'Modem 70%, ISP 60%, CPU 50%' },
-    idle: { active: ['pmu', 'security'], energy: 'Минимална', load: 'PMU 5%, Малки ядра CPU 3%' }
+    idle: { active: ['cpu', 'pmu', 'security'], energy: 'Минимална', load: 'PMU 5%, Малки ядра CPU 3%' }
   };
 
   const modeButtons = root.querySelectorAll('.soc-mode-btn');
@@ -191,6 +191,7 @@ export function init(comp) {
       if (indicator) indicator.style.visibility = isActive ? 'visible' : 'hidden';
       blk.style.background = isActive ? 'rgba(30, 41, 59, 0.95)' : 'rgba(15, 23, 42, 0.8)';
       blk.style.opacity = isActive ? '1' : '0.45';
+      blk.style.borderColor = isActive && indicator ? indicator.style.color : '#334155';
     });
 
     if (loadEl) loadEl.textContent = mode.load;
@@ -217,4 +218,6 @@ export function init(comp) {
       setBlockDetail(bId);
     });
   });
+
+  setMode('photo');
 }

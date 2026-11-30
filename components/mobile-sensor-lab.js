@@ -80,7 +80,7 @@ export function render(comp) {
                     Портретен режим
                   </div>
                   <div id="${esc(id)}-screen-sub" style="font-size: 0.7rem; opacity: 0.85; margin-top: 0.2rem;">
-                    X: 0.0g · Y: 9.8g
+                    X: 0.0 · Y: 9.8 m/s²
                   </div>
                 </div>
               </div>
@@ -141,6 +141,8 @@ export function init(comp) {
   const explanationEl = root.querySelector(`[id$="-explanation-text"]`);
   const tabButtons = root.querySelectorAll('.sensor-tab-btn');
 
+  let stopGps = null;
+
   const sensorConfigs = {
     accel: {
       renderControls: () => `
@@ -182,7 +184,7 @@ export function init(comp) {
             }
             if (iconEl) iconEl.innerHTML = '<i class="fas fa-mobile-screen"></i>';
             if (textEl) textEl.textContent = 'Портретен режим';
-            if (subEl) subEl.textContent = 'X: 0.0g · Y: 9.8g (Вертикално)';
+            if (subEl) subEl.textContent = 'X: 0.0 · Y: 9.8 m/s² (Вертикално)';
             btnP.style.background = '#eff6ff';
             btnP.style.borderColor = '#3b82f6';
             btnP.style.color = '#1d4ed8';
@@ -199,7 +201,7 @@ export function init(comp) {
             }
             if (iconEl) iconEl.innerHTML = '<i class="fas fa-film"></i>';
             if (textEl) textEl.textContent = 'Пейзажен режим (Видео)';
-            if (subEl) subEl.textContent = 'X: 9.8g · Y: 0.0g (Хоризонтално)';
+            if (subEl) subEl.textContent = 'X: 9.8 · Y: 0.0 m/s² (Хоризонтално)';
             btnL.style.background = '#eff6ff';
             btnL.style.borderColor = '#3b82f6';
             btnL.style.color = '#1d4ed8';
@@ -213,7 +215,7 @@ export function init(comp) {
             const val = e.target.value;
             labelVal.textContent = `${val}°`;
             if (phoneEl) phoneEl.style.transform = `rotate(${val}deg)`;
-            if (subEl) subEl.textContent = `X: ${(val / 4.5).toFixed(1)}g · Ускорение`;
+            if (subEl) subEl.textContent = `X: ${(9.8 * Math.sin(val * Math.PI / 180)).toFixed(1)} m/s² · Ускорение`;
           });
         }
       }
@@ -358,7 +360,7 @@ export function init(comp) {
           let bgColor = '#0284c7';
 
           if (lux <= 30) {
-            desc = 'Тъмна стая (10 lx)';
+            desc = 'Тъмна стая';
             brightness = 0.25;
             bgColor = '#0f172a';
           } else if (lux < 250) {
@@ -366,7 +368,7 @@ export function init(comp) {
             brightness = 0.45;
             bgColor = '#1e293b';
           } else if (lux < 900) {
-            desc = 'Офис / Стайна светлина (500 lx)';
+            desc = 'Офис / Стайна светлина';
             brightness = 0.65;
             bgColor = '#0284c7';
           } else if (lux < 1500) {
@@ -374,7 +376,7 @@ export function init(comp) {
             brightness = 0.85;
             bgColor = '#0284c7';
           } else {
-            desc = 'Ярко слънце (2000+ lx)';
+            desc = 'Ярко слънце';
             brightness = 1.0;
             bgColor = '#38bdf8';
           }
@@ -479,10 +481,17 @@ export function init(comp) {
         let isDriving = false;
         let currentHeading = 0;
         let currentTilt = 0;
+        let open = true;
+        stopGps = () => {
+          open = false;
+          clearInterval(driveInterval);
+          driveInterval = null;
+        };
         let lat = 42.6977;
         let lon = 23.3219;
 
         function updateScreenCompass() {
+          if (!open) return;
           if (screenInner) {
             let cardinal = 'СЕВЕР';
             if (currentHeading >= 23 && currentHeading < 68) cardinal = 'СЕВЕРОИЗТОК';
@@ -642,6 +651,7 @@ export function init(comp) {
         }
 
         function startDriving() {
+          if (!open) return;
           isDriving = !isDriving;
           if (isDriving) {
             btnDrive.style.background = '#dbeafe';
@@ -672,6 +682,8 @@ export function init(comp) {
   };
 
   function switchTab(sensorId) {
+    if (stopGps) stopGps();
+    stopGps = null;
     tabButtons.forEach(btn => {
       const isTarget = btn.getAttribute('data-sensor') === sensorId;
       btn.style.borderColor = isTarget ? 'var(--accent-blue, #3b82f6)' : 'var(--border-color, #e2e8f0)';

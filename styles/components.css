@@ -7488,19 +7488,24 @@ input.fill-input-text:focus {
 }
 .os-matrix-header h3 { margin: 0 0 0.4rem 0; font-size: 1.5rem; color: var(--text-color, #1e293b); }
 .os-matrix-header p { margin: 0; color: #64748b; font-size: 0.95rem; }
-.os-matrix-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+.os-matrix-filters { display: flex; align-items: stretch; gap: 0.35rem; margin-bottom: 1.5rem; }
 .os-filter-label { font-size: 0.85rem; font-weight: 700; color: #475569; }
 .os-filter-btn {
-  padding: 0.45rem 0.9rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0.45rem 0.5rem;
   border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   background: #ffffff;
   color: #334155;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
   font-weight: 600;
   cursor: pointer;
-  white-space: nowrap;
   transition: all 0.2s;
+}
+@media (max-width: 600px) {
+  .os-matrix-filters { flex-wrap: wrap; }
 }
 .os-filter-btn:hover {
   background: #f1f5f9;

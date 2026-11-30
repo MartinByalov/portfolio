@@ -60,7 +60,7 @@ export function render(comp) {
             <!-- Handover Midpoint Marker -->
             <div style="position: absolute; top: 15px; bottom: 35px; left: 50%; width: 1px; border-left: 1px dashed rgba(148, 163, 184, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; z-index: 1;">
               <span style="font-size: 0.65rem; color: #94a3b8; font-family: monospace; background: #0f172a; padding: 0.1rem 0.35rem; border-radius: 4px; border: 1px solid #334155; white-space: nowrap;">
-                Handover праг (-85 dBm)
+                Handover праг (-77 dBm)
               </span>
             </div>
 

@@ -91,16 +91,6 @@ export function render(comp) {
                 <!-- Will be dynamically populated and synchronized -->
               </div>
             </div>
-
-            <div class="os-gui-modal" style="display: none;">
-              <div class="os-modal-card">
-                <div class="os-modal-head">
-                  <strong class="os-modal-title">Системни свойства</strong>
-                  <button type="button" class="os-modal-close">&times;</button>
-                </div>
-                <div class="os-modal-content"></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -284,6 +274,10 @@ export function init(comp) {
       const index = fileSystem.findIndex(f => f.name.toLowerCase() === targetName.toLowerCase());
       if (index === -1) {
         appendCli(`<span style="color:#ef4444;">Грешка: Не може да се намери „${esc(targetName)}“. Проверете точното изписване чрез dir.</span>`);
+      } else if (fileSystem[index].type === 'folder' && !/^(rmdir|rd) /.test(lower)) {
+        appendCli(`<span style="color:#ef4444;">„${esc(fileSystem[index].name)}“ е папка. За изтриване на празна папка използвайте rmdir.</span>`);
+      } else if (fileSystem[index].type === 'file' && /^(rmdir|rd) /.test(lower)) {
+        appendCli(`<span style="color:#ef4444;">Името на директорията е невалидно. За изтриване на файл използвайте del.</span>`);
       } else {
         const removed = fileSystem.splice(index, 1)[0];
         renderGuiFiles();

@@ -43,7 +43,7 @@ export function render(comp) {
           <h4><i class="fas fa-clock"></i> Как работи многозадачността (Мултитаскинг)?</h4>
           <p>
             Дори процесорът да има само едно ядро, операционната система създава перфектната илюзия, че десетки програми работят абсолютно едновременно.
-            Тя разделя времето на миниатюрни отрязъци (<strong>кванти от време</strong>, обикновено 10-20 милисекунди) и светкавично превключва процесора между тях (<strong>Time-slicing</strong>).
+            Тя разделя времето на миниатюрни отрязъци (<strong>кванти от време</strong> с продължителност няколко милисекунди) и светкавично превключва процесора между тях (<strong>Time-slicing</strong>).
           </p>
         </div>
 
@@ -72,10 +72,9 @@ export function render(comp) {
               <i class="fas fa-arrow-right"></i>
               <div class="os-state-node active-running" data-state="running"><span>3. Изпълнява се</span><small>CPU изпълнява код</small></div>
               <i class="fas fa-arrow-right"></i>
-              <div class="os-state-node" data-state="waiting"><span>4. Изчакващ</span><small>Чака вход от потребител/диск</small></div>
-              <i class="fas fa-arrow-right"></i>
-              <div class="os-state-node" data-state="terminated"><span>5. Завършен</span><small>Освобождава RAM</small></div>
+              <div class="os-state-node" data-state="terminated"><span>4. Завършен</span><small>Освобождава RAM</small></div>
             </div>
+            <p style="margin: 0.75rem 0 0 0; font-size: 0.9rem;">Когато чака вход от потребителя или от диска, процесът преминава в състояние <strong>„Изчакващ“</strong>, а след това отново в <strong>„Готов“</strong>.</p>
           </div>
         </div>
       </div>
@@ -197,7 +196,7 @@ export function render(comp) {
               </div>
               <div class="os-inspect-row">
                 <span>Размер на диска:</span>
-                <strong class="os-inspect-size">248 KB (заема 64 сектора)</strong>
+                <strong class="os-inspect-size">248 KB (заема 62 клъстера по 4 KB)</strong>
               </div>
               <div class="os-inspect-row">
                 <span>Права за достъп:</span>
@@ -210,7 +209,7 @@ export function render(comp) {
             </div>
 
             <div class="os-inspect-tip">
-              <span><strong>Защо разширението (.ext) има значение?</strong> То казва на ОС кое приложно приложение да отвори файла по подразбиране при двоен клик.</span>
+              <span><strong>Защо разширението (.ext) има значение?</strong> То казва на ОС коя приложна програма да отвори файла по подразбиране при двоен клик.</span>
             </div>
           </div>
         </div>
@@ -270,7 +269,7 @@ export function render(comp) {
                 <div class="os-pnp-cli-caption"><i class="fas fa-terminal"></i> Kernel Device Manager (Plug &amp; Play Monitor)</div>
               </div>
               <div class="os-pnp-log" aria-live="polite">
-                <div class="os-log-item os-log-intro"><span class="cli-prompt">[kernel@sys-bus ~]$</span> Изберете устройство по-горе, за да проследите Plug &amp; Play разпознаването.</div>
+                <div class="os-log-item os-log-intro"><span class="cli-prompt">[Plug &amp; Play]</span> Изберете устройство по-горе, за да проследите Plug &amp; Play разпознаването.</div>
               </div>
             </div>
           </div>
@@ -341,7 +340,7 @@ export function init(comp) {
 
   function updateMemoryDisplay() {
     const ramPct = Math.min(100, Math.round((currentRamUsed / maxRam) * 100));
-    if (usedLabel) usedLabel.textContent = `${currentRamUsed.toFixed(1)} GB`;
+    if (usedLabel) usedLabel.textContent = `${Math.min(currentRamUsed, maxRam).toFixed(1)} GB`;
     if (pctLabel) pctLabel.textContent = `${ramPct}%`;
     if (ramBarFill) {
       ramBarFill.style.width = `${ramPct}%`;
@@ -356,7 +355,7 @@ export function init(comp) {
         swapLabel.innerHTML = `<span style="color:#ef4444; font-weight:700;">АКТИВНА: ${swapNeeded} GB на SSD диска!</span>`;
       }
       if (memInsight) {
-        memInsight.innerHTML = `<strong>Внимание - RAM е препълнена!</strong> Операционната система активира виртуалната памет на SSD диска. Тъй като SSD е по-бавен от RAM, забелязвате леко забавяне при превключване между тежките програми (Paging thrashing).`;
+        memInsight.innerHTML = `<strong>Внимание - RAM е препълнена!</strong> Операционната система активира виртуалната памет на SSD диска. Тъй като SSD е по-бавен от RAM, забелязвате леко забавяне при превключване между тежките програми.`;
       }
     } else {
       if (swapBarFill) swapBarFill.style.width = '0%';
@@ -404,7 +403,7 @@ export function init(comp) {
       type: 'Документ на Microsoft Word (.docx)',
       path: 'C:\\Users\\Student\\referat_it.docx',
       linux: '/home/student/referat_it.docx',
-      size: '248 KB (заема 64 сектора)',
+      size: '248 KB (заема 62 клъстера по 4 KB)',
       perms: 'Четене и Запис (Read / Write)',
       date: 'Днес, 14:32 ч.'
     },
@@ -413,7 +412,7 @@ export function init(comp) {
       type: 'Растерно графично изображение PNG (.png)',
       path: 'C:\\Users\\Student\\grafika.png',
       linux: '/home/student/grafika.png',
-      size: '1.4 MB (заема 358 сектора)',
+      size: '1.4 MB (заема 359 клъстера по 4 KB)',
       perms: 'Само за четене (Read Only)',
       date: 'Вчера, 18:15 ч.'
     },
@@ -423,7 +422,7 @@ export function init(comp) {
       path: 'C:\\Windows\\notepad.exe',
       linux: '/usr/bin/nano (еквивалент)',
       size: '215 KB (защитено)',
-      perms: 'Изпълнение и четене (Read / Execute, само за Администратор)',
+      perms: 'Четене и изпълнение за всички потребители (промяната е защитена)',
       date: 'Актуализирано със системния ъпдейт'
     }
   };
@@ -455,7 +454,7 @@ export function init(comp) {
     gamepad: [
       'USB шината регистрира промяна в напрежението на Порт 2.',
       'ОС изпраща сигнал за идентификация: Устройството отговаря с Vendor ID: 0x045E (Xbox Controller).',
-      'ОС търси съответстващ драйвер в системния каталог на ядрото: Намерен е „xinput_driver.sys“.',
+      'ОС търси съответстващ драйвер в системния каталог на ядрото: Намерен е драйверът за Xbox контролер.',
       'Драйверът се зарежда в паметта и установява връзка. Контролерът вибрира за готовност: „Устройството е готово за работа!“'
     ],
     camera: [
@@ -478,7 +477,7 @@ export function init(comp) {
       const lines = pnpScenarios[dev];
       if (!lines || !pnpLog) return;
 
-      pnpLog.innerHTML = `<div class="os-log-item os-log-header"><span class="cli-prompt">[kernel@sys-bus ~]$</span> <strong><i class="fas fa-circle-notch fa-spin"></i> Plug &amp; Play протокол в действие...</strong></div>`;
+      pnpLog.innerHTML = `<div class="os-log-item os-log-header"><span class="cli-prompt">[Plug &amp; Play]</span> <strong><i class="fas fa-circle-notch fa-spin"></i> Plug &amp; Play протокол в действие...</strong></div>`;
 
       lines.forEach((line, i) => {
         setTimeout(() => {

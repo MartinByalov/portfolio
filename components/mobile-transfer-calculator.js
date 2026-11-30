@@ -19,11 +19,11 @@ export function render(comp) {
   ];
 
   const channels = [
-    { id: 'usb3', name: 'USB-C 3.2 Gen 1 (MTP кабел)', speedMBs: 400, speedLabel: '400 MB/s (3.2 Gbps)', icon: 'fas fa-bolt', color: '#10b981', note: 'Изисква флагмански телефон с USB 3.2 контролер и съвместим кабел.' },
+    { id: 'usb3', name: 'USB-C 3.2 Gen 1 (MTP кабел)', speedMBs: 400, speedLabel: '400 MB/s (3.2 Gbps)', icon: 'fas fa-bolt', color: '#10b981', note: 'Изисква телефон с USB 3.2 контролер (обикновено по-скъп модел) и съвместим кабел.' },
     { id: 'usb2', name: 'USB-C 2.0 (MTP кабел)', speedMBs: 35, speedLabel: '35 MB/s (280 Mbps)', icon: 'fas fa-plug', color: '#0284c7', note: 'Масов стандарт при бюджетни и среден клас телефони въпреки модерния USB-C накрайник.' },
-    { id: 'direct', name: 'Quick Share / AirDrop (Wi-Fi Direct)', speedMBs: 50, speedLabel: '50 MB/s (400 Mbps)', icon: 'fas fa-share-nodes', color: '#8b5cf6', note: 'Директна peer-to-peer Wi-Fi връзка между устройства в една стая без нужда от интернет.' },
+    { id: 'direct', name: 'Quick Share / AirDrop (директен Wi-Fi)', speedMBs: 50, speedLabel: '50 MB/s (400 Mbps)', icon: 'fas fa-share-nodes', color: '#8b5cf6', note: 'Директна peer-to-peer Wi-Fi връзка между устройства в една стая без нужда от интернет.' },
     { id: 'wifi6', name: 'Домашен Wi-Fi 6 рутер (LAN)', speedMBs: 90, speedLabel: '90 MB/s (720 Mbps)', icon: 'fas fa-wifi', color: '#3b82f6', note: 'Локален пренос през високоскоростен домашен или училищен рутер.' },
-    { id: 'c5g', name: '5G Облачен качване (Cloud)', speedMBs: 20, speedLabel: '20 MB/s (160 Mbps)', icon: 'fas fa-tower-cell', color: '#f59e0b', note: 'Качване в Google Drive / iCloud през бърза клетъчна 5G мрежа (изразходва мобилен трафик).' },
+    { id: 'c5g', name: '5G облачно качване (Cloud)', speedMBs: 20, speedLabel: '20 MB/s (160 Mbps)', icon: 'fas fa-tower-cell', color: '#f59e0b', note: 'Качване в Google Drive / iCloud през бърза клетъчна 5G мрежа (изразходва мобилен трафик).' },
     { id: 'c4g', name: '4G LTE Cloud', speedMBs: 3, speedLabel: '3 MB/s (24 Mbps)', icon: 'fas fa-signal', color: '#ea580c', note: 'Стандартна скорост на мобилен ъплоуд при 4G покритие.' },
     { id: 'bt', name: 'Bluetooth 5.3', speedMBs: 0.2, speedLabel: '0.2 MB/s (1.6 Mbps)', icon: 'fab fa-bluetooth-b', color: '#64748b', note: 'Енергоспестяващ протокол, напълно неподходящ за видеоклипове и архиви.' }
   ];
@@ -186,9 +186,11 @@ export function init(comp) {
 
   function formatTime(seconds) {
     if (seconds < 1) return 'под 1 секунда';
-    if (seconds < 60) return `${Math.round(seconds)} секунди`;
-    const mins = Math.floor(seconds / 60);
-    const remSecs = Math.round(seconds % 60);
+    const total = Math.round(seconds);
+    if (total === 1) return '1 секунда';
+    if (total < 60) return `${total} секунди`;
+    const mins = Math.floor(total / 60);
+    const remSecs = total % 60;
     if (mins < 60) {
       return remSecs > 0 ? `${mins} мин. ${remSecs} сек.` : `${mins} мин.`;
     }

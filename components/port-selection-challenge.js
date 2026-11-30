@@ -97,10 +97,12 @@ export function init(comp) {
   let current = 0;
   let score = 0;
   let locked = false;
+  let missed = false;
 
   function showScenario() {
     const scenario = scenarios[current];
     locked = false;
+    missed = false;
     feedback.className = 'psc-feedback';
     feedback.textContent = '';
     buttons.forEach(button => {
@@ -109,7 +111,7 @@ export function init(comp) {
     });
     scenarioEl.innerHTML = scenario
       ? `<span class="psc-progress">Ситуация ${current + 1} от ${scenarios.length}</span><div class="psc-device"><div><strong>${esc(scenario.device)}</strong>${scenario.prompt ? `<span>${esc(scenario.prompt)}</span>` : ''}</div></div>`
-      : `<div class="psc-complete"><i class="fas fa-circle-check" aria-hidden="true"></i><strong>Резултат ${score} от ${scenarios.length}</strong><span>Разпознаваш подходящите портове за тези устройства.</span></div>`;
+      : `<div class="psc-complete"><i class="fas fa-circle-check" aria-hidden="true"></i><strong>Познати от първия опит: ${score} от ${scenarios.length}</strong><span>${score === scenarios.length ? 'Разпознавате подходящите портове за тези устройства.' : 'Направете нов опит и проверете кой порт за какво служи.'}</span></div>`;
     root.querySelector('.psc-panel').style.display = scenario ? '' : 'none';
     reset.style.display = scenario ? 'none' : 'inline-flex';
   }
@@ -119,13 +121,14 @@ export function init(comp) {
     const scenario = scenarios[current];
     const selected = button.dataset.portId;
     if (selected !== scenario.portId) {
+      missed = true;
       button.classList.add('incorrect');
       feedback.className = 'psc-feedback incorrect';
-      feedback.textContent = scenario.incorrectFeedback || 'Този порт не е предназначен за това свързване. Избери друг порт.';
+      feedback.textContent = scenario.incorrectFeedback || 'Този порт не е предназначен за това свързване. Изберете друг порт.';
       return;
     }
     locked = true;
-    score++;
+    if (!missed) score++;
     button.classList.add('correct');
     buttons.forEach(item => { item.disabled = true; });
     feedback.className = 'psc-feedback correct';

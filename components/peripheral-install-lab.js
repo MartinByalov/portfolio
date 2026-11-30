@@ -30,7 +30,7 @@ export function render(comp) {
         <div class="pil-question"></div>
         <div class="pil-options"></div>
         <div class="pil-feedback" aria-live="polite"></div>
-        <button type="button" class="pil-reset">Избери друго устройство</button>
+        <button type="button" class="pil-reset">Изберете друго устройство</button>
       </div>
     </section>
   `;
@@ -58,6 +58,16 @@ export function init(comp) {
     fb.textContent = text;
   }
 
+  // A copy in random order, so the correct answer has no fixed place
+  function shuffle(list) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   function ask(questionText, choices, correctChoice, successMsg, failMsg) {
     stepAnswered = false;
     q.textContent = questionText;
@@ -65,7 +75,7 @@ export function init(comp) {
     fb.className = 'pil-feedback';
     fb.textContent = '';
 
-    choices.forEach(choice => {
+    shuffle(choices).forEach(choice => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pil-option';

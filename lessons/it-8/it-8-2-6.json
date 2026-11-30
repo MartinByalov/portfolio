@@ -56,7 +56,7 @@
                 {
                   "title": "Интерфейс",
                   "image": {
-                    "src": "it-8-2-6/interface-data-exchange.webp",
+                    "src": "it-8-2-6/interface-data-exchange-v2.webp",
                     "label": "Интерфейс за обмен на данни",
                     "description": "Правила, стандарти и начин за електрически и цифров обмен на данни между устройствата.",
                     "badge": "Правила за обмен",
@@ -134,13 +134,13 @@
             {
               "type": "text",
               "id": "ports-summary-table",
-              "content": "<table class=\"lesson-styled-table\"><thead><tr><th>Порт</th><th>Типична употреба</th><th>Основни характеристики</th></tr></thead><tbody><tr><td><strong><i class=\"fab fa-usb\" style=\"color: #3b82f6; margin-right: 6px;\"></i> USB (USB-A / USB-C)</strong></td><td>мишка, клавиатура, принтер, памет, външен диск</td><td>Универсален сериен порт за данни и захранване. USB-C поддържа и видео.</td></tr><tr><td><strong><i class=\"fas fa-tv\" style=\"color: #f59e0b; margin-right: 6px;\"></i> HDMI / DisplayPort</strong></td><td>монитор, телевизор, проектор</td><td>Цифрово видео с висока разделителна способност и многоканален звук.</td></tr><tr><td><strong><i class=\"fas fa-network-wired\" style=\"color: #10b981; margin-right: 6px;\"></i> LAN (RJ-45)</strong></td><td>кабелна мрежа, рутер</td><td>Стабилна и бърза кабелна мрежова връзка с минимално времезакъснение.</td></tr><tr><td><strong><i class=\"fas fa-headphones\" style=\"color: #8b5cf6; margin-right: 6px;\"></i> Audio (3.5 mm жак)</strong></td><td>слушалки, микрофон, тонколони</td><td>Аналогов звуков сигнал за възпроизвеждане на аудио и звукозапис.</td></tr></tbody></table><div class=\"callout-highlight-box warn\" style=\"margin-top: 14px;\"><span>Еднаквият външен вид не гарантира еднакви възможности. Например USB-C описва формата на конектора, но конкретният порт може да поддържа различни скорости, видео или захранване.</span></div>"
+              "content": "<table class=\"lesson-styled-table\"><thead><tr><th>Порт</th><th>Типична употреба</th><th>Основни характеристики</th></tr></thead><tbody><tr><td><strong><i class=\"fab fa-usb\" style=\"color: #3b82f6; margin-right: 6px;\"></i> USB (USB-A / USB-C)</strong></td><td>мишка, клавиатура, принтер, памет, външен диск</td><td>Универсален сериен порт за данни и захранване. USB-C може да поддържа и видео.</td></tr><tr><td><strong><i class=\"fas fa-tv\" style=\"color: #f59e0b; margin-right: 6px;\"></i> HDMI / DisplayPort</strong></td><td>монитор, телевизор, проектор</td><td>Цифрово видео с висока разделителна способност и многоканален звук.</td></tr><tr><td><strong><i class=\"fas fa-network-wired\" style=\"color: #10b981; margin-right: 6px;\"></i> LAN (RJ-45)</strong></td><td>кабелна мрежа, рутер</td><td>Стабилна и бърза кабелна мрежова връзка с минимално времезакъснение.</td></tr><tr><td><strong><i class=\"fas fa-headphones\" style=\"color: #8b5cf6; margin-right: 6px;\"></i> Audio (3.5 mm жак)</strong></td><td>слушалки, микрофон, тонколони</td><td>Аналогов звуков сигнал за възпроизвеждане на аудио и звукозапис.</td></tr></tbody></table><div class=\"callout-highlight-box warn\" style=\"margin-top: 14px;\"><span>Еднаквият външен вид не гарантира еднакви възможности. Например USB-C описва формата на конектора, но конкретният порт може да поддържа различни скорости, видео или захранване.</span></div>"
             },
             {
               "type": "port-selection-challenge",
               "id": "where-to-plug-challenge",
-              "title": "Към кой порт ще го свържеш?",
-              "instruction": "За всяка ситуация избери порта от панела, който е най-подходящ за свързване.",
+              "title": "Към кой порт ще го свържете?",
+              "instruction": "За всяка ситуация изберете порта от панела, който е най-подходящ за свързване.",
               "ports": [
                 {
                   "id": "cat-usb",
@@ -165,13 +165,6 @@
               ],
               "scenarios": [
                 {
-                  "device": "Оптична компютърна мишка",
-                  "icon": "fas fa-computer-mouse",
-                  "portId": "cat-usb",
-                  "feedback": "Мишката обикновено се свързва чрез USB порт.",
-                  "incorrectFeedback": "Мишката не предава видео, мрежов сигнал или аналогов звук. Потърси универсален порт за периферия."
-                },
-                {
                   "device": "Монитор",
                   "icon": "fas fa-desktop",
                   "portId": "cat-video",
@@ -179,18 +172,18 @@
                   "incorrectFeedback": "За монитора е нужен порт за цифрово видео, а не порт за периферия, мрежа или звук."
                 },
                 {
-                  "device": "Рутер",
-                  "icon": "fas fa-ethernet",
-                  "portId": "cat-lan",
-                  "feedback": "Кабелната мрежова връзка използва LAN порта с RJ-45 конектор.",
-                  "incorrectFeedback": "Рутерът осигурява мрежова връзка. Потърси мрежовия порт с RJ-45 конектор."
+                  "device": "Оптична компютърна мишка",
+                  "icon": "fas fa-computer-mouse",
+                  "portId": "cat-usb",
+                  "feedback": "Мишката обикновено се свързва чрез USB порт.",
+                  "incorrectFeedback": "Мишката не предава видео, мрежов сигнал или аналогов звук. Потърсете универсален порт за периферия."
                 },
                 {
                   "device": "Стерео слушалки",
                   "icon": "fas fa-headphones",
                   "portId": "cat-audio",
                   "feedback": "Слушалки с аналогов жак се свързват към 3.5 mm аудио порт.",
-                  "incorrectFeedback": "Слушалките използват аналогов звук. Потърси 3.5 mm аудио жак."
+                  "incorrectFeedback": "Слушалките използват аналогов звук. Потърсете 3.5 mm аудио жак."
                 },
                 {
                   "device": "Лазерен принтер",
@@ -198,6 +191,13 @@
                   "portId": "cat-usb",
                   "feedback": "USB е стандартен начин за директно свързване на принтер към компютър.",
                   "incorrectFeedback": "USB кабелът на принтера не се включва в порт за видео, мрежа или аналогов звук."
+                },
+                {
+                  "device": "Рутер",
+                  "icon": "fas fa-ethernet",
+                  "portId": "cat-lan",
+                  "feedback": "Кабелната мрежова връзка използва LAN порта с RJ-45 конектор.",
+                  "incorrectFeedback": "Рутерът осигурява мрежова връзка. Потърсете мрежовия порт с RJ-45 конектор."
                 }
               ]
             }
@@ -247,7 +247,7 @@
             {
               "type": "peripheral-install-lab",
               "id": "peripheral-install-lab",
-              "title": "Инсталирай периферното устройство",
+              "title": "Инсталирайте периферното устройство",
               "description": "Изберете устройство и преминете през правилната последователност: порт → разпознаване → драйвер → проверка.",
               "devices": [
                 {
@@ -377,7 +377,7 @@
             {
               "type": "text",
               "id": "safety-cards-grid",
-              "content": "<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;\"><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #ef4444;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-plug-circle-xmark\"></i> Не използвай сила</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Ако конекторът не влиза лесно, проверяваме вида на порта и правилната посока. Използването на повече сила от необходимото може да повреди порта или конектора.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #10b981;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-eject\"></i> Безопасно премахване</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">При външен носител изчакваме записването да приключи и използваме безопасно премахване, когато е необходимо.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #f59e0b;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-file-circle-xmark\"></i> Не прекъсвай трансфер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Изключване по време на копиране може да доведе до повредени или загубени файлове.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #3b82f6;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-shield-halved\"></i> Официален софтуер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Инсталатори, помощни програми и драйвери се вземат от надежден, официален източник.</p></div></div>"
+              "content": "<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;\"><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #ef4444;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-plug-circle-xmark\"></i> Не използвайте сила</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Ако конекторът не влиза лесно, проверяваме вида на порта и правилната посока. Използването на повече сила от необходимото може да повреди порта или конектора.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #10b981;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-eject\"></i> Безопасно премахване</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">При външен носител изчакваме записването да приключи и използваме безопасно премахване, когато е необходимо.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #f59e0b;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-file-circle-xmark\"></i> Не прекъсвайте трансфер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Изключване по време на копиране може да доведе до повредени или загубени файлове.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #3b82f6;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-shield-halved\"></i> Официален софтуер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Инсталатори, помощни програми и драйвери се вземат от надежден, официален източник.</p></div></div>"
             }
           ]
         }
@@ -411,40 +411,40 @@
                     "Драйвер",
                     "Операционна система"
                   ],
-                  "answer": 1,
+                  "correctIndex": 1,
                   "explanation": "Портът е физическото гнездо (букса), докато интерфейсът определя правилата за обмен на данни, а драйверът е софтуерният посредник."
                 },
                 {
                   "question": "Какво осигурява софтуерният драйвер на периферното устройство?",
                   "options": [
                     "Електрическо захранване за кабела",
-                    "Превод и комуникация между операционната система и конкретния хардуер",
                     "Физическа защита на кутията на компютъра",
+                    "Превод и комуникация между операционната система и конкретния хардуер",
                     "Почистване на временните интернет бисквитки"
                   ],
-                  "answer": 1,
+                  "correctIndex": 2,
                   "explanation": "Драйверът е програма, която служи като специализиран преводач между стандартните команди на ОС и уникалните хардуерни сигнали на устройството."
                 },
                 {
                   "question": "Кой порт най-често предава видеосигнал с висока резолюция към компютърен монитор или проектор?",
                   "options": [
+                    "HDMI / DisplayPort",
                     "LAN (RJ-45)",
                     "3.5 mm Audio жак",
-                    "HDMI / DisplayPort",
                     "PS/2"
                   ],
-                  "answer": 2,
+                  "correctIndex": 0,
                   "explanation": "HDMI и DisplayPort са съвременните цифрови интерфейси за предаване на видеосигнал и многоканален звук към монитори и екрани."
                 },
                 {
                   "question": "Защо не е препоръчително драйвери да се свалят от неофициални или случайни сайтове?",
                   "options": [
                     "Защото драйверите винаги са платени",
-                    "Защото драйверите работят с най-високи системни права и заразен или грешен драйвер може да срине системата",
                     "Защото мониторът веднага ще намали яркостта си",
-                    "Защото интернет връзката ще бъде спряна автоматично"
+                    "Защото интернет връзката ще бъде спряна автоматично",
+                    "Защото драйверите работят с най-високи системни права и заразен или грешен драйвер може да срине системата"
                   ],
-                  "answer": 1,
+                  "correctIndex": 3,
                   "explanation": "Драйверите работят на ядрено системно ниво. Неофициалните пакети могат да съдържат зловреден код или несъвместими файлове, причиняващи системни сривове."
                 },
                 {
@@ -455,7 +455,7 @@
                     "Има проблем с устройството, драйверът липсва или е повреден",
                     "Батерията на компютъра е напълно заредена"
                   ],
-                  "answer": 2,
+                  "correctIndex": 2,
                   "explanation": "Жълтият удивителен знак в Device Manager сигнализира за хардуерно предупреждение - най-често липсващ, несъвместим или повреден драйвер."
                 }
               ]
@@ -515,7 +515,7 @@
                 },
                 {
                   "term": "Безопасно премахване (Safely Remove Hardware)",
-                  "definition": "Процедура за софтуерно освобождаване на външен носител и записване на всички кеширани данни в паметта преди физическо изключване."
+                  "definition": "Процедура, при която системата записва върху носителя всички данни, които още чакат в кеш паметта, и освобождава устройството преди физическото изключване."
                 }
               ]
             }

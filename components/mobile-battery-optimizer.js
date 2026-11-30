@@ -108,7 +108,7 @@ export function render(comp) {
                 9.5 ч.
               </div>
               <div style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.4rem;">
-                непрекъсната активна работа на екрана
+                приблизително време с включен екран (опростена симулация)
               </div>
             </div>
 
@@ -246,7 +246,7 @@ export function init(comp) {
       if (aodToggle.checked) topConsumers.push('• Always-On Display часовник: ~40 mA');
       if (isSaver) topConsumers.push('• <strong style="color: #4ade80;">Включен режим за пестене: -35% общ разход</strong>');
 
-      breakdownList.innerHTML = topConsumers.slice(0, 4).join('<br>');
+      breakdownList.innerHTML = topConsumers.join('<br>');
     }
   }
 
@@ -287,7 +287,7 @@ export function init(comp) {
         b.style.background = is60 ? '#eff6ff' : '#ffffff';
         b.style.color = is60 ? '#1d4ed8' : '#334155';
       });
-      netSelect.value = 'wifi';
+      netSelect.value = 'lte';
       gpsSelect.value = 'off';
       aodToggle.checked = false;
       bgToggle.checked = false;

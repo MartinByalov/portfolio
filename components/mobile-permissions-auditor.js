@@ -21,7 +21,7 @@ export function render(comp) {
       initialLevel: 'danger',
       description: 'Популярно безплатно фенерче, изтеглено от неофициален магазин или съмнителен уебсайт.',
       permissions: [
-        { id: 'cam', name: 'Камера / LED светкавица', risk: 0, defaultChecked: true, legit: true, note: 'Необходимо за включване на светлинния диод на гърба.' },
+        { id: 'cam', name: 'Камера / LED светкавица', risk: 0, defaultChecked: true, legit: true, note: 'Свързано с основната функция, защото светлинният диод е част от камерата. В новите версии на Android фенерчето може да работи и без това разрешение.' },
         { id: 'contacts', name: 'Списък с телефонни контакти', risk: 30, defaultChecked: true, legit: false, note: 'Недопустимо! Фенерчето няма никаква нужда да чете телефонните номера на приятелите ви.' },
         { id: 'sms', name: 'Изпращане и четене на SMS', risk: 35, defaultChecked: true, legit: false, note: 'Критична заплаха! Може да изпраща скрити платени съобщения или да краде банкови кодове.' },
         { id: 'loc', name: 'Точно GPS местоположение', risk: 15, defaultChecked: true, legit: false, note: 'Неоправдано! Използва се за агресивно таргетиране на гео-реклами.' },
@@ -41,7 +41,7 @@ export function render(comp) {
         { id: 'storage', name: 'Достъп до снимки и медийни файлове', risk: 0, defaultChecked: true, legit: true, note: 'Легитимно: задължително за зареждане и запазване на редактираните снимки.' },
         { id: 'camera', name: 'Камера', risk: 0, defaultChecked: true, legit: true, note: 'Легитимно: позволява директно заснемане на нов кадър.' },
         { id: 'contacts', name: 'Достъп до телефонни контакти', risk: 30, defaultChecked: true, legit: false, note: 'Подозрително! Редакторът иска контакти уж за „лесно споделяне“, но може да изтегли адресите ви.' },
-        { id: 'phone_id', name: 'Идентификатор на устройството (IMEI/Телефон)', risk: 25, defaultChecked: true, legit: false, note: 'Опасност от трайно проследяване на потребителя между различни рекламни мрежи.' }
+        { id: 'phone', name: 'Телефонни обаждания и състояние на телефона', risk: 25, defaultChecked: true, legit: false, note: 'Неоправдано! Фоторедакторът няма нужда да следи обажданията и мобилната мрежа на телефона.' }
       ]
     },
     {
@@ -54,7 +54,7 @@ export function render(comp) {
       initialLevel: 'danger',
       description: 'Математически калкулатор за пресмятане на проценти, дроби и функции.',
       permissions: [
-        { id: 'internet', name: 'Пълен достъп до интернет мрежа', risk: 20, defaultChecked: true, legit: false, note: 'Подозрително: обикновените математически сметки не изискват интернет връзка.' },
+        { id: 'loc', name: 'Точно GPS местоположение', risk: 20, defaultChecked: true, legit: false, note: 'Подозрително: математическите сметки не зависят от това къде се намирате.' },
         { id: 'overlay', name: 'Показване върху други приложения (Overlay)', risk: 35, defaultChecked: true, legit: false, note: 'Сериозен риск! Може да създаде фалшив екран над банково приложение („Tapjacking“).' },
         { id: 'storage', name: 'Пълен достъп до вътрешната памет', risk: 20, defaultChecked: true, legit: false, note: 'Неоправдано за базови изчисления.' }
       ]
@@ -180,9 +180,6 @@ export function init(comp) {
   function calculateScoreForCard(card) {
     const checkboxes = card.querySelectorAll('.perm-checkbox');
     let totalScore = 0;
-    const maxScore = Array.from(checkboxes).reduce((sum, checkbox) => {
-      return sum + (parseInt(checkbox.getAttribute('data-risk'), 10) || 0);
-    }, 0);
     const activeUnjustifiedPermissions = [];
 
     checkboxes.forEach(cb => {
@@ -198,11 +195,11 @@ export function init(comp) {
     const badge = root.querySelector('.risk-badge');
     const adviceBox = card.querySelector('.auditor-advice-box');
 
-    // Normalize against selected app max risk so full-permission state starts at 100/100
-    const normalizedScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
-    if (scoreVal) scoreVal.textContent = `${normalizedScore}/100`;
+    const riskScore = Math.min(100, totalScore);
+    const count = activeUnjustifiedPermissions.length;
+    if (scoreVal) scoreVal.textContent = `${riskScore}/100`;
 
-    if (normalizedScore <= 15) {
+    if (count === 0) {
       if (scoreVal) scoreVal.style.color = '#16a34a';
       if (badge) {
         badge.textContent = 'Безопасно ниво';
@@ -215,7 +212,7 @@ export function init(comp) {
         adviceBox.style.color = '#166534';
         adviceBox.innerHTML = '<strong>Отличен одит:</strong> Приложението има само необходимите му функционални права. Личните ви данни и сензори са защитени!';
       }
-    } else if (normalizedScore <= 45) {
+    } else if (riskScore <= 45) {
       if (scoreVal) scoreVal.style.color = '#d97706';
       if (badge) {
         badge.textContent = 'Умерено предупреждение';
@@ -227,7 +224,7 @@ export function init(comp) {
         adviceBox.style.border = '1px solid #fde68a';
         adviceBox.style.color = '#92400e';
         const permissionList = activeUnjustifiedPermissions.join(', ');
-        adviceBox.innerHTML = `<strong>Внимание:</strong> Активно е ${activeUnjustifiedPermissions.length === 1 ? 'едно неоправдано разрешение' : `${activeUnjustifiedPermissions.length} неоправдани разрешения`}: ${esc(permissionList)}. Препоръчва се да го деактивирате от системните настройки.`;
+        adviceBox.innerHTML = `<strong>Внимание:</strong> ${count === 1 ? 'Активно е едно неоправдано разрешение' : `Активни са ${count} неоправдани разрешения`}: ${esc(permissionList)}. Препоръчва се да ${count === 1 ? 'го' : 'ги'} деактивирате от системните настройки.`;
       }
     } else {
       if (scoreVal) scoreVal.style.color = '#dc2626';
@@ -241,7 +238,7 @@ export function init(comp) {
         adviceBox.style.border = '1px solid #fecaca';
         adviceBox.style.color = '#991b1b';
         const permissionList = activeUnjustifiedPermissions.join(', ');
-        adviceBox.innerHTML = `<strong>Критична заплаха:</strong> Активни са ${activeUnjustifiedPermissions.length} неоправдани разрешения: ${esc(permissionList)}. Отнемете ги от системните настройки, а ако приложението не работи безопасно без тях, го деинсталирайте.`;
+        adviceBox.innerHTML = `<strong>Критична заплаха:</strong> ${count === 1 ? 'Активно е едно неоправдано разрешение' : `Активни са ${count} неоправдани разрешения`}: ${esc(permissionList)}. Отнемете ${count === 1 ? 'го' : 'ги'} от системните настройки, а ако приложението не работи безопасно без тях, го деинсталирайте.`;
       }
     }
   }

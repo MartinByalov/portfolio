@@ -42,6 +42,92 @@ export function renderSubjectsPage() {
   `;
 }
 
+const STONKTROOPER_RAW_BASE = 'https://raw.githubusercontent.com/MartinByalov/stonktrooper/main/media';
+const STONKTROOPER_PAIRS = [
+  ['frontpage.png', 'image-2.png'],
+  ['image-3.png', 'image-4.png'],
+  ['image-5.png', 'image-7.png']
+];
+
+function renderIdeasShowcase() {
+  return `
+    <section class="home-section ideas-showcase-section">
+      <div class="home-content">
+        <div class="main-portfolio-content">
+          <div class="ideas-windows-grid" id="ideas-windows-grid">
+            <article class="idea-window" id="stonk-idea-window" role="link" tabindex="0" data-href="https://www.stonktrooper.lol/" data-external="true" aria-label="Отвори stonktrooper.lol">
+              <div class="idea-window-stage idea-stage-dark" id="stonk-stage">
+                <video
+                  class="idea-stage-video"
+                  id="stonk-trailer"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  poster="${STONKTROOPER_RAW_BASE}/frontpage.png">
+                  <source src="assets/ideas/stonktrooper-trailer.mp4#t=3.5" type="video/mp4">
+                </video>
+                <div class="stonk-pair-stage" id="stonk-pair-stage" aria-hidden="true">
+                  <div class="stonk-pair-slot"><img id="stonk-pair-left" class="no-lightbox" alt=""></div>
+                  <div class="stonk-pair-slot"><img id="stonk-pair-right" class="no-lightbox" alt=""></div>
+                </div>
+              </div>
+              <div class="idea-window-body">
+                <div class="idea-window-head">
+                  <h3>Stonktrooper</h3>
+                </div>
+                <p class="idea-window-sub">Аркаден рънър по свещникови графики.</p>
+              </div>
+            </article>
+
+            <article class="idea-window" role="link" tabindex="0" data-href="https://www.melodia.lol/" data-external="true" aria-label="Отвори melodia.lol">
+              <div class="idea-window-stage idea-stage-dark">
+                <iframe
+                  src="https://www.melodia.lol/?id=603959&embed=1"
+                  title="melodia · ZENG Studios"
+                  class="idea-stage-iframe"
+                  allow="fullscreen"
+                  allowfullscreen></iframe>
+              </div>
+              <div class="idea-window-body">
+                <div class="idea-window-head">
+                  <h3>melodia</h3>
+                </div>
+                <p class="idea-window-sub">Музика от целия свят върху 3D глобус.</p>
+              </div>
+            </article>
+
+            <article class="idea-window" role="link" tabindex="0" data-href="experiences/foly/index.html" aria-label="Отвори FOLY.">
+              <div class="idea-window-stage">
+                <img src="assets/ideas/foly-preview.png" alt="FOLY. - 100 000 кутии" loading="lazy" class="idea-stage-img no-lightbox">
+              </div>
+              <div class="idea-window-body">
+                <div class="idea-window-head">
+                  <h3>FOLY.</h3>
+                </div>
+                <p class="idea-window-sub">100 000 кутии със случайни архивни открития.</p>
+              </div>
+            </article>
+
+            <article class="idea-window" role="link" tabindex="0" data-href="experiences/ants/index.html" aria-label="Отвори Ants">
+              <div class="idea-window-stage">
+                <img src="assets/ideas/ants-preview.png" alt="Ants - Офлайн Колония" loading="lazy" class="idea-stage-img no-lightbox">
+              </div>
+              <div class="idea-window-body">
+                <div class="idea-window-head">
+                  <h3>Ants</h3>
+                </div>
+                <p class="idea-window-sub">Офлайн файлове и Web Workers в браузъра.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export function renderLandingPage(catalog) {
   const pool = ((catalog && catalog.grades) || []).flatMap(grade => grade.courses.map(course => ({
     ...course,
@@ -92,67 +178,7 @@ export function renderLandingPage(catalog) {
       </div>
     </section>
 
-    <section class="home-section ideas-showcase-section">
-      <div class="home-content">
-        <div class="main-portfolio-content">
-          <div class="ideas-bar">
-            <span class="trending-badge"><i class="fas fa-lightbulb"></i> Идеи</span>
-            <span class="ideas-bar-sub">Интерактивни уеб експерименти и инструменти в браузъра</span>
-          </div>
-          <div class="ideas-windows-grid">
-            <article class="idea-window">
-              <div class="idea-window-chrome">
-                <span class="idea-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="idea-window-path">experiences / foly</span>
-                <span class="idea-window-tag">100 000 кутии</span>
-              </div>
-              <div class="idea-window-stage idea-stage-foly" aria-hidden="true">
-                <div class="foly-mini-grid">
-                  <span></span><span></span><span class="lit"><i class="fas fa-compass"></i></span><span></span>
-                  <span></span><span class="open"><i class="fas fa-landmark"></i></span><span></span><span></span>
-                  <span class="dim"></span><span></span><span></span><span class="lit"><i class="fas fa-flask"></i></span>
-                </div>
-                <div class="foly-mini-pill"><i class="fas fa-shuffle"></i> Случайно откритие от световни архиви</div>
-              </div>
-              <div class="idea-window-body">
-                <h3>FOLY.</h3>
-                <p>Сто хиляди кутии - всяка отваря случайно проверено откритие от световни музеи, енциклопедии и отворени научни източници.</p>
-                <div class="idea-window-actions">
-                  <a href="experiences/foly/index.html" class="idea-window-btn">Отвори <i class="fas fa-arrow-right"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="idea-window">
-              <div class="idea-window-chrome">
-                <span class="idea-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="idea-window-path">experiences / ants</span>
-                <span class="idea-window-tag">100% Офлайн</span>
-              </div>
-              <div class="idea-window-stage idea-stage-ants" aria-hidden="true">
-                <div class="ants-mini-flow">
-                  <div class="ants-mini-node"><i class="fas fa-shield-halved"></i><span>EXIF</span></div>
-                  <i class="fas fa-arrow-right ants-mini-arrow"></i>
-                  <div class="ants-mini-node active"><i class="fas fa-expand"></i><span>1200px</span></div>
-                  <i class="fas fa-arrow-right ants-mini-arrow"></i>
-                  <div class="ants-mini-node"><i class="fas fa-file-image"></i><span>WebP</span></div>
-                  <i class="fas fa-arrow-right ants-mini-arrow"></i>
-                  <div class="ants-mini-node"><i class="fas fa-file-pdf"></i><span>PDF</span></div>
-                </div>
-                <div class="ants-mini-pill"><i class="fas fa-microchip"></i> Изолирани Web Workers · Без сървър</div>
-              </div>
-              <div class="idea-window-body">
-                <h3>Ants - Офлайн Колония</h3>
-                <p>Модулна платформа за локална обработка на файлове в браузъра с изолирани Web Worker инструменти, визуален Workflow дизайнер и локален чат.</p>
-                <div class="idea-window-actions">
-                  <a href="experiences/ants/index.html" class="idea-window-btn">Отвори <i class="fas fa-arrow-right"></i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+    ${renderIdeasShowcase()}
 
     <section class="home-section">
       <div class="home-content">
@@ -444,6 +470,89 @@ function renderMediumNews(item, source) {
 }
 
 export function initLandingPage() {
+  const ideasGrid = document.getElementById('ideas-windows-grid');
+  if (ideasGrid) {
+    const openIdeaCard = (card) => {
+      const href = card?.dataset?.href;
+      if (!href) return;
+      if (card.dataset.external === 'true') {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } else {
+        location.href = href;
+      }
+    };
+
+    ideasGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.idea-window[data-href]');
+      if (card) openIdeaCard(card);
+    });
+
+    ideasGrid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.idea-window[data-href]');
+      if (!card) return;
+      e.preventDefault();
+      openIdeaCard(card);
+    });
+  }
+
+  const stonkPairStage = document.getElementById('stonk-pair-stage');
+  const stonkVideo = document.getElementById('stonk-trailer');
+  const stonkLeft = document.getElementById('stonk-pair-left');
+  const stonkRight = document.getElementById('stonk-pair-right');
+  if (stonkPairStage && stonkLeft && stonkRight) {
+    let pairStep = -1; // -1 = video phase; 0..2 = three consecutive 2-up image pairs
+    if (window.__stonkRotationTimer) {
+      clearTimeout(window.__stonkRotationTimer);
+      window.__stonkRotationTimer = null;
+    }
+
+    // Preload pair images so the clip-path reveals never flash blank
+    STONKTROOPER_PAIRS.flat().forEach((file) => {
+      const img = new Image();
+      img.src = `${STONKTROOPER_RAW_BASE}/${file}`;
+    });
+
+    const scheduleNext = (delay) => {
+      window.__stonkRotationTimer = setTimeout(advanceShowcase, delay);
+    };
+
+    const showPair = (idx) => {
+      const pair = STONKTROOPER_PAIRS[idx];
+      stonkLeft.src = `${STONKTROOPER_RAW_BASE}/${pair[0]}`;
+      stonkRight.src = `${STONKTROOPER_RAW_BASE}/${pair[1]}`;
+      stonkPairStage.classList.remove('is-visible', 'effect-0', 'effect-1', 'effect-2');
+      void stonkPairStage.offsetWidth;
+      stonkPairStage.classList.add(`effect-${idx}`, 'is-visible');
+    };
+
+    const advanceShowcase = () => {
+      if (!document.body.contains(stonkPairStage)) return;
+      pairStep++;
+      if (pairStep < STONKTROOPER_PAIRS.length) {
+        if (pairStep > 0) {
+          stonkPairStage.classList.remove('is-visible');
+          window.__stonkRotationTimer = setTimeout(() => {
+            if (!document.body.contains(stonkPairStage)) return;
+            showPair(pairStep);
+            scheduleNext(3200);
+          }, 260);
+        } else {
+          showPair(pairStep);
+          scheduleNext(3200);
+        }
+      } else {
+        // After all 3 pairs, return cleanly to playing video
+        pairStep = -1;
+        stonkPairStage.classList.remove('is-visible', 'effect-0', 'effect-1', 'effect-2');
+        stonkVideo?.play?.().catch(() => {});
+        scheduleNext(6500);
+      }
+    };
+
+    scheduleNext(6500);
+  }
+
   const slider = document.getElementById('exp-slider');
   if (slider) {
     slider.addEventListener('click', (e) => {
@@ -629,5 +738,6 @@ export function cleanupLanding() {
   if (controller) controller.abort();
   window.__newsController = null;
   if (window.__subjectTimer) { clearInterval(window.__subjectTimer); window.__subjectTimer = null; }
+  if (window.__stonkRotationTimer) { clearTimeout(window.__stonkRotationTimer); window.__stonkRotationTimer = null; }
 }
 

@@ -102,6 +102,7 @@ function isZoomableImage(img) {
   if (!img) return false;
   if (img.classList.contains('lb-lightbox-img')) return false;
   if (img.classList.contains('no-lightbox') || img.dataset.noLightbox === 'true') return false;
+  if (img.closest('.ideas-showcase-section, .idea-window, .exp-slider')) return false;
 
   // Exclude tiny icons or avatars (ignore placeholder 1x1 size while loading)
   if (img.naturalWidth > 0 && img.naturalWidth < 40 && img.naturalHeight > 0 && img.naturalHeight < 40) return false;

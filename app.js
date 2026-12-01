@@ -16,7 +16,6 @@ import * as Other from './layout/other.js';
 import { cleanupBlenderArticle } from './layout/blender-article.js';
 import { cleanupWorldArticle } from './layout/world-article.js';
 import { cleanupPythonGttsArticle } from './layout/python-gtts-article.js';
-import * as Tradehut from './layout/tradehut.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
 import { initLightbox } from './components/lightbox.js';
@@ -205,7 +204,7 @@ async function route() {
   Sidebar.setStoredMode(newMode);
   const currentMode = body.classList.contains('portfolio-mode') ? 'portfolio' : 'learning';
 
-  body.classList.remove('about-mode', 'portfolio-mode', 'landing-mode', 'tradehut-mode');
+  body.classList.remove('about-mode', 'portfolio-mode', 'landing-mode');
   if (headerRoot) headerRoot.style.display = '';
   if (sidebarRoot) sidebarRoot.style.display = '';
   if (footerRoot) footerRoot.style.display = '';
@@ -218,13 +217,7 @@ async function route() {
   viewRoot.innerHTML = '<p class="loading-state">Зареждане…</p>';
 
   try {
-    if (parts[0] === 'tradehut' || parts[0] === 'trading') {
-      body.classList.add('tradehut-mode');
-      if (headerRoot) headerRoot.style.display = 'none';
-      if (sidebarRoot) sidebarRoot.style.display = 'none';
-      document.title = 'Tradehut';
-      viewRoot.innerHTML = Tradehut.renderTradehutPage();
-    } else if (parts.length === 0) {
+    if (parts.length === 0) {
       // Public landing page
       Header.setTitle('Начало', 'fa-solid fa-house');
       document.title = 'Начало';

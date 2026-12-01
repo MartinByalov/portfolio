@@ -1,5 +1,6 @@
 // Home landing page with subject cards and news feed
 import { newsImageCandidates } from '../utils/newsImages.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
 const ENABLE_SUBJECT_ROTATION = false;
 const LANDING_COURSE_IDS = ['it-8', 'it-9', 'it-10'];
@@ -42,14 +43,17 @@ export function renderSubjectsPage() {
   `;
 }
 
+const STONKTROOPER_CDN_POSTER = resolveMediaUrl('other/stonktrooper-frontpage.webp');
 const STONKTROOPER_RAW_BASE = 'https://raw.githubusercontent.com/MartinByalov/stonktrooper/main/media';
 const STONKTROOPER_PAIRS = [
-  ['frontpage.png', 'image-2.png'],
-  ['image-3.png', 'image-4.png'],
-  ['image-5.png', 'image-7.png']
+  [{ cdn: 'other/stonktrooper-frontpage.webp', raw: 'frontpage.png' }, { cdn: 'other/stonktrooper-2.webp', raw: 'image-2.png' }],
+  [{ cdn: 'other/stonktrooper-3.webp', raw: 'image-3.png' }, { cdn: 'other/stonktrooper-4.webp', raw: 'image-4.png' }],
+  [{ cdn: 'other/stonktrooper-5.webp', raw: 'image-5.png' }, { cdn: 'other/stonktrooper-7.webp', raw: 'image-7.png' }]
 ];
 
 function renderIdeasShowcase() {
+  const folyImg = resolveMediaUrl('other/foly-preview.webp');
+  const antsImg = resolveMediaUrl('other/ants-preview.webp');
   return `
     <section class="home-section ideas-showcase-section">
       <div class="home-content">
@@ -65,7 +69,7 @@ function renderIdeasShowcase() {
                   loop
                   playsinline
                   preload="auto"
-                  poster="${STONKTROOPER_RAW_BASE}/frontpage.png">
+                  poster="${STONKTROOPER_CDN_POSTER}">
                   <source src="assets/ideas/stonktrooper-trailer.mp4#t=3.5" type="video/mp4">
                 </video>
                 <div class="stonk-pair-stage" id="stonk-pair-stage" aria-hidden="true">
@@ -100,7 +104,7 @@ function renderIdeasShowcase() {
 
             <article class="idea-window" role="link" tabindex="0" data-href="experiences/foly/index.html" aria-label="Отвори FOLY.">
               <div class="idea-window-stage">
-                <img src="assets/ideas/foly-preview.png" alt="FOLY. - 100 000 кутии" loading="lazy" class="idea-stage-img no-lightbox">
+                <img src="${folyImg}" data-media-src="other/foly-preview.webp" alt="FOLY. - 100 000 кутии" loading="lazy" class="idea-stage-img no-lightbox">
               </div>
               <div class="idea-window-body">
                 <div class="idea-window-head">
@@ -112,7 +116,7 @@ function renderIdeasShowcase() {
 
             <article class="idea-window" role="link" tabindex="0" data-href="experiences/ants/index.html" aria-label="Отвори Ants">
               <div class="idea-window-stage">
-                <img src="assets/ideas/ants-preview.png" alt="Ants - Офлайн Колония" loading="lazy" class="idea-stage-img no-lightbox">
+                <img src="${antsImg}" data-media-src="other/ants-preview.webp" alt="Ants - Офлайн Колония" loading="lazy" class="idea-stage-img no-lightbox">
               </div>
               <div class="idea-window-body">
                 <div class="idea-window-head">
@@ -507,10 +511,17 @@ export function initLandingPage() {
       window.__stonkRotationTimer = null;
     }
 
-    // Preload pair images so the clip-path reveals never flash blank
-    STONKTROOPER_PAIRS.flat().forEach((file) => {
+    // Preload pair images from Cloudflare WebP (with GitHub fallback if CDN hasn't synced yet)
+    const setPairImg = (imgEl, item) => {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = `${STONKTROOPER_RAW_BASE}/${item.raw}`;
+      };
+      imgEl.src = resolveMediaUrl(item.cdn);
+    };
+    STONKTROOPER_PAIRS.flat().forEach((item) => {
       const img = new Image();
-      img.src = `${STONKTROOPER_RAW_BASE}/${file}`;
+      setPairImg(img, item);
     });
 
     const scheduleNext = (delay) => {
@@ -519,8 +530,8 @@ export function initLandingPage() {
 
     const showPair = (idx) => {
       const pair = STONKTROOPER_PAIRS[idx];
-      stonkLeft.src = `${STONKTROOPER_RAW_BASE}/${pair[0]}`;
-      stonkRight.src = `${STONKTROOPER_RAW_BASE}/${pair[1]}`;
+      setPairImg(stonkLeft, pair[0]);
+      setPairImg(stonkRight, pair[1]);
       stonkPairStage.classList.remove('is-visible', 'effect-0', 'effect-1', 'effect-2');
       void stonkPairStage.offsetWidth;
       stonkPairStage.classList.add(`effect-${idx}`, 'is-visible');

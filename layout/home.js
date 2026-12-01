@@ -81,7 +81,7 @@ function renderIdeasShowcase() {
                 <div class="idea-window-head">
                   <h3>Stonktrooper</h3>
                 </div>
-                <p class="idea-window-sub">Аркаден рънър по свещникови графики.</p>
+                <p class="idea-window-sub">Аркаден рънър по борсови графики.</p>
               </div>
             </article>
 
@@ -98,31 +98,31 @@ function renderIdeasShowcase() {
                 <div class="idea-window-head">
                   <h3>melodia</h3>
                 </div>
-                <p class="idea-window-sub">Музика от целия свят върху 3D глобус.</p>
+                <p class="idea-window-sub">Светът има ритъм. Какъв е твоят?</p>
               </div>
             </article>
 
             <article class="idea-window" role="link" tabindex="0" data-href="experiences/foly/index.html" aria-label="Отвори FOLY.">
               <div class="idea-window-stage">
-                <img src="${folyImg}" data-media-src="other/foly-preview.webp" alt="FOLY. - 100 000 кутии" loading="lazy" class="idea-stage-img no-lightbox">
+                <img src="${folyImg}" data-media-src="other/foly-preview.webp" alt="FOLY." loading="lazy" class="idea-stage-img no-lightbox">
               </div>
               <div class="idea-window-body">
                 <div class="idea-window-head">
                   <h3>FOLY.</h3>
                 </div>
-                <p class="idea-window-sub">100 000 кутии със случайни архивни открития.</p>
+                <p class="idea-window-sub">Любопитни открития от световни музеи и архиви.</p>
               </div>
             </article>
 
             <article class="idea-window" role="link" tabindex="0" data-href="experiences/ants/index.html" aria-label="Отвори Ants">
               <div class="idea-window-stage">
-                <img src="${antsImg}" data-media-src="other/ants-preview.webp" alt="Ants - Офлайн Колония" loading="lazy" class="idea-stage-img no-lightbox">
+                <img src="${antsImg}" data-media-src="other/ants-preview.webp" alt="Ants" loading="lazy" class="idea-stage-img no-lightbox">
               </div>
               <div class="idea-window-body">
                 <div class="idea-window-head">
                   <h3>Ants</h3>
                 </div>
-                <p class="idea-window-sub">Офлайн файлове и Web Workers в браузъра.</p>
+                <p class="idea-window-sub">Бързи скриптове и Web Workers в браузъра.</p>
               </div>
             </article>
           </div>
@@ -505,7 +505,8 @@ export function initLandingPage() {
   const stonkLeft = document.getElementById('stonk-pair-left');
   const stonkRight = document.getElementById('stonk-pair-right');
   if (stonkPairStage && stonkLeft && stonkRight) {
-    let pairStep = -1; // -1 = video phase; 0..2 = three consecutive 2-up image pairs
+    let pairIndex = 0;
+    let showingPair = false;
     if (window.__stonkRotationTimer) {
       clearTimeout(window.__stonkRotationTimer);
       window.__stonkRotationTimer = null;
@@ -539,29 +540,21 @@ export function initLandingPage() {
 
     const advanceShowcase = () => {
       if (!document.body.contains(stonkPairStage)) return;
-      pairStep++;
-      if (pairStep < STONKTROOPER_PAIRS.length) {
-        if (pairStep > 0) {
-          stonkPairStage.classList.remove('is-visible');
-          window.__stonkRotationTimer = setTimeout(() => {
-            if (!document.body.contains(stonkPairStage)) return;
-            showPair(pairStep);
-            scheduleNext(3200);
-          }, 260);
-        } else {
-          showPair(pairStep);
-          scheduleNext(3200);
-        }
+      if (!showingPair) {
+        const idx = pairIndex % STONKTROOPER_PAIRS.length;
+        pairIndex++;
+        showPair(idx);
+        showingPair = true;
+        scheduleNext(3600);
       } else {
-        // After all 3 pairs, return cleanly to playing video
-        pairStep = -1;
         stonkPairStage.classList.remove('is-visible', 'effect-0', 'effect-1', 'effect-2');
         stonkVideo?.play?.().catch(() => {});
-        scheduleNext(6500);
+        showingPair = false;
+        scheduleNext(5500);
       }
     };
 
-    scheduleNext(6500);
+    scheduleNext(5500);
   }
 
   const slider = document.getElementById('exp-slider');

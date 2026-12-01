@@ -37,7 +37,7 @@ function ensureOverlay() {
   return overlay;
 }
 
-export function openLightbox(src, alt, forceVideo = false) {
+export function openLightbox(src, alt, forceVideo = false, opts = {}) {
   if (!src) return;
   const box = ensureOverlay();
   const img = box.querySelector('.lb-lightbox-img');
@@ -49,6 +49,19 @@ export function openLightbox(src, alt, forceVideo = false) {
     img.src = '';
     activeImg = null;
     video.style.display = 'block';
+    video.muted = true;
+    video.volume = opts.noAudio ? 0 : video.volume;
+    video.onvolumechange = opts.noAudio ? () => { video.muted = true; video.volume = 0; } : null;
+    if (opts.dezoom && Number(opts.dezoom) > 1 && window.__initDezoomVideo) {
+      video.dataset.dezoom = String(opts.dezoom);
+      delete video.dataset.dezoomBound;
+      video.onloadedmetadata = () => window.__initDezoomVideo(video);
+    } else {
+      delete video.dataset.dezoom;
+      delete video.dataset.dezoomBound;
+      video.style.transform = '';
+      video.onloadedmetadata = null;
+    }
     video.src = src;
     video.setAttribute('aria-label', alt || '');
     video.play().catch(() => {});
@@ -138,7 +151,10 @@ if (typeof document !== 'undefined') {
       if (src) {
         e.preventDefault();
         e.stopPropagation();
-        openLightbox(src, video.getAttribute('aria-label') || '', true);
+        openLightbox(src, video.getAttribute('aria-label') || '', true, {
+          noAudio: video.dataset.noAudio === 'true',
+          dezoom: video.dataset.dezoom
+        });
       }
       return;
     }

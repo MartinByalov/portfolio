@@ -134,12 +134,58 @@ function renderTable(b) {
 
 // Image blocks
 
-function renderLoopingMedia(src, alt) {
-  return isVideoMediaPath(src)
-    ? '<video class="lesson-video-gif" src="' + esc(src) + '" aria-label="' + esc(alt)
+function deriveLocalAssetFallback(src) {
+  const s = String(src || '').trim();
+  const cdnMatch = s.match(/^https?:\/\/it-media-assets\.pages\.dev\/(.+)$/i);
+  if (cdnMatch) return '/' + cdnMatch[1].replace(/^\/+/, '');
+  if (/^https?:\/\//i.test(s) || s.startsWith('data:')) return '';
+  return s ? '/' + s.replace(/^\/+/, '') : '';
+}
+
+if (typeof window !== 'undefined' && !window.__initDezoomVideo) {
+  window.__initDezoomVideo = function(video) {
+    if (!video || video.dataset.dezoomBound) return;
+    const factor = parseFloat(video.dataset.dezoom);
+    if (!factor || factor <= 1) return;
+    video.dataset.dezoomBound = 'true';
+    const tick = () => {
+      if (!video.isConnected) return;
+      if (video.duration && Number.isFinite(video.duration)) {
+        const p = Math.min(1, Math.max(0, video.currentTime / video.duration));
+        const scale = 1 / (1 + (factor - 1) * p);
+        video.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+}
+
+function renderLoopingMedia(src, alt, opts = {}) {
+  if (isVideoMediaPath(src)) {
+    const dezoom = opts.dezoom && Number(opts.dezoom) > 1 ? Number(opts.dezoom) : 0;
+    const noAudio = opts.noAudio === true;
+    const cls = dezoom ? 'lesson-video-gif lesson-video-dezoom' : 'lesson-video-gif';
+    const dezoomAttrs = dezoom
+      ? ' data-dezoom="' + dezoom + '" onloadedmetadata="window.__initDezoomVideo && window.__initDezoomVideo(this)"'
+      : '';
+    const audioAttrs = noAudio
+      ? ' data-no-audio="true" onvolumechange="this.muted=true;this.volume=0;"'
+      : '';
+    const videoHtml = '<video class="' + cls + '" src="' + esc(src) + '" aria-label="' + esc(alt)
       + '" title="Кликнете за преглед в пълен размер" autoplay loop muted playsinline preload="auto" disablepictureinpicture'
-      + ' onloadeddata="this.play().catch(function(){})"></video>'
-    : '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">';
+      + dezoomAttrs + audioAttrs
+      + ' onloadeddata="this.play().catch(function(){})"></video>';
+    return dezoom
+      ? '<div class="lesson-video-dezoom-wrap">' + videoHtml + '</div>'
+      : videoHtml;
+  }
+  const localFallback = deriveLocalAssetFallback(src);
+  const fallbackAttrs = localFallback
+    ? ' data-media-src="' + esc(src) + '" data-fallback-local="' + esc(localFallback)
+      + '" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; if(this.dataset.fallbackLocal && this.getAttribute(\'src\') !== this.dataset.fallbackLocal){ this.src = this.dataset.fallbackLocal; return; } this.onerror=null;"'
+    : '';
+  return '<img src="' + esc(src) + '" alt="' + esc(alt) + '"' + fallbackAttrs + ' loading="lazy">';
 }
 
 // Titled image with lightbox
@@ -149,7 +195,7 @@ function renderTitledImage(b) {
     : '';
   return body
     + '<figure class="lb-image titled-image">'
-    + renderLoopingMedia(b.src || '', b.alt || '')
+    + renderLoopingMedia(b.src || '', b.alt || '', { dezoom: b.dezoom, noAudio: b.noAudio })
     + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
     + '</figure>';
 }

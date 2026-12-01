@@ -429,12 +429,12 @@ export function init(comp) {
     },
     {
       question: 'Кой компонент е известен като „мозъкът“ на компютърната система?',
-      options: ['Централен процесор (CPU)', 'Твърд диск (SSD)', 'Захранващ блок', 'Монитор'],
+      options: ['Централен процесор (CPU)', 'SSD диск', 'Захранващ блок', 'Монитор'],
       correctIndex: 0
     },
     {
       question: 'Коя памет губи съдържанието си при изключване на компютъра (енергозависима)?',
-      options: ['Оперативна памет (RAM)', 'Твърд диск (HDD/SSD)', 'USB флаш памет', 'ROM BIOS'],
+      options: ['Оперативна памет (RAM)', 'Устройство за съхранение (HDD/SSD)', 'USB флаш памет', 'ROM BIOS'],
       correctIndex: 0
     },
     {
@@ -468,7 +468,7 @@ export function init(comp) {
       correctIndex: 0
     },
     {
-      question: 'Как се нарича интегрираният чип при смартфоните, съчетаващ CPU, GPU и модем?',
+      question: 'Как се нарича интегрираният чип при смартфоните, обединяващ CPU, GPU и други основни блокове?',
       options: ['System on Chip (SoC)', 'BIOS', 'Northbridge', 'SATA Controller'],
       correctIndex: 0
     },

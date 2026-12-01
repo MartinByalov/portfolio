@@ -3825,6 +3825,18 @@ button.about-btn-primary {
 .cloud-asset-img-el.lesson-video-gif {
   cursor: zoom-in;
 }
+.lesson-video-dezoom-wrap {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.lesson-video-dezoom {
+  transform-origin: center center;
+  will-change: transform;
+}
+.lb-image video.lesson-video-dezoom:hover {
+  transform: none;
+}
 
 /* Permission matrix cards */
 .perm-matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }

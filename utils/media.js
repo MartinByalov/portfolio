@@ -367,6 +367,21 @@ export function getCleanMediaInfo(rawPath) {
   };
 }
 
+export function recoverFailedMediaElements(root = typeof document !== 'undefined' ? document : null) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  root.querySelectorAll('img[data-fallback-local]').forEach(img => {
+    if (img.complete && img.naturalWidth === 0) {
+      advanceMediaFallback(img);
+    }
+  });
+}
+
 if (typeof window !== 'undefined') {
   window.__portfolioMediaFallback = advanceMediaFallback;
+  window.addEventListener('error', (event) => {
+    const target = event?.target;
+    if (target && target.tagName === 'IMG' && target.dataset?.fallbackLocal) {
+      advanceMediaFallback(target);
+    }
+  }, true);
 }

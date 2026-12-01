@@ -126,6 +126,9 @@
 
       // Check if this is an element resource load error (e.g. <img>, <link>, <script>, <audio>, <video>)
       if (event.target && event.target !== window && (typeof HTMLElement !== 'undefined' && event.target instanceof HTMLElement || event.target.nodeType || event.target.tagName)) {
+        if (typeof window.__portfolioMediaFallback === 'function' && (event.target.dataset?.fallbackLocal || event.target.dataset?.mediaSrc)) {
+          window.__portfolioMediaFallback(event.target);
+        }
         event.stopPropagation();
         event.stopImmediatePropagation();
         return;

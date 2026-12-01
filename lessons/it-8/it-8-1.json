@@ -306,7 +306,7 @@
                 {
                   "type": "image",
                   "id": "internet-packet-journey",
-                  "src": "it-8-1/networkProtocols-v2.webp",
+                  "src": "it-8-1/networkProtocols.webp",
                   "alt": "Internet packet journey - пътуване на пакетите с данни по TCP/IP"
                 }
               ]
@@ -424,9 +424,11 @@
             {
               "type": "image",
               "id": "project-presentation",
-              "src": "it-8-1/20945496.webp",
+              "src": "it-8-1/project-work.mp4",
               "alt": "Проектна работа - векторно изкуство",
-              "caption": "Проектната работа обединява планиране, екипност, изпълнение и изпитване."
+              "caption": "Проектната работа обединява планиране, екипност, изпълнение и изпитване.",
+              "dezoom": 1.18,
+              "noAudio": true
             },
             {
               "type": "visualization",
@@ -456,7 +458,7 @@
                 {
                   "label": "Представяне",
                   "description": "защита и отговори на въпроси",
-                  "image": "it-8-1/projPresent-v2.webp"
+                  "image": "it-8-1/projPresent.webp"
                 }
               ],
               "diagram": {

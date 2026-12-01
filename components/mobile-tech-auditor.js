@@ -8,14 +8,6 @@ function esc(s) {
 
 const DEFAULT_CLAIMS = [
   {
-    id: 'm1',
-    topic: 'Клетъчни мрежи',
-    icon: 'fas fa-tower-cell',
-    color: '#10b981',
-    claim: 'Буквата „G“ в 4G и 5G означава Generation (поколение), а не гигабайти.',
-    isFact: true
-  },
-  {
     id: 'm2',
     topic: 'Безжичен обхват',
     icon: 'fas fa-id-card',
@@ -24,11 +16,19 @@ const DEFAULT_CLAIMS = [
     isFact: false
   },
   {
+    id: 'm1',
+    topic: 'Клетъчни мрежи',
+    icon: 'fas fa-tower-cell',
+    color: '#10b981',
+    claim: 'Буквата „G“ в 4G и 5G означава Generation (поколение), а не гигабайти.',
+    isFact: true
+  },
+  {
     id: 'm3',
     topic: 'Мобилен процесор (SoC)',
     icon: 'fas fa-microchip',
     color: '#f59e0b',
-    claim: 'Системата върху чип (SoC) обединява CPU, графичен ускорител (GPU) и модем в един силициев кристал.',
+    claim: 'Системата върху чип (SoC) обединява в един силициев кристал основни блокове като CPU и GPU, а при много модели и модема.',
     isFact: true
   },
   {

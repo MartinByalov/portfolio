@@ -17,7 +17,7 @@
     {
       "type": "text",
       "id": "software-hero-intro",
-      "content": "Операционната система осигурява основата за работа на компютъра, но конкретните потребителски задачи - писане на документи, обработка на снимки, програмиране или гледане на видео се изпълняват от **приложния софтуер**. Всяка нова програма обаче променя състоянието на компютъра: записва файлове на диска, добавя настройки и често стартира фонови процеси. За да поддържате системата бърза и защитена, трябва да познавате условията за ползване на софтуера и правилния начин за неговото инсталиране и премахване."
+      "content": "Операционната система осигурява основата за работа на компютъра, но конкретните потребителски задачи - писане на документи, обработка на снимки, програмиране или гледане на видео - се изпълняват от **приложния софтуер**. Всяка нова програма обаче променя състоянието на компютъра: записва файлове на диска, добавя настройки и често стартира фонови процеси. За да поддържате системата бърза и защитена, трябва да познавате условията за ползване на софтуера и правилния начин за неговото инсталиране и премахване."
     },
     {
       "type": "accordion",
@@ -104,14 +104,14 @@
             {
               "type": "text",
               "id": "s2-security-callout",
-              "content": "<div class=\"callout-highlight-box\"><span>Когато стартирате непознат или неподписан инсталатор, защитата <strong>Microsoft Defender SmartScreen</strong> извежда син предупредителен екран (<strong>„Windows protected your PC“</strong>). Ако издателят е отбелязан като <strong>Unknown publisher</strong> и не сте сигурни в произхода на файла, винаги избирайте <span class=\"l31-ss-action\">Don't run</span>.</span></div>"
+              "content": "<div class=\"callout-highlight-box\"><span>Когато стартирате непознат или неподписан инсталатор, защитата <strong>Microsoft Defender SmartScreen</strong> извежда предупредителен прозорец (<strong>„Windows защити вашия компютър“</strong> / <strong>„Windows protected your PC“</strong>). Ако издателят е отбелязан като <strong>Неизвестен издател</strong> (<strong>Unknown publisher</strong>) и не сте сигурни в произхода на файла, винаги избирайте <span class=\"l31-ss-action\">Не изпълнявай</span>.</span></div>"
             },
             {
               "type": "image-placeholder",
               "id": "img-smartscreen",
               "label": "Защитно предупреждение на Microsoft Defender SmartScreen",
-              "src": "it-8-3-1/smartscreen-warning.webp",
-              "description": "Екранна снимка на прозореца „Windows protected your PC“ в Windows 11 при опит за стартиране на неподписан .exe файл (Publisher: Unknown publisher и бутон Don't run).",
+              "src": "it-8-3-1/smartscreen-warning.mp4",
+              "description": "Екранна снимка на прозореца „Windows защити вашия компютър“ в Windows 11 при опит за стартиране на неподписан .exe файл (Издател: Неизвестен издател и бутон Не изпълнявай).",
               "icon": "fas fa-shield-halved",
               "hideMetadata": true
             },
@@ -420,7 +420,7 @@
             {
               "type": "text",
               "id": "s4-text",
-              "content": "Премахването на ненужна програма се нарича **деинсталиране (Uninstall)**. В Windows то се извършва единствено чрез предвидените системни инструменти:<br>• **Settings -> Apps -> Installed apps** (Настройки -> Приложения -> Инсталирани приложения);<br>• **Control Panel -> Programs and Features** (Контролен панел);<br>• собствената деинсталираща програма на приложението (**uninstall.exe**)."
+              "content": "Премахването на ненужна програма се нарича **деинсталиране (Uninstall)**. В Windows то се извършва единствено чрез предвидените системни инструменти:<br>• **Settings -> Apps -> Installed apps** (Настройки -> Приложения -> Инсталирани приложения).<br>• **Control Panel -> Programs and Features** (Контролен панел).<br>• Собствената деинсталираща програма на приложението (**uninstall.exe**)."
             },
             {
               "type": "text",
@@ -437,8 +437,9 @@
               "id": "img-installed-apps",
               "label": "Деинсталиране на приложение през Installed apps",
               "src": "it-8-3-1/installed-apps-uninstall.mp4",
-              "description": "Видео от Windows 11: отваряне на Settings -> Apps -> Installed apps, менюто до избрана програма и командата Uninstall.",
-              "icon": "fas fa-trash-can"
+              "description": "Видео от Windows 11: отваряне на Настройки -> Приложения -> Инсталирани приложения, менюто до избрана програма и командата Деинсталиране.",
+              "icon": "fas fa-trash-can",
+              "hideMetadata": true
             },
             {
               "type": "cleanup-pc",
@@ -464,7 +465,8 @@
               "label": "Работен плот на Windows в Safe Mode (Безопасен режим)",
               "src": "it-8-3-1/safe-mode-desktop.webp",
               "description": "Екранна снимка на Windows 11 в диагностичен режим Safe Mode с черен фон и обозначение „Safe Mode“ в ъглите на екрана.",
-              "icon": "fas fa-shield"
+              "icon": "fas fa-shield",
+              "hideMetadata": true
             },
             {
               "type": "swap-lab",
@@ -505,8 +507,9 @@
               "id": "img-windows-update",
               "label": "Системни актуализации през Windows Update",
               "src": "it-8-3-1/windows-update.mp4",
-              "description": "Видео от Windows 11: отваряне на Settings -> Windows Update, налична актуализация и командата Download & install.",
-              "icon": "fas fa-arrows-rotate"
+              "description": "Видео от Windows 11: отваряне на Настройки -> Windows Update, налична актуализация и командата Изтегляне и инсталиране.",
+              "icon": "fas fa-arrows-rotate",
+              "hideMetadata": true
             },
             {
               "type": "case-file",

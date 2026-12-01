@@ -8,15 +8,6 @@ function esc(s) {
 
 const DEFAULT_DEVICES = [
   {
-    id: 'mic',
-    name: 'Студиен микрофон',
-    icon: 'fas fa-microphone',
-    category: 'input',
-    categoryLabel: 'Входно',
-    port: 'usb',
-    portLabel: 'USB'
-  },
-  {
     id: 'monitor',
     name: '4K Монитор',
     icon: 'fas fa-desktop',
@@ -29,19 +20,10 @@ const DEFAULT_DEVICES = [
     id: 'ssd',
     name: 'Външен SSD диск',
     icon: 'fas fa-hard-drive',
-    category: 'storage',
-    categoryLabel: 'Запомнящо',
+    category: 'bidirectional',
+    categoryLabel: 'Двупосочно',
     port: 'usb',
     portLabel: 'USB'
-  },
-  {
-    id: 'lan',
-    name: 'Мрежов кабел към рутер',
-    icon: 'fas fa-network-wired',
-    category: 'comm',
-    categoryLabel: 'Комуникационно',
-    port: 'lan',
-    portLabel: 'LAN (RJ-45)'
   },
   {
     id: 'mouse',
@@ -60,6 +42,24 @@ const DEFAULT_DEVICES = [
     categoryLabel: 'Изходно',
     port: 'audio',
     portLabel: 'Audio Jack (3.5 mm)'
+  },
+  {
+    id: 'mic',
+    name: 'Студиен микрофон',
+    icon: 'fas fa-microphone',
+    category: 'input',
+    categoryLabel: 'Входно',
+    port: 'usb',
+    portLabel: 'USB'
+  },
+  {
+    id: 'mfp',
+    name: 'Многофункционално устройство',
+    icon: 'fas fa-print',
+    category: 'bidirectional',
+    categoryLabel: 'Двупосочно',
+    port: 'usb',
+    portLabel: 'USB'
   }
 ];
 
@@ -166,6 +166,10 @@ export function render(comp) {
           gap: 4px;
         }
 
+        .pwb-cat-btns {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
         .pwb-select-btn {
           background: #ffffff;
           border: 1px solid #cbd5e1;
@@ -249,8 +253,7 @@ export function render(comp) {
               <div class="pwb-btn-row pwb-cat-btns">
                 <button type="button" class="pwb-select-btn" data-val="input">Входно</button>
                 <button type="button" class="pwb-select-btn" data-val="output">Изходно</button>
-                <button type="button" class="pwb-select-btn" data-val="storage">Запомнящо</button>
-                <button type="button" class="pwb-select-btn" data-val="comm">Комуникационно</button>
+                <button type="button" class="pwb-select-btn" data-val="bidirectional">Двупосочно</button>
               </div>
             </div>
 

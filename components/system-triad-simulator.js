@@ -343,9 +343,18 @@ export function init(comp) {
       { key: 'data', step: 3, label: '3. Изберете Данни', icon: 'fas fa-database', color: '#34d399' }
     ];
 
+    function shuffleOptions(items) {
+      const list = [...items];
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    }
+
     let html = '';
     categories.forEach(cat => {
-      const opts = sc.options?.[cat.key] || [];
+      const opts = shuffleOptions(sc.options?.[cat.key] || []);
       const isLocked = cat.step > currentStep;
 
       html += `

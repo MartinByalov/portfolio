@@ -18,7 +18,6 @@ export const TYPICAL = {
 let pc = null;
 
 export function getPc() { return pc || TYPICAL; }
-export function hasLearnerPc() { return !!pc; }
 
 export function setPc(next) {
   pc = next;

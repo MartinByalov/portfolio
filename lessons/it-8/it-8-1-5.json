@@ -41,8 +41,7 @@
               "type": "titled-image",
               "id": "img-search-operators-it8-6",
               "src": "it-8-1-5/search_operators_moes.webp",
-              "alt": "Екранна снимка: Комбинирано търсене на официални PDF документи",
-              "caption": "Комбинирано търсене на официални PDF документи (site:mon.bg \"правилник\" filetype:pdf)"
+              "alt": "Екранна снимка: Комбинирано търсене на официални PDF документи"
             }
           ]
         },
@@ -59,8 +58,7 @@
               "type": "titled-image",
               "id": "img-drive-permissions-it8-6",
               "src": "it-8-1-5/drive_sharing_permissions.webp",
-              "alt": "Екранна снимка: Настройки за споделяне в Google Drive",
-              "caption": "Настройки за споделяне в Google Drive (Роли: Viewer, Commenter, Editor)"
+              "alt": "Екранна снимка: Настройки за споделяне в Google Drive"
             },
             {
               "type": "spot-the-bug",
@@ -116,11 +114,13 @@
               "content": "При работа в споделена или лична папка с десетки междинни файлове бързото намиране става чрез <b>глобални символи (wildcards)</b>:"
             },
             {
-              "type": "titled-image",
+              "type": "image-placeholder",
               "id": "img-explorer-wildcards-it8-6",
-              "src": "it-8-1-5/file_explorer_wildcards.webp",
-              "alt": "Екранна снимка: Търсене по маска във File Explorer (Windows 11)",
-              "caption": "Търсене по маска във File Explorer (Windows 11)"
+              "label": "Търсене по маска във File Explorer (Windows 11)",
+              "src": "it-8-1-5/file_explorer_wildcards.mp4",
+              "description": "Видео от Windows 11: търсене с глобален символ Проект_*.pptx във File Explorer.",
+              "icon": "fas fa-asterisk",
+              "hideMetadata": true
             },
             {
               "type": "wildcard-visualizer",

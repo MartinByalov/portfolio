@@ -56,7 +56,7 @@
                 {
                   "title": "Интерфейс",
                   "image": {
-                    "src": "it-8-2-6/interface-data-exchange-v2.webp",
+                    "src": "it-8-2-6/interface-data-exchange.webp",
                     "label": "Интерфейс за обмен на данни",
                     "description": "Правила, стандарти и начин за електрически и цифров обмен на данни между устройствата.",
                     "badge": "Правила за обмен",
@@ -129,7 +129,8 @@
               "id": "img-ports-panel",
               "label": "Изображение: преден и заден панел на компютър",
               "src": "it-8-2-6/ports-hotspots-panel.webp",
-              "icon": "fas fa-computer"
+              "icon": "fas fa-computer",
+              "hideMetadata": true
             },
             {
               "type": "text",

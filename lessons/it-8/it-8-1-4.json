@@ -39,12 +39,12 @@
               "title": "Taskbar Search vs File Explorer",
               "items": [
                 {
-                  "src": "it-8-1-4/win11_search_ui-v2.webp",
+                  "src": "it-8-1-4/win11_search_ui.webp",
                   "alt": "Taskbar Search",
                   "title": "Taskbar Search"
                 },
                 {
-                  "src": "it-8-1-4/fileExplorer-v2.webp",
+                  "src": "it-8-1-4/fileExplorer.webp",
                   "alt": "File Explorer",
                   "title": "File Explorer"
                 }
@@ -91,11 +91,13 @@
               ]
             },
             {
-              "type": "titled-image",
+              "type": "image-placeholder",
               "id": "img-explorer-filters",
-              "src": "it-8-1-4/fileExplorerFilter.webp",
-              "alt": "Филтри за търсене в File Explorer",
-              "caption": "Филтри за търсене в File Explorer"
+              "label": "Филтри за търсене в File Explorer",
+              "src": "it-8-1-4/fileExplorerFilter.mp4",
+              "description": "Видео от Windows 11: филтриране в File Explorer по Дата на промяна, Размер и Тип (избор на DOCX файл).",
+              "icon": "fas fa-filter",
+              "hideMetadata": true
             },
             {
               "type": "subsection",

@@ -135,7 +135,11 @@ export function init(comp) {
       s.gone.add(o.id);
       s.objs.filter(x => x.byUninstall).forEach(x => s.gone.add(x.id));
       s.uninstalled = true;
-      say('Деинсталаторът на VideoLite приключи успешно: премахнати са основната програма, папката в Program Files, прекият път на работния плот и процесът VideoLite Helper в Startup apps. Проверете дали не са останали следи на други места!', 'ok');
+      const removed = ['основната програма', 'папката в Program Files'];
+      if (s.objs.some(x => x.id === 'shortcut')) removed.push('прекият път на работния плот');
+      if (s.objs.some(x => x.id === 'st-helper')) removed.push('процесът VideoLite Helper в Startup apps');
+      const removedText = removed.length > 1 ? removed.slice(0, -1).join(', ') + ' и ' + removed[removed.length - 1] : removed[0];
+      say(`Деинсталаторът на VideoLite приключи успешно: премахнати са ${removedText}. Проверете дали не са останали следи на други места!`, 'ok');
       paint();
       return;
     }

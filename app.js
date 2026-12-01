@@ -20,7 +20,7 @@ import * as Tradehut from './layout/tradehut.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
 import { initLightbox } from './components/lightbox.js';
-import { loadDriveMediaManifest } from './utils/media.js';
+import { loadDriveMediaManifest, recoverFailedMediaElements } from './utils/media.js';
 
 let catalogCache = null;
 
@@ -120,6 +120,7 @@ async function renderLessonView(courseId, lessonId) {
   document.getElementById('view-root').innerHTML = CourseShell.render(asideHtml, mainHtml);
   initLesson(lesson);
   initLightbox(document.getElementById('view-root'));
+  recoverFailedMediaElements(document.getElementById('view-root'));
   initScrollSpy();
 }
 

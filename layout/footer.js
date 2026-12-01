@@ -45,7 +45,7 @@ export function render() {
                   </svg>
                 </span>
               </a>
-              <a href="https://martinbyalov.github.io/foly/" class="wix-icon-btn wix-icon-btn-stairs" aria-label="Tradehut">
+              <a href="experiences/foly/index.html" class="wix-icon-btn wix-icon-btn-stairs" aria-label="Foly">
                 <span class="wix-icon-wrapper">
                   <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M124.167 124.167V75.833H75.833V27.5H27.5v145h145v-48.333h-48.333z"></path>

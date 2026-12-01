@@ -125,7 +125,7 @@ export function init(comp) {
       </article>`;
     if (done === ITEMS.length) {
       fb.className = 'pil-feedback hr-feedback ok';
-      fb.innerHTML = '<strong>Всички четири задачи са отчетени в дневника!</strong> В секция 3 можете да използвате своя опит, за да подредите личната си стълба на помощта.';
+      fb.innerHTML = '<strong>Всички четири задачи са отчетени в дневника!</strong> Можете да сравните и преподредите личната си стълба на помощта в секция 2 според реалния си опит.';
     } else { fb.className = 'pil-feedback hr-feedback'; fb.innerHTML = ''; }
   }
 
@@ -150,7 +150,7 @@ export function init(comp) {
           const w = worked(e);
           return `<tr><td>${esc(it.name)}</td><td>${e && e.self ? esc(SELF.find(x => x[0] === e.self)[1]) : '<span class="l31-muted">-</span>'}</td><td>${w ? esc(nameOf(w)) : (e && e.result === 'fail' ? '<span class="l31-no">все още няма решение</span>' : '<span class="l31-muted">-</span>')}</td></tr>`;
         }).join('')}</tbody></table>`
-      : '<p class="l31-muted hr-empty">Все още не сте попълнили дневника от секция 1, но можете директно да подредите стъпалата според своя опит.</p>';
+      : '<p class="l31-muted hr-empty">Все още не сте попълнили дневника в секция 5, но можете директно да подредите стъпалата според своя опит.</p>';
     const L = state.ladder;
     body.innerHTML = `${map}
       <div class="hr-ladders">

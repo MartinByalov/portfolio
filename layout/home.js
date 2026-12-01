@@ -92,6 +92,68 @@ export function renderLandingPage(catalog) {
       </div>
     </section>
 
+    <section class="home-section ideas-showcase-section">
+      <div class="home-content">
+        <div class="main-portfolio-content">
+          <div class="ideas-bar">
+            <span class="trending-badge"><i class="fas fa-lightbulb"></i> Идеи</span>
+            <span class="ideas-bar-sub">Интерактивни уеб експерименти и инструменти в браузъра</span>
+          </div>
+          <div class="ideas-windows-grid">
+            <article class="idea-window">
+              <div class="idea-window-chrome">
+                <span class="idea-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="idea-window-path">experiences / foly</span>
+                <span class="idea-window-tag">100 000 кутии</span>
+              </div>
+              <div class="idea-window-stage idea-stage-foly" aria-hidden="true">
+                <div class="foly-mini-grid">
+                  <span></span><span></span><span class="lit"><i class="fas fa-compass"></i></span><span></span>
+                  <span></span><span class="open"><i class="fas fa-landmark"></i></span><span></span><span></span>
+                  <span class="dim"></span><span></span><span></span><span class="lit"><i class="fas fa-flask"></i></span>
+                </div>
+                <div class="foly-mini-pill"><i class="fas fa-shuffle"></i> Случайно откритие от световни архиви</div>
+              </div>
+              <div class="idea-window-body">
+                <h3>FOLY.</h3>
+                <p>Сто хиляди кутии - всяка отваря случайно проверено откритие от световни музеи, енциклопедии и отворени научни източници.</p>
+                <div class="idea-window-actions">
+                  <a href="experiences/foly/index.html" class="idea-window-btn">Отвори <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="idea-window">
+              <div class="idea-window-chrome">
+                <span class="idea-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="idea-window-path">experiences / ants</span>
+                <span class="idea-window-tag">100% Офлайн</span>
+              </div>
+              <div class="idea-window-stage idea-stage-ants" aria-hidden="true">
+                <div class="ants-mini-flow">
+                  <div class="ants-mini-node"><i class="fas fa-shield-halved"></i><span>EXIF</span></div>
+                  <i class="fas fa-arrow-right ants-mini-arrow"></i>
+                  <div class="ants-mini-node active"><i class="fas fa-expand"></i><span>1200px</span></div>
+                  <i class="fas fa-arrow-right ants-mini-arrow"></i>
+                  <div class="ants-mini-node"><i class="fas fa-file-image"></i><span>WebP</span></div>
+                  <i class="fas fa-arrow-right ants-mini-arrow"></i>
+                  <div class="ants-mini-node"><i class="fas fa-file-pdf"></i><span>PDF</span></div>
+                </div>
+                <div class="ants-mini-pill"><i class="fas fa-microchip"></i> Изолирани Web Workers · Без сървър</div>
+              </div>
+              <div class="idea-window-body">
+                <h3>Ants - Офлайн Колония</h3>
+                <p>Модулна платформа за локална обработка на файлове в браузъра с изолирани Web Worker инструменти, визуален Workflow дизайнер и локален чат.</p>
+                <div class="idea-window-actions">
+                  <a href="experiences/ants/index.html" class="idea-window-btn">Отвори <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="home-section">
       <div class="home-content">
         <div class="main-portfolio-content">

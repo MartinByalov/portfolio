@@ -9,9 +9,14 @@ const SUBJECT_CARDS = [
   { id: 'it-8', badge: '8 клас',  icon: 'fas fa-desktop',       title: 'ИТ',                       description: 'Основи на работа с компютър и MS Office.',                                 href: '#/course/it-8' },
   { id: 'it-9', badge: '9 клас',  icon: 'fas fa-file-excel',   title: 'ИТ',                       description: 'Работа с електронни таблици и презентации.',                                href: '#/course/it-9' },
   { id: 'it-10', badge: '10 клас', icon: 'fas fa-network-wired',title: 'ИТ',                       description: 'Интернет, мрежи, сигурност и уеб основи.',                                   href: '#/course/it-10' },
-  { id: 'up-ii-12', badge: '12 клас', icon: 'fas fa-chart-line',   title: 'Икономическа Информатика', description: 'Информационни системи в бизнеса и управлението.',                              href: '#/course/up-ii-12' },
-  { id: 'programming-12', badge: '12 клас', icon: 'fas fa-code',         title: 'Програмиране',             description: 'Програмиране на Python и структури от данни.',                                href: '#/course/programming-12' },
-  { id: 'kaos-12', badge: '12 клас', icon: 'fas fa-microchip',    title: 'Компютърни Архитектури',   description: 'Хардуер, процесори, памет и операционни системи.',                           href: '#/course/kaos-12' },
+  { id: 'inf-11-oop', badge: '11 клас · Информатика · М1', icon: 'fas fa-cubes', title: 'ООП', description: 'Обектно-ориентирано проектиране и програмиране на C#.', href: '#/course/inf-11-oop' },
+  { id: 'inf-11-sda', badge: '11 клас · Информатика · М2', icon: 'fas fa-diagram-project', title: 'Структури от данни и алгоритми', description: 'Структури от данни, рекурсия, сортиране, графи и речници.', href: '#/course/inf-11-sda' },
+  { id: 'it-11-data', badge: '11 клас · ИТ · М1', icon: 'fas fa-table', title: 'Анализ на данни', description: 'Електронни таблици (функции, Pivot, сценарии) и БД в MS Access.', href: '#/course/it-11-data' },
+  { id: 'it-11-media', badge: '11 клас · ИТ · М2', icon: 'fas fa-photo-film', title: 'Мултимедия', description: 'Цифрово заснемане, растерна и векторна графика, аудио и видеомонтаж.', href: '#/course/it-11-media' },
+  { id: 'inf-12-db', badge: '12 клас · Информатика · М3', icon: 'fas fa-database', title: 'Бази от данни', description: 'Релационен модел, ER-диаграми, нормализация, SQL и C# интеграция.', href: '#/course/inf-12-db' },
+  { id: 'inf-12-is', badge: '12 клас · Информатика · М4', icon: 'fas fa-layer-group', title: 'Информационни системи', description: 'SQL Server, съхранени процедури, LINQ/ORM и многослойни приложения.', href: '#/course/inf-12-is' },
+  { id: 'it-12-web', badge: '12 клас · ИТ · М3', icon: 'fas fa-globe', title: 'Уеб дизайн', description: 'Проектиране, HTML5, CSS3 (Flexbox/Grid), WordPress и сигурност.', href: '#/course/it-12-web' },
+  { id: 'it-12-ict', badge: '12 клас · ИТ · М4', icon: 'fas fa-screwdriver-wrench', title: 'ИКТ проекти', description: 'Управление на ИКТ проекти, екипна работа, хардуер, ОС и лицензи.', href: '#/course/it-12-ict' },
   { id: 'html',    badge: 'Уеб технологии', icon: 'fab fa-html5', title: 'HTML/CSS',                 description: 'Основи на HTML, CSS и изграждане на уеб страници.',                          href: '#/course/html' },
   { id: 'python',  badge: 'Програмиране',   icon: 'fab fa-python',title: 'Python',                   description: 'Основи на Python, модули, работа с код и изкуствен интелект.',               href: '#/course/python' }
 ];

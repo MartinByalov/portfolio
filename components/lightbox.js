@@ -49,8 +49,9 @@ export function openLightbox(src, alt, forceVideo = false, opts = {}) {
     img.src = '';
     activeImg = null;
     video.style.display = 'block';
-    video.muted = true;
-    video.volume = opts.noAudio ? 0 : video.volume;
+    video.loop = opts.loop !== false;
+    video.muted = opts.unmuted ? false : true;
+    video.volume = opts.noAudio ? 0 : (video.volume || 1);
     video.onvolumechange = opts.noAudio ? () => { video.muted = true; video.volume = 0; } : null;
     if (opts.dezoom && Number(opts.dezoom) > 1 && window.__initDezoomVideo) {
       video.dataset.dezoom = String(opts.dezoom);
@@ -146,6 +147,20 @@ export function initLightbox(scope = document) {
 // Global delegated event listener so all images and GIF-mode videos across lessons trigger the popup
 if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
+    const videoTrigger = e.target.closest('[data-lightbox-video]');
+    if (videoTrigger) {
+      const src = videoTrigger.dataset.lightboxVideo;
+      if (src) {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(src, videoTrigger.dataset.lightboxTitle || '', true, {
+          unmuted: videoTrigger.dataset.lightboxUnmuted === 'true',
+          loop: videoTrigger.dataset.lightboxLoop !== 'false'
+        });
+      }
+      return;
+    }
+
     const video = e.target.closest('video.lesson-placeholder-video, video.lesson-video-gif');
     if (video && !video.classList.contains('lb-lightbox-video')) {
       const src = video.currentSrc || video.src;

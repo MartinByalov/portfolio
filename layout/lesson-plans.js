@@ -20,6 +20,10 @@ const LESSON_PLANS = [
     { title: 'УП Машинопис (72 часа)', id: '1sFsO536JYU71nRlA4wK7KabPkODywIkq' }
   ] },
   { grade: '11 клас', items: [
+    { title: 'Информатика (Модул 1) - ООП', id: '1GU-w7mhqMhzhexi2gbgVtWogSprO1bvV' },
+    { title: 'Информатика (Модул 2) - Структури от данни и алгоритми', id: '1L_kuucN7PZ96G6fZ_f9fhNEBc6PanCHP' },
+    { title: 'ИТ (Модул 1) - Обработка и анализ на данни', id: '1DEqKBJrKndIs1etjVlPv5IWH5TIaK6xA' },
+    { title: 'ИТ (Модул 2) - Мултимедия', id: '16I7OMiZWdl-c9846nnv5Ar54pISSx-hX' },
     { title: 'Икономическа информатика', id: '1KpZmFWIbb_0glR3psKO_WZByv0qdESvu' },
     { title: 'Програмиране', id: '1n5JKyQ_6KkL3j4AOxRC6-fcXYjp9GMSi' },
     { title: 'УП Икономическа информатика', id: '14d4f9wpR664YfdcpJAwBhvjSkUQBWp3i' },
@@ -27,6 +31,10 @@ const LESSON_PLANS = [
     { title: 'УП Компютърна обработка на информацията', id: '1dOQD7EI8KQjrgEM0KrDya_jWp2e-3RYS' }
   ] },
   { grade: '12 клас', items: [
+    { title: 'Информатика (Модул 3) - Релационен модел на бази от данни', id: '1hpSIvD0jtZ-EAwyCcFyk_zNTxfEv_Y6v' },
+    { title: 'Информатика (Модул 4) - Програмиране на информационни системи', id: '10-cwLO4pzzHhTWrF0r9t59KyuSnodCKq' },
+    { title: 'ИТ (Модул 3) - Уеб дизайн', id: '11y8frRwT2VHgibTigAW0RkyVPev-kPBt' },
+    { title: 'ИТ (Модул 4) - Решаване на проблеми с ИКТ', id: '1r4oBDvoCWKDWmf1FJLVpv8uT80np-0UQ' },
     { title: 'Икономическа информатика', id: '14V8gm7tQHys8v8D3avPTLfS54QhN9Vay' },
     { title: 'Програмиране', id: '18ydEd0F-H3-PV3cLSkj24y0Yun6dt2Hl' },
     { title: 'Производствена практика', id: '1H49Bjh8SNaRCLX__0QN4soeh0U9SA1R8' },

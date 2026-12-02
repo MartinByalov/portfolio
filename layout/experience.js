@@ -1,4 +1,5 @@
 // Professional experience page renderer
+import { resolveMediaUrl } from '../utils/media.js';
 
 export function renderExperiencePage() {
   return `
@@ -38,6 +39,11 @@ export function renderExperiencePage() {
                                 <a href="https://drive.google.com/file/d/1-PgN1HsV33VsYcmkDMTjW0qQIGIfxT1_/view?usp=drive_link"
                                     target="_blank" class="timeline-link"><span class="timeline-tag"><i
                                             class="fas fa-award"></i> Грамота</span></a>
+                                <button type="button" class="timeline-link"
+                                    data-lightbox-video="${resolveMediaUrl('portfolio/izkustvo-i-tehnologii.mp4')}"
+                                    data-lightbox-title="Изкуство и технологии"
+                                    data-lightbox-unmuted="true"
+                                    data-lightbox-loop="false"><i class="fas fa-play-circle"></i> Изкуство и технологии</button>
                             </div>
                         </div>
                         <div class="timeline-item">

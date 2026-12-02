@@ -32,7 +32,7 @@ function list(block) {
 
 function links(block) {
   return `<div class="ca-links">${block.items.map(item => `
-    <a class="ca-link" href="${escapeText(item.url)}" target="_blank" rel="noopener">
+    <a class="ca-link" href="${escapeText(item.url)}"${item.download ? ` download="${escapeText(typeof item.download === 'string' ? item.download : '')}"` : ' target="_blank" rel="noopener"'}>
       <i class="${escapeText(item.icon || 'fas fa-link')}" aria-hidden="true"></i> ${escapeText(item.label)}
     </a>`).join('')}</div>`;
 }
@@ -144,12 +144,29 @@ function renderBlock(block, context) {
   }
 }
 
-export function render(article) {
+function collectAccordionNavItems(components = []) {
+  const nav = [];
+  components.forEach(c => {
+    if (c.type !== 'accordion') return;
+    (c.items || []).forEach(it => {
+      if (it.skipNav || !it.id) return;
+      const title = String(it.title || '').trim();
+      if (it.includeInNav === true || title.toLowerCase().includes('речник')) {
+        nav.push({ id: it.id, label: title });
+      }
+    });
+  });
+  return nav;
+}
+
+export function build(article, { withSidebar = false } = {}) {
   const sections = article.sections || [];
   let step = 0;
   const pills = [];
+  const navItems = [];
   const body = sections.map(s => {
-    const title = formatInline(stripNumber(s.title));
+    const cleanTitle = stripNumber(s.title);
+    const title = formatInline(cleanTitle);
     let badge = '';
     // the whole step takes one colour: its badge and everything marked inside the section
     let tone = '';
@@ -158,7 +175,10 @@ export function render(article) {
       step += 1;
       tone = ` ca-step ca-tone-${(step - 1) % STEP_TONES}`;
       badge = `<span class="sh-badge ca-badge">Стъпка ${step}</span>`;
-      pills.push(`<a href="#${escapeText(s.id)}" class="tut-header-pill">${step}. ${escapeText(stripNumber(s.title))}</a>`);
+      pills.push(`<a href="#${escapeText(s.id)}" class="tut-header-pill">${step}. ${escapeText(cleanTitle)}</a>`);
+      navItems.push({ id: s.id, label: `${step}. ${cleanTitle}` });
+    } else if (s.id && cleanTitle) {
+      navItems.push({ id: s.id, label: cleanTitle });
     }
     return `<section class="tut-section gp-section${tone}" id="${escapeText(s.id)}">
       <div class="sh">${badge}<h2>${title}</h2><div class="line"></div></div>
@@ -166,7 +186,40 @@ export function render(article) {
     </section>`;
   }).join('');
 
-  return `
+  navItems.push(...collectAccordionNavItems(article.components));
+
+  const introHtml = (article.intro || []).map(b => renderBlock(b, { courseId: article.courseId, id: article.id })).join('');
+  const componentsHtml = (article.components || []).map(renderComponent).join('');
+
+  if (withSidebar) {
+    const goalHtml = article.goal
+      ? `<div class="lesson-goal-line tone-orange tag-goal" style="margin-bottom: 24px;"><span class="lesson-goal-ico"><i class="fas fa-bullseye"></i></span><span class="lesson-goal-text"><strong>Цел:</strong> ${formatInline(article.goal)}</span></div>`
+      : '';
+    const mainHtml = `
+      <div class="course-article course-${escapeText(article.courseId)} ca-with-sidebar">
+        <header class="tut-header ${escapeText(article.themeClass || 'theme-blue')}" style="margin-top: 0; margin-bottom: 26px; max-width: 100%;">
+          <div class="tut-header-inner">
+            <div class="tut-header-logo"><i class="${escapeText(article.icon || 'fa-solid fa-code')}" aria-hidden="true"></i></div>
+            <div>
+              <div class="tut-header-meta">${escapeText(article.meta || '')}</div>
+              <h1>${escapeText(stripNumber(article.title))}</h1>
+            </div>
+          </div>
+        </header>
+        ${goalHtml}
+        <div class="lesson-body">
+          <div class="tut-main">
+            ${introHtml}
+            ${body}
+            ${componentsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+    return { navItems, mainHtml };
+  }
+
+  const html = `
     <div class="tutorial-view-container game-article course-article course-${escapeText(article.courseId)}">
       <div class="tutorial-top-bar">
         <a href="#/course/${escapeText(article.courseId)}" class="tutorial-back-btn">
@@ -186,12 +239,17 @@ export function render(article) {
       </header>
 
       <main class="tut-main">
-        ${(article.intro || []).map(b => renderBlock(b, { courseId: article.courseId, id: article.id })).join('')}
+        ${introHtml}
         ${body}
-        ${(article.components || []).map(renderComponent).join('')}
+        ${componentsHtml}
       </main>
     </div>
   `;
+  return { navItems, mainHtml: html };
+}
+
+export function render(article) {
+  return build(article, { withSidebar: false }).mainHtml;
 }
 
 // Blocks that need wiring after they are on the page, found at any depth

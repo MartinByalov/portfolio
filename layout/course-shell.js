@@ -1,5 +1,8 @@
 // Two-column course shell layout
 
+let sidebarObserver = null;
+let sidebarAbort = null;
+
 export function render(asideHtml, mainHtml) {
   return `
     <section class="home-section">
@@ -11,6 +14,51 @@ export function render(asideHtml, mainHtml) {
       </div>
     </section>
   `;
+}
+
+// Keep sidebar height bounded by the bottom-most visible section in .course-main and scrollable inside
+export function init(root = document) {
+  sidebarObserver?.disconnect();
+  sidebarObserver = null;
+  sidebarAbort?.abort();
+  sidebarAbort = new AbortController();
+
+  const layout = root.querySelector('.course-layout');
+  const sidebar = layout?.querySelector('.course-sidebar');
+  const main = layout?.querySelector('.course-main');
+  const nav = sidebar?.querySelector('.course-list-nav');
+  if (!layout || !sidebar || !main) return;
+
+  const sync = () => {
+    const cols = getComputedStyle(layout).gridTemplateColumns.trim().split(/\s+/).length;
+    if (cols < 2) {
+      sidebar.style.maxHeight = '';
+      return;
+    }
+    const mainHeight = Math.round(main.getBoundingClientRect().height);
+    const viewportCap = Math.max(240, window.innerHeight - 130);
+    const targetMax = Math.max(220, Math.min(mainHeight, viewportCap));
+    sidebar.style.maxHeight = `${targetMax}px`;
+  };
+
+  sync();
+
+  if (typeof ResizeObserver === 'function') {
+    sidebarObserver = new ResizeObserver(sync);
+    sidebarObserver.observe(main);
+  }
+  window.addEventListener('resize', sync, { signal: sidebarAbort.signal });
+
+  // Center the currently active course link inside the scrollable sidebar without scrolling the page
+  const active = nav?.querySelector('.course-link.active');
+  if (nav && active) {
+    requestAnimationFrame(() => {
+      const top = active.offsetTop - nav.offsetTop;
+      if (top < nav.scrollTop || top + active.offsetHeight > nav.scrollTop + nav.clientHeight) {
+        nav.scrollTop = Math.max(0, top - Math.round((nav.clientHeight - active.offsetHeight) / 2));
+      }
+    });
+  }
 }
 
 // Catalog and course sidebar navigation

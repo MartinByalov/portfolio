@@ -341,7 +341,7 @@
 
 /* Back navigation */
 .tutorial-top-bar {
-  max-width: 900px;
+  max-width: 1040px;
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto 16px;
@@ -380,7 +380,7 @@
   padding: 44px 32px 40px;
   border-bottom: 4px solid var(--tut-purple);
   border-radius: var(--tut-radius);
-  max-width: 900px;
+  max-width: 1040px;
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto 32px;
@@ -524,7 +524,7 @@
 
 /* Main content */
 .tut-main {
-  max-width: 900px;
+  max-width: 1040px;
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto;

@@ -1,0 +1,256 @@
+{
+  "id": "inf-12-db-63",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "63. Операции за добавяне, редакция и изтриване на записи от C# - упражнение",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-pen-to-square",
+  "goal": "Изпълнение на параметризирани SQL команди за промяна на данни (INSERT, UPDATE, DELETE) чрез ExecuteNonQuery() и позиционни параметри ?, валидация на входа и безопасно потвърждение при изтриване.",
+  "sections": [
+    {
+      "id": "inf-12-db-63-s1",
+      "kind": "content",
+      "title": "Параметризирани заявки с ?",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-63-s1-c1",
+          "title": "Три метода на OleDbCommand и защита от SQL инжекция",
+          "body": [
+            {
+              "type": "text",
+              "text": "В предходния час само четяхме от `dnevnik.accdb`. Когато записваме нови данни (`INSERT`), променяме съществуващи (`UPDATE`) или премахваме записи (`DELETE`), никога не слепваме стойностите от текстовите полета директно в SQL низа. Слепването чупи заявката при кавички и отваря врата за **SQL инжекция**."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Метод на OleDbCommand",
+                "SQL операции",
+                "Какво връща"
+              ],
+              "rows": [
+                [
+                  "`ExecuteReader()`",
+                  "`SELECT` за много редове",
+                  "`OleDbDataReader` за обхождане с `Read()`"
+                ],
+                [
+                  "`ExecuteScalar()`",
+                  "`SELECT MAX(...)` или `COUNT(*)`",
+                  "Първата колона от първия ред (`object?`)"
+                ],
+                [
+                  "`ExecuteNonQuery()`",
+                  "`INSERT`, `UPDATE`, `DELETE`",
+                  "Брой променени редове (`int`)"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Позиционни параметри в OleDb:",
+              "text": "За разлика от SQL Server (`@name`), `OleDb` използва въпросителни знаци `?`. Всяко `cmd.Parameters.AddWithValue(\"?\", стойност)` трябва да е в абсолютно същия ред, в който `?` се срещат в SQL текста."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-63-s2",
+      "kind": "content",
+      "title": "Добавяне на нови записи (INSERT)",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-63-s2-c1",
+          "title": "Генериране на ключ и параметризиран INSERT",
+          "body": [
+            {
+              "type": "text",
+              "text": "Преди да запишем нов ученик или учител, проверяваме дали задължителните полета за име и фамилия не са празни. След това намираме следващия свободен първичен ключ (`MAX(student_id) + 1`), изпълняваме параметризирания `INSERT` с `ExecuteNonQuery()` и опресняваме екрана с `RefreshAll()`."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-63-p1",
+              "title": "Метод AddStudent() с валидация и параметри",
+              "code": "private void AddStudent()\n{\n    if (string.IsNullOrWhiteSpace(txtFirstName.Text) || string.IsNullOrWhiteSpace(txtLastName.Text))\n    {\n        MessageBox.Show(\"Моля, въведете име и фамилия!\", \"Внимание\", MessageBoxButtons.OK, MessageBoxIcon.Warning);\n        return;\n    }\n\n    using var conn = new OleDbConnection(ConnString);\n    conn.Open();\n\n    int nextId = 1;\n    var cmdId = new OleDbCommand(\"SELECT MAX(student_id) FROM students\", conn);\n    var result = cmdId.ExecuteScalar();\n    if (result != DBNull.Value && result != null) nextId = Convert.ToInt32(result) + 1;\n\n    string sql = \"INSERT INTO students (student_id, first_name, last_name, class, egn) VALUES (?, ?, ?, ?, ?)\";\n    using var cmd = new OleDbCommand(sql, conn);\n    cmd.Parameters.AddWithValue(\"?\", nextId);\n    cmd.Parameters.AddWithValue(\"?\", txtFirstName.Text.Trim());\n    cmd.Parameters.AddWithValue(\"?\", txtLastName.Text.Trim());\n    cmd.Parameters.AddWithValue(\"?\", string.IsNullOrWhiteSpace(txtClass.Text) ? \"Не е указан\" : txtClass.Text.Trim());\n    cmd.Parameters.AddWithValue(\"?\", DateTime.Now.Ticks.ToString().Substring(0, 10));\n\n    cmd.ExecuteNonQuery();\n    RefreshAll();\n    ClearFields();\n}"
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще върне `SELECT MAX(student_id) FROM students`, ако таблицата `students` е напълно празна?",
+              "output": "DBNull.Value, затова проверката се пропуска и nextId остава 1.",
+              "explanation": "`MAX()` върху 0 реда връща `NULL` (`DBNull.Value` в C#). Без проверката `Convert.ToInt32(DBNull.Value)` би предизвикало грешка."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-63-s3",
+      "kind": "content",
+      "title": "Редакция и изтриване на избран запис",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-63-s3-c1",
+          "title": "UPDATE и DELETE по типа на избрания обект",
+          "body": [
+            {
+              "type": "text",
+              "text": "Понеже в `lstData` пазим обекти `Person` (със свойството `ID`), когато потребителят избере ред за редакция или изтриване, ние вече знаем неговия първичен ключ и от коя таблица идва (`p is Teacher` или `p is Student`). При `DELETE` винаги искаме потвърждение от потребителя."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-63-p2",
+              "title": "Методи UpdateRecord(Person p) и DeleteSelected()",
+              "code": "private void UpdateRecord(Person p)\n{\n    using var conn = new OleDbConnection(ConnString);\n    conn.Open();\n\n    if (p is Teacher)\n    {\n        string sql = \"UPDATE teachers SET first_name = ?, last_name = ?, subject = ? WHERE teacher_id = ?\";\n        using var cmd = new OleDbCommand(sql, conn);\n        cmd.Parameters.AddWithValue(\"?\", txtFirstName.Text.Trim());\n        cmd.Parameters.AddWithValue(\"?\", txtLastName.Text.Trim());\n        cmd.Parameters.AddWithValue(\"?\", txtSubject.Text.Trim());\n        cmd.Parameters.AddWithValue(\"?\", p.ID);\n        cmd.ExecuteNonQuery();\n    }\n    else if (p is Student)\n    {\n        string sql = \"UPDATE students SET first_name = ?, last_name = ?, class = ? WHERE student_id = ?\";\n        using var cmd = new OleDbCommand(sql, conn);\n        cmd.Parameters.AddWithValue(\"?\", txtFirstName.Text.Trim());\n        cmd.Parameters.AddWithValue(\"?\", txtLastName.Text.Trim());\n        cmd.Parameters.AddWithValue(\"?\", txtClass.Text.Trim());\n        cmd.Parameters.AddWithValue(\"?\", p.ID);\n        cmd.ExecuteNonQuery();\n    }\n    RefreshAll();\n}\n\nprivate void DeleteSelected()\n{\n    if (lstData.SelectedItem is not Person p) return;\n    var res = MessageBox.Show($\"Сигурни ли сте, че искате да изтриете: {p.GetInfo()}?\", \"Потвърждение\", MessageBoxButtons.YesNo, MessageBoxIcon.Question);\n    if (res != DialogResult.Yes) return;\n\n    string table = (p is Teacher) ? \"teachers\" : \"students\";\n    string idCol = (p is Teacher) ? \"teacher_id\" : \"student_id\";\n\n    using var conn = new OleDbConnection(ConnString);\n    conn.Open();\n    using var cmd = new OleDbCommand($\"DELETE FROM {table} WHERE {idCol} = ?\", conn);\n    cmd.Parameters.AddWithValue(\"?\", p.ID);\n    cmd.ExecuteNonQuery();\n    RefreshAll();\n}"
+            },
+            {
+              "type": "try",
+              "text": "Помислете защо в заявката `UPDATE` параметърът `p.ID` се добавя накрая като 4-ти параметър, а не на 1-во място."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-63-task",
+      "kind": "task",
+      "title": "Практическа задача",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Етап 3 от проекта Dnevnik: пълни CRUD операции",
+          "lead": "Добавете възможност за запис, редакция и изтриване на учители и ученици в проекта `Dnevnik`.",
+          "steps": [
+            "Добавете текстовите полета `txtFirstName`, `txtLastName`, `txtClass`, `txtSubject` и помощен метод `ClearFields()`.",
+            "Реализирайте `AddStudent()` и `AddTeacher()` с генериране на следващ ключ и параметризиран `INSERT INTO`.",
+            "Реализирайте `LoadSelectedForEdit()` и `UpdateRecord(Person p)` за промяна на избрания запис с `UPDATE ... WHERE ..._id = ?`.",
+            "Реализирайте `DeleteSelected()` с диалог за потвърждение (`Yes/No`) и тествайте четирите операции върху `dnevnik.accdb`."
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Онлайн среда за тестване на C# и SQL",
+              "url": "tools/compiler/index.html",
+              "icon": "fas fa-code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-63-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-63-q1",
+          "questions": [
+            {
+              "question": "Кой метод на `OleDbCommand` се използва за `INSERT`, `UPDATE` и `DELETE` заявки?",
+              "options": [
+                "ExecuteReader()",
+                "ExecuteScalar()",
+                "ExecuteNonQuery()",
+                "ExecuteDataSet()"
+              ],
+              "correctIndex": 2,
+              "explanation": "`ExecuteNonQuery()` изпълнява команди за промяна на данните и връща броя засегнати редове."
+            },
+            {
+              "question": "Как се задават параметри в SQL заявка при работа с `OleDbCommand`?",
+              "options": [
+                "С именувани параметри `@name`",
+                "С позиционен знак `?`",
+                "С `$1`, `$2`",
+                "Чрез конкатенация с `+`"
+              ],
+              "correctIndex": 1,
+              "explanation": "`OleDb` използва позиционни параметри `?`, затова редът на `Parameters.AddWithValue` трябва да съвпада с реда на `?` в SQL."
+            },
+            {
+              "question": "Какво ще се случи при `DELETE FROM teachers WHERE teacher_id = ?`, ако пропуснем клаузата `WHERE`?",
+              "options": [
+                "Ще се изтрие само първият ред",
+                "Ще се изтрият всички записи в таблицата `teachers`",
+                "SQL ще върне грешка без да трие",
+                "Ще се изтрие само последният добавен учител"
+              ],
+              "correctIndex": 1,
+              "explanation": "Без условие `WHERE`, командата `DELETE` премахва абсолютно всички редове от таблицата."
+            },
+            {
+              "question": "Защо проверяваме `result != DBNull.Value && result != null` след `SELECT MAX(student_id)`?",
+              "options": [
+                "За да сортираме ключовете низходящо",
+                "За да не хвърли грешка програмата, когато таблицата е празна",
+                "За да конвертираме името в главни букви",
+                "За да затворим формата автоматично"
+              ],
+              "correctIndex": 1,
+              "explanation": "При празна таблица `MAX()` връща `DBNull.Value`, което трябва да се обработи преди `Convert.ToInt32`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-63-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-63-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-63-glossary",
+              "items": [
+                {
+                  "term": "CRUD",
+                  "definition": "Четирите основни операции с данни - Create (създаване), Read (четене), Update (редакция) и Delete (изтриване)."
+                },
+                {
+                  "term": "ExecuteNonQuery()",
+                  "definition": "Метод за изпълнение на команди без резултатна таблица (`INSERT`, `UPDATE`, `DELETE`), връщащ броя променени редове."
+                },
+                {
+                  "term": "Параметризирана заявка",
+                  "definition": "SQL заявка с параметри (`?`), която отделя командата от потребителския вход и предпазва от SQL инжекция."
+                },
+                {
+                  "term": "SQL инжекция",
+                  "definition": "Уязвимост, при която зловреден текст от входно поле променя логиката на SQL заявка при слепване на низове."
+                },
+                {
+                  "term": "string.IsNullOrWhiteSpace()",
+                  "definition": "Метод в C#, проверяващ дали низът е `null`, празен или съдържа само интервали."
+                },
+                {
+                  "term": "MessageBoxButtons.YesNo",
+                  "definition": "Настройка на диалогов прозорец за потвърждение от потребителя преди критично действие като изтриване."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

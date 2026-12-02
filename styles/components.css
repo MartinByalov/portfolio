@@ -2710,6 +2710,10 @@ button.timeline-link {
 #apps-gallery .lb-gallery-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+#hardware-gallery .lb-gallery-grid,
+.lb-gallery-grid[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .lb-gallery-item {
   background: #fff;
   border: 1px solid #edf2f7;
@@ -2968,10 +2972,10 @@ body.lb-lightbox-open {
   .viz-node {
     width: 46%;
   }
-  .lb-gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  #apps-gallery .lb-gallery-grid {
+  .lb-gallery-grid,
+  #apps-gallery .lb-gallery-grid,
+  #hardware-gallery .lb-gallery-grid,
+  .lb-gallery-grid[data-columns="3"] {
     grid-template-columns: 1fr;
   }
 }
@@ -8308,16 +8312,16 @@ body.dark-mode .lesson-styled-table td {
   --ca-ok-bg: rgba(5, 150, 105, 0.1);
   --ca-bad: #b91c1c;
   --ca-bad-bg: rgba(220, 38, 38, 0.08);
-  --ca-code-bg: var(--tut-code-bg, #111827);
-  --ca-code-text: var(--tut-code-text, #e2e8f0);
-  --ca-code-line: #2d3748;
-  --ca-code-number: #64748b;
-  --ca-code-bar: #1e293b;
-  --ca-code-error: #fca5a5;
-  --ca-code-hint: #fde68a;
-  --ca-code-echo: #93c5fd;
-  --ca-code-number-hover: #94a3b8;
-  --ca-code-font: 12.8px/1.7 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --ca-code-bg: #272822;
+  --ca-code-text: #F8F8F2;
+  --ca-code-line: #3E3D32;
+  --ca-code-number: #75715E;
+  --ca-code-bar: #1E1F1C;
+  --ca-code-error: #F92672;
+  --ca-code-hint: #E6DB74;
+  --ca-code-echo: #66D9EF;
+  --ca-code-number-hover: #A6A28C;
+  --ca-code-font: 13.5px/1.75 'JetBrains Mono', ui-monospace, Consolas, monospace;
   /* the run and check buttons look like the Run button of the compiler */
   --ca-run: #f17a3e;
   --ca-run-hover: #e9652d;
@@ -8540,6 +8544,82 @@ body.dark-mode .lesson-styled-table td {
 .course-article .step-progress-meta span,
 .course-article .step-progress-counter,
 .course-article .checklist-result { font-family: 'Nunito', sans-serif; }
+
+/* Sidebar-hosted profile module article layout + Monokai code theme (kevinsawicki/monokai) */
+.course-article .code-wrap { background: var(--ca-code-bg); border-color: var(--ca-code-line); }
+.course-article .code-bar { background: var(--ca-code-bar); border-bottom-color: var(--ca-code-line); padding: 10px 16px; }
+.course-article .code-fname { color: #A6A28C; }
+.course-article .code-body.cp-code { background: var(--ca-code-bg); color: var(--ca-code-text); }
+.course-article .cp-code .kw { color: #F92672; font-weight: 600; }
+.course-article .cp-code .fn { color: #A6E22E; }
+.course-article .cp-code .tp { color: #66D9EF; font-style: italic; }
+.course-article .cp-code .st { color: #E6DB74; }
+.course-article .cp-code .at { color: #FD971F; }
+.course-article .cp-code .cm { color: #75715E; font-style: italic; }
+.course-article .cp-code .num { color: #AE81FF; }
+
+.course-article.ca-with-sidebar {
+  --tut-text: var(--text-main);
+  --tut-muted: var(--text-muted);
+  --ca-code-font: 14px/1.8 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-family: 'Nunito', sans-serif;
+}
+.course-article.ca-with-sidebar p,
+.course-article.ca-with-sidebar li { font-family: 'Nunito', sans-serif; }
+.course-article.ca-with-sidebar .tut-header { max-width: 100%; border-bottom-color: var(--ca-accent); padding: 48px 40px; margin-top: 0; margin-bottom: 26px; }
+.course-article.ca-with-sidebar .tut-header h1 { font-size: clamp(24px, 2.5vw, 32px); line-height: 1.25; }
+.course-article.ca-with-sidebar .tut-header-logo { width: 112px; height: 112px; font-size: 78px; }
+.course-article.ca-with-sidebar .tut-main { max-width: 100%; margin: 0; padding: 0; }
+.course-article.ca-with-sidebar .sh { margin: 40px 0 22px; }
+.course-article.ca-with-sidebar .gp-section { margin: 36px 0 48px; scroll-margin-top: 90px; }
+.course-article.ca-with-sidebar .gp-section:first-child { margin-top: 0; }
+.course-article.ca-with-sidebar .gp-section:first-child .sh { margin-top: 0; }
+.course-article.ca-with-sidebar .sh h2 { color: var(--text-main); font-size: 22px; }
+.course-article.ca-with-sidebar .step-block { margin-bottom: 26px; }
+.course-article.ca-with-sidebar .step-head { padding: 18px 28px; }
+.course-article.ca-with-sidebar .step-head h3 { font-size: 17.5px; }
+.course-article.ca-with-sidebar .step-body { padding: 28px 32px; }
+.course-article.ca-with-sidebar .step-body > p,
+.course-article.ca-with-sidebar .ca-task-lead,
+.course-article.ca-with-sidebar .ilist.ca-list li { font-size: 16px; line-height: 1.85; margin-bottom: 16px; }
+.course-article.ca-with-sidebar .callout { font-size: 15.5px; line-height: 1.75; padding: 18px 22px; margin: 20px 0; }
+.course-article.ca-with-sidebar .ca-table-wrap { margin: 18px 0 22px; }
+.course-article.ca-with-sidebar .ca-table { font-size: 15px; }
+.course-article.ca-with-sidebar .ca-table th { font-size: 12.5px; padding: 13px 18px; }
+.course-article.ca-with-sidebar .ca-table td { padding: 15px 18px; line-height: 1.65; }
+.course-article.ca-with-sidebar .code-playground { margin: 20px 0 24px; }
+.course-article.ca-with-sidebar .ca-question,
+.course-article.ca-with-sidebar .ca-steps label,
+.course-article.ca-with-sidebar .ca-option { font-size: 15.5px; padding: 13px 18px; }
+.course-article.ca-with-sidebar .ca-quiz-question { font-size: 16.5px; }
+.course-article.ca-with-sidebar .code-body { white-space: pre; overflow-x: auto; }
+.course-article.ca-with-sidebar code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ca-code-bg, #272822);
+  color: var(--ca-code-text, #F8F8F2);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.course-article.ca-with-sidebar pre code { padding: 0; background: transparent; color: inherit; }
+.course-article .cp-code span { font: inherit; }
+@media (min-width: 1600px) {
+  .course-article.ca-with-sidebar { --ca-code-font: 14.5px/1.8 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+  .course-article.ca-with-sidebar .step-body > p,
+  .course-article.ca-with-sidebar .ca-task-lead,
+  .course-article.ca-with-sidebar .ilist.ca-list li { font-size: 16.5px; }
+  .course-article.ca-with-sidebar .sh h2 { font-size: 23px; }
+  .course-article.ca-with-sidebar .step-head h3 { font-size: 18px; }
+  .course-article.ca-with-sidebar .ca-table { font-size: 15.5px; }
+  .course-article.ca-with-sidebar .callout,
+  .course-article.ca-with-sidebar .ca-question,
+  .course-article.ca-with-sidebar .ca-steps label,
+  .course-article.ca-with-sidebar .ca-option { font-size: 16px; }
+}
+@media (max-width: 900px) {
+  .course-article.ca-with-sidebar .tut-header-logo { width: 84px; height: 84px; font-size: 56px; }
+}
 
 /* Last on purpose: the font shorthand above would turn ligatures back on */
 .course-article .code-body.cp-code, .course-article .cp-edit .cp-editor, .course-article .cp-scroll .cp-gutter, .course-article .cp-edit .cp-gutter, .course-article code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

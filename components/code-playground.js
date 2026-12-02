@@ -19,6 +19,46 @@ const PYTHON_STATUS = {
 };
 
 const numbers = code => code.split('\n').map((line, i) => i + 1).join('\n');
+
+const KW_RE = /^(?:using|namespace|public|private|protected|internal|class|struct|interface|enum|record|override|virtual|abstract|sealed|readonly|static|const|new|return|if|else|switch|case|default|while|for|foreach|in|is|not|and|or|as|try|catch|finally|throw|base|this|get|set|async|await|def|import|from|elif|pass|break|continue|with|lambda|yield|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|ORDER|BY|GROUP|HAVING|COUNT|MAX|MIN|AVG|SUM|JOIN|INNER|LEFT|RIGHT|ON|AND|OR|NOT|AS|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|DISTINCT|LIKE|TOP|ASC|DESC)$/;
+const TYPE_RE = /^(?:var|void|int|string|bool|double|decimal|float|long|char|byte|object|dynamic|OleDbConnection|OleDbCommand|OleDbDataReader|Form|Button|TextBox|ListBox|Label|ComboBox|MessageBox|MessageBoxButtons|MessageBoxIcon|SaveFileDialog|DialogResult|StreamWriter|Encoding|File|Path|Application|Convert|DBNull|DateTime|Exception|Rectangle|Size|Font|FontStyle|Color|Control|Person|Teacher|Student|ProgramForm|Console|Math|List|Dictionary|DataTable|DataGridView|STAThread|ConsoleColor)$/;
+const CONST_RE = /^(?:true|false|null|NULL|True|False|None)$/;
+const TOKEN_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|--[^\n]*|<!--[\s\S]*?-->|\$@"(?:""|[^"])*"|\$"(?:\\.|[^"\\])*"|@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|''|[^'\\])*'|<\/?[A-Za-z][A-Za-z0-9.-]*|\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()|\b[A-Za-z_][A-Za-z0-9_]*\b|\b\d+(?:\.\d+)?\b)/g;
+
+function highlightCode(code) {
+  let out = '';
+  let last = 0;
+  for (const match of String(code).matchAll(TOKEN_RE)) {
+    const idx = match.index;
+    if (idx > last) out += escapeText(code.slice(last, idx));
+    const tok = match[0];
+    if (tok.startsWith('//') || tok.startsWith('/*') || tok.startsWith('--') || tok.startsWith('<!--')) {
+      out += `<span class="cm">${escapeText(tok)}</span>`;
+    } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith('$') || tok.startsWith('@')) {
+      out += `<span class="st">${escapeText(tok)}</span>`;
+    } else if (tok.startsWith('<')) {
+      const prefix = tok.startsWith('</') ? '</' : '<';
+      out += `${escapeText(prefix)}<span class="kw">${escapeText(tok.slice(prefix.length))}</span>`;
+    } else if (/^\d/.test(tok) || CONST_RE.test(tok)) {
+      out += `<span class="num">${escapeText(tok)}</span>`;
+    } else if (KW_RE.test(tok)) {
+      out += `<span class="kw">${escapeText(tok)}</span>`;
+    } else if (TYPE_RE.test(tok)) {
+      out += `<span class="tp">${escapeText(tok)}</span>`;
+    } else {
+      const nextChar = code[idx + tok.length];
+      if (nextChar === '(') {
+        out += `<span class="fn">${escapeText(tok)}</span>`;
+      } else {
+        out += escapeText(tok);
+      }
+    }
+    last = idx + tok.length;
+  }
+  if (last < code.length) out += escapeText(code.slice(last));
+  return out;
+}
+
 // A saved edit belongs to the starting code it was made from
 const savedFor = comp => (comp.storeKey ? store.load(comp.storeKey, [comp.code, comp.stdin]) : null);
 
@@ -73,7 +113,7 @@ export function render(comp) {
   let body = `<div class="cp-pane">
       <div class="cp-scroll">
         <pre class="cp-gutter" aria-hidden="true">${numbers(code)}</pre>
-        <pre class="code-body cp-code">${escapeText(code)}</pre>
+        <pre class="code-body cp-code">${highlightCode(code)}</pre>
       </div>
       ${copy}
     </div>`;

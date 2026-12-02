@@ -22,10 +22,15 @@ export function render(comp) {
     </div>
   `).join('');
 
+  const cols = Number(comp.columns);
+  const gridCols = Number.isInteger(cols) && cols > 0
+    ? `repeat(${cols}, minmax(0, 1fr))`
+    : 'repeat(auto-fit, minmax(200px, 1fr))';
+
   return `
     <div id="${comp.id}" class="image-gallery-container" style="margin: 2rem 0;">
       ${comp.title ? `<h3 style="margin-bottom: 1rem;">${comp.title}</h3>` : ''}
-      <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+      <div class="gallery-grid" style="display: grid; grid-template-columns: ${gridCols}; gap: 1rem;">
         ${itemsHtml}
       </div>
     </div>

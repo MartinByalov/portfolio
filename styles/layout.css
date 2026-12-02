@@ -639,20 +639,28 @@ body.landing-mode .home-section.subject-section {
 }
 
 .home-content {
+  --course-gutter: clamp(20px, 2.2vw, 36px);
+  --sidebar-w: clamp(210px, 14.5vw, 250px);
   width: 100%;
-  padding: 0 40px;
+  padding: 0 var(--course-gutter);
 }
 
 .course-layout {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
-  max-width: 1200px;
+  display: grid;
+  grid-template-columns: minmax(var(--sidebar-w), 1fr) minmax(0, 1040px) minmax(var(--sidebar-w), 1fr);
+  gap: var(--course-gutter);
+  align-items: start;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
 }
 
 .course-sidebar {
-  flex: 0 0 280px;
+  width: var(--sidebar-w);
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 130px);
   background: var(--card-bg, #ffffff);
   border-radius: 20px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
@@ -664,30 +672,85 @@ body.landing-mode .home-section.subject-section {
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+.course-main > .tut-header:first-child,
+.course-main .ca-with-sidebar > .tut-header:first-child,
+.course-main > .course-header-info:first-child,
+.course-main > .course-header-info:first-child > .page-title:first-child {
+  margin-top: 0 !important;
+}
+
 /* The IT-10 review lesson has seven long navigation points. Keep them readable
    without changing the sidebar width for the other courses. */
 .lesson-course-it-10 .course-layout {
-  max-width: 1440px;
+  --sidebar-w: clamp(230px, 16vw, 275px);
+  max-width: none;
 }
 
 .lesson-course-it-10 .course-sidebar {
-  flex-basis: 360px;
+  width: var(--sidebar-w);
 }
 
 .lesson-course-it-10 .course-link {
-  padding-left: 16px;
-  padding-right: 16px;
-  line-height: 1.45;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  line-height: 1.4;
 }
 
-@media (max-width: 900px) {
-  .lesson-course-it-10 .course-sidebar {
-    flex-basis: 280px;
+.lesson-course-profile .course-layout {
+  --sidebar-w: clamp(215px, 15vw, 255px);
+  max-width: none;
+}
+
+.lesson-course-profile .course-sidebar {
+  width: var(--sidebar-w);
+}
+
+.lesson-course-profile .course-link {
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 1400px) {
+  .course-layout,
+  .lesson-course-it-10 .course-layout,
+  .lesson-course-profile .course-layout {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1600px) {
+  .course-layout .page-title {
+    font-size: 2.35rem;
+  }
+  .course-layout .course-link {
+    font-size: 0.96rem;
+    padding: 11px 16px;
+  }
+  .course-layout .lesson-goal-line {
+    font-size: 1.05rem;
+    padding: 16px 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .course-layout,
+  .lesson-course-it-10 .course-layout,
+  .lesson-course-profile .course-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .course-sidebar,
+  .lesson-course-it-10 .course-sidebar,
+  .lesson-course-profile .course-sidebar {
+    width: 100%;
+    position: static;
+    max-height: none;
   }
 }
 
 .course-main {
-  flex: 1;
+  width: 100%;
   min-width: 0;
 }
 
@@ -720,6 +783,21 @@ body.landing-mode .home-section.subject-section {
 
 .course-list-nav {
   padding: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}
+
+.course-list-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.course-list-nav::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
 }
 
 .course-link {

@@ -102,6 +102,7 @@
                   "type": "image-gallery",
                   "id": "hardware-gallery",
                   "title": "Основни хардуерни компоненти",
+                  "columns": 3,
                   "items": [
                     {
                       "title": "Дънна платка (Motherboard)",

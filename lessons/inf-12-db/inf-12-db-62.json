@@ -1,0 +1,273 @@
+{
+  "id": "inf-12-db-62",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "62. Свързване на C# приложение с БД и извличане на данни - упражнение",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-sitemap",
+  "goal": "Моделиране на таблиците от dnevnik.accdb като ООП йерархия от класове (Person, Teacher, Student), последователно извличане на редове чрез ExecuteReader() и визуализиране в ListBox с полиморфизъм.",
+  "sections": [
+    {
+      "id": "inf-12-db-62-s1",
+      "kind": "content",
+      "title": "ООП модел за таблиците в БД",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-62-s1-c1",
+          "title": "От релационни таблици към C# класове",
+          "body": [
+            {
+              "type": "text",
+              "text": "Когато четем записи от базата данни, не е удобно да ги пазим като слепени текстови низове. Вместо това всяка таблица се описва с клас. Тъй като `teachers` и `students` имат общи колони (`first_name`, `last_name`), изнасяме ги в базов клас `Person` и ги наследяваме в `Teacher` и `Student`."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Елемент в C#",
+                "Колона в Access",
+                "Роля на ООП принципа"
+              ],
+              "rows": [
+                [
+                  "`Person (ID, FirstName, LastName)`",
+                  "`*_id`, `first_name`, `last_name`",
+                  "Базов клас - избягва дублиране на общите полета"
+                ],
+                [
+                  "`Teacher : Person` (+ `Subject`)",
+                  "`teachers.subject`",
+                  "Наследяване (`base(...)`) за учител"
+                ],
+                [
+                  "`Student : Person` (+ `ClassName`, `EGN`)",
+                  "`students.class`, `students.egn`",
+                  "Наследяване (`base(...)`) за ученик"
+                ],
+                [
+                  "`virtual GetInfo()` и `override ToString()`",
+                  "-",
+                  "Полиморфизъм - автоматично форматиране в `ListBox`"
+                ]
+              ]
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-62-p1",
+              "title": "Йерархия Person -> Teacher и Student",
+              "code": "public class Person\n{\n    public int ID { get; set; }\n    public string FirstName { get; set; } = \"\";\n    public string LastName { get; set; } = \"\";\n\n    public Person(int id, string firstName, string lastName)\n    {\n        ID = id;\n        FirstName = firstName;\n        LastName = lastName;\n    }\n\n    public virtual string GetInfo() => $\"{FirstName} {LastName}\";\n    public override string ToString() => GetInfo();\n}\n\npublic class Teacher : Person\n{\n    public string Subject { get; set; } = \"\";\n\n    public Teacher(int id, string firstName, string lastName, string subject)\n        : base(id, firstName, lastName) => Subject = subject;\n\n    public override string GetInfo() => $\"[УЧИТЕЛ] {base.GetInfo()} - {Subject}\";\n}\n\npublic class Student : Person\n{\n    public string ClassName { get; set; } = \"\";\n    public string EGN { get; set; } = \"\";\n\n    public Student(int id, string firstName, string lastName, string className, string egn = \"\")\n        : base(id, firstName, lastName)\n    {\n        ClassName = className;\n        EGN = egn;\n    }\n\n    public override string GetInfo() => $\"[УЧЕНИК] {base.GetInfo()} ({ClassName})\";\n}"
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Как ListBox знае какъв текст да покаже?",
+              "text": "В `lstData.Items` добавяме директно обектите `Teacher` и `Student`, а не низове. `ListBox` извиква `ToString()` на всеки обект, а той извиква пренаписания `GetInfo()`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-62-s2",
+      "kind": "content",
+      "title": "Извличане на данни с ExecuteReader()",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-62-s2-c1",
+          "title": "Последователно четене ред по ред в RefreshAll()",
+          "body": [
+            {
+              "type": "text",
+              "text": "За разлика от `ExecuteScalar()`, заявка `SELECT` за множество записи се изпълнява с `ExecuteReader()`. Тя връща `OleDbDataReader` - бърз еднопосочен курсор, който обхожда редовете с `while (reader.Read())`, докато има следващ запис."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-62-p2",
+              "title": "Метод RefreshAll() за учители и ученици",
+              "code": "private void RefreshAll()\n{\n    if (!File.Exists(dbPath)) return;\n\n    lstData.Items.Clear();\n    using var conn = new OleDbConnection(ConnString);\n    conn.Open();\n\n    var cmdT = new OleDbCommand(\"SELECT teacher_id, first_name, last_name, subject FROM teachers ORDER BY last_name\", conn);\n    using var rT = cmdT.ExecuteReader();\n    while (rT.Read())\n    {\n        lstData.Items.Add(new Teacher((int)rT[0], rT[1].ToString() ?? \"\", rT[2].ToString() ?? \"\", rT[3].ToString() ?? \"\"));\n    }\n\n    var cmdS = new OleDbCommand(\"SELECT student_id, first_name, last_name, class, egn FROM students ORDER BY last_name\", conn);\n    using var rS = cmdS.ExecuteReader();\n    while (rS.Read())\n    {\n        lstData.Items.Add(new Student((int)rS[0], rS[1].ToString() ?? \"\", rS[2].ToString() ?? \"\", rS[3].ToString() ?? \"\", rS[4]?.ToString() ?? \"\"));\n    }\n\n    UpdateCount();\n}"
+            },
+            {
+              "type": "predict",
+              "question": "Защо в конструктора на `Student` подаваме `rS[4]?.ToString() ?? \"\"` за полето `egn`, вместо директно `(string)rS[4]`?",
+              "output": "Ако колоната egn е празна (NULL в Access), директното преобразуване (string) хвърля InvalidCastException.",
+              "explanation": "В базата данни празната клетка е `DBNull.Value`, а не C# `string`. Операторът `?.ToString() ?? \"\"` безопасно я превръща в празен низ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-62-s3",
+      "kind": "content",
+      "title": "Преброяване по тип с OfType<T>()",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-62-s3-c1",
+          "title": "Работа с хетерогенен списък от обекти",
+          "body": [
+            {
+              "type": "text",
+              "text": "След като `lstData.Items` съхранява истински `Teacher` и `Student` обекти (а не просто текст), лесно можем да ги броим и обработваме по тип чрез LINQ метода `OfType<T>()`."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-62-p3",
+              "title": "UpdateCount() и автоматично зареждане",
+              "code": "private void UpdateCount()\n{\n    int teachers = lstData.Items.OfType<Teacher>().Count();\n    int students = lstData.Items.OfType<Student>().Count();\n    lblCount.Text = $\"Общо записи: {lstData.Items.Count} (Учители: {teachers}, Ученици: {students})\";\n}\n\n// В конструктора на формата:\nbtnLoad.Click += (s, e) => RefreshAll();\nthis.Load += (s, e) => RefreshAll();"
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Внимание към индексите на колоните:",
+              "text": "Индексите `rT[0]`, `rT[1]`, `rT[2]`, `rT[3]` отговарят точно на реда на колоните в `SELECT teacher_id, first_name, last_name, subject`. Ако смените реда в SQL заявката, трябва да смените и индексите или да четете по име (`rT[\"first_name\"]`)."
+            },
+            {
+              "type": "try",
+              "text": "Променете SQL заявката за ученици така, че да подрежда списъка първо по `class`, а след това по `last_name`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-62-task",
+      "kind": "task",
+      "title": "Практическа задача",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Етап 2 от проекта Dnevnik: класове и зареждане в ListBox",
+          "lead": "Надградете проекта `Dnevnik` от час 61 във VS Code (или Visual Studio), така че при стартиране да показва реалните учители и ученици от базата данни.",
+          "steps": [
+            "Добавете класовете `Person`, `Teacher` и `Student` с виртуален метод `GetInfo()` и пренаписан `ToString()`.",
+            "Добавете в `ProgramForm` елемент `lstData` (`ListBox`), бутон `ЗАРЕДИ` и етикет `lblCount`.",
+            "Реализирайте метода `RefreshAll()`, който изчиства `lstData.Items`, прочита таблиците `teachers` и `students` чрез `ExecuteReader()` и добавя обектите.",
+            "Свържете `this.Load` и `btnLoad.Click` с `RefreshAll()` и изведете точния брой учители и ученици чрез `UpdateCount()`."
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Онлайн среда за тестване на C# и SQL",
+              "url": "tools/compiler/index.html",
+              "icon": "fas fa-code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-62-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-62-q1",
+          "questions": [
+            {
+              "question": "Какво връща методът `cmd.ExecuteReader()` при изпълнение на `SELECT` заявка?",
+              "options": [
+                "Брой засегнати редове (`int`)",
+                "Еднопосочен поток (`OleDbDataReader`) за четене ред по ред",
+                "Единична числова стойност",
+                "Създава нова таблица в Access"
+              ],
+              "correctIndex": 1,
+              "explanation": "`ExecuteReader()` връща `OleDbDataReader`, който чете резултатите последователно чрез `while (reader.Read())`."
+            },
+            {
+              "question": "Защо в класа `Person` пренаписваме метода `ToString()`, за да връща `GetInfo()`?",
+              "options": [
+                "Защото без `ToString()` компилаторът дава синтактична грешка",
+                "Защото `ListBox` извиква `ToString()`, за да реши какъв текст да покаже за всеки обект",
+                "За да можем да записваме в базата данни",
+                "За да скрием полето `ID` в SQL"
+              ],
+              "correctIndex": 1,
+              "explanation": "Windows Forms контролите визуализират произволни обекти чрез техния `ToString()` метод."
+            },
+            {
+              "question": "Кое ООП понятие обяснява факта, че `GetInfo()` връща `[УЧИТЕЛ]...` за `Teacher` и `[УЧЕНИК]...` за `Student`?",
+              "options": [
+                "Енкапсулация",
+                "Полиморфизъм",
+                "Рекурсия",
+                "Агрегация"
+              ],
+              "correctIndex": 1,
+              "explanation": "Полиморфизмът позволява един и същ виртуален метод (`GetInfo()`) да има различно поведение в наследниците (`override`)."
+            },
+            {
+              "question": "Какво прави изразът `lstData.Items.OfType<Student>().Count()`?",
+              "options": [
+                "Изтрива всички ученици от базата данни",
+                "Преброява само елементите в списъка, които са от тип `Student`",
+                "Сортира учениците по ЕГН",
+                "Проверява дали базата е празна"
+              ],
+              "correctIndex": 1,
+              "explanation": "`OfType<Student>()` филтрира обектите в `lstData.Items` и оставя само инстанциите на `Student`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-62-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-62-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-62-glossary",
+              "items": [
+                {
+                  "term": "OleDbDataReader",
+                  "definition": "Поточен обект за бързо последователно четене на редовете от резултата на `SELECT` заявка."
+                },
+                {
+                  "term": "Наследяване",
+                  "definition": "Механизъм в ООП, при който класовете `Teacher` и `Student` получават общите свойства на базовия клас `Person`."
+                },
+                {
+                  "term": "Полиморфизъм",
+                  "definition": "Способност на виртуален метод (`GetInfo()`) да се изпълнява различно според конкретния тип на обекта."
+                },
+                {
+                  "term": "ToString()",
+                  "definition": "Системен метод на всеки обект в .NET, който `ListBox` извиква за текстовото му представяне."
+                },
+                {
+                  "term": "DBNull.Value",
+                  "definition": "Стойност в ADO.NET, представяща празна клетка (`NULL`) от релационна база данни."
+                },
+                {
+                  "term": "OfType<T>()",
+                  "definition": "LINQ метод, който избира от смесена колекция само обектите от посочения тип `T`."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

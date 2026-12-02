@@ -1,0 +1,325 @@
+{
+  "id": "inf-12-db-64",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "64. Графичен интерфейс в C# (Windows Forms) за работа с БД - упражнение",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-window-maximize",
+  "goal": "Изграждане на завършен графичен интерфейс на ProgramForm в Windows Forms, абониране за събития чрез ламбда изрази, интерактивно филтриране по тип и текст и експорт на данните в CSV файл с UTF-8 кодиране.",
+  "sections": [
+    {
+      "id": "inf-12-db-64-s1",
+      "kind": "content",
+      "title": "Компоненти и събития в ProgramForm",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-64-s1-c1",
+          "title": "Организиране на интерфейса и Event Handling",
+          "body": [
+            {
+              "type": "text",
+              "text": "В четвъртата и последна стъпка от разработката на **„Училищен дневник“** подреждаме всички контроли в прегледен двуколонен прозорец `ProgramForm` и ги свързваме със събития. Вместо отделен метод за всяко натискане на бутон, модерният C# използва кратки **ламбда изрази** `(s, e) => ...`."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Контрола",
+                "Събитие",
+                "Действие в приложението"
+              ],
+              "rows": [
+                [
+                  "`lstData` (`ListBox`)",
+                  "`DoubleClick`",
+                  "Зарежда избрания обект за бърза редакция"
+                ],
+                [
+                  "`cmbFilterType` (`ComboBox`)",
+                  "`SelectedIndexChanged`",
+                  "Превключва между Всички / Учители / Ученици"
+                ],
+                [
+                  "`txtSearch` (`TextBox`)",
+                  "`TextChanged`",
+                  "Филтрира списъка при всяка въведена буква"
+                ],
+                [
+                  "`btnExport` (`Button`)",
+                  "`Click`",
+                  "Отваря `SaveFileDialog` и записва CSV файл"
+                ]
+              ]
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-64-p1",
+              "title": "Абониране за събития в конструктора на ProgramForm",
+              "code": "lstData.Bounds = new Rectangle(20, 70, 550, 400);\nlstData.Font = new Font(\"Consolas\", 10);\nlstData.DoubleClick += (s, e) => LoadSelectedForEdit();\n\ncmbFilterType.Bounds = new Rectangle(20, 20, 150, 30);\ncmbFilterType.Items.AddRange(new object[] { \"Всички\", \"Учители\", \"Ученици\" });\ncmbFilterType.SelectedIndex = 0;\ncmbFilterType.DropDownStyle = ComboBoxStyle.DropDownList;\ncmbFilterType.SelectedIndexChanged += (s, e) => FilterData();\n\ntxtSearch.Bounds = new Rectangle(180, 20, 250, 30);\ntxtSearch.PlaceholderText = \"Търсене по име...\";\ntxtSearch.TextChanged += (s, e) => FilterData();"
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Защо ползваме DropDownList?",
+              "text": "Настройката `ComboBoxStyle.DropDownList` забранява на потребителя да пише свободен текст в падащия списък и позволява избор само от трите валидни филтъра."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-64-s2",
+      "kind": "content",
+      "title": "Филтриране и търсене в реално време",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-64-s2-c1",
+          "title": "Комбиниране на ComboBox и TextBox в FilterData()",
+          "body": [
+            {
+              "type": "text",
+              "text": "Когато потребителят смени категорията или започне да пише в `txtSearch`, методът `FilterData()` прочита избрания индекс (`0` - всички, `1` - учители, `2` - ученици) и текста за търсене, обърнат с `.ToLower()` за нечувствително към главни букви сравнение."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-64-p2",
+              "title": "Метод FilterData() за учители и ученици",
+              "code": "private void FilterData()\n{\n    if (!File.Exists(dbPath)) return;\n    lstData.Items.Clear();\n    using var conn = new OleDbConnection(ConnString);\n    conn.Open();\n\n    string searchText = txtSearch.Text.Trim().ToLower();\n    int filterType = cmbFilterType.SelectedIndex;\n\n    if (filterType == 0 || filterType == 1)\n    {\n        var cmdT = new OleDbCommand(\"SELECT teacher_id, first_name, last_name, subject FROM teachers ORDER BY last_name\", conn);\n        using var rT = cmdT.ExecuteReader();\n        while (rT.Read())\n        {\n            var t = new Teacher((int)rT[0], rT[1].ToString() ?? \"\", rT[2].ToString() ?? \"\", rT[3].ToString() ?? \"\");\n            if (string.IsNullOrEmpty(searchText) || t.FirstName.ToLower().Contains(searchText) || t.LastName.ToLower().Contains(searchText) || t.Subject.ToLower().Contains(searchText))\n                lstData.Items.Add(t);\n        }\n    }\n    // Аналогично зареждане и за students при filterType == 0 || filterType == 2\n    UpdateCount();\n}"
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще се покаже в `lstData`, ако потребителят изтрие целия текст от `txtSearch`, а в `cmbFilterType` е избрано `Ученици`?",
+              "output": "Ще се заредят всички ученици без учителите, защото filterType е 2, а searchText е празен.",
+              "explanation": "Условието `string.IsNullOrEmpty(searchText)` става `true` за всеки ред от избраната категория."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-64-s3",
+      "kind": "content",
+      "title": "Експорт на данни в CSV (UTF-8)",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-64-s3-c1",
+          "title": "Съхранение на текущия списък с SaveFileDialog",
+          "body": [
+            {
+              "type": "text",
+              "text": "Финалната функционалност позволява на потребителя да изнесе видимите записи към таблична програма (MS Excel). Използваме `SaveFileDialog` за избор на път и `StreamWriter` с кодиране `Encoding.UTF8`, за да се четат правилно българските букви."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-64-p3",
+              "title": "Метод ExportToCSV()",
+              "code": "private void ExportToCSV()\n{\n    if (lstData.Items.Count == 0) return;\n\n    using var dialog = new SaveFileDialog();\n    dialog.Filter = \"CSV файл|*.csv|Текстови файл|*.txt\";\n    dialog.FileName = $\"dnevnik_export_{DateTime.Now:yyyyMMdd_HHmmss}.csv\";\n\n    if (dialog.ShowDialog() != DialogResult.OK) return;\n\n    using var writer = new StreamWriter(dialog.FileName, false, System.Text.Encoding.UTF8);\n    writer.WriteLine(\"Тип;Име;Фамилия;Клас/Предмет\");\n    foreach (var item in lstData.Items)\n    {\n        if (item is Teacher t) writer.WriteLine($\"Учител;{t.FirstName};{t.LastName};{t.Subject}\");\n        else if (item is Student s) writer.WriteLine($\"Ученик;{s.FirstName};{s.LastName};{s.ClassName}\");\n    }\n    MessageBox.Show(\"Данните бяха експортирани успешно!\", \"Успех\");\n}"
+            },
+            {
+              "type": "try",
+              "text": "Обяснете какво ще стане с файла при експорт, ако филтрирате списъка само по конкретен клас (напр. `12А`) и след това натиснете бутона `ЕКСПОРТ`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-64-task",
+      "kind": "task",
+      "title": "Практическа задача",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Етап 4 от проекта Dnevnik: финализиране на интерфейса",
+          "lead": "Завършете пълното приложение „Училищен дневник“ във VS Code (или Visual Studio) и тествайте целия работен поток от добавяне до експорт.",
+          "steps": [
+            "Добавете в `ProgramForm` падащия списък `cmbFilterType`, полето `txtSearch`, бутона `ИЗЧИСТИ` и бутона `ЕКСПОРТ`.",
+            "Свържете `lstData.DoubleClick` с `LoadSelectedForEdit()`, а `TextChanged` и `SelectedIndexChanged` с `FilterData()`.",
+            "Реализирайте `ExportToCSV()` с разделител точка и запетая (`;`) и кодиране `Encoding.UTF8`.",
+            "Тествайте пълния сценарий - добавете нов ученик, намерете го с търсачката, редактирайте класа му с двоен клик и експортирайте списъка в `.csv` файл."
+          ]
+        },
+        {
+          "type": "card",
+          "id": "inf-12-db-64-setup",
+          "title": "Изтегляне и Set Up на готовия проект Dnevnik (VS Code + .NET)",
+          "body": [
+            {
+              "type": "text",
+              "text": "Архивът `Dnevnik.zip` съдържа целия проект в текущия му вид - изходния код (`Dnevnik.csproj`, `Program.cs`) и готовата изходна папка `bin\\Debug\\net10.0-windows\\` с `Dnevnik.exe`, `dnevnik.accdb`, `dnevnik.sql` и `System.Data.OleDb.dll`."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Изискване",
+                "Защо е необходимо",
+                "Проверка / Инсталация"
+              ],
+              "rows": [
+                [
+                  "**.NET 10 SDK / Desktop Runtime**",
+                  "Нужен за `dotnet run` или директно стартиране на `Dnevnik.exe`",
+                  "`dotnet --info` (ако сте с .NET 8/9 SDK, сменете `<TargetFramework>` в `Dnevnik.csproj`)"
+                ],
+                [
+                  "**VS Code + C# Dev Kit**",
+                  "Подсветка, IntelliSense, дебъгване и терминал",
+                  "Разширение `ms-dotnettools.csdevkit` от VS Code Marketplace"
+                ],
+                [
+                  "**Access Database Engine (x64)**",
+                  "64-битов OLE DB драйвер (`Microsoft.ACE.OLEDB.12.0`)",
+                  "Инсталирайте `accessdatabaseengine_X64.exe` на Windows преди първо стартиране"
+                ],
+                [
+                  "**dnevnik.accdb и dnevnik.sql**",
+                  "Готовата база данни и SQL скриптът за таблиците",
+                  "Вече присъстват в `Dnevnik\\bin\\Debug\\net10.0-windows\\`"
+                ]
+              ]
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-64-p4",
+              "title": "Два начина за стартиране след разархивиране на Dnevnik.zip",
+              "code": "// Вариант 1: Директно стартиране на Windows (с инсталиран .NET 10 + ACE OLEDB x64)\n// Отворете файла Dnevnik\\bin\\Debug\\net10.0-windows\\Dnevnik.exe\n\n// Вариант 2: Отваряне и разработка във VS Code\n// Отворете разархивираната папка Dnevnik във VS Code и изпълнете в терминала:\ndotnet restore\ndotnet run\n\n// Ако смените <TargetFramework> (напр. на net8.0-windows),\n// копирайте dnevnik.accdb от net10.0-windows в новата папка bin\\Debug\\...\\"
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Важно за Windows Forms във VS Code:",
+              "text": "VS Code няма визуален drag-and-drop дизайнер за форми, затова в `Program.cs` контролите се подреждат директно в код (`Bounds = new Rectangle(...)`) и проектът се компилира безпроблемно с `dotnet run` на Windows."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Изтегли проекта Dnevnik (Dnevnik.zip)",
+              "url": "https://drive.google.com/file/d/1lhmG5OeXgPmfLTu4hqedzr3u2giecAce/view?usp=drive_link",
+              "icon": "fas fa-file-zipper"
+            },
+            {
+              "label": "Онлайн среда за тестване на C# и SQL",
+              "url": "tools/compiler/index.html",
+              "icon": "fas fa-code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-64-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-64-q1",
+          "questions": [
+            {
+              "question": "Кое събитие на `TextBox` позволява мигновено филтриране при всяко натискане на клавиш?",
+              "options": [
+                "DoubleClick",
+                "TextChanged",
+                "FormClosing",
+                "KeyUpOnly"
+              ],
+              "correctIndex": 1,
+              "explanation": "Събитието `TextChanged` се задейства веднага щом текстът в `txtSearch` се промени."
+            },
+            {
+              "question": "Защо в `StreamWriter` подаваме `System.Text.Encoding.UTF8` при запис на CSV файл?",
+              "options": [
+                "За да стане файлът по-малък по размер",
+                "За да се запазят правилно символите на кирилица",
+                "За да се криптира паролата",
+                "За да се добави автоматично графика в Excel"
+              ],
+              "correctIndex": 1,
+              "explanation": "UTF-8 кодира правилно буквите на кирилица, така че имената и предметите да не излизат с нечетливи знаци."
+            },
+            {
+              "question": "Какво постига `cmbFilterType.DropDownStyle = ComboBoxStyle.DropDownList;`?",
+              "options": [
+                "Превръща падащия списък в многоредово поле",
+                "Позволява избор само от предварително зададените стойности без ръчно писане",
+                "Скрива списъка до натискане на F5",
+                "Изтрива старите елементи при избор"
+              ],
+              "correctIndex": 1,
+              "explanation": "`DropDownList` ограничава потребителя до валидните опции (`Всички`, `Учители`, `Ученици`)."
+            },
+            {
+              "question": "Какво прави изразът `lstData.DoubleClick += (s, e) => LoadSelectedForEdit();`?",
+              "options": [
+                "Изтрива списъка при двоен клик",
+                "Абонира контролата `lstData` за събитието двоен клик чрез ламбда израз",
+                "Сортира данните в SQL",
+                "Копира файла на базата данни"
+              ],
+              "correctIndex": 1,
+              "explanation": "Операторът `+=` свързва събитието с анонимна функция (ламбда израз), която извиква `LoadSelectedForEdit()`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-64-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-64-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-64-glossary",
+              "items": [
+                {
+                  "term": "Event Handling",
+                  "definition": "Механизъм за реакция на приложението при действия на потребителя като клик, двоен клик или промяна на текст."
+                },
+                {
+                  "term": "Ламбда израз",
+                  "definition": "Кратка анонимна функция в C# (`(s, e) => ...`), удобна за директно свързване на събития с методи."
+                },
+                {
+                  "term": "ComboBox",
+                  "definition": "Падащ списък в Windows Forms за избор на една стойност от предефинирани категории."
+                },
+                {
+                  "term": "SaveFileDialog",
+                  "definition": "Стандартен системен прозорец за избор на папка и име при записване на нов файл."
+                },
+                {
+                  "term": "StreamWriter",
+                  "definition": "Клас от `System.IO` за последователно записване на текстови редове във файл с избрано кодиране."
+                },
+                {
+                  "term": "CSV (Comma-Separated Values)",
+                  "definition": "Текстов табличен формат за обмен на данни с разделител запетая или точка и запетая (`;`)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

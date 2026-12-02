@@ -35,7 +35,7 @@ export function buildLesson(lesson) {
     `).join('');
 
     headerHtml = `
-      <header class="tut-header ${lesson.themeClass || 'theme-blue'}" style="margin-top: 10px; margin-bottom: 24px; max-width: 100%;">
+      <header class="tut-header ${lesson.themeClass || 'theme-blue'}" style="margin-top: 0; margin-bottom: 24px; max-width: 100%;">
         <div class="tut-header-inner">
           <div class="tut-header-logo" style="color: ${lesson.logoColor || '#60a5fa'};">
             <i class="${lesson.icon || 'fa-solid fa-graduation-cap'}"></i>

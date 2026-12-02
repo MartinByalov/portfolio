@@ -58,8 +58,10 @@ async function renderCourseView(courseId) {
   const [catalog, course] = await Promise.all([getCatalog(), getCourse(courseId)]);
   const asideHtml = CourseShell.renderClassPicker(catalog, courseId);
   const mainHtml = CourseList.render(course);
-  document.getElementById('view-root').innerHTML = CourseShell.render(asideHtml, mainHtml);
-  CourseList.init(document.querySelector('.course-main'));
+  const viewRoot = document.getElementById('view-root');
+  viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
+  CourseList.init(viewRoot.querySelector('.course-main'));
+  CourseShell.init(viewRoot);
 }
 
 const LEGACY_LESSON_ID_MAP = {
@@ -74,6 +76,8 @@ const LEGACY_LESSON_ID_MAP = {
   'it-8-10': 'it-8-2-4',
   'it-8-11': 'it-8-2-5'
 };
+
+const PROFILE_COURSE_PREFIX = /^(inf|it)-(11|12)-/;
 
 async function renderLessonView(courseId, lessonId) {
   const normalizedLessonId = LEGACY_LESSON_ID_MAP[lessonId] || lessonId;
@@ -97,15 +101,28 @@ async function renderLessonView(courseId, lessonId) {
   const secLessonMatch = lessonMeta.id ? lessonMeta.id.match(/^it-\d+-(\d+)-(\d+)$/) : null;
   const lessonTitleNum = isReview
     ? 'Преговор'
-    : (lessonMeta.title ? (lessonMeta.title.match(/^(\d+\.\d+)/)?.[1] || (secLessonMatch ? `${secLessonMatch[1]}.${secLessonMatch[2]}` : String(lessonIndex + 1))) : (secLessonMatch ? `${secLessonMatch[1]}.${secLessonMatch[2]}` : String(lessonIndex + 1)));
+    : (lessonMeta.title ? (lessonMeta.title.match(/^(\d+(?:\.\d+)?)\./)?.[1] || (secLessonMatch ? `${secLessonMatch[1]}.${secLessonMatch[2]}` : String(lessonIndex + 1))) : (secLessonMatch ? `${secLessonMatch[1]}.${secLessonMatch[2]}` : String(lessonIndex + 1)));
 
   const lesson = await fetchLesson(lessonMeta.lessonPath);
+  const isProfileCourse = PROFILE_COURSE_PREFIX.test(courseId);
   document.body.classList.toggle('lesson-course-it-10', courseId === 'it-10');
+  document.body.classList.toggle('lesson-course-profile', isProfileCourse);
   const lessonDisplayTitle = lesson.title || lessonMeta.title || 'Урок';
   Header.setTitle(lessonDisplayTitle, 'fa-solid fa-file-lines');
   document.title = lessonDisplayTitle;
 
   if (lesson.style === 'article') {
+    if (isProfileCourse || lesson.sidebar === true) {
+      const { navItems, mainHtml } = CourseArticle.build(lesson, { withSidebar: true });
+      const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
+      const viewRoot = document.getElementById('view-root');
+      viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
+      viewRoot.querySelector('.course-main')?.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
+      CourseArticle.init(lesson);
+      CourseShell.init(viewRoot);
+      initScrollSpy();
+      return;
+    }
     document.getElementById('view-root').innerHTML = CourseArticle.render(lesson);
     document.querySelector('#view-root .tut-main').insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
     CourseArticle.init(lesson);
@@ -116,10 +133,12 @@ async function renderLessonView(courseId, lessonId) {
   const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
   const mainHtml = headerHtml + `<div class="lesson-body">${bodyHtml}</div>` + renderLessonNavTags(course, lessonMeta.id);
 
-  document.getElementById('view-root').innerHTML = CourseShell.render(asideHtml, mainHtml);
+  const viewRoot = document.getElementById('view-root');
+  viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
   initLesson(lesson);
-  initLightbox(document.getElementById('view-root'));
-  recoverFailedMediaElements(document.getElementById('view-root'));
+  CourseShell.init(viewRoot);
+  initLightbox(viewRoot);
+  recoverFailedMediaElements(viewRoot);
   initScrollSpy();
 }
 
@@ -204,7 +223,7 @@ async function route() {
   Sidebar.setStoredMode(newMode);
   const currentMode = body.classList.contains('portfolio-mode') ? 'portfolio' : 'learning';
 
-  body.classList.remove('about-mode', 'portfolio-mode', 'landing-mode');
+  body.classList.remove('about-mode', 'portfolio-mode', 'landing-mode', 'lesson-course-it-10', 'lesson-course-profile');
   if (headerRoot) headerRoot.style.display = '';
   if (sidebarRoot) sidebarRoot.style.display = '';
   if (footerRoot) footerRoot.style.display = '';

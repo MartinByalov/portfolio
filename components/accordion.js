@@ -124,6 +124,8 @@ function renderImagePlaceholderBlock(b) {
 }
 
 function renderGalleryBlock(b) {
+  const cols = Number(b.columns);
+  const colAttr = Number.isInteger(cols) && cols > 0 ? ' data-columns="' + cols + '"' : '';
   const figs = (b.items || []).map(g =>
     '<figure class="lb-gallery-item">'
     + '<img src="' + esc(g.src) + '" alt="' + esc(g.alt || '') + '" loading="lazy">'
@@ -132,7 +134,7 @@ function renderGalleryBlock(b) {
   ).join('');
   return '<div class="lb-gallery"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
     + (b.title ? '<div class="lb-gallery-title">' + esc(b.title) + '</div>' : '')
-    + '<div class="lb-gallery-grid">' + figs + '</div>'
+    + '<div class="lb-gallery-grid"' + colAttr + '>' + figs + '</div>'
     + '</div>';
 }
 

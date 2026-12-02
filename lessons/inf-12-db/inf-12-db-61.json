@@ -5,70 +5,64 @@
   "title": "61. Интегриране на база от данни със C# (свързване чрез OleDb / ADO.NET)",
   "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
   "themeClass": "theme-blue",
-  "icon": "fa-solid fa-database",
-  "goal": "Свързване на релационна база от данни MS Access (dnevnik.accdb) с графично C# приложение (Windows Forms) чрез System.Data.OleDb, обектно-ориентиран модел и параметризирани CRUD заявки.",
+  "icon": "fa-solid fa-plug",
+  "goal": "Настройка на проект на C# (Windows Forms) за работа с MS Access база от данни (dnevnik.accdb) чрез пакета System.Data.OleDb, конфигуриране на Connection String, управление на връзката с using и изпълнение на първа тестова заявка.",
   "sections": [
     {
       "id": "inf-12-db-61-s1",
       "kind": "content",
-      "title": "Връзка с база от данни чрез OleDb",
+      "title": "Как C# се свързва с MS Access",
       "blocks": [
         {
           "type": "card",
           "id": "inf-12-db-61-s1-c1",
-          "title": "Архитектура на проекта „Училищен дневник“",
+          "title": "Първа стъпка към проекта „Училищен дневник“",
           "body": [
             {
               "type": "text",
-              "text": "В реалните софтуерни системи данните се съхраняват в база от данни (например `dnevnik.accdb` с таблици `teachers`, `students`, `subjects`, `grades`, `absences`), а потребителят работи с удобен графичен интерфейс на C#. Връзката между C# и MS Access се осъществява чрез библиотеката **System.Data.OleDb**."
+              "text": "В предходния час подготвихме базата от данни `dnevnik.accdb` с таблиците `teachers`, `students`, `subjects`, `grades` и `absences`. През следващите четири часа ще изградим стъпка по стъпка настолното приложение **„Училищен дневник“** на C# (Windows Forms). Днес поставяме основата - проекта, драйвера и първата сигурна връзка към файла."
             },
             {
               "type": "table",
+              "columns": [
+                "Елемент",
+                "Предназначение в проекта",
+                "Пример от Dnevnik"
+              ],
               "rows": [
                 [
+                  "`System.Data.OleDb`",
+                  "NuGet пакет с класовете за връзка към OLE DB източници",
+                  "`dotnet add package System.Data.OleDb`"
+                ],
+                [
                   "`Connection String`",
-                  "Указва драйвера и пътя до файла на БД",
-                  "`Provider=Microsoft.ACE.OLEDB.12.0;Data Source=dnevnik.accdb;`"
+                  "Низ с името на доставчика (`Provider`) и пътя до файла (`Data Source`)",
+                  "`Provider=Microsoft.ACE.OLEDB.12.0;Data Source=...`"
+                ],
+                [
+                  "`Application.StartupPath`",
+                  "Папката на компилираното `.exe`, където стои `dnevnik.accdb`",
+                  "`Path.Combine(Application.StartupPath, \"dnevnik.accdb\")`"
                 ],
                 [
                   "`OleDbConnection`",
-                  "Отваря и затваря канала към базата данни",
+                  "Установява и затваря комуникационния канал към Access",
                   "`using var conn = new OleDbConnection(ConnString);`"
-                ],
-                [
-                  "`OleDbCommand`",
-                  "Изпраща SQL заявка през отворената връзка",
-                  "`new OleDbCommand(\"SELECT * FROM students\", conn)`"
-                ],
-                [
-                  "`using` блок",
-                  "Гарантира затваряне на връзката и при грешка",
-                  "Освобождава файла `dnevnik.accdb` веднага след заявката"
                 ]
-              ],
-              "columns": [
-                "Елемент",
-                "Роля в системата",
-                "Пример от „Училищен дневник“"
               ]
-            },
-            {
-              "type": "callout",
-              "tone": "blue",
-              "title": "Изискване за MS Access драйвер",
-              "text": "За работа с `.accdb` файлове от 64-битово .NET приложение на работната станция трябва да е инсталиран пакетът `System.Data.OleDb` (NuGet) и драйверът `Microsoft Access Database Engine`."
             },
             {
               "type": "code-playground",
               "id": "inf-12-db-61-p1",
-              "title": "Отваряне на връзка към dnevnik.accdb",
-              "code": "using System.Data.OleDb;\nusing System.IO;\n\nstring dbPath = Path.Combine(Application.StartupPath, \"dnevnik.accdb\");\nstring connString = $@\"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={dbPath};\";\n\nusing var conn = new OleDbConnection(connString);\nconn.Open();\nMessageBox.Show(\"Успешна връзка с базата данни!\");"
+              "title": "Dnevnik.csproj - конфигурация на Windows Forms проект",
+              "code": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <OutputType>WinExe</OutputType>\n    <TargetFramework>net10.0-windows</TargetFramework>\n    <UseWindowsForms>true</UseWindowsForms>\n    <Nullable>enable</Nullable>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"System.Data.OleDb\" Version=\"10.0.2\" />\n  </ItemGroup>\n\n</Project>"
             },
             {
-              "type": "predict",
-              "question": "Какво ще се случи, ако пропуснем ключовата дума `using` пред `OleDbConnection` и не извикаме `conn.Close()`?",
-              "output": "Връзката остава отворена до намесата на Garbage Collector, а файлът dnevnik.accdb може да остане заключен.",
-              "explanation": "Конструкцията `using var` автоматично извиква `Dispose()` и затваря връзката в края на метода, дори ако възникне изключение."
+              "type": "callout",
+              "tone": "blue",
+              "title": "Изискване на работната станция:",
+              "text": "За да чете `.accdb` файл от 64-битово .NET приложение, на компютъра трябва да е инсталиран драйверът `Microsoft Access Database Engine` (`accessdatabaseengine_X64`), а файлът `dnevnik.accdb` да се копира до изпълнимия файл."
             }
           ]
         }
@@ -77,32 +71,32 @@
     {
       "id": "inf-12-db-61-s2",
       "kind": "content",
-      "title": "ООП модел и четене на данни (SELECT)",
+      "title": "Отваряне на връзка и обработка на грешки",
       "blocks": [
         {
           "type": "card",
           "id": "inf-12-db-61-s2-c1",
-          "title": "Превръщане на редове от таблици в C# обекти",
+          "title": "Сигурно свързване с File.Exists и using",
           "body": [
             {
               "type": "text",
-              "text": "Вместо да работим със сурови текстови низове, в C# моделираме таблиците чрез класове. В „Училищен дневник“ базовият клас `Person` съдържа общите полета (`ID`, `FirstName`, `LastName`), а `Teacher` и `Student` го наследяват и добавят свои специфични свойства (`Subject`, `ClassName`, `EGN`)."
+              "text": "Външният файл на базата данни може да липсва, да е преместен или да е отворен ексклузивно в MS Access. Затова преди да отворим връзката проверяваме дали файлът съществува с `File.Exists(dbPath)`, обвиваме `conn.Open()` в блок `try-catch` и задължително ползваме `using var`."
             },
             {
               "type": "code-playground",
               "id": "inf-12-db-61-p2",
-              "title": "Наследяване и четене с ExecuteReader()",
-              "code": "public class Person {\n    public int ID { get; set; }\n    public string FirstName { get; set; } = \"\";\n    public string LastName { get; set; } = \"\";\n    public virtual string GetInfo() => $\"{FirstName} {LastName}\";\n    public override string ToString() => GetInfo();\n}\n\npublic class Student : Person {\n    public string ClassName { get; set; } = \"\";\n    public override string GetInfo() => $\"[УЧЕНИК] {base.GetInfo()} ({ClassName})\";\n}\n\nusing var cmd = new OleDbCommand(\"SELECT student_id, first_name, last_name, class FROM students\", conn);\nusing var reader = cmd.ExecuteReader();\nwhile (reader.Read()) {\n    lstData.Items.Add(new Student {\n        ID = Convert.ToInt32(reader[\"student_id\"]),\n        FirstName = reader[\"first_name\"].ToString() ?? \"\",\n        LastName = reader[\"last_name\"].ToString() ?? \"\",\n        ClassName = reader[\"class\"].ToString() ?? \"\"\n    });\n}"
+              "title": "Първа тестова връзка към dnevnik.accdb",
+              "code": "using System.Data.OleDb;\nusing System.IO;\nusing System.Windows.Forms;\n\nprivate string dbPath = Path.Combine(Application.StartupPath, \"dnevnik.accdb\");\nprivate string ConnString => $@\"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={dbPath};\";\n\nprivate void TestConnection()\n{\n    if (!File.Exists(dbPath))\n    {\n        MessageBox.Show(\"Базата не е намерена в директорията на програмата!\", \"Грешка\");\n        return;\n    }\n\n    using var conn = new OleDbConnection(ConnString);\n    try\n    {\n        conn.Open();\n        lblStatus.Text = $\"Успешна връзка с: {dbPath}\";\n    }\n    catch (Exception ex)\n    {\n        MessageBox.Show($\"Грешка при свързване: {ex.Message}\", \"Грешка\");\n    }\n}"
             },
             {
-              "type": "callout",
-              "tone": "green",
-              "title": "Защо ListBox показва текста от GetInfo()?",
-              "text": "Когато добавим обект `Student` или `Teacher` в `ListBox`, Windows Forms автоматично извиква неговия метод `ToString()`. Тъй като `ToString()` връща виртуалния `GetInfo()`, всеки обект се визуализира според своя тип (полиморфизъм)."
+              "type": "predict",
+              "question": "Какво ще се случи, ако пропуснем ключовата дума `using` пред `OleDbConnection` и не извикаме `conn.Close()`?",
+              "output": "Връзката остава отворена до намесата на Garbage Collector, а файлът dnevnik.accdb може да остане заключен (.laccdb).",
+              "explanation": "Конструкцията `using var` гарантира автоматично извикване на `Dispose()` и затваряне на файла в края на метода, дори ако в `try` възникне изключение."
             },
             {
               "type": "try",
-              "text": "Добавете в класа `Teacher` свойство `Subject` и пренапишете `GetInfo()`, така че в списъка да се изписва `[УЧИТЕЛ] Име Фамилия - Предмет`."
+              "text": "Променете низa в `MessageBox.Show`, така че при липсващ файл да подсказва на потребителя в коя точно папка (`dbPath`) програмата търси `dnevnik.accdb`."
             }
           ]
         }
@@ -111,59 +105,34 @@
     {
       "id": "inf-12-db-61-s3",
       "kind": "content",
-      "title": "Запис, редакция и изтриване (CRUD)",
+      "title": "Проверка на връзката с ExecuteScalar",
       "blocks": [
         {
           "type": "card",
           "id": "inf-12-db-61-s3-c1",
-          "title": "Параметризирани заявки с OleDb",
+          "title": "Извличане на единична стойност от таблица",
           "body": [
             {
               "type": "text",
-              "text": "За добавяне (`INSERT`), промяна (`UPDATE`) и изтриване (`DELETE`) не слепваме стойностите директно в SQL низа, защото това води до грешки с кавички и риск от **SQL инжекция**. Вместо това използваме параметри с `?` и метода `ExecuteNonQuery()`."
-            },
-            {
-              "type": "table",
-              "rows": [
-                [
-                  "`ExecuteReader()`",
-                  "При `SELECT` заявки за много редове",
-                  "`OleDbDataReader` за обхождане ред по ред"
-                ],
-                [
-                  "`ExecuteScalar()`",
-                  "При единична стойност (напр. `MAX(id)` или `COUNT(*)`)",
-                  "Първата колона от първия ред (`object`)"
-                ],
-                [
-                  "`ExecuteNonQuery()`",
-                  "При `INSERT`, `UPDATE`, `DELETE`",
-                  "Брой засегнати редове (`int`)"
-                ]
-              ],
-              "columns": [
-                "Метод на OleDbCommand",
-                "Кога се използва",
-                "Какво връща"
-              ]
+              "text": "След като `conn.Open()` мине без грешка, най-бързият начин да проверим дали таблиците наистина са достъпни е да преброим записите в тях. За заявки, които връщат само едно число (напр. `COUNT(*)` или `MAX(id)`), използваме метода `ExecuteScalar()` на `OleDbCommand`."
             },
             {
               "type": "code-playground",
               "id": "inf-12-db-61-p3",
-              "title": "Добавяне и изтриване с параметри (?)",
-              "code": "// 1. Генериране на следващ teacher_id\nvar cmdId = new OleDbCommand(\"SELECT MAX(teacher_id) FROM teachers\", conn);\nvar res = cmdId.ExecuteScalar();\nint nextId = (res != DBNull.Value && res != null) ? Convert.ToInt32(res) + 1 : 1;\n\n// 2. Параметризиран INSERT\nstring sql = \"INSERT INTO teachers (teacher_id, first_name, last_name, subject) VALUES (?, ?, ?, ?)\";\nusing var cmd = new OleDbCommand(sql, conn);\ncmd.Parameters.AddWithValue(\"?\", nextId);\ncmd.Parameters.AddWithValue(\"?\", txtFirstName.Text.Trim());\ncmd.Parameters.AddWithValue(\"?\", txtLastName.Text.Trim());\ncmd.Parameters.AddWithValue(\"?\", txtSubject.Text.Trim());\ncmd.ExecuteNonQuery();\n\n// 3. Параметризиран DELETE\nusing var delCmd = new OleDbCommand(\"DELETE FROM teachers WHERE teacher_id = ?\", conn);\ndelCmd.Parameters.AddWithValue(\"?\", nextId);\ndelCmd.ExecuteNonQuery();"
+              "title": "Преброяване на учители и ученици при свързване",
+              "code": "using var conn = new OleDbConnection(ConnString);\nconn.Open();\n\nusing var cmdT = new OleDbCommand(\"SELECT COUNT(*) FROM teachers\", conn);\nint teacherCount = Convert.ToInt32(cmdT.ExecuteScalar());\n\nusing var cmdS = new OleDbCommand(\"SELECT COUNT(*) FROM students\", conn);\nint studentCount = Convert.ToInt32(cmdS.ExecuteScalar());\n\nlblStatus.Text = $\"Свързано! Учители: {teacherCount}, Ученици: {studentCount}\";"
             },
             {
               "type": "callout",
-              "tone": "orange",
-              "title": "Важно за реда на параметрите в OleDb",
-              "text": "За разлика от SQL Server (`@ime`), `OleDb` използва позиционни въпросителни знаци `?`. Параметрите в `cmd.Parameters.AddWithValue(...)` трябва да се добавят в абсолютно същия ред, в който се появяват `?` в SQL заявката."
+              "tone": "green",
+              "title": "Защо ползваме Convert.ToInt32(...)?",
+              "text": "`ExecuteScalar()` връща резултата от тип `object?`, защото заявката може да върне число, текст или дата. `Convert.ToInt32` безопасно го превръща в цяло число."
             },
             {
               "type": "predict",
-              "question": "Какво ще върне `ExecuteScalar()` за заявката `SELECT MAX(teacher_id) FROM teachers`, ако таблицата `teachers` е напълно празна?",
-              "output": "DBNull.Value (затова проверяваме res != DBNull.Value && res != null и задаваме nextId = 1).",
-              "explanation": "Агрегатната функция MAX() върху празна таблица връща един ред със стойност NULL, която в ADO.NET се представя като `DBNull.Value`."
+              "question": "Какъв ще е резултатът от `ExecuteScalar()` за заявката `SELECT COUNT(*) FROM students`, ако в таблицата все още няма въведени ученици?",
+              "output": "0 (цяло число нула), за разлика от MAX(), което връща DBNull.",
+              "explanation": "`COUNT(*)` винаги брои редовете и при празна таблица връща `0`."
             }
           ]
         }
@@ -176,13 +145,13 @@
       "blocks": [
         {
           "type": "task",
-          "title": "Разработка на приложение „Училищен дневник“ във Visual Studio",
-          "text": "Задачата се изпълнява във Visual Studio на работната станция (Windows Forms, .NET). Използвайте схемата на базата от данни `dnevnik.sql` (`teachers`, `students`, `subjects`, `grades`, `absences`) и свържете приложението с `dnevnik.accdb`.",
+          "title": "Етап 1 от проекта Dnevnik: настройка и тест на връзката",
+          "lead": "Задачата се изпълнява във VS Code (с разширение C# Dev Kit и .NET SDK) или Visual Studio на Windows. Този базов проект ще надграждаме в часове 62, 63 и 64.",
           "steps": [
-            "Създайте Windows Forms проект `Dnevnik` и инсталирайте NuGet пакета `System.Data.OleDb`.",
-            "Създайте класовете `Person`, `Teacher` и `Student` с виртуален метод `GetInfo()` и пренаписан `ToString()`.",
-            "Реализирайте зареждане на учители и ученици от `dnevnik.accdb` в `ListBox` и бутони за добавяне (`INSERT`), редакция (`UPDATE`) и изтриване (`DELETE`) с параметри `?`.",
-            "Добавете поле за търсене по име/клас и бутон за експорт на текущия списък в CSV файл (UTF-8)."
+            "Създайте проект `dotnet new winforms -n Dnevnik` и инсталирайте пакета `dotnet add package System.Data.OleDb`.",
+            "Копирайте файла `dnevnik.accdb` в папката на проекта и задайте в Properties свойството му `Copy to Output Directory = Copy if newer`.",
+            "Добавете в главната форма `ProgramForm` бутон `ТЕСТ НА ВРЪЗКАТА` и етикет `lblStatus`.",
+            "Напишете метод `TestConnection()`, който проверява `File.Exists(dbPath)`, отваря `OleDbConnection` в `using` блок и показва броя на учителите и учениците чрез `ExecuteScalar()`."
           ]
         },
         {
@@ -207,59 +176,48 @@
           "id": "inf-12-db-61-q1",
           "questions": [
             {
-              "question": "Кой клас от `System.Data.OleDb` се използва за изпращане на SQL заявка към отворена база данни MS Access?",
+              "question": "Кой NuGet пакет е необходим за свързване на .NET Windows Forms приложение с MS Access (`.accdb`)?",
               "options": [
-                "OleDbConnection",
-                "OleDbCommand",
-                "OleDbDataReader",
-                "DataTable"
+                "System.Text.Json",
+                "System.Data.OleDb",
+                "Microsoft.EntityFrameworkCore",
+                "System.IO.Compression"
               ],
-              "correct": 1,
-              "explanation": "`OleDbConnection` държи връзката, а `OleDbCommand` носи текста на SQL заявката и параметрите за изпълнение."
+              "correctIndex": 1,
+              "explanation": "`System.Data.OleDb` предоставя класовете `OleDbConnection` и `OleDbCommand` за работа с Access драйвера."
             },
             {
-              "question": "Кой метод на `OleDbCommand` е най-подходящ за изпълнение на `INSERT`, `UPDATE` или `DELETE`?",
+              "question": "Коя част от `Connection String` указва физическия път до файла на базата данни?",
               "options": [
-                "ExecuteReader()",
-                "ExecuteScalar()",
-                "ExecuteNonQuery()",
-                "ExecuteDataSet()"
+                "Provider",
+                "Data Source",
+                "TargetFramework",
+                "OutputType"
               ],
-              "correct": 2,
-              "explanation": "`ExecuteNonQuery()` изпълнява команди за промяна на данни и връща броя на засегнатите редове."
-            },
-            {
-              "question": "Как се обозначават параметрите в SQL заявка при работа с `OleDbCommand`?",
-              "options": [
-                "С именувани параметри `@name`",
-                "С позиционен знак `?`",
-                "С `$1`, `$2`",
-                "Чрез конкатенация на низове"
-              ],
-              "correct": 1,
-              "explanation": "`OleDb` използва позиционни параметри `?`, затова редът на `Parameters.AddWithValue` трябва да съвпада точно с реда в заявката."
-            },
-            {
-              "question": "Защо `ListBox` показва различни етикети `[УЧИТЕЛ]` и `[УЧЕНИК]` при добавяне на обекти `Teacher` и `Student`?",
-              "options": [
-                "Защото `ListBox` чете директно от SQL",
-                "Заради полиморфизма и пренаписания метод `GetInfo()`, извикван от `ToString()`",
-                "Заради `ExecuteScalar()`",
-                "Защото полетата са `private`"
-              ],
-              "correct": 1,
-              "explanation": "`ListBox` извиква `ToString()` на всеки обект, а той връща виртуалния `GetInfo()`, пренаписан различно в `Teacher` и `Student`."
+              "correctIndex": 1,
+              "explanation": "`Provider` избира драйвера (`Microsoft.ACE.OLEDB.12.0`), а `Data Source` задава пътя до `.accdb` файла."
             },
             {
               "question": "Какво гарантира конструкцията `using var conn = new OleDbConnection(ConnString);`?",
               "options": [
-                "Автоматично криптиране на паролата",
+                "Автоматично създаване на липсващи таблици",
                 "Автоматично затваряне и освобождаване на връзката в края на блока",
-                "По-бърз `SELECT`",
-                "Автоматично създаване на таблиците"
+                "По-бързо сортиране в `SELECT`",
+                "Скриване на файла `dnevnik.accdb` от потребителя"
               ],
-              "correct": 1,
-              "explanation": "`using` гарантира извикване на `Dispose()` и затваряне на файла на базата данни дори при възникване на грешка."
+              "correctIndex": 1,
+              "explanation": "`using` автоматично извиква `Dispose()` и освобождава файла на базата данни, дори ако възникне грешка."
+            },
+            {
+              "question": "Кой метод на `OleDbCommand` е най-подходящ за извличане само на броя записи (`SELECT COUNT(*)`)?",
+              "options": [
+                "ExecuteNonQuery()",
+                "ExecuteReader()",
+                "ExecuteScalar()",
+                "Open()"
+              ],
+              "correctIndex": 2,
+              "explanation": "`ExecuteScalar()` връща само първата колона от първия ред, което го прави идеален за агрегатни функции като `COUNT(*)`."
             }
           ]
         }
@@ -288,32 +246,28 @@
               "id": "inf-12-db-61-glossary",
               "items": [
                 {
-                  "term": "OleDbConnection",
-                  "def": "Клас в .NET за установяване и затваряне на връзка към база от данни чрез OLE DB доставчик (напр. MS Access)."
+                  "term": "System.Data.OleDb",
+                  "definition": "Библиотека в .NET за достъп до бази от данни чрез OLE DB доставчици, включително MS Access."
                 },
                 {
                   "term": "Connection String",
-                  "def": "Низ с настройки за връзка - съдържа името на доставчика (`Provider`) и пътя до файла на базата данни (`Data Source`)."
+                  "definition": "Конфигурационен низ с името на драйвера (`Provider`) и пътя до файла на базата данни (`Data Source`)."
+                },
+                {
+                  "term": "OleDbConnection",
+                  "definition": "Клас за установяване, поддържане и затваряне на активна връзка към базата данни."
                 },
                 {
                   "term": "OleDbCommand",
-                  "def": "Обект, който капсулира SQL заявката, параметрите и връзката, върху която ще се изпълни."
-                },
-                {
-                  "term": "ExecuteReader()",
-                  "def": "Метод за изпълнение на `SELECT` заявка, който връща поток за последователно четене ред по ред."
-                },
-                {
-                  "term": "ExecuteNonQuery()",
-                  "def": "Метод за заявки без резултатна таблица (`INSERT`, `UPDATE`, `DELETE`), връщащ броя променени редове."
+                  "definition": "Обект, който носи текста на SQL заявката и я изпълнява през подадена връзка."
                 },
                 {
                   "term": "ExecuteScalar()",
-                  "def": "Метод, който връща само една стойност (първата колона от първия ред), удобен за `MAX()` или `COUNT(*)`."
+                  "definition": "Метод на `OleDbCommand`, връщащ единична стойност от първата колона на първия ред."
                 },
                 {
-                  "term": "Параметризирана заявка",
-                  "def": "SQL заявка с параметри (`?`), която разделя командата от потребителските данни и предпазва от SQL инжекция."
+                  "term": "Application.StartupPath",
+                  "definition": "Свойство в Windows Forms, което връща пълния път до папката на стартираното приложение."
                 }
               ]
             }

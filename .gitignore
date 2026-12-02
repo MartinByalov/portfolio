@@ -4,11 +4,13 @@ node_modules/
 worker/.dev.vars
 
 # Local teaching materials - never published to GitHub
-/materials/
+/presentations/
+/methodics/
 
 # Internal project files - methodology and prompts, never published to GitHub
 LESSON_GUIDELINES.md
 GLOSSARY_PROMPTS.md
 PRESENTATION_GUIDELINES.md
 METHODICAL_GUIDELINES.md
+PROFILE_LESSON_GUIDELINES.md
 .agents/

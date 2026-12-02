@@ -1,0 +1,78 @@
+<!doctype html>
+<html><body><pre id="result">RUNNING</pre><div id="previews"></div>
+<script type="module">
+import { createLessonPDF, createSummarySvg } from '/src/utils/pdfExport.ts';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Slide01Title } from '/src/components/slides/Slide01Title.tsx';
+import { sampleLesson } from '/src/data/sampleLesson.ts';
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+try {
+  for (const scene of sampleLesson.scenes) {
+    const svg = createSummarySvg(scene);
+    const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    assert(!parsed.querySelector('parsererror'), `Invalid SVG: ${scene.id}`);
+    // Formula illustrations can contain additional nested SVGs; count only slide layers.
+    assert([...parsed.documentElement.children].filter(node => node.localName === 'svg').length === 2, `Missing layer: ${scene.id}`);
+    assert(parsed.querySelectorAll('text').length > 5, `Missing content: ${scene.id}`);
+    if (scene.sceneNumber > 1) {
+      assert(parsed.querySelector('[data-key-idea-icon]'), `Missing shared Key Idea icon: ${scene.id}`);
+    }
+    if (scene.sceneNumber === 16) {
+      const key = [...parsed.querySelectorAll('div')].find(el => el.textContent.trim() === 'KEY IDEA');
+      assert(key && key.parentElement.style.opacity === '1', 'Slide 16 final Key Idea must be fully revealed');
+      for (const formula of ['AD = AG + GD = 9', 'GD = 3']) {
+        assert(parsed.documentElement.textContent.includes(formula), `Slide 16 missing final solution: ${formula}`);
+      }
+    }
+    if (scene.sceneNumber === 17) {
+      for (const id of ['medians-card', 'ratio', 'areas-card', 'vectors', 'balance', 'key']) {
+        assert(parsed.querySelector(`#slide17-${id}`)?.getAttribute('opacity') === '1', `Slide 17 export missing visible ${id}`);
+      }
+      const label = parsed.querySelector('#slide17-centroid text');
+      assert(Math.abs(Number(label?.getAttribute('x')) * 1.2 - 1376) < 0.001 && Math.abs(Number(label?.getAttribute('y')) * 1.2 - 523) < 0.001, 'Slide 17 export must preserve G label position');
+      assert(parsed.querySelectorAll('#slide17-medians line').length === 3, 'Slide 17 export must include all medians');
+    }
+    const preview = document.createElement('div');
+    preview.innerHTML = svg;
+    document.getElementById('previews').append(preview);
+    if (scene.sceneNumber === 16) {
+      const previous = document.getElementById('previews').children[14];
+      const content = preview.querySelector('foreignObject > div');
+      const reference = previous.querySelector('foreignObject > div');
+      assert(getComputedStyle(content).fontFamily === getComputedStyle(reference).fontFamily, 'Slide 16 exported body font must match slide 15');
+      const keyText = preview.querySelector('#slide16-key-idea-text');
+      assert(getComputedStyle(keyText).fontFamily === getComputedStyle(reference).fontFamily, 'Slide 16 Key Idea font must match slide 15');
+      assert(getComputedStyle(keyText).fontWeight === '800', 'Slide 16 Key Idea must remain extra bold');
+    }
+  }
+  for (const sceneLocalTime of [8.2, 8.8, 9, 18]) {
+    const markup = renderToStaticMarkup(createElement(Slide01Title, { scene: sampleLesson.scenes[0], sceneLocalTime }));
+    const container = document.createElement('div');
+    container.innerHTML = markup;
+    assert(container.querySelectorAll('#midpoint-ticks line').length === 4, 'Only the four AB tick strokes should remain');
+    assert(container.querySelector('#midpoint-bc'), 'BC midpoint must remain');
+    if (sceneLocalTime > 8.6) assert(container.querySelector('#midpoint-ca'), 'AC midpoint must remain');
+  }
+  const blob = await createLessonPDF(sampleLesson);
+  assert(blob.type === 'application/pdf', 'Expected PDF MIME type');
+  const pdf = await blob.text();
+  assert(pdf.startsWith('%PDF-1.4'), 'Expected genuine PDF header');
+  assert((pdf.match(/\/Type \/Page\b/g) || []).length === sampleLesson.scenes.length, 'Expected PDF pages matching scene count');
+  assert(pdf.endsWith('%%EOF\n'), 'Expected complete PDF');
+  assert(blob.size > 100000, 'Presentation is unexpectedly small');
+  // Expose the actual PDF for independent parser/rendering checks.
+  window.presentationBase64 = await new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.readAsDataURL(blob);
+  });
+  let rejected = false;
+  try { await createLessonPDF({ ...sampleLesson, scenes: [] }); } catch { rejected = true; }
+  assert(rejected, 'Empty presentation must fail');
+  assert(!document.getElementById('stage'), 'Export changed the live stage');
+  document.getElementById('result').textContent = `PASS: ${sampleLesson.scenes.length} complete summary frames and PDF pages; slide 17 callouts, key idea, medians and G position verified; BC/AC ticks removed with midpoints preserved; empty input rejected; live stage unchanged.`;
+} catch (error) {
+  document.getElementById('result').textContent = `FAIL: ${error.stack}`;
+}
+</script></body></html>

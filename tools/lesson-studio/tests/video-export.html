@@ -1,0 +1,171 @@
+<!doctype html>
+<html><body><div id="root"></div><pre id="result">RUNNING</pre>
+<script type="module">
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import { LessonStage } from '/src/components/stage/LessonStage.tsx';
+import { sampleLesson } from '/src/data/sampleLesson.ts';
+import { prepareSlideSnapshot, serializeSlide, slideImageUrl } from '/src/utils/slideSnapshot.ts';
+import { AudioEngine } from '/src/audio/AudioEngine.ts';
+import { VideoRecorder } from '/src/utils/videoRecorder.ts';
+
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+try {
+  await prepareSlideSnapshot();
+  const root = createRoot(document.getElementById('root'));
+  const canvas = document.createElement('canvas');
+  canvas.width = 1920;
+  canvas.height = 1080;
+  const context = canvas.getContext('2d');
+  for (const scene of sampleLesson.scenes) {
+    flushSync(() => root.render(React.createElement(LessonStage, { scene, sceneLocalTime: 15 })));
+    const source = serializeSlide(document.getElementById('stage'));
+    const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
+    assert(!parsed.querySelector('parsererror'), `Invalid SVG: ${scene.id}`);
+    assert([...parsed.documentElement.children].filter(node => node.localName === 'svg').length === 2, `Missing layers: ${scene.id}`);
+    assert(parsed.querySelectorAll('text').length > 0, `Missing text: ${scene.id}`);
+    const image = new Image();
+    image.src = slideImageUrl(source);
+    await image.decode();
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, 1920, 1080).data;
+    let darkPixels = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i] < 100 && pixels[i + 1] < 100 && pixels[i + 2] < 100) darkPixels++;
+    }
+    assert(darkPixels > 1000, `Content not painted: ${scene.id}`);
+    URL.revokeObjectURL(image.src);
+  }
+
+  const engine = new AudioEngine(sampleLesson);
+  const stream = await engine.getAudioMediaStream();
+  assert(stream.getAudioTracks().length === 1, 'Missing narration track');
+  const audioContext = new AudioContext();
+  await audioContext.resume();
+  const analyser = audioContext.createAnalyser();
+  audioContext.createMediaStreamSource(stream).connect(analyser);
+  engine.play();
+  let peak = 0;
+  const samples = new Float32Array(analyser.fftSize);
+  for (let i = 0; i < 30; i++) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    analyser.getFloatTimeDomainData(samples);
+    peak = Math.max(peak, ...samples.map(Math.abs));
+  }
+  engine.pause();
+  assert(peak > 0.001, 'Narration stream is silent');
+
+  engine.setPlaybackRate(1.5);
+  engine.setAutoPlay(false);
+  engine.toggleMute();
+  const { Input, BlobSource, ALL_FORMATS, VideoSampleSink } = await import('/node_modules/mediabunny/dist/modules/src/index.js');
+  let measuredFps = 0;
+  for (const fps of [30]) {
+    const recorder = new VideoRecorder(sampleLesson, engine);
+    let downloaded = null;
+    let fileName = null;
+    const drawnAt = [];
+    const originalDrawFrame = recorder.drawFrame.bind(recorder);
+    recorder.drawFrame = async () => {
+      await originalDrawFrame();
+      if (recorder.isRecording) drawnAt.push(performance.now());
+    };
+    recorder.triggerDownload = (blob, name) => { downloaded = blob; fileName = name; };
+    const completed = new Promise((resolve, reject) => recorder.setOnProgress(progress => {
+      if (progress.status === 'done') resolve(progress);
+      if (progress.status === 'error') reject(new Error(progress.errorMessage));
+    }));
+    await recorder.startRecording(true);
+    assert(recorder.canvas.width === 1920 && recorder.canvas.height === 1080, 'Canvas backing buffer must be 1920x1080 pixels');
+    const settings = recorder.canvasStream.getVideoTracks()[0].getSettings();
+    assert(settings.width === 1920 && settings.height === 1080, 'Capture stream must be Full HD');
+    assert(recorder.canvasStream.getVideoTracks()[0].getSettings().frameRate === fps, `Wrong capture frame rate: ${fps}`);
+    await new Promise(resolve => setTimeout(resolve, 3500));
+    recorder.stopRecording();
+    const activeSeconds = (drawnAt.at(-1) - drawnAt[0]) / 1000;
+    const actualFps = (drawnAt.length - 1) / activeSeconds;
+    assert(actualFps >= 24, `Recorded only ${actualFps.toFixed(1)} distinct frames/s instead of ${fps}`);
+    measuredFps = actualFps;
+    const progress = await completed;
+    assert(downloaded?.size > 1000, 'Empty video');
+    assert(downloaded.type.startsWith('video/mp4'), `Not an MP4 blob: ${downloaded.type}`);
+    assert(progress.downloadedFormat === 'mp4', 'MP4 was not produced');
+    assert(fileName === `Medians_and_the_Centroid_${fps}fps.mp4`, `Wrong MP4 file name for ${fps}`);
+    assert(engine.isMute() && engine.getPlaybackRate() === 1.5 && !engine.getAutoPlay(), 'Playback settings not restored');
+    const input = new Input({ source: new BlobSource(downloaded), formats: ALL_FORMATS });
+    const videoTrack = await input.getPrimaryVideoTrack();
+    assert(videoTrack, 'MP4 has no video track');
+    assert(await input.getPrimaryAudioTrack(), 'MP4 has no audio track');
+    const sink = new VideoSampleSink(videoTrack);
+    let sampleCount = 0;
+    let firstTimestamp = 0;
+    let lastTimestamp = 0;
+    for await (const sample of sink.samples(0, 2.5)) {
+      if (!sampleCount) firstTimestamp = sample.timestamp;
+      lastTimestamp = sample.timestamp;
+      sampleCount++;
+      sample.close();
+    }
+    const encodedFps = (sampleCount - 1) / (lastTimestamp - firstTimestamp);
+    assert(encodedFps >= 24, `MP4 contains only ${encodedFps.toFixed(1)} distinct frames/s`);
+    const video = document.createElement('video');
+    const url = URL.createObjectURL(downloaded);
+    const waitFor = event => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Video ${event} timed out at ${fps} FPS`)), 5000);
+      video.addEventListener(event, () => { clearTimeout(timer); resolve(); }, { once: true });
+    });
+    video.src = url;
+    await waitFor('loadeddata');
+    assert(video.videoWidth === 1920 && video.videoHeight === 1080, 'Encoded MP4 must be 1920x1080 pixels');
+    assert(Number.isFinite(video.duration) && video.duration > 2, 'Missing finite MP4 duration');
+    for (const fraction of [0.8, 0.2, 0.65, 0.05]) {
+      const ready = waitFor('seeked');
+      video.currentTime = video.duration * fraction;
+      await ready;
+      assert(video.readyState >= 2 && !video.error, 'Seeking failed to decode a frame');
+      context.drawImage(video, 0, 0);
+      assert(context.getImageData(0, 0, 1, 1).data[3] === 255, 'Seek frame not readable');
+    }
+    video.removeAttribute('src'); video.load(); URL.revokeObjectURL(url);
+    input.dispose();
+  }
+  // The opening slide is cheap to draw; exercise the heavier SVG/Katex slide too.
+  flushSync(() => root.render(React.createElement(LessonStage, { scene: sampleLesson.scenes[12], sceneLocalTime: 20 })));
+  engine.seekSceneLocal(12, 20);
+  const heavyRecorder = new VideoRecorder(sampleLesson, engine);
+  let heavyFrames = 0;
+  const drawHeavyFrame = heavyRecorder.drawFrame.bind(heavyRecorder);
+  heavyRecorder.drawFrame = async () => { await drawHeavyFrame(); if (heavyRecorder.isRecording) heavyFrames++; };
+  await heavyRecorder.startRecording(false);
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  heavyRecorder.cancelRecording();
+  assert(heavyFrames >= 72, `Complex slide rendered only ${heavyFrames} frames in 3 seconds`);
+  const recorder = new VideoRecorder(sampleLesson, engine);
+  let unwantedDownload = false;
+  recorder.triggerDownload = () => { unwantedDownload = true; };
+  const failed = new Promise((resolve, reject) => recorder.setOnProgress(progress => {
+    if (progress.status === 'error') resolve(progress);
+    if (progress.status === 'done') reject(new Error('Export must not succeed with invalid input'));
+  }));
+  await recorder.startRecording(true);
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  const originalStop = recorder.mediaRecorder.onstop;
+  recorder.mediaRecorder.onstop = event => {
+    recorder.recordedChunks = [new Blob(['invalid video'])];
+    recorder.mimeTypeUsed = 'video/webm';
+    originalStop.call(recorder.mediaRecorder, event);
+  };
+  recorder.stopRecording();
+  const failure = await failed;
+  assert(failure.errorMessage.includes('MP4'), 'Missing MP4 conversion error');
+  assert(failure.errorMessage.includes('запис: video/webm'), 'Missing recording MIME type in error');
+  assert(failure.errorMessage.includes(navigator.userAgent), 'Missing browser information in error');
+  assert(!unwantedDownload, 'Downloaded non-MP4 video on conversion failure');
+  engine.destroy();
+  await audioContext.close();
+  document.getElementById('result').textContent = `PASS: slides/audio; measured ${measuredFps.toFixed(1)} rendered FPS; 30 FPS / 1920x1080 MP4 video/audio tracks and random forward/backward seeks; no WebM fallback on conversion failure; playback settings restored.`;
+} catch (error) {
+  document.getElementById('result').textContent = `FAIL: ${error.stack}`;
+}
+</script></body></html>

@@ -43,17 +43,18 @@ export function renderSubjectsPage() {
   `;
 }
 
-const STONKTROOPER_CDN_POSTER = resolveMediaUrl('other/stonktrooper-frontpage.webp');
+const STONKTROOPER_CDN_POSTER = resolveMediaUrl('ideas/stonktrooper-frontpage.webp');
+const STONKTROOPER_TRAILER_CDN = resolveMediaUrl('ideas/stonktrooper-trailer.mp4');
 const STONKTROOPER_RAW_BASE = 'https://raw.githubusercontent.com/MartinByalov/stonktrooper/main/media';
 const STONKTROOPER_PAIRS = [
-  [{ cdn: 'other/stonktrooper-frontpage.webp', raw: 'frontpage.png' }, { cdn: 'other/stonktrooper-2.webp', raw: 'image-2.png' }],
-  [{ cdn: 'other/stonktrooper-3.webp', raw: 'image-3.png' }, { cdn: 'other/stonktrooper-4.webp', raw: 'image-4.png' }],
-  [{ cdn: 'other/stonktrooper-5.webp', raw: 'image-5.png' }, { cdn: 'other/stonktrooper-7.webp', raw: 'image-7.png' }]
+  [{ cdn: 'ideas/stonktrooper-2.webp', raw: 'image-2.png' }, { cdn: 'ideas/stonktrooper-3.webp', raw: 'image-3.png' }],
+  [{ cdn: 'ideas/stonktrooper-4.webp', raw: 'image-4.png' }, { cdn: 'ideas/stonktrooper-5.webp', raw: 'image-5.png' }],
+  [{ cdn: 'ideas/stonktrooper-6.webp', raw: 'image-6.png' }, { cdn: 'ideas/stonktrooper-7.webp', raw: 'image-7.png' }]
 ];
 
 function renderIdeasShowcase() {
-  const folyImg = resolveMediaUrl('other/foly-preview.webp');
-  const antsImg = resolveMediaUrl('other/ants-preview.webp');
+  const folyImg = resolveMediaUrl('ideas/foly-preview.webp');
+  const antsImg = resolveMediaUrl('ideas/ants-preview.webp');
   return `
     <section class="home-section ideas-showcase-section">
       <div class="home-content">
@@ -66,11 +67,9 @@ function renderIdeasShowcase() {
                   id="stonk-trailer"
                   autoplay
                   muted
-                  loop
                   playsinline
                   preload="auto"
                   poster="${STONKTROOPER_CDN_POSTER}">
-                  <source src="assets/ideas/stonktrooper-trailer.mp4#t=3.5" type="video/mp4">
                 </video>
                 <div class="stonk-pair-stage" id="stonk-pair-stage" aria-hidden="true">
                   <div class="stonk-pair-slot"><img id="stonk-pair-left" class="no-lightbox" alt=""></div>
@@ -81,7 +80,7 @@ function renderIdeasShowcase() {
                 <div class="idea-window-head">
                   <h3>Stonktrooper</h3>
                 </div>
-                <p class="idea-window-sub">Аркаден рънър по борсови графики.</p>
+                <p class="idea-window-sub">Аркаден рънър върху борсови графики.</p>
               </div>
             </article>
 
@@ -104,7 +103,7 @@ function renderIdeasShowcase() {
 
             <article class="idea-window" role="link" tabindex="0" data-href="experiences/foly/index.html" aria-label="Отвори FOLY.">
               <div class="idea-window-stage">
-                <img src="${folyImg}" data-media-src="other/foly-preview.webp" alt="FOLY." loading="lazy" class="idea-stage-img no-lightbox">
+                <img src="${folyImg}" data-media-src="ideas/foly-preview.webp" alt="FOLY." loading="lazy" class="idea-stage-img no-lightbox">
               </div>
               <div class="idea-window-body">
                 <div class="idea-window-head">
@@ -116,13 +115,13 @@ function renderIdeasShowcase() {
 
             <article class="idea-window" role="link" tabindex="0" data-href="experiences/ants/index.html" aria-label="Отвори Ants">
               <div class="idea-window-stage">
-                <img src="${antsImg}" data-media-src="other/ants-preview.webp" alt="Ants" loading="lazy" class="idea-stage-img no-lightbox">
+                <img src="${antsImg}" data-media-src="ideas/ants-preview.webp" alt="Ants" loading="lazy" class="idea-stage-img no-lightbox">
               </div>
               <div class="idea-window-body">
                 <div class="idea-window-head">
                   <h3>Ants</h3>
                 </div>
-                <p class="idea-window-sub">Бързи скриптове и Web Workers в браузъра.</p>
+                <p class="idea-window-sub">Колония от изолирани Web Workers.</p>
               </div>
             </article>
           </div>
@@ -504,15 +503,42 @@ export function initLandingPage() {
   const stonkVideo = document.getElementById('stonk-trailer');
   const stonkLeft = document.getElementById('stonk-pair-left');
   const stonkRight = document.getElementById('stonk-pair-right');
-  if (stonkPairStage && stonkLeft && stonkRight) {
-    let pairIndex = 0;
-    let showingPair = false;
+  if (stonkPairStage && stonkVideo && stonkLeft && stonkRight) {
     if (window.__stonkRotationTimer) {
       clearTimeout(window.__stonkRotationTimer);
       window.__stonkRotationTimer = null;
     }
 
-    // Preload pair images from Cloudflare WebP (with GitHub fallback if CDN hasn't synced yet)
+    // Ensure muted autoplay policy holds when injected via innerHTML
+    stonkVideo.muted = true;
+    stonkVideo.defaultMuted = true;
+    stonkVideo.playsInline = true;
+
+    let fallbackUsed = false;
+    const startTrailerFallback = () => {
+      if (fallbackUsed) return;
+      fallbackUsed = true;
+      stonkVideo.src = `${STONKTROOPER_RAW_BASE}/stonktrooper-trailer.mp4`;
+      stonkVideo.load();
+      stonkVideo.play().catch(() => {});
+    };
+    stonkVideo.src = STONKTROOPER_TRAILER_CDN;
+    stonkVideo.load();
+    stonkVideo.play().catch(() => {
+      if (stonkVideo.error || stonkVideo.networkState === 3) startTrailerFallback();
+    });
+    // clone-guard.js intercepts capture-phase error events, so watch media state directly until loaded
+    const errPoll = setInterval(() => {
+      if (!document.body.contains(stonkVideo) || fallbackUsed || stonkVideo.readyState >= 2) {
+        clearInterval(errPoll);
+        return;
+      }
+      if (stonkVideo.error || stonkVideo.networkState === 3) {
+        clearInterval(errPoll);
+        startTrailerFallback();
+      }
+    }, 150);
+
     const setPairImg = (imgEl, item) => {
       imgEl.onerror = () => {
         imgEl.onerror = null;
@@ -525,10 +551,6 @@ export function initLandingPage() {
       setPairImg(img, item);
     });
 
-    const scheduleNext = (delay) => {
-      window.__stonkRotationTimer = setTimeout(advanceShowcase, delay);
-    };
-
     const showPair = (idx) => {
       const pair = STONKTROOPER_PAIRS[idx];
       setPairImg(stonkLeft, pair[0]);
@@ -538,23 +560,30 @@ export function initLandingPage() {
       stonkPairStage.classList.add(`effect-${idx}`, 'is-visible');
     };
 
-    const advanceShowcase = () => {
+    const runPairsSequence = (idx) => {
       if (!document.body.contains(stonkPairStage)) return;
-      if (!showingPair) {
-        const idx = pairIndex % STONKTROOPER_PAIRS.length;
-        pairIndex++;
-        showPair(idx);
-        showingPair = true;
-        scheduleNext(3600);
-      } else {
+      if (idx >= STONKTROOPER_PAIRS.length) {
+        // After all 3 pairs finish, replay full video from the beginning
         stonkPairStage.classList.remove('is-visible', 'effect-0', 'effect-1', 'effect-2');
-        stonkVideo?.play?.().catch(() => {});
-        showingPair = false;
-        scheduleNext(5500);
+        stonkVideo.currentTime = 0;
+        stonkVideo.play().catch(() => {});
+        return;
+      }
+      if (idx > 0) {
+        stonkPairStage.classList.remove('is-visible');
+        window.__stonkRotationTimer = setTimeout(() => {
+          if (!document.body.contains(stonkPairStage)) return;
+          showPair(idx);
+          window.__stonkRotationTimer = setTimeout(() => runPairsSequence(idx + 1), 3500);
+        }, 260);
+      } else {
+        showPair(0);
+        window.__stonkRotationTimer = setTimeout(() => runPairsSequence(1), 3500);
       }
     };
 
-    scheduleNext(5500);
+    // Play entire trailer first; on end show (2+3), (4+5), (6+7), then restart video
+    stonkVideo.addEventListener('ended', () => runPairsSequence(0));
   }
 
   const slider = document.getElementById('exp-slider');

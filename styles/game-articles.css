@@ -43,7 +43,7 @@
   inset: 0;
   background-image:
     linear-gradient(180deg, rgba(6, 32, 43, 0.05) 0%, rgba(6, 32, 43, 0.78) 62%, #06202b 100%),
-    url('../materials/mellowfin/island.png');
+    url('https://it-media-assets.pages.dev/blog/mellowfin/island.webp');
   background-size: 118% auto;
   background-position: center 8%;
   background-repeat: no-repeat;
@@ -70,7 +70,7 @@
   inset: 0;
   background-image:
     linear-gradient(180deg, rgba(11, 18, 32, 0.1) 0%, rgba(11, 18, 32, 0.82) 62%, #0b1220 100%),
-    url('../materials/stonktrooper/desktop-home-page.webp');
+    url('https://it-media-assets.pages.dev/blog/stonktrooper/desktop-home-page.webp');
   background-size: cover;
   background-position: center 18%;
   background-repeat: no-repeat;

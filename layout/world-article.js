@@ -4,6 +4,7 @@ import { globeViewerMarkup, initGlobeViewers } from './globe-viewer.js';
 import { openLightbox, closeLightbox } from '../components/lightbox.js';
 import { shelfMarkup, warpDemoMarkup, fusionDemoMarkup, certificateDemoMarkup, initWorldDemos, applyDiminishingDelta } from './world-demos.js';
 import { SCENERY } from './world-scenery.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
 // One post, two parts. The first part is the story of a world on a globe in three views: the finished dioramas one by one, then the
 // globe of hexagonal cells, then the dioramas on the globe, and after them a gallery of 3D rooms. The second part is about a secret drop
@@ -15,8 +16,8 @@ import { SCENERY } from './world-scenery.js';
 const ROOMS = SCENERY.map((images, index) => ({
   title: `Зона ${index + 1}`,
   images: images.map(([file, width, height], position) => ({
-    src: `materials/globe/scenery/${file}`,
-    large: `materials/globe/scenery/${file.replace(/\.webp$/, '-l.webp')}`,
+    src: resolveMediaUrl(`blog/globe/scenery/${file}`),
+    large: resolveMediaUrl(`blog/globe/scenery/${file.replace(/\.webp$/, '-l.webp')}`),
     width,
     height,
     alt: `Зона ${index + 1}, картина ${position + 1}: рисуван изглед към сцена от зоната.`
@@ -48,7 +49,7 @@ export function renderWorldArticle() {
 
       <header class="tut-header tut-header-split theme-world">
         <div class="tut-header-inner">
-          <div class="tut-header-left"><img class="tut-header-avatar-large gp-header-image" src="materials/globe/cover-square.webp" width="480" height="480" alt="Рисувана ледена сцена с кула над водопади, мостове и остров в морето."></div>
+          <div class="tut-header-left"><img class="tut-header-avatar-large gp-header-image" src="${resolveMediaUrl('blog/globe/cover-square.webp')}" width="480" height="480" alt="Рисувана ледена сцена с кула над водопади, мостове и остров в морето."></div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // THREE.JS (r165) &amp; H3 // CSS 3D // CLOUDFLARE &amp; WEBCRYPTO (ED25519)</div>
             <h1>Сферичен 3D глобус и криптографски сертификати с Three.js, H3, Cloudflare и WebCrypto</h1>

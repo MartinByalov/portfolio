@@ -24,7 +24,7 @@ export function renderSoftwarePage() {
 const SOURCES = [
   {
     name: "Python",
-    logo: "other/pythonLogo.webp",
+    logo: "software/pythonLogo.webp",
     mark: "Py",
     category: "Програмен език",
     desc: "Програмен език, с който учениците могат да преминат от алгоритми към реален код.",
@@ -33,7 +33,7 @@ const SOURCES = [
   },
   {
     name: "PyCharm",
-    logo: "other/pycharmLogo.webp",
+    logo: "software/pycharmLogo.webp",
     mark: "PC",
     category: "Разработка",
     desc: "Интегрирана среда за разработка, създадена специално за Python.",
@@ -42,7 +42,7 @@ const SOURCES = [
   },
   {
     name: "Visual Studio Code",
-    logo: "other/visualStudioCodeLogo.webp",
+    logo: "software/visualStudioCodeLogo.webp",
     mark: "VS",
     category: "Разработка",
     desc: "Лек и разширяем редактор за програмиране с огромна екосистема от разширения.",
@@ -51,7 +51,7 @@ const SOURCES = [
   },
   {
     name: "Mozilla Firefox",
-    logo: "other/mozillaFirefoxLogo.webp",
+    logo: "software/mozillaFirefoxLogo.webp",
     mark: "Fx",
     category: "Уеб",
     desc: "Отворен уеб браузър за работа и експериментиране със съвременни уеб технологии.",
@@ -60,7 +60,7 @@ const SOURCES = [
   },
   {
     name: "GIMP",
-    logo: "other/gimpLogo.webp",
+    logo: "software/gimpLogo.webp",
     mark: "GP",
     category: "Графика",
     desc: "Свободен инструмент за обработка и редактиране на изображения.",
@@ -69,7 +69,7 @@ const SOURCES = [
   },
   {
     name: "Inkscape",
-    logo: "other/inkscapeLogo.webp",
+    logo: "software/inkscapeLogo.webp",
     mark: "IS",
     category: "Графика",
     desc: "Векторен графичен редактор за създаване на илюстрации, диаграми и графични проекти.",
@@ -78,7 +78,7 @@ const SOURCES = [
   },
   {
     name: "BCUninstaller",
-    logo: "other/bcuninstallerLogo.webp",
+    logo: "software/bcuninstallerLogo.webp",
     mark: "BC",
     category: "Система",
     desc: "Инструмент за управление и премахване на инсталиран софтуер от Windows.",
@@ -87,7 +87,7 @@ const SOURCES = [
   },
   {
     name: "Microsoft Clipchamp",
-    logo: "other/microsoftClipchampLogo.webp",
+    logo: "software/microsoftClipchampLogo.webp",
     mark: "CC",
     category: "Видео",
     desc: "Инструмент за създаване и редактиране на видео съдържание.",
@@ -96,7 +96,7 @@ const SOURCES = [
   },
   {
     name: "Node.js",
-    logo: "other/nodeJsLogo.webp",
+    logo: "software/nodeJsLogo.webp",
     mark: "JS",
     category: "Разработка",
     desc: "JavaScript runtime среда за изграждане на приложения извън браузъра.",
@@ -105,7 +105,7 @@ const SOURCES = [
   },
   {
     name: "XAMPP",
-    logo: "other/xamppLogo.webp",
+    logo: "software/xamppLogo.webp",
     mark: "X",
     category: "Web Development",
     desc: "Локална среда за разработка с Apache, MariaDB, PHP и Perl.",
@@ -114,7 +114,7 @@ const SOURCES = [
   },
   {
     name: "WinRAR",
-    logo: "other/winrarLogo.webp",
+    logo: "software/winrarLogo.webp",
     mark: "WR",
     category: "Система",
     desc: "Инструмент за компресиране, архивиране и управление на файлове.",

@@ -1,0 +1,31 @@
+<!doctype html><html><body><div id="root"></div><pre id="result">RUNNING</pre>
+<script type="module">
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import { LessonStage } from '/src/components/stage/LessonStage.tsx';
+import { sampleLesson } from '/src/data/sampleLesson.ts';
+import { prepareSlideSnapshot, serializeSlide, slideImageUrl } from '/src/utils/slideSnapshot.ts';
+try {
+  await prepareSlideSnapshot();
+  const root = createRoot(document.getElementById('root'));
+  const canvas = document.createElement('canvas'); canvas.width = 1920; canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+  const results = [];
+  for (const number of [1, 13, 17]) {
+    const timings = []; let length = 0;
+    for (let i = 0; i < 30; i++) {
+      const start = performance.now();
+      flushSync(() => root.render(React.createElement(LessonStage, { scene: sampleLesson.scenes[number - 1], sceneLocalTime: 20 + i / 60 })));
+      const svg = serializeSlide(document.getElementById('stage')); length = svg.length;
+      const image = new Image(); image.src = slideImageUrl(svg); await image.decode();
+      ctx.drawImage(image, 0, 0);
+      timings.push(performance.now() - start);
+    }
+    if (length > 400 * 1024) throw new Error(`Oversized frame on slide ${number}: ${length} bytes`);
+    timings.sort((a,b) => a-b);
+    results.push({ slide: number, snapshotKB: Math.round(length / 1024), meanMs: +(timings.reduce((a,b) => a+b,0)/timings.length).toFixed(1), p95Ms: +timings[28].toFixed(1) });
+  }
+  document.getElementById('result').textContent = 'PASS: frame timings ' + JSON.stringify(results);
+} catch (error) { document.getElementById('result').textContent = 'FAIL: ' + error.stack; }
+</script></body></html>

@@ -1,4 +1,5 @@
 import { snippet, figure, escapeHtml, section, summary, block, list, callout } from './game-article-parts.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
 // The Monthly Squeeze event as the deploy workflow of the game sets it (UTC milliseconds).
 export const SQUEEZE_EVENT = { id: 'paper-hands-2026-11', achievementId: 'paper-hands', threshold: 100, startsAt: 1793516400000, endsAt: 1796108400000 };
@@ -24,11 +25,11 @@ const mechanics = [
 
 // Pictures of the Google Play listing and of the game, reduced by scripts/make-stonktrooper-media.py.
 function shots(items) {
-  return `<div class="gp-gallery">${items.map(([file, width, height, alt, caption]) => `<div class="gp-shot"><img src="materials/stonktrooper/${file}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
+  return `<div class="gp-gallery">${items.map(([file, width, height, alt, caption]) => `<div class="gp-shot"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
 }
 
 function tiles(items) {
-  return `<div class="gp-tiles">${items.map(([file, width, height, alt, caption]) => `<div class="gp-tile"><img src="materials/stonktrooper/${file}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
+  return `<div class="gp-tiles">${items.map(([file, width, height, alt, caption]) => `<div class="gp-tile"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
 }
 
 function gallery(inner, caption) {
@@ -37,7 +38,7 @@ function gallery(inner, caption) {
 
 // The trailer of the game: a reduced copy of stonktrooper-preview/google-play/trailer.mp4, loaded only when played.
 function trailer() {
-  return `<div class="gp-video"><video controls preload="none" playsinline poster="materials/stonktrooper/trailer-poster.jpg" width="1280" height="720" aria-label="Трейлърът на играта"><source src="materials/stonktrooper/trailer.mp4" type="video/mp4"></video></div>`;
+  return `<div class="gp-video"><video controls preload="none" playsinline poster="${resolveMediaUrl('blog/stonktrooper/trailer-poster.webp')}" width="1280" height="720" aria-label="Трейлърът на играта"><source src="${resolveMediaUrl('blog/stonktrooper/trailer.mp4')}" type="video/mp4"></video></div>`;
 }
 
 function architecture() {
@@ -69,7 +70,7 @@ export function renderStonktrooperArticle() {
 
       <header class="tut-header tut-header-split theme-stonktrooper">
         <div class="tut-header-inner">
-          <div class="tut-header-left"><img class="tut-header-avatar-large gp-header-image" src="materials/stonktrooper/desktop-home-page.webp" width="960" height="960" alt="Героят на играта с куфарче в едната ръка и шапка в другата."></div>
+          <div class="tut-header-left"><img class="tut-header-avatar-large gp-header-image" src="${resolveMediaUrl('blog/stonktrooper/desktop-home-page.webp')}" width="960" height="960" alt="Героят на играта с куфарче в едната ръка и шапка в другата."></div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // GITHUB PAGES &amp; CLOUDFLARE WORKER // GOOGLE // CANVAS</div>
             <h1>Браузърна игра с вход, запис и месечно събитие</h1>
@@ -101,32 +102,32 @@ export function renderStonktrooperArticle() {
           block('Осем механики в един ред', `<p>Играта е описана с един ред: графикът е нивото, пазарът е врагът, а куфарчето е планът. Свещите са пода, а празнините между тях са пропастите.</p>
               <div class="overview gp-mechanics">${mechanics.map(([icon, title, text]) => `<div class="ov-card"><div class="icon">${icon}</div><h3>${title}</h3><p>${text}</p></div>`).join('')}</div>
               ${gallery(shots([
-                ['store-jump.jpg', 420, 747, 'Търговец с цилиндър скача над графика с куфарче, на което пише TENDIES.', 'Скок над пропастите'],
-                ['store-ride.jpg', 420, 728, 'Маймуни върху китове над графика, кофа с кученце и клоун, и мечка с резачка.', 'Китове, кофи и врагове'],
-                ['store-bosses.jpg', 420, 747, 'Кенгуру боксьор с дълго въже срещу малък герой, камбана и черен лебед над графика.', 'Босовете зад камбаната']
+                ['store-jump.webp', 420, 747, 'Търговец с цилиндър скача над графика с куфарче, на което пише TENDIES.', 'Скок над пропастите'],
+                ['store-ride.webp', 420, 728, 'Маймуни върху китове над графика, кофа с кученце и клоун, и мечка с резачка.', 'Китове, кофи и врагове'],
+                ['store-bosses.webp', 420, 747, 'Кенгуру боксьор с дълго въже срещу малък герой, камбана и черен лебед над графика.', 'Босовете зад камбаната']
               ]))}`),
-          block('Врагът е код, а не картинка', `${figure('stonktrooper/heads.png', 1000, 460, 'Осем глави на мечка и бик, начертани с код: горе за ден, долу за нощ, а във всяка двойка спокойна и нападаща.', 'Бик и мечка, ден и нощ, спокойни и нападащи. Тази картина е начертана от самата функция на играта.')}
+          block('Врагът е код, а не картинка', `${figure('blog/stonktrooper/heads.webp', 1000, 460, 'Осем глави на мечка и бик, начертани с код: горе за ден, долу за нощ, а във всяка двойка спокойна и нападаща.', 'Бик и мечка, ден и нощ, спокойни и нападащи. Тази картина е начертана от самата функция на играта.')}
               <p>Всеки от тези ефекти е само код върху един canvas, затова не иска сървър. Сървър трябва само за онова, което се помни между устройствата: кой е играчът, какъв е записът му и дали е участвал в месечното събитие.</p>`)
         ].join('\n          '))}
 
         ${section('st-progress', 3, 'Прогресията: какво играчът събира и пази', [
           block('Предмети и валути', `<p>Играчът не само бяга. Той събира предмети и ги подрежда. Те са в седем категории: свещи, шапки, куфарче, костюми, обувки, любимци и возила. Цената на един предмет е рецепта от една или повече валути, не само от монети.</p>
               ${gallery(tiles([
-                ['vault-all-time-highness.png', 260, 260, 'Корона от зелени и червени свещи с кръстчета отгоре.', 'All-Time Highness'],
-                ['vault-diamond-hands.png', 260, 260, 'Две ръкавици от син кристал.', 'Diamond Hands'],
-                ['vault-event-horizon.png', 260, 260, 'Тъмно куфарче с черна дупка и лилав пръстен.', 'Event Horizon'],
-                ['vault-liquidation-lid.png', 260, 260, 'Черна шапка с червена свещ като динамит.', 'Liquidation Lid']
+                ['vault-all-time-highness.webp', 260, 260, 'Корона от зелени и червени свещи с кръстчета отгоре.', 'All-Time Highness'],
+                ['vault-diamond-hands.webp', 260, 260, 'Две ръкавици от син кристал.', 'Diamond Hands'],
+                ['vault-event-horizon.webp', 260, 260, 'Тъмно куфарче с черна дупка и лилав пръстен.', 'Event Horizon'],
+                ['vault-liquidation-lid.webp', 260, 260, 'Черна шапка с червена свещ като динамит.', 'Liquidation Lid']
               ]))}
               ${callout(3, 'Тези предмети са козметични и не дават предимство в играта.')}`),
           block('Постижения и седмични задачи', `${gallery(tiles([
-                ['ach-all-time-high.png', 220, 201, 'Картина на постижението All Time High.', 'All Time High'],
-                ['ach-bagholder.png', 220, 176, 'Картина на постижението Bagholder.', 'Bagholder'],
-                ['ach-bear-buster.png', 220, 220, 'Мечка с резачка върху купчина отломки: постижението Bear Buster.', 'Bear Buster'],
-                ['ach-bull-breaker.png', 220, 176, 'Картина на постижението Bull Breaker.', 'Bull Breaker'],
-                ['ach-bulldozer.png', 220, 176, 'Картина на постижението Bulldozer.', 'Bulldozer'],
-                ['ach-coinqueror.png', 220, 220, 'Търговец с корона и скиптър върху купчина монети: постижението Coinqueror.', 'Coinqueror'],
-                ['ach-copiumancer.png', 220, 165, 'Картина на постижението Copiumancer.', 'Copiumancer'],
-                ['ach-hat-collector.png', 220, 176, 'Картина на постижението Hat Collector.', 'Hat Collector']
+                ['ach-all-time-high.webp', 220, 201, 'Картина на постижението All Time High.', 'All Time High'],
+                ['ach-bagholder.webp', 220, 176, 'Картина на постижението Bagholder.', 'Bagholder'],
+                ['ach-bear-buster.webp', 220, 220, 'Мечка с резачка върху купчина отломки: постижението Bear Buster.', 'Bear Buster'],
+                ['ach-bull-breaker.webp', 220, 176, 'Картина на постижението Bull Breaker.', 'Bull Breaker'],
+                ['ach-bulldozer.webp', 220, 176, 'Картина на постижението Bulldozer.', 'Bulldozer'],
+                ['ach-coinqueror.webp', 220, 220, 'Търговец с корона и скиптър върху купчина монети: постижението Coinqueror.', 'Coinqueror'],
+                ['ach-copiumancer.webp', 220, 165, 'Картина на постижението Copiumancer.', 'Copiumancer'],
+                ['ach-hat-collector.webp', 220, 176, 'Картина на постижението Hat Collector.', 'Hat Collector']
               ]))}
               <p>Постиженията броят цели за целия живот на акаунта, например убити врагове, хвърлени куфарчета и дни на вход. Седмичните задачи се броят от началото на седмицата, а не от текущото състояние на портфейла.</p>`)
         ].join('\n          '))}

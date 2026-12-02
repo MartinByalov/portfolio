@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аудио → JSON · Локална транскрипция</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header><span class="badge">ЛОКАЛНА ОБРАБОТКА · БЕЗ API КЛЮЧ</span>
+      <h1>От аудио към <span>JSON.</span></h1>
+      <p>Текст и времеви маркери за всяка дума. Аудиото остава във вашия браузър.</p>
+    </header>
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title">1. Изберете аудио</h2>
+      <label class="upload" for="file">Изберете файл от устройството
+        <input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.webm">
+        <small>MP3, WAV и други формати, които браузърът може да декодира · до 50 MB / 15 минути</small>
+      </label>
+      <p id="file-info">Няма избран файл.</p>
+      <audio id="audio" controls hidden></audio>
+      <label for="language">Език на записа</label>
+      <select id="language">
+        <option value="en">Английски</option>
+        <option value="bg">Български</option>
+        <option value="de">Немски</option>
+        <option value="fr">Френски</option>
+        <option value="es">Испански</option>
+        <option value="it">Италиански</option>
+        <option value="ru">Руски</option>
+      </select>
+      <p class="note">Първото стартиране изтегля Whisper Base и необходимите компоненти — стотици MB. Нужен е интернет за изтеглянето, но аудиото не се изпраща. Обработката на CPU може да отнеме няколко минути.</p>
+      <div class="actions">
+        <button id="start" disabled>Транскрибирай</button>
+        <button id="cancel" class="secondary" hidden>Отказ</button>
+      </div>
+      <div id="status" role="status" aria-live="polite">Изберете файл, за да започнете.</div>
+      <progress id="progress" hidden aria-label="Напредък при изтегляне на текущия файл" max="100"></progress>
+    </section>
+    <section id="result" class="card" hidden aria-labelledby="result-title">
+      <div class="result-heading"><h2 id="result-title">2. Вашият резултат</h2><button id="download">Изтегли JSON</button></div>
+      <p id="summary"></p>
+      <p class="note">Проверете текста и маркерите преди употреба. Whisper може да допуска грешки. Оценките за увереност и липсващите или невалидни времеви маркери са <code>null</code>, а не измислени стойности.</p>
+      <h3>Транскрипция</h3><p id="transcript"></p>
+      <details><summary>Преглед на JSON</summary><pre id="json"></pre></details>
+    </section>
+    <footer>Whisper Base · Transformers.js · WebAssembly<br>Статична страница, без сървър за разпознаване. Не е гарантирана работа офлайн.</footer>
+    <noscript>За обработката е необходим JavaScript.</noscript>
+  </main>
+</body>
+</html>

@@ -2061,6 +2061,7 @@ body.portfolio-mode .main-portfolio-content {
   border: 0;
   transform: scale(0.5);
   transform-origin: 0 0;
+  pointer-events: none;
 }
 .idea-window:hover .idea-window-stage .idea-stage-img {
   transform: scale(1.03);

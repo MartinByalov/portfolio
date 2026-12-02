@@ -1,9 +1,11 @@
+import { resolveMediaUrl } from '../utils/media.js';
+
 // Published examples only. A model is added here after its export is checked.
 export const blenderExamples = [
   {
     id: "stk-001",
     title: "Тревен блок",
-    url: "materials/blender-workflow/models/stk-001.glb",
+    url: resolveMediaUrl("blog/blender/models/stk-001.glb"),
     bytes: 1535012,
     file: "block_geometry.py",
     note: "При нисък и кос ъгъл в някои вдлъбнатини между капките остават известни визуални следи. Техническата проверка не е пълно визуално приемане.",
@@ -13,7 +15,7 @@ export const blenderExamples = [
   {
     id: "stk-002",
     title: "Земен блок",
-    url: "materials/blender-workflow/models/stk-002.glb",
+    url: resolveMediaUrl("blog/blender/models/stk-002.glb"),
     bytes: 862920,
     file: "build_dirt_block.py",
     note: "Работният размер от един метър и bevel от 65 mm са моделиращи решения, а не размери, измерени от изображението. Рисунката не гарантира непрекъснати геоложки слоеве между страните.",
@@ -23,7 +25,7 @@ export const blenderExamples = [
   {
     id: "avatar",
     title: "Аватар",
-    url: "materials/blender-workflow/models/avatar.glb",
+    url: resolveMediaUrl("blog/blender/models/avatar.glb"),
     bytes: 25576,
     file: "avatar_voxels.py",
     note: "Спрайтът показва само предната страна, затова дълбочината е избрана. Главата е 8 воксела дълбока, а торсът 3. Фонът и графиката не са моделирани, а в картинката няма ръце.",
@@ -33,7 +35,7 @@ export const blenderExamples = [
   {
     id: "knight",
     title: "Рицар",
-    url: "materials/blender-workflow/models/knight.glb",
+    url: resolveMediaUrl("blog/blender/models/knight.glb"),
     bytes: 129596,
     file: "knight_parts.py",
     note: "Пропорциите и цветовете са от спрайт, а дълбочината е проектирана. Рогата са по-тънки от спрайта, остриетата на брадвата са къси, а ръцете са кутии. Това е тест на метода и не е пълно съвпадение със спрайта.",

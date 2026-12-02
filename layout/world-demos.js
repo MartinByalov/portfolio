@@ -1,9 +1,11 @@
 // The demos of the second part of the post about the secret drop. The pictures are the real artifacts of the project
-// (materials/void/vault, made by scripts/make-void-data.mjs). The rules are copied from the project:
+// (blog/void/vault on media assets). The rules are copied from the project:
 // the spawn intervals and the loot window from worker.js, the semantic bridges from server/fusion/resolver.mjs,
 // the diminishing returns and the canonical text of a certificate from server/evolution/certificate.mjs.
 
-const DATA = 'materials/void/';
+import { resolveMediaUrl } from '../utils/media.js';
+
+const DATA = 'blog/void/';
 const encoder = new TextEncoder();
 
 // ---------- helpers ----------
@@ -146,7 +148,7 @@ function startShelf(root, vault, open) {
       button.className = 'wd-strip-item';
       button.setAttribute('aria-label', `Артефакт ${item.id}, в пълен размер`);
       const image = document.createElement('img');
-      image.src = `${DATA}vault/${item.file}-s.webp`;
+      image.src = resolveMediaUrl(`${DATA}vault/${item.file}-s.webp`);
       image.width = 320;
       image.height = 320;
       image.alt = '';
@@ -157,7 +159,7 @@ function startShelf(root, vault, open) {
       button.append(image, caption);
       // The second copy only closes the loop for the eyes, it is not for the keyboard or the screen reader.
       if (copy === 1) { button.tabIndex = -1; button.setAttribute('aria-hidden', 'true'); }
-      button.addEventListener('click', () => { if (!moved) open?.(`${DATA}vault/${item.file}-l.webp`, `Артефакт ${item.id}`); });
+      button.addEventListener('click', () => { if (!moved) open?.(resolveMediaUrl(`${DATA}vault/${item.file}-l.webp`), `Артефакт ${item.id}`); });
       track.append(button);
     }
   }
@@ -285,7 +287,7 @@ function startWarp(root, vault) {
       clockOut.textContent = `${Math.round(progress * delay)} мин`;
     }, () => {
       const item = pictures[randomInteger(0, pictures.length - 1)];
-      image.src = `${DATA}vault/${item.file}-s.webp`;
+      image.src = resolveMediaUrl(`${DATA}vault/${item.file}-s.webp`);
       image.alt = `Артефакт ${item.id}`;
       image.hidden = false;
       placeholder.hidden = true;
@@ -425,7 +427,7 @@ export async function initWorldDemos(root = document, open) {
   const certificate = query(root, '[data-cert-demo]');
   const stops = [];
   const load = async name => {
-    const response = await fetch(`${DATA}${name}`);
+    const response = await fetch(resolveMediaUrl(`${DATA}${name}`));
     if (!response.ok) throw new Error(`${name}: ${response.status}`);
     return response.json();
   };

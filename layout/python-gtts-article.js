@@ -1,5 +1,6 @@
 // Blog article: Модули и изкуствен интелект - Текст в говор с gTTS + Flappy Bird Deep Learning
 import { escapeHtml, section, block, callout } from './game-article-parts.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
 const GAME_BIRD_SVG = `<svg class="pg-bird-ico" viewBox="0 0 42 36" width="22" height="19" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FFD700"/><ellipse cx="14" cy="23" rx="9" ry="4.5" transform="rotate(-16 14 23)" fill="rgba(0,0,0,0.16)"/><circle cx="24" cy="14" r="4.8" fill="#ffffff"/><circle cx="25.5" cy="14" r="2.3" fill="#111111"/><polygon points="31,16 39,18 31,21" fill="#FF6B00"/></svg>`;
 
@@ -91,7 +92,7 @@ export function renderPythonGttsArticle() {
       <header class="tut-header tut-header-split theme-python-gtts">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="materials/python-gtts/python-ai-hero.svg" width="900" height="600" alt="Невронна мрежа и звукови вълни за синтез на реч с Python и gTTS.">
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${resolveMediaUrl('blog/python-gtts/python-ai-hero.svg')}" width="900" height="600" alt="Невронна мрежа и звукови вълни за синтез на реч с Python и gTTS.">
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">PYTHON // GTTS &amp; PYGAME // DEEP LEARNING (NEAT)</div>

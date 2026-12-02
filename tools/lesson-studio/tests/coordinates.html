@@ -1,0 +1,62 @@
+<!doctype html><html><body><div id="root" style="width:960px;height:540px"></div><pre id="result">RUNNING</pre>
+<script type="module">
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import { LessonStage } from '/src/components/stage/LessonStage.tsx';
+import { sampleLesson } from '/src/data/sampleLesson.ts';
+import '/src/index.css';
+const assert = (value, message) => { if (!value) throw new Error(message); };
+try {
+  const host = document.getElementById('root');
+  const root = createRoot(host);
+  let copied;
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { copied = text; } } });
+  for (const width of [960, 1280]) {
+    host.style.width = `${width}px`; host.style.height = `${width * 9 / 16}px`;
+    flushSync(() => root.render(React.createElement(LessonStage, { scene: sampleLesson.scenes[16], sceneLocalTime: 54, isCoordMode: true })));
+    assert(host.textContent.includes('COORDS (1920×1080)'), 'Full HD coordinate label');
+    const svg = host.querySelector('svg');
+    for (const [x, y] of [[0, 0], [800, 450], [1600, 900], [400, 225]]) {
+      const p = svg.createSVGPoint(); p.x = x; p.y = y;
+      const screen = p.matrixTransform(svg.getScreenCTM());
+      flushSync(() => svg.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: screen.x, clientY: screen.y })));
+      await new Promise(resolve => setTimeout(resolve, 50));
+      const overlay = host.querySelector('[data-coordinate-overlay]');
+      assert(overlay.getAttribute('viewBox') === '0 0 1920 1080', 'Full HD overlay viewBox');
+      const dot = overlay.querySelector('circle');
+      assert(+dot.getAttribute('cx') === x * 1.2 && +dot.getAttribute('cy') === y * 1.2, 'Scaled pixel coordinates');
+      flushSync(() => svg.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: screen.x, clientY: screen.y })));
+      assert(copied === `x: ${x * 1.2}, y: ${y * 1.2}`, 'Clipboard uses Full HD coordinates');
+    }
+  }
+  const svg = host.querySelector('svg');
+  const click = async () => {
+    const p = svg.createSVGPoint(); p.x = 800; p.y = 450;
+    const screen = p.matrixTransform(svg.getScreenCTM());
+    flushSync(() => svg.dispatchEvent(new MouseEvent('click', { bubbles: true, button: 0, clientX: screen.x, clientY: screen.y })));
+    await new Promise(resolve => setTimeout(resolve, 50));
+  };
+  const originalExec = document.execCommand;
+  try {
+    document.execCommand = command => {
+      assert(command === 'copy', 'Fallback copy command');
+      copied = document.activeElement.value;
+      return true;
+    };
+    for (const api of [undefined, { writeText: async () => { throw new Error('Permission denied'); } }]) {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: api });
+      copied = null;
+      await click();
+      assert(copied === 'x: 960, y: 540', 'Fallback copied coordinates');
+      assert(host.textContent.includes('Копирано!'), 'Success only after successful copy');
+      assert(!document.querySelector('textarea'), 'Temporary copy field removed');
+    }
+    document.execCommand = () => false;
+    await click();
+    assert(host.querySelector('[role="alert"]'), 'Blocked clipboard reports failure');
+    assert(!host.textContent.includes('Копирано!'), 'No false success');
+  } finally { document.execCommand = originalExec; }
+  document.getElementById('result').textContent = 'PASS: Full HD coordinates; clipboard API, missing API and denied-permission fallback; failure feedback and cleanup.';
+} catch (error) { document.getElementById('result').textContent = `FAIL: ${error.stack}`; }
+</script></body></html>

@@ -1,0 +1,38 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b3a; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 900px; padding: 56px 24px; margin: auto; }
+header { margin-bottom: 34px; }
+.badge { font-size: 12px; font-weight: 750; letter-spacing: .1em; color: #226452; }
+h1 { font-size: clamp(32px, 6vw, 54px); letter-spacing: -.045em; margin: 16px 0; }
+h1 span { color: #176b57; }
+p { line-height: 1.65; overflow-wrap: anywhere; }
+header p, footer, .note, small { color: #526474; }
+.card { padding: 28px; background: white; border: 1px solid #dbe4ec; border-radius: 18px; margin-bottom: 24px; box-shadow: 0 8px 25px #23364a05; }
+h2 { margin: 0 0 24px; font-size: 21px; }
+h3 { font-size: 16px; }
+.upload { display: block; border: 2px dashed #a7c7bd; background: #f4faf7; padding: 28px; border-radius: 12px; font-weight: 650; }
+input[type=file] { display: block; margin: 18px 0; max-width: 100%; }
+small { display: block; font-weight: 400; line-height: 1.6; }
+audio { display: block; width: 100%; margin-bottom: 22px; }
+select { display: block; padding: 10px 14px; margin-top: 8px; border: 1px solid #a8b6c4; border-radius: 8px; font: inherit; background: white; }
+.note { font-size: 14px; }
+.actions, .result-heading { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.result-heading { justify-content: space-between; }
+.result-heading h2 { margin: 0; }
+button { background: #176b57; color: white; border: 0; border-radius: 9px; padding: 12px 20px; font: inherit; font-weight: 650; cursor: pointer; }
+button:hover:not(:disabled) { background: #10523f; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.secondary { background: #e7edf2; color: #172b3a; }
+.secondary:hover:not(:disabled) { background: #d2dfe7; }
+:focus-visible { outline: 3px solid #327ebd; outline-offset: 4px; }
+#status { margin-top: 20px; line-height: 1.6; overflow-wrap: anywhere; }
+#status.error { color: #a02525; }
+progress { width: 100%; margin-top: 14px; accent-color: #176b57; }
+#transcript { white-space: pre-wrap; }
+pre { max-height: 450px; overflow: auto; padding: 18px; background: #152b37; color: #ddf1e8; border-radius: 10px; font-size: 13px; }
+details { margin-top: 24px; }
+summary { cursor: pointer; }
+footer { text-align: center; font-size: 13px; line-height: 1.8; }
+[hidden] { display: none !important; }
+@media (max-width: 550px) { main { padding: 30px 14px; } .card { padding: 20px; } .upload { padding: 18px; } }

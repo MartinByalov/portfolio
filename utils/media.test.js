@@ -27,18 +27,18 @@ test('resolves images, glossary illustrations, audio, and video directly from Cl
   assert.equal(resolveMediaUrl('it-8-3-1/smartApp.png'), 'https://it-media-assets.pages.dev/it-8-3-1/smartApp.png');
   assert.equal(resolveGlossaryImageUrl('5G'), 'https://it-media-assets.pages.dev/glossary/5g.webp');
   assert.equal(resolveGlossaryRawUrl('5G'), 'https://it-media-assets.pages.dev/glossary/5g.webp');
-  assert.equal(resolveMediaUrl('other/profile.webp'), 'https://it-media-assets.pages.dev/other/profile.webp');
+  assert.equal(resolveMediaUrl('portfolio/profile.webp'), 'https://it-media-assets.pages.dev/portfolio/profile.webp');
   assert.equal(isVideoMediaPath('it-8-3-1/demo.mp4'), true);
   assert.deepEqual(getMediaCandidates('it-8-3-1/demo.mp4'), [
     'https://it-media-assets.pages.dev/it-8-3-1/demo.mp4'
   ]);
   assert.equal(
-    resolveOptionalDriveMedia('other/blender-knight-card.webp', 'styles/blender-knight-card.png'),
-    'https://it-media-assets.pages.dev/other/blender-knight-card.webp'
+    resolveOptionalDriveMedia('blog/blender/blender-knight-card.webp', 'styles/blender-knight-card.png'),
+    'https://it-media-assets.pages.dev/blog/blender/blender-knight-card.webp'
   );
   assert.equal(
-    resolveOptionalDriveMedia('other/background_sound.mp3', 'audio/background_sound.mp3', { type: 'audio' }),
-    'https://it-media-assets.pages.dev/other/background_sound.mp3'
+    resolveOptionalDriveMedia('about/background_sound.mp3', 'audio/background_sound.mp3', { type: 'audio' }),
+    'https://it-media-assets.pages.dev/about/background_sound.mp3'
   );
 });
 
@@ -87,8 +87,8 @@ test('extracts Drive file IDs and walks local fallback when present', () => {
   let loadCalls = 0;
   const audio = {
     tagName: 'AUDIO',
-    src: 'https://it-media-assets.pages.dev/other/background_sound.mp3',
-    dataset: { mediaSrc: 'other/background_sound.mp3', fallbackLocal: 'audio/background_sound.mp3' },
+    src: 'https://it-media-assets.pages.dev/about/background_sound.mp3',
+    dataset: { mediaSrc: 'about/background_sound.mp3', fallbackLocal: 'audio/background_sound.mp3' },
     getAttribute(k) { return k === 'src' ? this.src : null; },
     load() { loadCalls += 1; }
   };

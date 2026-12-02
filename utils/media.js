@@ -2,7 +2,7 @@
 
 export const DRIVE_MANIFEST_URL = new URL('../data/drive-media-manifest.json', import.meta.url);
 
-const ASSET_SCOPE_RE = /^(?:it-\d+(?:-\d+)*|kaos-\d+(?:-\d+)*|python-\d+(?:-\d+)*|other|glossary)\//i;
+const ASSET_SCOPE_RE = /^(?:it-\d+(?:-\d+)*|kaos-\d+(?:-\d+)*|python-\d+(?:-\d+)*|software|portfolio|about|ideas|blog|glossary)\//i;
 
 const MEDIA_KEYS = new Set([
   'src',
@@ -188,10 +188,10 @@ export function normalizeAssetPath(value) {
     .replace(/^\.\//, '')
     .replace(/^\/assets\//, '')
     .replace(/^assets\//, '')
-    .replace(/^\/images\//, 'other/')
-    .replace(/^images\//, 'other/')
-    .replace(/^\/src\/assets\/images\//, 'other/')
-    .replace(/^src\/assets\/images\//, 'other/');
+    .replace(/^\/images\//, 'portfolio/')
+    .replace(/^images\//, 'portfolio/')
+    .replace(/^\/src\/assets\/images\//, 'portfolio/')
+    .replace(/^src\/assets\/images\//, 'portfolio/');
   return ASSET_SCOPE_RE.test(normalized) ? normalized : '';
 }
 

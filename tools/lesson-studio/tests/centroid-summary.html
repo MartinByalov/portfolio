@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><title>Centroid summary checks</title></head>
+<body><div id="result">RUNNING</div><div id="stage" style="width:1600px;height:900px;position:relative"></div>
+<script type="module">
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import { Slide17Connections } from '/src/components/slides/Slide17Connections.tsx';
+import { sampleLesson, getSceneDuration } from '/src/data/sampleLesson.ts';
+import { AudioEngine } from '/src/audio/AudioEngine.ts';
+import { serializeSlide, slideImageUrl } from '/src/utils/slideSnapshot.ts';
+import '/src/index.css';
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+try {
+  const stage = document.getElementById('stage');
+  const root = createRoot(stage);
+  const render = time => flushSync(() => root.render(React.createElement(Slide17Connections, { sceneLocalTime: time })));
+  const scene = sampleLesson.scenes.at(-1);
+  assert(scene.sceneNumber === 17 && scene.title === 'One point - many connections', 'Final scene and unnumbered title');
+  assert(Math.abs(getSceneDuration(scene) - 55.78) < 0.001, '2.5 second silent hold');
+  render(0);
+  assert(stage.querySelector('#slide17-ratio').getAttribute('opacity') === '0', 'Callouts initially hidden');
+  render(17);
+  assert(Number(stage.querySelector('#slide17-halves').getAttribute('opacity')) > 0, 'Two-area beat');
+  render(53.28);
+  const finalMarkup = stage.innerHTML;
+  const exported = serializeSlide(stage);
+  assert(!exported.includes('\u20d7'), 'No font-dependent combining vector arrows');
+  const parsed = new DOMParser().parseFromString(exported, 'image/svg+xml');
+  assert(parsed.querySelectorAll('#slide17-vectors [data-vector-arrow]').length === 4, 'All four vector arrows preserved in export');
+  const image = new Image(); image.src = slideImageUrl(exported); await image.decode();
+  const canvas = document.createElement('canvas'); canvas.width = 1920; canvas.height = 1080;
+  const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0);
+  for (const [x, y] of [[35, 88], [112, 75], [164, 75], [216, 75]]) {
+    const pixels = ctx.getImageData(Math.floor((835 + x - 10) * 1.2), Math.floor((725 + y - 32) * 1.2), 27, 13).data;
+    let blue = 0;
+    for (let i = 0; i < pixels.length; i += 4) if (pixels[i] < 100 && pixels[i + 2] > 150) blue++;
+    assert(blue > 10, `Vector arrow painted at ${x},${y}`);
+  }
+  for (const id of ['medians-card', 'ratio', 'areas-card', 'vectors', 'balance', 'key']) {
+    assert(stage.querySelector(`#slide17-${id}`).getAttribute('opacity') === '1', `Final ${id} visible`);
+  }
+  const ticks = [...stage.querySelectorAll('[data-tick-count]')].map(g => [Number(g.dataset.tickCount), g.children.length]);
+  assert(ticks.map(([count]) => count).join(',') === '2,2,1,1,3,3', 'Consistent midpoint convention');
+  assert(ticks.every(([count, children]) => count === children), 'Tick counts rendered');
+  const polygons = [...stage.querySelectorAll('#slide17-six polygon')];
+  const areas = polygons.map(p => {
+    const pts = p.getAttribute('points').split(' ').map(pair => pair.split(',').map(Number));
+    return Math.abs(pts.reduce((sum, [x,y], i) => { const [nx,ny] = pts[(i+1)%3]; return sum+x*ny-y*nx; }, 0))/2;
+  });
+  assert(areas.length === 6 && areas.every(area => Math.abs(area - areas[0]) < 0.001), 'Six exactly equal areas');
+  render(55.78);
+  assert(stage.innerHTML === finalMarkup, 'Final hold completely static');
+  render(7); render(53.28);
+  assert(stage.innerHTML === finalMarkup, 'Seeking is deterministic');
+  const engine = new AudioEngine(sampleLesson);
+  const resolved = engine.resolveTime(sampleLesson.totalDuration - 1);
+  assert(resolved.sceneIndex === 16 && resolved.sceneLocalTime > 53.28, 'Playback resolves final hold to slide 17');
+  engine.destroy();
+  document.getElementById('result').textContent = 'PASS: final scene, title, narration hold, callouts, midpoint marks, six equal areas, deterministic seeking and static ending.';
+} catch (error) { document.getElementById('result').textContent = `FAIL: ${error.stack}`; }
+</script></body></html>

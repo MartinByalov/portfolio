@@ -5,7 +5,10 @@
 // The cells, the loader of the packages, the lights and the mouse navigation of the globe are the files of the globe project
 // (see scripts/make-globe-viewer-data.mjs). Three.js r165 is the revision the packages were compiled with.
 
-const BASE = 'materials/globe/runtime/';
+import { resolveMediaUrl } from '../utils/media.js';
+
+const VENDOR_BASE = 'vendor/globe/';
+const ASSET_BASE = 'blog/globe/runtime/';
 const RADIUS = 260;
 const SURFACE_RADIUS = RADIUS - 1.8 * (RADIUS / 205) * 0.82;
 const OUTLINE_RADIUS = 260.38;
@@ -133,9 +136,9 @@ async function startViewer(element) {
   let THREE, loader, data;
   try {
     [THREE, loader, data] = await Promise.all([
-      import(`../${BASE}three/three.module.js`),
-      import(`../${BASE}scripts/runtime/globe-zone-loader.js`),
-      fetch(`${BASE}cells.json`).then(response => { if (!response.ok) throw new Error(`cells.json: ${response.status}`); return response.json(); })
+      import(`../${VENDOR_BASE}three/three.module.js`),
+      import(`../${VENDOR_BASE}scripts/runtime/globe-zone-loader.js`),
+      fetch(resolveMediaUrl(`${ASSET_BASE}cells.json`)).then(response => { if (!response.ok) throw new Error(`cells.json: ${response.status}`); return response.json(); })
     ]);
   } catch (error) {
     say(`Viewer-ът не е достъпен (${error.message}).`);
@@ -422,7 +425,7 @@ async function startViewer(element) {
       say(`Зареждане на зона ${number} (${megabytes(item.bytes)})...`);
       const started = performance.now();
       try {
-        const zone = await loader.loadCompiledGlobeZone(item.id);
+        const zone = await loader.loadCompiledGlobeZone(item.id, resolveMediaUrl(ASSET_BASE));
         // The authored light columns of the first zone are removed, as in the project.
         if (item.id === 'TZ-001') {
           const doomed = [];

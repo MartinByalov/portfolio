@@ -85,10 +85,10 @@ export async function initOtherPage(subRoute) {
 // Catalog cards view
 // =============================================================
 function renderCardsCatalog() {
-  const blenderCardBg = resolveMediaUrl('other/blender-knight-card.webp');
-  const nftCardBg = resolveMediaUrl('other/avatar.webp');
+  const blenderCardBg = resolveMediaUrl('blog/blender/blender-knight-card.webp');
+  const nftCardBg = resolveMediaUrl('blog/stonktrooper/avatar.webp');
   const chartsCardBg = resolveMediaUrl('it-8-1/chartTypesPNG.webp');
-  const firestoreCardBg = resolveMediaUrl('other/firestore-classroom-bg.webp');
+  const firestoreCardBg = resolveMediaUrl('blog/firestore/firestore-classroom-bg.webp');
   return `
     <div class="other-catalog-container">
       <div class="other-cards-grid">
@@ -134,7 +134,7 @@ function renderCardsCatalog() {
             <div class="other-card-body">
               <h2 class="other-card-title">От blueprint до 3D модел с Blender и AI</h2>
               <p class="other-card-desc">
-                Какво са Blender и Blender MCP и как от изображение се стига до 3D модел. С четири модела, които можеш да завъртиш.
+                Какво са Blender и Blender MCP и как от изображение се стига до 3D модел.
               </p>
             </div>
 
@@ -315,7 +315,7 @@ function renderCardsCatalog() {
 // Firestore collections article
 // =============================================================
 function renderFirestoreCollectionsTutorial() {
-  const firestoreHeroSrc = resolveMediaUrl('other/firestore-classroom-bg.webp');
+  const firestoreHeroSrc = resolveMediaUrl('blog/firestore/firestore-classroom-bg.webp');
   return `
     <div class="tutorial-view-container firestore-article">
       <div class="tutorial-top-bar">
@@ -327,7 +327,7 @@ function renderFirestoreCollectionsTutorial() {
       <header class="tut-header tut-header-split theme-firestore">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${firestoreHeroSrc}" data-media-src="other/firestore-classroom-bg.webp" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" width="900" height="650" alt="Схема на документи в Firestore." />
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${firestoreHeroSrc}" data-media-src="blog/firestore/firestore-classroom-bg.webp" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" width="900" height="650" alt="Схема на документи в Firestore." />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">FIREBASE // CLOUD FIRESTORE</div>
@@ -514,7 +514,7 @@ function renderNftTutorial() {
       <header class="tut-header tut-header-split">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img src="${resolveMediaUrl('other/avatar.webp')}" data-media-src="other/avatar.webp" alt="Stonks Avatar" class="tut-header-avatar-large" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" />
+            <img src="${resolveMediaUrl('blog/stonktrooper/avatar.webp')}" data-media-src="blog/stonktrooper/avatar.webp" alt="Stonks Avatar" class="tut-header-avatar-large" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // JAVASCRIPT &amp; HTML5 CANVAS // THE STONKS</div>

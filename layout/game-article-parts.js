@@ -1,4 +1,5 @@
 // Small building blocks shared by the two game blog posts (Mellowfin and Stonktrooper).
+import { resolveMediaUrl } from '../utils/media.js';
 
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
@@ -10,13 +11,17 @@ export function snippet(id, title, code) {
 }
 
 export function figure(file, width, height, alt, caption) {
-  return `<figure class="gp-figure"><img src="materials/${file}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><figcaption>${caption}</figcaption></figure>`;
+  const rel = file.startsWith('blog/') ? file : `blog/${file}`;
+  return `<figure class="gp-figure"><img src="${resolveMediaUrl(rel)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><figcaption>${caption}</figcaption></figure>`;
 }
 
 // Stacked same-size image layers toggled cleanly via radio inputs without JS: layers [{ label, file, alt }]
 export function layerSwitch(name, width, height, layers, caption) {
   const inputs = layers.map((layer, index) => `<input type="radio" name="${name}" id="${name}-${index}" class="gp-layer-input"${index === 0 ? ' checked' : ''}><label for="${name}-${index}" class="gp-layer-button">${escapeHtml(layer.label)}</label>`).join('');
-  const images = layers.map((layer, index) => `<img src="materials/${layer.file}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(layer.alt)}">`).join('');
+  const images = layers.map(layer => {
+    const rel = layer.file.startsWith('blog/') ? layer.file : `blog/${layer.file}`;
+    return `<img src="${resolveMediaUrl(rel)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(layer.alt)}">`;
+  }).join('');
   return `<figure class="gp-figure"><div class="gp-switch" role="radiogroup" aria-label="Слой на картината"><div class="gp-layer-buttons">${inputs}</div><div class="gp-stack" style="aspect-ratio:${width}/${height}">${images}</div></div><figcaption>${caption}</figcaption></figure>`;
 }
 

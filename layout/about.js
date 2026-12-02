@@ -53,11 +53,19 @@ async function hashGateCode(code) {
   return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+let pendingGateSuccess = null;
+
 function unlockGate() {
   try { sessionStorage.setItem(GATE_STORAGE_KEY, '1'); } catch (err) {}
   clearGateAttempts();
   closeGate();
-  location.hash = '#/portfolio';
+  const next = pendingGateSuccess;
+  pendingGateSuccess = null;
+  if (typeof next === 'function') {
+    next();
+  } else {
+    location.hash = '#/portfolio';
+  }
 }
 
 function showGateError(message) {
@@ -128,10 +136,10 @@ export function isPortfolioUnlocked() {
 }
 
 export function renderAboutPage() {
-  const audioSrc = resolveMediaUrl('other/background_sound.mp3', { isVideo: true });
-  const wallpaperUrl = resolveMediaUrl('other/loginWallpaper.webp');
+  const audioSrc = resolveMediaUrl('about/background_sound.mp3', { isVideo: true });
+  const wallpaperUrl = resolveMediaUrl('about/loginWallpaper.webp');
   return `
-    <audio id="about-bgMusic" src="${audioSrc}" data-media-src="other/background_sound.mp3" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" autoplay loop preload="auto"></audio>
+    <audio id="about-bgMusic" src="${audioSrc}" data-media-src="about/background_sound.mp3" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" autoplay loop preload="auto"></audio>
 
     <section class="about-hero-wrapper" style="background-image: url('${wallpaperUrl}');">
       <div class="about-hero-overlay"></div>
@@ -228,11 +236,23 @@ async function tryGateCode() {
   failGateCode();
 }
 
-function openPortfolioGate() {
+export function openPortfolioGate(optionsOrCallback = null) {
+  const isOpts = optionsOrCallback && typeof optionsOrCallback === 'object' && !(optionsOrCallback instanceof Event);
+  const next = typeof optionsOrCallback === 'function'
+    ? optionsOrCallback
+    : isOpts && typeof optionsOrCallback.onUnlocked === 'function'
+      ? optionsOrCallback.onUnlocked
+      : null;
+  const title = isOpts && typeof optionsOrCallback.title === 'string' && optionsOrCallback.title.trim()
+    ? optionsOrCallback.title.trim()
+    : 'Защитено портфолио';
+
   if (isPortfolioUnlocked()) {
-    location.hash = '#/portfolio';
+    if (next) next();
+    else location.hash = '#/portfolio';
     return;
   }
+  pendingGateSuccess = next;
   closeGate();
   const overlay = document.createElement('div');
   overlay.id = 'code-gate-overlay';
@@ -240,7 +260,7 @@ function openPortfolioGate() {
   overlay.innerHTML = `
     <div class="code-gate" role="dialog" aria-modal="true" aria-label="Въведи код за достъп">
       <div class="code-gate-icon"><i class="fas fa-lock"></i></div>
-      <h3>Защитено портфолио</h3>
+      <h3></h3>
       <p>Моля въведете код за достъп</p>
       <div class="code-gate-digits">
         <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="0">
@@ -256,6 +276,7 @@ function openPortfolioGate() {
         <button type="button" class="code-gate-ok" id="code-gate-ok">Вход</button>
       </div>
     </div>`;
+  overlay.querySelector('h3').textContent = title;
   document.body.appendChild(overlay);
   requestAnimationFrame(() => overlay.classList.add('open'));
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeGate(); });

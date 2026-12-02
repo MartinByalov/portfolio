@@ -15,23 +15,23 @@ const ZADANIE_TOOLS = [
 ];
 
 const TRAINING_TOOLS = [
-  { img: 'other/smartestIcon.webp',        alt: 'SmarTest',          label: 'СмарТест',        href: 'https://www.smartest.bg/', compactIcon: true },
-  { img: 'other/googleClassroomIcon.webp', alt: 'Google Classroom',  label: 'Google Classroom', href: 'https://edu.google.com/workspace-for-education/products/classroom/', compactIcon: true },
-  { img: 'other/prepodavameBgIcon.webp',     alt: 'Prepodavame.bg',    label: 'Prepodavame.bg',    href: 'https://prepodavame.bg/', compactIcon: true },
-  { img: 'other/uchaSeIcon.webp',          alt: 'Ucha.se',           label: 'Уча.се',            href: 'https://ucha.se/', compactIcon: true },
-  { img: 'other/dominoIcon.webp',          alt: 'Domino Pub.',       label: 'Изд. ДОМИНО',       href: 'https://ebook.domino.bg/', compactIcon: true },
-  { img: 'other/smartdrawIcon.webp',       alt: 'SmartDraw',         label: 'SmartDraw',         href: 'https://www.smartdraw.com/', compactIcon: true },
-  { img: 'other/sqliteOnlineIcon.webp',       alt: 'SQLite Online',     label: 'SQLite Online',     href: 'https://sqliteonline.com/', compactIcon: true },
-  { img: 'other/logicLyIcon.webp',         alt: 'Logic.ly',          label: 'Logic.ly',          href: 'https://logic.ly/demo/', compactIcon: true },
-  { img: 'other/vsCodeIcon.webp', alt: 'VS Code', label: 'VS Code', href: 'https://code.visualstudio.com/', compactIcon: true },
-  { img: 'other/canvaIcon.webp', alt: 'Canva', label: 'Canva', href: 'https://www.canva.com/', compactIcon: true },
-  { img: 'other/pycharmIcon.webp', alt: 'PyCharm', label: 'PyCharm', href: 'https://www.jetbrains.com/pycharm/', compactIcon: true },
-  { img: 'other/phpmyadminIcon.webp', alt: 'phpMyAdmin', label: 'phpMyAdmin', href: 'https://www.phpmyadmin.net/', compactIcon: true },
-  { img: 'other/adobeIllustratorIcon.webp', alt: 'Adobe Illustrator', label: 'Adobe Illustrator', href: 'https://www.adobe.com/products/illustrator.html', compactIcon: true },
-  { img: 'other/adobePhotoshopIcon.webp', alt: 'Adobe Photoshop', label: 'Adobe Photoshop', href: 'https://www.adobe.com/products/photoshop.html', compactIcon: true },
-  { img: 'other/renderIcon.webp', alt: 'Render', label: 'Render', href: 'https://render.com/', compactIcon: true },
-  { img: 'other/botpressIcon.webp', alt: 'Botpress', label: 'Botpress', href: 'https://botpress.com/', compactIcon: true },
-  { img: 'other/notebooklmIcon.webp', alt: 'NotebookLM', label: 'NotebookLM', href: 'https://notebooklm.google.com/', compactIcon: true }
+  { img: 'portfolio/smartestIcon.webp',        alt: 'SmarTest',          label: 'СмарТест',        href: 'https://www.smartest.bg/', compactIcon: true },
+  { img: 'portfolio/googleClassroomIcon.webp', alt: 'Google Classroom',  label: 'Google Classroom', href: 'https://edu.google.com/workspace-for-education/products/classroom/', compactIcon: true },
+  { img: 'portfolio/prepodavameBgIcon.webp',     alt: 'Prepodavame.bg',    label: 'Prepodavame.bg',    href: 'https://prepodavame.bg/', compactIcon: true },
+  { img: 'portfolio/uchaSeIcon.webp',          alt: 'Ucha.se',           label: 'Уча.се',            href: 'https://ucha.se/', compactIcon: true },
+  { img: 'portfolio/dominoIcon.webp',          alt: 'Domino Pub.',       label: 'Изд. ДОМИНО',       href: 'https://ebook.domino.bg/', compactIcon: true },
+  { img: 'portfolio/smartdrawIcon.webp',       alt: 'SmartDraw',         label: 'SmartDraw',         href: 'https://www.smartdraw.com/', compactIcon: true },
+  { img: 'portfolio/sqliteOnlineIcon.webp',       alt: 'SQLite Online',     label: 'SQLite Online',     href: 'https://sqliteonline.com/', compactIcon: true },
+  { img: 'portfolio/logicLyIcon.webp',         alt: 'Logic.ly',          label: 'Logic.ly',          href: 'https://logic.ly/demo/', compactIcon: true },
+  { img: 'software/visualStudioCodeLogo.webp', alt: 'VS Code', label: 'VS Code', href: 'https://code.visualstudio.com/', compactIcon: true },
+  { img: 'portfolio/canvaIcon.webp', alt: 'Canva', label: 'Canva', href: 'https://www.canva.com/', compactIcon: true },
+  { img: 'software/pycharmLogo.webp', alt: 'PyCharm', label: 'PyCharm', href: 'https://www.jetbrains.com/pycharm/', compactIcon: true },
+  { img: 'portfolio/phpmyadminIcon.webp', alt: 'phpMyAdmin', label: 'phpMyAdmin', href: 'https://www.phpmyadmin.net/', compactIcon: true },
+  { img: 'portfolio/adobeIllustratorIcon.webp', alt: 'Adobe Illustrator', label: 'Adobe Illustrator', href: 'https://www.adobe.com/products/illustrator.html', compactIcon: true },
+  { img: 'portfolio/adobePhotoshopIcon.webp', alt: 'Adobe Photoshop', label: 'Adobe Photoshop', href: 'https://www.adobe.com/products/photoshop.html', compactIcon: true },
+  { img: 'portfolio/renderIcon.webp', alt: 'Render', label: 'Render', href: 'https://render.com/', compactIcon: true },
+  { img: 'portfolio/botpressIcon.webp', alt: 'Botpress', label: 'Botpress', href: 'https://botpress.com/', compactIcon: true },
+  { img: 'portfolio/notebooklmIcon.webp', alt: 'NotebookLM', label: 'NotebookLM', href: 'https://notebooklm.google.com/', compactIcon: true }
 ];
 
 const SKILLS_PROG = [
@@ -88,7 +88,7 @@ export function renderPortfolioPage() {
           </div>
         </div>
         <div class="slide slide-1">
-          <div class="slide__bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${resolveMediaUrl('other/slider-Backgr.webp')}');"></div>
+          <div class="slide__bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${resolveMediaUrl('portfolio/slider-Backgr.webp')}');"></div>
           <div class="slide__content">
             <div class="slide__text">
               <h2 class="slide__text-heading">Изкуствен интелект</h2>
@@ -117,7 +117,7 @@ export function renderPortfolioPage() {
           <div class="profile-overview">
             <div class="profile-summary-row">
               <div class="profile-square-img">
-                <img src="${resolveMediaUrl('other/profile.webp')}" data-media-src="other/profile.webp" alt="Мартин Бялов" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'">
+                <img src="${resolveMediaUrl('portfolio/profile.webp')}" data-media-src="portfolio/profile.webp" alt="Мартин Бялов" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'">
               </div>
               <div class="profile-info-text">
                 <p class="teacher-role">Учител по ИТ</p>

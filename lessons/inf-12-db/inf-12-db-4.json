@@ -1,0 +1,295 @@
+{
+  "id": "inf-12-db-4",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "4. Информационни процеси и системи (CRM, ERP, складови и клиентски системи)",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-boxes-stacked",
+  "goal": "Разграничаване на основните видове бизнес и институционални информационни системи (CRM, ERP, складови и инвентарни) и анализ на реалното десктоп приложение Инвентар с хибриден SQLite + JSON модел, протоколи и експорт.",
+  "sections": [
+    {
+      "id": "inf-12-db-4-s1",
+      "kind": "content",
+      "title": "Информационни процеси и видове системи",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-4-s1-c1",
+          "title": "Как информационните системи обслужват реални процеси",
+          "body": [
+            {
+              "type": "text",
+              "text": "Всяка организация обработва входящи потоци от данни, съхранява актуалното им състояние и издава документи или справки. В практиката тези процеси се разделят на специализирани информационни системи според обектите, които управляват."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Тип система",
+                "Основен фокус",
+                "Ключови операции",
+                "Примери"
+              ],
+              "rows": [
+                [
+                  "**CRM** (Customer Relationship Management)",
+                  "Връзки с клиенти и партньори",
+                  "Запитвания, оферти, история на комуникацията",
+                  "HubSpot, Salesforce"
+                ],
+                [
+                  "**ERP** (Enterprise Resource Planning)",
+                  "Цялостно планиране на ресурсите",
+                  "Финанси (EUR), доставки, персонал, производство",
+                  "SAP, Odoo"
+                ],
+                [
+                  "**Складови / Инвентарни (WMS)**",
+                  "Движение на стоки и материални активи",
+                  "Заприходяване, предаване с протокол, брак, отчет",
+                  "Складов софтуер, училищен инвентар"
+                ],
+                [
+                  "**Клиентски и портални системи**",
+                  "Самообслужване и заявки",
+                  "Регистрация, статус на поръчка, електронни услуги",
+                  "Онлайн банкиране, учебен портал"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Ключова разлика между CRM и складова система",
+              "text": "CRM системата следи взаимоотношенията с хора и организации, докато складовата (инвентарната) система гарантира проследимост на физически единици, наличности и отговорни лица (МОЛ)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-4-s2",
+      "kind": "content",
+      "title": "Илюстрация и код от реалната програма Инвентар",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-4-s2-c1",
+          "title": "Работен екран и динамични атрибути (details)",
+          "body": [
+            {
+              "type": "text",
+              "text": "Реалното десктоп приложение **ИТ Инвентар - Учебен център** (изградено с Electron и Node.js) управлява училищното оборудване чрез категории, гъвкави JSON атрибути в полето `details`, защита с парола при изтриване и експорт към Word и Excel."
+            },
+            {
+              "type": "titled-image",
+              "id": "inf-12-db-4-img-table",
+              "src": "lessons/assets/inventory/desktop-inventory.png",
+              "alt": "Главен екран на десктоп приложението ИТ Инвентар с категории, динамични полета и таблица",
+              "caption": "Фиг. 1. Главен екран на локалното приложение ИТ Инвентар - управление на категории, активи, търсене и експорт.",
+              "fullWidth": true
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-4-app-save",
+              "title": "От реалния код (renderer.js): събиране на динамични полета и запис като JSON",
+              "code": "async function saveAsset() {\n    const name = document.getElementById('assetName').value.trim();\n    if (!name) return alert('Въведете вид устройство!');\n\n    const details = {};\n    document.querySelectorAll('.custom-val').forEach(i => {\n        if (i.value.trim()) details[i.dataset.field] = i.value.trim();\n    });\n\n    await ipcRenderer.invoke('db-run', {\n        sql: 'INSERT INTO assets (category_id, name, details, current_user, notes) VALUES (?, ?, ?, ?, ?)',\n        params: [\n            document.getElementById('catSelect').value,\n            name,\n            JSON.stringify(details),\n            document.getElementById('assetUser').value.trim(),\n            document.getElementById('assetNotes').value.trim()\n        ]\n    });\n    await loadInventory();\n}"
+            },
+            {
+              "type": "predict",
+              "question": "Какво постига `JSON.stringify(details)` в метода `saveAsset()` спрямо класическа таблица с фиксирани колони?",
+              "output": "Позволява всяка категория (лаптопи, проектори, техника за ремонт) да пази свой собствен набор от характеристики в едно и също поле details.",
+              "explanation": "Приложението съчетава табличен запис на основните полета с нерелационен (NoSQL) JSON обект за променливите атрибути."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-4-s3",
+      "kind": "content",
+      "title": "Автоматизиране на .docx протоколи от данните",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-4-s3-c1",
+          "title": "Приемо-предавателен протокол и одит история",
+          "body": [
+            {
+              "type": "text",
+              "text": "В раздел **Протоколи** потребителят избира операция **Предаване** или **Приемане**, добавя налични активи и генерира готов Word документ (`.docx`), като програмата попълва шаблона `word/document.xml` и автоматично обновява `current_user` в базата."
+            },
+            {
+              "type": "titled-image",
+              "id": "inf-12-db-4-img-prot",
+              "src": "lessons/assets/inventory/desktop-protocols.png",
+              "alt": "Екран Протоколи в локалното приложение ИТ Инвентар",
+              "caption": "Фиг. 2. Раздел Протоколи - избор на получател, активи и генериране на приемо-предавателен протокол.",
+              "fullWidth": true
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-4-app-prot",
+              "title": "От реалния код (renderer.js): попълване на .docx шаблон и обновяване на current_user",
+              "code": "const replacements = {\n    '{{DATE}}':        protDate,\n    '{{MOL_NAME}}':    molName  || '...',\n    '{{MOL_DUTY}}':    molDuty  || '...',\n    '{{ASSET_NAME}}':  assetName,\n    '{{ASSET_MODEL}}': assetModel,\n    '{{ASSET_QTY}}':   assetQty\n};\n\nconst zip = new AdmZip(tmplPath);\nlet xml = zip.getEntry('word/document.xml').getData().toString('utf8');\nfor (const [ph, val] of Object.entries(replacements)) {\n    xml = xml.split(ph).join(val);\n}\nzip.updateFile('word/document.xml', Buffer.from(xml, 'utf8'));\nzip.writeZip(finalPath);\n\nconst newUser = type === '1' ? (recipientName || '') : '';\nawait ipcRenderer.invoke('db-run', {\n    sql: 'UPDATE assets SET current_user = ? WHERE id = ?',\n    params: [newUser, e.asset.id]\n});"
+            },
+            {
+              "type": "try",
+              "text": "Проследете как цикълът `xml = xml.split(ph).join(val)` замества маркер като `{{ASSET_MODEL}}` директно в XML структурата на Word документа без нужда от отворен MS Word."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-4-task",
+      "kind": "task",
+      "title": "Практическа задача и инсталация",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Проектиране на работен поток в инвентарна система",
+          "lead": "Използвайте архива с проекта Инвентар (предоставен от преподавателя в Google Drive) или анализирайте локално структурата на файловете.",
+          "steps": [
+            "Добавете нова категория Проектори с динамични полета Модел, Лумени и Кабинет.",
+            "Създайте нов актив в категорията Проектори и попълнете персонализираните атрибути в JSON обекта `details`.",
+            "Преминете в раздел Протоколи, изберете наличен актив от инвентара и генерирайте протокол за Предаване към Кабинет 205.",
+            "Проверете в таблицата на Инвентар и в раздел История дали полето Потребител (`current_user`) и журналът са обновени, след което експортирайте CSV справка."
+          ]
+        },
+        {
+          "type": "card",
+          "id": "inf-12-db-4-setup",
+          "title": "Архив на програмата и изисквания за стартиране (Electron + Node.js)",
+          "body": [
+            {
+              "type": "text",
+              "text": "Пълният проект на приложението (`main.js`, `renderer.js`, `index.html`, `styles.css`, `templates/`, `data/`) и компилираният Windows пакет се разпространяват като отделен архив в Google Drive. Локално проектът може да се стартира директно с `inventory-1.0.0.exe` или през терминал с Node.js."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-4-setup-cmd",
+              "title": "Стартиране от сорс код след разархивиране",
+              "code": "npm install\nnpm start\n\n// Компилиране на преносим Windows .exe пакет в папка dist/\nnpm run dist"
+            },
+            {
+              "type": "callout",
+              "tone": "orange",
+              "title": "Връзка за изтегляне",
+              "text": "След качване на архива от преподавателя в Google Drive бутонът за изтегляне на проекта се добавя в секцията за ресурси на класа."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-4-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-4-quiz-cards",
+          "questions": [
+            {
+              "question": "Коя информационна система обединява счетоводство, складови наличности, доставки и човешки ресурси в обща база?",
+              "options": [
+                "Текстов редактор",
+                "ERP система",
+                "Антивирусен скенер",
+                "Уеб браузър"
+              ],
+              "correctIndex": 1,
+              "explanation": "ERP системите интегрират всички основни бизнес процеси и ресурси на организацията."
+            },
+            {
+              "question": "Какво се случва с полето current_user на даден актив след генериране на протокол за Предаване?",
+              "options": [
+                "Записът се изтрива от базата",
+                "Полето current_user се обновява с новия получател и се запазва запис в историята",
+                "Категорията се изтрива",
+                "Изчезват динамичните детайли"
+              ],
+              "correctIndex": 1,
+              "explanation": "Приемо-предавателният протокол прехвърля отговорността чрез SQL заявка `UPDATE` и оставя одит запис в историята."
+            },
+            {
+              "question": "Защо обектът details се сериализира чрез JSON.stringify при разнообразно училищно оборудване?",
+              "options": [
+                "Позволява всяка категория да има собствени атрибути без празни колони за останалите",
+                "Забранява добавянето на нови категории",
+                "Съхранява само числа",
+                "Работи единствено без потребителски интерфейс"
+              ],
+              "correctIndex": 0,
+              "explanation": "Гъвкавата JSON структура в `details` премахва нуждата от отделни фиксирани колони за всеки нов атрибут."
+            },
+            {
+              "question": "Коя библиотека в десктоп приложението позволява директно заместване на текстови маркери вътре в `.docx` шаблон?",
+              "options": [
+                "AdmZip (обработка на word/document.xml)",
+                "BIOS",
+                "CSS Flexbox",
+                "DNS сървър"
+              ],
+              "correctIndex": 0,
+              "explanation": "Форматът `.docx` е ZIP архив с XML файлове, поради което `AdmZip` може да променя `word/document.xml`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-4-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-4-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-4-glossary",
+              "items": [
+                {
+                  "term": "CRM",
+                  "definition": "Информационна система за управление на взаимоотношенията с клиенти, запитвания и продажби."
+                },
+                {
+                  "term": "ERP",
+                  "definition": "Интегрирана система за планиране и управление на ресурсите на цялата организация."
+                },
+                {
+                  "term": "Инвентарна система",
+                  "definition": "Специализирана система за отчетност на материални активи, наличности и отговорни лица."
+                },
+                {
+                  "term": "МОЛ",
+                  "definition": "Материалноотговорно лице, което отговаря за приемането, съхранението и предаването на активи."
+                },
+                {
+                  "term": "NoSQL документ (JSON)",
+                  "definition": "Структуриран запис във формат като JSON, който позволява вложени обекти и променлив брой полета."
+                },
+                {
+                  "term": "Одит история",
+                  "definition": "Хронологичен дневник на извършените операции и издадените документи в информационната система."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

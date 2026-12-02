@@ -3,6 +3,9 @@
 import * as SchoolCalendar from './school-calendar.js';
 import * as LessonPlans from './lesson-plans.js';
 import * as Methodics from './methodics.js';
+import * as AssessmentCriteria from './assessment-criteria.js';
+import * as TeacherDocuments from './teacher-documents.js';
+import * as TextbooksManuals from './textbooks-manuals.js';
 
 export const MODE_STORAGE_KEY = 'platform-mode';
 let sidebarListeners = null;
@@ -32,7 +35,10 @@ function getNavItems(mode) {
       { icon: 'bx bx-home-alt',     label: 'Учебни ресурси',      href: '#/',          'data-nav': 'portfolio' },
       { icon: 'bx bx-wrench',       label: 'Инструменти',         href: 'tools/index.html?mode=learning', 'data-nav': 'portfolio' },
       { icon: 'bx bx-notepad',      label: 'Методически разработки', href: '#methodics', 'data-nav': 'portfolio' },
-      { icon: 'bx bx-spreadsheet',  label: 'Тематични разпределения', href: '#lesson-plans', 'data-nav': 'portfolio' }
+      { icon: 'bx bx-spreadsheet',  label: 'Тематични разпределения', href: '#lesson-plans', 'data-nav': 'portfolio' },
+      { icon: 'bx bx-list-check',   label: 'Критерии за оценяване', href: '#assessment-criteria', 'data-nav': 'portfolio' },
+      { icon: 'bx bx-folder-open',  label: 'Бланки, Графици, Формуляри', href: '#teacher-documents', 'data-nav': 'portfolio' },
+      { icon: 'bx bx-book-open',    label: 'Учебници, Книги, Ръководства', href: '#textbooks-manuals', 'data-nav': 'portfolio' }
     ];
   } else {
     return [
@@ -104,6 +110,9 @@ export function init() {
   const userLink = document.getElementById('menu-toggle');
   const calendarLink = document.querySelector('#platform-sidebar .nav-links a[href="#calendar"]');
   const plansLink = document.querySelector('#platform-sidebar .nav-links a[href="#lesson-plans"]');
+  const criteriaLink = document.querySelector('#platform-sidebar .nav-links a[href="#assessment-criteria"]');
+  const docsLink = document.querySelector('#platform-sidebar .nav-links a[href="#teacher-documents"]');
+  const textbooksLink = document.querySelector('#platform-sidebar .nav-links a[href="#textbooks-manuals"]');
   const methodicsLink = document.querySelector('#platform-sidebar .nav-links a[href="#methodics"]');
   const nftTrigger = document.getElementById('sidebar-nft-trigger') ||document.querySelector('#platform-sidebar .profile-role-separator');
 
@@ -146,6 +155,21 @@ export function init() {
   plansLink?.addEventListener('click', (e) => {
     e.preventDefault();
     LessonPlans.open();
+  }, { signal });
+
+  criteriaLink?.addEventListener('click', (e) => {
+    e.preventDefault();
+    AssessmentCriteria.open();
+  }, { signal });
+
+  docsLink?.addEventListener('click', (e) => {
+    e.preventDefault();
+    TeacherDocuments.open();
+  }, { signal });
+
+  textbooksLink?.addEventListener('click', (e) => {
+    e.preventDefault();
+    TextbooksManuals.open();
   }, { signal });
 
   methodicsLink?.addEventListener('click', (e) => {

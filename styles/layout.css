@@ -657,7 +657,7 @@ body.landing-mode .home-section.subject-section {
 
 .course-sidebar {
   width: var(--sidebar-w);
-  justify-self: start;
+  justify-self: center;
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 130px);

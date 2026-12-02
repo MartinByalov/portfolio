@@ -200,7 +200,8 @@
         },
         {
           "id": "inf-12-db-45",
-          "title": "45. Създаване и редактиране на таблици и данни със SQL (CREATE, INSERT, UPDATE, DELETE)"
+          "title": "45. Създаване и редактиране на таблици и данни със SQL (CREATE, INSERT, UPDATE, DELETE)",
+          "lessonPath": "lessons/inf-12-db/inf-12-db-45.json"
         },
         {
           "id": "inf-12-db-46",

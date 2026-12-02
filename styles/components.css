@@ -8394,6 +8394,7 @@ body.dark-mode .lesson-styled-table td {
 .course-article .cp-editor { flex: 1; min-width: 0; box-sizing: border-box; display: block; margin: 0; padding: 14px 12px; border: 0; border-radius: 0; background: var(--ca-code-bg); color: var(--ca-code-text); font: var(--ca-code-font); tab-size: 2; resize: vertical; white-space: pre; overflow: auto; }
 .course-article .cp-editor:focus-visible { outline: 1px solid var(--ca-icon); outline-offset: -1px; }
 .course-article .cp-preview { display: flex; flex-direction: column; min-width: 0; background: var(--card-bg); border-left: 1px solid var(--ca-code-line); }
+.course-article .code-wrap > .cp-preview { border-left: 0; }
 .course-article .cp-stacked .cp-preview { border-left: 0; border-top: 1px solid var(--ca-code-line); }
 .course-article .cp-preview-label { padding: 4px 12px; background: var(--section-bg); color: var(--text-muted); font: 700 11.5px 'JetBrains Mono', monospace; letter-spacing: 0.5px; text-transform: uppercase; }
 /* preview width buttons (media query demos) */

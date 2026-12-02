@@ -1,0 +1,288 @@
+{
+  "id": "inf-12-db-45",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "45. Създаване и редактиране на таблици и данни със SQL (CREATE, INSERT, UPDATE, DELETE)",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-table-columns",
+  "goal": "Създаване на релационни таблици с CREATE TABLE и управление на записи чрез INSERT, UPDATE и DELETE, съпроводени с интерактивна демонстрация на генериране на SQL команди от потребителски формуляр.",
+  "sections": [
+    {
+      "id": "inf-12-db-45-s1",
+      "kind": "content",
+      "title": "Създаване на таблица със SQL (CREATE TABLE)",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-45-s1-c1",
+          "title": "Структура и ограничения на колоните",
+          "body": [
+            {
+              "type": "text",
+              "text": "Преди да записваме данни, таблицата трябва да бъде дефинирана с командата `CREATE TABLE`. Всяка колона получава име, тип данни (`INTEGER`, `TEXT`, `DATE`) и ограничения за цялост като `PRIMARY KEY`, `NOT NULL`, `UNIQUE` или `FOREIGN KEY`."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Ограничение",
+                "Предназначение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "`PRIMARY KEY`",
+                  "Уникално идентифицира всеки ред в таблицата",
+                  "`id INTEGER PRIMARY KEY`"
+                ],
+                [
+                  "`NOT NULL`",
+                  "Забранява празна стойност (`NULL`) в колоната",
+                  "`Ime TEXT NOT NULL`"
+                ],
+                [
+                  "`UNIQUE`",
+                  "Гарантира, че няма два реда с еднаква стойност",
+                  "`EGN TEXT UNIQUE NOT NULL`"
+                ],
+                [
+                  "`FOREIGN KEY`",
+                  "Свързва колоната с първичния ключ на друга таблица",
+                  "`FOREIGN KEY (ID_Delo) REFERENCES Dela(ID)`"
+                ]
+              ]
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-45-p1",
+              "title": "Дефиниране на таблици за лица и участници по дело",
+              "code": "CREATE TABLE Lica (\n    EGN TEXT PRIMARY KEY,\n    Ime TEXT NOT NULL,\n    Last_Active DATE\n);\n\nCREATE TABLE Uchrastnici_Vruzka (\n    ID INTEGER PRIMARY KEY,\n    ID_Delo TEXT NOT NULL,\n    Ime TEXT NOT NULL,\n    EGN TEXT NOT NULL,\n    Rolya TEXT NOT NULL\n);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-45-s2",
+      "kind": "content",
+      "title": "Добавяне, редакция и изтриване на записи",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-45-s2-c1",
+          "title": "Командите INSERT, UPDATE и DELETE",
+          "body": [
+            {
+              "type": "text",
+              "text": "Управлението на самите редове в таблиците се извършва чрез трите основни DML команди. При `UPDATE` и `DELETE` клаузата `WHERE` определя кои точно записи ще бъдат засегнати."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Команда",
+                "Синтаксис",
+                "Ефект върху таблицата"
+              ],
+              "rows": [
+                [
+                  "`INSERT INTO`",
+                  "`INSERT INTO tbl (c1, c2) VALUES (v1, v2);`",
+                  "Добавя нов ред с посочените стойности"
+                ],
+                [
+                  "`UPDATE`",
+                  "`UPDATE tbl SET c1 = v1 WHERE условие;`",
+                  "Променя стойностите в редовете, отговарящи на `WHERE`"
+                ],
+                [
+                  "`DELETE FROM`",
+                  "`DELETE FROM tbl WHERE условие;`",
+                  "Изтрива само редовете, отговарящи на `WHERE`"
+                ]
+              ]
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-45-p2",
+              "title": "Примери за INSERT, UPDATE и DELETE",
+              "code": "INSERT INTO Uchrastnici_Vruzka (ID_Delo, Ime, EGN, Rolya)\nVALUES ('101/2024', 'Иван Иванов', '9001011234', 'Ищец');\n\nUPDATE Lica\nSET Last_Active = CURRENT_DATE\nWHERE EGN = '9001011234';\n\nDELETE FROM Uchrastnici_Vruzka\nWHERE ID_Delo = '101/2024' AND Rolya = 'Свидетел';"
+            },
+            {
+              "type": "predict",
+              "question": "Какво ще се случи, ако изпълним `UPDATE Lica SET Last_Active = CURRENT_DATE;` без клаузата `WHERE`?",
+              "output": "Ще се обнови колоната Last_Active на абсолютно всички редове в таблицата Lica.",
+              "explanation": "Без условие `WHERE`, SQL прилага промяната (или изтриването при `DELETE`) върху цялата таблица без предупреждение."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-45-s3",
+      "kind": "content",
+      "title": "Демонстрация: от формуляр към SQL заявка",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-45-s3-c1",
+          "title": "Интерактивен симулатор: Управление на съдебни участници",
+          "body": [
+            {
+              "type": "text",
+              "text": "В реалните информационни системи потребителите не пишат SQL заявки на ръка, а попълват графичен формуляр. Попълнете данните в симулатора по-долу и натиснете **Запиши в базата данни**, за да видите генерираните `INSERT` и `UPDATE` заявки и новия ред във виртуалния регистър."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-45-demo",
+              "mode": "preview",
+              "height": 500,
+              "title": "Демонстрация: От Формуляр към SQL заявка",
+              "code": "<!DOCTYPE html>\n<html lang=\"bg\">\n<head>\n<meta charset=\"UTF-8\">\n<style>\n:root { --primary-blue: #2c3e50; --light-gray: #ecf0f1; }\nbody { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 16px; color: var(--primary-blue); }\n.header { text-align: center; margin-bottom: 18px; }\n.header h1 { margin: 0 0 4px; font-size: 1.35rem; }\n.header p { margin: 0; font-size: 0.9rem; color: #52606d; }\n.container { max-width: 900px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }\n.form-section, .output-section { background: white; padding: 18px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.08); }\nh2 { border-bottom: 2px solid var(--primary-blue); padding-bottom: 8px; margin-top: 0; font-size: 1.05rem; }\n.form-group { margin-bottom: 12px; }\nlabel { display: block; font-weight: bold; margin-bottom: 4px; font-size: 0.9rem; }\ninput, select { width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; }\nbutton { background-color: var(--primary-blue); color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 0.95rem; font-weight: 600; }\nbutton:hover { background-color: #34495e; }\n.sql-console { background-color: #272822; color: #A6E22E; padding: 12px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.85rem; min-height: 96px; white-space: pre-wrap; border-left: 4px solid #66D9EF; }\n.data-preview { margin-top: 16px; font-size: 0.88rem; }\ntable { width: 100%; border-collapse: collapse; margin-top: 8px; }\ntable, th, td { border: 1px solid #ddd; }\nth, td { padding: 7px; text-align: left; }\nth { background-color: var(--light-gray); }\n@media (max-width: 680px) { .container { grid-template-columns: 1fr; } }\n</style>\n</head>\n<body>\n<div class=\"header\">\n  <h1>Управление на съдебни участници</h1>\n  <p>Демонстрация: От Формуляр към SQL заявка</p>\n</div>\n<div class=\"container\">\n  <div class=\"form-section\">\n    <h2>Данни за участника</h2>\n    <div class=\"form-group\"><label>Име на участник:</label><input type=\"text\" id=\"participantName\" placeholder=\"напр. Иван Иванов\"></div>\n    <div class=\"form-group\"><label>ЕГН / ЕИК:</label><input type=\"text\" id=\"idNumber\" placeholder=\"10-цифрен номер\"></div>\n    <div class=\"form-group\"><label>Процесуална роля:</label><select id=\"role\"><option value=\"Ищец\">Ищец</option><option value=\"Ответник\">Ответник</option><option value=\"Свидетел\">Свидетел</option><option value=\"Вещо лице\">Вещо лице</option></select></div>\n    <div class=\"form-group\"><label>Номер на дело:</label><input type=\"text\" id=\"caseNumber\" placeholder=\"напр. 101/2024\"></div>\n    <button type=\"button\" onclick=\"processData()\">Запиши в базата данни</button>\n  </div>\n  <div class=\"output-section\">\n    <h2>Генерирана SQL заявка</h2>\n    <div class=\"sql-console\" id=\"sqlOutput\">-- Очакване на данни...</div>\n    <div class=\"data-preview\">\n      <h2>Виртуален регистър (База данни)</h2>\n      <table id=\"resultsTable\"><thead><tr><th>Дело №</th><th>Име</th><th>Роля</th></tr></thead><tbody></tbody></table>\n    </div>\n  </div>\n</div>\n<script>\nfunction processData() {\n  const name = document.getElementById('participantName').value.trim();\n  const egn = document.getElementById('idNumber').value.trim();\n  const role = document.getElementById('role').value;\n  const caseNum = document.getElementById('caseNumber').value.trim();\n  if (!name || !egn || !caseNum) {\n    document.getElementById('sqlOutput').innerText = '-- Грешка: моля, попълнете всички полета!';\n    return;\n  }\n  const sqlQuery = \"INSERT INTO Uchrastnici_Vruzka (ID_Delo, Ime, EGN, Rolya)\\nVALUES ('\" + caseNum + \"', '\" + name + \"', '\" + egn + \"', '\" + role + \"');\\n\\nUPDATE Lica SET Last_Active = CURRENT_DATE\\nWHERE EGN = '\" + egn + \"';\";\n  document.getElementById('sqlOutput').innerText = sqlQuery;\n  const table = document.getElementById('resultsTable').getElementsByTagName('tbody')[0];\n  const newRow = table.insertRow(0);\n  newRow.insertCell(0).innerText = caseNum;\n  newRow.insertCell(1).innerText = name;\n  newRow.insertCell(2).innerText = role;\n  document.getElementById('participantName').value = '';\n  document.getElementById('idNumber').value = '';\n}\n</script>\n</body>\n</html>"
+            },
+            {
+              "type": "try",
+              "text": "Въведете двама участници по дело `101/2024` с различни роли (`Ищец` и `Свидетел`) и проследете защо втората команда `UPDATE Lica` използва точно полето `EGN` в клаузата `WHERE`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-45-task",
+      "kind": "task",
+      "title": "Практическа задача",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Управление на таблица „Дела“ чрез SQL команди",
+          "lead": "Използвайте вградената среда или MS Access (SQL View), за да изпълните последователно следните DDL и DML заявки.",
+          "steps": [
+            "Създайте таблица `Cases` с колони `case_id` (`INTEGER PRIMARY KEY`), `case_number` (`TEXT UNIQUE NOT NULL`) и `status` (`TEXT NOT NULL`).",
+            "Добавете два записа чрез `INSERT INTO Cases` - дело `101/2024` със статус `Отворено` и дело `102/2024` със статус `В процес`.",
+            "Обновете статуса на дело `101/2024` на `Приключено` чрез `UPDATE Cases ... WHERE case_number = '101/2024'`.",
+            "Изтрийте само дело `102/2024` чрез `DELETE FROM Cases WHERE case_number = '102/2024'`."
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Онлайн среда за тестване на SQL",
+              "url": "tools/compiler/index.html",
+              "icon": "fas fa-code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-45-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-45-q1",
+          "questions": [
+            {
+              "question": "Коя SQL команда създава нова таблица и дефинира нейните колони и ограничения?",
+              "options": [
+                "INSERT INTO",
+                "CREATE TABLE",
+                "UPDATE",
+                "SELECT INTO"
+              ],
+              "correctIndex": 1,
+              "explanation": "`CREATE TABLE` е DDL команда за дефиниране на структурата на нова таблица."
+            },
+            {
+              "question": "Какво ще стане при `DELETE FROM Uchrastnici_Vruzka;` без клауза `WHERE`?",
+              "options": [
+                "Ще се изтрие само последният запис",
+                "Ще се изтрият всички редове в таблицата, но структурата ѝ остава",
+                "Ще се изтрие самата таблица от базата",
+                "Командата няма да се изпълни"
+              ],
+              "correctIndex": 1,
+              "explanation": "`DELETE FROM` без `WHERE` изтрива всички редове от таблицата, докато `DROP TABLE` премахва самата таблица."
+            },
+            {
+              "question": "Кое ограничение не позволява в две различни сметки или записи да се въведе едно и също ЕГН?",
+              "options": [
+                "NOT NULL",
+                "UNIQUE",
+                "DEFAULT",
+                "ORDER BY"
+              ],
+              "correctIndex": 1,
+              "explanation": "`UNIQUE` гарантира уникалност на стойностите в колоната."
+            },
+            {
+              "question": "Какво описва редът `UPDATE Lica SET Last_Active = CURRENT_DATE WHERE EGN = '9001011234';`?",
+              "options": [
+                "Създава нова колона в `Lica`",
+                "Променя датата на последна активност само за лицето с посоченото ЕГН",
+                "Добавя нов участник в таблицата",
+                "Сортира лицата по ЕГН"
+              ],
+              "correctIndex": 1,
+              "explanation": "`UPDATE ... SET ... WHERE` обновява конкретните редове, отговарящи на условието след `WHERE`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-45-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-45-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-45-glossary",
+              "items": [
+                {
+                  "term": "CREATE TABLE",
+                  "definition": "DDL команда за създаване на нова таблица с имена, типове данни и ограничения за колоните."
+                },
+                {
+                  "term": "INSERT INTO",
+                  "definition": "DML команда за добавяне на един или повече нови редове в съществуваща таблица."
+                },
+                {
+                  "term": "UPDATE ... SET",
+                  "definition": "DML команда за промяна на стойностите в съществуващи редове, обикновено филтрирани с `WHERE`."
+                },
+                {
+                  "term": "DELETE FROM",
+                  "definition": "DML команда за премахване на редове от таблица според условие в `WHERE`."
+                },
+                {
+                  "term": "NOT NULL",
+                  "definition": "Ограничение върху колона, което изисква задължително попълнена стойност за всеки запис."
+                },
+                {
+                  "term": "UNIQUE",
+                  "definition": "Ограничение, забраняващо повтарянето на една и съща стойност в различни редове на колоната."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

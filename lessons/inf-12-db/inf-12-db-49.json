@@ -1,0 +1,256 @@
+{
+  "id": "inf-12-db-49",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "49. Връзки между таблиците и съединения в SQL (INNER, LEFT, RIGHT JOIN)",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-link",
+  "goal": "Свързване на реалните таблици orders и invoices чрез общ ключ и сравняване на INNER JOIN с LEFT JOIN.",
+  "sections": [
+    {
+      "id": "inf-12-db-49-s1",
+      "kind": "content",
+      "title": "Защо една заявка използва две таблици",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-49-s1-c1",
+          "title": "Свързваме фактурата с поръчката",
+          "body": [
+            {
+              "type": "text",
+              "text": "В Enterprise таблицата invoices пази order_id, който сочи към orders.id. За да покажем идентификатора на фактурата и клиента, събираме данни от двете таблици. След точката се изписва псевдонимът на таблицата, а след него името на колоната."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-49-inner-join",
+              "title": "Фактури с данни за поръчката",
+              "code": "-- Показваме фактурите и поръчките, към които са свързани\nSELECT i.id AS invoice_id,\n       o.id AS order_id,\n       o.customer_name,\n       o.total_amount\nFROM invoices AS i\nINNER JOIN orders AS o ON o.id = i.order_id\nORDER BY i.id;"
+            },
+            {
+              "type": "text",
+              "text": "Условието ON o.id = i.order_id указва кои редове си съответстват. INNER JOIN включва само редовете, за които има съвпадение и в двете таблици."
+            },
+            {
+              "type": "predict",
+              "question": "Ще се покаже ли поръчка без свързана фактура в резултата от INNER JOIN?",
+              "output": "Не.",
+              "explanation": "INNER JOIN връща само двойки редове, които отговарят на условието ON."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-49-s2",
+      "kind": "content",
+      "title": "Избираме INNER или LEFT JOIN",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-49-s2-c1",
+          "title": "Показваме и поръчки без фактура",
+          "body": [
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-49-left-join",
+              "title": "Всички поръчки, дори без фактура",
+              "code": "-- LEFT JOIN запазва всички редове от orders\nSELECT o.id AS order_id,\n       o.customer_name,\n       i.id AS invoice_id\nFROM orders AS o\nLEFT JOIN invoices AS i ON i.order_id = o.id\nORDER BY o.id;"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Съединение",
+                "Какви редове запазва?",
+                "Кога е полезно?"
+              ],
+              "rows": [
+                [
+                  "INNER JOIN",
+                  "Само съвпадащите редове",
+                  "Когато са нужни само поръчки с фактура"
+                ],
+                [
+                  "LEFT JOIN",
+                  "Всички редове от лявата таблица и съвпаденията от дясната",
+                  "Когато търсим и поръчки без фактура"
+                ],
+                [
+                  "RIGHT JOIN",
+                  "Всички редове от дясната таблица и съвпаденията от лявата",
+                  "Когато дясната таблица трябва да бъде запазена изцяло"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "При LEFT JOIN поръчка без фактура пак се появява, но колоните от invoices имат стойност NULL. В схемата една поръчка може да има повече от една фактура, затова тя може да се появи на няколко реда."
+            },
+            {
+              "type": "try",
+              "text": "Добавете условие, което показва само поръчките без фактура. Коя колона от invoices ще проверите за NULL?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-49-s3",
+      "kind": "content",
+      "title": "Проверяваме заявката преди изпълнение",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-49-s3-c1",
+          "title": "Четири въпроса към всяка многотаблична заявка",
+          "body": [
+            {
+              "type": "table",
+              "columns": [
+                "Проверка",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Кои таблици участвам?",
+                  "orders и invoices"
+                ],
+                [
+                  "Кой е общият ключ?",
+                  "orders.id = invoices.order_id"
+                ],
+                [
+                  "Коя таблица трябва да се запази изцяло?",
+                  "За всички поръчки поставяме orders отляво на LEFT JOIN"
+                ],
+                [
+                  "Може ли да има повторени стойности?",
+                  "Да, ако една поръчка има няколко фактури"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "yellow",
+              "title": "Не съединявайте по име на клиента",
+              "text": "Имената могат да се повтарят или да бъдат написани различно. Съединяваме по идентификатори и външни ключове, които са предназначени за тази цел."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-49-task",
+      "kind": "task",
+      "title": "Практическа задача",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Създайте справка за поръчки и фактури",
+          "lead": "Работете върху копие на заявката. Не променяйте записите в базата.",
+          "steps": [
+            "Напишете INNER JOIN, който показва id на поръчката, името на клиента и id на фактурата.",
+            "Напишете LEFT JOIN, който включва и поръчките без фактура.",
+            "Филтрирайте резултата до редовете, при които i.id IS NULL.",
+            "Обяснете защо една поръчка може да се появи повече от веднъж."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-49-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-49-q1",
+          "questions": [
+            {
+              "question": "Кое условие свързва поръчката с фактурата?",
+              "options": [
+                "o.customer_name = i.id",
+                "o.id = i.order_id",
+                "o.total_amount = i.created_at",
+                "o.status = i.order_id"
+              ],
+              "correctIndex": 1,
+              "explanation": "invoices.order_id е външен ключ към orders.id."
+            },
+            {
+              "question": "Кое съединение включва поръчки без фактура?",
+              "options": [
+                "INNER JOIN",
+                "LEFT JOIN от orders към invoices",
+                "GROUP BY",
+                "ORDER BY"
+              ],
+              "correctIndex": 1,
+              "explanation": "LEFT JOIN запазва всички редове от таблицата отляво."
+            },
+            {
+              "question": "Какво ще има в i.id за поръчка без фактура при LEFT JOIN?",
+              "options": [
+                "0",
+                "Празен текст",
+                "NULL",
+                "orders.id"
+              ],
+              "correctIndex": 2,
+              "explanation": "Когато няма съвпадащ ред от дясната таблица, нейните колони са NULL."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-49-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-49-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-49-glossary",
+              "items": [
+                {
+                  "term": "JOIN",
+                  "definition": "SQL операция, която съчетава редове от две или повече таблици според условие."
+                },
+                {
+                  "term": "INNER JOIN",
+                  "definition": "Връща редовете, за които има съвпадение и в двете таблици."
+                },
+                {
+                  "term": "LEFT JOIN",
+                  "definition": "Запазва всеки ред от лявата таблица и добавя съвпаденията от дясната."
+                },
+                {
+                  "term": "Псевдоним",
+                  "definition": "Кратко име на таблица или колона в заявката, например orders AS o."
+                },
+                {
+                  "term": "NULL",
+                  "definition": "Липсваща или неизвестна стойност в база данни; тя не е същото като числото 0."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -119,10 +119,14 @@
           ]
         },
         {
-          "type": "callout",
-          "tone": "orange",
-          "title": "Достъп до проекта Инвентар",
-          "text": "Преносимият архив на приложението се предоставя чрез Google Drive от преподавателя (аналогично на проекта Dnevnik)."
+          "type": "links",
+          "items": [
+            {
+              "label": "Изтегли проекта Инвентар (Google Drive)",
+              "url": "https://drive.google.com/file/d/1ivxbtr2ijOX0biq1ldVYqCM9dvutzZ7X/view?usp=drive_link",
+              "icon": "fas fa-file-zipper"
+            }
+          ]
         }
       ]
     },

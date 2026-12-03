@@ -1,0 +1,271 @@
+{
+  "id": "inf-12-db-54",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "54. Изграждане на реална БД - отчети и проверка на целостта на данните",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-chart-column",
+  "goal": "Четене на продажбени и финансови отчети от Enterprise, проверка на връзките и проследяване на експортирането.",
+  "sections": [
+    {
+      "id": "inf-12-db-54-s1",
+      "kind": "content",
+      "title": "Четем отчетите от MySQL",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-54-s1-c1",
+          "title": "Продажби и финансов резултат",
+          "body": [
+            {
+              "type": "text",
+              "text": "Enterprise пази обобщените продажби в sales_reports, а приходите и разходите за период — във financial_reports. Колоната net_profit е изчислена от базата като revenue - expenses."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-54-report-query",
+              "title": "Четем продажбен отчет",
+              "code": "-- Избираме отчетите от най-ранния период към най-новия\nSELECT period_start, period_end, total_sales, total_orders\nFROM sales_reports\nORDER BY period_start;"
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-54-finance-query",
+              "title": "Четем финансов резултат",
+              "code": "-- net_profit се изчислява от revenue и expenses\nSELECT period_start, revenue, expenses, net_profit\nFROM financial_reports\nORDER BY period_start;"
+            },
+            {
+              "type": "callout",
+              "tone": "yellow",
+              "title": "Паричните стойности са в евро",
+              "text": "Базата пази сумите като числа в DECIMAL колони. Знакът € се добавя при показване или експорт; не въвеждайте текст като '25 €' в числово поле."
+            },
+            {
+              "type": "predict",
+              "question": "Ако revenue е 1200.00, а expenses е 850.00, каква стойност ще изчисли net_profit?",
+              "output": "350.00 евро.",
+              "explanation": "Изчислената колона прилага revenue - expenses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-54-s2",
+      "kind": "content",
+      "title": "Проверяваме целостта на връзките",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-54-s2-c1",
+          "title": "Намираме фактури без съответна поръчка",
+          "body": [
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-54-integrity-query",
+              "title": "Проверка за липсващ родителски запис",
+              "code": "-- Валидната схема трябва да върне 0 реда\nSELECT i.id, i.order_id\nFROM invoices AS i\nLEFT JOIN orders AS o ON o.id = i.order_id\nWHERE o.id IS NULL;"
+            },
+            {
+              "type": "text",
+              "text": "Външният ключ fk_invoices_order не позволява фактурата да сочи към несъществуваща поръчка. Заявката е контролна проверка: при коректна база тя не връща редове."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Правило",
+                "Как помага?"
+              ],
+              "rows": [
+                [
+                  "PRIMARY KEY",
+                  "Не допуска два реда с един и същ идентификатор"
+                ],
+                [
+                  "FOREIGN KEY",
+                  "Не допуска връзка към липсващ ред"
+                ],
+                [
+                  "NOT NULL",
+                  "Изисква стойност в задължителна колона"
+                ],
+                [
+                  "DECIMAL",
+                  "Пази точни десетични стойности за пари"
+                ]
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Обяснете защо не е добра идея да изтриете поръчка с директен SQL, преди да проверите връзката ѝ с фактурите."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-54-s3",
+      "kind": "content",
+      "title": "От заявка до Excel, PDF или Word",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-54-s3-c1",
+          "title": "Експортът използва същите данни",
+          "body": [
+            {
+              "type": "text",
+              "text": "Маршрутът за продажбени отчети зарежда редовете от sales_reports, подготвя заглавията и предава таблицата към избрания формат. Форматът се избира чрез параметъра format."
+            },
+            {
+              "type": "code-playground",
+              "id": "inf-12-db-54-export-flow",
+              "title": "Съкратен откъс от маршрута за експорт",
+              "code": "const format = (req.query.format || 'pdf').toLowerCase();\nconst reports = await getSalesReports();\nconst headers = ['ID', 'От', 'До', 'Продажби', 'Поръчки', 'Създаден на'];\nconst rows = reports.map(report => [\n  report.id,\n  report.period_start,\n  report.period_end,\n  report.total_sales,\n  report.total_orders,\n  report.created_at\n]);\n\n// Насочваме данните към избрания формат\nif (format === 'docx') return exportTableToDOCX(res, 'Продажбени отчети', headers, rows);\nif (format === 'xlsx') return exportTableToXLSX(res, 'Продажбени отчети', headers, rows);\nreturn exportTableToPDF(res, 'Продажбени отчети', headers, rows);"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Заявка",
+                "Формат"
+              ],
+              "rows": [
+                [
+                  "GET /sales/reports/export?format=pdf",
+                  "PDF"
+                ],
+                [
+                  "GET /sales/reports/export?format=docx",
+                  "Word"
+                ],
+                [
+                  "GET /sales/reports/export?format=xlsx",
+                  "Excel"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Експортът не е нов отчет",
+              "text": "Трите файла се създават от едни и същи редове. Различава се начинът на представяне, а не източникът на данните."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-54-task",
+      "kind": "task",
+      "title": "Практическа задача",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Проверете и представете отчет",
+          "lead": "Използвайте примерите от урока, без да променяте данните в базата.",
+          "steps": [
+            "Напишете заявка, която избира total_sales и total_orders за всеки период.",
+            "Обяснете как се получава net_profit от financial_reports.",
+            "Опишете какво означава резултат от един ред при проверката за липсваща поръчка.",
+            "Посочете трите стойности на format за PDF, Word и Excel.",
+            "Обяснете защо колоната с парична стойност остава число, а не текст със знак €."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-54-quiz",
+      "kind": "quiz",
+      "title": "Проверка на знанията",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-54-q1",
+          "questions": [
+            {
+              "question": "Как се изчислява net_profit в Enterprise?",
+              "options": [
+                "revenue + expenses",
+                "revenue - expenses",
+                "total_orders - total_sales",
+                "period_end - period_start"
+              ],
+              "correctIndex": 1,
+              "explanation": "Изчислената колона е revenue - expenses."
+            },
+            {
+              "question": "Какъв резултат очакваме от проверката за фактура без поръчка при правилно работещ външен ключ?",
+              "options": [
+                "Всички фактури",
+                "Един ред за всяка поръчка",
+                "Нула реда",
+                "Една колона с общата сума"
+              ],
+              "correctIndex": 2,
+              "explanation": "Външният ключ не позволява invoice.order_id да сочи към липсващ orders.id."
+            },
+            {
+              "question": "Какво се променя между PDF, Word и Excel експорта?",
+              "options": [
+                "Изходният източник на данните",
+                "Начинът, по който същите редове се представят",
+                "Стойностите в MySQL",
+                "Първичните ключове"
+              ],
+              "correctIndex": 1,
+              "explanation": "Маршрутът избира формат за експортиране, но използва същите данни от отчета."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-54-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-54-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-54-glossary",
+              "items": [
+                {
+                  "term": "Отчет",
+                  "definition": "Подбрани и обобщени данни, представени така, че да подпомогнат проверка или решение."
+                },
+                {
+                  "term": "DECIMAL",
+                  "definition": "SQL тип за точни десетични числа, подходящ за парични стойности."
+                },
+                {
+                  "term": "Изчислена колона",
+                  "definition": "Колона, чиято стойност се получава от израз върху други колони."
+                },
+                {
+                  "term": "Целостта на данните",
+                  "definition": "Свойството данните да спазват правилата и връзките, зададени в схемата."
+                },
+                {
+                  "term": "Експорт",
+                  "definition": "Създаване на файл с избрани данни в определен формат."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

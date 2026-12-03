@@ -127,6 +127,16 @@
             "Напишете кратка функция на JavaScript (по модела на `parseDetails` от `renderer.js`), която безопасно парсира JSON низ и извежда двойките ключ-стойност.",
             "Сравнете в 3 изречения кога бихте предпочели чист релационен модел и кога - хибриден или NoSQL модел."
           ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Изтегли проекта Инвентар (Google Drive)",
+              "url": "https://drive.google.com/file/d/1ivxbtr2ijOX0biq1ldVYqCM9dvutzZ7X/view?usp=drive_link",
+              "icon": "fas fa-file-zipper"
+            }
+          ]
         }
       ]
     },

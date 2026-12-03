@@ -173,10 +173,14 @@
               "code": "npm install\nnpm start\n\n// Компилиране на преносим Windows .exe пакет в папка dist/\nnpm run dist"
             },
             {
-              "type": "callout",
-              "tone": "orange",
-              "title": "Връзка за изтегляне",
-              "text": "След качване на архива от преподавателя в Google Drive бутонът за изтегляне на проекта се добавя в секцията за ресурси на класа."
+              "type": "links",
+              "items": [
+                {
+                  "label": "Изтегли проекта Инвентар (Google Drive)",
+                  "url": "https://drive.google.com/file/d/1ivxbtr2ijOX0biq1ldVYqCM9dvutzZ7X/view?usp=drive_link",
+                  "icon": "fas fa-file-zipper"
+                }
+              ]
             }
           ]
         }

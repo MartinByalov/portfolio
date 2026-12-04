@@ -3,23 +3,23 @@ const CATALOGUE_URL = 'https://www.melodia.lol/assets/artists.json';
 const TRACKS_URL = 'https://api.jamendo.com/v3.0/tracks/';
 const JAMENDO_CLIENT_ID = 'ac47998d';
 
-let audio = null;
+let audio: any = null;
 let isPlaying = false;
 let isLoading = false;
 let playPending = false;
 let currentTrackTitle = 'Melodia';
 let errorMessage = '';
-let playlist = [];
+let playlist: any[] = [];
 let trackIndex = 0;
-let loadingPlaylist = null;
+let loadingPlaylist: any = null;
 
-function escapeHtml(value) {
+function escapeHtml(value: unknown) {
   return String(value).replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
+  })[char as '&' | '<' | '>' | '"' | "'"]);
 }
 
-async function fetchJson(url) {
+async function fetchJson(url: string) {
   const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
@@ -31,9 +31,9 @@ async function loadPlaylist() {
     loadingPlaylist = (async () => {
       const catalogue = await fetchJson(CATALOGUE_URL);
       if (!Array.isArray(catalogue.artists)) throw new Error('Invalid Melodia catalogue');
-      const artists = catalogue.artists.filter((row) => Array.isArray(row) && Number.isInteger(row[0]) && row[0] > 0 && row[1]);
+      const artists = catalogue.artists.filter((row: any) => Array.isArray(row) && Number.isInteger(row[0]) && row[0] > 0 && row[1]);
       // Prefer calm music, and try other artists if a track list is unavailable.
-      const calm = artists.filter((row) => /lo[ -]?fi|chill|ambient|relax|downtempo/i.test(String(row[7] || '')));
+      const calm = artists.filter((row: any) => /lo[ -]?fi|chill|ambient|relax|downtempo/i.test(String(row[7] || '')));
       const candidates = [...new Set([...calm.slice(0, 3), ...artists.slice(0, 3)])];
       for (const artist of candidates) {
         try {
@@ -43,14 +43,14 @@ async function loadPlaylist() {
           });
           const data = await fetchJson(`${TRACKS_URL}?${query}`);
           if (data.headers?.status !== 'success' || !Array.isArray(data.results)) continue;
-          const tracks = data.results.filter((track) => {
+          const tracks = data.results.filter((track: any) => {
             try {
               const url = new URL(track.audio);
               return track.name && url.protocol === 'https:' && url.hostname.endsWith('.jamendo.com');
             } catch { return false; }
           });
           if (tracks.length) {
-            playlist = tracks.map((track) => ({ url: track.audio, title: `${artist[1]} - ${track.name}` }));
+            playlist = tracks.map((track: any) => ({ url: track.audio, title: `${artist[1]} - ${track.name}` }));
             return;
           }
         } catch {
@@ -121,7 +121,7 @@ export async function play() {
     if (!playPending) return;
     if (!player.getAttribute('src') || player.error) selectTrack();
     await player.play();
-  } catch (error) {
+  } catch (error: any) {
     if (!playPending || error.name === 'AbortError') return;
     playbackFailed();
   }

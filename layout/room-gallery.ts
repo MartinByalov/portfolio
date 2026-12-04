@@ -2,9 +2,9 @@
 import { escapeHtml } from './game-article-parts.js';
 
 // rooms: [{ title, images: [{ src, large, width, height, alt }] }]
-export function renderRoomGallery(rooms, label) {
-  const wall = (side, images, offset) => `<div class="wg-side wg-side-${side}">${images.map((image, index) => `<img class="wg-img" data-no-lightbox="true" data-src="${image.src}" data-large="${image.large}" width="${image.width}" height="${image.height}" decoding="async" alt="${escapeHtml(image.alt)}" data-index="${offset + index}">`).join('')}</div>`;
-  const roomMarkup = rooms.map((room, index) => {
+export function renderRoomGallery(rooms: any, label: string) {
+  const wall = (side: any, images: any, offset: any) => `<div class="wg-side wg-side-${side}">${images.map((image: any, index: number) => `<img class="wg-img" data-no-lightbox="true" data-src="${image.src}" data-large="${image.large}" width="${image.width}" height="${image.height}" decoding="async" alt="${escapeHtml(image.alt)}" data-index="${offset + index}">`).join('')}</div>`;
+  const roomMarkup = rooms.map((room: any, index: number) => {
     // Two pictures on the back wall, the rest is shared by the side walls.
     const back = room.images.slice(0, 2);
     const rest = room.images.slice(2);
@@ -30,16 +30,16 @@ export function renderRoomGallery(rooms, label) {
 const ZOOM_STEPS = 6;
 const ZOOM_DEPTH = 150; // how far the camera can move forward from its place, in percent of the width of the box
 const SPEED = 380;
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 // Starts every gallery of the page. onOpen(src, alt) shows a picture in full size. Returns a function that removes the listeners.
 export function initRoomGalleries(rooms: any[], onOpen: any, root: ParentNode = document) {
-  const stops = [];
+  const stops: any[] = [];
   for (const gallery of root.querySelectorAll('[data-room-gallery]')) stops.push(startGallery(gallery, rooms, onOpen));
   return () => stops.forEach(stop => stop());
 }
 
-function startGallery(gallery, rooms, onOpen) {
+function startGallery(gallery: any, rooms: any, onOpen: any) {
   const controller = new AbortController();
   const { signal } = controller;
   const stage = gallery.querySelector('.wg-stage');
@@ -53,22 +53,22 @@ function startGallery(gallery, rooms, onOpen) {
   let frame = 0;
   let zoom = 0; // 0 to ZOOM_STEPS
 
-  const setBusy = value => { busy = value; gallery.dataset.busy = String(value); };
+  const setBusy = (value: any) => { busy = value; gallery.dataset.busy = String(value); };
   const insideZ = () => `${26 + (zoom / ZOOM_STEPS) * ZOOM_DEPTH}cqw`;
   const place = ({ x = '0px', y = '0px', z = '0px', rx = 0, ry = 0 }) => `translate3d(${x}, ${y}, ${z}) rotate3d(1,0,0,${rx}deg) rotate3d(0,1,0,${ry}deg)`;
-  const apply = (state, speed) => {
+  const apply = (state: any, speed: any) => {
     scroller.style.transition = speed ? `transform ${speed}ms ease` : 'none';
     scroller.style.transform = place(state);
   };
   const inside = (extra = {}) => ({ z: insideZ(), ...extra });
   // Pictures are loaded when their room is near, the first room at once.
-  const load = index => {
+  const load = (index: number) => {
     for (const image of roomNodes[(index + roomNodes.length) % roomNodes.length].querySelectorAll('img[data-src]')) {
       image.src = image.dataset.src;
       image.removeAttribute('data-src');
     }
   };
-  const show = index => {
+  const show = (index: number) => {
     roomNodes.forEach((node, i) => node.classList.toggle('wg-current', i === index));
     title.textContent = rooms[index].title;
     gallery.dataset.zoom = String(zoom);
@@ -77,7 +77,7 @@ function startGallery(gallery, rooms, onOpen) {
     load(index + 1);
   };
 
-  function setZoom(next) {
+  function setZoom(next: any) {
     next = Math.min(ZOOM_STEPS, Math.max(0, next));
     if (next === zoom || busy) return;
     zoom = next;
@@ -85,7 +85,7 @@ function startGallery(gallery, rooms, onOpen) {
     apply(inside(), reduced ? 0 : 260);
   }
 
-  async function go(target, dir) {
+  async function go(target: any, dir: any) {
     if (busy || target === current) return;
     setBusy(true);
     tilt = false;
@@ -125,11 +125,11 @@ function startGallery(gallery, rooms, onOpen) {
     tilt = true;
   }
 
-  const step = dir => go((current + dir + roomNodes.length) % roomNodes.length, dir);
+  const step = (dir: any) => go((current + dir + roomNodes.length) % roomNodes.length, dir);
 
-  gallery.querySelectorAll('.wg-arrow').forEach(button => button.addEventListener('click', () => step(Number(button.dataset.dir)), { signal }));
-  gallery.querySelectorAll('.wg-zoom-btn').forEach(button => button.addEventListener('click', () => setZoom(zoom + (button.dataset.zoom === 'in' ? 1 : -1)), { signal }));
-  stage.addEventListener('keydown', event => {
+  gallery.querySelectorAll('.wg-arrow').forEach((button: any) => button.addEventListener('click', () => step(Number(button.dataset.dir)), { signal }));
+  gallery.querySelectorAll('.wg-zoom-btn').forEach((button: any) => button.addEventListener('click', () => setZoom(zoom + (button.dataset.zoom === 'in' ? 1 : -1)), { signal }));
+  stage.addEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
     else if (event.key === '+' || event.key === '=') { event.preventDefault(); setZoom(zoom + 1); }
@@ -137,14 +137,14 @@ function startGallery(gallery, rooms, onOpen) {
     else if (event.key === '0') { event.preventDefault(); setZoom(0); }
   }, { signal });
   // Ctrl and the wheel (also a pinch on a touchpad) move the camera. A plain wheel keeps scrolling the page.
-  stage.addEventListener('wheel', event => {
+  stage.addEventListener('wheel', (event: WheelEvent) => {
     if (!event.ctrlKey) return;
     event.preventDefault();
     setZoom(zoom + (event.deltaY < 0 ? 1 : -1));
   }, { signal, passive: false });
 
   // The mouse turns the camera a little, as in the template (up to 1 degree up and down and 3 degrees left and right).
-  stage.addEventListener('mousemove', event => {
+  stage.addEventListener('mousemove', (event: PointerEvent) => {
     if (!tilt || reduced) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
@@ -158,10 +158,10 @@ function startGallery(gallery, rooms, onOpen) {
 
   // On a touch screen: one finger swipes to the next room, two fingers pinch to move the camera.
   const touches = new Map();
-  let startX = null;
+  let startX: any = null;
   let swiped = false;
-  let pinch = null;
-  stage.addEventListener('pointerdown', event => {
+  let pinch: any = null;
+  stage.addEventListener('pointerdown', (event: PointerEvent) => {
     if (event.pointerType !== 'touch') { swiped = false; return; }
     touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (touches.size === 1) { startX = event.clientX; swiped = false; }
@@ -172,7 +172,7 @@ function startGallery(gallery, rooms, onOpen) {
       swiped = true;
     }
   }, { signal });
-  stage.addEventListener('pointermove', event => {
+  stage.addEventListener('pointermove', (event: PointerEvent) => {
     if (!touches.has(event.pointerId)) return;
     touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pinch && touches.size === 2) {
@@ -180,7 +180,7 @@ function startGallery(gallery, rooms, onOpen) {
       setZoom(Math.round(pinch.zoom + (Math.hypot(a.x - b.x, a.y - b.y) / pinch.distance - 1) * ZOOM_STEPS));
     }
   }, { signal });
-  const lift = event => {
+  const lift = (event: PointerEvent) => {
     if (!touches.has(event.pointerId)) return;
     touches.delete(event.pointerId);
     if (touches.size < 2) pinch = null;
@@ -194,8 +194,8 @@ function startGallery(gallery, rooms, onOpen) {
   stage.addEventListener('pointercancel', lift, { signal });
 
   // A click on a picture shows it in full size, where it can be zoomed more.
-  stage.addEventListener('click', event => {
-    const picture = event.target.closest?.('.wg-img');
+  stage.addEventListener('click', (event: Event) => {
+    const picture = (event.target as Element).closest?.<HTMLImageElement>('.wg-img');
     if (!picture || swiped || busy || !picture.getAttribute('src')) return;
     onOpen?.(picture.dataset.large || picture.getAttribute('src'), picture.alt);
   }, { signal });

@@ -2,12 +2,12 @@ import * as THREE from '../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from '../vendor/three/addons/controls/OrbitControls.js';
 
-export function disposeModel(object) {
+export function disposeModel(object: any) {
   const geometries = new Set<any>();
   const materials = new Set<any>();
   const textures = new Set<any>();
   const bitmaps = new Set<any>();
-  object.traverse(node => {
+  object.traverse((node: any) => {
     if (node.geometry) geometries.add(node.geometry);
     for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
       if (!material) continue;
@@ -26,23 +26,23 @@ export function disposeModel(object) {
   bitmaps.forEach(bitmap => bitmap.close());
 }
 
-export function measureModel(object) {
+export function measureModel(object: any) {
   let triangles = 0;
   let meshes = 0;
   const materials = new Set();
-  object.traverse(node => {
+  object.traverse((node: any) => {
     if (!node.isMesh) return;
     meshes += 1;
     triangles += (node.geometry.index?.count ?? node.geometry.attributes.position.count) / 3;
-    (Array.isArray(node.material) ? node.material : [node.material]).forEach(material => materials.add(material));
+    (Array.isArray(node.material) ? node.material : [node.material]).forEach((material: any) => materials.add(material));
   });
   return { triangles, meshes, materials: materials.size };
 }
 
-export function createGlbViewer(root, model) {
-  const canvas = root.querySelector('canvas');
-  const stage = root.querySelector('.blender-stage');
-  const status = root.querySelector('[role="status"]');
+export function createGlbViewer(root: HTMLElement, model: any) {
+  const canvas = root.querySelector('canvas')!;
+  const stage = root.querySelector('.blender-stage')!;
+  const status = root.querySelector<HTMLElement>('[role="status"]')!;
   const events = new AbortController();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -65,7 +65,7 @@ export function createGlbViewer(root, model) {
   scene.add(fill);
   const loader = new GLTFLoader();
   const clock = new THREE.Clock();
-  let current = null;
+  let current: any = null;
   let disposed = false;
   let requestId = 0;
   let visible = false;
@@ -117,7 +117,7 @@ export function createGlbViewer(root, model) {
   }
 
   function setWireframe() {
-    current?.traverse(node => {
+    current?.traverse((node: any) => {
       for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
         if (material) material.wireframe = wire;
       }
@@ -175,8 +175,8 @@ export function createGlbViewer(root, model) {
     }
   }
 
-  root.addEventListener('click', event => {
-    const button = event.target.closest('button');
+  root.addEventListener('click', (event: Event) => {
+    const button = (event.target as Element).closest('button');
     if (!button) return;
     if (button.dataset.action === 'wire') {
       wire = !wire;
@@ -189,7 +189,7 @@ export function createGlbViewer(root, model) {
     } else if (button.dataset.action === 'retry') load();
   }, { signal: events.signal });
 
-  canvas.addEventListener('keydown', event => {
+  canvas.addEventListener('keydown', (event: KeyboardEvent) => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', 'Home'].includes(event.key)) return;
     event.preventDefault();
     if (event.key === 'Home') return view();
@@ -209,7 +209,7 @@ export function createGlbViewer(root, model) {
   }, { signal: events.signal });
   controls.addEventListener('change', draw);
   document.addEventListener('visibilitychange', updateLoop, { signal: events.signal });
-  canvas.addEventListener('webglcontextlost', event => {
+  canvas.addEventListener('webglcontextlost', (event: Event) => {
     event.preventDefault();
     stop();
     status.hidden = false;

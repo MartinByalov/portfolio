@@ -3,7 +3,7 @@
 //   cells     the globe of hexagonal cells with the outlines of the 196 zones
 //   globe     the same globe, and the finished dioramas loaded onto it
 // The cells, the loader of the packages, the lights and the mouse navigation of the globe are the files of the globe project
-// (see scripts/make-globe-viewer-data.mjs). Three.js r165 is the revision the packages were compiled with.
+// (see scripts/make-globe-viewer-data.ts). Three.js r165 is the revision the packages were compiled with.
 
 import { resolveMediaUrl } from '../utils/media.js';
 
@@ -17,16 +17,16 @@ const ZONES = 10;
 const FIRST_ZONE = 7;
 
 // mode: 'dioramas', 'cells' or 'globe'
-export function globeViewerMarkup(mode) {
-  const chip = (zone, label, pressed = false) => `<button type="button" class="gv-chip" data-zone="${zone}" aria-pressed="${pressed}">${label}</button>`;
+export function globeViewerMarkup(mode: string) {
+  const chip = (zone: any, label: string, pressed = false) => `<button type="button" class="gv-chip" data-zone="${zone}" aria-pressed="${pressed}">${label}</button>`;
   const zones = Array.from({ length: ZONES }, (_, index) => chip(index + 1, `Зона ${index + 1}`)).join('');
-  const toggle = (layer, label, pressed) => `<button type="button" class="gv-chip gv-toggle" data-layer="${layer}" aria-pressed="${pressed}">${label}</button>`;
-  const bars = {
+  const toggle = (layer: any, label: string, pressed: any) => `<button type="button" class="gv-chip gv-toggle" data-layer="${layer}" aria-pressed="${pressed}">${label}</button>`;
+  const bars: Record<string, string> = {
     dioramas: zones,
     cells: `${toggle('grid', 'Мрежа', false)}${toggle('zones', 'Контури', true)}`,
     globe: zones
   };
-  const labels = {
+  const labels: Record<string, string> = {
     dioramas: 'Диорама от пакета си',
     cells: '3D глобус от шестоъгълни клетки',
     globe: '3D глобус с диорамите на зоните'
@@ -42,17 +42,17 @@ export function globeViewerMarkup(mode) {
             </div>`;
 }
 
-const sphereDirection = (THREE, lat, lon) => {
+const sphereDirection = (THREE: any, lat: any, lon: any) => {
   const p = THREE.MathUtils.degToRad(lat), l = THREE.MathUtils.degToRad(lon);
   return new THREE.Vector3(Math.cos(p) * Math.cos(l), Math.sin(p), -Math.cos(p) * Math.sin(l));
 };
 
 // Every hexagon is a fan of triangles from its centre to its boundary, each split once more and pushed onto the sphere.
-function buildCells(THREE, data, include) {
-  const positions = [];
-  const colours = [];
+function buildCells(THREE: any, data: any, include: any) {
+  const positions: any[] = [];
+  const colours: any[] = [];
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-  const emit = (p, q, r, colour) => {
+  const emit = (p: any, q: any, r: any, colour: any) => {
     a.copy(p); b.copy(q); c.copy(r);
     if (new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).dot(a) < 0) [q, r] = [r, q];
     for (const point of [p, q, r]) {
@@ -60,14 +60,14 @@ function buildCells(THREE, data, include) {
       colours.push(colour[0], colour[1], colour[2]);
     }
   };
-  const split = (p, q, r, colour) => {
+  const split = (p: any, q: any, r: any, colour: any) => {
     const pq = p.clone().add(q).normalize(), qr = q.clone().add(r).normalize(), rp = r.clone().add(p).normalize();
     emit(p, pq, rp, colour); emit(pq, q, qr, colour); emit(rp, qr, r, colour); emit(pq, qr, rp, colour);
   };
   for (const cell of data.cells) {
     if (!include(cell[0])) continue;
     const centre = sphereDirection(THREE, cell[4], cell[5]);
-    const boundary = [];
+    const boundary: any[] = [];
     for (let i = 6; i < cell.length; i += 2) boundary.push(sphereDirection(THREE, cell[i], cell[i + 1]));
     const colour = [cell[1] * 0.78, cell[2] * 0.78, cell[3] * 0.78];
     boundary.forEach((point, index) => split(centre, point, boundary[(index + 1) % boundary.length], colour));
@@ -81,13 +81,13 @@ function buildCells(THREE, data, include) {
 }
 
 // Edges of the cells. With onlyBorders the edge is kept only when it belongs to one cell of the group, which is the outline of a zone.
-function buildEdges(THREE, data, group, onlyBorders, radius) {
-  const key = (p, q) => { const x = `${p[0]},${p[1]}`, y = `${q[0]},${q[1]}`; return x < y ? `${x}|${y}` : `${y}|${x}`; };
+function buildEdges(THREE: any, data: any, group: any, onlyBorders: any, radius: any) {
+  const key = (p: any, q: any) => { const x = `${p[0]},${p[1]}`, y = `${q[0]},${q[1]}`; return x < y ? `${x}|${y}` : `${y}|${x}`; };
   const edges = new Map();
   for (const cell of data.cells) {
     const zone = group(cell[0]);
     if (zone === null) continue;
-    const points = [];
+    const points: any[] = [];
     for (let i = 6; i < cell.length; i += 2) points.push([cell[i], cell[i + 1]]);
     points.forEach((point, index) => {
       const next = points[(index + 1) % points.length];
@@ -108,39 +108,39 @@ function buildEdges(THREE, data, group, onlyBorders, radius) {
   return geometry;
 }
 
-const megabytes = bytes => `${(bytes / 1e6).toFixed(1).replace('.', ',')} MB`;
+const megabytes = (bytes: number) => `${(bytes / 1e6).toFixed(1).replace('.', ',')} MB`;
 
 // Starts the viewers of the page. Returns a function that stops them and frees the memory of the graphics.
 export function initGlobeViewers(root: ParentNode = document) {
-  const stops = [];
-  for (const element of root.querySelectorAll('[data-globe-viewer]')) {
-    let started = null;
+  const stops: any[] = [];
+  for (const element of root.querySelectorAll<HTMLElement>('[data-globe-viewer]')) {
+    let started: any = null;
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting) || started) return;
       observer.disconnect();
       started = startViewer(element);
     }, { rootMargin: '300px 0px' });
     observer.observe(element);
-    stops.push(() => { observer.disconnect(); started?.then(stop => stop?.()); });
+    stops.push(() => { observer.disconnect(); started?.then((stop: any) => stop?.()); });
   }
   return () => stops.forEach(stop => stop());
 }
 
-async function startViewer(element) {
+async function startViewer(element: HTMLElement) {
   const mode = element.dataset.mode;
-  const status = element.querySelector('[data-status]');
-  const canvas = element.querySelector('canvas');
-  const stage = element.querySelector('.gv-stage');
-  const say = text => { status.textContent = text; status.hidden = !text; };
+  const status = element.querySelector<HTMLElement>('[data-status]')!;
+  const canvas = element.querySelector('canvas')!;
+  const stage = element.querySelector('.gv-stage')!;
+  const say = (text: string) => { status.textContent = text; status.hidden = !text; };
   say('Зареждане...');
-  let THREE, loader, data;
+  let THREE, loader: any, data: any;
   try {
     [THREE, loader, data] = await Promise.all([
       import(`../${VENDOR_BASE}three/three.module.js`),
       import(`../${VENDOR_BASE}scripts/runtime/globe-zone-loader.js`),
       fetch(resolveMediaUrl(`${ASSET_BASE}cells.json`)).then(response => { if (!response.ok) throw new Error(`cells.json: ${response.status}`); return response.json(); })
     ]);
-  } catch (error) {
+  } catch (error: any) {
     say(`Viewer-ът не е достъпен (${error.message}).`);
     console.error('Globe viewer:', error);
     return null;
@@ -175,9 +175,9 @@ async function startViewer(element) {
     if (mode === 'cells') {
       cellMeshes.push(buildCells(THREE, data, () => true));
     } else {
-      cellMeshes.push(buildCells(THREE, data, zone => !realizedOf.has(zone)));
+      cellMeshes.push(buildCells(THREE, data, (zone: any) => !realizedOf.has(zone)));
       for (const [zone, number] of realizedOf) {
-        const mesh = buildCells(THREE, data, index => index === zone);
+        const mesh = buildCells(THREE, data, (index: number) => index === zone);
         zoneCells.set(number, mesh);
         cellMeshes.push(mesh);
       }
@@ -189,8 +189,8 @@ async function startViewer(element) {
       scene.add(grid);
     }
     outlines = new THREE.Group();
-    outlines.add(new THREE.LineSegments(buildEdges(THREE, data, zone => zone, true, OUTLINE_RADIUS), new THREE.LineBasicMaterial({ color: 0x77b9c8, transparent: true, opacity: 0.32, depthWrite: false })));
-    outlines.add(new THREE.LineSegments(buildEdges(THREE, data, zone => (realizedOf.has(zone) ? zone : null), true, OUTLINE_RADIUS + 0.2), new THREE.LineBasicMaterial({ color: 0xffd479, transparent: true, opacity: 0.9, depthWrite: false })));
+    outlines.add(new THREE.LineSegments(buildEdges(THREE, data, (zone: any) => zone, true, OUTLINE_RADIUS), new THREE.LineBasicMaterial({ color: 0x77b9c8, transparent: true, opacity: 0.32, depthWrite: false })));
+    outlines.add(new THREE.LineSegments(buildEdges(THREE, data, (zone: any) => (realizedOf.has(zone) ? zone : null), true, OUTLINE_RADIUS + 0.2), new THREE.LineBasicMaterial({ color: 0xffd479, transparent: true, opacity: 0.9, depthWrite: false })));
     scene.add(outlines);
   }
 
@@ -198,11 +198,11 @@ async function startViewer(element) {
   const average = new THREE.Vector3();
   for (const item of data.focus) average.add(new THREE.Vector3().fromArray(item.center).normalize());
   average.normalize();
-  const northOf = direction => {
+  const northOf = (direction: any) => {
     const up = new THREE.Vector3(0, 1, 0).addScaledVector(direction, -direction.y);
     return up.lengthSq() < 0.04 ? new THREE.Vector3(0, 0, -1).addScaledVector(direction, direction.z).normalize() : up.normalize();
   };
-  const frameOf = upAxis => {
+  const frameOf = (upAxis: any) => {
     const up = upAxis.clone().normalize();
     const north = northOf(up);
     const east = new THREE.Vector3().crossVectors(north, up).normalize();
@@ -218,7 +218,7 @@ async function startViewer(element) {
     minPhi: 0.08,
     maxPhi: Math.PI - 0.08
   };
-  const poseOfZone = number => {
+  const poseOfZone = (number: any) => {
     const item = data.focus[number - 1];
     const centre = new THREE.Vector3().fromArray(item.center);
     const direction = centre.clone().normalize();
@@ -269,7 +269,7 @@ async function startViewer(element) {
     camera.up.copy(up);
     camera.lookAt(orbit.target);
   };
-  const applyPoseImmediate = pose => {
+  const applyPoseImmediate = (pose: any) => {
     orbit.target.copy(pose.target);
     orbit.up.copy(pose.up);
     orbit.minDistance = pose.minDistance;
@@ -284,8 +284,8 @@ async function startViewer(element) {
   };
   applyPoseImmediate(initialPose);
 
-  let flight = null;
-  const flyTo = (pose, immediate = false) => {
+  let flight: any = null;
+  const flyTo = (pose: any, immediate = false) => {
     if (immediate) {
       flight = null;
       applyPoseImmediate(pose);
@@ -306,7 +306,7 @@ async function startViewer(element) {
       to: pose
     };
   };
-  const stepFlight = now => {
+  const stepFlight = (now: any) => {
     if (!flight) return;
     const k = Math.min(1, (now - flight.start) / flight.duration);
     const e = k * k * (3 - 2 * k);
@@ -330,7 +330,7 @@ async function startViewer(element) {
   // Pointer, wheel and keyboard navigation on the canvas.
   const pointers = new Map();
   let pinchDistance = 0;
-  const onPointerDown = event => {
+  const onPointerDown = (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && event.button !== 0 && event.button !== 1 && event.button !== 2) return;
     event.preventDefault();
     cancelFlightForUser();
@@ -342,7 +342,7 @@ async function startViewer(element) {
       pinchDistance = Math.hypot(a.x - b.x, a.y - b.y);
     }
   };
-  const onPointerMove = event => {
+  const onPointerMove = (event: PointerEvent) => {
     const prev = pointers.get(event.pointerId);
     if (!prev) return;
     event.preventDefault();
@@ -370,20 +370,20 @@ async function startViewer(element) {
     orbit.phi = THREE.MathUtils.clamp(orbit.phi - dy * scale, orbit.minPhi, orbit.maxPhi);
     applyOrbitToCamera();
   };
-  const onPointerUp = event => {
+  const onPointerUp = (event: PointerEvent) => {
     if (!pointers.has(event.pointerId)) return;
     pointers.delete(event.pointerId);
     try { if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId); } catch {}
     if (pointers.size < 2) pinchDistance = 0;
   };
-  const onWheel = event => {
+  const onWheel = (event: any) => {
     event.preventDefault();
     cancelFlightForUser();
     const delta = event.deltaMode === 1 ? event.deltaY * 16 : (event.deltaMode === 2 ? event.deltaY * 100 : event.deltaY);
     orbit.radius = THREE.MathUtils.clamp(orbit.radius * Math.exp(delta * 0.0011), orbit.minDistance, orbit.maxDistance);
     applyOrbitToCamera();
   };
-  const onKeyDown = event => {
+  const onKeyDown = (event: KeyboardEvent) => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', 'Home'].includes(event.key)) return;
     event.preventDefault();
     cancelFlightForUser();
@@ -397,7 +397,7 @@ async function startViewer(element) {
     if (event.key === '-') orbit.radius = THREE.MathUtils.clamp(orbit.radius * 1.1, orbit.minDistance, orbit.maxDistance);
     applyOrbitToCamera();
   };
-  const onContextMenu = event => event.preventDefault();
+  const onContextMenu = (event: Event) => event.preventDefault();
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerup', onPointerUp);
@@ -410,11 +410,11 @@ async function startViewer(element) {
   let activeZone = mode === 'cells' ? 0 : FIRST_ZONE;
 
   // Loading the compiled dioramas. A package is loaded once, a second click only flies to the zone.
-  const timeUniforms = [];
-  const buttons = [...element.querySelectorAll('[data-zone]')];
-  const mark = number => buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.zone) === number)));
+  const timeUniforms: any[] = [];
+  const buttons = [...element.querySelectorAll<HTMLElement>('[data-zone]')];
+  const mark = (number: any) => buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.zone) === number)));
   let busy = false;
-  async function showZone(number, immediate = false) {
+  async function showZone(number: any, immediate = false) {
     if (number === 0) { activeZone = 0; mark(0); flyTo(overview, immediate); return; }
     if (busy) return;
     activeZone = number;
@@ -428,16 +428,16 @@ async function startViewer(element) {
         const zone = await loader.loadCompiledGlobeZone(item.id, resolveMediaUrl(ASSET_BASE));
         // The authored light columns of the first zone are removed, as in the project.
         if (item.id === 'TZ-001') {
-          const doomed = [];
-          zone.root.traverse(object => { if ((object.name || '').toLowerCase().includes('godray')) doomed.push(object); });
+          const doomed: any[] = [];
+          zone.root.traverse((object: any) => { if ((object.name || '').toLowerCase().includes('godray')) doomed.push(object); });
           doomed.forEach(object => { object.visible = false; object.removeFromParent?.(); });
         }
         scene.add(zone.root);
-        zone.root.traverse(object => { for (const material of Array.isArray(object.material) ? object.material : [object.material]) if (material?.uniforms?.uTime && !timeUniforms.includes(material.uniforms.uTime)) timeUniforms.push(material.uniforms.uTime); });
+        zone.root.traverse((object: any) => { for (const material of Array.isArray(object.material) ? object.material : [object.material]) if (material?.uniforms?.uTime && !timeUniforms.includes(material.uniforms.uTime)) timeUniforms.push(material.uniforms.uTime); });
         loaded.set(number, zone);
         say(`Зона ${number} е заредена за ${((performance.now() - started) / 1000).toFixed(1).replace('.', ',')} s.`);
         setTimeout(() => { if (!busy) say(''); }, 2500);
-      } catch (error) {
+      } catch (error: any) {
         say(`Зона ${number} не се зареди (${error.message}).`);
         console.error('Globe viewer:', error);
         mark(mode === 'globe' ? 0 : -1);
@@ -452,18 +452,18 @@ async function startViewer(element) {
     flyTo(poseOfZone(number), immediate);
   }
   for (const button of buttons.filter(item => item.dataset.zone !== undefined)) {
-    button.addEventListener('click', event => {
+    button.addEventListener('click', (event: Event) => {
       event.preventDefault();
       event.stopPropagation();
       showZone(Number(button.dataset.zone));
     });
   }
-  const layers = { grid, zones: outlines };
-  for (const toggle of element.querySelectorAll('[data-layer]')) {
-    toggle.addEventListener('click', event => {
+  const layers: Record<string, any> = { grid, zones: outlines };
+  for (const toggle of element.querySelectorAll<HTMLElement>('[data-layer]')) {
+    toggle.addEventListener('click', (event: Event) => {
       event.preventDefault();
       event.stopPropagation();
-      const layer = layers[toggle.dataset.layer];
+      const layer = layers[toggle.dataset.layer!];
       layer.visible = !layer.visible;
       toggle.setAttribute('aria-pressed', String(layer.visible));
     });
@@ -487,7 +487,7 @@ async function startViewer(element) {
   let frame = 0;
   let last = 0;
   let drawn = 0;
-  const animate = now => {
+  const animate = (now: any) => {
     frame = requestAnimationFrame(animate);
     if (!onScreen || document.hidden) { last = 0; return; }
     const t = clock.getElapsedTime();
@@ -498,7 +498,7 @@ async function startViewer(element) {
     for (const zone of loaded.values()) if (zone.root.visible) zone.exact.updateNative(dt, t);
     renderer.render(scene, camera);
     // Numbers for the checks of the page: what was drawn in the last frame.
-    if (++drawn % 20 === 0) { canvas.dataset.triangles = String(renderer.info.render.triangles); canvas.dataset.calls = String(renderer.info.render.calls); canvas.dataset.camera = camera.position.toArray().map(value => Math.round(value * 10) / 10).join(','); }
+    if (++drawn % 20 === 0) { canvas.dataset.triangles = String(renderer.info.render.triangles); canvas.dataset.calls = String(renderer.info.render.calls); canvas.dataset.camera = camera.position.toArray().map((value: any) => Math.round(value * 10) / 10).join(','); }
   };
   frame = requestAnimationFrame(animate);
   say('');
@@ -518,7 +518,7 @@ async function startViewer(element) {
     canvas.removeEventListener('wheel', onWheel);
     canvas.removeEventListener('keydown', onKeyDown);
     canvas.removeEventListener('contextmenu', onContextMenu);
-    scene.traverse(object => {
+    scene.traverse((object: any) => {
       object.geometry?.dispose?.();
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
         if (!material) continue;

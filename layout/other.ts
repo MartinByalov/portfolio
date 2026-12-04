@@ -14,22 +14,22 @@ declare global {
   }
 }
 
-let liveGenerator = null;
-let activeChartInstance = null;
-let currentDemoNftId = null;
+let liveGenerator: any = null;
+let activeChartInstance: any = null;
+let currentDemoNftId: any = null;
 
-function esc(v) {
+function esc(v: unknown) {
   return String(v || '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
     '"': '&quot;',
     "'": '&#39;'
-  }[ch]));
+  }[ch as '&' | '<' | '>' | '"' | "'"]));
 }
 
 // Main view entry point
-export function renderOtherPage(subRoute) {
+export function renderOtherPage(subRoute?: string) {
   if (subRoute === 'blender-blueprints') return renderBlenderArticle();
   if (subRoute === 'mellowfin') return renderMellowfinArticle();
   if (subRoute === 'stonktrooper') return renderStonktrooperArticle();
@@ -47,12 +47,12 @@ export function renderOtherPage(subRoute) {
   return renderCardsCatalog();
 }
 
-export async function initOtherPage(subRoute) {
+export async function initOtherPage(subRoute: any) {
   // Enable code snippet copy buttons
   document.querySelectorAll<HTMLElement>('.code-copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
-      const codeEl = document.getElementById(targetId);
+      const codeEl = document.getElementById(targetId!);
       if (!codeEl) return;
       navigator.clipboard.writeText(codeEl.innerText).then(() => {
         if (btn.classList.contains('code-copy-icon')) {
@@ -449,7 +449,7 @@ results.forEach(result => console.log(result.id, result.data()));</pre>
 }
 
 // Static examples for the article; no credentials or network requests.
-const firestoreFlows = {
+const firestoreFlows: Record<string, any> = {
   write: [
     { title: 'Избор на документ', path: 'books/book-1', explanation: 'Посочваме колекция books и ID на документа book-1.', code: "const bookRef = doc(db, 'books', 'book-1');" },
     { title: 'Запис на полета', path: 'books/book-1', explanation: 'setDoc записва полетата на документа. Ако документ с този ID вече съществува, посочените данни го заместват.', code: "await setDoc(bookRef, { title: 'Под игото', author: 'Иван Вазов', genre: 'Роман' });" }
@@ -469,10 +469,10 @@ function initFirestoreCollectionsDemo() {
   const root = document.getElementById('tut-firestore-demo');
   if (!root) return;
   const tabs = [...root.querySelectorAll<HTMLElement>('[data-firestore-flow]')];
-  const steps = root.querySelector('#firestoreDemoSteps');
-  const path = root.querySelector('#firestoreDemoPath');
-  const explanation = root.querySelector('#firestoreDemoExplanation');
-  const code = root.querySelector('#firestoreDemoCode');
+  const steps = root.querySelector('#firestoreDemoSteps')!;
+  const path = root.querySelector('#firestoreDemoPath')!;
+  const explanation = root.querySelector('#firestoreDemoExplanation')!;
+  const code = root.querySelector('#firestoreDemoCode')!;
   let flow = 'write';
   let index = 0;
 
@@ -483,7 +483,7 @@ function initFirestoreCollectionsDemo() {
       tab.classList.toggle('active', selected);
       tab.setAttribute('aria-pressed', String(selected));
     });
-    steps.innerHTML = current.map((step, i) => `<li><button type="button" class="firestore-demo-step${i === index ? ' active' : ''}" data-step="${i}" aria-current="${i === index ? 'step' : 'false'}"><span>${i + 1}</span>${esc(step.title)}</button></li>`).join('');
+    steps.innerHTML = current.map((step: any, i: number) => `<li><button type="button" class="firestore-demo-step${i === index ? ' active' : ''}" data-step="${i}" aria-current="${i === index ? 'step' : 'false'}"><span>${i + 1}</span>${esc(step.title)}</button></li>`).join('');
     const selected = current[index];
     path.textContent = selected.path;
     explanation.textContent = selected.explanation;
@@ -491,7 +491,7 @@ function initFirestoreCollectionsDemo() {
   }
 
   tabs.forEach(tab => tab.addEventListener('click', () => {
-    flow = tab.dataset.firestoreFlow;
+    flow = tab.dataset.firestoreFlow!;
     index = 0;
     render();
   }));
@@ -1202,8 +1202,8 @@ function renderChartsTutorial() {
 // NFT DEMO
 async function initNftTutorialDemo() {
   const canvas = document.getElementById('tutDemoCanvas');
-  const tokenNameEl = document.getElementById('tutDemoTokenName');
-  const traitsEl = document.getElementById('tutDemoTraits');
+  const tokenNameEl = document.getElementById('tutDemoTokenName')!;
+  const traitsEl = document.getElementById('tutDemoTraits')!;
   const rollBtn = document.getElementById('tutRollBtn');
   const modalBtn = document.getElementById('tutModalBtn');
 
@@ -1231,13 +1231,13 @@ async function initNftTutorialDemo() {
       const details = gen.getStonk(id);
       tokenNameEl.innerText = `Stonk #${details.id}`;
 
-      traitsEl.innerHTML = (details.traits || []).map(t => `
+      traitsEl.innerHTML = (details.traits || []).map((t: any) => `
         <div class="nft-demo-trait-card">
           <div class="nft-demo-trait-cat">${esc(t.label || t.category)}</div>
           <div class="nft-demo-trait-val" title="${esc(t.name || 'None')}">${esc(t.name || 'None')}</div>
         </div>
       `).join('');
-    } catch (err) {
+    } catch (err: any) {
       traitsEl.innerHTML = `<div style="color: #f87171; font-size: 12px;">Грешка при визуализацията: ${esc(err.message)}</div>`;
     }
   }
@@ -1262,7 +1262,7 @@ function loadChartJsLibrary() {
   });
 }
 
-const CHART_PRESETS = {
+const CHART_PRESETS: Record<string, any> = {
   line: {
     filename: 'line-chart-config.js',
     config: {
@@ -1551,7 +1551,7 @@ async function initChartsTutorialDemo() {
   try {
     const ChartClass = await loadChartJsLibrary();
 
-    function setChart(typeKey) {
+    function setChart(typeKey: any) {
       const preset = CHART_PRESETS[typeKey] || CHART_PRESETS.line;
 
       // Destroy previous chart instance
@@ -1580,7 +1580,7 @@ async function initChartsTutorialDemo() {
     });
 
     setChart('line');
-  } catch (err) {
+  } catch (err: any) {
     if (codeDisplay) {
       codeDisplay.innerText = `Грешка при инициализация на Chart.js: ${err.message}`;
     }

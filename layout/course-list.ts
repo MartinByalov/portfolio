@@ -2,11 +2,11 @@
 
 import { initAccordion } from '../components/accordion-behavior.js';
 
-export function render(course) {
-  const sections = (course.sections || []).map(section => {
+export function render(course: any) {
+  const sections = (course.sections || []).map((section: any) => {
     const isPending = ['it-8', 'it-10', 'python'].includes(course.id) &&
-      !section.lessons.some(lesson => lesson.lessonPath);
-    const items = section.lessons.map(lesson => {
+      !section.lessons.some((lesson: any) => lesson.lessonPath);
+    const items = section.lessons.map((lesson: any) => {
       if (lesson.lessonPath) {
         return `<li><a href="#/lesson/${course.id}/${lesson.id}">${lesson.title}</a></li>`;
       }
@@ -30,7 +30,7 @@ export function render(course) {
     ? course.links
     : (course.textbookUrl ? [{ label: course.textbookLabel || 'Учебник', url: course.textbookUrl, icon: 'fas fa-book-open' }] : []);
 
-  const resourceBtns = resourceLinks.map(link => `
+  const resourceBtns = resourceLinks.map((link: any) => `
       <a class="course-textbook-btn" href="${link.url}" target="_blank" rel="noopener">
         <span class="course-textbook-ico"><i class="${link.icon || 'fas fa-link'}"></i></span>
         <span class="course-textbook-text">${link.label}</span>
@@ -47,6 +47,6 @@ export function render(course) {
   `;
 }
 
-export function init(root) {
-  initAccordion(root.querySelector('.accordion'));
+export function init(root: HTMLElement) {
+  initAccordion(root.querySelector('.accordion')!);
 }

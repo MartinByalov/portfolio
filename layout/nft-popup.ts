@@ -1,18 +1,18 @@
 // Stonk NFT generator popup modal
 
-let overlayEl = null;
-let generator = null;
+let overlayEl: any = null;
+let generator: any = null;
 let isGenerating = false;
-let currentStonkId = null;
+let currentStonkId: any = null;
 
-function esc(v) {
+function esc(v: unknown) {
   return String(v || '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
     '"': '&quot;',
     "'": '&#39;'
-  }[ch]));
+  }[ch as '&' | '<' | '>' | '"' | "'"]));
 }
 
 function ensureStyles() {
@@ -327,7 +327,7 @@ async function getGenerator() {
   return generator;
 }
 
-function onKeydown(e) {
+function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') close();
 }
 
@@ -421,7 +421,7 @@ export async function generateNFT(tokenId = null) {
     // Update UI
     tokenNameEl.textContent = `Stonk #${id}`;
 
-    const isGolden = info.traits?.some(t =>
+    const isGolden = info.traits?.some((t: any) =>
       (t.category === 'body' || t.name.toLowerCase().includes('golden')) &&
       t.name.toLowerCase().includes('gold')
     );
@@ -445,7 +445,7 @@ export async function generateNFT(tokenId = null) {
     metaPillsEl.innerHTML = pillsHtml;
 
     // Traits
-    traitsListEl.innerHTML = (info.traits || []).map(trait => {
+    traitsListEl.innerHTML = (info.traits || []).map((trait: any) => {
       const traitName = trait.name || 'None';
       const isTraitGolden = traitName.toLowerCase().includes('gold');
       return `
@@ -456,7 +456,7 @@ export async function generateNFT(tokenId = null) {
       `;
     }).join('');
 
-  } catch (err) {
+  } catch (err: any) {
     console.error('Failed to generate NFT:', err);
     if (tokenNameEl) tokenNameEl.textContent = 'Грешка при зареждане';
     if (traitsListEl) traitsListEl.innerHTML = `<div style="color:#ef4444;padding:8px;">${esc(err.message)}</div>`;

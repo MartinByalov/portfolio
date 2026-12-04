@@ -218,7 +218,7 @@ export function normalizeAssetPath(value: unknown): string {
   if (!p || p.includes('IMAGE_PLACEHOLDER')) return '';
   if (/^(?:https?:|data:|blob:|gdrive:)/i.test(p)) {
     const driveId = extractDriveFileId(p);
-    return driveId && pathByDriveId.has(driveId) ? pathByDriveId.get(driveId) : '';
+    return driveId && pathByDriveId.has(driveId) ? pathByDriveId.get(driveId)! : '';
   }
   const normalized = p
     .replace(/\\/g, '/')

@@ -10,12 +10,12 @@ const encoder = new TextEncoder();
 
 // ---------- helpers ----------
 
-const hex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
-const randomInteger = (min, max) => min + (crypto.getRandomValues(new Uint32Array(1))[0] % (max - min + 1));
-const query = (root, selector) => root.querySelector(selector);
+const hex = (bytes: ArrayBuffer | Uint8Array) => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+const base64 = (bytes: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const randomInteger = (min: any, max: any) => min + (crypto.getRandomValues(new Uint32Array(1))[0] % (max - min + 1));
+const query = <E extends Element = HTMLElement>(root: ParentNode, selector: string) => root.querySelector<E>(selector)!;
 
-function setValue(element, text, state) {
+function setValue(element: HTMLElement, text: string, state: any) {
   element.textContent = text;
   element.classList.remove('wd-ok', 'wd-bad', 'wd-wait');
   if (state) element.classList.add(`wd-${state}`);
@@ -24,7 +24,7 @@ function setValue(element, text, state) {
 // ---------- the rules of the project ----------
 
 // How long the artifact waits before it surfaces, by rarity, in minutes (worker.js, SPAWN_INTERVALS). The loot window is 60 seconds.
-export const SPAWN_INTERVALS = {
+export const SPAWN_INTERVALS: Record<string, any> = {
   COMMON: [15, 30], UNCOMMON: [25, 45], RARE: [40, 65], EPIC: [60, 90], LEGENDARY: [90, 120], MYTHIC: [120, 180], DIVINE: [360, 480]
 };
 export const LOOT_WINDOW_SECONDS = 60;
@@ -41,12 +41,12 @@ export const BRIDGE_RULES = [
   { matchA: ['CHASSIS', 'HOUSING', 'CASE', 'SAFE', 'IRON'], matchB: ['CARAPACE', 'CHITIN', 'SHELL', 'CRUSTACEAN', 'TURTLE'], source: 'housing', target: 'carapace', relation: 'EXOSKELETAL_INTEGRATION', strength: 0.96 }
 ];
 
-const traitsOf = creature => new Set([...creature.traits, ...creature.anatomy, creature.chassis, creature.taxon].map(value => String(value).toUpperCase()));
+const traitsOf = (creature: any) => new Set([...creature.traits, ...creature.anatomy, creature.chassis, creature.taxon].map(value => String(value).toUpperCase()));
 
 // The same search as findSemanticBridges. The project also resolves the concepts with a dictionary, here the traits of the record are used.
-export function findBridges(a, b) {
+export function findBridges(a: any, b: any) {
   const traitsA = traitsOf(a), traitsB = traitsOf(b);
-  const has = (set, words) => words.some(word => set.has(word) || [...set].some(trait => trait.includes(word)));
+  const has = (set: any, words: any) => words.some((word: any) => set.has(word) || [...set].some(trait => trait.includes(word)));
   const found = [];
   for (const rule of BRIDGE_RULES) {
     if ((has(traitsA, rule.matchA) && has(traitsB, rule.matchB)) || (has(traitsA, rule.matchB) && has(traitsB, rule.matchA))) {
@@ -62,7 +62,7 @@ export function findBridges(a, b) {
 }
 
 // A stat grows slower the closer it is to the cap (server/evolution/certificate.mjs).
-export function applyDiminishingDelta(currentValue, delta, maxCap = 100) {
+export function applyDiminishingDelta(currentValue: any, delta: any, maxCap = 100) {
   const value = Number(currentValue) || 0;
   if (delta <= 0) return Math.max(0, value + delta);
   const room = Math.max(0, maxCap - value);
@@ -72,8 +72,8 @@ export function applyDiminishingDelta(currentValue, delta, maxCap = 100) {
 }
 
 // The text that is signed: the keys of the top level in order, without the signature.
-export function canonicalizeState(state) {
-  const sorted = {};
+export function canonicalizeState(state: any) {
+  const sorted: Record<string, any> = {};
   for (const key of Object.keys(state).sort()) if (key !== 'signature') sorted[key] = state[key];
   return JSON.stringify(sorted);
 }
@@ -137,7 +137,7 @@ export function certificateDemoMarkup() {
 
 // The artifacts in one strip that moves by itself. It stops while the mouse or the keyboard is on it, and it can be moved by hand
 // (a drag, the wheel or the scroll bar). The list is shown twice, so the end of the strip joins its beginning.
-function startShelf(root, vault, open) {
+function startShelf(root: HTMLElement, vault: any, open: any) {
   const track = query(root, '.wd-strip-track');
   const items = [...vault.items].sort((x, y) => x.id.localeCompare(y.id));
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -160,19 +160,19 @@ function startShelf(root, vault, open) {
       // The second copy only closes the loop for the eyes, it is not for the keyboard or the screen reader.
       if (copy === 1) { button.tabIndex = -1; button.setAttribute('aria-hidden', 'true'); }
       button.addEventListener('click', () => { if (!moved) open?.(resolveMediaUrl(`${DATA}vault/${item.file}-l.webp`), `Артефакт ${item.id}`); });
-      track.append(button);
+      track!.append(button);
     }
   }
 
   let position = 0;
-  let drag = null;
+  let drag: any = null;
   let moved = false;
   let frame = 0;
   let last = 0;
   let onScreen = true;
   const SPEED = 36; // pixels per second
-  const half = () => track.scrollWidth / 2;
-  const tick = now => {
+  const half = () => track!.scrollWidth / 2;
+  const tick = (now: any) => {
     frame = requestAnimationFrame(tick);
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
@@ -192,12 +192,12 @@ function startShelf(root, vault, open) {
   const watcher = new IntersectionObserver(entries => { onScreen = entries.some(entry => entry.isIntersecting); });
   watcher.observe(root);
 
-  root.addEventListener('pointerdown', event => {
+  root.addEventListener('pointerdown', (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     drag = { x: event.clientX, start: root.scrollLeft };
     moved = false;
   });
-  root.addEventListener('pointermove', event => {
+  root.addEventListener('pointermove', (event: PointerEvent) => {
     if (!drag) return;
     const dx = event.clientX - drag.x;
     if (Math.abs(dx) > 5) moved = true;
@@ -210,56 +210,56 @@ function startShelf(root, vault, open) {
   return () => { cancelAnimationFrame(frame); watcher.disconnect(); };
 }
 
-const FEED = {
+const FEED: Record<string, any> = {
   stirring: ['THE VOID IS STIRRING...', 'Something is moving beneath the surface.'],
   surfaced: ['SOMETHING SURFACED.', 'An Artifact emerged from THE VOID.'],
   window: ['THE WINDOW IS OPEN.', '60 seconds to loot.'],
   sunk: ['IT SANK BACK INTO THE VOID.', 'The Artifact is gone.']
 };
 
-function startWarp(root, vault) {
+function startWarp(root: HTMLElement, vault: any) {
   const picture = query(root, '[data-picture]');
   const placeholder = query(picture, 'span');
-  const image = query(picture, 'img');
+  const image = query<HTMLImageElement>(picture, 'img');
   const name = query(root, '[data-name]');
   const stateOut = query(root, '[data-state]');
   const clockOut = query(root, '[data-clock]');
   const claimsOut = query(root, '[data-claims]');
   const feed = query(root, '[data-feed]');
   const status = query(root, '[data-status]');
-  const run = query(root, '[data-act="run"]');
-  const claim = query(root, '[data-act="claim"]');
-  const chips = [...root.querySelectorAll('[data-rarity]')];
+  const run = query<HTMLButtonElement>(root, '[data-act="run"]');
+  const claim = query<HTMLButtonElement>(root, '[data-act="claim"]');
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-rarity]')];
   let rarity = 'RARE';
-  let timer = 0;
+  let timer: number | ReturnType<typeof setInterval> = 0;
   let claims = 0;
-  const pictures = vault.items.filter(item => item.id);
+  const pictures = vault.items.filter((item: any) => item.id);
   root.dataset.activeRarity = rarity;
 
   chips.forEach(chip => chip.addEventListener('click', () => {
-    rarity = chip.dataset.rarity;
+    rarity = chip.dataset.rarity!;
     root.dataset.activeRarity = rarity;
     chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
   }));
 
-  const log = key => {
+  const log = (key: string) => {
     const item = document.createElement('li');
     const [title, text] = FEED[key];
     item.innerHTML = '<strong></strong> <span></span>';
-    item.querySelector('strong').textContent = title;
-    item.querySelector('span').textContent = text;
-    feed.prepend(item);
-    while (feed.children.length > 5) feed.lastElementChild.remove();
+    item.querySelector('strong')!.textContent = title;
+    item.querySelector('span')!.textContent = text;
+    feed!.prepend(item);
+    while (feed!.children.length > 5) feed!.lastElementChild!.remove();
   };
   const reset = () => {
     clearInterval(timer);
-    placeholder.hidden = false;
-    image.hidden = true;
-    picture.dataset.phase = 'idle';
+    placeholder!.hidden = false;
+    image!.hidden = true;
+    picture!.dataset.phase = 'idle';
     setValue(name, '', null);
   };
   // Runs `render(progress)` for the given real time, then calls `done`.
-  const animate = (milliseconds, render, done) => {
+  const animate = (milliseconds: any, render: any, done: any) => {
     const started = performance.now();
     clearInterval(timer);
     timer = setInterval(() => {
@@ -269,71 +269,71 @@ function startWarp(root, vault) {
     }, 60);
   };
 
-  run.addEventListener('click', () => {
+  run!.addEventListener('click', () => {
     reset();
     claims = 0;
-    claimsOut.textContent = '0';
-    feed.replaceChildren();
+    claimsOut!.textContent = '0';
+    feed!.replaceChildren();
     const [min, max] = SPAWN_INTERVALS[rarity];
     const delay = randomInteger(min, max);
-    run.disabled = true;
-    claim.disabled = true;
+    run!.disabled = true;
+    claim!.disabled = true;
     chips.forEach(chip => { chip.disabled = true; });
     setValue(stateOut, 'WAITING', 'wait');
     log('stirring');
-    status.textContent = 'Часът на падането е таен. Клиентите не го получават.';
+    status!.textContent = 'Часът на падането е таен. Клиентите не го получават.';
     // The waiting is shown 600 times faster, but not shorter than 2 and not longer than 8 seconds.
-    animate(Math.min(8000, Math.max(2000, (delay * 60000) / 600)), progress => {
-      clockOut.textContent = `${Math.round(progress * delay)} мин`;
+    animate(Math.min(8000, Math.max(2000, (delay * 60000) / 600)), (progress: any) => {
+      clockOut!.textContent = `${Math.round(progress * delay)} мин`;
     }, () => {
       const item = pictures[randomInteger(0, pictures.length - 1)];
-      image.src = resolveMediaUrl(`${DATA}vault/${item.file}-s.webp`);
-      image.alt = `Артефакт ${item.id}`;
-      image.hidden = false;
-      placeholder.hidden = true;
-      picture.dataset.phase = 'active';
+      image!.src = resolveMediaUrl(`${DATA}vault/${item.file}-s.webp`);
+      image!.alt = `Артефакт ${item.id}`;
+      image!.hidden = false;
+      placeholder!.hidden = true;
+      picture!.dataset.phase = 'active';
       setValue(name, item.id, null);
       setValue(stateOut, 'ACTIVE', 'ok');
       log('surfaced');
       log('window');
-      claim.disabled = false;
-      status.textContent = `Паднал след ${delay} мин (интервалът за ${rarity} е ${min} до ${max} мин). Прозорецът от 60 секунди е показан 10 пъти по-бързо.`;
-      animate(6000, progress => {
-        clockOut.textContent = `${Math.ceil((1 - progress) * LOOT_WINDOW_SECONDS)} s`;
+      claim!.disabled = false;
+      status!.textContent = `Паднал след ${delay} мин (интервалът за ${rarity} е ${min} до ${max} мин). Прозорецът от 60 секунди е показан 10 пъти по-бързо.`;
+      animate(6000, (progress: any) => {
+        clockOut!.textContent = `${Math.ceil((1 - progress) * LOOT_WINDOW_SECONDS)} s`;
       }, () => {
-        picture.dataset.phase = 'gone';
+        picture!.dataset.phase = 'gone';
         setValue(stateOut, 'IDLE', 'wait');
         setValue(clockOut, '-', null);
-        claim.disabled = true;
+        claim!.disabled = true;
         log('sunk');
-        status.textContent = `Прозорецът се затвори. Взели са го ${claims}. След това сървърът взема следващия артефакт от опашката.`;
-        run.disabled = false;
+        status!.textContent = `Прозорецът се затвори. Взели са го ${claims}. След това сървърът взема следващия артефакт от опашката.`;
+        run!.disabled = false;
         chips.forEach(chip => { chip.disabled = false; });
       });
     });
   });
 
   // A claim does not end the window, many players can take the same artifact.
-  claim.addEventListener('click', () => {
+  claim!.addEventListener('click', () => {
     claims++;
-    claimsOut.textContent = String(claims);
-    status.textContent = 'CLAIMED. Прозорецът остава отворен за всички.';
+    claimsOut!.textContent = String(claims);
+    status!.textContent = 'CLAIMED. Прозорецът остава отворен за всички.';
   });
   return () => clearInterval(timer);
 }
 
-function startFusion(root, data) {
-  const selects = { a: query(root, '[data-side="a"]'), b: query(root, '[data-side="b"]') };
+function startFusion(root: HTMLElement, data: any) {
+  const selects = { a: query<HTMLSelectElement>(root, '[data-side="a"]'), b: query<HTMLSelectElement>(root, '[data-side="b"]') };
   const body = query(root, '[data-bridges] tbody');
   const status = query(root, '[data-status]');
   const creatures = data.characters;
-  const labelOf = creature => `${creature.chassis} + ${creature.taxon}`;
+  const labelOf = (creature: any) => `${creature.chassis} + ${creature.taxon}`;
   for (const select of Object.values(selects)) {
-    creatures.forEach((creature, index) => {
+    creatures.forEach((creature: any, index: number) => {
       const option = document.createElement('option');
       option.value = String(index);
       option.textContent = labelOf(creature);
-      select.append(option);
+      select!.append(option);
     });
   }
   // The first pair that has a rule, so the table is not empty at the start.
@@ -341,12 +341,12 @@ function startFusion(root, data) {
   search: for (let i = 0; i < creatures.length; i++) for (let j = i + 1; j < creatures.length; j++) {
     if (findBridges(creatures[i], creatures[j]).some(bridge => bridge.rule)) { pair = [i, j]; break search; }
   }
-  selects.a.value = String(pair[0]);
-  selects.b.value = String(pair[1]);
+  selects.a!.value = String(pair[0]);
+  selects.b!.value = String(pair[1]);
 
   const update = () => {
-    const bridges = findBridges(creatures[Number(selects.a.value)], creatures[Number(selects.b.value)]);
-    body.replaceChildren(...bridges.map(bridge => {
+    const bridges = findBridges(creatures[Number(selects.a!.value)], creatures[Number(selects.b!.value)]);
+    body!.replaceChildren(...bridges.map(bridge => {
       const tr = document.createElement('tr');
       [bridge.relation, `${bridge.source} -> ${bridge.target}`, `${Math.round(bridge.strength * 100)}%`].forEach((text, column) => {
         const td = document.createElement(column === 0 ? 'th' : 'td');
@@ -356,33 +356,33 @@ function startFusion(root, data) {
       });
       return tr;
     }));
-    status.textContent = bridges.some(bridge => bridge.rule)
+    status!.textContent = bridges.some(bridge => bridge.rule)
       ? `Намерени правила: ${bridges.length}.`
       : 'Няма правило за тази двойка. Работи резервната връзка, която е по-слаба.';
   };
-  selects.a.addEventListener('change', update);
-  selects.b.addEventListener('change', update);
+  selects.a!.addEventListener('change', update);
+  selects.b!.addEventListener('change', update);
   update();
 }
 
-function startCertificate(root, certificate) {
+function startCertificate(root: HTMLElement, certificate: any) {
   const text = query(root, '[data-text]');
   const keyOut = query(root, '[data-key]');
   const signatureOut = query(root, '[data-signature]');
   const check = query(root, '[data-check]');
   const status = query(root, '[data-status]');
-  const button = act => query(root, `[data-act="${act}"]`);
-  let state = null;
+  const button = (act: any) => query<HTMLButtonElement>(root, `[data-act="${act}"]`);
+  let state: any = null;
   let current = structuredClone(certificate);
-  const show = value => { text.textContent = JSON.stringify(Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])), null, 1); };
+  const show = (value: any) => { text!.textContent = JSON.stringify(Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])), null, 1); };
   show(current);
 
-  const verify = async value => {
+  const verify = async (value: any) => {
     const ok = await crypto.subtle.verify('Ed25519', state.publicKey, state.signature, encoder.encode(canonicalizeState(value)));
     setValue(check, ok ? 'валиден сертификат' : 'невалиден: подписът не пасва на данните', ok ? 'ok' : 'bad');
   };
 
-  button('sign').addEventListener('click', async () => {
+  button('sign')!.addEventListener('click', async () => {
     try {
       const pair = await crypto.subtle.generateKey('Ed25519', true, ['sign', 'verify']);
       current = structuredClone(certificate);
@@ -392,30 +392,30 @@ function startCertificate(root, certificate) {
       setValue(keyOut, hex(await crypto.subtle.exportKey('raw', pair.publicKey)), null);
       setValue(signatureOut, base64(signature), null);
       await verify(current);
-      button('tamper').disabled = false;
-      button('restore').disabled = true;
-      status.textContent = 'Подписва се текстът с подредени ключове. Ключът е създаден в този браузър.';
-    } catch (error) {
-      status.textContent = `Този браузър не поддържа Ed25519 в WebCrypto (${error.name}).`;
-      button('sign').disabled = true;
+      button('tamper')!.disabled = false;
+      button('restore')!.disabled = true;
+      status!.textContent = 'Подписва се текстът с подредени ключове. Ключът е създаден в този браузър.';
+    } catch (error: any) {
+      status!.textContent = `Този браузър не поддържа Ed25519 в WebCrypto (${error.name}).`;
+      button('sign')!.disabled = true;
     }
   });
-  button('tamper').addEventListener('click', async () => {
+  button('tamper')!.addEventListener('click', async () => {
     if (!state) return;
     const forged = structuredClone(current);
     const stat = Object.keys(forged.evolution)[0];
     forged.evolution[stat] = 99;
     show(forged);
     await verify(forged);
-    button('restore').disabled = false;
-    status.textContent = `${stat} е вдигнат на 99 без нов подпис. Проверката се проваля.`;
+    button('restore')!.disabled = false;
+    status!.textContent = `${stat} е вдигнат на 99 без нов подпис. Проверката се проваля.`;
   });
-  button('restore').addEventListener('click', async () => {
+  button('restore')!.addEventListener('click', async () => {
     if (!state) return;
     show(current);
     await verify(current);
-    button('restore').disabled = true;
-    status.textContent = 'Оригиналът пак минава проверката.';
+    button('restore')!.disabled = true;
+    status!.textContent = 'Оригиналът пак минава проверката.';
   });
 }
 
@@ -425,13 +425,13 @@ export async function initWorldDemos(root: ParentNode = document, open?: any) {
   const warp = query(root, '[data-warp-demo]');
   const fusion = query(root, '[data-fusion-demo]');
   const certificate = query(root, '[data-cert-demo]');
-  const stops = [];
-  const load = async name => {
+  const stops: any[] = [];
+  const load = async (name: string) => {
     const response = await fetch(resolveMediaUrl(`${DATA}${name}`));
     if (!response.ok) throw new Error(`${name}: ${response.status}`);
     return response.json();
   };
-  const fail = (part, error) => {
+  const fail = (part: any, error: any) => {
     const message = part?.querySelector('[data-status]');
     if (message) message.textContent = `Данните не се заредиха (${error.message}).`;
   };

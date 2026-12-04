@@ -152,8 +152,8 @@ async function run({ id, code, stdin, files }: RunMessage) {
   try {
     postMessage({ id, type: 'loading' });
     python = await load();
-    await loadImports(python, id, code);
-  } catch (error) {
+    await loadImports(python, id, code!);
+  } catch (error: any) {
     postMessage({ id, type: 'load-error', message: String((error && error.message) || error) });
     return;
   }
@@ -180,11 +180,11 @@ async function run({ id, code, stdin, files }: RunMessage) {
   try {
     // run synchronously: inside a coroutine StopIteration would be reported as a RuntimeError
     python.runPython(code, { globals });
-  } catch (failure) {
+  } catch (failure: any) {
     error = String((failure && failure.message) || failure);
   }
   // first of all: the steps below are Python code that needs the builtins
-  restoreBuiltins();
+  restoreBuiltins!();
   if (takeFigures) {
     // drawing the images gets its own time limit
     postMessage({ id, type: 'running' });
@@ -192,7 +192,7 @@ async function run({ id, code, stdin, files }: RunMessage) {
       const figures = takeFigures(FIGURE_LIMIT);
       for (const data of figures.toJs()) postMessage({ id, type: 'image', data });
       figures.destroy();
-    } catch (failure) {
+    } catch (failure: any) {
       error = error || String((failure && failure.message) || failure);
     }
   }
@@ -212,3 +212,5 @@ self.onmessage = (event: MessageEvent) => {
   if (message.type === 'run') run(message);
   if (message.type === 'load') load().catch(() => {});
 };
+
+export {};

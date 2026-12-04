@@ -152,8 +152,8 @@ export function initSoftwarePage() {
 
     hallGrid.appendChild(card);
 
-    const logoImage = card.querySelector<HTMLElement>('.source-logo img');
-    const logoFallback = card.querySelector<HTMLElement>('.source-logo-fallback');
+    const logoImage = card.querySelector<HTMLElement>('.source-logo img')!;
+    const logoFallback = card.querySelector<HTMLElement>('.source-logo-fallback')!;
     logoImage.addEventListener('error', () => {
       logoImage.hidden = true;
       logoFallback.hidden = false;

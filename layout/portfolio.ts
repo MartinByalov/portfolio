@@ -40,12 +40,12 @@ const SKILLS_PROG = [
   'Java', 'C#', 'Hugging Face', '?'
 ];
 
-function renderTrack(items, renderFn) {
+function renderTrack(items: any, renderFn: any) {
   const half = items.map(renderFn).join('');
   return half + half;
 }
 
-function renderZadanieTool(t) {
+function renderZadanieTool(t: any) {
   return `
     <a href="${t.href}" class="tool-item" target="_blank" rel="noopener">
       <span class="tool-icon-main">${t.emoji}</span>
@@ -53,7 +53,7 @@ function renderZadanieTool(t) {
     </a>`;
 }
 
-function renderTrainingTool(t) {
+function renderTrainingTool(t: any) {
   const src = resolveMediaUrl(t.img);
   return `
     <a href="${t.href}" class="tool-item" target="_blank" rel="noopener">
@@ -150,16 +150,16 @@ export function renderPortfolioPage() {
 
 // Portfolio slider
 
-let sliderCleanup = null;
-let autoSlideTimeout = null;
+let sliderCleanup: any = null;
+let autoSlideTimeout: any = null;
 
 const AUTO_SLIDE_DELAY = 6000;
 const ANIM_TIME = 500;
 const DRAG_THRESHOLD = 8;
 
 export function initPortfolioPage() {
-  const slider = document.getElementById('portfolio-slider');
-  const pagi = document.getElementById('portfolio-pagi');
+  const slider = document.getElementById('portfolio-slider')!;
+  const pagi = document.getElementById('portfolio-pagi')!;
   if (!slider || !pagi) return;
   if (sliderCleanup) return;
 
@@ -252,7 +252,7 @@ export function initPortfolioPage() {
   pagi.addEventListener('click', (e) => {
     const target = (e.target as Element).closest<HTMLElement>('.slider-pagi__elem');
     if (!target || animating) return;
-    const page = parseInt(target.dataset.page, 10);
+    const page = parseInt(target.dataset.page!, 10);
     if (page === curSlide) return;
     curSlide = page;
     changeSlides();

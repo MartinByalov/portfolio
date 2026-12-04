@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-let TERMS = [];
+let TERMS: any[] = [];
 
 // Load terms from all courses and lessons
 async function loadTerms() {
@@ -18,7 +18,7 @@ async function loadTerms() {
   // Lesson the current terms come from: id, title and course, so that the search finds them by lesson
   let currentLesson = '';
 
-  function addTerm(term, definition, tags, image_prompt = '', negative_prompt = '') {
+  function addTerm(term: string, definition: any, tags: any, image_prompt = '', negative_prompt = '') {
     const cleanTerm = String(term || '').trim();
     const cleanDef = String(definition || '').trim();
     if (!cleanTerm || !cleanDef) return;
@@ -48,7 +48,7 @@ async function loadTerms() {
     const catContentType = catalogRes.headers.get('content-type') || '';
     if (catContentType.includes('text/html')) return TERMS;
     const catalog = await catalogRes.json();
-    const catalogCourseIds = (catalog.grades || []).flatMap(g => g.courses || []).map(c => c.id);
+    const catalogCourseIds = (catalog.grades || []).flatMap((g: any) => g.courses || []).map((c: any) => c.id);
     const knownCourses = Array.from(new Set([...catalogCourseIds, 'it-8', 'it-9', 'it-10', 'kaos-12']));
 
     for (const courseId of knownCourses) {
@@ -128,16 +128,16 @@ async function loadTerms() {
   return TERMS;
 }
 
-function escapeHtmlGlossary(value) {
+function escapeHtmlGlossary(value: any) {
   return String(value).replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
+  }[ch as '&' | '<' | '>' | '"' | "'"]));
 }
 
-const searchText = term => `${term.term} ${term.definition} ${term.tags} ${term.lessons}`.toLowerCase();
+const searchText = (term: any) => `${term.term} ${term.definition} ${term.tags} ${term.lessons}`.toLowerCase();
 
 // Matches in the name of the term come first: the same name, then a name starting with the query, then containing it
-const searchRank = (term, query) => {
+const searchRank = (term: any, query: any) => {
   const name = term.term.toLowerCase();
   if (!query) return 0;
   if (name === query) return 0;
@@ -145,8 +145,8 @@ const searchRank = (term, query) => {
   return name.includes(query) ? 2 : 3;
 };
 
-function renderTermCard(term) {
-  const tags = term.tags.split(' ').filter(Boolean).map(tag => `<span>#${escapeHtmlGlossary(tag)}</span>`).join('');
+function renderTermCard(term: any) {
+  const tags = term.tags.split(' ').filter(Boolean).map((tag: any) => `<span>#${escapeHtmlGlossary(tag)}</span>`).join('');
   const search = escapeHtmlGlossary(searchText(term));
   return `
     <article class="glossary-card" data-letter="${term.term[0].toUpperCase()}" data-search="${search}">
@@ -183,7 +183,7 @@ export function renderGlossaryPage() {
   `;
 }
 
-function renderFlashCard(term, idx) {
+function renderFlashCard(term: any, idx: number) {
   const search = escapeHtmlGlossary(searchText(term));
   return `
     <button type="button" class="flash-card" data-idx="${idx}" data-letter="${term.term[0].toUpperCase()}" data-search="${search}">
@@ -194,9 +194,9 @@ function renderFlashCard(term, idx) {
 
 export function initGlossaryPage() {
   const input = document.getElementById('glossary-filter') as HTMLInputElement | null;
-  const alphabet = document.getElementById('glossary-alphabet');
-  const grid = document.getElementById('glossary-grid');
-  const empty = document.getElementById('glossary-empty');
+  const alphabet = document.getElementById('glossary-alphabet')!;
+  const grid = document.getElementById('glossary-grid')!;
+  const empty = document.getElementById('glossary-empty')!;
   const modes = document.getElementById('glossary-modes');
   const flashGrid = document.getElementById('flash-grid');
   const descEl = document.getElementById('glossary-description');
@@ -234,7 +234,7 @@ export function initGlossaryPage() {
   function alignSearch() {
     const letter = alphabet.querySelector<HTMLElement>('.glossary-letter[data-letter="Е"]');
     if (!letter?.offsetWidth) return;
-    input.style.width = `${letter.getBoundingClientRect().right - input.getBoundingClientRect().left}px`;
+    input!.style.width = `${letter.getBoundingClientRect().right - input!.getBoundingClientRect().left}px`;
   }
 
   function visibleTerms() {
@@ -264,7 +264,7 @@ export function initGlossaryPage() {
     empty?.classList.toggle('is-hidden', visible > 0);
   }
 
-  function openFlash(idx) {
+  function openFlash(idx: number) {
     const term = TERMS[idx];
     if (!term) return;
     closeFlash();
@@ -317,7 +317,7 @@ export function initGlossaryPage() {
     requestAnimationFrame(() => overlay.classList.add('open'));
 
     // Zoom image handler
-    const handleZoom = (e) => {
+    const handleZoom = (e: Event) => {
       e.stopPropagation();
       e.preventDefault();
       const img = overlay.querySelector<HTMLImageElement>('.flash-term-img');
@@ -344,7 +344,7 @@ export function initGlossaryPage() {
     document.addEventListener('keydown', flashKey);
   }
 
-  function flashKey(e) {
+  function flashKey(e: KeyboardEvent) {
     if (e.key === 'Escape') {
       if (document.body.classList.contains('lb-lightbox-open')) {
         return; // Lightbox handles its own Escape close first
@@ -389,7 +389,7 @@ export function initGlossaryPage() {
     const btn = (e.target as Element).closest<HTMLElement>('.glossary-letter');
     if (!btn) return;
     // A second click on the selected letter clears the filter
-    activeLetter = btn.dataset.letter === activeLetter ? '' : btn.dataset.letter;
+    activeLetter = btn.dataset.letter === activeLetter ? '' : btn.dataset.letter!;
     alphabet.querySelectorAll<HTMLElement>('.glossary-letter').forEach(b => b.classList.toggle('active', b.dataset.letter === activeLetter));
     apply();
   });

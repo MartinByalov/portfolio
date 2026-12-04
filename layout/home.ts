@@ -29,10 +29,10 @@ const SUBJECT_CARDS = [
   { id: 'python',  badge: 'Програмиране',   icon: 'fab fa-python',title: 'Python',                   description: 'Основи на Python, модули, работа с код и изкуствен интелект.',               href: '#/course/python' }
 ];
 
-function escapeHtmlLanding(value) {
+function escapeHtmlLanding(value: any) {
   return String(value).replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
+  }[ch as '&' | '<' | '>' | '"' | "'"]));
 }
 
 export function renderSubjectsPage() {
@@ -144,13 +144,13 @@ function renderIdeasShowcase() {
   `;
 }
 
-export function renderLandingPage(catalog) {
-  const pool = ((catalog && catalog.grades) || []).flatMap(grade => grade.courses.map(course => ({
+export function renderLandingPage(catalog: any) {
+  const pool = ((catalog && catalog.grades) || []).flatMap((grade: any) => grade.courses.map((course: any) => ({
     ...course,
     grade: grade.label
   })));
 
-  const initial = LANDING_COURSE_IDS.map(id => pool.find(course => course.id === id)).filter(Boolean);
+  const initial = LANDING_COURSE_IDS.map(id => pool.find((course: any) => course.id === id)).filter(Boolean);
 
   const expCards = initial.map((course, i) => {
     const images = [
@@ -257,11 +257,11 @@ const NEWS_SOURCES = [
 
 const NEWS_CACHE_TTL = 1000 * 60 * 30;
 
-function newsCacheKey(sourceName) {
+function newsCacheKey(sourceName: string) {
   return 'news-' + sourceName;
 }
 
-function readNewsCache(sourceName) {
+function readNewsCache(sourceName: string) {
   try {
     const raw = localStorage.getItem(newsCacheKey(sourceName));
     if (!raw) return null;
@@ -277,7 +277,7 @@ function readNewsCache(sourceName) {
   }
 }
 
-function writeNewsCache(sourceName, items) {
+function writeNewsCache(sourceName: string, items: any) {
   try {
     localStorage.setItem(newsCacheKey(sourceName), JSON.stringify({ items, ts: Date.now() }));
   } catch {}
@@ -289,28 +289,28 @@ const SPAM_KEYWORDS = [
   'patched', 'license key', 'activation code'
 ];
 
-function isSpamNews(item) {
+function isSpamNews(item: any) {
   const text = `${item.title || ''} ${item.description || ''} ${item.content || ''}`.toLowerCase();
   return SPAM_KEYWORDS.some(keyword => text.includes(keyword));
 }
 
-async function fetchFeed(feedUrl, signal) {
+async function fetchFeed(feedUrl: any, signal: any) {
   const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
   const res = await fetch(apiUrl, { signal });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
   if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Invalid RSS response');
   const site = newsSiteName(data.feed && data.feed.title, feedUrl);
-  return data.items.slice(0, NEWS_ITEMS_LIMIT).map(item => ({
+  return data.items.slice(0, NEWS_ITEMS_LIMIT).map((item: any) => ({
     title: item.title,
     link: item.link,
     source: newsSiteFromLink(item.link) || site,
     date: '',
     images: newsImageCandidates(item)
-  })).filter(item => item.title && item.link && !isSpamNews(item));
+  })).filter((item: any) => item.title && item.link && !isSpamNews(item));
 }
 
-function newsSiteName(feedTitle, feedUrl) {
+function newsSiteName(feedTitle: any, feedUrl: any) {
   const raw = String(feedTitle || feedUrl || '').trim();
   if (!raw || raw.startsWith('http')) {
     try {
@@ -323,13 +323,13 @@ function newsSiteName(feedTitle, feedUrl) {
   return cleaned || 'Новини';
 }
 
-function newsSiteFromLink(link) {
+function newsSiteFromLink(link: any) {
   try {
     return new URL(link).hostname.replace(/^www\./, '') || 'Новини';
   } catch { return 'Новини'; }
 }
 
-const FALLBACK_NEWS = {
+const FALLBACK_NEWS: Record<string, any> = {
   Technologies: [
     { title: 'AI революция в образованието: Как изкуственият интелект променя начина на учене', link: 'https://kaldata.com', source: 'kaldata.com', date: '', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1600&q=90' },
     { title: 'Нови технологии за киберсигурност в училищата', link: 'https://kaldata.com', source: 'kaldata.com', date: '', image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&q=90' },
@@ -356,7 +356,7 @@ const FALLBACK_NEWS = {
   ]
 };
 
-async function loadNewsBox(source, signal, onItems) {
+async function loadNewsBox(source: any, signal: any, onItems: any) {
   const cached = readNewsCache(source.name);
   if (cached) {
     onItems(cached);
@@ -381,24 +381,24 @@ async function loadNewsBox(source, signal, onItems) {
   }
 }
 
-const CATEGORY_DEFAULT_IMAGES = {
+const CATEGORY_DEFAULT_IMAGES: Record<string, string> = {
   Technologies: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=90',
   Education: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=90',
   Science: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=1600&q=90',
   Innovations: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=90'
 };
 
-function categoryClass(source) {
+function categoryClass(source: any) {
   return 'cat-' + ((source && source.name) || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
-function metaSiteLine(item) {
+function metaSiteLine(item: any) {
   // Source website display
   return `<span class="news-source"><i class="fas fa-newspaper"></i> ${escapeHtmlLanding(String(item.source || 'Новини'))}</span>`;
 }
 
 // Keep the category image until an article image reports valid natural dimensions
-function loadLargeNewsImage(element, item) {
+function loadLargeNewsImage(element: HTMLElement, item: any) {
   if (!element || !item) return;
   const candidates = newsImageCandidates(item).slice(0, 6);
   let index = 0;
@@ -406,7 +406,7 @@ function loadLargeNewsImage(element, item) {
     if (!element.isConnected || index >= candidates.length) return;
     const image = new Image();
     const url = candidates[index++];
-    let timeout;
+    let timeout: any;
     image.onload = () => {
       clearTimeout(timeout);
       if (image.naturalWidth >= 800 && image.naturalHeight >= 350) {
@@ -425,7 +425,7 @@ function loadLargeNewsImage(element, item) {
   tryNext();
 }
 
-function renderFeaturedNews(item, source) {
+function renderFeaturedNews(item: any, source: any) {
   const src = source || item._source || { name: 'Technologies', label: 'Технологии' };
   const badge = `<span class="news-cat news-cat-${categoryClass(src)}">${escapeHtmlLanding(src.label || 'Новини')}</span>`;
   const bgImg = CATEGORY_DEFAULT_IMAGES[src.name] || CATEGORY_DEFAULT_IMAGES.Technologies;
@@ -444,7 +444,7 @@ function renderFeaturedNews(item, source) {
   `;
 }
 
-function renderSideNews(item, source) {
+function renderSideNews(item: any, source: any) {
   if (!item) return '<div class="trending-side-empty"></div>';
   const src = source || item._source || { name: 'Education', label: 'Образование', icon: 'fas fa-newspaper' };
   const badge = `<span class="news-cat-sm news-cat-sm-${categoryClass(src)}">${escapeHtmlLanding(src.label || 'Новини')}</span>`;
@@ -465,7 +465,7 @@ function renderSideNews(item, source) {
   `;
 }
 
-function renderMediumNews(item, source) {
+function renderMediumNews(item: any, source: any) {
   if (!item) return '';
   const src = source || item._source || { name: 'Innovations', label: 'Иновации' };
   const badge = `<span class="news-cat news-cat-${categoryClass(src)}">${escapeHtmlLanding(src.label || 'Новини')}</span>`;
@@ -488,7 +488,7 @@ function renderMediumNews(item, source) {
 export function initLandingPage() {
   const ideasGrid = document.getElementById('ideas-windows-grid');
   if (ideasGrid) {
-    const openIdeaCard = (card) => {
+    const openIdeaCard = (card: any) => {
       const href = card?.dataset?.href;
       if (!href) return;
       if (card.dataset.external === 'true') {
@@ -552,7 +552,7 @@ export function initLandingPage() {
       }
     }, 150);
 
-    const setPairImg = (imgEl, item) => {
+    const setPairImg = (imgEl: any, item: any) => {
       imgEl.onerror = () => {
         imgEl.onerror = null;
         imgEl.src = `${STONKTROOPER_RAW_BASE}/${item.raw}`;
@@ -564,7 +564,7 @@ export function initLandingPage() {
       setPairImg(img, item);
     });
 
-    const showPair = (idx) => {
+    const showPair = (idx: number) => {
       const pair = STONKTROOPER_PAIRS[idx];
       setPairImg(stonkLeft, pair[0]);
       setPairImg(stonkRight, pair[1]);
@@ -573,7 +573,7 @@ export function initLandingPage() {
       stonkPairStage.classList.add(`effect-${idx}`, 'is-visible');
     };
 
-    const runPairsSequence = (idx) => {
+    const runPairsSequence = (idx: number) => {
       if (!document.body.contains(stonkPairStage)) return;
       if (idx >= STONKTROOPER_PAIRS.length) {
         // After all 3 pairs finish, replay full video from the beginning
@@ -631,8 +631,8 @@ export function initLandingPage() {
           slot++;
           if (!card || !course) return;
           card.style.backgroundImage = `url('${images[(slot - 1) % 3]}')`;
-          card.querySelector('h3').textContent = course.title;
-          card.querySelector('p').textContent = course.description;
+          card.querySelector('h3')!.textContent = course.title;
+          card.querySelector('p')!.textContent = course.description;
           const link = card.querySelector('a.exp-item-link, span.exp-item-soon');
           if (course.available) {
             const a = document.createElement('a');
@@ -652,7 +652,7 @@ export function initLandingPage() {
     } catch {}
   }
 
-  const area = document.getElementById('news-collage');
+  const area = document.getElementById('news-collage')!;
   if (!area) return;
 
   const controller = new AbortController();
@@ -675,9 +675,9 @@ export function initLandingPage() {
     const usedLinks = new Set();
     const usedTitles = new Set();
 
-    function pickItem(primaryList, fallbackLists) {
+    function pickItem(primaryList: any, fallbackLists: any) {
       const candidates = [...primaryList];
-      fallbackLists.forEach(list => candidates.push(...list));
+      fallbackLists.forEach((list: any) => candidates.push(...list));
       for (const item of candidates) {
         const id = (item.link || item.title || '').trim();
         const titleKey = (item.title || '').trim();
@@ -705,15 +705,15 @@ export function initLandingPage() {
       `</div>` +
       renderMediumNews(fourth, fourth?._source || boxes.Innovations?.source);
 
-    loadLargeNewsImage(grid.querySelector('.trending-featured'), first);
-    loadLargeNewsImage(grid.querySelector('.trending-medium'), fourth);
+    loadLargeNewsImage(grid.querySelector('.trending-featured')!, first);
+    loadLargeNewsImage(grid.querySelector('.trending-medium')!, fourth);
 
     // Ticker with fresh, non-overlapping items
     const ticker = document.getElementById('news-ticker');
     if (ticker) {
-      const remaining = [];
+      const remaining: any[] = [];
       Object.values(boxes).forEach((b: any) => {
-        (b.items || []).forEach(item => {
+        (b.items || []).forEach((item: any) => {
           const id = (item.link || item.title || '').trim();
           const titleKey = (item.title || '').trim();
           if (!usedLinks.has(id) && !usedTitles.has(titleKey) && remaining.length < 12) {
@@ -768,10 +768,10 @@ export function initLandingPage() {
       if (controller.signal.aborted) return;
       // Direct client-side RSS loading as resilient fallback
       NEWS_SOURCES.forEach(source => {
-        loadNewsBox(source, controller.signal, items => {
+        loadNewsBox(source, controller.signal, (items: any) => {
           boxes[source.name] = {
             source,
-            items: items.map(item => ({ ...item, _source: source }))
+            items: items.map((item: any) => ({ ...item, _source: source }))
           };
           rebuild();
         }).finally(settle);

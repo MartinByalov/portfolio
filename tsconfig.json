@@ -2,9 +2,10 @@
   "compilerOptions": {
     "target": "es2022",
     "module": "nodenext",
+    "moduleDetection": "legacy",
     "lib": ["es2023", "dom", "dom.iterable"],
     "types": [],
-    "strict": false,
+    "strict": true,
     "skipLibCheck": true
   },
   "include": [
@@ -12,8 +13,11 @@
     "components/**/*.ts",
     "layout/**/*.ts",
     "renderer/**/*.ts",
-    "scripts/**/*.ts",
+    "scripts/accessibility-widget.ts",
+    "scripts/clone-guard.ts",
+    "scripts/live-reload.ts",
     "utils/**/*.ts"
   ],
+  "exclude": ["server.ts", "utils/*.test.ts"],
   "references": []
 }

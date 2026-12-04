@@ -70,9 +70,9 @@ async function renderCourseView(courseId: string) {
   const [catalog, course] = await Promise.all([getCatalog(), getCourse(courseId)]);
   const asideHtml = CourseShell.renderClassPicker(catalog, courseId);
   const mainHtml = CourseList.render(course);
-  const viewRoot = document.getElementById('view-root');
+  const viewRoot = document.getElementById('view-root')!;
   viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
-  CourseList.init(viewRoot.querySelector('.course-main'));
+  CourseList.init(viewRoot.querySelector('.course-main')!);
   CourseShell.init(viewRoot);
 }
 
@@ -127,7 +127,7 @@ async function renderLessonView(courseId: string, lessonId: string) {
     if (isProfileCourse || lesson.sidebar === true) {
       const { navItems, mainHtml } = CourseArticle.build(lesson, { withSidebar: true });
       const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
-      const viewRoot = document.getElementById('view-root');
+      const viewRoot = document.getElementById('view-root')!;
       viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
       viewRoot.querySelector('.course-main')?.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
       CourseArticle.init(lesson);
@@ -135,8 +135,8 @@ async function renderLessonView(courseId: string, lessonId: string) {
       initScrollSpy();
       return;
     }
-    document.getElementById('view-root').innerHTML = CourseArticle.render(lesson);
-    document.querySelector('#view-root .tut-main').insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
+    document.getElementById('view-root')!.innerHTML = CourseArticle.render(lesson);
+    document.querySelector('#view-root .tut-main')!.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
     CourseArticle.init(lesson);
     return;
   }
@@ -145,7 +145,7 @@ async function renderLessonView(courseId: string, lessonId: string) {
   const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
   const mainHtml = headerHtml + `<div class="lesson-body">${bodyHtml}</div>` + renderLessonNavTags(course, lessonMeta.id);
 
-  const viewRoot = document.getElementById('view-root');
+  const viewRoot = document.getElementById('view-root')!;
   viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
   initLesson(lesson);
   CourseShell.init(viewRoot);
@@ -215,10 +215,10 @@ function renderLessonNavTags(course: Course, lessonId: string, useTitles = false
 
 async function route() {
   const parts = parseHash();
-  const viewRoot = document.getElementById('view-root');
+  const viewRoot = document.getElementById('view-root')!;
   const body = document.body;
   const headerRoot = document.getElementById('header-root');
-  const sidebarRoot = document.getElementById('sidebar-root');
+  const sidebarRoot = document.getElementById('sidebar-root')!;
   const footerRoot = document.getElementById('footer-root');
 
   Portfolio.cleanupPortfolio();
@@ -355,7 +355,7 @@ async function route() {
       document.title = 'Учебни ресурси';
       viewRoot.innerHTML = Home.renderSubjectsPage();
     }
-  } catch (err) {
+  } catch (err: any) {
     const errEl = document.createElement('p');
     errEl.className = 'error-state';
     errEl.textContent = `Възникна грешка: ${err && err.message ? err.message : String(err)}`;
@@ -374,10 +374,10 @@ function revealLessonElement(id: string) {
   const el = document.getElementById(id) || document.getElementById(`${id}-form`);
   if (!el) return;
   const closed: Element[] = [];
-  for (let item = el.closest('.accordion-item'); item; item = item.parentElement.closest('.accordion-item')) {
+  for (let item = el.closest('.accordion-item'); item; item = item.parentElement!.closest('.accordion-item')) {
     if (!item.classList.contains('active')) closed.unshift(item);
   }
-  closed.forEach(item => item.querySelector<HTMLElement>('.accordion-header').click());
+  closed.forEach(item => item.querySelector<HTMLElement>('.accordion-header')!.click());
 
   const scroll = () => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80);
   const observer = new ResizeObserver(scroll);
@@ -390,15 +390,15 @@ function revealLessonElement(id: string) {
   };
   const timer = setTimeout(stop, 5000);
   events.forEach(name => window.addEventListener(name, stop, { passive: true }));
-  observer.observe(document.getElementById('view-root'));
+  observer.observe(document.getElementById('view-root')!);
 }
 
 // Mount chrome components and start router
-document.getElementById('header-root').innerHTML = Header.render();
+document.getElementById('header-root')!.innerHTML = Header.render();
 const initialMode = Sidebar.getStoredMode()
   || (location.hash.startsWith('#/portfolio') || location.hash.startsWith('#/experience') ? 'portfolio' : 'learning');
-document.getElementById('sidebar-root').innerHTML = Sidebar.render(initialMode);
-document.getElementById('footer-root').innerHTML = Footer.render();
+document.getElementById('sidebar-root')!.innerHTML = Sidebar.render(initialMode);
+document.getElementById('footer-root')!.innerHTML = Footer.render();
 Header.init();
 Sidebar.init();
 

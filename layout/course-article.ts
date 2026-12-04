@@ -10,7 +10,7 @@ const SHORT_OPTION = 28;
 // Steps go through this many colours (ca-tone-0 and up in the stylesheet), then start over
 const STEP_TONES = 10;
 
-const stripNumber = title => String(title || '').replace(/^\d+(\.\d+)*\.?\s+/, '');
+const stripNumber = (title: string) => String(title || '').replace(/^\d+(\.\d+)*\.?\s+/, '');
 
 function card(title: string, body: string, id?: string) {
   return `<div class="step-block"${id ? ` id="${escapeText(id)}"` : ''}>
@@ -19,26 +19,26 @@ function card(title: string, body: string, id?: string) {
   </div>`;
 }
 
-function table(block) {
-  const head = block.columns.map(column => `<th scope="col">${formatInline(column)}</th>`).join('');
-  const rows = block.rows.map(row => `<tr>${row.map(cell => `<td>${formatInline(cell)}</td>`).join('')}</tr>`).join('');
+function table(block: any) {
+  const head = block.columns.map((column: any) => `<th scope="col">${formatInline(column)}</th>`).join('');
+  const rows = block.rows.map((row: any) => `<tr>${row.map((cell: any) => `<td>${formatInline(cell)}</td>`).join('')}</tr>`).join('');
   return `<div class="ca-table-wrap"><table class="ca-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function list(block) {
-  const items = block.items.map(item => `<li><span><strong>${formatInline(item.title)}</strong>${item.text ? `<br>${formatInline(item.text)}` : ''}</span></li>`);
+function list(block: any) {
+  const items = block.items.map((item: any) => `<li><span><strong>${formatInline(item.title)}</strong>${item.text ? `<br>${formatInline(item.text)}` : ''}</span></li>`);
   return `<ul class="ilist ca-list">${items.join('')}</ul>`;
 }
 
-function links(block) {
-  return `<div class="ca-links">${block.items.map(item => `
+function links(block: any) {
+  return `<div class="ca-links">${block.items.map((item: any) => `
     <a class="ca-link" href="${escapeText(item.url)}"${item.download ? ` download="${escapeText(typeof item.download === 'string' ? item.download : '')}"` : ' target="_blank" rel="noopener"'}>
       <i class="${escapeText(item.icon || 'fas fa-link')}" aria-hidden="true"></i> ${escapeText(item.label)}
     </a>`).join('')}</div>`;
 }
 
-function questions(block) {
-  return card(block.title, block.items.map(item => `
+function questions(block: any) {
+  return card(block.title, block.items.map((item: any) => `
     <details class="ca-question">
       <summary>${formatInline(item.question)}</summary>
       <p>${formatInline(item.answer)}</p>
@@ -46,7 +46,7 @@ function questions(block) {
 }
 
 // A question to answer before running the code; the output and the reason open on demand
-function predict(block) {
+function predict(block: any) {
   return `<details class="ca-question">
     <summary>${formatInline(block.question)}</summary>
     ${block.table ? table(block.table) : ''}
@@ -56,20 +56,20 @@ function predict(block) {
 }
 
 // Two windows side by side; the question about the difference comes first
-const pair = (block, context) => `${predict({ question: block.question, explanation: block.explanation })}
-  <div class="ca-pair">${block.windows.map(w => renderBlock(w, context)).join('')}</div>`;
+const pair = (block: any, context: any) => `${predict({ question: block.question, explanation: block.explanation })}
+  <div class="ca-pair">${block.windows.map((w: any) => renderBlock(w, context)).join('')}</div>`;
 
 // A change for the reader to make in the code above
-const tryIt = block => `<p class="cp-task"><i class="fas fa-pen-to-square" aria-hidden="true"></i><span>${formatInline(block.text)}</span></p>`;
+const tryIt = (block: any) => `<p class="cp-task"><i class="fas fa-pen-to-square" aria-hidden="true"></i><span>${formatInline(block.text)}</span></p>`;
 
 // Components remember what the reader did under a key made of course, page and component
-const withStore = (block, context) => ({ ...block, storeKey: store.storeKey(context.courseId, context.id, block.id) });
-const stepsKey = (context, sectionId) => store.storeKey(context.courseId, context.id, `${sectionId}-steps`);
+const withStore = (block: any, context: any) => ({ ...block, storeKey: store.storeKey(context.courseId, context.id, block.id) });
+const stepsKey = (context: any, sectionId: any) => store.storeKey(context.courseId, context.id, `${sectionId}-steps`);
 
 // Practice task done inside the page: tickable steps and, where it fits, a live editor
-function task(block, context) {
+function task(block: any, context: any) {
   const done = store.load(stepsKey(context, context.sectionId), block.steps) || [];
-  const steps = block.steps.map((step, i) => `<li><label><input type="checkbox"${done[i] ? ' checked' : ''}><span>${formatInline(step)}</span></label></li>`).join('');
+  const steps = block.steps.map((step: any, i: number) => `<li><label><input type="checkbox"${done[i] ? ' checked' : ''}><span>${formatInline(step)}</span></label></li>`).join('');
   return card(block.title, `
     ${block.lead ? `<p class="ca-task-lead">${formatInline(block.lead)}</p>` : ''}
     <ul class="ca-steps" data-section="${escapeText(context.sectionId)}">${steps}</ul>
@@ -77,7 +77,7 @@ function task(block, context) {
 }
 
 // A new order on every visit, so the place of an option says nothing about it
-function shuffled(count) {
+function shuffled(count: number) {
   const order = Array.from({ length: count }, (_, i) => i);
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -86,9 +86,9 @@ function shuffled(count) {
   return order;
 }
 
-function quiz(block) {
-  const items = block.questions.map((q, i) => {
-    const short = q.options.every(option => option.replace(/`/g, '').length <= SHORT_OPTION);
+function quiz(block: any) {
+  const items = block.questions.map((q: any, i: number) => {
+    const short = q.options.every((option: any) => option.replace(/`/g, '').length <= SHORT_OPTION);
     return `<div class="ca-quiz" data-correct="${Number(q.correctIndex)}">
       <p class="ca-quiz-question">${i + 1}. ${formatInline(q.question)}</p>
       ${q.code ? `<pre class="ca-code">${escapeText(q.code)}</pre>` : ''}
@@ -106,28 +106,28 @@ function initQuizzes() {
     set.addEventListener('click', event => {
       const button = (event.target as Element).closest<HTMLElement>('.ca-option');
       if (!button) return;
-      const item = button.closest<HTMLElement>('.ca-quiz');
+      const item = button.closest<HTMLElement>('.ca-quiz')!;
       const right = button.dataset.index === item.dataset.correct;
       if (!item.dataset.first) item.dataset.first = right ? 'right' : 'wrong';
       item.querySelectorAll('.ca-option').forEach(o => o.classList.remove('is-right', 'is-wrong'));
       button.classList.add(right ? 'is-right' : 'is-wrong');
-      const feedback = item.querySelector('.ca-quiz-feedback');
-      const explanation = item.querySelector('.ca-quiz-explanation').innerHTML;
+      const feedback = item.querySelector('.ca-quiz-feedback')!;
+      const explanation = item.querySelector('.ca-quiz-explanation')!.innerHTML;
       feedback.className = `ca-quiz-feedback ${right ? 'is-right' : 'is-wrong'}`;
       feedback.innerHTML = right
         ? `<i class="fas fa-check" aria-hidden="true"></i><span><strong>Вярно.</strong> ${explanation}</span>`
         : '<i class="fas fa-xmark" aria-hidden="true"></i><span><strong>Не е вярно.</strong> Опитайте пак.</span>';
       if (cards.every(c => c.dataset.first)) {
         const correct = cards.filter(c => c.dataset.first === 'right').length;
-        set.querySelector('.ca-quiz-result').textContent = `${correct} от ${cards.length} верни от първия опит`;
+        set.querySelector('.ca-quiz-result')!.textContent = `${correct} от ${cards.length} верни от първия опит`;
       }
     });
   });
 }
 
-function renderBlock(block, context) {
+function renderBlock(block: any, context: any) {
   switch (block.type) {
-    case 'card': return card(block.title, block.body.map(b => renderBlock(b, context)).join(''), block.id);
+    case 'card': return card(block.title, block.body.map((b: any) => renderBlock(b, context)).join(''), block.id);
     case 'text': return formatParagraphs(block.text);
     case 'table': return table(block);
     case 'list': return list(block);
@@ -144,11 +144,11 @@ function renderBlock(block, context) {
   }
 }
 
-function collectAccordionNavItems(components = []) {
-  const nav = [];
+function collectAccordionNavItems(components: any[] = []) {
+  const nav: any[] = [];
   components.forEach(c => {
     if (c.type !== 'accordion') return;
-    (c.items || []).forEach(it => {
+    (c.items || []).forEach((it: any) => {
       if (it.skipNav || !it.id) return;
       const title = String(it.title || '').trim();
       if (it.includeInNav === true || title.toLowerCase().includes('речник')) {
@@ -159,12 +159,12 @@ function collectAccordionNavItems(components = []) {
   return nav;
 }
 
-export function build(article, { withSidebar = false } = {}) {
+export function build(article: any, { withSidebar = false } = {}) {
   const sections = article.sections || [];
   let step = 0;
-  const pills = [];
+  const pills: any[] = [];
   const navItems = [];
-  const body = sections.map(s => {
+  const body = sections.map((s: any) => {
     const cleanTitle = stripNumber(s.title);
     const title = formatInline(cleanTitle);
     let badge = '';
@@ -182,13 +182,13 @@ export function build(article, { withSidebar = false } = {}) {
     }
     return `<section class="tut-section gp-section${tone}" id="${escapeText(s.id)}">
       <div class="sh">${badge}<h2>${title}</h2><div class="line"></div></div>
-      ${(s.blocks || []).map(b => renderBlock(b, { courseId: article.courseId, id: article.id, sectionId: s.id })).join('')}
+      ${(s.blocks || []).map((b: any) => renderBlock(b, { courseId: article.courseId, id: article.id, sectionId: s.id })).join('')}
     </section>`;
   }).join('');
 
   navItems.push(...collectAccordionNavItems(article.components));
 
-  const introHtml = (article.intro || []).map(b => renderBlock(b, { courseId: article.courseId, id: article.id })).join('');
+  const introHtml = (article.intro || []).map((b: any) => renderBlock(b, { courseId: article.courseId, id: article.id })).join('');
   const componentsHtml = (article.components || []).map(renderComponent).join('');
 
   if (withSidebar) {
@@ -248,13 +248,13 @@ export function build(article, { withSidebar = false } = {}) {
   return { navItems, mainHtml: html };
 }
 
-export function render(article) {
+export function render(article: any) {
   return build(article, { withSidebar: false }).mainHtml;
 }
 
 // Blocks that need wiring after they are on the page, found at any depth
-function interactiveBlocks(blocks) {
-  return blocks.flatMap(block => {
+function interactiveBlocks(blocks: any) {
+  return blocks.flatMap((block: any) => {
     if (block.type === 'card') return interactiveBlocks(block.body);
     if (block.type === 'pair') return block.windows;
     if (block.type === 'task') return block.editor ? [block.editor] : [];
@@ -262,9 +262,9 @@ function interactiveBlocks(blocks) {
   });
 }
 
-function keepTaskSteps(article) {
-  (article.sections || []).forEach(s => {
-    const block = (s.blocks || []).find(b => b.type === 'task');
+function keepTaskSteps(article: any) {
+  (article.sections || []).forEach((s: any) => {
+    const block = (s.blocks || []).find((b: any) => b.type === 'task');
     const list = block && document.querySelector(`.course-article .ca-steps[data-section="${s.id}"]`);
     list?.addEventListener('change', () => {
       store.save(stepsKey(article, s.id), block.steps, [...list.querySelectorAll('input')].map(box => box.checked));
@@ -273,7 +273,7 @@ function keepTaskSteps(article) {
 }
 
 // The shared checklist component draws itself from its boxes, so ticking them again restores it
-function keepChecklist(article, block) {
+function keepChecklist(article: any, block: any) {
   const root = document.getElementById(block.id);
   if (!root) return;
   const key = store.storeKey(article.courseId, article.id, block.id);
@@ -287,11 +287,11 @@ function keepChecklist(article, block) {
   root.addEventListener('change', () => store.save(key, block.checkItems, boxes.map(box => box.checked)));
 }
 
-export function init(article) {
+export function init(article: any) {
   // a program started on the previous page must not keep this page waiting
   python.stop();
-  const blocks = [...(article.intro || []), ...(article.sections || []).flatMap(s => s.blocks || [])];
-  interactiveBlocks(blocks).forEach(block => {
+  const blocks = [...(article.intro || []), ...(article.sections || []).flatMap((s: any) => s.blocks || [])];
+  interactiveBlocks(blocks).forEach((block: any) => {
     initComponent(block.type === 'code-playground' ? withStore(block, article) : block);
     if (block.type === 'interactive-checklist') keepChecklist(article, block);
   });

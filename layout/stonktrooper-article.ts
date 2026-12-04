@@ -6,9 +6,9 @@ export const SQUEEZE_EVENT = { id: 'paper-hands-2026-11', achievementId: 'paper-
 
 const MONTHS = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
 
-export function formatUtc(ms) {
+export function formatUtc(ms: number) {
   const date = new Date(ms);
-  const pad = value => String(value).padStart(2, '0');
+  const pad = (value: any) => String(value).padStart(2, '0');
   return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}, ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
 }
 
@@ -24,12 +24,12 @@ const mechanics = [
 ];
 
 // Pictures of the Google Play listing and of the game, reduced by scripts/make-stonktrooper-media.py.
-function shots(items) {
-  return `<div class="gp-gallery">${items.map(([file, width, height, alt, caption]) => `<div class="gp-shot"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
+function shots(items: any) {
+  return `<div class="gp-gallery">${items.map(([file, width, height, alt, caption]: any[]) => `<div class="gp-shot"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
 }
 
-function tiles(items) {
-  return `<div class="gp-tiles">${items.map(([file, width, height, alt, caption]) => `<div class="gp-tile"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
+function tiles(items: any) {
+  return `<div class="gp-tiles">${items.map(([file, width, height, alt, caption]: any[]) => `<div class="gp-tile"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
 }
 
 function gallery(inner: string, caption?: string) {
@@ -61,7 +61,7 @@ function comparison() {
   return `<figure class="gp-figure"><table class="gp-compare"><thead><tr><th></th><th>Браузър</th><th>Android</th></tr></thead><tbody>${rows.map(([name, web, android]) => `<tr><th scope="row">${name}</th><td>${web}</td><td>${android}</td></tr>`).join('')}</tbody></table><figcaption>Една и съща игра, два различни пътя за вход и запис.</figcaption></figure>`;
 }
 
-// Stonktrooper architecture article with character figures generated via scripts/make-stonktrooper-figures.mjs
+// Stonktrooper architecture article with character figures generated via scripts/make-stonktrooper-figures.ts
 export function renderStonktrooperArticle() {
   return `<div class="tutorial-view-container game-article stonktrooper-article">
       <div class="tutorial-top-bar">

@@ -8,7 +8,7 @@ import * as TeacherDocuments from './teacher-documents.js';
 import * as TextbooksManuals from './textbooks-manuals.js';
 
 export const MODE_STORAGE_KEY = 'platform-mode';
-let sidebarListeners = null;
+let sidebarListeners: any = null;
 
 export function getStoredMode() {
   try {
@@ -21,13 +21,13 @@ export function getStoredMode() {
   return null;
 }
 
-export function setStoredMode(mode) {
+export function setStoredMode(mode: string) {
   try {
     if (mode === 'portfolio' || mode === 'learning') sessionStorage.setItem(MODE_STORAGE_KEY, mode);
   } catch (err) {}
 }
 
-function getNavItems(mode) {
+function getNavItems(mode: string) {
   if (mode === 'portfolio') {
     return [
       { icon: 'bx bx-book-reader',  label: 'Учителско портфолио', href: '#/portfolio', 'data-nav': 'portfolio' },
@@ -105,7 +105,7 @@ export function init() {
   sidebarListeners?.abort();
   sidebarListeners = new AbortController();
   const { signal } = sidebarListeners;
-  const sidebar = document.getElementById('platform-sidebar');
+  const sidebar = document.getElementById('platform-sidebar')!;
   const logoutBtn = document.getElementById('bx-logout');
   const userLink = document.getElementById('menu-toggle');
   const calendarLink = document.querySelector('#platform-sidebar .nav-links a[href="#calendar"]');
@@ -118,7 +118,7 @@ export function init() {
 
   if (nftTrigger) {
     nftTrigger.style.cursor = 'pointer';
-    const launchNft = (e) => {
+    const launchNft = (e: Event) => {
       e?.preventDefault?.();
       e?.stopPropagation?.();
       import('./nft-popup.js').then(module => module.open()).catch(err => console.error(err));

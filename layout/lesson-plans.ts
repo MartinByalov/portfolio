@@ -108,8 +108,8 @@ function ensureStyle() {
   document.head.appendChild(style);
 }
 
-function renderGroup(group) {
-  const items = group.items.map(item => `
+function renderGroup(group: any) {
+  const items = group.items.map((item: any) => `
     <li>
       <a href="https://drive.google.com/file/d/${item.id}/view" target="_blank" rel="noopener noreferrer">
         <i class="fas fa-file-word" aria-hidden="true"></i>
@@ -120,9 +120,9 @@ function renderGroup(group) {
   return `<h4 class="plans-grade">${group.grade}</h4><ul class="plans-list">${items}</ul>`;
 }
 
-let overlayEl = null;
+let overlayEl: any = null;
 
-function onKeydown(e) {
+function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') close();
 }
 
@@ -135,7 +135,7 @@ export function open() {
 }
 
 // Shared list popup, also used by methodics.js
-export function openListModal({ title, icon, body }) {
+export function openListModal({ title, icon, body }: { title: string; icon: string; body: string }) {
   if (overlayEl) return;
   ensureStyle();
   overlayEl = document.createElement('div');
@@ -153,7 +153,7 @@ export function openListModal({ title, icon, body }) {
   requestAnimationFrame(() => overlayEl?.classList.add('open'));
 
   overlayEl.querySelector('.plans-close').addEventListener('click', close);
-  overlayEl.addEventListener('click', (e) => { if (e.target === overlayEl) close(); });
+  overlayEl.addEventListener('click', (e: Event) => { if (e.target === overlayEl) close(); });
   document.addEventListener('keydown', onKeydown);
 }
 

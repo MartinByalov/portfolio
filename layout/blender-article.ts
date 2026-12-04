@@ -2,8 +2,8 @@ import { blenderExamples } from './blender-examples.js';
 import { section, summary, block, list, callout } from './game-article-parts.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
-const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const model = id => blenderExamples.find(item => item.id === id);
+const escapeHtml = (value: any) => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch as '&' | '<' | '>' | '"' | "'"]));
+const model = (id: string) => blenderExamples.find(item => item.id === id);
 
 // Reduced copies of the input blueprints (the originals stay in the models project).
 const blueprints: [string, string, number][] = [
@@ -18,7 +18,7 @@ function blueprintGallery() {
           </div>`;
 }
 
-function snippet(id, title, code) {
+function snippet(id: string, title: string, code: string) {
   return `<div class="code-wrap">
             <div class="code-bar"><div class="code-bar-left"><div class="code-dots"><div class="code-dot d-r"></div><div class="code-dot d-y"></div><div class="code-dot d-g"></div></div><span class="code-fname">${escapeHtml(title)}</span></div><button type="button" class="code-copy-btn" data-target="${id}">Копирай</button></div>
             <pre class="code-body" id="${id}">${escapeHtml(code)}</pre>
@@ -26,16 +26,16 @@ function snippet(id, title, code) {
 }
 
 // One viewer per model. It follows the text that presents the model and loads when it is scrolled near.
-function viewer(id) {
+function viewer(id: string) {
   const item = model(id);
-  return `<div class="blender-viewer" data-glb-viewer data-model="${item.id}">
+  return `<div class="blender-viewer" data-glb-viewer data-model="${item!.id}">
             <div class="blender-stage" aria-busy="true">
-              <canvas tabindex="0" aria-label="Интерактивен 3D модел: ${escapeHtml(item.title)}. Стрелки: въртене. Плюс и минус: приближаване. Home: начален изглед."></canvas>
-              <div class="blender-toolbar" role="group" aria-label="Управление на модела: ${escapeHtml(item.title)}">
+              <canvas tabindex="0" aria-label="Интерактивен 3D модел: ${escapeHtml(item!.title)}. Стрелки: въртене. Плюс и минус: приближаване. Home: начален изглед."></canvas>
+              <div class="blender-toolbar" role="group" aria-label="Управление на модела: ${escapeHtml(item!.title)}">
                 <button type="button" data-action="wire" aria-pressed="false">Мрежа</button>
                 <button type="button" data-action="rotate" aria-pressed="false">Автовъртене</button>
                 <button type="button" data-action="retry">Презареди</button>
-                <a data-model-download href="${item.url}" download>Изтегли GLB</a>
+                <a data-model-download href="${item!.url}" download>Изтегли GLB</a>
               </div>
               <p class="blender-status" role="status" aria-live="polite">Моделът се зарежда, когато стигнеш до него.</p>
             </div>
@@ -43,11 +43,11 @@ function viewer(id) {
 }
 
 // The note, the source excerpt and the explanation that go under a model.
-function afterViewer(id, index) {
+function afterViewer(id: string, index: number) {
   const item = model(id);
-  return `${callout(index, escapeHtml(item.note))}
-          ${snippet(`blender-code-${item.id}`, item.file, item.code)}
-          <p>${escapeHtml(item.explanation)}</p>`;
+  return `${callout(index, escapeHtml(item!.note))}
+          ${snippet(`blender-code-${item!.id}`, item!.file, item!.code)}
+          <p>${escapeHtml(item!.explanation)}</p>`;
 }
 
 export function renderBlenderArticle() {
@@ -161,21 +161,21 @@ export function renderBlenderArticle() {
     </div>`;
 }
 
-let viewers = [];
-let observer = null;
+let viewers: any[] = [];
+let observer: any = null;
 let generation = 0;
 
-function showFailure(root, error) {
-  const status = root.querySelector('[role="status"]');
+function showFailure(root: HTMLElement, error: any) {
+  const status = root.querySelector<HTMLElement>('[role="status"]')!;
   status.hidden = false;
   status.textContent = `Визуализаторът не е достъпен. Можеш да изтеглиш GLB файла и да го отвориш в Blender. Причина: ${error?.message || error}.`;
-  root.querySelector('.blender-stage').setAttribute('aria-busy', 'false');
+  root.querySelector('.blender-stage')!.setAttribute('aria-busy', 'false');
   console.error('GLB viewer:', error);
 }
 
 export async function initBlenderArticle() {
   const token = ++generation;
-  const roots = [...document.querySelectorAll('[data-glb-viewer]')];
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-glb-viewer]')];
   if (!roots.length) return;
   let viewerModule;
   try {
@@ -190,7 +190,7 @@ export async function initBlenderArticle() {
       if (!entry.isIntersecting) continue;
       const root = entry.target as HTMLElement;
       observer.unobserve(root);
-      const item = model(root.dataset.model);
+      const item = model(root.dataset.model!);
       if (!item || !root.isConnected || token !== generation) continue;
       try {
         viewers.push(viewerModule.createGlbViewer(root, item));

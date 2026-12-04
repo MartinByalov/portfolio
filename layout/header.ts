@@ -18,7 +18,7 @@ export function render() {
 }
 
 // Update header title and icon for active route
-export function setTitle(title, iconClass) {
+export function setTitle(title: string, iconClass: any) {
   const titleEl = document.getElementById('header-title');
   const iconEl = document.getElementById('header-icon');
   if (titleEl && typeof title === 'string' && title) titleEl.textContent = title;
@@ -35,7 +35,7 @@ export function getIcon() {
 }
 
 export function init() {
-  const menuToggle = document.getElementById('menu-toggle');
+  const menuToggle = document.getElementById('menu-toggle')!;
 
   // Initialize header radio button
   initRadioControl();

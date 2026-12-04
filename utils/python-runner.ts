@@ -120,7 +120,7 @@ export function run(
           clearTimeout(timer);
           timer = setTimeout(() => request.finish('load-timeout', { restart: false }), PACKAGE_LIMIT_MS);
         }
-        if (message.type === 'image') result.images.push(message.data);
+        if (message.type === 'image') result.images.push(message.data!);
         if (message.type === 'running') {
           ready = true;
           clearTimeout(timer);
@@ -143,13 +143,13 @@ export function run(
         if (options) {
           // a stopped or stuck program can only be ended together with its worker
           discard();
-          if (options.restart) { spawn(); worker.postMessage({ type: 'load' }); }
+          if (options.restart) { spawn(); worker!.postMessage({ type: 'load' }); }
         }
         resolve({ status, ...result });
       }
     };
     active = request;
     const starter = Object.fromEntries(Object.entries(files || {}).map(([name, content]) => [name, String(content)]));
-    worker.postMessage({ id, type: 'run', code: String(code), stdin: stdin.map(String), files: starter });
+    worker!.postMessage({ id, type: 'run', code: String(code), stdin: stdin.map(String), files: starter });
   });
 }

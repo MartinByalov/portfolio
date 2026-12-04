@@ -13,7 +13,7 @@ const ASSESSMENT_CRITERIA = [
   ] }
 ];
 
-function renderItem(item) {
+function renderItem(item: any) {
   const label = `<i class="fas fa-file-word" aria-hidden="true"></i>
         <span>${item.title}</span>`;
   if (!item.id) return `<li><div class="plans-item">${label}</div></li>`;
@@ -25,7 +25,7 @@ function renderItem(item) {
     </li>`;
 }
 
-function renderGroup(group) {
+function renderGroup(group: any) {
   return `<ul class="plans-list">${group.items.map(renderItem).join('')}</ul>`;
 }
 

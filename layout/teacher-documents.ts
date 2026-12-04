@@ -18,7 +18,7 @@ const TEACHER_DOCUMENTS = [
   ] }
 ];
 
-function renderItem(item) {
+function renderItem(item: any) {
   const icon = item.id ? 'fa-file-pdf' : 'fa-file-lines';
   const label = `<i class="fas ${icon}" aria-hidden="true"></i>
         <span>${item.title}</span>`;
@@ -31,7 +31,7 @@ function renderItem(item) {
     </li>`;
 }
 
-function renderGroup(group) {
+function renderGroup(group: any) {
   return `<h4 class="plans-grade">${group.group}</h4><ul class="plans-list">${group.items.map(renderItem).join('')}</ul>`;
 }
 

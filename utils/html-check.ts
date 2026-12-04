@@ -66,8 +66,8 @@ function probe(nonce: string, checks: HtmlCheck[]) {
       Object.entries(check.root || {}).forEach(([name, value]) => document.documentElement.style.setProperty(name, value));
       if (check.click) document.querySelector<HTMLElement>(check.click)?.click();
       if (check.doctype && !document.doctype) return false;
-      if (check.rule && !Array.from(document.styleSheets).some(sheet => hasRule(sheet.cssRules, check.rule))) return false;
-      const element = document.querySelector(check.selector);
+      if (check.rule && !Array.from(document.styleSheets).some(sheet => hasRule(sheet.cssRules, check.rule!))) return false;
+      const element = document.querySelector(check.selector!);
       if (check.exists === false) return !element;
       if (!element) return false;
       if (check.text !== undefined && !element.textContent.includes(check.text)) return false;
@@ -78,7 +78,7 @@ function probe(nonce: string, checks: HtmlCheck[]) {
       if (check.tracks) {
         const widths = columns(element);
         const unit = widths[0] / check.tracks[0];
-        if (widths.length !== check.tracks.length || !widths.every((w, i) => Math.abs(w / check.tracks[i] - unit) <= unit * 0.03)) return false;
+        if (widths.length !== check.tracks.length || !widths.every((w, i) => Math.abs(w / check.tracks![i] - unit) <= unit * 0.03)) return false;
       }
       if (!Object.entries(check.includes || {}).every(([property, part]) => getComputedStyle(element).getPropertyValue(property).includes(part))) return false;
       return Object.entries(check.style || {}).every(([property, value]) => same(element, property, String(value)));

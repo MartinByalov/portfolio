@@ -9,7 +9,7 @@ declare global {
 
 const GATE_STORAGE_KEY = 'portfolio-unlocked';
 
-// SHA-256 hash of case-sensitive 6-char access code for static builds (rotate via scripts/generate-portfolio-hash.js)
+// SHA-256 hash of case-sensitive 6-char access code for static builds (rotate via scripts/generate-portfolio-hash.ts)
 const PORTFOLIO_CODE_HASH = 'b6f8d434a847fb0f0c1a8d9b936b8ca952e224f205a55f4ba9b2c20f88fdc9e7';
 
 const GATE_ATTEMPT_KEY = 'portfolio-gate-attempts';
@@ -54,12 +54,12 @@ function gateLockRemainingMs() {
   }
 }
 
-async function hashGateCode(code) {
+async function hashGateCode(code: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
   return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-let pendingGateSuccess = null;
+let pendingGateSuccess: any = null;
 
 function unlockGate() {
   try { sessionStorage.setItem(GATE_STORAGE_KEY, '1'); } catch (err) {}
@@ -74,7 +74,7 @@ function unlockGate() {
   }
 }
 
-function showGateError(message) {
+function showGateError(message: string) {
   const errorEl = document.getElementById('code-gate-error');
   if (errorEl) errorEl.textContent = message;
   const gate = gateOverlay();
@@ -104,7 +104,7 @@ function portfolioVerifyUrl() {
   return isLocalDevelopment() ? '/api/portfolio/verify' : PORTFOLIO_WORKER_VERIFY_URL;
 }
 
-async function verifyGateCodeRemotely(code) {
+async function verifyGateCodeRemotely(code: string) {
   const verifyUrl = portfolioVerifyUrl();
   if (!verifyUrl) return 'unavailable';
   try {
@@ -189,7 +189,7 @@ function closeGate() {
   document.removeEventListener('keydown', gateKeydown);
 }
 
-function gateKeydown(e) {
+function gateKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') closeGate();
   if (e.key === 'Enter') tryGateCode();
 }
@@ -242,7 +242,7 @@ async function tryGateCode() {
   failGateCode();
 }
 
-export function openPortfolioGate(optionsOrCallback = null) {
+export function openPortfolioGate(optionsOrCallback: any = null) {
   const isOpts = optionsOrCallback && typeof optionsOrCallback === 'object' && !(optionsOrCallback instanceof Event);
   const next = typeof optionsOrCallback === 'function'
     ? optionsOrCallback
@@ -282,12 +282,12 @@ export function openPortfolioGate(optionsOrCallback = null) {
         <button type="button" class="code-gate-ok" id="code-gate-ok">Вход</button>
       </div>
     </div>`;
-  overlay.querySelector('h3').textContent = title;
+  overlay.querySelector('h3')!.textContent = title;
   document.body.appendChild(overlay);
   requestAnimationFrame(() => overlay.classList.add('open'));
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeGate(); });
-  document.getElementById('code-gate-ok').addEventListener('click', tryGateCode);
-  document.getElementById('code-gate-cancel').addEventListener('click', closeGate);
+  document.getElementById('code-gate-ok')!.addEventListener('click', tryGateCode);
+  document.getElementById('code-gate-cancel')!.addEventListener('click', closeGate);
   document.addEventListener('keydown', gateKeydown);
   const digits = overlay.querySelectorAll<HTMLInputElement>('.code-gate-digit');
   digits.forEach((digit, i) => {
@@ -319,7 +319,7 @@ export function openPortfolioGate(optionsOrCallback = null) {
 
 // About page initialization
 
-let aboutAudioCleanup = null;
+let aboutAudioCleanup: any = null;
 
 export function initAboutPage() {
   document.getElementById('portfolio-gate-btn')?.addEventListener('click', openPortfolioGate);

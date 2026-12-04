@@ -36,7 +36,7 @@ const METHODICS = [
   ] }
 ];
 
-function renderItem(item) {
+function renderItem(item: any) {
   const label = `<i class="fas fa-file-word" aria-hidden="true"></i>
         <span>${item.title}</span>`;
   if (!item.id) return `<li><div class="plans-item">${label}</div></li>`;
@@ -48,12 +48,12 @@ function renderItem(item) {
     </li>`;
 }
 
-function renderSection(section) {
+function renderSection(section: any) {
   return `<div class="plans-section">${section.title}</div>
     <ul class="plans-list">${section.items.map(renderItem).join('')}</ul>`;
 }
 
-function renderGroup(group) {
+function renderGroup(group: any) {
   return `<h4 class="plans-grade">${group.grade}</h4>${group.sections.map(renderSection).join('')}`;
 }
 

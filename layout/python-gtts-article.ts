@@ -10,7 +10,7 @@ declare global {
 
 const GAME_BIRD_SVG = `<svg class="pg-bird-ico" viewBox="0 0 42 36" width="22" height="19" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FFD700"/><ellipse cx="14" cy="23" rx="9" ry="4.5" transform="rotate(-16 14 23)" fill="rgba(0,0,0,0.16)"/><circle cx="24" cy="14" r="4.8" fill="#ffffff"/><circle cx="25.5" cy="14" r="2.3" fill="#111111"/><polygon points="31,16 39,18 31,21" fill="#FF6B00"/></svg>`;
 
-function codeSnippet(id, title, code) {
+function codeSnippet(id: string, title: string, code: string) {
   return `<div class="code-wrap">
             <div class="code-bar"><div class="code-bar-left"><div class="code-dots"><div class="code-dot d-r"></div><div class="code-dot d-y"></div><div class="code-dot d-g"></div></div></div><span class="code-fname">${escapeHtml(title)}</span></div>
             <div class="pg-code-body-wrap">
@@ -20,13 +20,13 @@ function codeSnippet(id, title, code) {
           </div>`;
 }
 
-let pgAbortController = null;
-let pgTimerIds = [];
-let pgAnimId = null;
-let pgDlAnimId = null;
-let pgActiveAudio = null;
-let pgActiveSpeakBtn = null;
-let pgActiveWave = null;
+let pgAbortController: any = null;
+let pgTimerIds: any[] = [];
+let pgAnimId: any = null;
+let pgDlAnimId: any = null;
+let pgActiveAudio: any = null;
+let pgActiveSpeakBtn: any = null;
+let pgActiveWave: any = null;
 let pgSpeechToken = 0;
 
 function stopSpeech() {
@@ -53,13 +53,13 @@ function stopSpeech() {
   }
 }
 
-function setPgInterval(fn, ms) {
+function setPgInterval(fn: any, ms: number) {
   const id = window.setInterval(fn, ms);
   pgTimerIds.push({ type: 'interval', id });
   return id;
 }
 
-function setPgTimeout(fn, ms) {
+function setPgTimeout(fn: any, ms: number) {
   const id = window.setTimeout(fn, ms);
   pgTimerIds.push({ type: 'timeout', id });
   return id;
@@ -808,7 +808,7 @@ export function initPythonGttsArticle() {
   pgAbortController = new AbortController();
   const { signal } = pgAbortController;
 
-  const root = document.querySelector('.python-gtts-article');
+  const root = document.querySelector('.python-gtts-article')!;
   if (!root) return;
 
   /* ════════════════════════════════════════════════
@@ -820,17 +820,17 @@ export function initPythonGttsArticle() {
   const GAP_DEFAULT = 160;
   const POP_SIZE = 20;
 
-  const canvas = root.querySelector<HTMLCanvasElement>('#pg-gameCanvas');
-  const ctx = canvas.getContext('2d');
+  const canvas = root.querySelector<HTMLCanvasElement>('#pg-gameCanvas')!;
+  const ctx = canvas.getContext('2d')!;
   canvas.width = CW;
   canvas.height = CH;
 
   let birdY = CH / 2, velocity = 0;
   let gravity = 0.5, jumpForce = -9;
-  let customTopBound = null, customBottomBound = null;
+  let customTopBound: any = null, customBottomBound: any = null;
   let score = 0, gameRunning = false;
-  let pipes = [], gap = GAP_DEFAULT, frameCount = 0;
-  let customDrawBird = null;
+  let pipes: any[] = [], gap = GAP_DEFAULT, frameCount = 0;
+  let customDrawBird: any = null;
 
   class NeuralNet {
     declare w1: number[];
@@ -845,7 +845,7 @@ export function initPythonGttsArticle() {
       this.bo = weights.slice(42, 43);
     }
 
-    forward(inputs) {
+    forward(inputs: any) {
       const h = [];
       for (let j = 0; j < 6; j++) {
         let s = this.bh[j];
@@ -876,7 +876,7 @@ export function initPythonGttsArticle() {
       return new NeuralNet(w);
     }
 
-    crossover(other) {
+    crossover(other: any) {
       const a = this.allWeights();
       const b = other.allWeights();
       const cut = Math.floor(Math.random() * a.length);
@@ -890,12 +890,12 @@ export function initPythonGttsArticle() {
 
   let dlMode = false;
   let generation = 0;
-  let population = [];
-  let dlPipes = [], dlFrame = 0;
+  let population: any[] = [];
+  let dlPipes: any[] = [], dlFrame = 0;
   let dlPipeIdCounter = 0;
-  let generationHistory = [];
-  let bestNet = null, bestScore = 0, bestFitness = 0;
-  let lastNNState = null;
+  let generationHistory: any[] = [];
+  let bestNet: any = null, bestScore = 0, bestFitness = 0;
+  let lastNNState: any = null;
 
   const LS_KEY = 'flappy_best_net_v2';
   function saveBestNet() {
@@ -949,14 +949,14 @@ export function initPythonGttsArticle() {
   const initBestEl = root.querySelector('#pg-statBest');
   if (initBestEl) initBestEl.textContent = String(bestScore);
 
-  function spawnPipe(pipeArr) {
+  function spawnPipe(pipeArr: any) {
     const minTop = 60;
     const maxTop = Math.max(minTop + 20, CH - gap - 120);
     const top = minTop + Math.random() * (maxTop - minTop);
     pipeArr.push({ id: dlPipeIdCounter++, x: CW + 10, top, passed: false });
   }
 
-  function checkCol(by, pipeArr) {
+  function checkCol(by: any, pipeArr: any) {
     const topLimit = customTopBound !== null ? customTopBound : BIRD_R;
     const bottomLimit = customBottomBound !== null ? customBottomBound : CH - BIRD_R;
     if (by < topLimit || by > bottomLimit) return true;
@@ -968,8 +968,8 @@ export function initPythonGttsArticle() {
     return false;
   }
 
-  function getInputs(by, vel, pipeArr) {
-    const np = pipeArr.find((p) => p.x + PIPE_W > BIRD_X - BIRD_R)
+  function getInputs(by: any, vel: any, pipeArr: any) {
+    const np = pipeArr.find((p: any) => p.x + PIPE_W > BIRD_X - BIRD_R)
       || { x: CW, top: CH / 2 - gap / 2 };
     return [
       (by - CH / 2) / (CH / 2),
@@ -980,7 +980,7 @@ export function initPythonGttsArticle() {
     ];
   }
 
-  function drawCloud(x, y, r) {
+  function drawCloud(x: any, y: any, r: any) {
     const cx = ((x % (CW + 100)) + (CW + 100)) % (CW + 100);
     ctx.beginPath();
     ctx.arc(cx, y, r, 0, Math.PI * 2);
@@ -989,7 +989,7 @@ export function initPythonGttsArticle() {
     ctx.fill();
   }
 
-  function drawBG(fc) {
+  function drawBG(fc: any) {
     const sky = ctx.createLinearGradient(0, 0, 0, CH);
     sky.addColorStop(0, '#87CEEB');
     sky.addColorStop(1, '#d4eeff');
@@ -1005,8 +1005,8 @@ export function initPythonGttsArticle() {
     ctx.fillRect(0, CH - 8, CW, 8);
   }
 
-  function drawPipeSet(pipeArr) {
-    pipeArr.forEach((p) => {
+  function drawPipeSet(pipeArr: any) {
+    pipeArr.forEach((p: any) => {
       const g = ctx.createLinearGradient(p.x, 0, p.x + PIPE_W, 0);
       g.addColorStop(0, '#2d9e4f');
       g.addColorStop(0.45, '#4ecb71');
@@ -1023,7 +1023,7 @@ export function initPythonGttsArticle() {
     });
   }
 
-  function drawBirdAt(by, color = '#FFD700', alpha = 1, vel = 0, phase = 0) {
+  function drawBirdAt(by: any, color = '#FFD700', alpha = 1, vel = 0, phase = 0) {
     if (customDrawBird && !dlMode) {
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -1080,7 +1080,7 @@ export function initPythonGttsArticle() {
     ctx.restore();
   }
 
-  function drawScoreBox(txt, sub = '') {
+  function drawScoreBox(txt: any, sub = '') {
     ctx.save();
     ctx.font = 'bold 19px Nunito,sans-serif';
     const mainW = ctx.measureText(String(txt)).width;
@@ -1276,7 +1276,7 @@ export function initPythonGttsArticle() {
     });
 
     let aliveCount = 0;
-    let bestThisFrame = null;
+    let bestThisFrame: any = null;
 
     population.forEach((b) => {
       if (!b.alive) return;
@@ -1526,7 +1526,7 @@ export function initPythonGttsArticle() {
   function drawNNViz() {
     const c = root.querySelector<HTMLCanvasElement>('#pg-nnCanvas');
     if (!c) return;
-    const x = c.getContext('2d');
+    const x = c.getContext('2d')!;
     const W = 480, H = 340;
     const dpr = c.width / W;
     x.save();
@@ -1554,7 +1554,7 @@ export function initPythonGttsArticle() {
     const hids = lastNNState ? lastNNState.hidden : new Array(6).fill(0);
     const oact = lastNNState ? lastNNState.output : 0.5;
     const hMax = Math.max(...hids, 1);
-    const hNorm = hids.map((v) => v / hMax);
+    const hNorm = hids.map((v: any) => v / hMax);
 
     const IN_LABELS = ['Позиция', 'Скорост', 'Разст.', 'Горе', 'Долу'];
     const layerColors = ['#2563eb', '#059669', '#d97706'];
@@ -1602,7 +1602,7 @@ export function initPythonGttsArticle() {
     }
 
     const rawActs = [ins, hids, [oact]];
-    const normActs = [ins.map((v) => Math.min(1, Math.abs(v))), hNorm, [oact]];
+    const normActs = [ins.map((v: any) => Math.min(1, Math.abs(v))), hNorm, [oact]];
 
     layers.forEach((n, li) => {
       nodePos[li].forEach((p, ni) => {
@@ -1694,7 +1694,7 @@ export function initPythonGttsArticle() {
   function drawStatsChart() {
     const c = root.querySelector<HTMLCanvasElement>('#pg-statsCanvas');
     if (!c) return;
-    const x = c.getContext('2d');
+    const x = c.getContext('2d')!;
     const W = 480, H = 340;
     const dpr = c.width / W;
     x.save();
@@ -1724,8 +1724,8 @@ export function initPythonGttsArticle() {
     const minGen = generationHistory[0].gen;
     const maxGen = generationHistory[generationHistory.length - 1].gen;
 
-    const toX = (g) => PAD.l + ((g - minGen) / Math.max(maxGen - minGen, 1)) * cW;
-    const toY = (v) => PAD.t + cH - (v / maxVal) * cH;
+    const toX = (g: any) => PAD.l + ((g - minGen) / Math.max(maxGen - minGen, 1)) * cW;
+    const toY = (v: any) => PAD.t + cH - (v / maxVal) * cH;
 
     for (let i = 0; i <= 4; i++) {
       const y2 = PAD.t + (i / 4) * cH;
@@ -1842,14 +1842,14 @@ export function initPythonGttsArticle() {
   /* ════════════════════════════════════════════════
      STUDENT TASKS 7.1 - 7.5
   ════════════════════════════════════════════════ */
-  function setTaskOut(outId, msg, isErr = false) {
+  function setTaskOut(outId: string, msg: any, isErr = false) {
     const out = root.querySelector('#' + outId);
     if (!out) return;
     out.className = 'pg-outbox' + (isErr ? ' err' : '');
     out.textContent = msg;
   }
 
-  function resetTaskBox(edId, outId, defaultMsg = 'Попълнете и натиснете ▶ Приложи') {
+  function resetTaskBox(edId: any, outId: string, defaultMsg = 'Попълнете и натиснете ▶ Приложи') {
     const ta = root.querySelector<HTMLTextAreaElement>('#' + edId);
     const out = root.querySelector('#' + outId);
     if (typeof resetFillEditor === 'function') resetFillEditor(edId);
@@ -1941,7 +1941,7 @@ export function initPythonGttsArticle() {
     const pupilColor = fills[2];
     const radius = Math.max(8, Math.min(30, parseFloat(radMatch[1])));
 
-    customDrawBird = (c, bx, by) => {
+    customDrawBird = (c: any, bx: any, by: any) => {
       c.fillStyle = bodyColor;
       c.beginPath();
       c.arc(bx, by, radius, 0, Math.PI * 2);
@@ -2009,7 +2009,7 @@ export function initPythonGttsArticle() {
 
   let skulptReady = typeof window.Sk !== 'undefined';
 
-  function loadScript(src) {
+  function loadScript(src: string) {
     return new Promise<void>((resolve, reject) => {
       const existing = document.querySelector(`script[src="${src}"]`);
       if (existing) { resolve(); return; }
@@ -2096,10 +2096,10 @@ def say(tekst, ezik='bg'):
 
   const lastRunSpeech = new Map();
 
-  function convertFStrings(code) {
-    return code.replace(/\bf(["'])((?:\\.|(?!\1).)*)\1/g, (_, quote, body) => {
-      const args = [];
-      const templ = body.replace(/\{([^{}]+)\}/g, (__, expr) => {
+  function convertFStrings(code: string) {
+    return code.replace(/\bf(["'])((?:\\.|(?!\1).)*)\1/g, (_: any, quote: any, body: any) => {
+      const args: any[] = [];
+      const templ = body.replace(/\{([^{}]+)\}/g, (__: any, expr: any) => {
         args.push(expr.trim());
         return '{}';
       });
@@ -2108,7 +2108,7 @@ def say(tekst, ezik='bg'):
     });
   }
 
-  function prepareCode(raw) {
+  function prepareCode(raw: any) {
     return convertFStrings(
       raw
         .replace(/^from gtts import \*.*$/gm, '# gtts loaded')
@@ -2121,9 +2121,9 @@ def say(tekst, ezik='bg'):
     );
   }
 
-  function runCode(cid, oid) {
+  function runCode(cid: any, oid: any) {
     const ed = root.querySelector<HTMLTextAreaElement>('#' + cid);
-    const out = root.querySelector('#' + oid);
+    const out = root.querySelector('#' + oid)!;
     if (!ed || !out) return;
     const rawCode = ed.value.trim();
     out.className = 'pg-outbox';
@@ -2142,8 +2142,8 @@ def say(tekst, ezik='bg'):
     }
 
     const finalCode = STUB + '\n' + prepareCode(rawCode);
-    function outf(t) { out.textContent += t; }
-    function builtinRead(x) {
+    function outf(t: any) { out.textContent += t; }
+    function builtinRead(x: any) {
       if (window.Sk.builtinFiles && window.Sk.builtinFiles.files[x]) {
         return window.Sk.builtinFiles.files[x];
       }
@@ -2153,7 +2153,7 @@ def say(tekst, ezik='bg'):
     window.Sk.configure({
       output: outf,
       read: builtinRead,
-      inputfun: (promptText) => {
+      inputfun: (promptText: any) => {
         const spokenMatches = [...out.textContent.matchAll(/\[pygame\] 🔊 Изговаря: "([^"]+)"/g)];
         const latestSpoken = spokenMatches.length ? spokenMatches[spokenMatches.length - 1][1] : '';
         const fullPrompt = latestSpoken ? `${latestSpoken}\n\n${promptText || 'Въведете стойност:'}` : (promptText || 'Въведете стойност:');
@@ -2169,7 +2169,7 @@ def say(tekst, ezik='bg'):
 
     window.Sk.misceval.asyncToPromise(() =>
       window.Sk.importMainWithBody('<stdin>', false, finalCode, true)
-    ).then((mod) => {
+    ).then((mod: any) => {
       try {
         const rawList = mod?.$d?._PG_SPOKEN;
         if (rawList && window.Sk?.ffi?.remapToJs) {
@@ -2191,7 +2191,7 @@ def say(tekst, ezik='bg'):
         out.className = 'pg-outbox empty';
         out.textContent = '✓ Изпълнено без изход.';
       }
-    }).catch((e) => {
+    }).catch((e: any) => {
       const msg = e.toString();
       if (msg.includes('__PG_INPUT_CANCELLED__')) {
         out.className = 'pg-outbox empty';
@@ -2206,10 +2206,10 @@ def say(tekst, ezik='bg'):
   /* ════════════════════════════════════════════════
      REAL TTS AUDIO + EXTRACT QUEUE + TRANSLATION
   ════════════════════════════════════════════════ */
-  const LANG_MAP = { bg: 'bg-BG', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', ru: 'ru-RU' };
+  const LANG_MAP: Record<string, string> = { bg: 'bg-BG', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', ru: 'ru-RU' };
 
-  function buildVarTable(code) {
-    const vars = {};
+  function buildVarTable(code: string) {
+    const vars: Record<string, any> = {};
     for (const ln of code.split('\n')) {
       const l = ln.trim();
       if (!l || l.startsWith('#') || l.includes('___')) continue;
@@ -2226,8 +2226,8 @@ def say(tekst, ezik='bg'):
     return vars;
   }
 
-  function resolveVars(tmpl, vars) {
-    return tmpl.replace(/\{([^{}]+)\}/g, (_, expr) => {
+  function resolveVars(tmpl: any, vars: any) {
+    return tmpl.replace(/\{([^{}]+)\}/g, (_: any, expr: any) => {
       const e = expr.trim();
       if (Object.prototype.hasOwnProperty.call(vars, e)) return String(vars[e]);
       const addM = e.match(/^([a-zA-Z_]\w*)\s*([+\-*])\s*([a-zA-Z_]\w*|\d+)$/);
@@ -2244,7 +2244,7 @@ def say(tekst, ezik='bg'):
     });
   }
 
-  function extractSpeechQueue(code) {
+  function extractSpeechQueue(code: string) {
     const vars = buildVarTable(code);
     const items = [];
     let hasPlaceholders = false;
@@ -2288,7 +2288,7 @@ def say(tekst, ezik='bg'):
     return { items, hasPlaceholders };
   }
 
-  function splitTtsChunks(text, maxLen = 180) {
+  function splitTtsChunks(text: string, maxLen = 180) {
     const clean = String(text || '').trim();
     if (!clean) return [];
     if (clean.length <= maxLen) return [clean];
@@ -2310,7 +2310,7 @@ def say(tekst, ezik='bg'):
     return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
   }
 
-  function buildDirectTtsUrl(text, lang, slow) {
+  function buildDirectTtsUrl(text: string, lang: string, slow: any) {
     const speed = slow ? 0.3 : 1;
     return 'https://translate.google.com/translate_tts?ie=UTF-8' +
       '&q=' + encodeURIComponent(text) +
@@ -2319,11 +2319,11 @@ def say(tekst, ezik='bg'):
       '&client=tw-ob';
   }
 
-  function buildLocalTtsUrl(text, lang, slow, download = false) {
+  function buildLocalTtsUrl(text: string, lang: string, slow: any, download = false) {
     return `/api/tts?q=${encodeURIComponent(text)}&tl=${encodeURIComponent(lang)}&slow=${slow ? '1' : '0'}${download ? '&download=1' : ''}`;
   }
 
-  function playAudioUrl(url, token) {
+  function playAudioUrl(url: string, token: any) {
     return new Promise<void>((resolve, reject) => {
       if (token !== pgSpeechToken) { resolve(); return; }
       const audio = new Audio(url);
@@ -2347,7 +2347,7 @@ def say(tekst, ezik='bg'):
     });
   }
 
-  function speakWithSynthesis(text, lang, slow, token) {
+  function speakWithSynthesis(text: string, lang: string, slow: any, token: any) {
     return new Promise<void>((resolve, reject) => {
       if (token !== pgSpeechToken) { resolve(); return; }
       if (!('speechSynthesis' in window)) {
@@ -2373,7 +2373,7 @@ def say(tekst, ezik='bg'):
     });
   }
 
-  function showSpeakFeedback(msg, outId) {
+  function showSpeakFeedback(msg: any, outId: string) {
     if (outId) {
       const ob = root.querySelector('#' + outId);
       if (ob) {
@@ -2397,7 +2397,7 @@ def say(tekst, ezik='bg'):
     }
   }
 
-  async function speakQueue(items, btnId, waveId, outId = '') {
+  async function speakQueue(items: any, btnId: any, waveId: any, outId = '') {
     const btn = root.querySelector<HTMLButtonElement>('#' + btnId);
     const wave = root.querySelector('#' + waveId);
     if (btn && btn.classList.contains('is-speaking')) {
@@ -2465,7 +2465,7 @@ def say(tekst, ezik='bg'):
     }
   }
 
-  async function translateText(text, targetLang) {
+  async function translateText(text: string, targetLang: any) {
     const hasCyrillic = /[а-яА-ЯёЁ]/.test(text);
     const srcLang = hasCyrillic ? 'bg' : 'en';
     if (srcLang === targetLang) return null;
@@ -2486,7 +2486,7 @@ def say(tekst, ezik='bg'):
     return null;
   }
 
-  function openTtsMp3(text, lang, slow, btnId) {
+  function openTtsMp3(text: string, lang: string, slow: any, btnId: any) {
     const chunk = splitTtsChunks(text, 180)[0] || text;
     if (isLocalOrigin()) {
       const a = document.createElement('a');
@@ -2523,14 +2523,14 @@ def say(tekst, ezik='bg'):
 
   root.querySelectorAll<HTMLButtonElement>('[data-run]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const [cid, oid] = btn.dataset.run.split(':');
+      const [cid, oid] = btn.dataset.run!.split(':');
       runCode(cid, oid);
     }, { signal });
   });
 
   root.querySelectorAll<HTMLButtonElement>('[data-speak]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const [cid, btnId, waveId] = btn.dataset.speak.split(':');
+      const [cid, btnId, waveId] = btn.dataset.speak!.split(':');
       const ed = root.querySelector<HTMLTextAreaElement>('#' + cid);
       if (!ed || !ed.value.trim()) return;
       const outId = cid.replace('pg-c', 'pg-o');
@@ -2557,7 +2557,7 @@ def say(tekst, ezik='bg'):
 
   root.querySelectorAll<HTMLButtonElement>('[data-clear]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const [cid, oid] = btn.dataset.clear.split(':');
+      const [cid, oid] = btn.dataset.clear!.split(':');
       const out = root.querySelector('#' + oid);
       lastRunSpeech.delete(cid);
       resetFillEditor(cid);
@@ -2625,12 +2625,12 @@ def say(tekst, ezik='bg'):
 
   const fillEditors = new Map();
 
-  function resetFillEditor(edId) {
+  function resetFillEditor(edId: any) {
     const entry = fillEditors.get(edId);
     const ta = root.querySelector<HTMLTextAreaElement>('#' + edId);
     if (ta) ta.value = ta.defaultValue;
     if (!entry) return;
-    entry.inputs.forEach(({ inp, minCh }) => {
+    entry.inputs.forEach(({ inp, minCh }: any) => {
       inp.value = '';
       inp.classList.remove('filled');
       inp.style.width = `${minCh}ch`;
@@ -2649,7 +2649,7 @@ def say(tekst, ezik='bg'):
       fillEl.className = 'pg-code-fill';
       fillEl.dataset.fillFor = ta.id;
 
-      const inputs = [];
+      const inputs: any[] = [];
       let blankIdx = 0;
       const lines = tpl.split('\n');
 
@@ -2698,7 +2698,7 @@ def say(tekst, ezik='bg'):
           inp.classList.toggle('filled', inp.value.length > 0);
           syncToTextarea();
         }, { signal });
-        inp.addEventListener('keydown', (e) => {
+        inp.addEventListener('keydown', (e: KeyboardEvent) => {
           if (e.key === 'Enter') {
             e.preventDefault();
             const next = inputs[idx + 1];
@@ -2714,7 +2714,7 @@ def say(tekst, ezik='bg'):
       }, { signal });
 
       ta.hidden = true;
-      ta.parentNode.insertBefore(fillEl, ta);
+      ta.parentNode!.insertBefore(fillEl, ta);
       fillEditors.set(ta.id, { fillEl, ta, inputs });
     });
   }

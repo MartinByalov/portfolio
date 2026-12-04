@@ -75,9 +75,8 @@ import * as FaultFinder from '../components/fault-finder.js';
 import * as CodePlayground from '../components/code-playground.js';
 
 
-export interface LessonComponent {
+export interface LessonComponent extends ComponentData {
   type: string;
-  [key: string]: any;
 }
 
 interface ComponentModule {

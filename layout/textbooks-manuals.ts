@@ -72,7 +72,7 @@ const TEXTBOOKS_AND_MANUALS = [
   ] }
 ];
 
-function renderItem(item) {
+function renderItem(item: any) {
   const url = item.id
     ? `https://drive.google.com/file/d/${item.id}/view`
     : item.folderId
@@ -90,12 +90,12 @@ function renderItem(item) {
     </li>`;
 }
 
-function renderSection(section) {
+function renderSection(section: any) {
   return `<div class="plans-section">${section.title}</div>
     <ul class="plans-list">${section.items.map(renderItem).join('')}</ul>`;
 }
 
-function renderGroup(group) {
+function renderGroup(group: any) {
   const content = group.sections
     ? group.sections.map(renderSection).join('')
     : `<ul class="plans-list">${group.items.map(renderItem).join('')}</ul>`;

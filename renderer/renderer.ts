@@ -11,7 +11,7 @@ interface NavItem {
 
 function esc(s: unknown): string {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch: string) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch as '&' | '<' | '>' | '"' | "'"];
   });
 }
 

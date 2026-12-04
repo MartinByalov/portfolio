@@ -1,9 +1,9 @@
 // Two-column course shell layout
 
-let sidebarObserver = null;
-let sidebarAbort = null;
+let sidebarObserver: any = null;
+let sidebarAbort: any = null;
 
-export function render(asideHtml, mainHtml) {
+export function render(asideHtml: any, mainHtml: any) {
   return `
     <section class="home-section">
       <div class="home-content">
@@ -62,8 +62,8 @@ export function init(root: ParentNode = document) {
 }
 
 // Catalog and course sidebar navigation
-export function renderClassPicker(catalog, activeCourseId) {
-  const links = (catalog?.grades || []).flatMap(grade => grade.courses).map(course => {
+export function renderClassPicker(catalog: any, activeCourseId: any) {
+  const links = (catalog?.grades || []).flatMap((grade: any) => grade.courses).map((course: any) => {
     const activeClass = course.id === activeCourseId ? ' active' : '';
     const isAvailable = course.available;
     if (!isAvailable) {
@@ -79,11 +79,11 @@ export function renderClassPicker(catalog, activeCourseId) {
 }
 
 // Lesson in-page anchors navigation sidebar
-export function renderLessonNav(courseId, navItems, lessonNumber) {
+export function renderLessonNav(courseId: any, navItems: any, lessonNumber: any) {
   const badgeText = !lessonNumber
     ? ''
     : (String(lessonNumber).toLowerCase().includes('преговор') ? lessonNumber : `Урок ${lessonNumber}`);
-  const links = navItems.map((item, i) => `
+  const links = navItems.map((item: any, i: number) => `
     <a href="#${item.id}" class="course-link${i === 0 ? ' active' : ''}"><i class='bx bx-chevron-right'></i> ${item.label}</a>
   `).join('');
 

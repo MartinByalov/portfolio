@@ -27,14 +27,14 @@ const ROOMS = SCENERY.map((images, index) => ({
 // Cells of the globe by terrain (the source of the zones). The terrains are procedural categories, not measured land.
 const TERRAINS = [['Океан', 4050], ['Гора', 728], ['Пустиня', 334], ['Тайга', 243], ['Река', 180], ['Тундра и лед', 165], ['Плитък океан', 116], ['Степ', 39], ['Тропическа зеленина', 16], ['Езеро', 11]];
 
-const number = value => value.toLocaleString('bg-BG').replace(/ /g, ' ');
+const number = (value: any) => value.toLocaleString('bg-BG').replace(/ /g, ' ');
 
-function bars(items, label, format = number) {
-  const max = Math.max(...items.map(([, value]) => value));
-  return `<ul class="wd-bars" aria-label="${label}">${items.map(([name, value]) => `<li><span>${name}</span><span class="wd-bar-track"><span class="wd-bar-fill" style="width:${(value / max) * 100}%"></span></span><span class="wd-bar-value">${format(value)}</span></li>`).join('')}</ul>`;
+function bars(items: any, label: string, format = number) {
+  const max = Math.max(...items.map(([, value]: any[]) => value));
+  return `<ul class="wd-bars" aria-label="${label}">${items.map(([name, value]: any[]) => `<li><span>${name}</span><span class="wd-bar-track"><span class="wd-bar-fill" style="width:${(value / max) * 100}%"></span></span><span class="wd-bar-value">${format(value)}</span></li>`).join('')}</ul>`;
 }
 
-function part(numberOfPart, title, text, kind) {
+function part(numberOfPart: any, title: string, text: string, kind: string) {
   return `<div class="wd-part wd-part-${kind}"><span class="wd-part-number">Част ${numberOfPart}</span><div><h2>${title}</h2><p>${text}</p></div></div>`;
 }
 
@@ -210,7 +210,7 @@ export function renderWorldArticle() {
     </div>`;
 }
 
-let stops = [];
+let stops: any[] = [];
 let generation = 0;
 
 export async function initWorldArticle() {

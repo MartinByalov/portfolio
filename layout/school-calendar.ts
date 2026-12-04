@@ -45,7 +45,7 @@ const MONTHS = (() => {
 
 const EVENT_MAP = (() => {
   const map = new Map();
-  const addDay = (key, event) => {
+  const addDay = (key: string, event: any) => {
     if (!map.has(key)) map.set(key, []);
     map.get(key).push(event);
   };
@@ -69,13 +69,13 @@ const TODAY_KEY = NOW.getFullYear() + '-' +
   String(NOW.getMonth() + 1).padStart(2, '0') + '-' +
   String(NOW.getDate()).padStart(2, '0');
 
-function escapeHtmlCal(value) {
+function escapeHtmlCal(value: any) {
   return String(value).replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
+  }[ch as '&' | '<' | '>' | '"' | "'"]));
 }
 
-function formatKey(key) {
+function formatKey(key: string) {
   const [y, m, d] = key.split('-');
   return `${Number(d)}.${Number(m)}.${y} г.`;
 }
@@ -206,18 +206,18 @@ function ensureStyle() {
   document.head.appendChild(style);
 }
 
-let overlayEl = null;
+let overlayEl: any = null;
 let monthIndex = 0;
 
-function onKeydown(e) {
+function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') close();
 }
 
-function dayType(events) {
+function dayType(events: any) {
   if (!events || !events.length) return '';
-  if (events.some(e => e.type === 'exam')) return 'exam';
-  if (events.some(e => e.type === 'vacation')) return 'vacation';
-  if (events.some(e => e.type === 'holiday')) return 'holiday';
+  if (events.some((e: any) => e.type === 'exam')) return 'exam';
+  if (events.some((e: any) => e.type === 'vacation')) return 'vacation';
+  if (events.some((e: any) => e.type === 'holiday')) return 'holiday';
   return 'special';
 }
 
@@ -242,7 +242,7 @@ function renderMonth() {
     const type = dayType(events);
     const weekday = new Date(year, month, day).getDay();
     const isWeekend = weekday === 0 || weekday === 6;
-    const labels = events.map(e => e.bg).join(' | ');
+    const labels = events.map((e: any) => e.bg).join(' | ');
     html += `<div class="cal-day ${type} ${isWeekend ? 'weekend' : ''} ${key === TODAY_KEY ? 'today' : ''}"${labels ? ` title="${escapeHtmlCal(labels)}"` : ''}>
       <span class="cal-day-num">${day}</span>
       ${type ? '<span class="cal-day-dot"></span>' : ''}
@@ -306,14 +306,14 @@ export function open() {
 
   renderEventsList();
   renderMonth();
-  document.getElementById('cal-prev').addEventListener('click', () => {
+  document.getElementById('cal-prev')!.addEventListener('click', () => {
     if (monthIndex > 0) { monthIndex--; renderMonth(); }
   });
-  document.getElementById('cal-next').addEventListener('click', () => {
+  document.getElementById('cal-next')!.addEventListener('click', () => {
     if (monthIndex < MONTHS.length - 1) { monthIndex++; renderMonth(); }
   });
   overlayEl.querySelector('.cal-close').addEventListener('click', close);
-  overlayEl.addEventListener('click', (e) => { if (e.target === overlayEl) close(); });
+  overlayEl.addEventListener('click', (e: Event) => { if (e.target === overlayEl) close(); });
   document.addEventListener('keydown', onKeydown);
 }
 

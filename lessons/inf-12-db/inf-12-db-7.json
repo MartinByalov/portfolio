@@ -78,7 +78,7 @@
             {
               "type": "titled-image",
               "id": "inf-12-db-7-img-settings",
-              "src": "lessons/assets/inventory/desktop-settings.png",
+              "src": "inf-12-db-7/desktop-settings.webp",
               "alt": "Екран Настройки и архитектура в локалното приложение ИТ Инвентар",
               "caption": "Фиг. 1. Реален екран Настройки от локалното приложение - защита с парола, архив на .db и описание на NoSQL атрибутите (details).",
               "fullWidth": true

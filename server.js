@@ -6,9 +6,6 @@ import crypto from 'crypto';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
-import { GoogleGenAI } from '@google/genai';
-import { buildRealisticImagePrompt, generateRealisticPromptWithGemini } from './utils/promptGenerator.js';
-import { resolveGlossaryImageUrl, getGlossaryFilename } from './utils/glossaryMedia.js';
 import { loadDriveMediaManifest } from './utils/media.js';
 import { newsImageCandidates } from './utils/newsImages.js';
 
@@ -181,17 +178,6 @@ function watchForLiveReload(directory) {
 // Live reload watcher is disabled by default; set LIVE_RELOAD=1 to enable it.
 if (process.env.LIVE_RELOAD === '1') {
   watchForLiveReload(__dirname);
-}
-
-// Lazy-initialized Gemini AI client
-let genAI = null;
-function getGenAIClient() {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
-  if (!genAI) {
-    genAI = new GoogleGenAI({ apiKey });
-  }
-  return genAI;
 }
 
 // Ensure proper mime type mapping for epub files
@@ -429,119 +415,6 @@ app.post('/api/portfolio/verify', (req, res) => {
     return res.json({ status: 'ok', success: true });
   }
   return res.status(403).json({ status: 'error', success: false, message: 'Невалиден код за достъп.' });
-});
-
-// Generate realistic educational image prompts based on term & definition
-app.post('/api/glossary/generate-prompt', async (req, res) => {
-  const { term, definition } = req.body || {};
-  if (!term) {
-    return res.status(400).json({ status: 'error', message: 'Missing term' });
-  }
-
-  try {
-    const result = await generateRealisticPromptWithGemini(term, definition || '');
-    return res.json({
-      status: 'ok',
-      term,
-      prompt: result.image_prompt,
-      negative_prompt: result.negative_prompt
-    });
-  } catch (err) {
-    const fallback = buildRealisticImagePrompt(term, definition || '');
-    return res.json({
-      status: 'ok',
-      term,
-      prompt: fallback.image_prompt,
-      negative_prompt: fallback.negative_prompt
-    });
-  }
-});
-
-// Helper to check for local pre-rendered glossary image
-function getLocalGlossaryImagePath(term) {
-  if (!term) return null;
-  const bgToLat = {
-    "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ж":"zh","з":"z","и":"i","й":"y",
-    "к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u",
-    "ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"sht","ъ":"a","ь":"y","ю":"yu","я":"ya"
-  };
-  const s = String(term).toLowerCase().trim();
-  let translit = "";
-  for (let ch of s) {
-    translit += bgToLat[ch] !== undefined ? bgToLat[ch] : ch;
-  }
-  const slug = translit.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-
-  const glossaryDir = path.join(__dirname, 'assets', 'glossary');
-  if (fs.existsSync(glossaryDir)) {
-    try {
-      const files = fs.readdirSync(glossaryDir);
-      for (const f of files) {
-        const fLower = f.toLowerCase();
-        const baseName = fLower.replace(/\.[^/.]+$/, '');
-        if (baseName === slug || fLower === `${slug}.png` || baseName === s) {
-          return `/glossary/${f}`;
-        }
-      }
-    } catch (e) {
-      console.warn('Error checking glossary images:', e);
-    }
-  }
-  return null;
-}
-
-// Static Image URL resolver for glossary & flashcards
-app.post('/api/glossary/image', async (req, res) => {
-  const { term } = req.body || {};
-  if (!term) {
-    return res.status(400).json({ status: 'error', message: 'Missing term' });
-  }
-
-  // 1. Check if a local pre-generated image exists in assets/glossary/
-  const localImage = getLocalGlossaryImagePath(term);
-  if (localImage) {
-    return res.json({ status: 'ok', imageUrl: localImage, fileName: getGlossaryFilename(term), source: 'local_file' });
-  }
-
-  // 2. Return primary CDN URL for ready-made glossary image
-  const cdnUrl = resolveGlossaryImageUrl(term);
-  const fileName = getGlossaryFilename(term);
-  return res.json({
-    status: 'ok',
-    imageUrl: cdnUrl,
-    fileName,
-    source: 'static_assets'
-  });
-});
-
-// Dynamic AI explanation for glossary flashcards on the fly
-app.post('/api/glossary/explain', async (req, res) => {
-  const { term, definition } = req.body || {};
-  if (!term) {
-    return res.status(400).json({ status: 'error', message: 'Missing term' });
-  }
-
-  try {
-    const ai = getGenAIClient();
-    if (ai) {
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.8-flash',
-        contents: `Ти си учител по информационни технологии за 8-12 клас. Обясни на разбираем български език следното понятие: "${term}".
-Дефиниция: "${definition || ''}".
-Дай кратък, ясен практически пример от практиката или ежедневието (2-3 кратки изречения). Не слагай сложни въвеждащи думи, а директно полезното обяснение и пример.`
-      });
-      const text = response.text ? response.text.trim() : null;
-      if (text) {
-        return res.json({ status: 'ok', explanation: text, source: 'gemini-ai' });
-      }
-    }
-  } catch (err) {
-    console.warn('[glossary/explain] AI generation error:', err.message);
-  }
-
-  // Graceful smart educational fallback
-  const fallback = `Практическо приложение: Понятието „${term}“ се прилага ежедневно в дигиталната среда за оптимизация на работните процеси и сигурността на потребителските данни.`;
-  res.json({ status: 'ok', explanation: fallback, source: 'system-fallback' });
 });
 
 // Same-origin TTS proxy (avoids cross-origin audio blocking & referrer issues)

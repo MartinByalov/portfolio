@@ -2,7 +2,7 @@
 
 export const DRIVE_MANIFEST_URL = new URL('../data/drive-media-manifest.json', import.meta.url);
 
-const ASSET_SCOPE_RE = /^(?:it-\d+(?:-\d+)*|kaos-\d+(?:-\d+)*|python-\d+(?:-\d+)*|software|portfolio|about|ideas|blog|glossary)\//i;
+const ASSET_SCOPE_RE = /^(?:it-\d+(?:-\d+)*|it-1[12]-(?:data|media|web|ict)(?:-\d+)+|inf-1[12]-(?:oop|sda|db|is)(?:-\d+)+|kaos-\d+(?:-\d+)*|python-\d+(?:-\d+)*|software|portfolio|about|ideas|blog|glossary)\//i;
 
 const MEDIA_KEYS = new Set([
   'src',
@@ -342,7 +342,7 @@ export function resolveLessonMedia(value, key = '') {
     // Resolve relative asset image src inside inline HTML content strings
     if (value.includes('<img') || value.includes('src=')) {
       return value.replace(
-        /src=["']((?:\.?\/?assets\/)?(?:it-\d+(?:-\d+)*|kaos-\d+(?:-\d+)*|other|glossary)\/[^"']+)["']/gi,
+        /src=["']((?:\.?\/?assets\/)?(?:it-\d+(?:-\d+)*|it-1[12]-(?:data|media|web|ict)(?:-\d+)+|inf-1[12]-(?:oop|sda|db|is)(?:-\d+)+|kaos-\d+(?:-\d+)*|other|glossary)\/[^"']+)["']/gi,
         (match, p1) => `src="${resolveMediaUrl(p1)}"`
       );
     }

@@ -11,6 +11,10 @@ worker/.dev.vars
 LESSON_GUIDELINES.md
 GLOSSARY_PROMPTS.md
 PRESENTATION_GUIDELINES.md
-METHODICAL_GUIDELINES.md
+CLAUDE.md
+RULES_CONTRACT.md
 PROFILE_LESSON_GUIDELINES.md
 .agents/
+
+# Lesson Studio is a private, locked tool. Its instructions are never published
+tools/lesson-studio/**/*.md

@@ -11,7 +11,8 @@ const ZADANIE_TOOLS = [
   { emoji: '🗝️', label: 'Шифър',          href: 'tools/cipher/cipher.html'               },
   { emoji: '🌐', label: 'PockeTracer',    href: 'tools/pockeTracer/index.html'           },
   { emoji: '📐', label: 'Чертожник',      href: 'tools/geometry/geometry.html'           },
-  { emoji: '🧮', label: 'Калкулатори',    href: 'tools/calculators/index.html'           }
+  { emoji: '🧮', label: 'Калкулатори',    href: 'tools/calculators/index.html'           },
+  { emoji: '🖱️', label: 'Хардуер в 3D',   href: 'tools/hardware/index.html'              }
 ];
 
 const TRAINING_TOOLS = [

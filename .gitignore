@@ -6,6 +6,7 @@ node_modules/
 /layout/*.js
 /components/*.js
 /scripts/*.js
+/tools/hardware/**/*.js
 /app.js
 
 .env

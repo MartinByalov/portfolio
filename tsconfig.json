@@ -16,8 +16,9 @@
     "scripts/accessibility-widget.ts",
     "scripts/clone-guard.ts",
     "scripts/live-reload.ts",
+    "tools/hardware/**/*.ts",
     "utils/**/*.ts"
   ],
-  "exclude": ["server.ts", "utils/*.test.ts"],
+  "exclude": ["server.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts"],
   "references": []
 }

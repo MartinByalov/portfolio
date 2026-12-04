@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": [
+    "*.ts",
+    "components/**/*.ts",
+    "layout/**/*.ts",
+    "renderer/**/*.ts",
+    "scripts/**/*.ts",
+    "utils/**/*.ts"
+  ],
+  "references": []
+}

@@ -4,14 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
+    "dev": "node server.js --compile",
+    "prestart": "tsc -p tsconfig.json",
     "start": "node server.js",
-    "build": "echo 'Static platform ready'",
+    "build": "tsc -p tsconfig.json",
     "lint": "node --check server.js app.js"
   },
   "dependencies": {
     "archiver": "^8.0.0",
     "express": "^4.21.2",
     "multer": "^2.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }

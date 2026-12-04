@@ -3,15 +3,19 @@ import path from 'path';
 import fs from 'fs';
 import fsp from 'fs/promises';
 import crypto from 'crypto';
+import { spawn, spawnSync } from 'child_process';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
-import { loadDriveMediaManifest } from './utils/media.js';
-import { newsImageCandidates } from './utils/newsImages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
+const typeScriptArgs = [path.join(__dirname, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', path.join(__dirname, 'tsconfig.json')];
+// `npm run dev` builds once before the compiled utils are imported, because their .js files are not in git.
+if (process.argv.includes('--compile')) spawnSync(process.execPath, typeScriptArgs, { stdio: 'inherit' });
+const { loadDriveMediaManifest } = await import('./utils/media.js');
+const { newsImageCandidates } = await import('./utils/newsImages.js');
 const archiver = require('archiver');
 const classroomStorageRoot = path.join(__dirname, 'uploads', 'classroom-drop');
 const classroomRooms = new Map();
@@ -458,6 +462,13 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// `npm run dev` also compiles TypeScript on every change. Each .js file is written next to its .ts file.
+function watchTypeScript() {
+  const child = spawn(process.execPath, [...typeScriptArgs, '--watch', '--preserveWatchOutput'], { stdio: 'inherit' });
+  child.on('exit', code => console.warn(`[typescript] Compiler stopped (exit ${code}).`));
+}
+
 app.listen(PORT, HOST, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  if (process.argv.includes('--compile')) watchTypeScript();
 });

@@ -1,4 +1,9 @@
 node_modules/
+
+# Compiled from the .ts files next to them (npm run build)
+/utils/*.js
+!/utils/*.test.js
+
 .env
 .env.example
 worker/.dev.vars

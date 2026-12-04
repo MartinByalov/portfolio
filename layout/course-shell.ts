@@ -17,16 +17,16 @@ export function render(asideHtml, mainHtml) {
 }
 
 // Keep sidebar height bounded by the bottom-most visible section in .course-main and scrollable inside
-export function init(root = document) {
+export function init(root: ParentNode = document) {
   sidebarObserver?.disconnect();
   sidebarObserver = null;
   sidebarAbort?.abort();
   sidebarAbort = new AbortController();
 
   const layout = root.querySelector('.course-layout');
-  const sidebar = layout?.querySelector('.course-sidebar');
+  const sidebar = layout?.querySelector<HTMLElement>('.course-sidebar');
   const main = layout?.querySelector('.course-main');
-  const nav = sidebar?.querySelector('.course-list-nav');
+  const nav = sidebar?.querySelector<HTMLElement>('.course-list-nav');
   if (!layout || !sidebar || !main) return;
 
   const sync = () => {
@@ -50,7 +50,7 @@ export function init(root = document) {
   window.addEventListener('resize', sync, { signal: sidebarAbort.signal });
 
   // Center the currently active course link inside the scrollable sidebar without scrolling the page
-  const active = nav?.querySelector('.course-link.active');
+  const active = nav?.querySelector<HTMLElement>('.course-link.active');
   if (nav && active) {
     requestAnimationFrame(() => {
       const top = active.offsetTop - nav.offsetTop;

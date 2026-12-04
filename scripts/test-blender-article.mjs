@@ -5,6 +5,9 @@ import { blenderExamples } from '../layout/blender-examples.js';
 import { renderBlenderArticle } from '../layout/blender-article.js';
 import { renderOtherPage } from '../layout/other.js';
 
+// The media of the blog is in the local folder that is uploaded to Cloudflare.
+const mediaFile = url => new URL(url.replace('https://it-media-assets.pages.dev/', ''), 'file:///D:/Programming/it-media-assets/');
+
 test('article route, catalog and internal anchors', () => {
   const html = renderOtherPage('blender-blueprints');
   assert.equal(html, renderBlenderArticle());
@@ -18,7 +21,7 @@ test('article route, catalog and internal anchors', () => {
 
 for (const model of blenderExamples) {
   test(`${model.id}: publication copy, embedded assets and measured geometry`, async () => {
-    const data = await fs.readFile(new URL(`../${model.url}`, import.meta.url));
+    const data = await fs.readFile(mediaFile(model.url));
     assert.equal(data.length, model.bytes);
     assert.equal(data.toString('ascii', 0, 4), 'glTF');
     assert.equal(data.readUInt32LE(4), 2);
@@ -76,5 +79,5 @@ test('index.html: the import map for three comes before the first module script'
   const firstModule = html.indexOf('type="module"');
   assert.ok(map > -1, 'import map exists');
   assert.ok(map < firstModule, 'a module script before the import map makes browsers ignore the map');
-  assert.match(html, /"three":\s*"\.\/materials\/blender-workflow\/vendor\/build\/three\.module\.js"/);
+  assert.match(html, /"three":\s*"\.\/vendor\/three\/build\/three\.module\.js"/);
 });

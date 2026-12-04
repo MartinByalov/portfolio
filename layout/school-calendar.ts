@@ -228,8 +228,8 @@ function renderMonth() {
   const { year, month } = MONTHS[monthIndex];
   const monthName = MONTHS_NAMES_BG[month];
   title.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1) + ` ${year} г.`;
-  document.getElementById('cal-prev').disabled = monthIndex === 0;
-  document.getElementById('cal-next').disabled = monthIndex === MONTHS.length - 1;
+  (document.getElementById('cal-prev') as HTMLButtonElement).disabled = monthIndex === 0;
+  (document.getElementById('cal-next') as HTMLButtonElement).disabled = monthIndex === MONTHS.length - 1;
 
   const weekdays = WEEKDAY_NAMES_BG;
   const lead = (new Date(year, month, 1).getDay() + 6) % 7;

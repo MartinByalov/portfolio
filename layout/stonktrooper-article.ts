@@ -32,7 +32,7 @@ function tiles(items) {
   return `<div class="gp-tiles">${items.map(([file, width, height, alt, caption]) => `<div class="gp-tile"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
 }
 
-function gallery(inner, caption) {
+function gallery(inner: string, caption?: string) {
   return `<figure class="gp-figure">${inner}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 

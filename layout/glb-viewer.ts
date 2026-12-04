@@ -3,16 +3,16 @@ import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from '../vendor/three/addons/controls/OrbitControls.js';
 
 export function disposeModel(object) {
-  const geometries = new Set();
-  const materials = new Set();
-  const textures = new Set();
-  const bitmaps = new Set();
+  const geometries = new Set<any>();
+  const materials = new Set<any>();
+  const textures = new Set<any>();
+  const bitmaps = new Set<any>();
   object.traverse(node => {
     if (node.geometry) geometries.add(node.geometry);
     for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
       if (!material) continue;
       materials.add(material);
-      for (const value of Object.values(material)) {
+      for (const value of Object.values<any>(material)) {
         if (value?.isTexture) textures.add(value);
       }
     }

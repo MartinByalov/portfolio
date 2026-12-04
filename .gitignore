@@ -4,6 +4,7 @@ node_modules/
 /utils/*.js
 !/utils/*.test.js
 /renderer/*.js
+/layout/*.js
 /app.js
 
 .env

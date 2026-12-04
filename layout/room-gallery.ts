@@ -33,7 +33,7 @@ const SPEED = 380;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // Starts every gallery of the page. onOpen(src, alt) shows a picture in full size. Returns a function that removes the listeners.
-export function initRoomGalleries(rooms, onOpen, root = document) {
+export function initRoomGalleries(rooms: any[], onOpen: any, root: ParentNode = document) {
   const stops = [];
   for (const gallery of root.querySelectorAll('[data-room-gallery]')) stops.push(startGallery(gallery, rooms, onOpen));
   return () => stops.forEach(stop => stop());

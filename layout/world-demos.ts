@@ -420,7 +420,7 @@ function startCertificate(root, certificate) {
 }
 
 // Starts all the demos found in root. open(src, alt) shows a picture in full size. Returns a function that stops the timers.
-export async function initWorldDemos(root = document, open) {
+export async function initWorldDemos(root: ParentNode = document, open?: any) {
   const shelf = query(root, '[data-shelf]');
   const warp = query(root, '[data-warp-demo]');
   const fusion = query(root, '[data-fusion-demo]');

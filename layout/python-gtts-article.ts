@@ -2,6 +2,12 @@
 import { escapeHtml, section, block, callout } from './game-article-parts.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
+declare global {
+  interface Window {
+    Sk?: any;
+  }
+}
+
 const GAME_BIRD_SVG = `<svg class="pg-bird-ico" viewBox="0 0 42 36" width="22" height="19" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FFD700"/><ellipse cx="14" cy="23" rx="9" ry="4.5" transform="rotate(-16 14 23)" fill="rgba(0,0,0,0.16)"/><circle cx="24" cy="14" r="4.8" fill="#ffffff"/><circle cx="25.5" cy="14" r="2.3" fill="#111111"/><polygon points="31,16 39,18 31,21" fill="#FF6B00"/></svg>`;
 
 function codeSnippet(id, title, code) {
@@ -814,7 +820,7 @@ export function initPythonGttsArticle() {
   const GAP_DEFAULT = 160;
   const POP_SIZE = 20;
 
-  const canvas = root.querySelector('#pg-gameCanvas');
+  const canvas = root.querySelector<HTMLCanvasElement>('#pg-gameCanvas');
   const ctx = canvas.getContext('2d');
   canvas.width = CW;
   canvas.height = CH;
@@ -827,7 +833,12 @@ export function initPythonGttsArticle() {
   let customDrawBird = null;
 
   class NeuralNet {
-    constructor(weights) {
+    declare w1: number[];
+    declare bh: number[];
+    declare w2: number[];
+    declare bo: number[];
+
+    constructor(weights: number[]) {
       this.w1 = weights.slice(0, 30);
       this.bh = weights.slice(30, 36);
       this.w2 = weights.slice(36, 42);
@@ -1199,7 +1210,7 @@ export function initPythonGttsArticle() {
 
   document.addEventListener('keydown', (e) => {
     if (e.code !== 'Space') return;
-    const active = document.activeElement;
+    const active = document.activeElement as HTMLElement | null;
     if (active && (
       active.tagName === 'INPUT' ||
       active.tagName === 'TEXTAREA' ||
@@ -1349,7 +1360,7 @@ export function initPythonGttsArticle() {
     if (statBest) statBest.textContent = String(bestScore);
     if (statAvg) statAvg.textContent = String(avg);
 
-    const dlPanel = root.querySelector('#pg-dlPanel');
+    const dlPanel = root.querySelector<HTMLElement>('#pg-dlPanel');
     if (dlPanel && dlPanel.style.display !== 'none') {
       drawNNViz();
       drawStatsChart();
@@ -1466,7 +1477,7 @@ export function initPythonGttsArticle() {
     if (!bestNet) loadBestNet();
 
     const dlBtn = root.querySelector('#pg-dlBtn');
-    const dlPanel = root.querySelector('#pg-dlPanel');
+    const dlPanel = root.querySelector<HTMLElement>('#pg-dlPanel');
     const statBest = root.querySelector('#pg-statBest');
     if (dlBtn) {
       dlBtn.textContent = '⏹ Стоп DL';
@@ -1491,7 +1502,7 @@ export function initPythonGttsArticle() {
       pgDlAnimId = null;
     }
     const dlBtn = root.querySelector('#pg-dlBtn');
-    const dlPanel = root.querySelector('#pg-dlPanel');
+    const dlPanel = root.querySelector<HTMLElement>('#pg-dlPanel');
     const statGen = root.querySelector('#pg-statGen');
     const statBest = root.querySelector('#pg-statBest');
     const statPop = root.querySelector('#pg-statPop');
@@ -1513,7 +1524,7 @@ export function initPythonGttsArticle() {
   }
 
   function drawNNViz() {
-    const c = root.querySelector('#pg-nnCanvas');
+    const c = root.querySelector<HTMLCanvasElement>('#pg-nnCanvas');
     if (!c) return;
     const x = c.getContext('2d');
     const W = 480, H = 340;
@@ -1681,7 +1692,7 @@ export function initPythonGttsArticle() {
   }
 
   function drawStatsChart() {
-    const c = root.querySelector('#pg-statsCanvas');
+    const c = root.querySelector<HTMLCanvasElement>('#pg-statsCanvas');
     if (!c) return;
     const x = c.getContext('2d');
     const W = 480, H = 340;
@@ -1818,7 +1829,7 @@ export function initPythonGttsArticle() {
   }
 
   setPgInterval(() => {
-    const dlPanel = root.querySelector('#pg-dlPanel');
+    const dlPanel = root.querySelector<HTMLElement>('#pg-dlPanel');
     if (dlMode && dlPanel && dlPanel.style.display !== 'none') {
       drawNNViz();
       if (generationHistory.length >= 2) drawStatsChart();
@@ -1839,7 +1850,7 @@ export function initPythonGttsArticle() {
   }
 
   function resetTaskBox(edId, outId, defaultMsg = 'Попълнете и натиснете ▶ Приложи') {
-    const ta = root.querySelector('#' + edId);
+    const ta = root.querySelector<HTMLTextAreaElement>('#' + edId);
     const out = root.querySelector('#' + outId);
     if (typeof resetFillEditor === 'function') resetFillEditor(edId);
     else if (ta) ta.value = ta.defaultValue;
@@ -1850,7 +1861,7 @@ export function initPythonGttsArticle() {
   }
 
   root.querySelector('#pg-apply71')?.addEventListener('click', () => {
-    const code = root.querySelector('#pg-g71')?.value || '';
+    const code = root.querySelector<HTMLTextAreaElement>('#pg-g71')?.value || '';
     const mg = code.match(/gravity\s*=\s*(-?\d+(?:\.\d+)?)/);
     const mj = code.match(/jumpForce\s*=\s*(-?\d+(?:\.\d+)?)/);
     if (!mg || !mj) {
@@ -1879,7 +1890,7 @@ export function initPythonGttsArticle() {
   }, { signal });
 
   root.querySelector('#pg-apply72')?.addEventListener('click', () => {
-    const code = root.querySelector('#pg-g72')?.value || '';
+    const code = root.querySelector<HTMLTextAreaElement>('#pg-g72')?.value || '';
     const okVel = /velocity\s*\+=\s*gravity\b/.test(code);
     const okPos = /birdY\s*\+=\s*velocity\b/.test(code);
     if (!okVel || !okPos) {
@@ -1894,7 +1905,7 @@ export function initPythonGttsArticle() {
   }, { signal });
 
   root.querySelector('#pg-apply73')?.addEventListener('click', () => {
-    const code = root.querySelector('#pg-g73')?.value || '';
+    const code = root.querySelector<HTMLTextAreaElement>('#pg-g73')?.value || '';
     const m = code.match(/birdY\s*<\s*(-?\d+(?:\.\d+)?)\s*\|\|\s*birdY\s*>\s*(-?\d+(?:\.\d+)?)/);
     if (!m) {
       setTaskOut('pg-og73', '❌ Попълнете граничните числа в условието: if (birdY < 0 || birdY > 480) return true;', true);
@@ -1918,7 +1929,7 @@ export function initPythonGttsArticle() {
   }, { signal });
 
   root.querySelector('#pg-apply74')?.addEventListener('click', () => {
-    const code = root.querySelector('#pg-g74')?.value || '';
+    const code = root.querySelector<HTMLTextAreaElement>('#pg-g74')?.value || '';
     const fills = [...code.matchAll(/ctx\.fillStyle\s*=\s*["']([^"']+)["']/g)].map((m) => m[1].trim());
     const radMatch = code.match(/ctx\.arc\(\s*birdX\s*,\s*birdY\s*,\s*(\d+(?:\.\d+)?)/);
     if (fills.length < 3 || fills.some((f) => f === '___') || !radMatch) {
@@ -1959,7 +1970,7 @@ export function initPythonGttsArticle() {
   }, { signal });
 
   root.querySelector('#pg-apply75')?.addEventListener('click', () => {
-    const code = root.querySelector('#pg-g75')?.value || '';
+    const code = root.querySelector<HTMLTextAreaElement>('#pg-g75')?.value || '';
     const m = code.match(/let\s+gap\s*=\s*(\d+(?:\.\d+)?)/);
     if (!m) {
       setTaskOut('pg-og75', '❌ Попълнете числова стойност за gap (между 80 и 220).', true);
@@ -1999,12 +2010,12 @@ export function initPythonGttsArticle() {
   let skulptReady = typeof window.Sk !== 'undefined';
 
   function loadScript(src) {
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       const existing = document.querySelector(`script[src="${src}"]`);
       if (existing) { resolve(); return; }
       const s = document.createElement('script');
       s.src = src;
-      s.onload = resolve;
+      s.onload = resolve as () => void;
       s.onerror = reject;
       document.head.appendChild(s);
     });
@@ -2111,7 +2122,7 @@ def say(tekst, ezik='bg'):
   }
 
   function runCode(cid, oid) {
-    const ed = root.querySelector('#' + cid);
+    const ed = root.querySelector<HTMLTextAreaElement>('#' + cid);
     const out = root.querySelector('#' + oid);
     if (!ed || !out) return;
     const rawCode = ed.value.trim();
@@ -2313,12 +2324,12 @@ def say(tekst, ezik='bg'):
   }
 
   function playAudioUrl(url, token) {
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       if (token !== pgSpeechToken) { resolve(); return; }
       const audio = new Audio(url);
       pgActiveAudio = audio;
       let settled = false;
-      const done = (ok, err) => {
+      const done = (ok: boolean, err?: Error) => {
         if (settled) return;
         settled = true;
         audio.onended = null;
@@ -2337,7 +2348,7 @@ def say(tekst, ezik='bg'):
   }
 
   function speakWithSynthesis(text, lang, slow, token) {
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       if (token !== pgSpeechToken) { resolve(); return; }
       if (!('speechSynthesis' in window)) {
         reject(new Error('speechSynthesis unavailable'));
@@ -2371,7 +2382,7 @@ def say(tekst, ezik='bg'):
         return;
       }
     }
-    const status = root.querySelector('#pg-demo-status');
+    const status = root.querySelector<HTMLElement>('#pg-demo-status');
     if (status) {
       status.textContent = msg;
       status.hidden = false;
@@ -2379,7 +2390,7 @@ def say(tekst, ezik='bg'):
   }
 
   function clearDemoStatus() {
-    const status = root.querySelector('#pg-demo-status');
+    const status = root.querySelector<HTMLElement>('#pg-demo-status');
     if (status) {
       status.textContent = '';
       status.hidden = true;
@@ -2387,7 +2398,7 @@ def say(tekst, ezik='bg'):
   }
 
   async function speakQueue(items, btnId, waveId, outId = '') {
-    const btn = root.querySelector('#' + btnId);
+    const btn = root.querySelector<HTMLButtonElement>('#' + btnId);
     const wave = root.querySelector('#' + waveId);
     if (btn && btn.classList.contains('is-speaking')) {
       stopSpeech();
@@ -2488,7 +2499,7 @@ def say(tekst, ezik='bg'):
       window.open(buildDirectTtsUrl(chunk, lang, slow), '_blank', 'noopener');
     }
 
-    const btn = root.querySelector('#' + btnId);
+    const btn = root.querySelector<HTMLButtonElement>('#' + btnId);
     if (btn) {
       const orig = btn.textContent;
       btn.textContent = '✅ Изтеглено';
@@ -2502,7 +2513,7 @@ def say(tekst, ezik='bg'):
   /* ════════════════════════════════════════════════
      EVENT BINDINGS (Hints, Demo, Editors)
   ════════════════════════════════════════════════ */
-  root.querySelectorAll('[data-toggle-hint]').forEach((btn) => {
+  root.querySelectorAll<HTMLButtonElement>('[data-toggle-hint]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const el = root.querySelector('#' + btn.dataset.toggleHint);
       if (el) el.classList.add('show');
@@ -2510,17 +2521,17 @@ def say(tekst, ezik='bg'):
     }, { signal });
   });
 
-  root.querySelectorAll('[data-run]').forEach((btn) => {
+  root.querySelectorAll<HTMLButtonElement>('[data-run]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const [cid, oid] = btn.dataset.run.split(':');
       runCode(cid, oid);
     }, { signal });
   });
 
-  root.querySelectorAll('[data-speak]').forEach((btn) => {
+  root.querySelectorAll<HTMLButtonElement>('[data-speak]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const [cid, btnId, waveId] = btn.dataset.speak.split(':');
-      const ed = root.querySelector('#' + cid);
+      const ed = root.querySelector<HTMLTextAreaElement>('#' + cid);
       if (!ed || !ed.value.trim()) return;
       const outId = cid.replace('pg-c', 'pg-o');
       const cached = lastRunSpeech.get(cid);
@@ -2544,7 +2555,7 @@ def say(tekst, ezik='bg'):
     }, { signal });
   });
 
-  root.querySelectorAll('[data-clear]').forEach((btn) => {
+  root.querySelectorAll<HTMLButtonElement>('[data-clear]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const [cid, oid] = btn.dataset.clear.split(':');
       const out = root.querySelector('#' + oid);
@@ -2558,8 +2569,8 @@ def say(tekst, ezik='bg'):
   });
 
   root.querySelector('#pg-demo-lang')?.addEventListener('change', () => {
-    const transBox = root.querySelector('#pg-trans-box');
-    const dlBtn = root.querySelector('#pg-demo-dl');
+    const transBox = root.querySelector<HTMLElement>('#pg-trans-box');
+    const dlBtn = root.querySelector<HTMLButtonElement>('#pg-demo-dl');
     if (transBox) transBox.style.display = 'none';
     if (dlBtn) dlBtn.disabled = true;
     clearDemoStatus();
@@ -2571,12 +2582,12 @@ def say(tekst, ezik='bg'):
       stopSpeech();
       return;
     }
-    const input = root.querySelector('#pg-demo-text');
-    const langSel = root.querySelector('#pg-demo-lang');
-    const slowChk = root.querySelector('#pg-demo-slow');
-    const transBox = root.querySelector('#pg-trans-box');
+    const input = root.querySelector<HTMLInputElement>('#pg-demo-text');
+    const langSel = root.querySelector<HTMLSelectElement>('#pg-demo-lang');
+    const slowChk = root.querySelector<HTMLInputElement>('#pg-demo-slow');
+    const transBox = root.querySelector<HTMLElement>('#pg-trans-box');
     const transText = root.querySelector('#pg-trans-text');
-    const dlBtn = root.querySelector('#pg-demo-dl');
+    const dlBtn = root.querySelector<HTMLButtonElement>('#pg-demo-dl');
     if (!input || !langSel) return;
 
     const rawText = input.value.trim();
@@ -2600,9 +2611,9 @@ def say(tekst, ezik='bg'):
   }, { signal });
 
   root.querySelector('#pg-demo-dl')?.addEventListener('click', async () => {
-    const input = root.querySelector('#pg-demo-text');
-    const langSel = root.querySelector('#pg-demo-lang');
-    const slowChk = root.querySelector('#pg-demo-slow');
+    const input = root.querySelector<HTMLInputElement>('#pg-demo-text');
+    const langSel = root.querySelector<HTMLSelectElement>('#pg-demo-lang');
+    const slowChk = root.querySelector<HTMLInputElement>('#pg-demo-slow');
     if (!input || !langSel) return;
     const rawText = input.value.trim();
     const lang = langSel.value;
@@ -2616,7 +2627,7 @@ def say(tekst, ezik='bg'):
 
   function resetFillEditor(edId) {
     const entry = fillEditors.get(edId);
-    const ta = root.querySelector('#' + edId);
+    const ta = root.querySelector<HTMLTextAreaElement>('#' + edId);
     if (ta) ta.value = ta.defaultValue;
     if (!entry) return;
     entry.inputs.forEach(({ inp, minCh }) => {
@@ -2627,7 +2638,7 @@ def say(tekst, ezik='bg'):
   }
 
   function initFillEditors() {
-    root.querySelectorAll('textarea.pg-editor').forEach((ta) => {
+    root.querySelectorAll<HTMLTextAreaElement>('textarea.pg-editor').forEach((ta) => {
       if (ta.hasAttribute('readonly')) return;
       const tpl = ta.defaultValue;
       const parts = tpl.split(/_{3,}/g);
@@ -2697,7 +2708,7 @@ def say(tekst, ezik='bg'):
       });
 
       fillEl.addEventListener('click', (e) => {
-        if (e.target.classList.contains('pg-blank')) return;
+        if ((e.target as Element).classList.contains('pg-blank')) return;
         const target = inputs.find((item) => !item.inp.value)?.inp || inputs[0]?.inp;
         if (target) target.focus();
       }, { signal });
@@ -2709,7 +2720,7 @@ def say(tekst, ezik='bg'):
   }
   initFillEditors();
 
-  root.querySelectorAll('textarea.pg-editor').forEach((ta) => {
+  root.querySelectorAll<HTMLTextAreaElement>('textarea.pg-editor').forEach((ta) => {
     if (ta.hasAttribute('readonly')) return;
     ta.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') {

@@ -6,9 +6,12 @@ import { renderStonktrooperArticle, SQUEEZE_EVENT, formatUtc } from '../layout/s
 import { renderOtherPage } from '../layout/other.js';
 
 const posts = [
-  { name: 'mellowfin', route: 'mellowfin', card: 'cardMellowfin', prefix: 'mf', html: renderMellowfinArticle(), images: 10, sections: ['Какво показва една рисувана игра и каква е идеята?', 'Картината и нейното описание', 'От пикселите към карта', 'Ходене и дълбочина', 'Зад и пред обектите', 'Героят от кадри', 'Картината е източникът'] },
+  { name: 'mellowfin', route: 'mellowfin', card: 'cardMellowfin', prefix: 'mf', html: renderMellowfinArticle(), images: 10, sections: ['Защо генерираме картите с код вместо да ги чертаем на ръка?', 'Семантично описание на сцената със scene.json', 'Сегментация на пикселите и морфологични филтри със SciPy', 'Търсене на път с A*, перспективно мащабиране и автоматични тестове', 'Y-сортиране и попикселна оклузия пред и зад обектите', 'Спрайт листове и опорна точка на стъпалата (Pivot)', 'От една рисунка до проверен 2.5D двигател'] },
   { name: 'stonktrooper', route: 'stonktrooper', card: 'cardStonktrooper', prefix: 'st', html: renderStonktrooperArticle(), images: 16, sections: ['Какъв е ефектът и от какво е направен?', 'Механиките: графикът е нивото', 'Прогресията: какво играчът събира и пази', 'Сайтът: GitHub Pages и service worker', 'Cloudflare Worker: сесии и проверки', 'Google: вход, Drive и Cloud Console', 'Android: Capacitor и Play Console', 'Месечното събитие и часът на Google', 'Статичен сайт с няколко внимателни услуги'] }
 ];
+
+// The media of the blog is in the local folder that is uploaded to Cloudflare.
+const mediaFile = url => new URL(url.replace('https://it-media-assets.pages.dev/', ''), 'file:///D:/Programming/it-media-assets/');
 
 function prose(markup) {
   return markup.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ');
@@ -60,13 +63,15 @@ for (const post of posts) {
   });
 
   test(`${post.name}: pictures exist and match the sizes written in the page`, async () => {
-    const images = [...post.html.matchAll(/<img src="(materials\/[^"]+)" width="(\d+)" height="(\d+)"/g)];
+    const images = [...post.html.matchAll(/<img src="(https:\/\/it-media-assets\.pages\.dev\/blog\/[^"]+)" width="(\d+)" height="(\d+)"/g)];
     assert.equal(images.length, post.images);
     for (const [, file, width, height] of images) {
-      const data = await fs.readFile(new URL(`../${file}`, import.meta.url));
+      const data = await fs.readFile(mediaFile(file));
       assert.deepEqual(imageSize(data), [Number(width), Number(height)], file);
     }
-    for (const image of post.html.match(/<img [^>]*>/g)) assert.match(image, /alt="[^"]{10,}"/);
+    // The moving copy of the fox frames is hidden from screen readers, so its alt is empty on purpose.
+    const readable = post.html.replace(/<div class="gp-fox-live" aria-hidden="true">[\s\S]*?<\/div>/, '');
+    for (const image of readable.match(/<img [^>]*>/g)) assert.match(image, /alt="[^"]{10,}"/);
     for (const [, figure] of post.html.matchAll(/<figure[^>]*>([\s\S]*?)<\/figure>/g)) {
       // A single picture has a caption, a gallery of named small pictures does not need one.
       if (!/class="gp-(gallery|tiles)"/.test(figure)) assert.match(figure, /<figcaption>[^<]{10,}/);
@@ -78,7 +83,7 @@ test('mellowfin: the layer switch has a button and a picture for each layer', ()
   const html = posts[0].html;
   assert.equal((html.match(/class="gp-layer-input"/g) || []).length, 2);
   assert.equal((html.match(/class="gp-layer-button"/g) || []).length, 2);
-  assert.match(html, /mellowfin\/island-walk\.png/);
+  assert.match(html, /mellowfin\/island-walk\.webp/);
   assert.match(html, /<ul class="gp-legend">/);
 });
 
@@ -105,9 +110,9 @@ test('stonktrooper: the post shows material from the three projects, not only te
   assert.equal((html.match(/class="gp-shot"/g) || []).length, 3, 'three screens of the store listing');
   assert.equal((html.match(/class="gp-tile"/g) || []).length, 12, 'eight achievements and four items');
   assert.doesNotMatch(html, /store-key-art|store-chase/, 'the big store pictures are replaced by the trailer');
-  assert.match(html, /<video controls preload="none"[^>]*poster="materials\/stonktrooper\/trailer-poster\.jpg"[\s\S]*?<source src="materials\/stonktrooper\/trailer\.mp4"/);
+  assert.match(html, /<video controls preload="none"[^>]*poster="https:\/\/it-media-assets\.pages\.dev\/blog\/stonktrooper\/trailer-poster\.webp"[\s\S]*?<source src="https:\/\/it-media-assets\.pages\.dev\/blog\/stonktrooper\/trailer\.mp4"/);
   assert.doesNotMatch(html, /gp-timeline|id="st-limits"|Какво още не е уточнено|Началната групова цел/);
-  assert.match(html, /heads\.png/);
+  assert.match(html, /heads\.webp/);
   assert.ok((html.match(/<img /g) || []).length >= 16);
 });
 
@@ -119,8 +124,8 @@ test('stonktrooper: the event dates are computed from the settings of the workfl
 });
 
 test('both posts show the picture of their blog card in the header', () => {
-  assert.match(posts[0].html, /<header class="tut-header tut-header-split theme-mellowfin">[\s\S]*?materials\/mellowfin\/island\.png/);
-  assert.match(posts[1].html, /<header class="tut-header tut-header-split theme-stonktrooper">[\s\S]*?materials\/stonktrooper\/desktop-home-page\.webp/);
+  assert.match(posts[0].html, /<header class="tut-header tut-header-split theme-mellowfin">[\s\S]*?blog\/mellowfin\/island\.webp/);
+  assert.match(posts[1].html, /<header class="tut-header tut-header-split theme-stonktrooper">[\s\S]*?blog\/stonktrooper\/desktop-home-page\.webp/);
 });
 
 // The structure of the lesson about the NFT generator: a step badge, blocks with a subheading, numbered lists and callouts.

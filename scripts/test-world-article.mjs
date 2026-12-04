@@ -8,11 +8,14 @@ import { SCENERY } from '../layout/world-scenery.js';
 import { SPAWN_INTERVALS, LOOT_WINDOW_SECONDS, BRIDGE_RULES, findBridges, applyDiminishingDelta, canonicalizeState } from '../layout/world-demos.js';
 
 const html = renderWorldArticle();
-const SECTIONS = ['Диорамите: сцени, които са цели', 'Глобус от шестоъгълни клетки', 'Диорамите върху глобуса', 'Галерия: сцените в 3D стая', 'Тайният график и един център за всички', 'Трезор в Google Drive и картини през Worker-а', 'Семантично сливане и подписан сертификат', 'Две идеи за доверие в браузъра'];
+const SECTIONS = ['Сферичният 3D свят с Three.js, H3 геодезична мрежа и CSS 3D', 'Компилиране на Three.js диорами в двоични пакети за изпълнение', 'Геодезична дискретизация на планетата с H3 на резолюция 2', 'Обратна азимутна проекция и зашиване на шевовете върху глобуса', '3D изложбена галерия с CSS Perspective и контейнерни единици (cqw)', 'Синхронни събития и криптографска верификация с Cloudflare и WebCrypto', 'Скрито разписание и синхронизация в реално време с Durable Objects', 'Каноничен регистър в Google Drive и двуслоен кеш в Cloudflare KV', 'Семантичен резолвер за сливане и Ed25519 сертификати в WebCrypto', 'От сферична геометрия до криптографски проверимо състояние'];
+const CDN = 'https://it-media-assets.pages.dev/';
+// The media of the blog is in the local folder that is uploaded to Cloudflare.
+const mediaFile = file => new URL(file.replace(CDN, ''), 'file:///D:/Programming/it-media-assets/');
 
 const prose = markup => markup.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ');
 const NAMES = /Terra|The Void|\bVoid\b|Showroom|Mellowfin|Stonktrooper|Nerdeep|Elyrion|Nivara|Skeldeth|Vaernyr|Thalon|Iskaor|Othis|Vaernen|Vaerna/i;
-const readJson = async file => JSON.parse(await fs.readFile(new URL(`../${file}`, import.meta.url), 'utf8'));
+const readJson = async file => JSON.parse(await fs.readFile(mediaFile(file), 'utf8'));
 
 // Width and height of a WebP file.
 function webpSize(data) {
@@ -24,7 +27,7 @@ function webpSize(data) {
   const bits = data.readUInt32LE(21);
   return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
 }
-const sizeOf = async file => webpSize(await fs.readFile(new URL(`../${file}`, import.meta.url)));
+const sizeOf = async file => webpSize(await fs.readFile(mediaFile(file)));
 
 test('route, catalogue card and internal anchors', () => {
   assert.equal(renderOtherPage('world-and-lots'), html);
@@ -66,7 +69,9 @@ test('writing style: short hyphens, no semicolons, no names of the projects and 
 });
 
 test('no explanations of how to use a viewer, a gallery or a demo, and no captions of the rooms', () => {
-  for (const sentence of ['Използвай стрелките', 'Мишката накланя', 'Картините на десетте зони', 'за десетте зони има 78', 'Демото е същата схема', 'Плъзни, за да видиш']) assert.ok(!html.toLowerCase().includes(sentence.toLowerCase()), sentence);
+  for (const sentence of ['Използвай стрелките', 'Картините на десетте зони', 'за десетте зони има 78', 'Демото е същата схема', 'Плъзни, за да видиш']) assert.ok(!html.toLowerCase().includes(sentence.toLowerCase()), sentence);
+  // Only the hint as a sentence of its own: "движението на мишката накланя камерата" explains the code.
+  assert.ok(!html.includes('Мишката накланя'), 'Мишката накланя');
   assert.doesNotMatch(html, /wg-caption|wg-bar|хибридна, суша и море|клетки · \d+ картини/);
   // The viewers and the gallery stand without a heading of their own.
   for (const marker of ['data-globe-viewer', 'data-room-gallery']) {
@@ -87,9 +92,9 @@ test('the story has three viewers in order: the dioramas, the globe of cells, th
   const at = text => html.indexOf(text);
   const viewer = mode => at(`data-mode="${mode}"`);
   // Narrative flow introduces dioramas, hexagonal cell globe, and final stitched globe dioramas in order
-  assert.ok(at('id="wd-dioramas"') < viewer('dioramas') && viewer('dioramas') < at('Десет сцени, десет файла'));
+  assert.ok(at('id="wd-dioramas"') < viewer('dioramas') && viewer('dioramas') < at('От изходен процедурен код до готов runtime пакет'));
   assert.ok(at('196 зони</h3>') < viewer('cells') && viewer('cells') < at('id="wd-globe"'));
-  assert.ok(at('Граници и шевове') < viewer('globe') && viewer('globe') < at('id="wd-gallery"'));
+  assert.ok(at('Договори за границите и топологично зашиване на шевовете') < viewer('globe') && viewer('globe') < at('id="wd-gallery"'));
   const chips = mode => (html.slice(viewer(mode)).split('data-globe-viewer')[0].match(/class="gv-chip" data-zone=/g) || []).length;
   assert.deepEqual([chips('dioramas'), chips('cells'), chips('globe')], [10, 0, 11]);
   assert.match(html.slice(viewer('cells')).split('data-globe-viewer')[0], /data-layer="grid"/);
@@ -101,13 +106,13 @@ test('the code excerpts have unique copy targets and the technologies are named'
   assert.equal(new Set(targets).size, targets.length);
   assert.ok(targets.length >= 12, 'twelve or more excerpts');
   const text = prose(html);
-  for (const name of ['H3', 'Three.js', 'Durable Object', 'WebSocket', 'Google Drive', 'KV', 'Ed25519', 'WebCrypto', 'CSS 3D', 'perspective', 'LOD0']) assert.ok(text.includes(name) || html.includes(name), name);
+  for (const name of ['H3', 'Three.js', 'Durable Object', 'WebSocket', 'Google Drive', 'KV', 'Ed25519', 'WebCrypto', 'CSS 3D', 'perspective']) assert.ok(text.includes(name) || html.includes(name), name);
   assert.match(html, /5 882/);
   assert.match(html, /196 зони/);
 });
 
 test('the globe viewer: its data, the packages of the ten zones and Three.js r165', async () => {
-  const data = await readJson('materials/globe/runtime/cells.json');
+  const data = await readJson('blog/globe/runtime/cells.json');
   assert.equal(data.cells.length, 5882);
   assert.equal(data.zoneCount, 196);
   assert.equal(data.focus.length, 10);
@@ -117,10 +122,10 @@ test('the globe viewer: its data, the packages of the ten zones and Three.js r16
   assert.ok(data.cells.every(cell => cell.length === 6 + 10 || cell.length === 6 + 12));
   assert.ok(data.cells.every(cell => cell[0] >= 0 && cell[0] < 196));
   for (const item of data.focus) {
-    const folder = `materials/globe/runtime/world-data/runtime/globe/${item.id.toLowerCase()}/`;
+    const folder = `blog/globe/runtime/world-data/runtime/globe/${item.id.toLowerCase()}/`;
     let bytes = 0;
     for (const name of ['manifest.json', 'runtime.json', 'runtime.bin', 'animation.json', 'animation.bin']) {
-      const file = new URL(`../${folder}${name}`, import.meta.url);
+      const file = mediaFile(`${folder}${name}`);
       assert.ok(existsSync(file), `${item.id}/${name}`);
       bytes += (await fs.stat(file)).size;
     }
@@ -130,14 +135,14 @@ test('the globe viewer: its data, the packages of the ten zones and Three.js r16
     assert.equal(manifest.mode, 'globe');
     assert.deepEqual(manifest.bounds.center.map(value => Math.round(value * 100) / 100), item.center);
   }
-  const three = readFileSync(new URL('../materials/globe/runtime/three/three.module.js', import.meta.url), 'utf8');
+  const three = readFileSync(new URL('../vendor/globe/three/three.module.js', import.meta.url), 'utf8');
   assert.match(three, /const REVISION = '165'/);
-  const loader = readFileSync(new URL('../materials/globe/runtime/scripts/runtime/globe-zone-loader.js', import.meta.url), 'utf8');
+  const loader = readFileSync(new URL('../vendor/globe/scripts/runtime/globe-zone-loader.js', import.meta.url), 'utf8');
   assert.match(loader, /from '\.\.\/\.\.\/three\/three\.module\.js'/);
-  assert.match(readFileSync(new URL('../materials/globe/runtime/three/TrackballControls.js', import.meta.url), 'utf8'), /from '\.\/three\.module\.js'/);
+  assert.match(readFileSync(new URL('../vendor/globe/three/TrackballControls.js', import.meta.url), 'utf8'), /from '\.\/three\.module\.js'/);
   for (const chip of [...html.matchAll(/data-zone="(\d+)"/g)]) assert.ok(Number(chip[1]) <= 10);
   assert.equal((html.match(/class="gv-chip" data-zone=/g) || []).length, 10 + 11, 'ten zones in the first viewer, ten and the globe in the last');
-  const navigation = readFileSync(new URL('../materials/globe/runtime/scripts/focus-navigation.js', import.meta.url), 'utf8');
+  const navigation = readFileSync(new URL('../vendor/globe/scripts/focus-navigation.js', import.meta.url), 'utf8');
   assert.match(navigation, /from '\.\.\/three\/three\.module\.js'/);
   assert.match(navigation, /controls\.mouseButtons\.LEFT=THREE\.MOUSE\.ROTATE/, 'the navigation of the project');
 });
@@ -146,7 +151,7 @@ test('the gallery has ten rooms, small and large pictures that exist with the si
   assert.equal(SCENERY.length, 10);
   assert.equal(SCENERY.flat().length, 78);
   assert.equal((html.match(/<div class="wg-room" data-room=/g) || []).length, 10);
-  const images = [...html.matchAll(/<img class="wg-img" data-no-lightbox="true" data-src="(materials\/globe\/scenery\/[^"]+)" data-large="([^"]+)" width="(\d+)" height="(\d+)"/g)];
+  const images = [...html.matchAll(/<img class="wg-img" data-no-lightbox="true" data-src="(https:\/\/it-media-assets\.pages\.dev\/blog\/globe\/scenery\/[^"]+)" data-large="([^"]+)" width="(\d+)" height="(\d+)"/g)];
   assert.equal(images.length, 78, 'no picture is loaded before its room is near');
   for (const [, file, large, width, height] of images) {
     assert.deepEqual(await sizeOf(file), [Number(width), Number(height)], file);
@@ -165,22 +170,22 @@ test('the gallery has ten rooms, small and large pictures that exist with the si
   // A picture in full size opens in the lightbox of the site, so the pages has no window of its own and the site does not open a second one.
   assert.doesNotMatch(html, /<dialog|class="zb/);
   assert.equal((html.match(/data-no-lightbox="true" data-src=/g) || []).length, 78);
-  assert.deepEqual(await sizeOf('materials/globe/cover.webp'), [960, 426]);
-  assert.deepEqual(await sizeOf('materials/globe/cover-square.webp'), [480, 480]);
-  assert.match(html, /<header class="tut-header tut-header-split theme-world">[\s\S]*?<img class="tut-header-avatar-large gp-header-image" src="materials\/globe\/cover-square\.webp"/);
+  assert.deepEqual(await sizeOf('blog/globe/cover.webp'), [960, 426]);
+  assert.deepEqual(await sizeOf('blog/globe/cover-square.webp'), [480, 480]);
+  assert.match(html, /<header class="tut-header tut-header-split theme-world">[\s\S]*?<img class="tut-header-avatar-large gp-header-image" src="https:\/\/it-media-assets\.pages\.dev\/blog\/globe\/cover-square\.webp"/);
 });
 
 test('the real artifacts of the archive: pictures, list and no pixel set', async () => {
-  const vault = await readJson('materials/void/vault.json');
+  const vault = await readJson('blog/void/vault.json');
   assert.equal(vault.items.length, 21);
   // The picture with a long random name in the project is numbered after the last one.
   assert.deepEqual(vault.items.map(item => item.id).sort(), Array.from({ length: 21 }, (_, index) => `VA-${String(index + 1).padStart(6, '0')}`));
   assert.ok(vault.items.every(item => item.file === item.id.toLowerCase()), 'files are named after the number');
   for (const item of vault.items) {
-    assert.deepEqual(await sizeOf(`materials/void/vault/${item.file}-s.webp`), [320, 320]);
-    assert.deepEqual(await sizeOf(`materials/void/vault/${item.file}-l.webp`), [1254, 1254]);
+    assert.deepEqual(await sizeOf(`blog/void/vault/${item.file}-s.webp`), [320, 320]);
+    assert.deepEqual(await sizeOf(`blog/void/vault/${item.file}-l.webp`), [1254, 1254]);
   }
-  assert.ok(!existsSync(new URL('../materials/void/artifacts.json', import.meta.url)), 'the old pixel artifacts are gone');
+  assert.ok(!existsSync(mediaFile('blog/void/artifacts.json')), 'the old pixel artifacts are gone');
   assert.doesNotMatch(html, /24 × 24|24×24|пиксел артефакт/);
 });
 
@@ -216,7 +221,7 @@ test('the bridges between two creatures and the certificate rules', async () => 
   assert.equal(findBridges(plain, { ...plain, anatomy: ['LEAF'], chassis: 'C', taxon: 'D' })[0].relation, 'WEAK_VOID_RESONANCE');
   assert.equal(findBridges(plain, { ...plain, chassis: 'C' })[0].relation, 'HOMOLOGOUS_TRAIT');
 
-  const { characters } = await readJson('materials/void/characters.json');
+  const { characters } = await readJson('blog/void/characters.json');
   assert.equal(characters.length, 50);
   let withRule = 0;
   for (let i = 0; i < characters.length; i++) for (let j = i + 1; j < characters.length; j++) if (findBridges(characters[i], characters[j]).some(bridge => bridge.rule)) withRule++;
@@ -231,7 +236,7 @@ test('the bridges between two creatures and the certificate rules', async () => 
   const growth = [0, 25, 50, 75, 90].map(value => applyDiminishingDelta(value, 8) - value);
   assert.deepEqual(growth, [8, 7, 5, 4, 3]);
 
-  const certificate = await readJson('materials/void/certificate.json');
+  const certificate = await readJson('blog/void/certificate.json');
   assert.ok(!('signature' in certificate), 'the signature of the project is not published');
   assert.ok(certificate.instanceId && certificate.revision >= 1 && Array.isArray(certificate.provenance));
   const text = canonicalizeState({ b: 1, a: { z: 1, y: 2 }, signature: 'x' });

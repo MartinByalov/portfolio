@@ -250,7 +250,7 @@ export function initPortfolioPage() {
 
   // Slider pagination
   pagi.addEventListener('click', (e) => {
-    const target = e.target.closest('.slider-pagi__elem');
+    const target = (e.target as Element).closest<HTMLElement>('.slider-pagi__elem');
     if (!target || animating) return;
     const page = parseInt(target.dataset.page, 10);
     if (page === curSlide) return;

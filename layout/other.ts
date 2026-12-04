@@ -8,6 +8,12 @@ import { renderWorldArticle, initWorldArticle } from './world-article.js';
 import { renderPythonGttsArticle, initPythonGttsArticle } from './python-gtts-article.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
+declare global {
+  interface Window {
+    Chart?: any;
+  }
+}
+
 let liveGenerator = null;
 let activeChartInstance = null;
 let currentDemoNftId = null;
@@ -43,7 +49,7 @@ export function renderOtherPage(subRoute) {
 
 export async function initOtherPage(subRoute) {
   // Enable code snippet copy buttons
-  document.querySelectorAll('.code-copy-btn').forEach(btn => {
+  document.querySelectorAll<HTMLElement>('.code-copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
       const codeEl = document.getElementById(targetId);
@@ -462,7 +468,7 @@ const firestoreFlows = {
 function initFirestoreCollectionsDemo() {
   const root = document.getElementById('tut-firestore-demo');
   if (!root) return;
-  const tabs = [...root.querySelectorAll('[data-firestore-flow]')];
+  const tabs = [...root.querySelectorAll<HTMLElement>('[data-firestore-flow]')];
   const steps = root.querySelector('#firestoreDemoSteps');
   const path = root.querySelector('#firestoreDemoPath');
   const explanation = root.querySelector('#firestoreDemoExplanation');
@@ -490,7 +496,7 @@ function initFirestoreCollectionsDemo() {
     render();
   }));
   steps.addEventListener('click', event => {
-    const button = event.target.closest('[data-step]');
+    const button = (event.target as Element).closest<HTMLElement>('[data-step]');
     if (!button) return;
     index = Number(button.dataset.step);
     render();

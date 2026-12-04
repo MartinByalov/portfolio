@@ -6,7 +6,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&am
 const model = id => blenderExamples.find(item => item.id === id);
 
 // Reduced copies of the input blueprints (the originals stay in the models project).
-const blueprints = [
+const blueprints: [string, string, number][] = [
   ['stk-001', 'Тревен блок', 791], ['stk-002', 'Земен блок', 747], ['stk-003', 'Каменен блок', 747],
   ['stk-004', 'Блок от каменни тухли', 840], ['stk-005', 'Блок от дървени дъски', 791], ['stk-006', 'Воден блок', 791],
   ['stk-007', 'Блок от светъл камък', 791], ['stk-008', 'Сегмент от покривна плочка', 840]
@@ -188,7 +188,7 @@ export async function initBlenderArticle() {
   observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      const root = entry.target;
+      const root = entry.target as HTMLElement;
       observer.unobserve(root);
       const item = model(root.dataset.model);
       if (!item || !root.isConnected || token !== generation) continue;

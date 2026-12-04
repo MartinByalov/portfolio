@@ -182,9 +182,9 @@ export function init() {
   }, { signal });
 
   document.addEventListener('click', (e) => {
-    const isInsideSidebar = sidebar?.contains(e.target);
-    const isUserMenu = userLink?.contains(e.target);
-    const isLogoutBtn = logoutBtn?.contains(e.target);
+    const isInsideSidebar = sidebar?.contains(e.target as Node);
+    const isUserMenu = userLink?.contains(e.target as Node);
+    const isLogoutBtn = logoutBtn?.contains(e.target as Node);
 
     if (sidebar && sidebar.classList.contains('open') && !isInsideSidebar && !isUserMenu && !isLogoutBtn) {
       sidebar.classList.remove('open');

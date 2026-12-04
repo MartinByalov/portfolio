@@ -111,7 +111,7 @@ function buildEdges(THREE, data, group, onlyBorders, radius) {
 const megabytes = bytes => `${(bytes / 1e6).toFixed(1).replace('.', ',')} MB`;
 
 // Starts the viewers of the page. Returns a function that stops them and frees the memory of the graphics.
-export function initGlobeViewers(root = document) {
+export function initGlobeViewers(root: ParentNode = document) {
   const stops = [];
   for (const element of root.querySelectorAll('[data-globe-viewer]')) {
     let started = null;
@@ -522,7 +522,7 @@ async function startViewer(element) {
       object.geometry?.dispose?.();
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
         if (!material) continue;
-        for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+        for (const value of Object.values<any>(material)) if (value?.isTexture) value.dispose();
         material.dispose?.();
       }
     });

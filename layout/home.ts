@@ -2,6 +2,14 @@
 import { newsImageCandidates } from '../utils/newsImages.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
+declare global {
+  interface Window {
+    __stonkRotationTimer?: ReturnType<typeof setTimeout> | null;
+    __subjectTimer?: ReturnType<typeof setInterval> | null;
+    __newsController?: AbortController | null;
+  }
+}
+
 const ENABLE_SUBJECT_ROTATION = false;
 const LANDING_COURSE_IDS = ['it-8', 'it-9', 'it-10'];
 
@@ -491,13 +499,13 @@ export function initLandingPage() {
     };
 
     ideasGrid.addEventListener('click', (e) => {
-      const card = e.target.closest('.idea-window[data-href]');
+      const card = (e.target as Element).closest<HTMLElement>('.idea-window[data-href]');
       if (card) openIdeaCard(card);
     });
 
     ideasGrid.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
-      const card = e.target.closest('.idea-window[data-href]');
+      const card = (e.target as Element).closest<HTMLElement>('.idea-window[data-href]');
       if (!card) return;
       e.preventDefault();
       openIdeaCard(card);
@@ -505,7 +513,7 @@ export function initLandingPage() {
   }
 
   const stonkPairStage = document.getElementById('stonk-pair-stage');
-  const stonkVideo = document.getElementById('stonk-trailer');
+  const stonkVideo = document.getElementById('stonk-trailer') as HTMLVideoElement | null;
   const stonkLeft = document.getElementById('stonk-pair-left');
   const stonkRight = document.getElementById('stonk-pair-right');
   if (stonkPairStage && stonkVideo && stonkLeft && stonkRight) {
@@ -594,8 +602,8 @@ export function initLandingPage() {
   const slider = document.getElementById('exp-slider');
   if (slider) {
     slider.addEventListener('click', (e) => {
-      const item = e.target.closest('.exp-item');
-      if (!item || e.target.closest('a')) return;
+      const item = (e.target as Element).closest<HTMLElement>('.exp-item');
+      if (!item || (e.target as Element).closest('a')) return;
       slider.querySelectorAll('.exp-item').forEach(el => {
         el.classList.toggle('active', el === item);
       });
@@ -605,7 +613,7 @@ export function initLandingPage() {
     try {
       const poolData = JSON.parse(slider.dataset.pool || '[]');
       if (ENABLE_SUBJECT_ROTATION && Array.isArray(poolData) && poolData.length > 3) {
-        const cards = [...slider.querySelectorAll('.exp-item')];
+        const cards = [...slider.querySelectorAll<HTMLElement>('.exp-item')];
         const images = [
           'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80',
           'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80',
@@ -650,7 +658,7 @@ export function initLandingPage() {
   const controller = new AbortController();
   window.__newsController = controller;
   // Group news items by category
-  const boxes = {};
+  const boxes: Record<string, any> = {};
   let pending = NEWS_SOURCES.length;
 
   function rebuild() {
@@ -704,7 +712,7 @@ export function initLandingPage() {
     const ticker = document.getElementById('news-ticker');
     if (ticker) {
       const remaining = [];
-      Object.values(boxes).forEach(b => {
+      Object.values(boxes).forEach((b: any) => {
         (b.items || []).forEach(item => {
           const id = (item.link || item.title || '').trim();
           const titleKey = (item.title || '').trim();
@@ -728,7 +736,7 @@ export function initLandingPage() {
   function settle() {
     pending--;
     const loading = area?.querySelector('.news-collage-loading');
-    const hasAny = Object.values(boxes).some(b => (b.items || []).length);
+    const hasAny = Object.values(boxes).some((b: any) => (b.items || []).length);
     if (loading && (hasAny || pending <= 0)) loading.remove();
     if (pending <= 0 && !hasAny) {
       area.innerHTML = '<p class="news-error"><i class="fas fa-triangle-exclamation"></i> Новините не могат да бъдат заредени в момента. Опитайте по-късно.</p>';

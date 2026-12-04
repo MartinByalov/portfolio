@@ -12,7 +12,7 @@ const STEP_TONES = 10;
 
 const stripNumber = title => String(title || '').replace(/^\d+(\.\d+)*\.?\s+/, '');
 
-function card(title, body, id) {
+function card(title: string, body: string, id?: string) {
   return `<div class="step-block"${id ? ` id="${escapeText(id)}"` : ''}>
     <div class="step-head"><h3>${formatInline(title)}</h3></div>
     <div class="step-body">${body}</div>
@@ -102,11 +102,11 @@ function quiz(block) {
 
 function initQuizzes() {
   document.querySelectorAll('.course-article .ca-quiz-set').forEach(set => {
-    const cards = [...set.querySelectorAll('.ca-quiz')];
+    const cards = [...set.querySelectorAll<HTMLElement>('.ca-quiz')];
     set.addEventListener('click', event => {
-      const button = event.target.closest('.ca-option');
+      const button = (event.target as Element).closest<HTMLElement>('.ca-option');
       if (!button) return;
-      const item = button.closest('.ca-quiz');
+      const item = button.closest<HTMLElement>('.ca-quiz');
       const right = button.dataset.index === item.dataset.correct;
       if (!item.dataset.first) item.dataset.first = right ? 'right' : 'wrong';
       item.querySelectorAll('.ca-option').forEach(o => o.classList.remove('is-right', 'is-wrong'));
@@ -277,7 +277,7 @@ function keepChecklist(article, block) {
   const root = document.getElementById(block.id);
   if (!root) return;
   const key = store.storeKey(article.courseId, article.id, block.id);
-  const boxes = [...root.querySelectorAll('input[type="checkbox"]')];
+  const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
   const done = store.load(key, block.checkItems) || [];
   boxes.forEach((box, i) => {
     if (!done[i]) return;

@@ -1,6 +1,12 @@
 // About page and portfolio access gate
 import { resolveMediaUrl } from '../utils/media.js';
 
+declare global {
+  interface Window {
+    clipboardData?: DataTransfer;
+  }
+}
+
 const GATE_STORAGE_KEY = 'portfolio-unlocked';
 
 // SHA-256 hash of case-sensitive 6-char access code for static builds (rotate via scripts/generate-portfolio-hash.js)
@@ -80,7 +86,7 @@ function showGateError(message) {
 }
 
 function resetGateInputs() {
-  const digits = document.querySelectorAll('.code-gate-digit');
+  const digits = document.querySelectorAll<HTMLInputElement>('.code-gate-digit');
   digits.forEach(d => d.value = '');
   digits[0]?.focus();
 }
@@ -189,7 +195,7 @@ function gateKeydown(e) {
 }
 
 async function tryGateCode() {
-  const digits = document.querySelectorAll('.code-gate-digit');
+  const digits = document.querySelectorAll<HTMLInputElement>('.code-gate-digit');
   const code = Array.from(digits).map(d => d.value).join('');
   const errorEl = document.getElementById('code-gate-error');
   if (code.length !== 6) {
@@ -283,7 +289,7 @@ export function openPortfolioGate(optionsOrCallback = null) {
   document.getElementById('code-gate-ok').addEventListener('click', tryGateCode);
   document.getElementById('code-gate-cancel').addEventListener('click', closeGate);
   document.addEventListener('keydown', gateKeydown);
-  const digits = overlay.querySelectorAll('.code-gate-digit');
+  const digits = overlay.querySelectorAll<HTMLInputElement>('.code-gate-digit');
   digits.forEach((digit, i) => {
     digit.addEventListener('input', () => {
       // Allow letters, digits, and symbols (case-sensitive), stripping only whitespace
@@ -297,7 +303,7 @@ export function openPortfolioGate(optionsOrCallback = null) {
     });
     // Pasting the whole 6-character code fills all boxes at once.
     digit.addEventListener('paste', (e) => {
-      const text = ((e.clipboardData || window.clipboardData || {}).getData('text') || '')
+      const text = (((e.clipboardData || window.clipboardData || {}) as DataTransfer).getData('text') || '')
         .replace(/\s/g, '');
       if (!text) return;
       e.preventDefault();
@@ -321,7 +327,7 @@ export function initAboutPage() {
 
 export function initAboutAudio() {
   if (aboutAudioCleanup) return;
-  const audio = document.getElementById('about-bgMusic');
+  const audio = document.getElementById('about-bgMusic') as HTMLAudioElement | null;
   if (!audio) return;
 
   function startMusic() {

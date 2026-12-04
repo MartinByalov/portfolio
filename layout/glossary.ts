@@ -2,6 +2,12 @@
 import { resolveGlossaryImageUrl, getGlossaryFilename } from '../utils/glossaryMedia.js';
 import { openLightbox } from '../components/lightbox.js';
 
+declare global {
+  interface Window {
+    __closeFlash?: (() => void) | null;
+  }
+}
+
 let TERMS = [];
 
 // Load terms from all courses and lessons
@@ -187,7 +193,7 @@ function renderFlashCard(term, idx) {
 }
 
 export function initGlossaryPage() {
-  const input = document.getElementById('glossary-filter');
+  const input = document.getElementById('glossary-filter') as HTMLInputElement | null;
   const alphabet = document.getElementById('glossary-alphabet');
   const grid = document.getElementById('glossary-grid');
   const empty = document.getElementById('glossary-empty');
@@ -226,7 +232,7 @@ export function initGlossaryPage() {
 
   // The search field ends exactly where the letter "Е" ends in the row below it
   function alignSearch() {
-    const letter = alphabet.querySelector('.glossary-letter[data-letter="Е"]');
+    const letter = alphabet.querySelector<HTMLElement>('.glossary-letter[data-letter="Е"]');
     if (!letter?.offsetWidth) return;
     input.style.width = `${letter.getBoundingClientRect().right - input.getBoundingClientRect().left}px`;
   }
@@ -240,9 +246,9 @@ export function initGlossaryPage() {
 
   function apply() {
     let visible = 0;
-    grid.querySelectorAll('.glossary-card').forEach((card, index) => {
+    grid.querySelectorAll<HTMLElement>('.glossary-card').forEach((card, index) => {
       // The cards stay in the page in term order; "order" moves the best matches to the front
-      card.style.order = TERMS[index] ? searchRank(TERMS[index], query) : 0;
+      card.style.order = (TERMS[index] ? searchRank(TERMS[index], query) : 0) as any;
       const matchLetter = !activeLetter || card.dataset.letter === activeLetter;
       const matchQuery = !query || (card.dataset.search || '').includes(query);
       const show = matchLetter && matchQuery;
@@ -314,7 +320,7 @@ export function initGlossaryPage() {
     const handleZoom = (e) => {
       e.stopPropagation();
       e.preventDefault();
-      const img = overlay.querySelector('.flash-term-img');
+      const img = overlay.querySelector<HTMLImageElement>('.flash-term-img');
       if (!img || img.style.display === 'none' || img.style.opacity === '0') return;
       const src = img.currentSrc || img.src;
       if (src) {
@@ -322,7 +328,7 @@ export function initGlossaryPage() {
       }
     };
 
-    overlay.querySelector('.flash-term-img')?.addEventListener('click', handleZoom);
+    overlay.querySelector<HTMLImageElement>('.flash-term-img')?.addEventListener('click', handleZoom);
 
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) closeFlash();
@@ -330,7 +336,7 @@ export function initGlossaryPage() {
     document.getElementById('flash-close')?.addEventListener('click', closeFlash);
     document.getElementById('flash-inner')?.addEventListener('click', (e) => {
       // Do not flip when the image is clicked to open the lightbox
-      if (e.target.closest('.flash-term-img')) {
+      if ((e.target as Element).closest('.flash-term-img')) {
         return;
       }
       document.querySelector('.flash-modal')?.classList.toggle('flipped');
@@ -355,7 +361,7 @@ export function initGlossaryPage() {
   window.__closeFlash = closeFlash;
 
   modes?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.glossary-mode');
+    const btn = (e.target as Element).closest<HTMLElement>('.glossary-mode');
     if (!btn) return;
     modes.querySelectorAll('.glossary-mode').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -369,7 +375,7 @@ export function initGlossaryPage() {
   });
 
   flashGrid?.addEventListener('click', (e) => {
-    const card = e.target.closest('.flash-card');
+    const card = (e.target as Element).closest<HTMLElement>('.flash-card');
     if (!card) return;
     openFlash(Number(card.dataset.idx));
   });
@@ -380,11 +386,11 @@ export function initGlossaryPage() {
   });
 
   alphabet.addEventListener('click', (e) => {
-    const btn = e.target.closest('.glossary-letter');
+    const btn = (e.target as Element).closest<HTMLElement>('.glossary-letter');
     if (!btn) return;
     // A second click on the selected letter clears the filter
     activeLetter = btn.dataset.letter === activeLetter ? '' : btn.dataset.letter;
-    alphabet.querySelectorAll('.glossary-letter').forEach(b => b.classList.toggle('active', b.dataset.letter === activeLetter));
+    alphabet.querySelectorAll<HTMLElement>('.glossary-letter').forEach(b => b.classList.toggle('active', b.dataset.letter === activeLetter));
     apply();
   });
 }

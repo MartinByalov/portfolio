@@ -15,7 +15,6 @@ const require = createRequire(import.meta.url);
 const typeScriptArgs = [path.join(__dirname, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', path.join(__dirname, 'tsconfig.json')];
 // `npm run dev` builds once before the compiled utils are imported, because their .js files are not in git.
 if (process.argv.includes('--compile')) spawnSync(process.execPath, typeScriptArgs, { stdio: 'inherit' });
-const { loadDriveMediaManifest } = await import('./utils/media.js');
 const { newsImageCandidates } = await import('./utils/newsImages.js');
 const { ZipArchive } = require('archiver');
 const classroomStorageRoot = path.join(__dirname, 'uploads', 'classroom-drop');
@@ -139,7 +138,6 @@ function loadEnv() {
   }
 }
 loadEnv();
-loadDriveMediaManifest();
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);

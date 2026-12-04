@@ -19,7 +19,7 @@ import { cleanupPythonGttsArticle } from './layout/python-gtts-article.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
 import { initLightbox } from './components/lightbox.js';
-import { loadDriveMediaManifest, recoverFailedMediaElements } from './utils/media.js';
+import { recoverFailedMediaElements } from './utils/media.js';
 
 interface LessonEntry {
   id: string;
@@ -123,12 +123,16 @@ async function renderLessonView(courseId: string, lessonId: string) {
   Header.setTitle(lessonDisplayTitle, 'fa-solid fa-file-lines');
   document.title = lessonDisplayTitle;
 
+  const glossary = CourseShell.findLessonGlossary(lesson);
+  const glossaryHtml = glossary ? CourseShell.renderLessonGlossary(glossary) : '';
+
   if (lesson.style === 'article') {
     if (isProfileCourse || lesson.sidebar === true) {
       const { navItems, mainHtml } = CourseArticle.build(lesson, { withSidebar: true });
       const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
       const viewRoot = document.getElementById('view-root')!;
-      viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
+      viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml, glossaryHtml);
+      if (glossary) CourseShell.markSideGlossary(viewRoot, glossary);
       viewRoot.querySelector('.course-main')?.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
       CourseArticle.init(lesson);
       CourseShell.init(viewRoot);
@@ -146,7 +150,8 @@ async function renderLessonView(courseId: string, lessonId: string) {
   const mainHtml = headerHtml + `<div class="lesson-body">${bodyHtml}</div>` + renderLessonNavTags(course, lessonMeta.id);
 
   const viewRoot = document.getElementById('view-root')!;
-  viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml);
+  viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml, glossaryHtml);
+  if (glossary) CourseShell.markSideGlossary(viewRoot, glossary);
   initLesson(lesson);
   CourseShell.init(viewRoot);
   initLightbox(viewRoot);
@@ -408,4 +413,4 @@ window.addEventListener('hashchange', () => {
   if (h === '' || h === '#' || h.startsWith('#/')) route();
 });
 Sidebar.setStoredMode(initialMode);
-loadDriveMediaManifest().finally(() => route());
+route();

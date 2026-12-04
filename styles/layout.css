@@ -754,15 +754,21 @@ body.landing-mode .home-section.subject-section {
   min-width: 0;
 }
 
+/* The dark labels and buttons around the lesson share one height of 40px and one font (0.85rem, bold): this label, the glossary button,
+   the course label above the content and the previous and next lesson buttons */
 .sidebar-badge {
   position: absolute;
   top: 0;
   left: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
   background: #1d1b31;
   color: #ffffff;
-  padding: 10px 25px;
+  padding: 0 25px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   border-bottom-right-radius: 15px;
 }
 
@@ -770,12 +776,14 @@ body.landing-mode .home-section.subject-section {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 18px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 18px;
   background: #1d1b31;
   border: 1px solid #1d1b31;
   border-radius: 8px;
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   box-shadow: 0 4px 14px rgba(29, 27, 49, 0.25);
   margin-bottom: 12px;
@@ -848,6 +856,308 @@ body.dark-mode .sidebar-badge-inline {
   color: #ffffff;
 }
 
+/* The lesson glossary stays closed behind tabs at the right edge, like bookmarks in a book. The button on top
+   opens the whole glossary, every tab below it (the first letter of one term) shows only that term.
+   Only on screens wider than 1024px, narrower ones keep the "Речник" accordion at the end of the lesson. */
+.course-rail,
+.course-glossary,
+.course-glossary-pop {
+  display: none;
+}
+
+/* The "Речник" label of the open glossary sits in the top right corner, mirroring the label of the navigation,
+   and closes the glossary */
+.course-glossary .sidebar-badge {
+  left: auto;
+  right: 0;
+  border: 0;
+  border-radius: 0 0 0 15px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.course-glossary .sidebar-badge i {
+  margin-right: 6px;
+}
+
+/* On wide screens the navigation sticks to the left edge of the window and the glossary to the right one.
+   Both have the same width, the lesson takes the space between them. */
+@media (min-width: 1025px) {
+  .course-layout {
+    --rail-w: 56px;
+    position: relative;
+    width: auto;
+    margin-inline: calc(-1 * var(--course-gutter));
+  }
+
+  .course-sidebar,
+  .lesson-course-it-10 .course-sidebar,
+  .lesson-course-profile .course-sidebar {
+    justify-self: start;
+    border-left: 0;
+    border-radius: 0 20px 20px 0;
+  }
+
+  .course-rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: calc(var(--rail-w) + 24px);
+    z-index: 80;
+    pointer-events: none;
+  }
+
+  /* The free space on the left keeps the longer tab on hover and the shadows from being cut */
+  .course-rail-tabs {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    max-height: calc(100vh - 170px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 1px 0 10px 24px;
+  }
+
+  .course-rail-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .course-layout.has-glossary .is-side-glossary {
+    display: none;
+  }
+
+  .course-layout.glossary-open .course-rail-tab[data-term] {
+    display: none;
+  }
+
+  /* While the glossary is open its "Речник" label takes the place of the orange button */
+  .course-layout.glossary-open .course-glossary,
+  .course-glossary.is-measuring {
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-w);
+    max-height: calc(100vh - 170px);
+    top: 100px;
+    z-index: 70;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--card-border, #edf2f7);
+    border-right: 0;
+    border-radius: 20px 0 0 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    padding-top: 50px;
+  }
+
+  .course-glossary.is-measuring {
+    position: fixed;
+    right: 0;
+    visibility: hidden;
+  }
+
+  .course-layout.glossary-open .course-rail-toggle {
+    display: none;
+  }
+
+  /* One term opens like a tag: its dark line on the right meets the stretched tab */
+  .course-glossary-pop {
+    display: block;
+    position: fixed;
+    right: calc(var(--rail-w) + 14px);
+    width: min(340px, calc(100vw - 2 * var(--rail-w) - 40px));
+    z-index: 70;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--card-border, #edf2f7);
+    border-right: 0;
+    border-radius: 8px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+  }
+
+  .course-glossary-pop[hidden] {
+    display: none;
+  }
+
+  .course-glossary-pop .course-glossary-row {
+    margin: 0;
+    padding: 14px 16px;
+  }
+
+  .course-rail-tab.active {
+    width: calc(var(--rail-w) + 14px);
+    border-radius: 0;
+  }
+}
+
+/* A third column of the same width as the navigation holds the open glossary */
+@media (min-width: 1401px) {
+  .course-layout,
+  .lesson-course-it-10 .course-layout,
+  .lesson-course-profile .course-layout {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--sidebar-w);
+  }
+
+  .course-layout.glossary-open .course-glossary {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    position: sticky;
+  }
+}
+
+/* Without a free column the open glossary lies over the right part of the lesson, and the lesson keeps clear of the tabs */
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .course-layout {
+    padding-right: var(--course-gutter);
+  }
+
+  .course-layout.has-glossary {
+    padding-right: calc(var(--rail-w) + 12px);
+  }
+
+  .course-layout.glossary-open .course-glossary {
+    position: fixed;
+    right: 0;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  }
+}
+
+.course-rail-tab {
+  appearance: none;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--rail-w);
+  flex: 0 1 30px;
+  min-height: 18px;
+  /* 26px plus half of the 20px mark puts the letters and the icon under the menu icon of the header, 36px from the edge */
+  padding: 0 26px 0 0;
+  background: var(--card-bg, #ffffff);
+  color: #1d1b31;
+  border: 1px solid #e2e8f0;
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.course-rail-mark {
+  flex: 0 0 20px;
+  text-align: center;
+}
+
+.course-rail-tab:hover {
+  width: calc(var(--rail-w) + 14px);
+}
+
+.course-rail-tab.active {
+  background: #1d1b31;
+  border-color: #1d1b31;
+  color: #ffffff;
+}
+
+.course-rail-toggle {
+  flex: 0 0 40px;
+  margin-bottom: 4px;
+  background: #1d1b31;
+  border-color: #1d1b31;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.course-glossary-list {
+  margin: 0;
+  padding: 10px 14px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}
+
+.course-glossary-row {
+  padding: 10px 12px;
+  border-right: 3px solid #1d1b31;
+  border-radius: 8px;
+  background: #f8fafc;
+  margin: 0 0 8px;
+}
+
+.course-glossary-row dt {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #1d1b31;
+  margin: 0 0 3px;
+}
+
+.course-glossary-row dd {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #334155;
+  margin: 0;
+}
+
+[data-theme="dark"] .course-rail-tab,
+body.dark-mode .course-rail-tab {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .course-rail-tab.active,
+body.dark-mode .course-rail-tab.active {
+  background: #8b93c9;
+  border-color: #8b93c9;
+  color: #171b2d;
+}
+
+[data-theme="dark"] .course-glossary .sidebar-badge,
+body.dark-mode .course-glossary .sidebar-badge {
+  border-right: 0;
+  border-left: 1px solid #363e63;
+  border-bottom: 1px solid #363e63;
+}
+
+[data-theme="dark"] .course-rail-toggle,
+body.dark-mode .course-rail-toggle {
+  background: #252b45;
+  border-color: #363e63;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .course-glossary,
+[data-theme="dark"] .course-glossary-pop,
+body.dark-mode .course-glossary,
+body.dark-mode .course-glossary-pop {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+}
+
+[data-theme="dark"] .course-glossary-row,
+body.dark-mode .course-glossary-row {
+  background: #252b45;
+  border-right-color: #8b93c9;
+}
+
+[data-theme="dark"] .course-glossary-row dt,
+body.dark-mode .course-glossary-row dt {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .course-glossary-row dd,
+body.dark-mode .course-glossary-row dd {
+  color: #cbd5e1;
+}
+
 [data-theme="dark"] .course-link,
 body.dark-mode .course-link {
   color: #f1f5f9;
@@ -872,6 +1182,27 @@ body.dark-mode .course-link.active {
 
 .course-header-info {
   margin-bottom: 26px;
+}
+
+/* On a course page the resource buttons and the sections stand 14px apart, like the cards of a lesson */
+.course-header-info:has(> .course-textbook-btn) {
+  margin-bottom: 14px;
+}
+
+.course-main > .accordion > .accordion-item {
+  margin-bottom: 14px;
+}
+
+/* The content ends with its last card, so the navigation beside it ends on the same line */
+.course-main > :last-child,
+.course-main > :last-child > :last-child,
+.course-layout .course-main .tut-main > :last-child,
+.course-layout .course-main .tut-main > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.course-main .lesson-nav-wrap {
+  padding-bottom: 0;
 }
 
 .course-header-info .page-description {
@@ -990,9 +1321,10 @@ body.dark-mode .course-link.active {
 }
 .lesson-goal-line.tone-purple .lesson-goal-ico { background: #8e44ad; }
 
-/* Lesson section divider tags with tone variations */
+/* Lesson section divider tags with tone variations. They keep the same 14px from the cards above and below
+   as the accordion items keep from each other. */
 .component.tag {
-  margin: 22px 0 14px;
+  margin: 14px 0;
 }
 
 .lesson-tag {
@@ -1086,12 +1418,14 @@ button.lesson-tag:hover {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 18px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 18px;
   background: #1d1b31;
   border: 1px solid #1d1b31;
   border-radius: 8px;
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(29, 27, 49, 0.25);
@@ -1395,7 +1729,7 @@ button.lesson-tag:hover {
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.4;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   box-shadow: 0 1px 3px rgba(21, 88, 168, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

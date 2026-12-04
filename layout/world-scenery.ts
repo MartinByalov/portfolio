@@ -1,4 +1,4 @@
-// Made by scripts/make-scenery-images.ts. One row is one room (a zone), a picture is [file, width, height].
+// Scenery pictures of the rooms. One row is one room (a zone), a picture is [file, width, height].
 export const SCENERY: [file: string, width: number, height: number][][] = [
   [['z01-1.webp', 960, 640], ['z01-2.webp', 960, 640], ['z01-3.webp', 960, 640], ['z01-4.webp', 960, 640], ['z01-5.webp', 960, 640], ['z01-6.webp', 960, 640], ['z01-7.webp', 960, 640], ['z01-8.webp', 960, 640]],
   [['z02-1.webp', 960, 720], ['z02-2.webp', 960, 720], ['z02-3.webp', 960, 720], ['z02-4.webp', 960, 720], ['z02-5.webp', 960, 720], ['z02-6.webp', 960, 720], ['z02-7.webp', 960, 720]],

@@ -1,7 +1,7 @@
 import { snippet, figure, layerSwitch, legend, section, summary, block, list, callout } from './game-article-parts.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
-// Pictures are made from the game's exported files by scripts/make-mellowfin-figures.py.
+// Pictures are made from the game's exported files.
 // Numbers and excerpts come from the game project (README, scene.json, tools/scene_maps.py, tests/, engine.ts).
 // The post describes the idea and the technology, so the name of the game is not used in the text.
 export function renderMellowfinArticle() {

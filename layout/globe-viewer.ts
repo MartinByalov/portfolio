@@ -2,8 +2,8 @@
 //   dioramas  one finished diorama at a time, from its own package, with a camera that turns around it
 //   cells     the globe of hexagonal cells with the outlines of the 196 zones
 //   globe     the same globe, and the finished dioramas loaded onto it
-// The cells, the loader of the packages, the lights and the mouse navigation of the globe are the files of the globe project
-// (see scripts/make-globe-viewer-data.ts). Three.js r165 is the revision the packages were compiled with.
+// The cells, the loader of the packages, the lights and the mouse navigation of the globe are the files of the globe project.
+// Three.js r165 is the revision the packages were compiled with.
 
 import { resolveMediaUrl } from '../utils/media.js';
 

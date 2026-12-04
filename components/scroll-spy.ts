@@ -39,6 +39,8 @@ export function initScrollSpy() {
     const limit = probeLimit();
     let current = null;
     for (const t of targets) {
+      // A hidden section, such as the glossary shown at the right edge, is skipped
+      if (!t!.el.getClientRects().length) continue;
       const r = t!.el.getBoundingClientRect();
       if (r.top <= limit) current = t; else break;
     }

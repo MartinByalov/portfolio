@@ -142,7 +142,7 @@ export function isPortfolioUnlocked() {
 }
 
 export function renderAboutPage() {
-  const audioSrc = resolveMediaUrl('about/background_sound.mp3', { isVideo: true });
+  const audioSrc = resolveMediaUrl('about/background_sound.mp3');
   const wallpaperUrl = resolveMediaUrl('about/loginWallpaper.webp');
   return `
     <audio id="about-bgMusic" src="${audioSrc}" data-media-src="about/background_sound.mp3" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" autoplay loop preload="auto"></audio>

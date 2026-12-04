@@ -23,7 +23,7 @@ const mechanics = [
   ['🔔', 'Камбана', 'От графика се надига бос. Избягваш, хвърляш и оцеляваш.']
 ];
 
-// Pictures of the Google Play listing and of the game, reduced by scripts/make-stonktrooper-media.py.
+// Reduced pictures of the Google Play listing and of the game.
 function shots(items: any) {
   return `<div class="gp-gallery">${items.map(([file, width, height, alt, caption]: any[]) => `<div class="gp-shot"><img src="${resolveMediaUrl(`blog/stonktrooper/${file}`)}" width="${width}" height="${height}" loading="lazy" alt="${escapeHtml(alt)}"><span>${caption}</span></div>`).join('')}</div>`;
 }
@@ -61,7 +61,7 @@ function comparison() {
   return `<figure class="gp-figure"><table class="gp-compare"><thead><tr><th></th><th>Браузър</th><th>Android</th></tr></thead><tbody>${rows.map(([name, web, android]) => `<tr><th scope="row">${name}</th><td>${web}</td><td>${android}</td></tr>`).join('')}</tbody></table><figcaption>Една и съща игра, два различни пътя за вход и запис.</figcaption></figure>`;
 }
 
-// Stonktrooper architecture article with character figures generated via scripts/make-stonktrooper-figures.ts
+// Stonktrooper architecture article with character figures
 export function renderStonktrooperArticle() {
   return `<div class="tutorial-view-container game-article stonktrooper-article">
       <div class="tutorial-top-bar">

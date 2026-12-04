@@ -2,7 +2,7 @@
 
 import { renderComponent, initComponent, type LessonComponent } from './registry.js';
 import { resetAccordionState } from '../components/accordion.js';
-import { resolveLessonMedia, loadDriveMediaManifest, advanceMediaFallback, resolveDriveIdForMedia, getDrivePreviewUrl } from '../utils/media.js';
+import { resolveLessonMedia, advanceMediaFallback } from '../utils/media.js';
 
 interface NavItem {
   id: string;
@@ -16,7 +16,6 @@ function esc(s: unknown): string {
 }
 
 export async function fetchLesson(jsonPath: string): Promise<any> {
-  await loadDriveMediaManifest();
   const res = await fetch(jsonPath);
   if (!res.ok) throw new Error(`HTTP ${res.status} loading ${jsonPath}`);
   const contentType = res.headers.get('content-type') || '';
@@ -220,23 +219,6 @@ export function initMediaPlaceholders() {
 
     const handleVideoFailure = () => {
       if (advanceMediaFallback(video)) {
-        return;
-      }
-      const driveId = resolveDriveIdForMedia(video.dataset?.mediaSrc || video.getAttribute('src') || '');
-      if (driveId && !video.dataset.drivePreviewSwapped) {
-        video.dataset.drivePreviewSwapped = '1';
-        const iframe = document.createElement('iframe');
-        iframe.src = getDrivePreviewUrl(driveId);
-        iframe.className = 'lesson-placeholder-video';
-        iframe.style.border = '0';
-        iframe.style.width = '100%';
-        iframe.style.aspectRatio = '16 / 9';
-        iframe.allow = 'autoplay; fullscreen';
-        iframe.allowFullscreen = true;
-        iframe.title = video.getAttribute('aria-label') || 'Видео';
-        video.replaceWith(iframe);
-        container.classList.add('image-loaded');
-        container.classList.remove('image-failed');
         return;
       }
       container.classList.remove('image-loaded');

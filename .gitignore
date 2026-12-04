@@ -3,6 +3,8 @@ node_modules/
 # Compiled from the .ts files next to them (npm run build)
 /utils/*.js
 !/utils/*.test.js
+/renderer/*.js
+/app.js
 
 .env
 .env.example

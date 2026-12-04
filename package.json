@@ -8,7 +8,7 @@
     "prestart": "tsc -p tsconfig.json",
     "start": "node server.js",
     "build": "tsc -p tsconfig.json",
-    "lint": "node --check server.js app.js"
+    "lint": "tsc -p tsconfig.json --noEmit && node --check server.js"
   },
   "dependencies": {
     "archiver": "^8.0.0",

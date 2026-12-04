@@ -1,5 +1,4 @@
 // Registry mapping lesson component types to renderers
-
 import * as TextGroup from '../components/text-group.js';
 import * as Activities from '../components/activities.js';
 import * as ExerciseModal from '../components/exercise-modal.js';
@@ -47,7 +46,6 @@ import * as MobilePermissionsAuditor from '../components/mobile-permissions-audi
 import * as MobileBatteryOptimizer from '../components/mobile-battery-optimizer.js';
 import * as StepBlock from '../components/step-block.js';
 import * as It10Sandbox from '../components/it10-sandbox.js';
-
 // IT 8 - Lesson 2.6
 import * as PeripheralInstallLab from '../components/peripheral-install-lab.js';
 import * as MillionaireQuiz from '../components/millionaire-quiz.js';
@@ -73,128 +71,96 @@ import * as CopyPlaces from '../components/copy-places.js';
 import * as WorkBoard from '../components/work-board.js';
 import * as FaultFinder from '../components/fault-finder.js';
 import * as CodePlayground from '../components/code-playground.js';
-
-
 const registry = {
-  'peripheral-workbench': PeripheralWorkbench,
-  'mobile-tech-auditor': MobileTechAuditor,
-  'os-conductor-lab': OsConductorLab,
-  'system-analyzer': SystemAnalyzer,
-  'system-triad-simulator': SystemTriadSimulator,
-  'millionaire-quiz': MillionaireQuiz,
-  'text-group': TextGroup,
-  'activities': Activities,
-  'exercise-modal': ExerciseModal,
-  'quiz': Quiz,
-  'accordion': Accordion,
-  'tag': Tag,
-
-  'interactive-matching': InteractiveMatching,
-
-  'interactive-fill': InteractiveFill,
-  'drag-and-drop': DragAndDrop,
-
-  'spot-the-bug': SpotTheBug,
-  'interactive-checklist': InteractiveChecklist,
-  'true-false-swipe': TrueFalseSwipe,
-  'wildcard-visualizer': WildcardVisualizer,
-  'venn-logic-diagram': VennLogicDiagram,
-  'before-after-slider': BeforeAfterSlider,
-  'query-builder': QueryBuilder,
-  'live-search-sandbox': LiveSearchSandbox,
-  'category-sorter': CategorySorter,
-  'search-mission-lab': SearchMissionLab,
-
-  'apple-vs-pravetz-comparator': AppleVsPravetzComparator,
-
-  'visualization': Visualization,
-  'image-gallery': ImageGallery,
-
-  'titled-image': TitledImage,
-  'image': TitledImage,
-
-  'timeline': Timeline,
-  'infographic': Infographic,
-
-
-
-
-  'text': TextBlock,
-
-  'interactive-cards': InteractiveCards,
-  'glossary-list': GlossaryList,
-
-  'system-anatomy-map': SystemAnatomyMap,
-  'system-builder-lab': SystemBuilderLab,
-  'sequence-builder': SequenceBuilder,
-
-  'image-placeholder': ImagePlaceholder,
-  'concept-media-grid': ConceptMediaGrid,
-  'port-selection-challenge': PortSelectionChallenge,
-
-  'os-architecture-stack': OsArchitectureStack,
-  'os-subsystems-workbench': OsSubsystemsWorkbench,
-  'os-terminal-lab': OsTerminalLab,
-  'os-ecosystem-matrix': OsEcosystemMatrix,
-
-  'mobile-soc-anatomy': MobileSocAnatomy,
-  'mobile-sensor-lab': MobileSensorLab,
-  'mobile-connectivity-workbench': MobileConnectivityWorkbench,
-  'mobile-device-profiler': MobileDeviceProfiler,
-  'mobile-transfer-calculator': MobileTransferCalculator,
-  'mobile-permissions-auditor': MobilePermissionsAuditor,
-  'mobile-battery-optimizer': MobileBatteryOptimizer,
-
-
-
-  'step-block': StepBlock,
-
-  'code-playground': CodePlayground,
-  'it10-sandbox': It10Sandbox,
-
-
-
-  // IT 8 - Lesson 2.6
-  'peripheral-install-lab': PeripheralInstallLab,
-  // IT 8 - Lesson 3.1
-  'licence-cost': LicenceCost,
-  'file-inspector': FileInspector,
-  'setup-wizard': SetupWizard,
-  'cleanup-pc': CleanupPc,
-  'process-watch': ProcessWatch,
-  'swap-lab': SwapLab,
-  'case-file': CaseFile,
-  // IT 8 - Lesson 3.2
-  'tutorial-trust': TutorialTrust,
-  'help-route-log': HelpRouteLog,
-  'tutorial-builder': TutorialBuilder,
-  // IT 8 - Lesson 3.3
-  'predict-measure': PredictMeasure,
-  'compression-lab': CompressionLab,
-  'archive-brief': ArchiveBrief,
-  'copy-places': CopyPlaces,
-  // IT 8 - Lesson 3.4
-  'work-board': WorkBoard,
-  'fault-finder': FaultFinder,
+    'peripheral-workbench': PeripheralWorkbench,
+    'mobile-tech-auditor': MobileTechAuditor,
+    'os-conductor-lab': OsConductorLab,
+    'system-analyzer': SystemAnalyzer,
+    'system-triad-simulator': SystemTriadSimulator,
+    'millionaire-quiz': MillionaireQuiz,
+    'text-group': TextGroup,
+    'activities': Activities,
+    'exercise-modal': ExerciseModal,
+    'quiz': Quiz,
+    'accordion': Accordion,
+    'tag': Tag,
+    'interactive-matching': InteractiveMatching,
+    'interactive-fill': InteractiveFill,
+    'drag-and-drop': DragAndDrop,
+    'spot-the-bug': SpotTheBug,
+    'interactive-checklist': InteractiveChecklist,
+    'true-false-swipe': TrueFalseSwipe,
+    'wildcard-visualizer': WildcardVisualizer,
+    'venn-logic-diagram': VennLogicDiagram,
+    'before-after-slider': BeforeAfterSlider,
+    'query-builder': QueryBuilder,
+    'live-search-sandbox': LiveSearchSandbox,
+    'category-sorter': CategorySorter,
+    'search-mission-lab': SearchMissionLab,
+    'apple-vs-pravetz-comparator': AppleVsPravetzComparator,
+    'visualization': Visualization,
+    'image-gallery': ImageGallery,
+    'titled-image': TitledImage,
+    'image': TitledImage,
+    'timeline': Timeline,
+    'infographic': Infographic,
+    'text': TextBlock,
+    'interactive-cards': InteractiveCards,
+    'glossary-list': GlossaryList,
+    'system-anatomy-map': SystemAnatomyMap,
+    'system-builder-lab': SystemBuilderLab,
+    'sequence-builder': SequenceBuilder,
+    'image-placeholder': ImagePlaceholder,
+    'concept-media-grid': ConceptMediaGrid,
+    'port-selection-challenge': PortSelectionChallenge,
+    'os-architecture-stack': OsArchitectureStack,
+    'os-subsystems-workbench': OsSubsystemsWorkbench,
+    'os-terminal-lab': OsTerminalLab,
+    'os-ecosystem-matrix': OsEcosystemMatrix,
+    'mobile-soc-anatomy': MobileSocAnatomy,
+    'mobile-sensor-lab': MobileSensorLab,
+    'mobile-connectivity-workbench': MobileConnectivityWorkbench,
+    'mobile-device-profiler': MobileDeviceProfiler,
+    'mobile-transfer-calculator': MobileTransferCalculator,
+    'mobile-permissions-auditor': MobilePermissionsAuditor,
+    'mobile-battery-optimizer': MobileBatteryOptimizer,
+    'step-block': StepBlock,
+    'code-playground': CodePlayground,
+    'it10-sandbox': It10Sandbox,
+    // IT 8 - Lesson 2.6
+    'peripheral-install-lab': PeripheralInstallLab,
+    // IT 8 - Lesson 3.1
+    'licence-cost': LicenceCost,
+    'file-inspector': FileInspector,
+    'setup-wizard': SetupWizard,
+    'cleanup-pc': CleanupPc,
+    'process-watch': ProcessWatch,
+    'swap-lab': SwapLab,
+    'case-file': CaseFile,
+    // IT 8 - Lesson 3.2
+    'tutorial-trust': TutorialTrust,
+    'help-route-log': HelpRouteLog,
+    'tutorial-builder': TutorialBuilder,
+    // IT 8 - Lesson 3.3
+    'predict-measure': PredictMeasure,
+    'compression-lab': CompressionLab,
+    'archive-brief': ArchiveBrief,
+    'copy-places': CopyPlaces,
+    // IT 8 - Lesson 3.4
+    'work-board': WorkBoard,
+    'fault-finder': FaultFinder,
 };
-
-
 export function renderComponent(comp) {
-  const mod = registry[comp.type];
-
-  if (!mod) {
-    console.warn(`[renderer] Unknown component type: "${comp.type}"`);
-    return `<!-- unknown component type: ${comp.type} -->`;
-  }
-
-  return mod.render(comp);
+    const mod = registry[comp.type];
+    if (!mod) {
+        console.warn(`[renderer] Unknown component type: "${comp.type}"`);
+        return `<!-- unknown component type: ${comp.type} -->`;
+    }
+    return mod.render(comp);
 }
-
-
 export function initComponent(comp) {
-  const mod = registry[comp.type];
-
-  if (mod && typeof mod.init === 'function') {
-    mod.init(comp);
-  }
+    const mod = registry[comp.type];
+    if (mod && typeof mod.init === 'function') {
+        mod.init(comp);
+    }
 }

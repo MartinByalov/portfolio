@@ -146,7 +146,7 @@ test('the catalogue and the page titles describe the posts without the names of 
     const card = catalogue.match(new RegExp(`id="${id}"[\\s\\S]*?</a>`))[0];
     assert.doesNotMatch(card.replace(/href="[^"]*"|class="[^"]*"|id="[^"]*"/g, ''), /Mellowfin|Stonktrooper/i, id);
   }
-  const app = await fs.readFile(new URL('../app.js', import.meta.url), 'utf8');
+  const app = await fs.readFile(new URL('../app.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(app.match(/sub === 'mellowfin'[\s\S]*?\n      \} else/)[0].replace("sub === 'mellowfin'", ''), /Mellowfin/);
   assert.doesNotMatch(app.match(/sub === 'stonktrooper'[\s\S]*?\n      \} else/)[0].replace("sub === 'stonktrooper'", ''), /Stonktrooper/);
 });

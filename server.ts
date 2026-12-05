@@ -225,7 +225,7 @@ app.get('/tools/calculators/calculators.html', (req, res) => {
 });
 // Browsers request this conventional path when a page has no explicit icon.
 app.get('/favicon.ico', (req, res) => {
-  res.sendFile(path.join(__dirname, 'favicon.svg'));
+  res.redirect('https://it-media-assets.pages.dev/portfolio/favicon.svg');
 });
 // Block static exposure of internal server files, uploads, dependencies, and dotfiles
 const BLOCKED_STATIC_RE = /^\/(?:uploads|worker|node_modules)(?:\/|$)|^\/(?:server\.[jt]s|package(?:-lock)?\.json|[^/]+\.md)$|(?:^|\/)\.[^/]+/i;

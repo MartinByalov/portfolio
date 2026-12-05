@@ -34,7 +34,7 @@
             {
               "type": "image",
               "id": "shared-work-image",
-              "src": "it-8-1-3/sharedWork.webp",
+              "src": "it-8/it-8-1-3/sharedWork.webp",
               "alt": "Работа в споделен документ"
             },
             {
@@ -180,7 +180,7 @@
             {
               "type": "image",
               "id": "group-email-image",
-              "src": "it-8-1-3/groupAddress_cleanup.webp",
+              "src": "it-8/it-8-1-3/groupAddress_cleanup.webp",
               "alt": "Групов електронен адрес"
             },
             {

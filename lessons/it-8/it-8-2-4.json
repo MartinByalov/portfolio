@@ -40,7 +40,7 @@
               "type": "image-placeholder",
               "id": "img-soc-architecture",
               "label": "Архитектура на System on a Chip (SoC)",
-              "src": "it-8-2-4/soc-architecture.webp",
+              "src": "it-8/it-8-2-4/soc-architecture.webp",
               "icon": "fas fa-microchip",
               "hideMetadata": true
             },
@@ -110,7 +110,7 @@
               "type": "image-placeholder",
               "id": "img-capacitive-touch",
               "label": "Устройство на капацитивен сензорен дисплей",
-              "src": "it-8-2-4/capacitive-touch-screen.webp",
+              "src": "it-8/it-8-2-4/capacitive-touch-screen.webp",
               "icon": "fas fa-fingerprint",
               "hideMetadata": true
             },
@@ -196,7 +196,7 @@
               "type": "image-placeholder",
               "id": "img-cellular-diagram",
               "label": "Принцип на клетъчната мрежа и Handover",
-              "src": "it-8-2-4/cellular-network-diagram.webp",
+              "src": "it-8/it-8-2-4/cellular-network-diagram.webp",
               "icon": "fas fa-tower-cell"
             },
             {
@@ -317,7 +317,7 @@
               "type": "image-placeholder",
               "id": "img-mobile-os-comparison",
               "label": "Сравнение между Android и iOS екосистеми",
-              "src": "it-8-2-4/mobile-os-comparison.webp",
+              "src": "it-8/it-8-2-4/mobile-os-comparison.webp",
               "icon": "fas fa-shield-halved",
               "hideMetadata": true
             }

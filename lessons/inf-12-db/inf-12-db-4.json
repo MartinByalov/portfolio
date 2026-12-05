@@ -84,7 +84,7 @@
             {
               "type": "titled-image",
               "id": "inf-12-db-4-img-table",
-              "src": "inf-12-db-4/desktop-inventory.webp",
+              "src": "inf-12-db/inf-12-db-4/desktop-inventory.webp",
               "alt": "Главен екран на десктоп приложението ИТ Инвентар с категории, динамични полета и таблица",
               "caption": "Фиг. 1. Главен екран на локалното приложение ИТ Инвентар - управление на категории, активи, търсене и експорт.",
               "fullWidth": true
@@ -122,7 +122,7 @@
             {
               "type": "titled-image",
               "id": "inf-12-db-4-img-prot",
-              "src": "inf-12-db-4/desktop-protocols.webp",
+              "src": "inf-12-db/inf-12-db-4/desktop-protocols.webp",
               "alt": "Екран Протоколи в локалното приложение ИТ Инвентар",
               "caption": "Фиг. 2. Раздел Протоколи - избор на получател, активи и генериране на приемо-предавателен протокол.",
               "fullWidth": true

@@ -73,7 +73,7 @@
             {
               "type": "titled-image",
               "id": "it-11-data-39-img-stats",
-              "src": "it-11-data-36/desktop-stats.webp",
+              "src": "it-11-data/it-11-data-39/desktop-stats.webp",
               "alt": "Екран Статистика в локалното приложение Инвентар",
               "caption": "Фиг. 1. Реален екран от раздел Статистика - общ брой категории, активи, издадени протоколи и дялово разпределение.",
               "fullWidth": true
@@ -81,7 +81,7 @@
             {
               "type": "titled-image",
               "id": "it-11-data-39-img-inv",
-              "src": "it-11-data-36/desktop-inventory.webp",
+              "src": "it-11-data/it-11-data-39/desktop-inventory.webp",
               "alt": "Основна таблица с активи и бутон за CSV експорт",
               "caption": "Фиг. 2. Реален основен екран в Инвентар - търсене, филтриране, генериране на отчет и експорт в CSV.",
               "fullWidth": true

@@ -40,7 +40,7 @@
             {
               "type": "titled-image",
               "id": "img-search-operators-it8-6",
-              "src": "it-8-1-5/search_operators_moes.webp",
+              "src": "it-8/it-8-1-5/search_operators_moes.webp",
               "alt": "Екранна снимка: Комбинирано търсене на официални PDF документи"
             }
           ]
@@ -57,7 +57,7 @@
             {
               "type": "titled-image",
               "id": "img-drive-permissions-it8-6",
-              "src": "it-8-1-5/drive_sharing_permissions.webp",
+              "src": "it-8/it-8-1-5/drive_sharing_permissions.webp",
               "alt": "Екранна снимка: Настройки за споделяне в Google Drive"
             },
             {
@@ -117,7 +117,7 @@
               "type": "image-placeholder",
               "id": "img-explorer-wildcards-it8-6",
               "label": "Търсене по маска във File Explorer (Windows 11)",
-              "src": "it-8-1-5/file_explorer_wildcards.mp4",
+              "src": "it-8/it-8-1-5/file_explorer_wildcards.mp4",
               "description": "Видео от Windows 11: търсене с глобален символ Проект_*.pptx във File Explorer.",
               "icon": "fas fa-asterisk",
               "hideMetadata": true

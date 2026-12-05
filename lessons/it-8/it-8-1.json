@@ -42,7 +42,7 @@
             {
               "type": "image",
               "id": "ks-real-computer",
-              "src": "it-8-1/compSystem.webp",
+              "src": "it-8/it-8-1/compSystem.webp",
               "alt": "Съвременна компютърна система (компютър, монитор, периферия)"
             },
             {
@@ -53,17 +53,17 @@
                 {
                   "label": "ХАРДУЕР",
                   "description": "Физически компоненти",
-                  "image": "it-8-1/hardware.webp"
+                  "image": "it-8/it-8-1/hardware.webp"
                 },
                 {
                   "label": "СОФТУЕР",
                   "description": "Операционна система и програми",
-                  "image": "it-8-1/windows11.webp"
+                  "image": "it-8/it-8-1/windows11.webp"
                 },
                 {
                   "label": "ДАННИ",
                   "description": "Информация за цифрова обработка",
-                  "image": "it-8-1/data.webp"
+                  "image": "it-8/it-8-1/data.webp"
                 }
               ],
               "diagram": {
@@ -82,7 +82,7 @@
                 {
                   "type": "image",
                   "id": "data-image",
-                  "src": "it-8-1/data.webp",
+                  "src": "it-8/it-8-1/data.webp",
                   "alt": "Цифрови данни и структури от данни",
                   "caption": "Данните са съдържанието, което софтуерът обработва чрез физическия хардуер."
                 }
@@ -106,32 +106,32 @@
                   "items": [
                     {
                       "title": "Дънна платка (Motherboard)",
-                      "src": "it-8-1/motherboard.webp",
+                      "src": "it-8/it-8-1/motherboard.webp",
                       "alt": "Съвременна компютърна дънна платка"
                     },
                     {
                       "title": "Централен процесор (CPU)",
-                      "src": "it-8-1/cpu.webp",
+                      "src": "it-8/it-8-1/cpu.webp",
                       "alt": "Съвременен централен процесор CPU"
                     },
                     {
                       "title": "Оперативна памет (RAM)",
-                      "src": "it-8-1/ramHyper.webp",
+                      "src": "it-8/it-8-1/ramHyper.webp",
                       "alt": "Съвременна оперативна памет (RAM)"
                     },
                     {
                       "title": "Статичен диск (SSD)",
-                      "src": "it-8-1/nvme.webp",
+                      "src": "it-8/it-8-1/nvme.webp",
                       "alt": "Съвременно бързо SSD M.2 NVMe устройство"
                     },
                     {
                       "title": "Хард диск (HDD)",
-                      "src": "it-8-1/hardDrive.webp",
+                      "src": "it-8/it-8-1/hardDrive.webp",
                       "alt": "Класически твърд диск (HDD) за постоянно съхранение на данни"
                     },
                     {
                       "title": "Видеокарта (GPU)",
-                      "src": "it-8-1/videocard.webp",
+                      "src": "it-8/it-8-1/videocard.webp",
                       "alt": "Съвременна видеокарта за обработка на графика"
                     }
                   ]
@@ -159,17 +159,17 @@
                   "items": [
                     {
                       "title": "Операционна система",
-                      "src": "it-8-1/LinuxFedora.webp",
+                      "src": "it-8/it-8-1/LinuxFedora.webp",
                       "alt": "Съвременна Linux операционна система"
                     },
                     {
                       "title": "Уеб браузър",
-                      "src": "it-8-1/googleChrome.webp",
+                      "src": "it-8/it-8-1/googleChrome.webp",
                       "alt": "Уеб браузър Mozilla Firefox"
                     },
                     {
                       "title": "Приложна програма",
-                      "src": "it-8-1/software.webp",
+                      "src": "it-8/it-8-1/software.webp",
                       "alt": "Adobe Photoshop - съвременна приложна програма"
                     }
                   ]
@@ -189,22 +189,22 @@
                 {
                   "label": "Програма",
                   "description": "изпраща инструкции",
-                  "image": "it-8-1/wordSVG.webp"
+                  "image": "it-8/it-8-1/wordSVG.webp"
                 },
                 {
                   "label": "Инструкция",
                   "description": "програмен код за обработка",
-                  "image": "it-8-1/compProgram.webp"
+                  "image": "it-8/it-8-1/compProgram.webp"
                 },
                 {
                   "label": "Хардуер",
                   "description": "изчислява",
-                  "image": "it-8-1/pcConf.webp"
+                  "image": "it-8/it-8-1/pcConf.webp"
                 },
                 {
                   "label": "Резултат",
                   "description": "работещо приложение",
-                  "image": "it-8-1/Microsoft_Word.webp"
+                  "image": "it-8/it-8-1/Microsoft_Word.webp"
                 }
               ],
               "diagram": {
@@ -225,7 +225,7 @@
                 {
                   "type": "image",
                   "id": "cpu-image",
-                  "src": "it-8-1/cpuInside.webp",
+                  "src": "it-8/it-8-1/cpuInside.webp",
                   "alt": "Съвременен централен процесор (CPU)",
                   "caption": "Съвременният процесор изпълнява милиарди инструкции за секунда."
                 }
@@ -244,7 +244,7 @@
                 {
                   "type": "image",
                   "id": "ram-image",
-                  "src": "it-8-1/ramHyper.webp",
+                  "src": "it-8/it-8-1/ramHyper.webp",
                   "alt": "Съвременен RAM модул",
                   "caption": "RAM е бърза оперативна памет за текущи задачи - изтрива се при изключване."
                 }
@@ -264,7 +264,7 @@
             {
               "type": "image",
               "id": "internet-network",
-              "src": "it-8-1/router.webp",
+              "src": "it-8/it-8-1/router.webp",
               "alt": "Съвременен безжичен рутер (маршрутизатор)",
               "caption": "Маршрутизатор (Рутер) - свързва устройствата в локалната мрежа и осигурява достъп до интернет."
             },
@@ -276,17 +276,17 @@
                 {
                   "label": "Браузър",
                   "description": "изпраща заявка",
-                  "image": "it-8-1/mozilla.webp"
+                  "image": "it-8/it-8-1/mozilla.webp"
                 },
                 {
                   "label": "Интернет доставчик (ISP)",
                   "description": "маршрутизира пакетите в глобалната мрежа",
-                  "image": "it-8-1/ispMan.webp"
+                  "image": "it-8/it-8-1/ispMan.webp"
                 },
                 {
                   "label": "Сървър",
                   "description": "обработва заявката и връща резултат",
-                  "image": "it-8-1/serverRack.webp"
+                  "image": "it-8/it-8-1/serverRack.webp"
                 }
               ],
               "diagram": {
@@ -307,7 +307,7 @@
                 {
                   "type": "image",
                   "id": "internet-packet-journey",
-                  "src": "it-8-1/networkProtocols.webp",
+                  "src": "it-8/it-8-1/networkProtocols.webp",
                   "alt": "Internet packet journey - пътуване на пакетите с данни по TCP/IP"
                 }
               ]
@@ -329,22 +329,22 @@
               "items": [
                 {
                   "title": "Текстообработка",
-                  "src": "it-8-1/wordPNG.webp",
+                  "src": "it-8/it-8-1/wordPNG.webp",
                   "alt": "Съвременен Microsoft Word за работа с текстови документи"
                 },
                 {
                   "title": "Табличен процесор",
-                  "src": "it-8-1/excelPNG.webp",
+                  "src": "it-8/it-8-1/excelPNG.webp",
                   "alt": "Съвременен Microsoft Excel за изчисления и таблици с формули"
                 },
                 {
                   "title": "Уеб браузър",
-                  "src": "it-8-1/torBrowser.webp",
+                  "src": "it-8/it-8-1/torBrowser.webp",
                   "alt": "Google Chrome - съвременен уеб браузър за достъп до интернет ресурси"
                 },
                 {
                   "title": "Презентации",
-                  "src": "it-8-1/powerPointPNG.webp",
+                  "src": "it-8/it-8-1/powerPointPNG.webp",
                   "alt": "Съвременен Microsoft PowerPoint за визуално представяне на информация"
                 }
               ]
@@ -369,17 +369,17 @@
                 {
                   "label": "Таблица",
                   "description": "данни в клетки",
-                  "image": "it-8-1/tablePNG.webp"
+                  "image": "it-8/it-8-1/tablePNG.webp"
                 },
                 {
                   "label": "Формула",
                   "description": "=SUM(A1:A4) =AVERAGE(B2:B10)",
-                  "image": "it-8-1/excelFormula.webp"
+                  "image": "it-8/it-8-1/excelFormula.webp"
                 },
                 {
                   "label": "Диаграма",
                   "description": "(стълбовидна, линейна, кръгова, др.)",
-                  "image": "it-8-1/chartTypesPNG.webp"
+                  "image": "it-8/it-8-1/chartTypesPNG.webp"
                 }
               ],
               "diagram": {
@@ -425,7 +425,7 @@
             {
               "type": "image",
               "id": "project-presentation",
-              "src": "it-8-1/project-work.mp4",
+              "src": "it-8/it-8-1/project-work.mp4",
               "alt": "Проектна работа - векторно изкуство",
               "caption": "Проектната работа обединява планиране, екипност, изпълнение и изпитване.",
               "dezoom": 1.18,
@@ -439,27 +439,27 @@
                 {
                   "label": "Идея",
                   "description": "цели и целева аудитория",
-                  "image": "it-8-1/projIdea.webp"
+                  "image": "it-8/it-8-1/projIdea.webp"
                 },
                 {
                   "label": "Планиране",
                   "description": "разпределяне на роли и срокове",
-                  "image": "it-8-1/projPlan.webp"
+                  "image": "it-8/it-8-1/projPlan.webp"
                 },
                 {
                   "label": "Изпълнение",
                   "description": "създаване на крайния продукт",
-                  "image": "it-8-1/project-execution.webp"
+                  "image": "it-8/it-8-1/project-execution.webp"
                 },
                 {
                   "label": "Изпитване",
                   "description": "тестване, проверка и редакция",
-                  "image": "it-8-1/systemTesting.webp"
+                  "image": "it-8/it-8-1/systemTesting.webp"
                 },
                 {
                   "label": "Представяне",
                   "description": "защита и отговори на въпроси",
-                  "image": "it-8-1/projPresent.webp"
+                  "image": "it-8/it-8-1/projPresent.webp"
                 }
               ],
               "diagram": {

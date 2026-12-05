@@ -93,7 +93,7 @@ export async function initOtherPage(subRoute: any) {
 function renderCardsCatalog() {
   const blenderCardBg = resolveMediaUrl('blog/blender/blender-knight-card.webp');
   const nftCardBg = resolveMediaUrl('blog/stonktrooper/avatar.webp');
-  const chartsCardBg = resolveMediaUrl('it-8-1/chartTypesPNG.webp');
+  const chartsCardBg = resolveMediaUrl('it-8/it-8-1/chartTypesPNG.webp');
   const firestoreCardBg = resolveMediaUrl('blog/firestore/firestore-classroom-bg.webp');
   return `
     <div class="other-catalog-container">
@@ -846,7 +846,7 @@ function renderChartsTutorial() {
       <header class="tut-header tut-header-split theme-blue">
         <div class="tut-header-inner">
           <div class="tut-header-left">
-            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${resolveMediaUrl('it-8-1/chartTypesPNG.webp')}" data-media-src="it-8-1/chartTypesPNG.webp" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" alt="Видове диаграми." />
+            <img class="tut-header-avatar-large gp-header-image gp-header-image-wide" src="${resolveMediaUrl('it-8/it-8-1/chartTypesPNG.webp')}" data-media-src="it-8/it-8-1/chartTypesPNG.webp" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)" alt="Видове диаграми." />
           </div>
           <div class="tut-header-right">
             <div class="tut-header-meta">TUTORIAL // DATA VISUALIZATION // CHART.JS &amp; CANVAS</div>

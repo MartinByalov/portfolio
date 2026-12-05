@@ -17,7 +17,7 @@
     {
       "type": "titled-image",
       "id": "summary-hero",
-      "src": "it-8-2-7/hero-computer-systems-summary.webp",
+      "src": "it-8/it-8-2-7/hero-computer-systems-summary.webp",
       "alt": "Обобщаваща визуализация на модул „Компютърни системи“ - от историята на техниката до периферните устройства"
     },
     {
@@ -41,7 +41,7 @@
             {
               "type": "titled-image",
               "id": "history-recap-image",
-              "src": "it-8-2-7/history-timeline-recap.webp",
+              "src": "it-8/it-8-2-7/history-timeline-recap.webp",
               "alt": "Времева лента на развитието на компютърната техника от абак до микропроцесор",
               "fullWidth": true
             },
@@ -92,7 +92,7 @@
             {
               "type": "titled-image",
               "id": "modern-system-recap-image",
-              "src": "it-8-2-7/modern-computer-system-recap.webp",
+              "src": "it-8/it-8-2-7/modern-computer-system-recap.webp",
               "alt": "Схема на съвременна компютърна система с хардуер, софтуер и данни",
               "fullWidth": true
             }
@@ -415,7 +415,7 @@
             {
               "type": "titled-image",
               "id": "os-recap-image",
-              "src": "it-8-2-7/os-mediator-recap.webp",
+              "src": "it-8/it-8-2-7/os-mediator-recap.webp",
               "alt": "Операционната система като посредник между хардуер, приложения и потребител",
               "fullWidth": true
             }
@@ -448,7 +448,7 @@
             {
               "type": "titled-image",
               "id": "mobile-recap-image",
-              "src": "it-8-2-7/mobile-connectivity-recap.webp",
+              "src": "it-8/it-8-2-7/mobile-connectivity-recap.webp",
               "alt": "Скала на безжичните технологии по обхват - NFC, Bluetooth, Wi-Fi, клетъчни мрежи",
               "fullWidth": true
             },
@@ -471,7 +471,7 @@
             {
               "type": "titled-image",
               "id": "peripherals-recap-image",
-              "src": "it-8-2-7/peripheral-ports-recap.webp",
+              "src": "it-8/it-8-2-7/peripheral-ports-recap.webp",
               "alt": "Компютър с обозначени портове и типични периферни устройства около него",
               "fullWidth": true
             },
@@ -678,7 +678,7 @@
                   "correctIndex": 0
                 }
               ],
-              "backgroundImage": "it-8-2-7/gameBackgr.webp"
+              "backgroundImage": "it-8/it-8-2-7/gameBackgr.webp"
             }
           ]
         }

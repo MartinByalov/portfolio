@@ -45,7 +45,7 @@
               "type": "image-placeholder",
               "label": "Квадрат с Turtle",
               "description": "Прозорец на Turtle с нарисуван квадрат и стрелка на костенурката в началната точка.",
-              "src": "python-8-3/turtle-square.webp"
+              "src": "python/python-8-3/turtle-square.webp"
             },
             {
               "type": "callout",
@@ -144,7 +144,7 @@
               "type": "image-placeholder",
               "label": "Линия със и без прекъсване",
               "description": "Два прозореца един до друг: плътна линия и линия с празнина в средата.",
-              "src": "python-8-3/turtle-pen.webp"
+              "src": "python/python-8-3/turtle-pen.webp"
             },
             {
               "type": "try",
@@ -186,7 +186,7 @@
               "type": "image-placeholder",
               "label": "Прозорец за поздрав",
               "description": "Прозорец със заглавие „Поздрав“, поле с въведено име, бутон „Поздрави“ и надпис с поздрава под него.",
-              "src": "python-8-3/tkinter-greeting.webp"
+              "src": "python/python-8-3/tkinter-greeting.webp"
             },
             {
               "type": "try",
@@ -283,14 +283,14 @@
           "type": "image-placeholder",
           "label": "Трите фигури",
           "description": "Квадрат, триъгълник и шестоъгълник, разположени един до друг без свързващи линии.",
-          "src": "python-8-3/turtle-shapes.webp"
+          "src": "python/python-8-3/turtle-shapes.webp"
         },
         {
           "id": "python-8-3-img5",
           "type": "image-placeholder",
           "label": "Прозорец с главни букви",
           "description": "Поле с текст с малки букви, бутон и етикет със същия текст с главни букви.",
-          "src": "python-8-3/tkinter-upper.webp"
+          "src": "python/python-8-3/tkinter-upper.webp"
         }
       ]
     },

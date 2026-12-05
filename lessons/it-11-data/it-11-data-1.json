@@ -20,7 +20,7 @@
       "type": "image-placeholder",
       "id": "it-11-data-1-stages",
       "label": "Етапи при създаване на електронна таблица",
-      "src": "it-11-data-1/spreadsheet_work_stages.webp",
+      "src": "it-11-data/it-11-data-1/spreadsheet_work_stages.webp",
       "hideCaption": true,
       "description": "Инфографика 1600×670 px на светъл фон, без икони. Заглавие „Етапи при създаване на електронна таблица“ и подзаглавие „Пример: анализ на успеха на клас“. Четири карти една до друга със стрелки между тях. 1 „Проектиране“, синя: цел на таблицата, данни за въвеждане, изчисления, начин на анализ. 2 „Реализация“, зелена: въвеждане на данни, създаване на формули, използване на функции, форматиране. 3 „Анализ“, оранжева: сортиране, филтриране, сравнение, откриване на закономерности. 4 „Представяне“, лилава: създаване на диаграми, подготовка за печат, формулиране на заключение."
     },
@@ -523,7 +523,7 @@
               "type": "image-placeholder",
               "id": "it-11-data-1-data-tab",
               "label": "Бутонът Sort в менюто Data",
-              "src": "it-11-data-1/excel_sort_group.webp",
+              "src": "it-11-data/it-11-data-1/excel_sort_group.webp",
               "hideCaption": true,
               "description": "Екранна снимка от Excel на английски, около 1120×520 px, изрязана само до групата Sort & Filter от менюто Data. Вляво са малките бутони A→Z и Z→A, до тях е големият бутон Sort, ограден с червена рамка. Вдясно са Filter, Clear, Reapply и Advanced, а отдолу се чете името на групата."
             },
@@ -641,7 +641,7 @@
               "type": "image-placeholder",
               "id": "it-11-data-1-sort-dialog",
               "label": "Прозорецът Sort с две нива",
-              "src": "it-11-data-1/excel_sort_levels.webp",
+              "src": "it-11-data/it-11-data-1/excel_sort_levels.webp",
               "hideCaption": true,
               "description": "Екранна снимка на прозореца Sort в Excel на английски, около 1540×680 px, с две нива. Sort by: Район, Sort On: Cell Values, Order: A to Z. Then by: Население, Sort On: Cell Values, Order: Largest to Smallest. Горе се виждат Add Level, Delete Level, Copy Level, Options и отметката My data has headers, долу са OK и Cancel."
             }
@@ -1001,7 +1001,7 @@
               "type": "image-placeholder",
               "id": "it-11-data-1-page-setup",
               "label": "Page Setup с листа на една страница",
-              "src": "it-11-data-1/excel_page_setup_fit.webp",
+              "src": "it-11-data/it-11-data-1/excel_page_setup_fit.webp",
               "hideCaption": true,
               "description": "Екранна снимка на прозореца Page Setup в Excel на английски, раздел Page, около 1380×1180 px. Избрана е ориентация Landscape. В Scaling е избрано Fit to 1 page(s) wide by 1 tall, а Paper size е A4 210 x 297 mm. Долу са бутоните Options, OK и Cancel."
             },

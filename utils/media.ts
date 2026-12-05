@@ -21,7 +21,7 @@ declare global {
   }
 }
 
-const ASSET_SCOPE_RE = /^(?:it-\d+(?:-\d+)*|it-1[12]-(?:data|media|web|ict)(?:-\d+)+|inf-1[12]-(?:oop|sda|db|is)(?:-\d+)+|kaos-\d+(?:-\d+)*|python-\d+(?:-\d+)*|software|portfolio|about|ideas|blog|glossary)\//i;
+const ASSET_SCOPE_RE = /^(?:it-\d+(?:-\d+)*|it-1[12]-(?:data|media|web|ict)(?:-\d+)*|inf-1[12]-(?:oop|sda|db|is)(?:-\d+)*|kaos-\d+(?:-\d+)*|python(?:-\d+)*|html|software|portfolio|about|ideas|blog|glossary)\//i;
 
 const MEDIA_KEYS = new Set([
   'src',
@@ -61,7 +61,7 @@ export function isVideoMediaPath(value: unknown): boolean {
   return typeof value === 'string' && /\.(?:mp4|webm|m4v|mov)(?:[?#].*)?$/i.test(value.trim());
 }
 
-// A path inside the media site, such as "it-8-3-1/photo.webp", or '' for full addresses and other values
+// A path inside the media site, such as "it-8/it-8-3-1/photo.webp", or '' for full addresses and other values
 function normalizeAssetPath(value: unknown): string {
   if (typeof value !== 'string') return '';
   const p = value.trim();
@@ -147,7 +147,7 @@ export function resolveLessonMedia(value: any, key = ''): any {
     // Resolve relative asset image src inside inline HTML content strings
     if (value.includes('<img') || value.includes('src=')) {
       return value.replace(
-        /src=["']((?:\.?\/?assets\/)?(?:it-\d+(?:-\d+)*|it-1[12]-(?:data|media|web|ict)(?:-\d+)+|inf-1[12]-(?:oop|sda|db|is)(?:-\d+)+|kaos-\d+(?:-\d+)*|other|glossary)\/[^"']+)["']/gi,
+        /src=["']((?:\.?\/?assets\/)?(?:it-\d+(?:-\d+)*|it-1[12]-(?:data|media|web|ict)(?:-\d+)*|inf-1[12]-(?:oop|sda|db|is)(?:-\d+)*|kaos-\d+(?:-\d+)*|python(?:-\d+)*|html|other|glossary)\/[^"']+)["']/gi,
         (match, p1) => `src="${resolveMediaUrl(p1)}"`
       );
     }

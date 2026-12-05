@@ -34,7 +34,7 @@
               "visualType": "lms-ecosystem-diagram",
               "mediaSpec": {
                 "aspectRatio": "16:9",
-                "assetPath": "it-8-1-2/classRoom.webp",
+                "assetPath": "it-8/it-8-1-2/classRoom.webp",
                 "centerDevice": {
                   "title": "Моят курс (LMS)"
                 },
@@ -139,7 +139,7 @@
               "id": "cloud-drive-interface",
               "mediaSpec": {
                 "component": "CloudStorageMockup",
-                "assetPath": "it-8-1-2/googleDrive.mp4",
+                "assetPath": "it-8/it-8-1-2/googleDrive.mp4",
                 "leftSidebar": [
                   "Моят диск",
                   "Споделени с мен",

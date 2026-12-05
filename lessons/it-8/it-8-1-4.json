@@ -25,7 +25,7 @@
             {
               "type": "titled-image",
               "id": "img-concept-map",
-              "src": "it-8-1-4/infoSearch.webp",
+              "src": "it-8/it-8-1-4/infoSearch.webp",
               "alt": "Концептуална схема: Ефективно търсене на информация"
             },
             {
@@ -39,12 +39,12 @@
               "title": "Taskbar Search vs File Explorer",
               "items": [
                 {
-                  "src": "it-8-1-4/win11_search_ui.webp",
+                  "src": "it-8/it-8-1-4/win11_search_ui.webp",
                   "alt": "Taskbar Search",
                   "title": "Taskbar Search"
                 },
                 {
-                  "src": "it-8-1-4/fileExplorer.webp",
+                  "src": "it-8/it-8-1-4/fileExplorer.webp",
                   "alt": "File Explorer",
                   "title": "File Explorer"
                 }
@@ -94,7 +94,7 @@
               "type": "image-placeholder",
               "id": "img-explorer-filters",
               "label": "Филтри за търсене в File Explorer",
-              "src": "it-8-1-4/fileExplorerFilter.mp4",
+              "src": "it-8/it-8-1-4/fileExplorerFilter.mp4",
               "description": "Видео от Windows 11: филтриране в File Explorer по Дата на промяна, Размер и Тип (избор на DOCX файл).",
               "icon": "fas fa-filter",
               "hideMetadata": true
@@ -120,7 +120,7 @@
             {
               "type": "titled-image",
               "id": "img-browser-vs-engine",
-              "src": "it-8-1-4/internetSearch.webp",
+              "src": "it-8/it-8-1-4/internetSearch.webp",
               "alt": "Разлика между Уеб Браузър и Търсачка",
               "caption": "Разлика между Уеб Браузър и Търсачка"
             },
@@ -293,7 +293,7 @@
             {
               "type": "titled-image",
               "id": "img-credibility-grid",
-              "src": "it-8-1-4/6criteria.webp",
+              "src": "it-8/it-8-1-4/6criteria.webp",
               "alt": "6-те критерия за оценка на източник",
               "caption": "6-те критерия за оценка на източник"
             }

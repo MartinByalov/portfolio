@@ -29,7 +29,7 @@ const PRIZE_LADDER = [
 export function render(comp: ComponentData) {
   const id = comp.id || 'millionaire-quiz';
   const title = comp.title || '';
-  const rawBg = comp.backgroundImage || comp.bgImage || 'it-8-2-7/gameBackgr.webp';
+  const rawBg = comp.backgroundImage || comp.bgImage || 'it-8/it-8-2-7/gameBackgr.webp';
   const bgImg = resolveMediaUrl(rawBg);
 
   return `

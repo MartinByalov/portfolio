@@ -15,6 +15,8 @@ export interface Key {
   bottom: string;
   cyrillic: string;
   kind: 'letter' | 'symbol' | 'word' | 'arrow' | 'blank';
+  /** The `code` of this key in the events of a real keyboard */
+  code: string;
 }
 
 export const BOARD_UNITS_X = 22.5;
@@ -80,6 +82,22 @@ const NUMPAD: Item[][] = [
   [word('0', 2, 'Ins'), word('.', 1, 'Del')],
 ];
 
+// The codes of the keys in the order in which they are placed below
+const numbered = (prefix: string, numbers: string) => [...numbers].map(n => prefix + n);
+const lettered = (letters: string) => numbered('Key', letters);
+const CODES: string[] = [
+  'Escape', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12',
+  'Backquote', ...numbered('Digit', '1234567890'), 'Minus', 'Equal', 'Backspace',
+  'Tab', ...lettered('QWERTYUIOP'), 'BracketLeft', 'BracketRight', 'Backslash',
+  'CapsLock', ...lettered('ASDFGHJKL'), 'Semicolon', 'Quote', 'Enter',
+  'ShiftLeft', ...lettered('ZXCVBNM'), 'Comma', 'Period', 'Slash', 'ShiftRight',
+  'ControlLeft', 'MetaLeft', 'AltLeft', 'Space', 'AltRight', 'MetaRight', 'ContextMenu', 'ControlRight',
+  'PrintScreen', 'ScrollLock', 'Pause', 'Insert', 'Home', 'PageUp', 'Delete', 'End', 'PageDown',
+  'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight',
+  'NumLock', 'NumpadDivide', 'NumpadMultiply', 'NumpadSubtract', 'Numpad7', 'Numpad8', 'Numpad9', 'NumpadAdd',
+  'Numpad4', 'Numpad5', 'Numpad6', 'Numpad1', 'Numpad2', 'Numpad3', 'NumpadEnter', 'Numpad0', 'NumpadDecimal',
+];
+
 export function buildKeyLayout(): Key[] {
   const keys: Key[] = [];
   const place = (rows: Item[][], start: number) => {
@@ -100,6 +118,7 @@ export function buildKeyLayout(): Key[] {
           bottom: item.bottom ?? '',
           cyrillic: item.cyrillic ?? '',
           kind: item.kind ?? 'letter',
+          code: CODES[keys.length] ?? '',
         });
         x += w;
       }

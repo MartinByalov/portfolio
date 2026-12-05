@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { HardwareDeviceMeta } from '../../data/types.js';
+import { createTravel, makeControl, meshesOf, type Behaviour } from '../behaviour.js';
 import { createCanvas } from '../canvas.js';
 import type { MaterialPalette } from '../materials.js';
 import {
@@ -12,6 +13,33 @@ import {
   type BuiltComponentPart,
   type BuiltHardwareModel,
 } from '../modelTypes.js';
+
+/** The cap comes off the plug and is put aside, and goes back the same way */
+function capBehaviour(slider: THREE.Group): Behaviour {
+  const open = createTravel(5);
+  let closedShare = 0;
+  const control = makeControl({
+    label: () => open.goal
+      ? { bg: 'Затвори капачката', en: 'Put the cap on' }
+      : { bg: 'Отвори капачката', en: 'Take the cap off' },
+    lit: meshesOf(slider),
+    up: done => { if (done) open.goal = open.goal ? 0 : 1; },
+  });
+  return {
+    targets: [],
+    // In the exploded view the cap is already away from the plug
+    find: hit => (closedShare > 0.5 && hit.object.userData.componentId === 'usb-cap' ? control : null),
+    update(dt, closed) {
+      closedShare = closed;
+      const moving = open.step(dt);
+      const off = Math.min(1, open.value / 0.6);
+      const aside = Math.max(0, (open.value - 0.6) / 0.4);
+      slider.position.set(-1.55 * off * closed, -0.3 * aside * closed, 1.3 * aside * closed);
+      slider.rotation.y = 0.35 * aside * closed;
+      return moving;
+    },
+  };
+}
 
 // The white print on the top of the casing
 function makeLabelTexture(): THREE.CanvasTexture {
@@ -30,8 +58,8 @@ function makeLabelTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Builds the 12-component 3D USB Flash Drive inspired directly by the two reference diagrams:
- * brushed aluminum + frosted protective casing, nickel USB Type-A shield with locking cutouts,
+ * Builds the 13-component 3D USB Flash Drive inspired directly by the two reference diagrams:
+ * aluminum casing with a cap over the plug, nickel USB Type-A shield with locking cutouts,
  * white inner pin carrier, 4 gold-plated strips, TVS diodes, LDO regulator, MLCC cluster,
  * 12MHz quartz crystal, QFP controller SoC, TSOP NAND Flash die, activity LED, and FR-4 green PCB.
  */
@@ -43,15 +71,15 @@ export function buildUsbFlashModel(
 
   const parts: BuiltComponentPart[] = [];
 
-  // 1. Outer casing: an anodized aluminium body with a plug collar and a tinted plastic cap with a rounded
-  //    end and a lanyard loop. Local X runs along the drive, the plug is at -X.
+  // The casing and the cap share one cross-section. Local X runs along the drive, the plug is at -X.
   const labelTexture = makeLabelTexture();
-  {
-    const g = new THREE.Group();
-    const width = 1.8; // along Z
-    const height = 0.82; // along Y
-    const wall = 0.09;
-    const corner = 0.26;
+  const width = 1.8; // along Z
+  const height = 0.82; // along Y
+  const wall = 0.09;
+  const corner = 0.26;
+  const hollow = { w: width - wall * 2, h: height - wall * 2, r: 0.16 };
+  // Adds solid or hollow profiles to a group, extruded along X from x0 to x1
+  const profiles = (g: THREE.Group) => {
 
     const outline = (path: THREE.Path, w: number, h: number, r: number) => {
       path.moveTo(-w / 2 + r, -h / 2);
@@ -64,8 +92,7 @@ export function buildUsbFlashModel(
       path.lineTo(-w / 2, -h / 2 + r);
       path.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
     };
-    // A solid or hollow profile of the casing, extruded along X from x0 to x1
-    const section = (
+    return (
       x0: number,
       x1: number,
       material: THREE.Material,
@@ -91,15 +118,25 @@ export function buildUsbFlashModel(
       geometry.translate(x0 + bevel, 0, 0);
       const mesh = new THREE.Mesh(geometry, material);
       g.add(mesh);
-      return mesh;
     };
-    const hollow = { w: width - wall * 2, h: height - wall * 2, r: 0.16 };
+  };
+  // A silver line along both sides
+  const inlays = (g: THREE.Group, from: number, to: number) => {
+    for (const side of [-1, 1]) {
+      const inlay = new THREE.Mesh(new THREE.BoxGeometry(to - from, 0.07, 0.02), palette.nickelSteel);
+      inlay.position.set((from + to) / 2, 0, side * (width / 2));
+      g.add(inlay);
+    }
+  };
 
+  // 1. Outer casing: an anodized aluminium body with a plug collar, a rounded end and a lanyard loop
+  {
+    const g = new THREE.Group();
+    const section = profiles(g);
     section(-2.37, -2.23, palette.anodizedShell, { w: 1.3, h: 0.54, r: 0.04 }); // collar around the plug
-    section(-2.23, 0.95, palette.anodizedShell, hollow); // body
-    section(0.95, 0.99, palette.nickelSteel, hollow); // seam ring
-    section(0.99, 2.14, palette.tintedCap, hollow).renderOrder = 3; // cap
-    section(2.14, 2.36, palette.tintedCap, null, 0.1).renderOrder = 3; // rounded end
+    section(-2.23, 2.1, palette.anodizedShell, hollow); // body
+    section(2.1, 2.14, palette.nickelSteel, hollow); // seam ring
+    section(2.14, 2.36, palette.anodizedShell, null, 0.1); // rounded end
 
     const loop = new THREE.TorusGeometry(0.19, 0.045, 12, 32, Math.PI);
     loop.rotateX(Math.PI / 2);
@@ -108,24 +145,40 @@ export function buildUsbFlashModel(
     eyelet.position.set(2.35, 0, 0);
     g.add(eyelet);
 
+    // The small window that the activity light shines through
+    const lens = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.016, 0.2), palette.tintedCap);
+    lens.position.set(1.63, height / 2, 0.02);
+    g.add(lens);
+
     // Silver inlays along both sides and the printed capacity on top
-    for (const side of [-1, 1]) {
-      const inlay = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.07, 0.02), palette.nickelSteel);
-      inlay.position.set(-0.66, 0, side * (width / 2));
-      g.add(inlay);
-    }
+    inlays(g, -2.01, 1.9);
     const label = new THREE.Mesh(
       new THREE.PlaneGeometry(2.4, 0.6),
       new THREE.MeshStandardMaterial({ map: labelTexture, transparent: true, depthWrite: false, roughness: 0.5 }),
     );
     label.rotation.x = -Math.PI / 2;
-    label.position.set(-0.66, height / 2 + 0.004, 0);
+    label.position.set(-0.5, height / 2 + 0.004, 0);
     g.add(label);
 
     parts.push(registerComponentPart(root, partMeta(device, 'usb-shell'), g, { x: 1.32, y: 0.1, z: 0 }));
   }
 
-  // 2. USB Type-A Metal Connector Shield (hollow nickel-plated steel box with dual square locking holes)
+  // 2. The cap that slides over the plug: open towards the casing, with a rounded closed end. Its pieces
+  //    are in a group of their own, which comes off the plug when the cap is opened.
+  const capSlider = new THREE.Group();
+  {
+    const g = capSlider;
+    const section = profiles(g);
+    section(-0.8, -0.62, palette.anodizedShell, null, 0.08);
+    section(-0.62, 0.76, palette.anodizedShell, { w: 1.34, h: 0.58, r: 0.08 });
+    section(0.76, 0.8, palette.nickelSteel, { w: 1.34, h: 0.58, r: 0.08 });
+    inlays(g, -0.6, 0.74);
+    const cap = new THREE.Group();
+    cap.add(capSlider);
+    parts.push(registerComponentPart(root, partMeta(device, 'usb-cap'), cap, { x: -1.85, y: 0.1, z: 0 }));
+  }
+
+  // 3. USB Type-A Metal Connector Shield (hollow nickel-plated steel box with dual square locking holes)
   {
     const g = new THREE.Group();
     const len = 1.42;
@@ -189,7 +242,7 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-shield'), g, { x: -1.65, y: 0.06, z: 0 }));
   }
 
-  // 3. Inner Plastic Pin Holder (white precision-molded insulator block)
+  // 4. Inner Plastic Pin Holder (white precision-molded insulator block)
   {
     const g = new THREE.Group();
     const tongue = new THREE.Mesh(
@@ -220,7 +273,7 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-holder'), g, { x: -1.55, y: 0.04, z: 0 }));
   }
 
-  // 4. Four Gold-Plated Contact Pins (VBUS, D-, D+, GND)
+  // 5. Four Gold-Plated Contact Pins (VBUS, D-, D+, GND)
   {
     const g = new THREE.Group();
     const pinZPositions = [-0.35, -0.115, 0.115, 0.35];
@@ -247,7 +300,7 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-pins'), g, { x: -1.45, y: 0.06, z: 0 }));
   }
 
-  // 5. TVS ESD Protection Diodes (pair of tiny black SOT-23/DFN surge arrestors near USB entry)
+  // 6. TVS ESD Protection Diodes (pair of tiny black SOT-23/DFN surge arrestors near USB entry)
   {
     const g = new THREE.Group();
     for (const dz of [-0.26, 0.26]) {
@@ -258,13 +311,13 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-tvs'), g, { x: -0.62, y: 0.08, z: 0.16 }));
   }
 
-  // 6. LDO Voltage Regulator (SOT-23-5 / SOIC-8 chip stepping 5V -> 3.3V/1.2V)
+  // 7. LDO Voltage Regulator (SOT-23-5 / SOIC-8 chip stepping 5V -> 3.3V/1.2V)
   {
     const g = buildIcPackage(0.44, 0.13, 0.34, 4, 0, 'LDO', '3.3V', palette);
     parts.push(registerComponentPart(root, partMeta(device, 'usb-ldo'), g, { x: -0.35, y: 0.09, z: -0.24 }));
   }
 
-  // 7. MLCC Ceramic Capacitors (cluster of tan ceramic decoupling caps with silver end-caps)
+  // 8. MLCC Ceramic Capacitors (cluster of tan ceramic decoupling caps with silver end-caps)
   {
     const g = new THREE.Group();
     const positions: Array<[number, number, number]> = [
@@ -283,7 +336,7 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-mlcc'), g, { x: -0.05, y: 0.07, z: 0.08 }));
   }
 
-  // 8. 12MHz Quartz Crystal Oscillator (brushed metallic rounded-oval can on baseplate)
+  // 9. 12MHz Quartz Crystal Oscillator (brushed metallic rounded-oval can on baseplate)
   {
     const g = new THREE.Group();
     const base = new THREE.Mesh(
@@ -303,19 +356,19 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-crystal'), g, { x: 0.42, y: 0.1, z: -0.44 }));
   }
 
-  // 9. Flash Memory Controller SoC (LQFP-48 square package with 48 fine gull-wing pins)
+  // 10. Flash Memory Controller SoC (LQFP-48 square package with 48 fine gull-wing pins)
   {
     const g = buildIcPackage(0.96, 0.15, 0.96, 12, 12, 'CTRL', 'SoC 32b', palette);
     parts.push(registerComponentPart(root, partMeta(device, 'usb-controller'), g, { x: 0.35, y: 0.11, z: 0.02 }));
   }
 
-  // 10. NAND Flash Memory Die (large dark TSOP-48 storage chip)
+  // 11. NAND Flash Memory Die (large dark TSOP-48 storage chip)
   {
     const g = buildIcPackage(1.58, 0.17, 1.18, 22, 0, '3D NAND', '128 GB', palette);
     parts.push(registerComponentPart(root, partMeta(device, 'usb-nand'), g, { x: 1.85, y: 0.12, z: 0.0 }));
   }
 
-  // 11. Activity Status LED (white 0603 SMD housing + glowing emitter dome)
+  // 12. Activity Status LED (white 0603 SMD housing + glowing emitter dome)
   {
     const g = new THREE.Group();
     const housing = new THREE.Mesh(
@@ -340,7 +393,7 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-led'), g, { x: 2.95, y: 0.08, z: 0.02 }));
   }
 
-  // 12. Multi-Layer FR-4 Green PCB (chamfered fiberglass substrate with lanyard cutout & copper traces)
+  // 13. Multi-Layer FR-4 Green PCB (chamfered fiberglass substrate with lanyard cutout & copper traces)
   {
     const g = new THREE.Group();
     const pcbLen = 4.36;
@@ -376,18 +429,26 @@ export function buildUsbFlashModel(
     parts.push(registerComponentPart(root, partMeta(device, 'usb-pcb'), g, { x: 1.195, y: -0.04, z: 0 }));
   }
 
-  // Everything is joined to its place on the board
-  const axes = parts.filter(part => part.id !== 'usb-pcb').map(({ id, basePosition: { x, y, z } }) => ({
-    from: 'usb-pcb',
-    fromPoint: [THREE.MathUtils.clamp(x, -0.9, 3.2), 0, z] as [number, number, number],
-    to: id,
-    toPoint: [x, y, z] as [number, number, number],
-  }));
+  // Everything is joined to its place on the board, the board to the casing it comes out of, and the cap
+  // to the front of the casing
+  const joint: [number, number, number] = [-1.05, 0.1, 0];
+  const bed: [number, number, number] = [1.2, -0.04, 0];
+  const axes = [
+    { from: 'usb-shell', fromPoint: joint, to: 'usb-cap', toPoint: joint },
+    { from: 'usb-shell', fromPoint: bed, to: 'usb-pcb', toPoint: bed },
+    ...parts.filter(part => part.id !== 'usb-pcb' && part.id !== 'usb-cap').map(({ id, basePosition: { x, y, z } }) => ({
+      from: 'usb-pcb',
+      fromPoint: [THREE.MathUtils.clamp(x, -0.9, 3.2), 0, z] as [number, number, number],
+      to: id,
+      toPoint: [x, y, z] as [number, number, number],
+    })),
+  ];
 
   return {
     root,
     parts,
     axes,
+    behaviour: capBehaviour(capSlider),
     dispose: () => {
       disposeHardwareModel({ root, parts, dispose: () => {} });
       labelTexture.dispose();

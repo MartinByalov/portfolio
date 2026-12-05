@@ -1,21 +1,21 @@
 {
-  "id": "it-11-data-41",
+  "id": "it-11-data-44",
   "courseId": "it-11-data",
   "style": "article",
-  "title": "41. Проектиране на база от данни - таблици, типове данни и ключови полета",
+  "title": "44. Проектиране на БД",
   "meta": "11. КЛАС // ИНФОРМАЦИОННИ ТЕХНОЛОГИИ // МОДУЛ 1",
   "themeClass": "theme-blue",
   "icon": "fa-solid fa-database",
   "goal": "Разпознаване на таблици, полета и ключове в MySQL схемата на работеща информационна система.",
   "sections": [
     {
-      "id": "it-11-data-41-s1",
+      "id": "it-11-data-44-s1",
       "kind": "content",
       "title": "От потребност към таблица",
       "blocks": [
         {
           "type": "card",
-          "id": "it-11-data-41-s1-c1",
+          "id": "it-11-data-44-s1-c1",
           "title": "Част от реалната схема",
           "body": [
             {
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "id": "it-11-data-41-task",
+      "id": "it-11-data-44-task",
       "kind": "task",
       "title": "Практическа задача",
       "blocks": [

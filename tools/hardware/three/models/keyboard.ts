@@ -12,6 +12,7 @@ import {
 } from '../modelTypes.js';
 import { BOARD_UNITS_X, BOARD_UNITS_Y, buildKeyLayout } from './keyboardLayout.js';
 import {
+  CAP_BOTTOM,
   CAP_HEIGHT,
   UNIT,
   keyMatrix,
@@ -22,6 +23,7 @@ import {
   placeKey,
   type PlacedKey,
 } from './keyboardParts.js';
+import { keyboardBehaviour } from './keyboardTyping.js';
 
 const PLATE_WIDTH = BOARD_UNITS_X * UNIT + 0.1;
 const PLATE_DEPTH = BOARD_UNITS_Y * UNIT + 0.1;
@@ -57,6 +59,12 @@ export function buildKeyboardModel(
     depthWrite: false,
   });
 
+  // What moves when the keyboard is typed on
+  const caps: THREE.InstancedMesh[] = [];
+  const legendMesh = new THREE.Mesh(legends.geometry, print);
+  const glowGeometry = makeGlowGeometry(keys, 0.019);
+  const leds: THREE.Mesh[] = [];
+
   // 1. Key caps with their printed legends (one instanced mesh for the keys that share a colour and a size)
   {
     const g = new THREE.Group();
@@ -74,13 +82,18 @@ export function buildKeyboardModel(
       const first = group[0];
       if (!first) continue;
       const mesh = new THREE.InstancedMesh(makeKeycapGeometry(first.width, first.depth), toneMats[first.key.tone], group.length);
-      group.forEach((placed, i) => mesh.setMatrixAt(i, keyMatrix(placed)));
+      group.forEach((placed, i) => {
+        mesh.setMatrixAt(i, keyMatrix(placed));
+        mesh.setColorAt(i, new THREE.Color(1, 1, 1));
+      });
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
+      mesh.userData.keys = group.map(placed => keys.indexOf(placed));
+      caps.push(mesh);
       g.add(mesh);
     }
-    g.add(new THREE.Mesh(legends.geometry, print));
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-keycaps'), g, { x: 0, y: 0.32 + CAP_HEIGHT / 2, z: 0 }));
+    g.add(legendMesh);
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-keycaps'), g, { x: 0, y: CAP_BOTTOM + CAP_HEIGHT / 2, z: 0 }));
   }
 
   // 2. Stabilizers under the wide and the tall keys
@@ -96,7 +109,7 @@ export function buildKeyboardModel(
       wire.position.set(0, 0.03, -0.1);
       stabilizer.add(wire);
       for (const side of [-1, 1]) {
-        const housing = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.13, 0.19), palette.whitePlastic);
+        const housing = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.13, 0.19), palette.slatePlastic);
         housing.position.x = side * (span / 2);
         stabilizer.add(housing);
         const stem = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.07, 0.05), palette.accentTerracotta);
@@ -107,27 +120,27 @@ export function buildKeyboardModel(
       if (tall) stabilizer.rotation.y = Math.PI / 2;
       g.add(stabilizer);
     }
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-stabs'), g, { x: 0, y: 0.23, z: 0 }));
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-stabs'), g, { x: 0, y: 0.2, z: 0 }));
   }
 
   // 3. Mechanical switches: dark housings, coloured stems and gold contact pins
+  const stems = new THREE.InstancedMesh(new THREE.BoxGeometry(0.075, 0.1, 0.075), palette.accentTeal, keys.length);
   {
     const g = new THREE.Group();
     const housings = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.14, 0.2), palette.matteBlackPlastic, keys.length);
-    const stems = new THREE.InstancedMesh(new THREE.BoxGeometry(0.075, 0.1, 0.075), palette.accentTeal, keys.length);
     const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.025, 0.1, 0.025), palette.goldPin, keys.length);
     const matrix = new THREE.Matrix4();
     keys.forEach(({ x, z }, i) => {
       housings.setMatrixAt(i, matrix.makeTranslation(x, 0, z));
       stems.setMatrixAt(i, matrix.makeTranslation(x, 0.09, z));
-      pins.setMatrixAt(i, matrix.makeTranslation(x + 0.03, -0.1, z));
+      pins.setMatrixAt(i, matrix.makeTranslation(x + 0.03, -0.12, z));
     });
     for (const mesh of [housings, stems, pins]) {
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
       g.add(mesh);
     }
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-switches'), g, { x: 0, y: 0.22, z: 0 }));
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-switches'), g, { x: 0, y: 0.205, z: 0 }));
   }
 
   // 4. Aluminum switch plate with one cutout for each switch, the backlight and the indicator lights
@@ -150,20 +163,21 @@ export function buildKeyboardModel(
       hole.closePath();
       outer.holes.push(hole);
     }
-    const plateGeometry = new THREE.ExtrudeGeometry(outer, { depth: 0.05, bevelEnabled: false });
+    const plateGeometry = new THREE.ExtrudeGeometry(outer, { depth: 0.03, bevelEnabled: false });
     plateGeometry.rotateX(Math.PI / 2);
     plateGeometry.center();
     g.add(new THREE.Mesh(plateGeometry, plateMetal));
-    g.add(new THREE.Mesh(makeGlowGeometry(keys, 0.029), glow));
+    g.add(new THREE.Mesh(glowGeometry, glow));
 
     // Num Lock, Caps Lock and Scroll Lock above the number pad
     const panelZ = (0.5 - BOARD_UNITS_Y / 2) * UNIT;
-    const panel = new THREE.Mesh(makeRoundedSlabGeometry(1.16, 0.25, 0.17, 0.04, 0.012), palette.softGraphite);
-    panel.position.set(2.775, 0.095, panelZ);
+    const panel = new THREE.Mesh(makeRoundedSlabGeometry(1.16, 0.25, 0.115, 0.04, 0.012), palette.softGraphite);
+    panel.position.set(2.775, 0.072, panelZ);
     g.add(panel);
     for (const offset of [-0.3, 0, 0.3]) {
       const led = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.016, 0.045), palette.ledGlowGreen);
-      led.position.set(2.775 + offset, 0.185, panelZ);
+      led.position.set(2.775 + offset, 0.134, panelZ);
+      leds.push(led);
       g.add(led);
     }
     parts.push(registerComponentPart(root, partMeta(device, 'kb-plate'), g, { x: 0, y: 0.12, z: 0 }));
@@ -173,79 +187,80 @@ export function buildKeyboardModel(
   {
     const g = new THREE.Group();
     const foam = new THREE.Mesh(
-      makeRoundedSlabGeometry(PLATE_WIDTH - 0.06, PLATE_DEPTH - 0.06, 0.07, 0.06, 0.01),
+      makeRoundedSlabGeometry(PLATE_WIDTH - 0.06, PLATE_DEPTH - 0.06, 0.03, 0.06, 0.006),
       palette.poronFoam,
     );
     g.add(foam);
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-foam'), g, { x: 0, y: 0.04, z: 0 }));
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-foam'), g, { x: 0, y: 0.085, z: 0 }));
   }
 
   // 5. Hot-Swap Diode-Matrix PCB
   {
     const g = new THREE.Group();
     const board = new THREE.Mesh(
-      makeRoundedSlabGeometry(PLATE_WIDTH - 0.03, PLATE_DEPTH - 0.03, 0.08, 0.08, 0.01),
+      makeRoundedSlabGeometry(PLATE_WIDTH - 0.03, PLATE_DEPTH - 0.03, 0.04, 0.08, 0.008),
       palette.pcbDark,
     );
     g.add(board);
 
     // Hot-swap sockets under the board and a light-emitting diode on top of it for every key
-    const sockGeo = new THREE.BoxGeometry(0.15, 0.04, 0.075);
+    const sockGeo = new THREE.BoxGeometry(0.15, 0.025, 0.075);
     const sockets = new THREE.InstancedMesh(sockGeo, palette.goldPin, keys.length);
     const matrix = new THREE.Matrix4();
-    keys.forEach(({ x, z }, i) => sockets.setMatrixAt(i, matrix.makeTranslation(x, -0.05, z)));
+    keys.forEach(({ x, z }, i) => sockets.setMatrixAt(i, matrix.makeTranslation(x, -0.03, z)));
     sockets.instanceMatrix.needsUpdate = true;
     sockets.computeBoundingSphere();
     g.add(sockets);
-    g.add(new THREE.Mesh(makeDiodeGeometry(keys, 0.043), light));
+    g.add(new THREE.Mesh(makeDiodeGeometry(keys, 0.023), light));
 
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-pcb'), g, { x: 0, y: -0.06, z: 0 }));
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-pcb'), g, { x: 0, y: 0.045, z: 0 }));
   }
 
   // 6. Keyboard ARM MCU Controller
   {
-    const g = buildIcPackage(0.68, 0.11, 0.68, 10, 10, 'ARM M4', 'QMK 1kHz', palette);
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-mcu'), g, { x: -1.7, y: 0.02, z: -0.42 }));
+    const g = buildIcPackage(0.68, 0.04, 0.68, 10, 10, 'ARM M4', 'QMK 1kHz', palette);
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-mcu'), g, { x: -1.7, y: 0.085, z: -0.42 }));
   }
 
   // 7. USB-C Daughterboard
   {
     const g = new THREE.Group();
     const subPcb = new THREE.Mesh(
-      makeRoundedSlabGeometry(0.92, 0.56, 0.07, 0.05, 0.01),
+      makeRoundedSlabGeometry(0.92, 0.56, 0.03, 0.05, 0.006),
       palette.pcbGreen,
     );
     g.add(subPcb);
 
     const usbPort = new THREE.Mesh(
-      makeRoundedSlabGeometry(0.38, 0.34, 0.14, 0.06, 0.015),
+      makeRoundedSlabGeometry(0.38, 0.34, 0.085, 0.06, 0.012),
       palette.nickelSteel,
     );
-    usbPort.position.set(0, 0.08, -0.18);
+    usbPort.position.set(0, 0.058, -0.18);
     g.add(usbPort);
 
-    const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.065, 0.02), palette.matteBlackPlastic);
-    mouth.position.set(0, 0.08, -0.352);
+    const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.042, 0.02), palette.matteBlackPlastic);
+    mouth.position.set(0, 0.058, -0.352);
     g.add(mouth);
 
     const jst = new THREE.Mesh(
-      new THREE.BoxGeometry(0.28, 0.11, 0.14),
+      new THREE.BoxGeometry(0.28, 0.055, 0.14),
       palette.whitePlastic,
     );
-    jst.position.set(0, 0.07, 0.14);
+    jst.position.set(0, 0.04, 0.14);
     g.add(jst);
 
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-usbc'), g, { x: -2.1, y: -0.12, z: -0.78 }));
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-usbc'), g, { x: -2.1, y: 0.015, z: -0.725 }));
   }
 
-  // 8. CNC Machined Aluminum Bottom Case with Brass Weight
+  // 8. CNC Machined Aluminum Bottom Case with Brass Weight. It is a flat tray: its rim ends just above
+  //    the switch plate and the key caps sit right over it, about as high as the case itself.
   {
     const g = new THREE.Group();
     const base = new THREE.Mesh(
-      makeRoundedSlabGeometry(PLATE_WIDTH + 0.31, PLATE_DEPTH + 0.3, 0.22, 0.14, 0.04),
+      makeRoundedSlabGeometry(PLATE_WIDTH + 0.09, PLATE_DEPTH + 0.09, 0.035, 0.08, 0.006),
       caseMetal,
     );
-    base.position.y = 0.07;
+    base.position.y = -0.0175;
     g.add(base);
 
     // The wall around the plate, the switches and the board
@@ -261,32 +276,32 @@ export function buildKeyboardModel(
       path.quadraticCurveTo(-w / 2, -d / 2, -w / 2 + r, -d / 2);
     };
     const ring = new THREE.Shape();
-    outline(ring, PLATE_WIDTH + 0.25, PLATE_DEPTH + 0.24, 0.13);
+    outline(ring, PLATE_WIDTH + 0.14, PLATE_DEPTH + 0.14, 0.1);
     const inside = new THREE.Path();
-    outline(inside, PLATE_WIDTH + 0.05, PLATE_DEPTH + 0.05, 0.05);
+    outline(inside, PLATE_WIDTH + 0.03, PLATE_DEPTH + 0.03, 0.05);
     ring.holes.push(inside);
     const wallGeo = new THREE.ExtrudeGeometry(ring, {
-      depth: 0.45,
+      depth: 0.175,
       bevelEnabled: true,
-      bevelSize: 0.03,
-      bevelThickness: 0.03,
+      bevelSize: 0.015,
+      bevelThickness: 0.015,
       bevelSegments: 3,
       curveSegments: 12,
     });
     wallGeo.rotateX(-Math.PI / 2);
     const wall = new THREE.Mesh(wallGeo, caseMetal);
-    wall.position.y = 0.18;
+    wall.position.y = -0.02;
     g.add(wall);
 
     // Embedded brass acoustic weight strip on bottom
     const weight = new THREE.Mesh(
-      makeRoundedSlabGeometry(3.6, 0.9, 0.06, 0.08, 0.01),
+      makeRoundedSlabGeometry(3.6, 0.9, 0.04, 0.08, 0.01),
       palette.brassWeight,
     );
-    weight.position.set(0, -0.05, 0);
+    weight.position.set(0, -0.019, 0);
     g.add(weight);
 
-    parts.push(registerComponentPart(root, partMeta(device, 'kb-case'), g, { x: 0, y: -0.34, z: 0 }));
+    parts.push(registerComponentPart(root, partMeta(device, 'kb-case'), g, { x: 0, y: 0, z: 0 }));
   }
 
   // The corners of the key caps sit over the corners of the case
@@ -295,10 +310,11 @@ export function buildKeyboardModel(
   return {
     root,
     parts,
+    behaviour: keyboardBehaviour({ keys, caps, stems, legends: legendMesh, glow: glowGeometry, leds }),
     axes: [
-      ...corners.map(([x, z]) => ({ from: 'kb-case', fromPoint: [x, 0.3, z] as [number, number, number], to: 'kb-keycaps', toPoint: [x, 0.34, z] as [number, number, number] })),
-      { from: 'kb-pcb', fromPoint: [-1.7, -0.02, -0.42], to: 'kb-mcu', toPoint: [-1.7, 0.02, -0.42] },
-      { from: 'kb-case', fromPoint: [-2.1, -0.16, -0.78], to: 'kb-usbc', toPoint: [-2.1, -0.12, -0.78] },
+      ...corners.map(([x, z]) => ({ from: 'kb-case', fromPoint: [x, 0.02, z] as [number, number, number], to: 'kb-keycaps', toPoint: [x, CAP_BOTTOM + 0.02, z] as [number, number, number] })),
+      { from: 'kb-pcb', fromPoint: [-1.7, 0.045, -0.42], to: 'kb-mcu', toPoint: [-1.7, 0.085, -0.42] },
+      { from: 'kb-case', fromPoint: [-2.1, -0.02, -0.725], to: 'kb-usbc', toPoint: [-2.1, 0.015, -0.725] },
     ],
     dispose: () => {
       disposeHardwareModel({ root, parts, dispose: () => {} });

@@ -21,6 +21,7 @@ import * as AppleVsPravetzComparator from './apple-vs-pravetz-comparator.js';
 import * as Infographic from './infographic.js';
 import * as Tag from './tag.js';
 import { renderComponent, initComponent } from '../renderer/registry.js';
+import { formatInline } from '../utils/course-text.js';
 
 function esc(s: unknown) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -188,13 +189,13 @@ function renderQuizBlock(b: any) {
     const options = (q.options || []).map((opt: any, oi: any) =>
       '<label>'
       + '<input type="radio" name="' + esc(b.id || 'quiz') + '-q' + qi + '" value="' + oi + '">'
-      + esc(opt)
+      + formatInline(opt)
       + '</label>'
     ).join('');
 
-    const qText = /^\d+[\.\)]\s*/.test(q.question) ? esc(q.question) : (qi + 1) + '. ' + esc(q.question);
+    const qText = /^\d+[\.\)]\s*/.test(q.question) ? formatInline(q.question) : (qi + 1) + '. ' + formatInline(q.question);
     const expl = q.explanation
-      ? '<div class="quiz-explanation" style="display:none;"><i class="fas fa-lightbulb"></i> <span>' + esc(q.explanation) + '</span></div>'
+      ? '<div class="quiz-explanation" style="display:none;"><i class="fas fa-lightbulb"></i> <span>' + formatInline(q.explanation) + '</span></div>'
       : '';
 
     return '<div class="quiz-question" data-correct="' + esc(q.correctIndex) + '">'

@@ -48,6 +48,10 @@ import * as MobileBatteryOptimizer from '../components/mobile-battery-optimizer.
 import * as StepBlock from '../components/step-block.js';
 import * as It10Sandbox from '../components/it10-sandbox.js';
 
+// IT 11 - spreadsheets and charts
+import * as SheetLab from '../components/sheet-lab.js';
+import * as ChartLab from '../components/chart-lab.js';
+
 // IT 8 - Lesson 2.6
 import * as PeripheralInstallLab from '../components/peripheral-install-lab.js';
 import * as MillionaireQuiz from '../components/millionaire-quiz.js';
@@ -160,6 +164,8 @@ const registry: Record<string, ComponentModule> = {
 
   'code-playground': CodePlayground,
   'it10-sandbox': It10Sandbox,
+  'sheet-lab': SheetLab,
+  'chart-lab': ChartLab,
 
 
 

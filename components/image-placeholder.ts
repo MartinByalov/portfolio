@@ -44,6 +44,8 @@ export function render(comp: ComponentData) {
   const isMini = comp.size === 'mini' || comp.variant === 'mini' || comp.size === 'compact' || comp.variant === 'compact';
   const isFloat = comp.float === 'right' || comp.align === 'right';
   const hideMetadata = comp.hideMetadata === true;
+  // no caption under the loaded picture, while the empty placeholder still says what the picture must show
+  const hideCaption = hideMetadata || comp.hideCaption === true;
 
   const { fullPath, relativePath, fileName } = getCleanMediaInfo(rawPath);
   const displayTitle = comp.label || comp.title || alt;
@@ -120,7 +122,7 @@ export function render(comp: ComponentData) {
         </div>
         <div class="image-placeholder-note" style="margin-top: 12px; font-size: 0.8rem; color: #64748b;">* Очакван файл: ${esc(displayFile || alt)}</div>
       </div>
-      ${!hideMetadata && (alt || cleanDesc) ? `
+      ${!hideCaption && (alt || cleanDesc) ? `
         <p class="image-placeholder-caption" style="margin-top: 0.6rem; font-size: 0.88rem; color: #64748b; text-align: center;">
           <strong>${esc(alt)}</strong>${cleanDesc ? ' - ' + esc(cleanDesc) : ''}
           ${fileName ? `<span class="lesson-media-file-tag" title="Очакван файл"><i class="${fileIcon}"></i> Файл: ${esc(fileName)}</span>` : ''}

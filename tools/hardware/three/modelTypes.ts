@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { HardwareComponentMeta, HardwareDeviceMeta, Vec3Tuple } from '../data/types.js';
+import type { Behaviour } from './behaviour.js';
 import type { MaterialPalette } from './materials.js';
 
 export interface BuiltComponentPart {
@@ -22,6 +23,7 @@ export interface BuiltHardwareModel {
   root: THREE.Group;
   parts: BuiltComponentPart[];
   axes?: AssemblyAxis[];
+  behaviour?: Behaviour;
   dispose: () => void;
 }
 

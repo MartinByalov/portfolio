@@ -7,6 +7,7 @@ import type { HardwareDeviceMeta, Lang, ProjectedAnchor } from '../data/types.js
 import { assembledShare, computeExplodedPosition, layoutCalloutLabels } from '../logic/hardware.js';
 import { createAnchorFinder, type Anchors } from './anchors.js';
 import { createAssemblyLines, type AssemblyLines } from './assemblyLines.js';
+import type { Control, Drag } from './behaviour.js';
 import { createCalloutLayer } from './callouts.js';
 import { afterDraw, createRenderer, detectSoftwareGl } from './gl.js';
 import { createMaterialPalette } from './materials.js';
@@ -35,6 +36,17 @@ export interface Viewport {
   focusComponent: (id: string) => void;
   capturePreview: (id: string) => string | null;
   resetCamera: () => void;
+  /** Presses or lets go a key of a device that has keys. Returns false when it has no such key. */
+  key: (code: string, down: boolean, capsLock: boolean, numLock: boolean) => boolean;
+  releaseAll: () => void;
+}
+
+/** Where the pointer was last, while it drags a part along a direction on the screen */
+interface Pull {
+  x: number;
+  y: number;
+  along: THREE.Vector2;
+  turned: boolean;
 }
 
 // The orange of the site
@@ -123,6 +135,8 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
   // The selected part when others hide it: all the others then turn see-through
   let covered: BuiltComponentPart | null = null;
   let meshes: THREE.Mesh[] = [];
+  // The control that is being held down, and where the pointer took hold of it
+  let held: { control: Control; x: number; y: number; pull: Pull | null } | null = null;
   let currentExploded = state().exploded;
   let targetExploded = state().exploded;
   let hoveredId: string | null = null;
@@ -162,7 +176,8 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
     placeParts(factor);
     lines?.update();
     const closed = assembledShare(factor, state().device.defaultExploded);
-    model.root.position.set(closedShift.x * closed, 0, closedShift.z * closed);
+    model.root.position.copy(closedShift).multiplyScalar(closed);
+    shadow.position.y = state().device.shadowY + closedShift.y * closed;
     // The camera comes closer as the device closes, keeping the turn and the zoom the user chose
     const next = zoomAt(factor);
     camera.position.sub(controls.target).multiplyScalar(next / zoom).add(controls.target);
@@ -297,6 +312,12 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
         }
       }
 
+      const { device } = state();
+      if (model?.behaviour?.update(dt, assembledShare(currentExploded, device.defaultExploded))) {
+        applyLooks();
+        more = true;
+      }
+
       if (controls.update() && !softwareGl) more = true;
       renderer.render(scene, camera);
       projectCallouts();
@@ -322,6 +343,7 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
       model.dispose();
     }
     hoveredId = null;
+    held = null;
     covered = null;
     tooltip.hidden = true;
     callouts.clear();
@@ -367,23 +389,81 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
     requestRender();
   }
 
-  function pick(event: PointerEvent): string | null {
+  function aim(event: MouseEvent): boolean {
     const rect = canvas.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return null;
+    if (rect.width <= 0 || rect.height <= 0) return false;
     pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(pointer, camera);
+    return true;
+  }
+
+  const isFadedId = (id: unknown) => Boolean(model?.parts.some(part => part.id === id && isFaded(part)));
+
+  // With the labels off the device works: what lies under the pointer may be pressed
+  function controlAt(event: MouseEvent): Control | null {
+    const behaviour = model?.behaviour;
+    if (!behaviour || state().showLabels || !aim(event)) return null;
+    const hits = raycaster.intersectObjects([...meshes, ...behaviour.targets], false);
+    // A button on a see-through shell can still be pressed, and so can one that is seen through the shell
+    const [first] = hits;
+    const solid = hits.find(found => !isFadedId(found.object.userData.componentId));
+    return (first ? behaviour.find(first) : null) ?? (solid ? behaviour.find(solid) : null);
+  }
+
+  // Something on the device changed
+  function touched() {
+    applyLooks();
+    requestRender();
+  }
+
+  function letGo(done: boolean) {
+    if (!held) return;
+    const { control } = held;
+    if (held.pull) controls.enabled = true;
+    held = null;
+    control.release(done);
+    touched();
+  }
+
+  // The direction on the screen in which a dragged part is pushed. Seen head-on it has none, so up is used.
+  function onScreen({ part, along }: Drag): THREE.Vector2 {
+    const { w, h } = size();
+    model?.root.updateMatrixWorld(true);
+    const from = part.getWorldPosition(new THREE.Vector3());
+    const to = from.clone().add(along).project(camera);
+    from.project(camera);
+    const direction = new THREE.Vector2((to.x - from.x) * w, (from.y - to.y) * h);
+    return direction.length() < 20 ? direction.set(0, -1) : direction.normalize();
+  }
+
+  // Works the held part with the movement of the pointer
+  function drag(event: PointerEvent) {
+    const pull = held?.pull;
+    const moved = held?.control.drag;
+    if (!held || !pull || !moved) return;
+    // A small shake of the hand still counts as a press
+    if (!pull.turned && Math.hypot(event.clientX - held.x, event.clientY - held.y) <= 6) return;
+    pull.turned = true;
+    moved.move((event.clientX - pull.x) * pull.along.x + (event.clientY - pull.y) * pull.along.y);
+    pull.x = event.clientX;
+    pull.y = event.clientY;
+    tooltip.hidden = true;
+    touched();
+  }
+
+  function pick(event: PointerEvent): string | null {
+    if (!aim(event)) return null;
     const ids = raycaster.intersectObjects(meshes, false)
       .map(hit => hit.object.userData.componentId as unknown)
       .filter(id => typeof id === 'string');
     // Through a see-through shell the click reaches the part behind it
-    const solid = ids.find(id => !model?.parts.some(part => part.id === id && isFaded(part)));
+    const solid = ids.find(id => !isFadedId(id));
     return solid ?? ids[0] ?? null;
   }
 
   function hover(id: string | null) {
     if (id === hoveredId) return;
     hoveredId = id;
-    canvas.style.cursor = id ? 'pointer' : 'grab';
     applyLooks();
     requestRender();
   }
@@ -392,30 +472,83 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
   let downX = 0;
   let downY = 0;
   let lastHover = 0;
+  function showTooltip(event: MouseEvent, text: string) {
+    const rect = container.getBoundingClientRect();
+    tooltip.hidden = false;
+    tooltip.textContent = text;
+    tooltip.style.transform = `translate(${Math.round(event.clientX - rect.left + 14)}px, ${Math.round(event.clientY - rect.top - 12)}px)`;
+  }
+
+  function point(event: PointerEvent) {
+    const control = controlAt(event);
+    if (control) {
+      hover(null);
+      canvas.style.cursor = 'pointer';
+      showTooltip(event, control.label()[state().lang]);
+      return;
+    }
+    const id = pick(event);
+    hover(id);
+    canvas.style.cursor = id ? 'pointer' : 'grab';
+    const { device, lang, selectedId } = state();
+    const part = device.components.find(c => c.id === id);
+    if (part && id !== selectedId) showTooltip(event, `${part.index}. ${part.shortName[lang]}`);
+    else tooltip.hidden = true;
+  }
+
   canvas.addEventListener('pointerdown', event => {
     downX = event.clientX;
     downY = event.clientY;
     tooltip.hidden = true;
+    letGo(false);
+    const control = controlAt(event);
+    if (!control) return;
+    const { clientX: x, clientY: y } = event;
+    held = { control, x, y, pull: control.drag ? { x, y, along: onScreen(control.drag), turned: false } : null };
+    // The view stays still while a part is being dragged
+    if (held.pull) controls.enabled = false;
+    control.press();
+    touched();
   });
   canvas.addEventListener('pointerup', event => {
-    if (event.button === 0 && Math.hypot(event.clientX - downX, event.clientY - downY) <= 6) events.select(pick(event));
+    const still = Math.hypot(event.clientX - downX, event.clientY - downY) <= 6;
+    if (held) {
+      letGo(still && !held.pull?.turned);
+      point(event);
+    } else if (event.button === 0 && still) {
+      events.select(pick(event));
+    }
+  });
+  window.addEventListener('pointerup', () => letGo(false));
+  window.addEventListener('pointercancel', () => letGo(false));
+  // Keeps the middle button from starting the scrolling of the page while it drags a part
+  canvas.addEventListener('mousedown', event => {
+    if (held?.pull && event.button === 1) event.preventDefault();
   });
   canvas.addEventListener('pointermove', event => {
+    if (held?.pull) {
+      drag(event);
+      return;
+    }
+    // A drag turns the view instead of pressing
+    if (held && Math.hypot(event.clientX - held.x, event.clientY - held.y) > 6) letGo(false);
     const now = performance.now();
     if (now - lastHover < 50) return;
     lastHover = now;
-    const id = pick(event);
-    hover(id);
-    const { device, lang, selectedId } = state();
-    const part = device.components.find(c => c.id === id);
-    tooltip.hidden = !part || id === selectedId;
-    if (!part) return;
-    const rect = container.getBoundingClientRect();
-    tooltip.textContent = `${part.index}. ${part.shortName[lang]}`;
-    tooltip.style.transform = `translate(${Math.round(event.clientX - rect.left + 14)}px, ${Math.round(event.clientY - rect.top - 12)}px)`;
+    point(event);
   });
+  // Over a wheel of the device the scrolling turns that wheel and does not zoom
+  container.addEventListener('wheel', event => {
+    const control = controlAt(event);
+    if (!control?.wheel || event.deltaY === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    control.wheel(event.deltaY > 0 ? 1 : -1);
+    touched();
+  }, { capture: true, passive: false });
   canvas.addEventListener('pointerleave', () => {
     tooltip.hidden = true;
+    canvas.style.cursor = 'grab';
     hover(null);
   });
   canvas.addEventListener('webglcontextlost', event => {
@@ -427,6 +560,18 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
     requestRender();
   });
   canvas.style.cursor = 'grab';
+
+  // Lights that change on their own are redrawn about thirty times a second, apart from the moves of the view
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let shone = 0;
+  function shine(now: number) {
+    requestAnimationFrame(shine);
+    if (!model?.behaviour?.shimmer || calm.matches || now - shone < 32) return;
+    model.behaviour.shimmer(Math.min(0.1, (now - shone) / 1000));
+    shone = now;
+    if (!busy) renderer.render(scene, camera);
+  }
+  if (!softwareGl) requestAnimationFrame(shine);
 
   controls.addEventListener('start', () => { movingCamera = false; });
   controls.addEventListener('change', requestRender);
@@ -462,6 +607,17 @@ export function createViewport(container: HTMLElement, state: () => ViewState, e
       const url = part ? capturer.capturePart(part) : null;
       if (url) previews.set(key, url);
       return url;
+    },
+    key(code, down, capsLock, numLock) {
+      const behaviour = model?.behaviour;
+      if (!behaviour?.key || state().showLabels || !behaviour.key(code, down, capsLock, numLock)) return false;
+      touched();
+      return true;
+    },
+    releaseAll() {
+      letGo(false);
+      model?.behaviour?.releaseAll?.();
+      touched();
     },
     resetCamera() {
       const { device } = state();

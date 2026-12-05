@@ -3,282 +3,166 @@ import type { HardwareDeviceMeta } from '../../data/types.js';
 import type { MaterialPalette } from '../materials.js';
 import {
   buildIcPackage,
+  buildSmdCapacitor,
   disposeHardwareModel,
   partMeta,
-  makeRoundedSlabGeometry,
   registerComponentPart,
+  type AssemblyAxis,
   type BuiltComponentPart,
   type BuiltHardwareModel,
 } from '../modelTypes.js';
-import { buildPaperCassette, buildPrinterCover } from './printerCase.js';
+import { buildBase, buildBody, buildOutputTray, buildRearTray, buildScannerUnit } from './printerCase.js';
+import { makeKit, makePrinterMaterials, type Kit } from './printerKit.js';
+import {
+  buildBelt,
+  buildCarriageMotor,
+  buildEncoderStrip,
+  buildFeedRollers,
+  buildInkTanks,
+  buildInkTubes,
+  buildMaintenanceStation,
+  buildPickupRoller,
+  buildPrinthead,
+  buildWastePad,
+} from './printerMechanics.js';
+import { printerBehaviour } from './printerWork.js';
+
+/** Places a finished component, such as a chip, inside a part */
+function mount(kit: Kit, piece: THREE.Group, x: number, y: number, z: number) {
+  piece.position.set(x - kit.centre[0], y - kit.centre[1], z - kit.centre[2]);
+  kit.group.add(piece);
+}
+
+/** The small board under the control panel: a button switch under every key and the cable to the mainboard */
+function buildPanelBoard(palette: MaterialPalette): Kit {
+  const kit = makeKit([-1.56, 0.43, 1.31]);
+  const { box, rod, slab } = kit;
+  slab(1.42, 0.44, 0.035, 0.05, palette.pcbGreen, -1.56, 0.41, 1.31);
+  for (const [x, z] of [[-2.18, 1.23], [-2.18, 1.44], [-1.98, 1.44], [-1.08, 1.2], [-1.08, 1.42], [-0.92, 1.2], [-0.92, 1.42]] as const) {
+    box(0.1, 0.035, 0.1, palette.nickelSteel, x, 0.445, z);
+    rod(0.028, 0.025, 'y', palette.matteBlackPlastic, x, 0.47, z);
+  }
+  mount(kit, buildIcPackage(0.22, 0.05, 0.22, 7, 7, 'KEY', 'MCU', palette), -1.82, 0.455, 1.31);
+  box(0.5, 0.05, 0.07, palette.whitePlastic, -1.46, 0.45, 1.18);
+  box(0.16, 0.012, 0.34, palette.whitePlastic, -1.46, 0.435, 0.98);
+  return kit;
+}
+
+/** The main board with the processor, the memory and the connectors of the mechanism */
+function buildMainboard(palette: MaterialPalette): Kit {
+  const kit = makeKit([-0.2, -0.84, -0.72]);
+  const { box, rod, slab } = kit;
+  slab(1.74, 1.16, 0.05, 0.06, palette.pcbGreen, -0.2, -0.85, -0.72);
+  mount(kit, buildIcPackage(0.44, 0.08, 0.44, 12, 12, 'SoC', 'PRINT', palette), -0.3, -0.775, -0.72);
+  mount(kit, buildIcPackage(0.36, 0.07, 0.24, 10, 0, 'RAM', '128 MB', palette), 0.22, -0.78, -0.92);
+  mount(kit, buildIcPackage(0.26, 0.07, 0.2, 4, 0, 'FLASH', '', palette), 0.22, -0.78, -0.5);
+  mount(kit, buildIcPackage(0.24, 0.07, 0.24, 6, 6, 'DRV', '', palette), -0.82, -0.78, -0.96);
+  for (let i = 0; i < 6; i++) mount(kit, buildSmdCapacitor(0.11, 0.05, 0.065, palette), -0.7 + i * 0.15, -0.8, -0.34);
+  for (const x of [-0.92, -0.76]) rod(0.062, 0.12, 'y', palette.brushedAluminum, x, -0.77, -0.45);
+  for (const x of [-0.78, -0.36, 0.06, 0.46]) box(0.28, 0.075, 0.09, palette.whitePlastic, x, -0.79, -1.22);
+  box(0.09, 0.075, 0.4, palette.whitePlastic, 0.58, -0.79, -0.55);
+  box(0.4, 0.06, 0.07, palette.whitePlastic, 0.1, -0.795, -0.2);
+  return kit;
+}
+
+/** The power supply in its perforated metal box */
+function buildPowerSupply(palette: MaterialPalette): Kit {
+  const kit = makeKit([-1.76, -0.68, -1.12]);
+  const { box, slab } = kit;
+  slab(0.74, 0.82, 0.44, 0.04, palette.brushedAluminum, -1.76, -0.69, -1.12);
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 6; j++) box(0.075, 0.008, 0.045, palette.matteBlackPlastic, -1.99 + i * 0.15, -0.468, -1.43 + j * 0.095);
+  }
+  for (let i = 0; i < 5; i++) box(0.055, 0.2, 0.008, palette.matteBlackPlastic, -1.98 + i * 0.11, -0.67, -0.706);
+  box(0.24, 0.006, 0.18, palette.psuSafetyYellow, -1.58, -0.466, -0.83);
+  // The socket of the power cable
+  box(0.3, 0.2, 0.05, palette.matteBlackPlastic, -1.76, -0.7, -1.545);
+  for (const x of [-1.84, -1.68]) box(0.04, 0.07, 0.02, palette.nickelSteel, x, -0.7, -1.575);
+  box(0.12, 0.08, 0.16, palette.whitePlastic, -1.36, -0.76, -0.95);
+  return kit;
+}
+
+/** The small board with the USB socket and the wireless module */
+function buildWifiBoard(palette: MaterialPalette): Kit {
+  const kit = makeKit([1.65, -0.76, -1.27]);
+  const { box, slab } = kit;
+  slab(0.7, 0.5, 0.045, 0.04, palette.pcbDark, 1.65, -0.78, -1.27);
+  slab(0.28, 0.24, 0.07, 0.03, palette.nickelSteel, 1.5, -0.725, -1.18);
+  // The antenna drawn on the board
+  for (let i = 0; i < 5; i++) {
+    box(0.03, 0.008, 0.15, palette.goldPin, 1.74 + i * 0.055, -0.754, -1.1);
+    if (i < 4) box(0.055, 0.008, 0.03, palette.goldPin, 1.767 + i * 0.055, -0.754, i % 2 === 0 ? -1.04 : -1.16);
+  }
+  slab(0.24, 0.24, 0.19, 0.03, palette.nickelSteel, 1.82, -0.66, -1.42);
+  box(0.15, 0.11, 0.012, palette.matteBlackPlastic, 1.82, -0.66, -1.545);
+  box(0.26, 0.07, 0.08, palette.whitePlastic, 1.46, -0.72, -1.43);
+  return kit;
+}
 
 /**
- * Builds an 8-component 3D Laser Printer:
- * top housing & output tray, laser scanner unit (LSU with spinning polygon mirror),
- * toner cartridge, cyan-green OPC photoconductor drum, heated terracotta fuser assembly,
- * feed rollers & stepper motor drivetrain, formatter control PCB, and input paper tray.
+ * Builds a multifunction ink tank printer in 19 parts: scanner unit, control panel board, ink tanks and tubes,
+ * printhead, belt, motor and encoder strip, mainboard, power supply, rollers, waste ink pad, maintenance
+ * station, base, USB and Wi-Fi board, the two paper trays and the middle housing.
  */
 export function buildPrinterModel(
   device: HardwareDeviceMeta,
   palette: MaterialPalette,
 ): BuiltHardwareModel {
   const root = new THREE.Group();
-
   const parts: BuiltComponentPart[] = [];
+  const materials = makePrinterMaterials(palette);
 
-  // 1. Top cover with the output tray, the control panel and the front door
-  const cover = buildPrinterCover(palette);
-  parts.push(registerComponentPart(root, partMeta(device, 'prn-top'), cover.group, { x: 0, y: 0.92, z: 0 }));
-
-  // 2. Laser Scanner Unit (LSU: optical box, spinning hexagonal polygon mirror, laser diode & f-theta lens)
-  {
-    const g = new THREE.Group();
-    const boxBase = new THREE.Mesh(
-      makeRoundedSlabGeometry(2.2, 1.15, 0.16, 0.08, 0.02),
-      palette.matteBlackPlastic,
-    );
-    g.add(boxBase);
-
-    // Spinning hexagonal silver polygon mirror on brushless hub
-    const polyMirror = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.26, 0.26, 0.14, 6),
-      palette.nickelSteel,
-    );
-    polyMirror.position.set(0, 0.16, -0.15);
-    g.add(polyMirror);
-
-    const mirrorHub = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.11, 0.11, 0.2, 14),
-      palette.brassWeight,
-    );
-    mirrorHub.position.set(0, 0.17, -0.15);
-    g.add(mirrorHub);
-
-    // Laser diode barrel aimed at polygon mirror
-    const diode = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.08, 0.08, 0.34, 14),
-      palette.copperCoil,
-    );
-    diode.rotation.z = Math.PI / 2;
-    diode.position.set(-0.78, 0.16, -0.15);
-    g.add(diode);
-
-    // Curved f-theta optical focusing lens bar
-    const fThetaLens = new THREE.Mesh(
-      makeRoundedSlabGeometry(1.65, 0.18, 0.18, 0.06, 0.02),
-      palette.opticalAcrylic,
-    );
-    fThetaLens.position.set(0, 0.16, 0.32);
-    fThetaLens.renderOrder = 2;
-    g.add(fThetaLens);
-
-    parts.push(registerComponentPart(root, partMeta(device, 'prn-laser'), g, { x: 0, y: 0.42, z: -0.25 }));
+  const scanner = buildScannerUnit(palette, materials);
+  const kits: Array<[string, Kit]> = [
+    ['prn-scanner', scanner],
+    ['prn-panel', buildPanelBoard(palette)],
+    ['prn-tank', buildInkTanks(palette, materials)],
+    ['prn-tubes', buildInkTubes(palette, materials)],
+    ['prn-head', buildPrinthead(palette, materials)],
+    ['prn-belt', buildBelt(palette)],
+    ['prn-motor', buildCarriageMotor(palette)],
+    ['prn-encoder', buildEncoderStrip(palette, materials)],
+    ['prn-pcb', buildMainboard(palette)],
+    ['prn-psu', buildPowerSupply(palette)],
+    ['prn-feed', buildFeedRollers(palette)],
+    ['prn-pickup', buildPickupRoller(palette)],
+    ['prn-waste', buildWastePad(palette, materials)],
+    ['prn-maint', buildMaintenanceStation(palette, materials)],
+    ['prn-base', buildBase(palette, materials)],
+    ['prn-wifi', buildWifiBoard(palette)],
+    ['prn-rear', buildRearTray(palette, materials)],
+    ['prn-out', buildOutputTray(palette, materials)],
+    ['prn-body', buildBody(palette, materials)],
+  ];
+  for (const [id, { group, centre: [x, y, z] }] of kits) {
+    parts.push(registerComponentPart(root, partMeta(device, id), group, { x, y, z }));
   }
 
-  // 3. Toner Cartridge & Magnetic Developer Roller
-  {
-    const g = new THREE.Group();
-    const hopper = new THREE.Mesh(
-      makeRoundedSlabGeometry(2.55, 0.72, 0.56, 0.16, 0.03),
-      palette.matteBlackPlastic,
-    );
-    g.add(hopper);
-
-    // Top pull handle
-    const handle = new THREE.Mesh(
-      makeRoundedSlabGeometry(1.1, 0.14, 0.1, 0.04, 0.01),
-      palette.slatePlastic,
-    );
-    handle.position.set(0, 0.32, 0.16);
-    g.add(handle);
-
-    // Magnetic developer roller exposed along back edge
-    const devRoller = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.13, 0.13, 2.38, 20),
-      palette.nickelSteel,
-    );
-    devRoller.rotation.z = Math.PI / 2;
-    devRoller.position.set(0, -0.06, -0.34);
-    g.add(devRoller);
-
-    // Side drive gear
-    const gear = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.22, 0.22, 0.12, 16),
-      palette.whitePlastic,
-    );
-    gear.rotation.z = Math.PI / 2;
-    gear.position.set(-1.32, -0.02, -0.1);
-    g.add(gear);
-
-    parts.push(registerComponentPart(root, partMeta(device, 'prn-toner'), g, { x: 0, y: 0.08, z: 0.58 }));
-  }
-
-  // 4. OPC Photoconductor Drum (gleaming metallic teal/cyan-green cylinder)
-  {
-    const g = new THREE.Group();
-    const drum = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.26, 0.26, 2.46, 28),
-      palette.opcDrumCyan,
-    );
-    drum.rotation.z = Math.PI / 2;
-    g.add(drum);
-
-    // Helical end drive gears on both ends of the drum
-    for (const s of [-1, 1]) {
-      const endGear = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.28, 0.28, 0.14, 18),
-        palette.whitePlastic,
-      );
-      endGear.rotation.z = Math.PI / 2;
-      endGear.position.x = s * 1.28;
-      g.add(endGear);
-    }
-
-    // Primary Charge Roller (PCR) running parallel on top-back
-    const pcr = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.085, 0.085, 2.36, 16),
-      palette.rubberDark,
-    );
-    pcr.rotation.z = Math.PI / 2;
-    pcr.position.set(0, 0.26, -0.2);
-    g.add(pcr);
-
-    parts.push(registerComponentPart(root, partMeta(device, 'prn-drum'), g, { x: 0, y: -0.08, z: -0.05 }));
-  }
-
-  // 5. Heated Fuser Assembly (terracotta ceramic heat roller + pressure roller + shroud)
-  {
-    const g = new THREE.Group();
-    const heatRoller = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.21, 0.21, 2.44, 24),
-      palette.fuserOrange,
-    );
-    heatRoller.rotation.z = Math.PI / 2;
-    heatRoller.position.set(0, 0.12, 0);
-    g.add(heatRoller);
-
-    const pressureRoller = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.19, 0.19, 2.44, 24),
-      palette.rubberDark,
-    );
-    pressureRoller.rotation.z = Math.PI / 2;
-    pressureRoller.position.set(0, -0.24, 0.04);
-    g.add(pressureRoller);
-
-    // Protective rear aluminum heat shield shroud
-    const shroud = new THREE.Mesh(
-      makeRoundedSlabGeometry(2.68, 0.42, 0.68, 0.08, 0.02),
-      palette.matteBlackPlastic,
-    );
-    shroud.position.set(0, 0, -0.26);
-    g.add(shroud);
-
-    // Side metal end brackets
-    for (const s of [-1, 1]) {
-      const brk = new THREE.Mesh(
-        new THREE.BoxGeometry(0.12, 0.72, 0.62),
-        palette.nickelSteel,
-      );
-      brk.position.set(s * 1.32, -0.02, -0.04);
-      g.add(brk);
-    }
-
-    parts.push(registerComponentPart(root, partMeta(device, 'prn-fuser'), g, { x: 0, y: 0.02, z: -1.06 }));
-  }
-
-  // 6. Paper Feed Rollers & Stepper Motor Drivetrain (left side)
-  {
-    const g = new THREE.Group();
-    // Cylindrical brushed steel stepper motor
-    const motor = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.36, 0.36, 0.56, 22),
-      palette.brushedAluminum,
-    );
-    motor.rotation.z = Math.PI / 2;
-    motor.position.set(-0.22, 0.15, -0.3);
-    g.add(motor);
-
-    // Meshing gear cluster
-    const gearSpecs: Array<[number, number, number, THREE.Material]> = [
-      [0.12, 0.15, -0.3, palette.brassWeight],
-      [0.12, -0.18, 0.02, palette.whitePlastic],
-      [0.12, 0.08, 0.38, palette.whitePlastic],
-    ];
-    for (const [gx, gy, gz, mat] of gearSpecs) {
-      const gr = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.1, 16), mat);
-      gr.rotation.z = Math.PI / 2;
-      gr.position.set(gx, gy, gz);
-      g.add(gr);
-    }
-
-    // Paper feed shaft + rubber pickup rollers
-    const shaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.05, 0.05, 1.3, 14),
-      palette.nickelSteel,
-    );
-    shaft.rotation.z = Math.PI / 2;
-    shaft.position.set(0.75, -0.32, 0.55);
-    g.add(shaft);
-
-    for (const rx of [0.45, 1.05]) {
-      const roller = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.16, 0.16, 0.22, 18),
-        palette.rubberDark,
-      );
-      roller.rotation.z = Math.PI / 2;
-      roller.position.set(rx, -0.32, 0.55);
-      g.add(roller);
-    }
-
-    parts.push(registerComponentPart(root, partMeta(device, 'prn-motor'), g, { x: -1.62, y: -0.12, z: 0.05 }));
-  }
-
-  // 7. Formatter & Engine Control PCB (right side vertical board)
-  {
-    const g = new THREE.Group();
-    const board = new THREE.Mesh(
-      new THREE.BoxGeometry(0.09, 1.45, 2.05),
-      palette.pcbGreen,
-    );
-    g.add(board);
-
-    const soc = buildIcPackage(0.56, 0.1, 0.56, 10, 10, 'ARM SoC', '800MHz', palette);
-    soc.rotation.z = -Math.PI / 2;
-    soc.position.set(0.08, 0.18, 0.25);
-    g.add(soc);
-
-    const dram = buildIcPackage(0.42, 0.08, 0.64, 0, 8, 'DDR3', '256MB', palette);
-    dram.rotation.z = -Math.PI / 2;
-    dram.position.set(0.08, 0.18, -0.48);
-    g.add(dram);
-
-    // Rear USB & Ethernet ports
-    for (const pz of [-0.62, -0.22]) {
-      const port = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.26, 0.28),
-        palette.nickelSteel,
-      );
-      port.position.set(0.12, -0.45, pz);
-      g.add(port);
-    }
-
-    parts.push(registerComponentPart(root, partMeta(device, 'prn-pcb'), g, { x: 1.66, y: 0.02, z: -0.05 }));
-  }
-
-  // 8. Input paper cassette and the bottom of the printer
-  parts.push(registerComponentPart(root, partMeta(device, 'prn-tray'), buildPaperCassette(palette), { x: 0, y: -0.68, z: 0.05 }));
-
-  // The four corners of the cassette lead up to the cover
-  const corners: Array<[number, number]> = [[-2.15, -1.3], [2.15, -1.3], [-2.15, 1.35], [2.15, 1.35]];
+  // The housing closes over the corners of the base, the scanner over the housing, and every
+  // piece of the mechanism has its place straight above the base
+  const stack = (from: string, to: string, y: number, spots: Array<[number, number]>): AssemblyAxis[] =>
+    spots.map(([x, z]) => ({ from, fromPoint: [x, y, z], to, toPoint: [x, y, z] }));
+  const corners: Array<[number, number]> = [[-2.3, -1.6], [2.3, -1.6], [-2.3, 1.6]];
+  const onBase = ['prn-pcb', 'prn-psu', 'prn-feed', 'prn-pickup', 'prn-waste', 'prn-maint', 'prn-wifi', 'prn-motor', 'prn-head', 'prn-belt'];
+  const axes: AssemblyAxis[] = [
+    ...stack('prn-base', 'prn-body', -0.55, corners),
+    ...stack('prn-body', 'prn-scanner', 0.38, corners),
+    ...parts.filter(part => onBase.includes(part.id)).map(({ id, basePosition: { x, y, z } }) => ({
+      from: 'prn-base',
+      fromPoint: [x, -0.92, z] as [number, number, number],
+      to: id,
+      toPoint: [x, y, z] as [number, number, number],
+    })),
+  ];
 
   return {
     root,
     parts,
-    axes: corners.map(([x, z]) => ({ from: 'prn-tray', fromPoint: [x, -0.66, z], to: 'prn-top', toPoint: [x, -0.56, z] })),
+    axes,
+    behaviour: printerBehaviour(parts, scanner.target, materials),
     dispose: () => {
       disposeHardwareModel({ root, parts, dispose: () => {} });
-      cover.dispose();
+      materials.dispose();
     },
   };
 }
-

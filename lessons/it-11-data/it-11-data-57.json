@@ -1,21 +1,21 @@
 {
-  "id": "it-11-data-54",
+  "id": "it-11-data-57",
   "courseId": "it-11-data",
   "style": "article",
-  "title": "54. Отчети в база от данни - структура, групиране и сортиране",
+  "title": "57. Отчети в БД",
   "meta": "11. КЛАС // ИНФОРМАЦИОННИ ТЕХНОЛОГИИ // МОДУЛ 1",
   "themeClass": "theme-blue",
   "icon": "fa-solid fa-chart-column",
   "goal": "Анализ на структурата и предназначението на отчетите в ERP система.",
   "sections": [
     {
-      "id": "it-11-data-54-s1",
+      "id": "it-11-data-57-s1",
       "kind": "content",
       "title": "От таблица към справка",
       "blocks": [
         {
           "type": "card",
-          "id": "it-11-data-54-s1-c1",
+          "id": "it-11-data-57-s1-c1",
           "title": "Отчетите отговарят на въпрос",
           "body": [
             {
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "id": "it-11-data-54-task",
+      "id": "it-11-data-57-task",
       "kind": "task",
       "title": "Практическа задача",
       "blocks": [

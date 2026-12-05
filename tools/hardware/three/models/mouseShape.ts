@@ -1,75 +1,85 @@
 // The body of the mouse as one smooth surface. The buttons, the palm and the sides are pieces cut out of it,
-// so they meet without steps and only a thin seam shows between them.
+// so they meet without steps and only a thin seam shows between them. Its measures are traced from photos of a
+// real gaming mouse from above and from the side.
 
 import * as THREE from 'three';
 
 export const FRONT = -1.76;
 export const REAR = 1.76;
-/** Where the top body rests on the base */
-export const FLOOR = -0.1;
-const WIDEST = 0.3;
-const HALF_WIDTH = 0.97;
-/** 2 gives a round cross-section, higher numbers a more boxy one */
-const ROUNDNESS = 2.35;
-/** The angle of the cross-section where the sides end and the click buttons begin */
-export const SIDE_ANGLE = 0.4;
+/** Where the top body ends and the thin bottom plate shows under it */
+export const FLOOR = -0.28;
 
-/** Height of the middle line above the floor: a low nose, the highest point behind the middle, a round tail */
-const SPINE: Array<[number, number]> = [
-  [FRONT, 0.27], [-1.55, 0.5], [-1.2, 0.68], [-0.75, 0.84], [-0.2, 0.97],
-  [0.35, 1.03], [0.85, 0.95], [1.3, 0.73], [1.6, 0.47], [REAR, 0.16],
-];
+/** Points of a line: the place along the mouse and the value there */
+export type Profile = Array<[number, number]>;
 
-export function heightAt(z: number): number {
-  const at = THREE.MathUtils.clamp(z, FRONT, REAR);
-  let i = 0;
-  while (i < SPINE.length - 2 && at > (SPINE[i + 1]?.[0] ?? REAR)) i++;
-  const point = (n: number) => SPINE[THREE.MathUtils.clamp(n, 0, SPINE.length - 1)] ?? [0, 0];
+/** A smooth curve through the points of a profile */
+export function curve(table: Profile): (z: number) => number {
+  const point = (n: number) => table[THREE.MathUtils.clamp(n, 0, table.length - 1)] ?? [0, 0];
   const slope = (n: number) => {
     const [z0, y0] = point(n - 1);
     const [z1, y1] = point(n + 1);
     return (y1 - y0) / (z1 - z0);
   };
-  const [z0, y0] = point(i);
-  const [z1, y1] = point(i + 1);
-  const span = z1 - z0;
-  const s = (at - z0) / span;
-  const s2 = s * s;
-  const s3 = s2 * s;
-  return (2 * s3 - 3 * s2 + 1) * y0 + (s3 - 2 * s2 + s) * span * slope(i)
-    + (-2 * s3 + 3 * s2) * y1 + (s3 - s2) * span * slope(i + 1);
+  return z => {
+    const at = THREE.MathUtils.clamp(z, point(0)[0], point(table.length - 1)[0]);
+    let i = 0;
+    while (i < table.length - 2 && at > point(i + 1)[0]) i++;
+    const [z0, y0] = point(i);
+    const [z1, y1] = point(i + 1);
+    const span = z1 - z0;
+    const s = (at - z0) / span;
+    const s2 = s * s;
+    const s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * y0 + (s3 - 2 * s2 + s) * span * slope(i)
+      + (-2 * s3 + 3 * s2) * y1 + (s3 - s2) * span * slope(i + 1);
+  };
 }
 
-/** Half of the width seen from above: an oval that is widest a little behind the middle */
-export function halfWidthAt(z: number): number {
-  const front = z < WIDEST;
-  const s = THREE.MathUtils.clamp(front ? (WIDEST - z) / (WIDEST - FRONT) : (z - WIDEST) / (REAR - WIDEST), 0, 1);
-  const oval = HALF_WIDTH * Math.pow(1 - Math.pow(s, front ? 2.5 : 2.3), 0.46);
-  const narrow = front ? 1 - 0.07 * s : 1;
-  const waist = 1 - 0.045 * Math.exp(-Math.pow((z + 0.15) / 0.45, 2));
-  return oval * narrow * waist;
-}
+/** Height of the middle line above the floor: a low flat nose, the highest point behind the middle, a sloping tail */
+export const heightAt = curve([
+  [FRONT, 0.36], [-1.61, 0.43], [-1.33, 0.59], [-1.05, 0.72], [-0.68, 0.89], [-0.3, 1.01], [0.07, 1.08],
+  [0.26, 1.085], [0.63, 1.03], [1, 0.9], [1.19, 0.8], [1.375, 0.66], [1.56, 0.49], [1.66, 0.375], [REAR, 0.2],
+]);
+
+/** Half of the width seen from above: a broad nose, a waist under the fingers, a wide back and a pointed tail */
+export const halfWidthAt = curve([
+  [FRONT, 0.23], [-1.71, 0.33], [-1.62, 0.5], [-1.52, 0.63], [-1.43, 0.745], [-1.34, 0.83], [-1.24, 0.875],
+  [-1.1, 0.893], [-0.87, 0.883], [-0.62, 0.866], [-0.4, 0.84], [-0.03, 0.805], [0.16, 0.815], [0.35, 0.845],
+  [0.53, 0.878], [0.72, 0.9], [0.91, 0.902], [1.095, 0.852], [1.28, 0.72], [1.47, 0.533], [1.6, 0.385],
+  [1.7, 0.22], [REAR, 0.05],
+]);
+
+/** 2 gives a round cross-section, higher numbers a more boxy one. The nose is flat and boxy. */
+const roundnessAt = (z: number) => 2.5 + 2.2 * THREE.MathUtils.clamp((-0.9 - z) / 0.86, 0, 1);
 
 /** A point of the cross-section at z. The angle runs from the left edge (0) over the top to the right edge (pi). */
 function surfacePoint(z: number, angle: number): THREE.Vector3 {
   const cos = Math.cos(angle);
   const sin = Math.max(0, Math.sin(angle));
+  const roundness = roundnessAt(z);
   return new THREE.Vector3(
-    -Math.sign(cos) * Math.pow(Math.abs(cos), 2 / ROUNDNESS) * halfWidthAt(z),
-    FLOOR + Math.pow(sin, 2 / ROUNDNESS) * heightAt(z),
+    -Math.sign(cos) * Math.pow(Math.abs(cos), 2 / roundness) * halfWidthAt(z),
+    FLOOR + Math.pow(sin, 2 / roundness) * heightAt(z),
     z,
   );
 }
 
 /** Height of the top surface at x, z */
 export function topAt(x: number, z: number): number {
+  const roundness = roundnessAt(z);
   const reach = Math.min(1, Math.abs(x) / Math.max(0.001, halfWidthAt(z)));
-  return FLOOR + heightAt(z) * Math.pow(1 - Math.pow(reach, ROUNDNESS), 1 / ROUNDNESS);
+  return FLOOR + heightAt(z) * Math.pow(1 - Math.pow(reach, roundness), 1 / roundness);
 }
 
 /** The angle at which the cross-section is this far from the middle, on the left side */
 export function angleAt(distance: number, z: number): number {
-  return Math.acos(Math.pow(Math.min(1, distance / Math.max(0.001, halfWidthAt(z))), ROUNDNESS / 2));
+  return Math.acos(Math.pow(Math.min(1, distance / Math.max(0.001, halfWidthAt(z))), roundnessAt(z) / 2));
+}
+
+/** The angle at which the cross-section is this high, on the left side */
+export function angleOfHeight(y: number, z: number): number {
+  const share = THREE.MathUtils.clamp((y - FLOOR) / heightAt(z), 0, 1);
+  return Math.asin(Math.pow(share, roundnessAt(z) / 2));
 }
 
 /** The point on the surface, moved out (or in, with a negative offset) along the surface normal */
@@ -90,6 +100,7 @@ export type Piece = (along: number, across: number) => { z: number; angle: numbe
 /** A piece of the body with a real thickness, closed along all its edges */
 export function buildSkin(piece: Piece, thickness = 0.05, lift = 0, alongSteps = 56, acrossSteps = 28): THREE.BufferGeometry {
   const positions: number[] = [];
+  const uvs: number[] = [];
   const indices: number[] = [];
   const grid = (offset: number) => {
     const rows: THREE.Vector3[][] = [];
@@ -106,7 +117,12 @@ export function buildSkin(piece: Piece, thickness = 0.05, lift = 0, alongSteps =
   const add = (rows: THREE.Vector3[][], reversed: boolean) => {
     const first = positions.length / 3;
     const width = rows[0]?.length ?? 0;
-    for (const row of rows) for (const p of row) positions.push(p.x, p.y, p.z);
+    for (const row of rows) {
+      for (const p of row) {
+        positions.push(p.x, p.y, p.z);
+        uvs.push(p.x, p.z);
+      }
+    }
     for (let i = 0; i < rows.length - 1; i++) {
       for (let j = 0; j < width - 1; j++) {
         const a = first + i * width + j;
@@ -131,6 +147,7 @@ export function buildSkin(piece: Piece, thickness = 0.05, lift = 0, alongSteps =
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return geometry;
@@ -138,33 +155,24 @@ export function buildSkin(piece: Piece, thickness = 0.05, lift = 0, alongSteps =
 
 /** A thin cord lying on the body, for seams and light strips */
 export function buildSkinLine(path: (share: number) => { z: number; angle: number }, radius: number, lift = 0.002): THREE.BufferGeometry {
-  const points = Array.from({ length: 49 }, (_, i) => {
-    const { z, angle } = path(i / 48);
+  const points = Array.from({ length: 81 }, (_, i) => {
+    const { z, angle } = path(i / 80);
     return skinPoint(z, angle, lift);
   });
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 96, radius, 6, false);
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 160, radius, 6, false);
 }
 
 /** More points near both ends, where the body curves the most */
 export const ease = (share: number) => (1 - Math.cos(share * Math.PI)) / 2;
 
-/** Half of the width of the opening for the scroll wheel and the button behind it */
-export function slotAt(z: number): number {
-  const opening = (middle: number, half: number, width: number) => {
-    const s = Math.abs(z - middle) / half;
-    return s >= 1 ? 0 : width * Math.sqrt(1 - Math.pow(s, 4));
-  };
-  return Math.max(0.007, opening(-0.84, 0.39, 0.15), opening(-0.34, 0.2, 0.095));
-}
-
-/** Where a click button ends at the back: the seam runs further back down the sides than in the middle */
-export const buttonEnd = (inwards: number) => -0.1 + 0.32 * Math.pow(1 - inwards, 1.6);
-
-/** The outline of the mouse seen from above, for the flat inner parts */
+/** The outline of the mouse seen from above, for the flat inner parts and the bottom plate */
 export function outline(scale: number, steps = 64): THREE.Vector2[] {
+  // The bottom is a little shorter than the top, which hangs over it at both ends
+  const from = FRONT + 0.17;
+  const to = REAR - 0.1;
   const side = (sign: number) => Array.from({ length: steps + 1 }, (_, i) => {
-    const z = FRONT + (REAR - FRONT) * ease(i / steps);
+    const z = from + (to - from) * ease(i / steps);
     return new THREE.Vector2(sign * halfWidthAt(z) * scale, z * scale);
   });
-  return [...side(1), ...side(-1).reverse().slice(1, -1)];
+  return [...side(1), ...side(-1).reverse()];
 }

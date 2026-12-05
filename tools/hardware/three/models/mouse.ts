@@ -11,7 +11,9 @@ import {
   type BuiltComponentPart,
   type BuiltHardwareModel,
 } from '../modelTypes.js';
-import { FRONT, REAR, SIDE_ANGLE, angleAt, buildSkin, buildSkinLine, buttonEnd, ease, outline, slotAt, topAt } from './mouseShape.js';
+import { mouseBehaviour } from './mouseUse.js';
+import { buildButtonSeam, buildClickButton, buildThumbButton, buildTopCover, createMouseFinishes } from './mouseBody.js';
+import { outline, topAt } from './mouseShape.js';
 
 /** A flat plate in the shape of the mouse, optionally with the middle cut out */
 function makeMouseContourSlabGeometry(scale: number, thickness: number, bevel = 0.014, hollowCenter = false): THREE.ExtrudeGeometry {
@@ -25,30 +27,9 @@ function makeMouseContourSlabGeometry(scale: number, thickness: number, bevel = 
     bevelSegments: 2,
   });
   geo.rotateX(Math.PI / 2);
-  geo.center();
+  // Only the height is centred: the outline keeps its place along the mouse
+  geo.translate(0, thickness / 2 - bevel, 0);
   return geo;
-}
-
-/** One of the two click buttons: the upper body from the nose to the seam, beside the wheel opening */
-function buildClickButton(side: -1 | 1): THREE.BufferGeometry {
-  return buildSkin((along, across) => {
-    // How far the point is from the lower edge (0) towards the middle of the mouse (1)
-    const inwards = side < 0 ? across : 1 - across;
-    const z = FRONT + (buttonEnd(inwards) - FRONT) * ease(along * 0.82) / ease(0.82);
-    const angle = THREE.MathUtils.lerp(SIDE_ANGLE, Math.max(SIDE_ANGLE, angleAt(slotAt(z), z)), inwards);
-    return { z, angle: side < 0 ? angle : Math.PI - angle };
-  });
-}
-
-/** The thin dark seams along the lower and the back edge of a click button */
-function addButtonSeams(group: THREE.Group, side: -1 | 1, material: THREE.Material) {
-  const turn = (angle: number) => (side < 0 ? angle : Math.PI - angle);
-  const lower = buildSkinLine(share => ({ z: FRONT + 0.03 + (buttonEnd(0) - FRONT - 0.03) * share, angle: turn(SIDE_ANGLE) }), 0.008);
-  const back = buildSkinLine(share => {
-    const z = buttonEnd(share);
-    return { z, angle: turn(THREE.MathUtils.lerp(SIDE_ANGLE, angleAt(slotAt(z), z), share)) };
-  }, 0.008);
-  group.add(new THREE.Mesh(lower, material), new THREE.Mesh(back, material));
 }
 
 /** The plunger and the hinge under a click button, both hanging from its inner side */
@@ -95,8 +76,8 @@ function makeUprightMachineScrew(palette: MaterialPalette): THREE.Group {
 }
 
 /**
- * Builds a flagship 17-part 3D Wired Esports Gaming Mouse with flush 0%-assembly fit
- * (zero protruding PCBs, switches, or screws) and monotonic 17-layer vertical separation.
+ * Builds a wired RGB gaming mouse in 16 parts: shell, wheel, click buttons, microswitches, board, sensor,
+ * weights, USB cable, base, DPI and thumb buttons, chips, mid-frame, lens and screws.
  */
 export function buildMouseModel(
   device: HardwareDeviceMeta,
@@ -106,58 +87,77 @@ export function buildMouseModel(
 
   const parts: BuiltComponentPart[] = [];
 
-  // The smooth dark grey of the upper body. Each mesh takes its own copy, so the original is freed with the model.
-  const body = palette.satinGraphite.clone();
-  body.color.set(0x333842);
-  body.roughness = 0.5;
-  body.metalness = 0.12;
+  const finishes = createMouseFinishes(palette);
 
-  // 1 and 2. The two click buttons with their seams, plungers and hinges
-  for (const [id, side] of [['mouse-left-btn', -1], ['mouse-right-btn', 1]] as const) {
+  // 3. The two click buttons with their seams, plungers and hinges. Each one rocks on its hinge.
+  {
     const g = new THREE.Group();
-    g.add(new THREE.Mesh(buildClickButton(side), body));
-    addButtonSeams(g, side, palette.matteBlackPlastic);
-    addButtonUnderside(g, side, palette);
-    parts.push(registerComponentPart(root, partMeta(device, id), g, { x: 0, y: 0, z: 0 }));
+    for (const [name, side] of [['left', -1], ['right', 1]] as const) {
+      const button = new THREE.Group();
+      const face = new THREE.Mesh(buildClickButton(side), finishes.body);
+      face.userData.face = true;
+      button.add(face);
+      button.add(new THREE.Mesh(buildButtonSeam(side), palette.matteBlackPlastic));
+      addButtonUnderside(button, side, palette);
+      const hinge = new THREE.Vector3(0, topAt(0.32, -0.28) - 0.07, -0.28);
+      for (const child of button.children) child.position.sub(hinge);
+      button.position.copy(hinge);
+      button.userData.hinge = name;
+      button.traverse(child => { child.userData.button = name; });
+      g.add(button);
+    }
+    parts.push(registerComponentPart(root, partMeta(device, 'mouse-buttons'), g, { x: 0, y: 0, z: 0 }));
   }
 
   // 3. Spoked Scroll Wheel & Middle Click Switch
   {
     const g = new THREE.Group();
+    // Everything on the axle turns when the wheel is scrolled
+    const spin = new THREE.Group();
+    spin.userData.spins = true;
+    g.add(spin);
     const tire = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.265, 0.265, 0.2, 28),
+      new THREE.CylinderGeometry(0.26, 0.26, 0.15, 32),
       palette.rubberDark,
     );
     tire.rotation.z = Math.PI / 2;
-    g.add(tire);
+    spin.add(tire);
 
     for (const s of [-1, 1]) {
-      const rim = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.21, 0.21, 0.04, 24),
-        palette.brushedAluminum,
-      );
-      rim.rotation.z = Math.PI / 2;
-      rim.position.x = s * 0.09;
-      g.add(rim);
-
-      const glowRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.17, 0.013, 8, 24),
+      // A lit ring on each side of the tyre, flattened along the axle
+      const disc = new THREE.Mesh(
+        new THREE.TorusGeometry(0.187, 0.048, 10, 48),
         palette.ledGlowGreen,
       );
-      glowRing.rotation.y = Math.PI / 2;
-      glowRing.position.x = s * 0.11;
-      g.add(glowRing);
+      disc.rotation.y = Math.PI / 2;
+      disc.scale.z = 0.32;
+      disc.position.x = s * 0.09;
+      disc.userData.rgb = true;
+      disc.userData.ring = true;
+      spin.add(disc);
+
+      const hub = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.14, 0.02, 24),
+        palette.matteBlackPlastic,
+      );
+      hub.rotation.z = Math.PI / 2;
+      hub.position.x = s * 0.112;
+      spin.add(hub);
     }
 
-    for (let i = 0; i < 22; i++) {
-      const a = (i / 22) * Math.PI * 2;
-      const rib = new THREE.Mesh(
-        new THREE.BoxGeometry(0.205, 0.022, 0.028),
-        palette.slatePlastic,
-      );
-      rib.position.set(0, Math.cos(a) * 0.268, Math.sin(a) * 0.268);
-      rib.rotation.x = a;
-      g.add(rib);
+    for (let i = 0; i < 20; i++) {
+      const rib = new THREE.Group();
+      rib.rotation.x = (i / 20) * Math.PI * 2;
+      for (const s of [-1, 1]) {
+        const half = new THREE.Mesh(
+          new THREE.BoxGeometry(0.092, 0.018, 0.026),
+          palette.slatePlastic,
+        );
+        half.position.set(s * 0.037, 0.262, 0);
+        half.rotation.y = s * 0.55;
+        rib.add(half);
+      }
+      spin.add(rib);
     }
 
     const axle = new THREE.Mesh(
@@ -182,11 +182,12 @@ export function buildMouseModel(
     midDot.position.set(0.2, -0.09, 0.02);
     g.add(midDot);
 
+    g.traverse(child => { child.userData.button = 'wheel'; });
     parts.push(
       registerComponentPart(root, partMeta(device, 'mouse-wheel'), g, {
         x: 0,
-        y: 0.54,
-        z: -0.84,
+        y: 0.28,
+        z: -0.98,
       }),
     );
   }
@@ -194,19 +195,22 @@ export function buildMouseModel(
   // 4. Dedicated DPI Cycle Button Cap & Tactile Microswitch
   {
     const g = new THREE.Group();
-    const cap = new THREE.Mesh(
-      makeRoundedSlabGeometry(0.13, 0.22, 0.06, 0.04, 0.012),
-      palette.accentTeal,
-    );
-    cap.position.set(0, topAt(0, -0.34) - 0.5 - 0.006, 0);
-    cap.rotation.x = -0.16;
+    // A flat pill: a capsule laid along the mouse
+    const pill = new THREE.CapsuleGeometry(0.095, 0.16, 6, 20);
+    pill.rotateX(Math.PI / 2);
+    pill.scale(1, 0.36, 1);
+    const cap = new THREE.Mesh(pill, finishes.key);
+    cap.position.set(0, topAt(0, -0.11) - 0.5 + 0.006, 0);
+    cap.rotation.x = -0.19;
+    cap.userData.button = 'dpi';
+    cap.userData.face = true;
     g.add(cap);
 
     const stem = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.028, 0.028, 0.22, 10),
+      new THREE.CylinderGeometry(0.028, 0.028, 0.17, 10),
       palette.matteBlackPlastic,
     );
-    stem.position.set(0, 0.22, 0);
+    stem.position.set(0, 0.185, 0);
     g.add(stem);
 
     const dpiSw = new THREE.Mesh(
@@ -227,51 +231,18 @@ export function buildMouseModel(
       registerComponentPart(root, partMeta(device, 'mouse-dpi'), g, {
         x: 0,
         y: 0.5,
-        z: -0.34,
+        z: -0.11,
       }),
     );
   }
 
-  // 5. The shell: the palm, both sides down to the base, the cradle under the wheel and the lit emblem
+  // 5. The shell: the palm, both sides down to the bottom plate, the channel, the grilles and the lights
   {
-    const g = new THREE.Group();
-    const side = (mirrored: boolean) => buildSkin((along, across) => {
-      const angle = across * SIDE_ANGLE;
-      return { z: FRONT + (REAR - FRONT) * ease(along), angle: mirrored ? Math.PI - SIDE_ANGLE + angle : angle };
-    }, 0.05, 0, 72, 8);
-    g.add(new THREE.Mesh(side(false), palette.softGraphite), new THREE.Mesh(side(true), palette.softGraphite));
-
-    const palm = buildSkin((along, across) => {
-      const angle = THREE.MathUtils.lerp(SIDE_ANGLE, Math.PI - SIDE_ANGLE, across);
-      const inwards = 1 - Math.abs(across - 0.5) * 2;
-      const start = buttonEnd(inwards);
-      // Starts evenly at the seam and gets denser towards the round tail
-      const share = ease(0.18 + along * 0.82) - ease(0.18) * (1 - along);
-      return { z: THREE.MathUtils.lerp(start, REAR, share), angle };
-    }, 0.05, 0, 48, 40);
-    g.add(new THREE.Mesh(palm, body));
-
-    // A dark floor under the wheel which climbs back up to the palm
-    const cradle = buildSkin((along, across) => {
-      const z = THREE.MathUtils.lerp(-1.28, -0.08, along);
-      const edge = angleAt(0.19, z);
-      return { z, angle: THREE.MathUtils.lerp(edge, Math.PI - edge, across) };
-    }, 0.03, -0.2, 28, 8);
-    g.add(new THREE.Mesh(cradle, palette.matteBlackPlastic));
-
-    // The glowing V-shaped emblem lies on the palm
-    for (const mirrored of [false, true]) {
-      const strip = buildSkinLine(share => {
-        const z = THREE.MathUtils.lerp(0.72, 1.04, share);
-        const angle = angleAt(0.17 * (1 - share) + 0.004, z);
-        return { z, angle: mirrored ? Math.PI - angle : angle };
-      }, 0.016, 0.004);
-      g.add(new THREE.Mesh(strip, palette.ledGlowGreen));
-    }
+    const g = buildTopCover(finishes, palette);
 
     // Internal frosted light diffuser tucked completely inside the rear arch
     const diffuser = new THREE.Mesh(makeRoundedSlabGeometry(0.46, 0.44, 0.028, 0.1, 0.008), palette.frostedClear);
-    diffuser.position.set(0, 0.6, 0.88);
+    diffuser.position.set(0, 0.58, 0.82);
     diffuser.rotation.x = 0.32;
     diffuser.renderOrder = 2;
     g.add(diffuser);
@@ -283,24 +254,27 @@ export function buildMouseModel(
   {
     const g = new THREE.Group();
     const subPcb = new THREE.Mesh(
-      new THREE.BoxGeometry(0.04, 0.22, 0.72),
+      new THREE.BoxGeometry(0.04, 0.22, 0.9),
       palette.pcbGreen,
     );
+    subPcb.position.z = -0.12;
     g.add(subPcb);
 
     const base = { x: -0.6, y: 0.16, z: 0.12 };
-    for (const [from, to] of [[-0.36, 0.06], [0.11, 0.53]] as const) {
+    for (const [from, to, startHeight, endHeight, half, name] of [
+      [-0.62, -0.13, 0.135, 0.265, 0.064, 'forward'],
+      [-0.07, 0.43, 0.285, 0.325, 0.058, 'back'],
+    ] as const) {
       const sw = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.11, 0.14), palette.matteBlackPlastic);
       sw.position.set(-0.045, 0.06, (from + to) / 2 - base.z);
       g.add(sw);
 
-      // A long thumb button with round ends which follows the curve of the flank
-      const button = buildSkin((along, across) => {
-        const round = Math.sqrt(Math.max(0, 1 - Math.pow(2 * along - 1, 4)));
-        return { z: THREE.MathUtils.lerp(from, to, along), angle: 0.43 + (across - 0.5) * 0.24 * round };
-      }, 0.07, 0.024, 24, 8);
+      const button = buildThumbButton(from, to, startHeight, endHeight, half);
       button.translate(-base.x, -base.y, -base.z);
-      g.add(new THREE.Mesh(button, palette.slatePlastic));
+      const paddle = new THREE.Mesh(button, finishes.key);
+      paddle.userData.button = name;
+      paddle.userData.face = true;
+      g.add(paddle);
     }
 
     const jstHeader = new THREE.Mesh(
@@ -330,6 +304,7 @@ export function buildMouseModel(
         palette.accentBlue,
       );
       plunger.position.set(0, 0.11, -0.11);
+      plunger.userData.plunger = side < 0 ? 'left' : 'right';
       sw.add(plunger);
       for (const pz of [-0.14, 0, 0.14]) {
         const pin = new THREE.Mesh(
@@ -344,10 +319,10 @@ export function buildMouseModel(
     }
 
     const encBody = new THREE.Mesh(
-      new THREE.BoxGeometry(0.13, 0.28, 0.26),
+      new THREE.BoxGeometry(0.13, 0.3, 0.24),
       palette.nickelSteel,
     );
-    encBody.position.set(-0.29, 0.06, 0.04);
+    encBody.position.set(-0.29, 0.13, -0.16);
     g.add(encBody);
 
     const encCore = new THREE.Mesh(
@@ -355,15 +330,15 @@ export function buildMouseModel(
       palette.accentTeal,
     );
     encCore.rotation.z = Math.PI / 2;
-    encCore.position.set(-0.29, 0.1, 0.04);
+    encCore.position.set(-0.29, 0.23, -0.16);
     g.add(encCore);
 
-    for (const pz of [-0.08, 0.04, 0.16]) {
+    for (const pz of [-0.26, -0.16, -0.06]) {
       const pin = new THREE.Mesh(
         new THREE.BoxGeometry(0.028, 0.11, 0.028),
         palette.solderSilver,
       );
-      pin.position.set(-0.29, -0.12, pz);
+      pin.position.set(-0.29, -0.08, pz);
       g.add(pin);
     }
 
@@ -444,12 +419,12 @@ export function buildMouseModel(
     const pcbMesh = new THREE.Mesh(pcbGeo, palette.pcbGreen);
     g.add(pcbMesh);
 
-    const jstHeader = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.1, 0.16),
+    const cableHeader = new THREE.Mesh(
+      new THREE.BoxGeometry(0.28, 0.09, 0.12),
       palette.whitePlastic,
     );
-    jstHeader.position.set(0, 0.07, -0.96);
-    g.add(jstHeader);
+    cableHeader.position.set(0, 0.065, -0.66);
+    g.add(cableHeader);
 
     const sideHeader = new THREE.Mesh(
       new THREE.BoxGeometry(0.14, 0.085, 0.22),
@@ -492,6 +467,7 @@ export function buildMouseModel(
         palette.ledGlowGreen,
       );
       rgbLed.position.set(lx, 0.052, 1.02);
+      rgbLed.userData.rgb = true;
       g.add(rgbLed);
     }
 
@@ -504,118 +480,75 @@ export function buildMouseModel(
     );
   }
 
-  // 11. Braided Paracord USB Cable, Coaxial Ferrite Choke, Strain Relief & Type-A Connector
+  // 8. The USB cable: its plug on the board, four wires, the ribbed boot at the nose and the Type-A plug
   {
     const g = new THREE.Group();
-    const jstPlug = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.11, 0.17),
-      palette.whitePlastic,
-    );
-    jstPlug.position.set(0, -0.02, 0.46);
-    g.add(jstPlug);
+    const socket = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 0.1), palette.offWhiteShell);
+    socket.position.set(0, 0.035, -0.62);
+    g.add(socket);
 
-    // Molded angled rubber strain-relief boot emerging cleanly from front center nose (-1.72)
-    const boot = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.068, 0.11, 0.34, 14),
-      palette.rubberDark,
-    );
-    boot.rotation.x = Math.PI / 2 - 0.14;
-    boot.position.set(0, 0.07, -0.36);
+    // They pass under the wheel to the nose
+    for (const [x, material] of [[-0.09, palette.accentTerracotta], [-0.03, palette.whitePlastic], [0.03, palette.accentTeal], [0.09, palette.matteBlackPlastic]] as const) {
+      const wire = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(x, 0.035, -0.67),
+        new THREE.Vector3(x * 0.85, -0.022, -0.84),
+        new THREE.Vector3(x * 0.5, -0.026, -1.15),
+        new THREE.Vector3(x * 0.2, -0.055, -1.4),
+      ]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(wire, 24, 0.014, 6, false), material));
+    }
+
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.18, 14), palette.rubberDark);
+    sleeve.rotation.x = Math.PI / 2;
+    sleeve.position.set(0, -0.06, -1.45);
+    g.add(sleeve);
+    const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.062, 0.3, 18), palette.matteBlackPlastic);
+    boot.rotation.x = Math.PI / 2;
+    boot.position.set(0, -0.06, -1.65);
     g.add(boot);
-
-    for (let r = 0; r < 3; r++) {
-      const rib = new THREE.Mesh(
-        new THREE.TorusGeometry(0.084 - r * 0.007, 0.013, 8, 16),
-        palette.matteBlackPlastic,
-      );
-      rib.position.set(0, 0.06 - r * 0.01, -0.41 - r * 0.06);
+    for (let i = 0; i < 3; i++) {
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(0.074 - i * 0.006, 0.012, 8, 20), palette.rubberDark);
+      rib.position.set(0, -0.06, -1.69 - i * 0.045);
       g.add(rib);
     }
 
-    // Internal wire lead from JST to boot
-    const innerLead = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -0.02, 0.38),
-      new THREE.Vector3(0, 0.07, -0.3),
+    // Down to the desk, round in a loop and to the plug
+    const path = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.06, -1.78),
+      new THREE.Vector3(0, -0.12, -2.02),
+      new THREE.Vector3(-0.04, -0.3, -2.36),
+      new THREE.Vector3(0.1, -0.34, -2.8),
+      new THREE.Vector3(0.52, -0.34, -3.08),
+      new THREE.Vector3(1.02, -0.32, -2.98),
+      new THREE.Vector3(1.3, -0.29, -2.62),
+      new THREE.Vector3(1.34, -0.29, -2.36),
     ]);
-    g.add(
-      new THREE.Mesh(
-        new THREE.TubeGeometry(innerLead, 10, 0.042, 8, false),
-        palette.matteBlackPlastic,
-      ),
-    );
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(path, 96, 0.045, 12, false), palette.rubberDark));
 
-    // Flexible paracord cable sweeping cleanly forward onto desk height
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.06, -0.45),
-      new THREE.Vector3(0, -0.04, -0.8),
-      new THREE.Vector3(-0.04, -0.28, -1.15),
-      new THREE.Vector3(0.12, -0.29, -1.65),
-      new THREE.Vector3(0.48, -0.29, -2.0),
-    ]);
-    g.add(
-      new THREE.Mesh(
-        new THREE.TubeGeometry(curve, 26, 0.048, 10, false),
-        palette.matteBlackPlastic,
-      ),
-    );
-
-    // Coaxial cylindrical EMI ferrite bead strictly aligned along the curve tangent!
-    const ferriteT = 0.72;
-    const fPos = curve.getPointAt(ferriteT);
-    const fTan = curve.getTangentAt(ferriteT).normalize();
-    const ferrite = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.095, 0.095, 0.28, 14),
-      palette.matteBlackPlastic,
-    );
-    ferrite.position.copy(fPos);
-    ferrite.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), fTan);
-    g.add(ferrite);
-
-    // Detailed USB Type-A Connector aligned along curve end tangent
-    const endTan = curve.getTangentAt(1).normalize();
-    const usbGroup = new THREE.Group();
-    usbGroup.position.copy(curve.getPointAt(1));
-    usbGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), endTan);
-
-    const usbGrip = new THREE.Mesh(
-      makeRoundedSlabGeometry(0.32, 0.4, 0.16, 0.045, 0.014),
-      palette.matteBlackPlastic,
-    );
-    usbGrip.position.z = -0.18;
-    usbGroup.add(usbGrip);
-
-    const usbShield = new THREE.Mesh(
-      new THREE.BoxGeometry(0.26, 0.1, 0.32),
-      palette.nickelSteel,
-    );
-    usbShield.position.z = -0.52;
-    usbGroup.add(usbShield);
-
-    const usbTongue = new THREE.Mesh(
-      new THREE.BoxGeometry(0.2, 0.042, 0.26),
-      palette.accentBlue,
-    );
-    usbTongue.position.set(0, 0.016, -0.53);
-    usbGroup.add(usbTongue);
-
-    for (const px of [-0.07, -0.023, 0.023, 0.07]) {
-      const contact = new THREE.Mesh(
-        new THREE.BoxGeometry(0.025, 0.014, 0.2),
-        palette.goldPin,
-      );
-      contact.position.set(px, -0.01, -0.54);
-      usbGroup.add(contact);
+    const plug = new THREE.Group();
+    plug.position.copy(path.getPointAt(1));
+    plug.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), path.getTangentAt(1));
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.14, 14), palette.matteBlackPlastic);
+    tail.rotation.x = Math.PI / 2;
+    tail.position.z = 0.04;
+    plug.add(tail);
+    const hold = new THREE.Mesh(makeRoundedSlabGeometry(0.38, 0.44, 0.19, 0.05, 0.016), palette.matteBlackPlastic);
+    hold.position.z = 0.31;
+    plug.add(hold);
+    const shield = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.115, 0.27), palette.nickelSteel);
+    shield.position.z = 0.665;
+    plug.add(shield);
+    for (const x of [-0.07, 0.07]) {
+      const hole = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.006, 0.062), palette.matteBlackPlastic);
+      hole.position.set(x, 0.059, 0.69);
+      plug.add(hole);
     }
+    const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.036, 0.012), palette.whitePlastic);
+    tongue.position.set(0, 0.018, 0.801);
+    plug.add(tongue);
+    g.add(plug);
 
-    g.add(usbGroup);
-
-    parts.push(
-      registerComponentPart(root, partMeta(device, 'mouse-cable'), g, {
-        x: 0,
-        y: -0.06,
-        z: -1.42,
-      }),
-    );
+    parts.push(registerComponentPart(root, partMeta(device, 'mouse-cable'), g, { x: 0, y: 0, z: 0 }));
   }
 
   // 12. Internal Structural Mid-Frame Endoskeleton (contoured ribs, PCB bosses & prism bay)
@@ -719,42 +652,21 @@ export function buildMouseModel(
     );
   }
 
-  // 15. Modular Circular Metal Tuning Weight Puck (nested cleanly inside lower rear bay)
+  // 7. The optional weights in their small tray, at the back of the lower body
   {
     const g = new THREE.Group();
-    const puck = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.3, 0.3, 0.075, 28),
-      palette.brassWeight,
-    );
-    g.add(puck);
-
-    const outerCollar = new THREE.Mesh(
-      new THREE.TorusGeometry(0.3, 0.026, 10, 28),
-      palette.rubberDark,
-    );
-    outerCollar.rotation.x = Math.PI / 2;
-    g.add(outerCollar);
-
-    const centerDisc = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.15, 0.15, 0.084, 20),
-      palette.brushedAluminum,
-    );
-    g.add(centerDisc);
-
-    const gripBar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.38, 0.024, 0.055),
-      palette.slatePlastic,
-    );
-    gripBar.position.y = 0.04;
-    g.add(gripBar);
-
-    parts.push(
-      registerComponentPart(root, partMeta(device, 'mouse-weight'), g, {
-        x: 0,
-        y: -0.24,
-        z: 0.86,
-      }),
-    );
+    g.add(new THREE.Mesh(makeRoundedSlabGeometry(0.8, 0.54, 0.026, 0.07, 0.006), palette.matteBlackPlastic));
+    for (const x of [-0.25, 0, 0.25]) {
+      for (const z of [-0.125, 0.125]) {
+        const weight = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.11, 0.062, 24), palette.brassWeight);
+        weight.position.set(x, 0.043, z);
+        g.add(weight);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.068, 20), palette.brushedAluminum);
+        cap.position.set(x, 0.045, z);
+        g.add(cap);
+      }
+    }
+    parts.push(registerComponentPart(root, partMeta(device, 'mouse-weight'), g, { x: 0, y: -0.245, z: 0.86 }));
   }
 
   // 16. Contoured Lower Base Chassis & Virgin PTFE Teflon Skates
@@ -762,17 +674,17 @@ export function buildMouseModel(
     const g = new THREE.Group();
 
     const floor = new THREE.Mesh(
-      makeMouseContourSlabGeometry(0.99, 0.1, 0.016, false),
+      makeMouseContourSlabGeometry(0.935, 0.1, 0.016, false),
       palette.matteBlackPlastic,
     );
     g.add(floor);
 
-    // Contoured sidewall meeting sculpted upper shell flush at y = -0.10
+    // The low wall inside the top cover
     const wallRim = new THREE.Mesh(
-      makeMouseContourSlabGeometry(0.985, 0.21, 0.014, true),
+      makeMouseContourSlabGeometry(0.9, 0.17, 0.014, true),
       palette.matteBlackPlastic,
     );
-    wallRim.position.y = 0.105;
+    wallRim.position.y = 0.125;
     g.add(wallRim);
 
     for (const [sx, sz] of [
@@ -789,27 +701,12 @@ export function buildMouseModel(
       g.add(post);
     }
 
-    const weightBay = new THREE.Mesh(
-      new THREE.TorusGeometry(0.34, 0.03, 10, 26),
-      palette.matteBlackPlastic,
-    );
-    weightBay.rotation.x = Math.PI / 2;
-    weightBay.position.set(0, 0.055, 0.86);
-    g.add(weightBay);
-
-    const sliderTrack = new THREE.Mesh(
-      new THREE.BoxGeometry(0.15, 0.018, 0.28),
-      palette.rubberDark,
-    );
-    sliderTrack.position.set(0.45, -0.044, 0.14);
-    g.add(sliderTrack);
-
-    const sliderSwitch = new THREE.Mesh(
-      new THREE.BoxGeometry(0.11, 0.024, 0.11),
-      palette.accentTeal,
-    );
-    sliderSwitch.position.set(0.45, -0.052, 0.1);
-    g.add(sliderSwitch);
+    // The rim around the tray of the weights
+    for (const [w, d, x, z] of [[0.9, 0.035, 0, 0.56], [0.9, 0.035, 0, 1.16], [0.035, 0.6, -0.45, 0.86], [0.035, 0.6, 0.45, 0.86]] as const) {
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, d), palette.slatePlastic);
+      rim.position.set(x, 0.065, z);
+      g.add(rim);
+    }
 
     const frontSkate = new THREE.Mesh(
       makeRoundedSlabGeometry(1.14, 0.4, 0.036, 0.16, 0.008),
@@ -890,7 +787,7 @@ export function buildMouseModel(
   // The screws go up through the holes of the base, the base carries the buttons and the shell,
   // and the parts of the board sit on it
   type Spot = [number, number, number];
-  const screwed = ([[-0.5, -0.84, 'mouse-left-btn'], [0.5, -0.84, 'mouse-right-btn'], [-0.48, 0.88, 'mouse-shell'], [0.48, 0.88, 'mouse-shell']] as const)
+  const screwed = ([[-0.5, -0.84, 'mouse-buttons'], [0.5, -0.84, 'mouse-buttons'], [-0.48, 0.88, 'mouse-shell'], [0.48, 0.88, 'mouse-shell']] as const)
     .flatMap(([x, z, cover]) => [
       { from: 'mouse-screws', fromPoint: [x, -0.255, z] as Spot, to: 'mouse-base', toPoint: [x, -0.36, z] as Spot },
       { from: 'mouse-base', fromPoint: [x, -0.15, z] as Spot, to: cover, toPoint: [x, topAt(x, z) - 0.05, z] as Spot },
@@ -902,10 +799,11 @@ export function buildMouseModel(
   return {
     root,
     parts,
-    axes: [...screwed, ...mounted],
+    axes: [...screwed, ...mounted, { from: 'mouse-pcb', fromPoint: [0, -0.06, -0.62], to: 'mouse-cable', toPoint: [0, 0.035, -0.62] }],
+    behaviour: mouseBehaviour(parts),
     dispose: () => {
       disposeHardwareModel({ root, parts, dispose: () => {} });
-      body.dispose();
+      finishes.dispose();
     },
   };
 }

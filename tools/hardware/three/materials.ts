@@ -26,7 +26,6 @@ export interface MaterialPalette {
   rubberDark: THREE.MeshStandardMaterial;
   ptfeWhite: THREE.MeshStandardMaterial;
   poronFoam: THREE.MeshStandardMaterial;
-  opcDrumCyan: THREE.MeshPhysicalMaterial;
   fuserOrange: THREE.MeshStandardMaterial;
   ledGlowGreen: THREE.MeshStandardMaterial;
   ledGlowWarm: THREE.MeshStandardMaterial;
@@ -581,16 +580,6 @@ export function createMaterialPalette(
     }),
   );
 
-  const opcDrumCyan = track(
-    new THREE.MeshPhysicalMaterial({
-      color: 0x1d8a7e,
-      metalness: 0.72,
-      roughness: 0.16,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.12,
-    }),
-  );
-
   const fuserOrange = track(
     new THREE.MeshStandardMaterial({
       color: 0xc9522e,
@@ -740,7 +729,6 @@ export function createMaterialPalette(
     rubberDark,
     ptfeWhite,
     poronFoam,
-    opcDrumCyan,
     fuserOrange,
     ledGlowGreen,
     ledGlowWarm,

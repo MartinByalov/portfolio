@@ -11,6 +11,7 @@ import {
   type BuiltComponentPart,
   type BuiltHardwareModel,
 } from '../modelTypes.js';
+import { addPowerButton, makeScreen, monitorBehaviour } from './monitorPower.js';
 
 /** Creates a rounded rectangular hollow frame centered on X/Y with depth along Z. */
 function makeHollowRectFrame(
@@ -256,6 +257,8 @@ export function buildMonitorModel(
   const screenW = 4.4;
   const screenH = 2.65;
   const panelY = 0.56;
+  const screen = makeScreen(screenW - 0.06, screenH - 0.06);
+  const powerAt = new THREE.Vector3(screenW * 0.468, -screenH * 0.5 - 0.06, 0.045);
 
   // 1. Front Outer Frame (slim 3-sided modern bezel + lower chin with OSD tactile controls & logo badge)
   {
@@ -303,7 +306,9 @@ export function buildMonitorModel(
       new THREE.BoxGeometry(0.048, 0.016, 0.012),
       palette.ledGlowGreen,
     );
-    pwrLed.position.set(screenW * 0.42, -screenH * 0.5 - 0.06, 0.038);
+    pwrLed.position.set(screenW * 0.425, -screenH * 0.5 - 0.06, 0.038);
+    pwrLed.userData.powerLight = true;
+    addPowerButton(g, powerAt.x, powerAt.y, palette.nickelSteel, palette.matteBlackPlastic);
     g.add(pwrLed);
 
     for (let i = 0; i < 4; i++) {
@@ -311,7 +316,7 @@ export function buildMonitorModel(
         new THREE.BoxGeometry(0.052, 0.016, 0.012),
         palette.slatePlastic,
       );
-      btn.position.set(screenW * 0.25 + i * 0.11, -screenH * 0.5 - 0.06, 0.038);
+      btn.position.set(screenW * 0.24 + i * 0.11, -screenH * 0.5 - 0.06, 0.038);
       g.add(btn);
     }
 
@@ -339,6 +344,8 @@ export function buildMonitorModel(
       ],
     );
     g.add(panel);
+    screen.mesh.position.z = 0.0135;
+    g.add(screen.mesh);
 
     const edgeRim = new THREE.Mesh(
       makeHollowRectFrame(screenW, screenH, screenW - 0.08, screenH - 0.08, 0.028, 0.015, 0.003),
@@ -1404,6 +1411,10 @@ export function buildMonitorModel(
     root,
     parts,
     axes: corners.map(([x, y]) => ({ from: 'mon-rear', fromPoint: [x, panelY + y, 0], to: 'mon-bezel', toPoint: [x, panelY + y, 0] })),
-    dispose: () => disposeHardwareModel({ root, parts, dispose: () => {} }),
+    behaviour: monitorBehaviour(parts, powerAt),
+    dispose: () => {
+      disposeHardwareModel({ root, parts, dispose: () => {} });
+      screen.dispose();
+    },
   };
 }

@@ -1,8 +1,7 @@
-/* "Хардуер в 3D" - the colours, labels and buttons of the site */
+/* "Хардуер" - the colours, labels and buttons of the site */
 
 .hardware-page {
     width: 100%;
-    max-width: 1600px;
     margin: 0 auto;
     color: var(--text-main);
 }
@@ -13,7 +12,7 @@
 
 .hw-toolbar,
 .hw-toolbar-actions,
-.hw-devices,
+.hw-toolbar-picker,
 .hw-modal-actions {
     display: flex;
     align-items: center;
@@ -120,11 +119,86 @@ body.dark-mode .hw-lang button[aria-pressed="true"] {
     color: var(--text-main);
 }
 
+/* DEVICE MENU AND SEARCH */
+
+.hw-device-menu {
+    position: relative;
+}
+
+.hw-device-button,
+.hw-device-list {
+    box-sizing: border-box;
+    width: 210px;
+}
+
+.hw-device-button {
+    justify-content: flex-start;
+}
+
+.hw-device-button span {
+    flex: 1;
+    text-align: left;
+}
+
+.hw-device-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    padding: 4px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    box-shadow: 0 12px 30px rgba(29, 27, 49, 0.2);
+}
+
+.hw-device-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hw-device-list button i {
+    width: 18px;
+    text-align: center;
+}
+
+.hw-device-list button:hover {
+    background: var(--light-gray);
+}
+
+.hw-device-list button[aria-current="true"] {
+    color: var(--accent-orange);
+}
+
+.hw-search {
+    box-sizing: border-box;
+    width: 250px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-size: 0.85rem;
+}
+
 /* STAGE */
 
 .hw-stage {
     position: relative;
-    height: calc(100vh - 160px);
+    /* Ends above the accessibility button of the site, which sits in the lower right corner */
+    height: calc(100vh - 196px);
     min-height: 600px;
     overflow: hidden;
     border: 1px solid var(--card-border);
@@ -284,49 +358,22 @@ body.dark-mode .hw-stage {
     position: absolute;
     top: 0;
     bottom: 0;
+    right: 0;
     z-index: 5;
     display: flex;
     flex-direction: column;
+    width: 390px;
     padding-top: 48px;
+    border-left: 1px solid var(--card-border);
     background: var(--card-bg);
     box-shadow: 0 8px 30px rgba(29, 27, 49, 0.18);
     user-select: text;
-}
-
-.hw-drawer {
-    left: 0;
-    width: 320px;
-    border-right: 1px solid var(--card-border);
-}
-
-.hw-inspector {
-    right: 0;
-    width: 390px;
-    border-left: 1px solid var(--card-border);
 }
 
 .hw-panel-close {
     position: absolute;
     top: 4px;
     right: 8px;
-}
-
-.hw-drawer-count {
-    padding: 0 16px 8px;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-}
-
-.hw-search {
-    box-sizing: border-box;
-    height: 38px;
-    margin: 0 16px 10px;
-    padding: 0 12px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    background: var(--light-gray);
-    color: var(--text-main);
-    font-size: 0.82rem;
 }
 
 .hw-part-list,
@@ -432,31 +479,28 @@ body.dark-mode .hw-part.active {
     cursor: pointer;
 }
 
+.hw-preview {
+    height: 200px;
+    padding: 0;
+}
+
+.hw-turning {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
 .hw-preview img {
     display: block;
     width: 100%;
-    height: 180px;
+    height: 100%;
     object-fit: contain;
-}
-
-.hw-preview span {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 6px;
-    background: #1d1b31;
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-weight: 700;
 }
 
 .hw-panel-body dl > div {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
     padding: 6px 0;
     border-bottom: 1px solid var(--card-border);
@@ -468,28 +512,82 @@ body.dark-mode .hw-part.active {
 }
 
 .hw-panel-body dd {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
     font-weight: 600;
     text-align: right;
 }
 
-/* The right side is left free for the accessibility button of the site */
+/* The small button beside every parameter, which explains it */
+.hw-info {
+    display: inline-flex;
+    flex: 0 0 13px;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 1px solid var(--text-muted);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font: 700 9px/1 "Segoe UI", Arial, sans-serif;
+    cursor: help;
+}
+
+.hw-info:hover,
+.hw-info:focus-visible {
+    border-color: var(--accent-orange);
+    background: var(--accent-orange);
+    color: #ffffff;
+}
+
+.hw-info-tip {
+    position: fixed;
+    z-index: 2100;
+    box-sizing: border-box;
+    width: 260px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #1d1b31;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(29, 27, 49, 0.3);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    pointer-events: none;
+}
+
+.hw-info-tip p + p {
+    margin-top: 8px;
+}
+
+.hw-info-tip strong {
+    display: block;
+}
+
 .hw-panel-footer {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 64px 12px 20px;
+    padding: 12px 20px;
     border-top: 1px solid var(--card-border);
+}
+
+.hw-step {
+    width: 140px;
 }
 
 /* CONTROLS UNDER THE MODEL */
 
 .hw-dock {
-    --left: 0px;
-    --right: 0px;
     position: absolute;
     bottom: 14px;
-    left: var(--left);
-    right: var(--right);
+    left: 0;
+    right: 0;
     z-index: 4;
     display: flex;
     flex-direction: column;
@@ -502,13 +600,12 @@ body.dark-mode .hw-part.active {
     pointer-events: auto;
 }
 
-/* While a side panel is open the controls stay centred in the free space */
-.hw-stage:has(> .hw-drawer:not([hidden])) .hw-dock {
-    --left: 320px;
-}
-
-.hw-stage:has(> .hw-inspector:not([hidden])) .hw-dock {
-    --right: 390px;
+/* The controls never move. On narrower screens the side panels end above them instead. */
+@media (max-width: 1680px) {
+    .hw-panel {
+        bottom: 88px;
+        border-bottom: 1px solid var(--card-border);
+    }
 }
 
 .hw-dock.collapsed {
@@ -620,8 +717,7 @@ body.dark-mode .hw-slider input {
     padding: 14px 20px;
 }
 
-.hw-modal-header small,
-.hw-modal-footer p {
+.hw-modal-header small {
     color: var(--text-muted);
     font-size: 0.75rem;
 }

@@ -128,10 +128,11 @@ function initQuizzes() {
 function renderBlock(block: any, context: any) {
   switch (block.type) {
     case 'card': return card(block.title, block.body.map((b: any) => renderBlock(b, context)).join(''), block.id);
-    case 'text': return formatParagraphs(block.text);
+    // a text with "content" is the white text box of the lessons, as in the opening of a grade 8 lesson
+    case 'text': return block.content ? renderComponent(block) : formatParagraphs(block.text);
     case 'table': return table(block);
     case 'list': return list(block);
-    case 'callout': return `<div class="callout c-${escapeText(block.tone || 'blue')}"><strong>${escapeText(block.title)}</strong> ${formatInline(block.text)}</div>`;
+    case 'callout': return `<div class="callout c-${escapeText(block.tone || 'blue')}"><strong>${formatInline(block.title)}</strong> ${formatInline(block.text)}</div>`;
     case 'links': return links(block);
     case 'questions': return questions(block);
     case 'predict': return predict(block);
@@ -252,13 +253,16 @@ export function render(article: any) {
   return build(article, { withSidebar: false }).mainHtml;
 }
 
+// The blocks this page draws itself; everything else comes from the component registry
+const OWN_BLOCKS = ['text', 'table', 'list', 'callout', 'links', 'questions', 'predict', 'try', 'quiz-cards'];
+
 // Blocks that need wiring after they are on the page, found at any depth
 function interactiveBlocks(blocks: any) {
   return blocks.flatMap((block: any) => {
     if (block.type === 'card') return interactiveBlocks(block.body);
     if (block.type === 'pair') return block.windows;
     if (block.type === 'task') return block.editor ? [block.editor] : [];
-    return ['code-playground', 'interactive-checklist'].includes(block.type) ? [block] : [];
+    return OWN_BLOCKS.includes(block.type) ? [] : [block];
   });
 }
 

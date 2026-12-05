@@ -6,7 +6,9 @@ import { BOARD_UNITS_X, BOARD_UNITS_Y, type Key } from './keyboardLayout.js';
 
 export const UNIT = 0.3;
 const GAP = 0.03;
-export const CAP_HEIGHT = 0.17;
+export const CAP_HEIGHT = 0.19;
+/** Where the key caps begin: just above the rim of the case */
+export const CAP_BOTTOM = 0.18;
 const INSET_X = 0.03;
 const INSET_Z = 0.035;
 const DISH = 0.016;
@@ -31,12 +33,13 @@ export function placeKey(key: Key): PlacedKey {
 
 /** The rows of a keyboard lean towards the middle of the hand */
 const ROW_TILT = [0.1, 0.08, 0.04, 0, -0.04, -0.06];
-const ROW_LIFT = [0.03, 0.022, 0.008, 0, 0.006, 0.01];
+/** Lifts a leaning row just enough for its lower edge to stay level with the others */
+const ROW_LIFT = ROW_TILT.map(tilt => Math.abs(Math.sin(tilt)) * (UNIT - GAP) / 2);
 
 export function keyMatrix(placed: PlacedKey): THREE.Matrix4 {
   const tall = placed.key.h > 1;
   const dummy = new THREE.Object3D();
-  dummy.position.set(placed.x, tall ? 0.008 : ROW_LIFT[placed.key.row] ?? 0, placed.z);
+  dummy.position.set(placed.x, tall ? 0 : ROW_LIFT[placed.key.row] ?? 0, placed.z);
   dummy.rotation.set(tall ? 0 : ROW_TILT[placed.key.row] ?? 0, 0, 0);
   dummy.updateMatrix();
   return dummy.matrix.clone();

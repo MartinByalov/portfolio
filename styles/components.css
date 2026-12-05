@@ -8624,3 +8624,151 @@ body.dark-mode .lesson-styled-table td {
 
 /* Last on purpose: the font shorthand above would turn ligatures back on */
 .course-article .code-body.cp-code, .course-article .cp-edit .cp-editor, .course-article .cp-scroll .cp-gutter, .course-article .cp-edit .cp-gutter, .course-article code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* ===== sheet-lab: a small spreadsheet that behaves like Excel (IT 11, module 1) ===== */
+/* Accents take the colour of the step they sit in (--ca-tone from .ca-tone-N), blue outside a step.
+   The cell cursor and the selected headers stay Excel green, because they copy Excel itself. */
+.sl2-card { --sl2-tone: var(--ca-tone, #2563eb); --sl2-tone-text: var(--ca-tone-text, #1e3a8a); --sl2-tone-bg: var(--ca-tone-bg, #eff6ff); --sl2-tone-border: var(--ca-tone-border, #c4dbf7); }
+.sl2-card .sl2-goals { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--sl2-tone); border-radius: 0 8px 8px 0; background: var(--sl2-tone-bg); }
+.sl2-goals-title { margin: 0 0 8px; font-size: 0.86rem; font-weight: 700; color: var(--sl2-tone-text); }
+.sl2-goals ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sl2-goals li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; line-height: 1.5; color: #1e293b; }
+.sl2-tick { flex: 0 0 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 0.78rem; font-weight: 700; }
+.sl2-goals li.is-met .sl2-tick { background: var(--ca-ok, #047857); color: #ffffff; }
+.sl2-goals li.is-met > span:last-child { text-decoration: line-through; color: #64748b; }
+.sl2-excel { position: relative; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff; }
+.sl2-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+.sl2-tool { padding: 6px 12px; border: 1px solid #dbe2ea; border-radius: 7px; background: #ffffff; color: #1e293b; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.sl2-tool:hover { border-color: var(--sl2-tone); color: var(--sl2-tone-text); }
+.sl2-tool.on { border-color: var(--sl2-tone); background: var(--sl2-tone-bg); color: var(--sl2-tone-text); }
+/* as in the code windows of the courses: the name on the left of the toolbar, the buttons at its right end */
+.sl2-title { flex: 1 1 0; min-width: 160px; color: #0f172a; font-size: 0.86rem; font-weight: 700; line-height: 1.3; }
+.sl2-card, .chl-card { margin: 0 0 18px; }
+.sl2-lead, .chl-lead { margin: 0 0 12px; }
+.sl2-bar { display: flex; align-items: stretch; border-bottom: 1px solid #e2e8f0; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 0.9rem; }
+.sl2-name { flex: 0 0 88px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0; font-weight: 700; color: #0f172a; }
+.sl2-fx { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0; color: #64748b; font-style: italic; }
+.sl2-input-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
+.sl2-input { width: 100%; height: 34px; padding: 0 10px; border: 0; outline: none; background: transparent; font: inherit; color: transparent; caret-color: #0f172a; position: relative; z-index: 1; }
+.sl2-colored { position: absolute; inset: 0; padding: 0 10px; display: flex; align-items: center; white-space: pre; overflow: hidden; color: #0f172a; pointer-events: none; }
+.sl2-input::selection { background: rgba(37, 99, 235, 0.25); color: transparent; }
+.sl2-scroll { position: relative; overflow-x: auto; }
+.sl2-card .sl2-editor { position: absolute; z-index: 4; box-sizing: border-box; margin: 0; padding: 0 8px; border: 2px solid #107c41; border-radius: 0; outline: none; background: #ffffff; color: #0f172a; font: inherit; font-size: 0.88rem; text-align: center; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+.sl2-card .sl2-editor[hidden] { display: none; }
+.sl2-cell.has-fill { z-index: 2; }
+.sl2-fill { position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border: 1px solid #ffffff; background: #107c41; cursor: crosshair; }
+.sl2-cell.is-fill { background-color: #e7f4ec; outline: 1px dashed #107c41; outline-offset: -1px; }
+[data-theme="dark"] .sl2-card .sl2-editor, body.dark-mode .sl2-card .sl2-editor { background: #111827; color: #e2e8f0; }
+[data-theme="dark"] .sl2-cell.is-fill, body.dark-mode .sl2-cell.is-fill { background-color: #12321f; }
+.sl2-grid { border-collapse: collapse; width: 100%; min-width: 560px; table-layout: auto; font-size: 0.88rem; outline: none; user-select: none; }
+.sl2-grid:focus-visible { box-shadow: inset 0 0 0 2px var(--sl2-tone); }
+.sl2-grid th { padding: 4px 8px; border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.78rem; text-align: center; cursor: pointer; }
+.sl2-grid th.on { background: #d3ecdc; color: #0b5c30; border-bottom-color: #107c41; }
+.sl2-corner { width: 34px; cursor: default !important; }
+.sl2-cell { position: relative; height: 28px; min-width: 64px; padding: 3px 8px; border: 1px solid #e2e8f0; color: #0f172a; white-space: nowrap; text-align: center; vertical-align: middle; cursor: cell; }
+.sl2-cell.is-number { font-variant-numeric: tabular-nums; }
+.sl2-cell.is-error { color: #b91c1c; font-weight: 700; }
+.sl2-cell.is-formula { color: #0f5132; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 0.8rem; }
+.sl2-cell.is-bold { font-weight: 700; }
+.sl2-cell.is-text-number::before { content: ''; position: absolute; top: 0; left: 0; border-top: 7px solid #16a34a; border-right: 7px solid transparent; }
+.sl2-cell.is-picked { background-color: #e7f4ec; }
+.sl2-cell.is-active { outline: 2px solid #107c41; outline-offset: -2px; background-color: #ffffff; z-index: 1; }
+.sl2-cell.is-clip { background-image: repeating-linear-gradient(90deg, #107c41 0 5px, transparent 5px 9px), repeating-linear-gradient(90deg, #107c41 0 5px, transparent 5px 9px); background-size: 100% 2px; background-position: top, bottom; background-repeat: no-repeat; }
+.sl2-status { min-height: 34px; padding: 8px 12px; border-top: 1px solid #e2e8f0; background: #f8fafc; color: #334155; font-size: 0.86rem; line-height: 1.45; }
+/* Excel's dialogs open over the sheet, so these do too */
+.sl2-dialog { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-start; justify-content: center; padding: 44px 16px 16px; background: rgba(15, 23, 42, 0.18); }
+.sl2-dialog[hidden] { display: none; }
+.sl2-win { width: 100%; max-width: 720px; border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25); overflow: hidden; font-size: 0.88rem; }
+.sl2-win-title { padding: 8px 14px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0f172a; }
+.sl2-win-body { padding: 14px; color: #1e293b; }
+.sl2-win-body p { margin: 0 0 10px; line-height: 1.5; }
+.sl2-win-body label { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; }
+.sl2-win-q { font-weight: 600; }
+.sl2-win-buttons { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+.sl2-win-buttons .pc-btn { min-width: 84px; }
+.sl2-sort-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.sl2-headers { margin-left: auto !important; }
+.sl2-levels { border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; }
+.sl2-level { display: grid; grid-template-columns: 70px 1.2fr 1fr 1.2fr; gap: 10px; align-items: center; padding: 8px 10px; border-top: 1px solid #f1f5f9; }
+.sl2-level-head { border-top: 0; background: #f8fafc; font-size: 0.78rem; font-weight: 700; color: #64748b; }
+.sl2-level select { width: 100%; min-width: 0; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; font: inherit; font-size: 0.86rem; color: #0f172a; }
+.sl2-level select:disabled { background: #f1f5f9; color: #64748b; }
+.sl2-card .cp-help-toggle { margin: 12px 0 0; }
+.sl2-card .cp-help-box { margin: 10px 0 0; }
+.sl2-done { margin-top: 12px; }
+.sl2-done:empty { display: none; }
+.sl2-tool:focus-visible, .sl2-input:focus-visible, .sl2-level select:focus-visible, .chl-type:focus-visible { outline: 3px solid var(--sl2-tone, #93c5fd); outline-offset: 2px; }
+
+/* ===== chart-lab: choosing the right chart ===== */
+.chl-card { --chl-bg: #ffffff; --chl-tone: var(--ca-tone, #2563eb); --chl-tone-text: var(--ca-tone-text, #1e3a8a); --chl-tone-bg: var(--ca-tone-bg, #eff6ff); --sl2-tone: var(--chl-tone); }
+.chl-card .ab-tabs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.chl-card .ab-tab.on { border-color: var(--chl-tone); background: var(--chl-tone-bg); color: var(--chl-tone-text); }
+.chl-card .ab-goal { border-left-color: var(--chl-tone); }
+.chl-card .tb-opt[aria-pressed="true"] { border-color: var(--chl-tone); background: var(--chl-tone-bg); color: var(--chl-tone-text); }
+.chl-data { overflow-x: auto; margin: 0 0 14px; }
+.chl-data table { border-collapse: collapse; font-size: 0.82rem; min-width: 100%; }
+.chl-data th, .chl-data td { padding: 6px 10px; border: 1px solid #e2e8f0; text-align: center; white-space: nowrap; }
+.chl-data thead th { background: var(--chl-tone-bg); color: var(--chl-tone-text); font-weight: 700; }
+.chl-data tbody th { background: #f8fafc; color: #334155; font-weight: 600; }
+.chl-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.chl-type { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: 1.5px solid #e2e8f0; border-radius: 10px; background: #ffffff; font: inherit; color: #1e293b; cursor: pointer; }
+.chl-type span { font-size: 0.88rem; font-weight: 700; }
+.chl-type small { font-size: 0.72rem; color: #64748b; }
+.chl-type:hover { border-color: var(--chl-tone); }
+.chl-type.on { border-color: var(--chl-tone); background: var(--chl-tone-bg); color: var(--chl-tone-text); }
+.chl-figure { margin: 0 0 4px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 10px; background: var(--chl-bg); }
+.chl-figure svg { display: block; width: 100%; height: auto; max-height: 360px; }
+.chl-grid { stroke: #e2e8f0; stroke-width: 1; }
+.chl-small { font-size: 12px; fill: #334155; font-family: inherit; }
+.chl-strong { font-weight: 700; fill: #0f172a; }
+.chl-on { fill: #ffffff; font-weight: 700; }
+.chl-analysis { margin-top: 14px; }
+
+/* Tables in the IT 11 data module: centred columns and a header in the colour of the step */
+.course-article.course-it-11-data .ca-table th,
+.course-article.course-it-11-data .ca-table td { text-align: center; vertical-align: middle; }
+.course-article.course-it-11-data .ca-table th { background: var(--ca-tone-bg, var(--section-bg)); color: var(--ca-tone-text, var(--text-muted)); border-bottom: 2px solid var(--ca-tone-border, var(--card-border)); }
+.course-article.course-it-11-data .ca-table tbody tr:nth-child(even) td { background: var(--section-bg); }
+
+/* Long lines are hard to read on big monitors: the sidebar article stops growing at the width of a 15" screen */
+.course-article.ca-with-sidebar { max-width: 1240px; margin-left: auto; margin-right: auto; }
+
+[data-theme="dark"] .sl2-excel, body.dark-mode .sl2-excel,
+[data-theme="dark"] .sl2-win, body.dark-mode .sl2-win { background: #111827; border-color: #334155; }
+[data-theme="dark"] .sl2-toolbar, body.dark-mode .sl2-toolbar,
+[data-theme="dark"] .sl2-status, body.dark-mode .sl2-status,
+[data-theme="dark"] .sl2-win-title, body.dark-mode .sl2-win-title,
+[data-theme="dark"] .sl2-win-buttons, body.dark-mode .sl2-win-buttons,
+[data-theme="dark"] .sl2-level-head, body.dark-mode .sl2-level-head { background: #172033; border-color: #334155; color: #cbd5e1; }
+[data-theme="dark"] .sl2-tool, body.dark-mode .sl2-tool,
+[data-theme="dark"] .sl2-level select, body.dark-mode .sl2-level select { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+[data-theme="dark"] .sl2-level select:disabled, body.dark-mode .sl2-level select:disabled { background: #172033; color: #94a3b8; }
+[data-theme="dark"] .sl2-bar, body.dark-mode .sl2-bar,
+[data-theme="dark"] .sl2-name, body.dark-mode .sl2-name,
+[data-theme="dark"] .sl2-fx, body.dark-mode .sl2-fx { border-color: #334155; color: #e2e8f0; }
+[data-theme="dark"] .sl2-colored, body.dark-mode .sl2-colored,
+[data-theme="dark"] .sl2-title, body.dark-mode .sl2-title { color: #e2e8f0; }
+[data-theme="dark"] .sl2-input, body.dark-mode .sl2-input, [data-theme="dark"] .sl2-input:focus, body.dark-mode .sl2-input:focus { background-color: transparent; color: transparent; caret-color: #e2e8f0; box-shadow: none; }
+[data-theme="dark"] .sl2-grid th, body.dark-mode .sl2-grid th { background: #1e293b; border-color: #334155; color: #94a3b8; }
+[data-theme="dark"] .sl2-grid th.on, body.dark-mode .sl2-grid th.on { background: #14532d; color: #bbf7d0; }
+[data-theme="dark"] .sl2-cell, body.dark-mode .sl2-cell { border-color: #263244; color: #e2e8f0; }
+[data-theme="dark"] .sl2-cell.is-picked, body.dark-mode .sl2-cell.is-picked { background-color: #12321f; }
+[data-theme="dark"] .sl2-cell.is-active, body.dark-mode .sl2-cell.is-active { background-color: #111827; outline-color: #22c55e; }
+[data-theme="dark"] .sl2-cell.is-formula, body.dark-mode .sl2-cell.is-formula { color: #86efac; }
+[data-theme="dark"] .sl2-cell.is-error, body.dark-mode .sl2-cell.is-error { color: #fca5a5; }
+[data-theme="dark"] .sl2-win-body, body.dark-mode .sl2-win-body { color: #e2e8f0; }
+[data-theme="dark"] .sl2-goals li, body.dark-mode .sl2-goals li { color: #e2e8f0; }
+[data-theme="dark"] .chl-card, body.dark-mode .chl-card { --chl-bg: #111827; }
+[data-theme="dark"] .chl-type, body.dark-mode .chl-type { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+[data-theme="dark"] .chl-figure, body.dark-mode .chl-figure { border-color: #334155; }
+[data-theme="dark"] .chl-grid, body.dark-mode .chl-grid { stroke: #334155; }
+[data-theme="dark"] .chl-small, body.dark-mode .chl-small { fill: #cbd5e1; }
+[data-theme="dark"] .chl-strong, body.dark-mode .chl-strong { fill: #f8fafc; }
+[data-theme="dark"] .chl-data th, body.dark-mode .chl-data th,
+[data-theme="dark"] .chl-data td, body.dark-mode .chl-data td { background: #172033; border-color: #334155; color: #e2e8f0; }
+
+/* diagrams and Excel screenshots in it-11-data keep the full width of the card, so their text stays readable */
+.course-article.course-it-11-data .image-placeholder-container.image-loaded img { max-width: 100%; }
+/* a menu path or key stays on one line */
+.course-article.course-it-11-data code { white-space: nowrap; }
+.course-article.course-it-11-data .ca-table th { white-space: nowrap; }

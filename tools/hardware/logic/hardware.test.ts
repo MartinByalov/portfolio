@@ -36,10 +36,11 @@ test('catalog defines all 5 requested hardware devices with unique IDs and valid
 
 test('USB flash drive includes all key components shown in reference diagrams', () => {
   const usb = getDeviceById('usb-flash');
-  assert.equal(usb.components.length, 12);
+  assert.equal(usb.components.length, 13);
   const compIds = usb.components.map((c) => c.id);
   for (const expected of [
     'usb-shell',
+    'usb-cap',
     'usb-shield',
     'usb-holder',
     'usb-pins',
@@ -58,10 +59,9 @@ test('USB flash drive includes all key components shown in reference diagrams', 
 
 test('mouse, keyboard, and monitor catalogs match all 3D sub-components', () => {
   const mouse = getDeviceById('mouse');
-  assert.equal(mouse.components.length, 17);
+  assert.equal(mouse.components.length, 16);
   for (const expected of [
-    'mouse-left-btn',
-    'mouse-right-btn',
+    'mouse-buttons',
     'mouse-wheel',
     'mouse-dpi',
     'mouse-shell',

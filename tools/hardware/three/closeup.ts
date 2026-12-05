@@ -1,4 +1,4 @@
-// The large view of a single part, turned with the mouse
+// The view of a single part: large and turned with the mouse, or small and turning slowly by itself
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -8,10 +8,13 @@ import { computePreviewCameraPlacement } from '../logic/hardware.js';
 import { afterDraw, createRenderer, detectSoftwareGl } from './gl.js';
 import { createMaterialPalette } from './materials.js';
 import { buildHardwareModel } from './models/index.js';
+import type { BuiltHardwareModel } from './modelTypes.js';
 
 export interface Closeup {
   load: (device: HardwareDeviceMeta, component: HardwareComponentMeta) => void;
   reset: () => void;
+  /** Starts or stops the slow turning of a view that turns by itself */
+  turn: (on: boolean) => void;
   dispose: () => void;
 }
 
@@ -26,7 +29,7 @@ function disposeTree(object: THREE.Object3D) {
   });
 }
 
-export function createCloseup(container: HTMLElement): Closeup | null {
+export function createCloseup(container: HTMLElement, options: { turning?: boolean } = {}): Closeup | null {
   const softwareGl = detectSoftwareGl();
   const created = createRenderer(softwareGl, 1.04);
   if (!created) return null;
@@ -48,6 +51,10 @@ export function createCloseup(container: HTMLElement): Closeup | null {
   controls.dampingFactor = 0.08;
   controls.minPolarAngle = 0.06;
   controls.maxPolarAngle = Math.PI * 0.94;
+  // A turning view is only looked at, a click on it opens the large one
+  controls.enabled = !options.turning;
+  controls.autoRotate = Boolean(options.turning) && !softwareGl;
+  controls.autoRotateSpeed = 2;
 
   scene.add(new THREE.HemisphereLight(0xf4f8ff, 0xc4c9c5, 1.08));
   const keyLight = new THREE.DirectionalLight(0xfff7ec, 1.68);
@@ -82,6 +89,7 @@ export function createCloseup(container: HTMLElement): Closeup | null {
   let disposed = false;
   let busy = false;
   let dirty = false;
+  let drawn = performance.now();
 
   function requestRender() {
     if (disposed) return;
@@ -93,22 +101,31 @@ export function createCloseup(container: HTMLElement): Closeup | null {
     requestAnimationFrame(() => {
       if (disposed) return;
       dirty = false;
-      const moved = controls.update();
+      const now = performance.now();
+      const moved = controls.update(Math.min(0.05, (now - drawn) / 1000));
+      drawn = now;
       renderer.render(scene, camera);
       const done = () => {
         busy = false;
-        if (dirty || (moved && !softwareGl)) requestRender();
+        // A view that was taken off the page stops until it is shown again
+        const turning = controls.autoRotate && container.isConnected;
+        if (dirty || turning || (moved && !softwareGl && !options.turning)) requestRender();
       };
       if (softwareGl) afterDraw(renderer, () => disposed, done);
       else done();
     });
   }
 
+  let model: BuiltHardwareModel | null = null;
+
   function clearStage() {
     for (const child of [...stage.children]) {
       stage.remove(child);
       disposeTree(child);
     }
+    // The model is freed only now, because the shown part still used its printed textures
+    model?.dispose();
+    model = null;
   }
 
   function reset() {
@@ -128,7 +145,7 @@ export function createCloseup(container: HTMLElement): Closeup | null {
     }
     // Only the requested part is kept from the assembly
     built.root.remove(part.group);
-    built.dispose();
+    model = built;
     for (const mesh of part.meshes) {
       if (mesh instanceof THREE.InstancedMesh && !mesh.boundingBox) mesh.computeBoundingBox();
     }
@@ -145,6 +162,16 @@ export function createCloseup(container: HTMLElement): Closeup | null {
     const placement = computePreviewCameraPlacement({ x: 0, y: 0, z: 0 }, extent, w / h, FOV, component.previewAngle);
     homePosition.set(placement.position.x, placement.position.y, placement.position.z);
     homeTarget.set(placement.target.x, placement.target.y, placement.target.z);
+    if (options.turning) {
+      // Far enough that the part stays inside the frame from every side
+      const elevation = THREE.MathUtils.degToRad(component.previewAngle?.[1] ?? 26);
+      const around = Math.hypot(extent.x, extent.z) / 2;
+      const tall = (extent.y / 2) * Math.cos(elevation) + around * Math.sin(elevation);
+      const slope = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+      const distance = Math.max(tall / slope, around / (slope * (w / h))) * 1.08 + around * Math.cos(elevation);
+      homePosition.sub(homeTarget).setLength(distance).add(homeTarget);
+      renderer.setSize(w, h);
+    }
     const largest = Math.max(extent.x, extent.y, extent.z, 0.2);
     controls.minDistance = Math.max(0.18, largest * 0.48);
     controls.maxDistance = Math.max(4, largest * 7.5);
@@ -170,6 +197,11 @@ export function createCloseup(container: HTMLElement): Closeup | null {
   return {
     load,
     reset,
+    turn(on) {
+      controls.autoRotate = on && Boolean(options.turning) && !softwareGl;
+      drawn = performance.now();
+      requestRender();
+    },
     dispose() {
       disposed = true;
       observer.disconnect();

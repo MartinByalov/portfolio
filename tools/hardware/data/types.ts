@@ -25,6 +25,8 @@ export interface LocalizedText {
 export interface ComponentSpec {
   label: LocalizedText;
   value: string;
+  /** What the parameter means, shown by the small button beside it */
+  about: LocalizedText;
 }
 
 export interface Vec3Tuple {

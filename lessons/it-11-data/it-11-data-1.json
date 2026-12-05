@@ -516,16 +516,22 @@
           "title": "Сортиране по един и по няколко критерия",
           "body": [
             {
-              "type": "text",
-              "text": "**Сортирането** е подреждане на данните по определен критерий - по азбучен ред (`A → Z`) или в обратен ред (`Z → A`), от най-малкото към най-голямото или обратно. Извършва се с бутона `Sort` от панела `Sort & Filter` на менюто `Data`.\n\nПреди сортиране се маркира цялата таблица. Ако е маркирана само една колона, Excel пита дали да разшири маркираната област. При `Expand the selection` се преместват целите редове. При `Continue with the current selection` се подрежда само маркираната колона и стойностите в нея вече не отговарят на имената."
-            },
-            {
-              "type": "image-placeholder",
-              "id": "it-11-data-1-data-tab",
-              "label": "Бутонът Sort в менюто Data",
-              "src": "it-11-data/it-11-data-1/excel_sort_group.webp",
-              "hideCaption": true,
-              "description": "Екранна снимка от Excel на английски, около 1120×520 px, изрязана само до групата Sort & Filter от менюто Data. Вляво са малките бутони A→Z и Z→A, до тях е големият бутон Sort, ограден с червена рамка. Вдясно са Filter, Clear, Reapply и Advanced, а отдолу се чете името на групата."
+              "type": "beside",
+              "width": 400,
+              "body": [
+                {
+                  "type": "text",
+                  "text": "**Сортирането** е подреждане на данните по определен критерий - по азбучен ред (`A → Z`) или в обратен ред (`Z → A`), от най-малкото към най-голямото или обратно. Извършва се с бутона `Sort` от панела `Sort & Filter` на менюто `Data`.\n\nПреди сортиране се маркира цялата таблица. Ако е маркирана само една колона, Excel пита дали да разшири маркираната област. При `Expand the selection` се преместват целите редове. При `Continue with the current selection` се подрежда само маркираната колона и стойностите в нея вече не отговарят на имената."
+                }
+              ],
+              "media": {
+                "type": "image-placeholder",
+                "id": "it-11-data-1-data-tab",
+                "label": "Бутонът Sort в менюто Data",
+                "src": "it-11-data/it-11-data-1/excel_sort_group.webp",
+                "hideCaption": true,
+                "description": "Екранна снимка от Excel на английски, около 1120×520 px, изрязана само до групата Sort & Filter от менюто Data. Вляво са малките бутони A→Z и Z→A, до тях е големият бутон Sort, ограден с червена рамка. Вдясно са Filter, Clear, Reapply и Advanced, а отдолу се чете името на групата."
+              }
             },
             {
               "type": "sheet-lab",
@@ -989,21 +995,27 @@
           "title": "Подготовка за печат",
           "body": [
             {
-              "type": "text",
-              "text": "Преди печат винаги се проверява предварителният изглед - `File → Print` (`Ctrl+P`). Настройките на страницата са в менюто `Page Layout`. `Orientation` задава ориентацията (`Portrait` е вертикална, `Landscape` е хоризонтална), `Margins` - полетата, а `Size` - размера на хартията."
-            },
-            {
-              "type": "predict",
-              "question": "Таблицата излиза на две страници, защото последната колона не се събира. Какви настройки ще промените?",
-              "explanation": "Избират се ориентация `Landscape` и мащаб `Fit Sheet on One Page`. Същото може да се зададе и от `Page Setup` с `Fit to 1 page wide by 1 tall`."
-            },
-            {
-              "type": "image-placeholder",
-              "id": "it-11-data-1-page-setup",
-              "label": "Page Setup с листа на една страница",
-              "src": "it-11-data/it-11-data-1/excel_page_setup_fit.webp",
-              "hideCaption": true,
-              "description": "Екранна снимка на прозореца Page Setup в Excel на английски, раздел Page, около 1380×1180 px. Избрана е ориентация Landscape. В Scaling е избрано Fit to 1 page(s) wide by 1 tall, а Paper size е A4 210 x 297 mm. Долу са бутоните Options, OK и Cancel."
+              "type": "beside",
+              "width": 420,
+              "body": [
+                {
+                  "type": "text",
+                  "text": "Преди печат винаги се проверява предварителният изглед - `File → Print` (`Ctrl+P`). Настройките на страницата са в менюто `Page Layout`. `Orientation` задава ориентацията (`Portrait` е вертикална, `Landscape` е хоризонтална), `Margins` - полетата, а `Size` - размера на хартията."
+                },
+                {
+                  "type": "predict",
+                  "question": "Таблицата излиза на две страници, защото последната колона не се събира. Какви настройки ще промените?",
+                  "explanation": "Избират се ориентация `Landscape` и мащаб `Fit Sheet on One Page`. Същото може да се зададе и от `Page Setup` с `Fit to 1 page wide by 1 tall`."
+                }
+              ],
+              "media": {
+                "type": "image-placeholder",
+                "id": "it-11-data-1-page-setup",
+                "label": "Page Setup с листа на една страница",
+                "src": "it-11-data/it-11-data-1/excel_page_setup_fit.webp",
+                "hideCaption": true,
+                "description": "Екранна снимка на прозореца Page Setup в Excel на английски, раздел Page, около 1380×1180 px. Избрана е ориентация Landscape. В Scaling е избрано Fit to 1 page(s) wide by 1 tall, а Paper size е A4 210 x 297 mm. Долу са бутоните Options, OK и Cancel."
+              }
             },
             {
               "type": "list",

@@ -138,11 +138,20 @@ function renderBlock(block: any, context: any) {
     case 'predict': return predict(block);
     case 'try': return tryIt(block);
     case 'pair': return pair(block, context);
+    case 'beside': return beside(block, context);
     case 'task': return task(block, context);
     case 'quiz-cards': return quiz(block);
     case 'code-playground': return renderComponent(withStore(block, context));
     default: return renderComponent(block);
   }
+}
+
+// a text with its picture next to it: the picture gets a column of the given width and moves below on a narrow screen
+function beside(block: any, context: any): string {
+  return `<div class="ca-beside" style="--ca-media: ${Number(block.width) || 400}px">
+    <div class="ca-beside-main">${block.body.map((b: any) => renderBlock(b, context)).join('')}</div>
+    <div class="ca-beside-media">${renderBlock(block.media, context)}</div>
+  </div>`;
 }
 
 function collectAccordionNavItems(components: any[] = []) {
@@ -261,6 +270,7 @@ function interactiveBlocks(blocks: any) {
   return blocks.flatMap((block: any) => {
     if (block.type === 'card') return interactiveBlocks(block.body);
     if (block.type === 'pair') return block.windows;
+    if (block.type === 'beside') return [...interactiveBlocks(block.body), ...interactiveBlocks([block.media])];
     if (block.type === 'task') return block.editor ? [block.editor] : [];
     return OWN_BLOCKS.includes(block.type) ? [] : [block];
   });

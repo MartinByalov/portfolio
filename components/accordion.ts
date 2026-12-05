@@ -105,7 +105,9 @@ function renderImagePlaceholderBlock(b: any) {
         : '<img src="' + esc(fullPath || rawPath) + '"' + mediaSrcAttr + ' alt="' + esc(imageAlt) + '" loading="eager" class="lesson-placeholder-img" onload="const c = this.closest(\'.image-placeholder-wrapper\'); if(c){ c.classList.add(\'image-loaded\'); c.classList.remove(\'image-failed\'); }" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; const c = this.closest(\'.image-placeholder-wrapper\'); if(c){ c.classList.remove(\'image-loaded\'); c.classList.add(\'image-failed\'); }">')
     : '';
 
-  return '<figure class="lb-image image-placeholder-wrapper" style="margin: 1.5rem 0; text-align: center;">'
+  const side = Number(b.side) || 0;
+
+  return '<figure class="lb-image image-placeholder-wrapper' + (side ? ' lesson-media-side' : '') + '" style="margin: 1.5rem 0; text-align: center;' + (side ? ' --side: ' + side + 'px;' : '') + '">'
     + fullMediaEl
     + '<div class="lesson-image-placeholder">'
     + '<div class="placeholder-badge"><i class="' + (isVideo ? 'fas fa-film' : 'fas fa-camera') + '"></i> ' + esc(stepText)

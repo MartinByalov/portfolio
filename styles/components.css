@@ -8767,8 +8767,33 @@ body.dark-mode .lesson-styled-table td {
 [data-theme="dark"] .chl-data th, body.dark-mode .chl-data th,
 [data-theme="dark"] .chl-data td, body.dark-mode .chl-data td { background: #172033; border-color: #334155; color: #e2e8f0; }
 
-/* diagrams and Excel screenshots in it-11-data keep the full width of the card, so their text stays readable */
-.course-article.course-it-11-data .image-placeholder-container.image-loaded img { max-width: 100%; }
+/* A picture in a lesson never takes more than about half of the screen. It keeps its shape and a click opens it in full size */
+.lesson-body .titled-image-container .titled-img-wrapper img,
+.lesson-body .image-placeholder-container > img.lesson-placeholder-img,
+.lesson-body .lb-image img,
+.lesson-body .era-panel img {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: min(440px, 60vh) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* a tall picture with "side" stands to the right of the text that follows it */
+@media (min-width: 900px) {
+  .lesson-body .lesson-media-side { float: right; width: var(--side); margin: 0 0 12px 24px !important; }
+  .lesson-body .lesson-media-side + * + * { clear: both; }
+}
+
+/* a text with its picture next to it */
+.course-article .ca-beside { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 24px; margin-bottom: 18px; }
+.course-article .ca-beside-main { flex: 1 1 320px; min-width: 0; }
+.course-article .ca-beside-main > * + * { margin-top: 12px; }
+.course-article .ca-beside-main > :last-child { margin-bottom: 0; }
+.course-article .ca-beside-media { flex: 0 1 var(--ca-media, 400px); min-width: 0; margin: 0 auto; }
+.course-article .ca-beside-media .image-placeholder-container { margin: 0 !important; }
+
 /* a menu path or key stays on one line */
 .course-article.course-it-11-data code { white-space: nowrap; }
 .course-article.course-it-11-data .ca-table th { white-space: nowrap; }

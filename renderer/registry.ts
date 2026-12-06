@@ -52,6 +52,10 @@ import * as It10Sandbox from '../components/it10-sandbox.js';
 import * as SheetLab from '../components/sheet-lab.js';
 import * as ChartLab from '../components/chart-lab.js';
 
+// IT 12 - database design
+import * as SchemaLab from '../components/schema-lab.js';
+import * as NeedsModel from '../components/needs-model.js';
+
 // IT 8 - Lesson 2.6
 import * as PeripheralInstallLab from '../components/peripheral-install-lab.js';
 import * as MillionaireQuiz from '../components/millionaire-quiz.js';
@@ -166,6 +170,8 @@ const registry: Record<string, ComponentModule> = {
   'it10-sandbox': It10Sandbox,
   'sheet-lab': SheetLab,
   'chart-lab': ChartLab,
+  'schema-lab': SchemaLab,
+  'needs-model': NeedsModel,
 
 
 

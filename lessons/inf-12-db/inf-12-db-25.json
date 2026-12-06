@@ -15,6 +15,33 @@
       "blocks": [
         {
           "type": "card",
+          "id": "inf-12-db-25-s1-c0",
+          "title": "Откъде взимаме схемата",
+          "body": [
+            {
+              "type": "text",
+              "text": "В този урок четем схемата на **Enterprise**: готова система с вход, роли, няколко модула и MySQL база. Четенето на чужда схема е първата стъпка. В уроци 27 до 31 ще проектираме своя собствена база, за да знаем защо всяка таблица е такава."
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Как се взема Enterprise",
+              "text": "Изтеглете архива и го разархивирайте. За да прочетете схемата, отворете файла `database/queries/schema.sql`. За да видите системата в действие, са нужни Node.js 20 или по-нов и MySQL. Следвайте `SETUP.txt` и създайте собствен `.env` файл. Не споделяйте пароли и ключове."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "Изтегли Enterprise (ZIP)",
+                  "url": "https://drive.google.com/file/d/1utS-YgSDQEWlrhsXV4V3rDLk009Jdh_D/view?usp=drive_link",
+                  "icon": "fas fa-file-zipper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
           "id": "inf-12-db-25-s1-c1",
           "title": "Две връзки, които са зададени в Enterprise",
           "body": [
@@ -69,7 +96,7 @@
             {
               "type": "code-playground",
               "id": "inf-12-db-25-schema-example",
-              "title": "Учебен откъс от връзката служител–задача",
+              "title": "Учебен откъс от връзката служител - задача",
               "code": "-- employees.id е първичен ключ\nCREATE TABLE employees (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  first_name VARCHAR(100) NOT NULL,\n  last_name VARCHAR(100) NOT NULL\n);\n\n-- employee_id сочи към служителя, който има задачата\nCREATE TABLE hr_tasks (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  employee_id INT NOT NULL,\n  task TEXT NOT NULL,\n  FOREIGN KEY (employee_id) REFERENCES employees(id)\n);"
             },
             {
@@ -78,7 +105,7 @@
             },
             {
               "type": "predict",
-              "question": "Къде се поставя външният ключ при връзка „един служител – много задачи“?",
+              "question": "Къде се поставя външният ключ при връзка „един служител - много задачи“?",
               "output": "В таблицата hr_tasks, защото всеки ред с задача сочи към един служител.",
               "explanation": "Една родителска стойност employees.id може да бъде посочена от много стойности hr_tasks.employee_id."
             }
@@ -134,7 +161,7 @@
             },
             {
               "type": "try",
-              "text": "Намерете в примера връзката orders–invoices. Кое поле е външен ключ и какво би трябвало да се провери преди изтриване на поръчка?"
+              "text": "Намерете в примера връзката orders - invoices. Кое поле е външен ключ и какво би трябвало да се провери преди изтриване на поръчка?"
             }
           ]
         }
@@ -180,7 +207,7 @@
               "explanation": "hr_tasks.employee_id сочи към първичния ключ employees.id."
             },
             {
-              "question": "Къде се поставя външният ключ при връзка „един служител – много задачи“?",
+              "question": "Къде се поставя външният ключ при връзка „един служител - много задачи“?",
               "options": [
                 "В employees, по един ред за всяка задача",
                 "В hr_tasks, защото задачата сочи към служителя",

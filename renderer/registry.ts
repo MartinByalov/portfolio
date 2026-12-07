@@ -50,6 +50,7 @@ import * as It10Sandbox from '../components/it10-sandbox.js';
 
 // IT 11 - spreadsheets and charts
 import * as SheetLab from '../components/sheet-lab.js';
+import * as DiaryLab from '../components/diary-lab.js';
 import * as ChartLab from '../components/chart-lab.js';
 
 // IT 12 - database design
@@ -169,6 +170,7 @@ const registry: Record<string, ComponentModule> = {
   'code-playground': CodePlayground,
   'it10-sandbox': It10Sandbox,
   'sheet-lab': SheetLab,
+  'diary-lab': DiaryLab,
   'chart-lab': ChartLab,
   'schema-lab': SchemaLab,
   'needs-model': NeedsModel,

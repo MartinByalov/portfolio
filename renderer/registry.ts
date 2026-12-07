@@ -50,12 +50,13 @@ import * as It10Sandbox from '../components/it10-sandbox.js';
 
 // IT 11 - spreadsheets and charts
 import * as SheetLab from '../components/sheet-lab.js';
-import * as DiaryLab from '../components/diary-lab.js';
 import * as ChartLab from '../components/chart-lab.js';
 
 // IT 12 - database design
 import * as SchemaLab from '../components/schema-lab.js';
 import * as NeedsModel from '../components/needs-model.js';
+import * as SchoolLens from '../components/school-lens.js';
+import * as EntityMapLab from '../components/entity-map-lab.js';
 
 // IT 8 - Lesson 2.6
 import * as PeripheralInstallLab from '../components/peripheral-install-lab.js';
@@ -170,10 +171,11 @@ const registry: Record<string, ComponentModule> = {
   'code-playground': CodePlayground,
   'it10-sandbox': It10Sandbox,
   'sheet-lab': SheetLab,
-  'diary-lab': DiaryLab,
   'chart-lab': ChartLab,
   'schema-lab': SchemaLab,
   'needs-model': NeedsModel,
+  'school-lens': SchoolLens,
+  'entity-map-lab': EntityMapLab,
 
 
 

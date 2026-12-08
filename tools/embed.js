@@ -54,10 +54,11 @@ function injectStyles() {
   head.appendChild(style);
 }
 
-// Ensure tool pages link back correctly to the SPA
+// Ensure tool pages link back correctly to the SPA and sibling tools
 function absolutizeLinks(root, mode) {
   const indexUrl = `${rootUrl}index.html`;
   root.querySelectorAll('a[href^="#/"], a[href="#/"], a[href="#"]').forEach(a => {
+    if (a.id === 'menu-toggle') return;
     const hash = a.getAttribute('href') || '';
     if (hash.startsWith('#/')) {
       a.setAttribute('href', mode ? `${indexUrl}?mode=${mode}${hash}` : `${indexUrl}${hash}`);
@@ -73,6 +74,16 @@ function absolutizeLinks(root, mode) {
     } else if (raw.startsWith('/?')) {
       a.setAttribute('href', `${indexUrl}${raw.substring(1)}`);
     }
+  });
+  // Resolve relative tools/... and experiences/... links in header/sidebar/footer against platform rootUrl
+  // so nested tools like /tools/math-map/ navigate cleanly to /tools/index.html or /tools/calculators/
+  root.querySelectorAll('a[href^="tools/"], a[href^="/tools/"], a[href^="experiences/"], a[href^="/experiences/"]').forEach(a => {
+    try {
+      const raw = a.getAttribute('href') || '';
+      const resolved = new URL(raw.replace(/^\/+/, ''), rootUrl);
+      if (mode && raw.includes('tools/') && !resolved.searchParams.get('mode')) resolved.searchParams.set('mode', mode);
+      a.setAttribute('href', resolved.href);
+    } catch (err) {}
   });
 }
 

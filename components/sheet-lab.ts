@@ -1,7 +1,20 @@
 // A small spreadsheet that behaves like Excel: formulas, coloured reference frames, copying that moves the
-// addresses, F4, sorting with the Sort dialog and its warning, undo, and goals that tick themselves
+// addresses, F4, sorting with the Sort dialog and its warning, AutoFilter, Custom AutoFilter, Advanced Filter,
+// Data Validation with Input Message / Error Alert / Circle Invalid Data, undo, and goals that tick themselves
 
 import { formatInline } from '../utils/course-text.js';
+import {
+  matchColumnFilter,
+  matchAdvancedCriteriaRow,
+  parseListSource,
+  validateCellValue,
+  type ColumnFilter,
+  type FilterOp,
+  type ValidationAllow,
+  type ValidationDataOp,
+  type ValidationErrorStyle,
+  type ValidationRule,
+} from '../utils/sheet-filter-validation.js';
 
 type Err = { err: string };
 type Value = number | string | Err | null;
@@ -18,6 +31,41 @@ const ERRORS: Record<string, string> = {
 };
 const FRAME_COLORS = ['#2563eb', '#dc2626', '#7c3aed', '#16a34a', '#ea580c', '#0891b2'];
 const FUNCTIONS = ['SUM', 'AVERAGE', 'MIN', 'MAX', 'COUNT'];
+
+const FILTER_OPS: Array<[FilterOp, string]> = [
+  ['', '- изберете условие -'],
+  ['eq', 'equals (равно на)'],
+  ['neq', 'does not equal (различно от)'],
+  ['gt', 'is greater than (по-голямо от)'],
+  ['gte', 'is greater than or equal to (по-голямо или равно на)'],
+  ['lt', 'is less than (по-малко от)'],
+  ['lte', 'is less than or equal to (по-малко или равно на)'],
+  ['begins', 'begins with (започва със)'],
+  ['not_begins', 'does not begin with (не започва със)'],
+  ['ends', 'ends with (завършва на)'],
+  ['not_ends', 'does not end with (не завършва на)'],
+  ['contains', 'contains (съдържа)'],
+  ['not_contains', 'does not contain (не съдържа)'],
+];
+
+const VALIDATION_ALLOW_OPTS: Array<[ValidationAllow, string]> = [
+  ['any', 'Any value (Всяка стойност)'],
+  ['whole', 'Whole number (Цяло число)'],
+  ['decimal', 'Decimal (Десетично число)'],
+  ['list', 'List (Списък)'],
+  ['textLength', 'Text length (Дължина на текста)'],
+];
+
+const VALIDATION_DATA_OPS: Array<[ValidationDataOp, string]> = [
+  ['between', 'between (между)'],
+  ['notBetween', 'not between (извън интервала)'],
+  ['equal', 'equal to (равно на)'],
+  ['notEqual', 'not equal to (различно от)'],
+  ['greaterThan', 'greater than (по-голямо от)'],
+  ['lessThan', 'less than (по-малко от)'],
+  ['greaterOrEqual', 'greater than or equal to (по-голямо или равно на)'],
+  ['lessOrEqual', 'less than or equal to (по-малко или равно на)'],
+];
 
 function esc(s: unknown) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
@@ -108,7 +156,7 @@ function formulaRefs(formula: string): Array<{ text: string; start: number; end:
 
 // A copied formula: every address that is not locked with $ moves by the same distance as the formula
 function shiftFormula(formula: string, dRow: number, dCol: number, maxCol: number, maxRow: number) {
-  return '=' + formula.slice(1).replace(/(\$?)([A-Z]{1,2})(\$?)(\d+)(?![A-Z(])/gi, (whole, ac, c, ar, r) => {
+  return '=' + formula.slice(1).replace(/(\$?)([A-Z]{1,2})(\$?)(\d+)(?![A-Z(])/gi, (whole) => {
     const ref = readRef(whole.toUpperCase());
     if (!ref.absCol) ref.col += dCol;
     if (!ref.absRow) ref.row += dRow;
@@ -295,6 +343,11 @@ export function render(comp: ComponentData) {
           ${btn('quicksort', 'sl2-az', 'A→Z', 'Сортиране във възходящ ред')}
           ${btn('quicksort', 'sl2-za', 'Z→A', 'Сортиране в низходящ ред')}
           ${btn('sort', 'sl2-sort', 'Sort…', 'Сортиране по няколко критерия')}
+          ${btn('filter', 'sl2-filter-toggle', 'Filter', 'Включване или изключване на бутоните за филтриране (Data → Filter)')}
+          ${btn('filter', 'sl2-filter-clear', 'Clear', 'Изчистване на активния филтър (Data → Clear)')}
+          ${btn('advanced', 'sl2-advanced', 'Advanced…', 'Разширен филтър с помощна таблица (Data → Advanced)')}
+          ${btn('validation', 'sl2-validation', 'Data Validation…', 'Задаване на правило за валидност на данните (Data → Data Validation)')}
+          ${btn('validation', 'sl2-circle-invalid', 'Circle Invalid Data', 'Ограждане с червен овал на невалидните стойности в таблицата')}
           ${btn('formulas', 'sl2-show', 'Покажи формулите', 'Показване на формулите (Ctrl+`)')}
           <button type="button" class="sl2-tool sl2-undo" title="Отмяна (Ctrl+Z)">Отмени</button>
           <button type="button" class="sl2-tool sl2-reset" title="Връщане на таблицата в начален вид">Отначало</button>
@@ -307,6 +360,7 @@ export function render(comp: ComponentData) {
             <div class="sl2-colored" aria-hidden="true"></div>
           </div>
         </div>
+        <div class="sl2-input-tip" hidden aria-live="polite"></div>
         <div class="sl2-scroll"><table class="sl2-grid" role="grid" tabindex="0" aria-label="${esc(comp.title || 'Таблица')}"></table><input class="sl2-editor" type="text" spellcheck="false" autocomplete="off" aria-label="Писане в клетката" hidden></div>
         <div class="sl2-status" aria-live="polite"></div>
         <div class="sl2-dialog" hidden></div>
@@ -331,9 +385,11 @@ export function init(comp: ComponentData) {
     return area ? [{ area, places: (String(v).split('.')[1] || '').length }] : [];
   });
   const table = comp.table ? parseArea(comp.table) : null;
+  const defaultCriteriaRange: string = comp.criteriaRange || '';
   const customLists: string[][] = comp.customLists || [];
   const widths: Record<string, number> = comp.widths || {};
   const goals: Array<{ text: string; check: any }> = comp.goals || [];
+  const tools: string[] = comp.tools || ['formulas'];
 
   const grid = root.querySelector<HTMLTableElement>('.sl2-grid')!;
   const input = root.querySelector<HTMLInputElement>('.sl2-input')!;
@@ -341,6 +397,7 @@ export function init(comp: ComponentData) {
   const scroller = root.querySelector<HTMLElement>('.sl2-scroll')!;
   const colored = root.querySelector<HTMLElement>('.sl2-colored')!;
   const nameBox = root.querySelector<HTMLElement>('.sl2-name')!;
+  const inputTip = root.querySelector<HTMLElement>('.sl2-input-tip')!;
   const status = root.querySelector<HTMLElement>('.sl2-status')!;
   const goalsEl = root.querySelector<HTMLElement>('.sl2-goals');
   const doneEl = root.querySelector<HTMLElement>('.sl2-done')!;
@@ -352,22 +409,84 @@ export function init(comp: ComponentData) {
   let clip: { col: number; row: number; area: Area } | null = null;
   let showFormulas = false;
   let editing = false;
-  // The field being typed in: the cell itself or the formula bar. Both always hold the same text.
   let editor = input;
-  // True when editing began by typing over a cell, so the arrows pick addresses or leave the cell, as in Excel
   let typed = false;
-  // The address last put into the formula by pointing, so that a drag, Shift or an arrow can change it
   let pointRef: { start: number; end: number; from: string; to: string } | null = null;
-  // A drag of the small square in the corner of the selection
   let filling: { from: Area; to: Area | null } | null = null;
   const start = parseAddr(comp.select || 'A1') || { col: 0, row: 0 };
   let sel = { col: start.col, row: start.row };
   let anchor = { ...sel };
   let values: Record<string, Value> = {};
 
+  // Filter & Advanced Filter state
+  let filterButtonsOn = tools.includes('filter') && comp.filterActive !== false;
+  let colFilters: Record<number, ColumnFilter> = {};
+  let advancedFilterRows: Set<number> | null = null;
+  let lastListRangeText = comp.table || (table ? `${addr(table.c1, table.r1)}:${addr(table.c2, table.r2)}` : 'A1:E15');
+  let lastCriteriaRangeText = defaultCriteriaRange;
+
+  // Data Validation state
+  const initialValidations: ValidationRule[] = Array.isArray(comp.validations)
+    ? (comp.validations as ValidationRule[]).map(v => ({ ...v }))
+    : [];
+  let validationRules: ValidationRule[] = initialValidations.map(v => ({ ...v }));
+  let showInvalidCircles = false;
+  let everCircledInvalid = false;
+  let openListCell: string | null = null;
+
+  // Sticky goal tracking for multi-step workflows on the same dataset
+  const stickyMet = new Set<number>();
+
   const raw = (c: number, r: number) => sheet[addr(c, r)] ?? '';
   const selArea = (): Area => ({ c1: Math.min(sel.col, anchor.col), r1: Math.min(sel.row, anchor.row), c2: Math.max(sel.col, anchor.col), r2: Math.max(sel.row, anchor.row) });
   const isTextNumber = (text: string) => text.startsWith("'") && /^'\s*-?\d+(?:[.,]\d+)?\s*$/.test(text);
+
+  function validationForCell(c: number, r: number): ValidationRule | undefined {
+    for (let i = validationRules.length - 1; i >= 0; i--) {
+      const rule = validationRules[i];
+      const area = parseArea(rule.range);
+      if (area && c >= area.c1 && c <= area.c2 && r >= area.r1 && r <= area.r2) {
+        return rule;
+      }
+    }
+    return undefined;
+  }
+
+  function defaultValidationRangeForSelection(): string {
+    const area = selArea();
+    if (area.c1 !== area.c2 || area.r1 !== area.r2) {
+      return `${addr(area.c1, area.r1)}:${addr(area.c2, area.r2)}`;
+    }
+    if (table && sel.col >= table.c1 && sel.col <= table.c2) {
+      return `${addr(sel.col, table.r1 + 1)}:${addr(sel.col, table.r2)}`;
+    }
+    return addr(sel.col, sel.row);
+  }
+
+  function hasActiveFilter(): boolean {
+    return Object.keys(colFilters).length > 0 || advancedFilterRows !== null;
+  }
+
+  function isRowVisible(r: number): boolean {
+    if (!table || r <= table.r1 || r > table.r2) return true;
+    if (advancedFilterRows !== null && !advancedFilterRows.has(r)) return false;
+    for (const [colStr, flt] of Object.entries(colFilters)) {
+      const c = Number(colStr);
+      const v = values[addr(c, r)];
+      const cellVal = v == null || isErr(v) ? raw(c, r) : v;
+      if (!matchColumnFilter(cellVal, flt)) return false;
+    }
+    return true;
+  }
+
+  function visibleTableRowNumbers(): number[] {
+    if (!table) return [];
+    const out: number[] = [];
+    for (let r = table.r1 + 1; r <= table.r2; r++) {
+      if (isRowVisible(r)) out.push(r + 1);
+    }
+    return out;
+  }
 
   function recalc() {
     values = {};
@@ -435,28 +554,96 @@ export function init(comp: ComponentData) {
     colored.innerHTML = html + esc(formula.slice(last));
   }
 
+  function paintInputTip() {
+    const rule = validationForCell(sel.col, sel.row);
+    if (rule && (rule.inputTitle || rule.inputMessage)) {
+      inputTip.hidden = false;
+      inputTip.innerHTML = `${rule.inputTitle ? `<strong>${esc(rule.inputTitle)}:</strong> ` : ''}${esc(rule.inputMessage || '')}`;
+    } else {
+      inputTip.hidden = true;
+      inputTip.innerHTML = '';
+    }
+  }
+
   function paintGrid() {
     const map = frames();
     const area = selArea();
+    const filteredActive = hasActiveFilter();
+    const critArea = defaultCriteriaRange ? parseArea(defaultCriteriaRange) : null;
+
+    root?.querySelector('.sl2-filter-toggle')?.classList.toggle('on', filterButtonsOn);
+    root?.querySelector('.sl2-circle-invalid')?.classList.toggle('on', showInvalidCircles);
+
     let html = '<thead><tr><th class="sl2-corner" aria-hidden="true"></th>';
     for (let c = 0; c < cols; c++) {
       const on = c >= area.c1 && c <= area.c2;
       html += `<th scope="col" class="sl2-col${on ? ' on' : ''}" data-col="${c}"${widths[colName(c)] ? ` style="min-width:${widths[colName(c)]}px"` : ''}>${colName(c)}</th>`;
     }
     html += '</tr></thead><tbody>';
+
     for (let r = 0; r < rows; r++) {
-      html += `<tr><th scope="row" class="sl2-row${r >= area.r1 && r <= area.r2 ? ' on' : ''}" data-row="${r}">${r + 1}</th>`;
+      const rowVisible = isRowVisible(r);
+      const hasOutsideCriteria = critArea && r >= critArea.r1 && r <= critArea.r2;
+      if (!rowVisible && !hasOutsideCriteria) continue;
+
+      const isTableDataRow = table && r > table.r1 && r <= table.r2;
+      const rowCls = [
+        'sl2-row',
+        r >= area.r1 && r <= area.r2 ? 'on' : '',
+        filteredActive && isTableDataRow && rowVisible ? 'is-filtered' : '',
+      ].filter(Boolean).join(' ');
+
+      html += `<tr><th scope="row" class="${rowCls}" data-row="${r}">${r + 1}</th>`;
       for (let c = 0; c < cols; c++) {
         const key = addr(c, r);
-        const d = display(c, r);
+        const hiddenInTableOnly = !rowVisible && hasOutsideCriteria && table && c >= table.c1 && c <= table.c2;
+        const d = hiddenInTableOnly ? { text: '', cls: '' } : display(c, r);
         const f = map.get(key);
         const picked = c >= area.c1 && c <= area.c2 && r >= area.r1 && r <= area.r2;
+        const isFilterHead = filterButtonsOn && table && r === table.r1 && c >= table.c1 && c <= table.c2;
+        const hasColFlt = isFilterHead && Boolean(colFilters[c]);
+        const cellRule = validationForCell(c, r);
+        const isActiveCell = c === sel.col && r === sel.row;
+        const hasListDropdown = Boolean(cellRule && cellRule.allow === 'list' && isActiveCell && !editing);
+        const isInvalidCircled = Boolean(
+          showInvalidCircles &&
+          cellRule &&
+          raw(c, r).trim() !== '' &&
+          !validateCellValue(raw(c, r), cellRule)
+        );
+
         const style = f ? ` style="--fr:${f.color};box-shadow:${[f.top ? 'inset 0 2px 0 var(--fr)' : '', f.bottom ? 'inset 0 -2px 0 var(--fr)' : '', f.left ? 'inset 2px 0 0 var(--fr)' : '', f.right ? 'inset -2px 0 0 var(--fr)' : ''].filter(Boolean).join(',')};background:color-mix(in srgb, var(--fr) 9%, transparent)"` : '';
-        const cls = ['sl2-cell', d.cls, inAreas(bold, c, r) ? 'is-bold' : '', picked ? 'is-picked' : '', c === sel.col && r === sel.row ? 'is-active' : '',
+        const cls = [
+          'sl2-cell',
+          d.cls,
+          inAreas(bold, c, r) ? 'is-bold' : '',
+          picked ? 'is-picked' : '',
+          isActiveCell ? 'is-active' : '',
           clip && c >= clip.area.c1 && c <= clip.area.c2 && r >= clip.area.r1 && r <= clip.area.r2 ? 'is-clip' : '',
-          filling?.to && inAreas([filling.to], c, r) ? 'is-fill' : '', !editing && c === area.c2 && r === area.r2 ? 'has-fill' : ''].filter(Boolean).join(' ');
-        const handle = !editing && c === area.c2 && r === area.r2 ? '<span class="sl2-fill" title="Издърпайте, за да копирате" aria-hidden="true"></span>' : '';
-        html += `<td role="gridcell" class="${cls}" data-c="${c}" data-r="${r}" aria-selected="${picked}" aria-label="${key} ${esc(d.text)}"${style}>${esc(d.text)}${handle}</td>`;
+          filling?.to && inAreas([filling.to], c, r) ? 'is-fill' : '',
+          !editing && c === area.c2 && r === area.r2 && !hasListDropdown ? 'has-fill' : '',
+          isFilterHead ? 'has-filter-head' : '',
+          hasListDropdown ? 'has-val-list' : '',
+          isInvalidCircled ? 'is-invalid-circle' : '',
+        ].filter(Boolean).join(' ');
+
+        const handle = !editing && c === area.c2 && r === area.r2 && !hasListDropdown
+          ? '<span class="sl2-fill" title="Издърпайте, за да копирате" aria-hidden="true"></span>'
+          : '';
+        const fltBtn = isFilterHead
+          ? `<button type="button" class="sl2-flt-btn${hasColFlt ? ' is-active-flt' : ''}" data-flt-col="${c}" title="Филтър по колона ${esc(d.text || colName(c))}" aria-label="Филтър по колона ${esc(d.text || colName(c))}">${hasColFlt ? '▼' : '▾'}</button>`
+          : '';
+        let listUi = '';
+        if (hasListDropdown && cellRule) {
+          const items = parseListSource(cellRule.source);
+          const menuOpen = openListCell === key;
+          listUi = `<button type="button" class="sl2-list-btn" data-list-cell="${key}" title="Избор от списък" aria-label="Избор от списък">▼</button>` +
+            (menuOpen && items.length
+              ? `<div class="sl2-list-menu" role="listbox">${items.map(item => `<button type="button" class="sl2-list-opt" data-list-pick="${esc(item)}">${esc(item)}</button>`).join('')}</div>`
+              : '');
+        }
+
+        html += `<td role="gridcell" class="${cls}" data-c="${c}" data-r="${r}" aria-selected="${picked}" aria-label="${key} ${esc(d.text)}"${style}>${esc(d.text)}${fltBtn}${listUi}${handle}</td>`;
       }
       html += '</tr>';
     }
@@ -467,13 +654,11 @@ export function init(comp: ComponentData) {
   function placeEditor() {
     const cell = editing ? grid.querySelector<HTMLElement>(`.sl2-cell[data-c="${sel.col}"][data-r="${sel.row}"]`) : null;
     if (!cell) { cellInput.hidden = true; return; }
-    // measured while the field is still where it was, so showing it cannot squeeze the table first
     const box = cell.getBoundingClientRect(), outer = scroller.getBoundingClientRect();
     const left = box.left - outer.left + scroller.scrollLeft;
     cellInput.style.left = `${left}px`;
     cellInput.style.top = `${box.top - outer.top + scroller.scrollTop}px`;
     cellInput.style.height = `${box.height}px`;
-    // a long formula widens the field over the cells to the right
     cellInput.style.width = `${Math.max(box.width, Math.min(cellInput.value.length * 9 + 28, scroller.scrollWidth - left))}px`;
     cellInput.hidden = false;
   }
@@ -483,6 +668,11 @@ export function init(comp: ComponentData) {
     const text = raw(sel.col, sel.row);
     if (v != null && isErr(v)) return `<strong>${esc(v.err)}</strong> ${esc(ERRORS[v.err] || '')}`;
     if (isTextNumber(text)) return '<strong>Числото е записано като текст.</strong> Функциите AVERAGE и SUM не го включват.';
+    if (hasActiveFilter() && table) {
+      const total = table.r2 - table.r1;
+      const shown = visibleTableRowNumbers().length;
+      return `<strong>Активен филтър:</strong> Показани са <strong>${shown}</strong> от общо <strong>${total}</strong> записа (номерата на редовете са оцветени в синьо; скритите редове не са изтрити).`;
+    }
     return '';
   }
 
@@ -491,12 +681,17 @@ export function init(comp: ComponentData) {
     if (!editing) input.value = raw(sel.col, sel.row);
     input.readOnly = inAreas(locked, sel.col, sel.row);
     paintColored();
+    paintInputTip();
   }
 
   function paintGoals() {
     if (!goalsEl) return;
-    const states = goals.map(g => check(g.check));
-    // a met goal keeps its number, turns green and is struck through like a ticked task step
+    const states = goals.map((g, i) => {
+      if (g.check?.sticky && stickyMet.has(i)) return true;
+      const ok = check(g.check);
+      if (ok && g.check?.sticky) stickyMet.add(i);
+      return ok;
+    });
     goalsEl.innerHTML = `<p class="sl2-goals-title">Изпълнете:</p><ol>${goals.map((g, i) => `<li class="${states[i] ? 'is-met' : ''}"><span class="sl2-tick" aria-hidden="true">${i + 1}</span><span>${formatInline(g.text)}</span></li>`).join('')}</ol>`;
     const all = states.length > 0 && states.every(Boolean);
     doneEl.className = 'pil-feedback sl2-done' + (all ? ' ok' : '');
@@ -520,6 +715,25 @@ export function init(comp: ComponentData) {
     return out;
   }
 
+  function checkValidationRuleMatch(want: any): boolean {
+    const wantArea = parseArea(want.range);
+    if (!wantArea) return false;
+    const sampleRule = validationForCell(wantArea.c1, wantArea.r1);
+    if (!sampleRule || sampleRule.allow !== want.allow) return false;
+    if (want.operator && (sampleRule.operator || 'between') !== want.operator) return false;
+    if (want.min != null && String(sampleRule.min ?? '').trim() !== String(want.min).trim()) return false;
+    if (want.max != null && String(sampleRule.max ?? '').trim() !== String(want.max).trim()) return false;
+    if (want.sourceItems) {
+      const have = parseListSource(sampleRule.source).map(s => s.toLowerCase());
+      const req = (want.sourceItems as string[]).map(s => s.toLowerCase());
+      if (have.length !== req.length || !req.every(item => have.includes(item))) return false;
+    }
+    if (want.hasInputMessage && !(sampleRule.inputMessage && sampleRule.inputMessage.trim().length > 0)) return false;
+    if (want.hasErrorMessage && !(sampleRule.errorMessage && sampleRule.errorMessage.trim().length > 0)) return false;
+    if (want.errorStyle && (sampleRule.errorStyle || 'stop') !== want.errorStyle) return false;
+    return true;
+  }
+
   function check(rule: any): boolean {
     if (!rule) return false;
     if (rule.values && !Object.entries(rule.values).every(([key, want]) => {
@@ -536,10 +750,42 @@ export function init(comp: ComponentData) {
     if (rule.noErrors && !cellsOf(rule.noErrors).every(key => { const v = valueAt(key); return v != null && !isErr(v); })) return false;
     if (rule.noTextNumbers && cellsOf(rule.noTextNumbers).some(key => isTextNumber(sheet[key] || ''))) return false;
     if (rule.order && !cellsOf(rule.order.range).every((key, i) => String(valueAt(key) ?? '') === String(rule.order.equals[i]))) return false;
+    if (rule.filterMode === 'auto' && Object.keys(colFilters).length === 0) return false;
+    if (rule.filterMode === 'advanced' && advancedFilterRows === null) return false;
+    if (rule.visibleRows) {
+      if (!hasActiveFilter()) return false;
+      const shown = visibleTableRowNumbers();
+      const expected = rule.visibleRows as number[];
+      if (shown.length !== expected.length || !shown.every((r, i) => r === expected[i])) return false;
+    }
+    if (rule.validation && !checkValidationRuleMatch(rule.validation)) return false;
+    if (rule.filledValidRange) {
+      const area = parseArea(rule.filledValidRange);
+      if (!area) return false;
+      let ok = true;
+      eachCell(area, (c, r) => {
+        const txt = raw(c, r).trim();
+        const vr = validationForCell(c, r);
+        if (!txt || !validateCellValue(txt, vr)) ok = false;
+      });
+      if (!ok) return false;
+    }
+    if (rule.allValidInRange) {
+      const area = parseArea(rule.allValidInRange);
+      if (!area) return false;
+      let ok = true;
+      eachCell(area, (c, r) => {
+        const txt = raw(c, r).trim();
+        const vr = validationForCell(c, r);
+        if (txt && !validateCellValue(txt, vr)) ok = false;
+      });
+      if (!ok) return false;
+    }
+    if (rule.circledInvalid && !everCircledInvalid) return false;
     return true;
   }
 
-  // ----- editing -----
+  // ----- editing & validation enforcement -----
 
   function remember() {
     history.push({ ...sheet });
@@ -551,20 +797,95 @@ export function init(comp: ComponentData) {
     return true;
   }
 
+  function applyCellValue(c: number, r: number, text: string, moveRow: number, moveCol: number) {
+    const key = addr(c, r);
+    remember();
+    if (text === '') delete sheet[key];
+    else sheet[key] = text.startsWith('=') ? '=' + text.slice(1).toUpperCase().replace(/\s+/g, '') : text;
+    move(moveRow, moveCol, false);
+  }
+
+  function showValidationErrorAlert(c: number, r: number, invalidText: string, rule: ValidationRule, moveRow: number, moveCol: number) {
+    const style: ValidationErrorStyle = rule.errorStyle || 'stop';
+    const title = rule.errorTitle?.trim() || 'Microsoft Excel';
+    const msg = rule.errorMessage?.trim() || 'Стойността, която въведохте, не е валидна. Потребител е ограничил стойностите, които могат да се въвеждат в тази клетка.';
+    const icon = style === 'stop' ? '⛔' : style === 'warning' ? '⚠️' : 'ℹ️';
+    const iconCls = style === 'stop' ? 'is-stop' : style === 'warning' ? 'is-warn' : 'is-info';
+    const badgeCls = style === 'stop' ? 'is-stop' : style === 'warning' ? 'is-warning' : 'is-info';
+    const badgeLabel = style === 'stop' ? 'Stop (Блокира)' : style === 'warning' ? 'Warning (Предупреждава)' : 'Information (Информира)';
+
+    dialog.onclick = null;
+    dialog.onchange = null;
+    dialog.hidden = false;
+    dialog.innerHTML = `
+      <div class="sl2-win sl2-alert-win" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+        <div class="sl2-win-title">${esc(title)} <span class="sl2-style-badge ${badgeCls}">${badgeLabel}</span></div>
+        <div class="sl2-win-body">
+          <div class="sl2-alert-body">
+            <span class="sl2-alert-ico ${iconCls}" aria-hidden="true">${icon}</span>
+            <div>
+              <p><strong>${esc(msg)}</strong></p>
+              ${style === 'warning' ? '<p class="sl2-alert-sub">Искате ли да продължите въпреки невалидната стойност? (Continue?)</p>' : ''}
+              ${style === 'stop' ? '<p class="sl2-alert-sub">Стилът <strong>Stop</strong> не допуска записване на невалидната стойност в клетката.</p>' : ''}
+              ${style === 'information' ? '<p class="sl2-alert-sub">Стилът <strong>Information</strong> уведомява оператора, но приема стойността при натискане на OK.</p>' : ''}
+            </div>
+          </div>
+        </div>
+        <div class="sl2-win-buttons">
+          ${style === 'stop'
+            ? `<button type="button" class="pc-btn primary sl2-val-retry">Retry</button><button type="button" class="pc-btn sl2-val-cancel">Cancel</button>`
+            : style === 'warning'
+              ? `<button type="button" class="pc-btn sl2-val-yes">Yes</button><button type="button" class="pc-btn primary sl2-val-no">No</button><button type="button" class="pc-btn sl2-val-cancel">Cancel</button>`
+              : `<button type="button" class="pc-btn primary sl2-val-ok">OK</button><button type="button" class="pc-btn sl2-val-cancel">Cancel</button>`}
+        </div>
+      </div>`;
+
+    dialog.onclick = e => {
+      const btn = (e.target as Element).closest('button');
+      if (!btn) return;
+      if (btn.classList.contains('sl2-val-retry') || btn.classList.contains('sl2-val-no')) {
+        dialog.hidden = true;
+        sel = { col: c, row: r };
+        anchor = { ...sel };
+        startEdit(invalidText);
+      } else if (btn.classList.contains('sl2-val-yes') || btn.classList.contains('sl2-val-ok')) {
+        dialog.hidden = true;
+        applyCellValue(c, r, invalidText, moveRow, moveCol);
+        grid.focus();
+      } else if (btn.classList.contains('sl2-val-cancel')) {
+        dialog.hidden = true;
+        paint();
+        grid.focus();
+      }
+    };
+  }
+
   function commit(moveRow: number, moveCol: number) {
     if (!editing) return;
     editing = false;
     const text = input.value.trim();
-    if (text !== raw(sel.col, sel.row) && canEdit(sel.col, sel.row)) {
-      remember();
-      if (text === '') delete sheet[addr(sel.col, sel.row)];
-      else sheet[addr(sel.col, sel.row)] = text.startsWith('=') ? '=' + text.slice(1).toUpperCase().replace(/\s+/g, '') : text;
+    const targetCol = sel.col, targetRow = sel.row;
+    if (text !== raw(targetCol, targetRow) && canEdit(targetCol, targetRow)) {
+      const rule = validationForCell(targetCol, targetRow);
+      if (rule && !validateCellValue(text, rule)) {
+        showValidationErrorAlert(targetCol, targetRow, text, rule, moveRow, moveCol);
+        return;
+      }
+      applyCellValue(targetCol, targetRow, text, moveRow, moveCol);
+      return;
     }
     move(moveRow, moveCol, false);
   }
 
   function move(dRow: number, dCol: number, extend: boolean) {
-    sel = { col: Math.max(0, Math.min(cols - 1, sel.col + dCol)), row: Math.max(0, Math.min(rows - 1, sel.row + dRow)) };
+    openListCell = null;
+    let nextRow = sel.row + dRow;
+    const step = dRow >= 0 ? 1 : -1;
+    while (nextRow >= 0 && nextRow < rows && !isRowVisible(nextRow) && dRow !== 0) {
+      nextRow += step;
+    }
+    if (nextRow < 0 || nextRow >= rows) nextRow = sel.row;
+    sel = { col: Math.max(0, Math.min(cols - 1, sel.col + dCol)), row: Math.max(0, Math.min(rows - 1, nextRow)) };
     if (!extend) anchor = { ...sel };
     paint();
   }
@@ -594,7 +915,6 @@ export function init(comp: ComponentData) {
     if (blocked) status.innerHTML = 'Заключените клетки не са променени.';
   }
 
-  // Pasting one cell into a whole range repeats it in every cell
   function paste() {
     if (!clip) { status.innerHTML = 'Първо копирайте клетка с <code>Ctrl+C</code>.'; return; }
     const target = selArea();
@@ -613,7 +933,6 @@ export function init(comp: ComponentData) {
     pour(from, to, from, from);
   }
 
-  // Double click on the square copies down as far as the neighbouring column has data
   function fillToEnd() {
     const from = selArea();
     const side = [from.c1 - 1, from.c2 + 1].find(c => c >= 0 && c < cols && raw(c, from.r2 + 1) !== '');
@@ -648,7 +967,6 @@ export function init(comp: ComponentData) {
     return level.order === 'desc' ? -d : d;
   }
 
-  // Rows move as a whole; formulas move with their row and their unlocked rows follow, as in Excel
   function sortRows(area: Area, levels: Level[], headers: boolean, onlyCols?: Area) {
     const first = headers ? area.r1 + 1 : area.r1;
     const span = onlyCols || area;
@@ -681,7 +999,6 @@ export function init(comp: ComponentData) {
     status.innerHTML = `Таблицата е сортирана по колона ${colName(sel.col)}.`;
   }
 
-  // Excel's Sort Warning when only part of the table is selected
   function warn(order: 'asc' | 'desc', area: Area) {
     dialog.onclick = null;
     dialog.onchange = null;
@@ -779,6 +1096,445 @@ export function init(comp: ComponentData) {
     };
   }
 
+  // ----- AutoFilter & Custom AutoFilter -----
+
+  function columnFilterDialog(col: number) {
+    if (!table) return;
+    const colHeader = raw(col, table.r1) || colName(col);
+    const existing = colFilters[col];
+    const uniqueValues: string[] = [];
+    for (let r = table.r1 + 1; r <= table.r2; r++) {
+      const v = values[addr(col, r)];
+      const txt = v == null || isErr(v) ? raw(col, r).trim() : String(v).trim();
+      if (!uniqueValues.includes(txt)) uniqueValues.push(txt);
+    }
+    uniqueValues.sort((a, b) => {
+      const na = Number(a.replace(',', '.')), nb = Number(b.replace(',', '.'));
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return a.localeCompare(b, 'bg');
+    });
+
+    let activeTab: 'custom' | 'values' = existing?.kind === 'values' ? 'values' : 'custom';
+    let op1: FilterOp = existing?.kind === 'custom' ? existing.op1 : 'gt';
+    let val1: string = existing?.kind === 'custom' ? existing.val1 : '';
+    let logic: 'and' | 'or' = existing?.kind === 'custom' ? existing.logic : 'and';
+    let op2: FilterOp = existing?.kind === 'custom' ? (existing.op2 || '') : '';
+    let val2: string = existing?.kind === 'custom' ? (existing.val2 || '') : '';
+    let checkedValues = new Set<string>(existing?.kind === 'values' ? existing.allowed : uniqueValues);
+
+    const opOptions = (selected: FilterOp) =>
+      FILTER_OPS.map(([v, label]) => `<option value="${esc(v)}"${v === selected ? ' selected' : ''}>${esc(label)}</option>`).join('');
+
+    const draw = () => {
+      dialog.hidden = false;
+      const allChecked = uniqueValues.every(v => checkedValues.has(v));
+      dialog.innerHTML = `
+        <div class="sl2-win" role="dialog" aria-modal="true" aria-label="Custom AutoFilter - ${esc(colHeader)}">
+          <div class="sl2-win-title">AutoFilter: ${esc(colHeader)} (${colName(col)})</div>
+          <div class="sl2-tabs" role="tablist">
+            <button type="button" class="sl2-tab${activeTab === 'custom' ? ' on' : ''}" data-flt-tab="custom">Custom AutoFilter (По условие)</button>
+            <button type="button" class="sl2-tab${activeTab === 'values' ? ' on' : ''}" data-flt-tab="values">Списък със стойности (${uniqueValues.length})</button>
+          </div>
+          <div class="sl2-win-body">
+            ${activeTab === 'custom' ? `
+              <p class="sl2-win-q">Show rows where <strong>${esc(colHeader)}</strong>:</p>
+              <div class="sl2-flt-row">
+                <select class="sl2-cf-op1" aria-label="Първи оператор за ${esc(colHeader)}">${opOptions(op1)}</select>
+                <input type="text" class="sl2-cf-val1" value="${esc(val1)}" placeholder="Стойност (напр. 200000 или 50)" aria-label="Първа стойност">
+              </div>
+              <div class="sl2-flt-logic" role="radiogroup" aria-label="Логическа връзка">
+                <label><input type="radio" name="${esc(comp.id)}-cf-logic" value="and"${logic === 'and' ? ' checked' : ''}> <strong>And</strong> („и“ - и двете условия едновременно)</label>
+                <label><input type="radio" name="${esc(comp.id)}-cf-logic" value="or"${logic === 'or' ? ' checked' : ''}> <strong>Or</strong> („или“ - поне едно от условията)</label>
+              </div>
+              <div class="sl2-flt-row">
+                <select class="sl2-cf-op2" aria-label="Втори оператор за ${esc(colHeader)}">${opOptions(op2)}</select>
+                <input type="text" class="sl2-cf-val2" value="${esc(val2)}" placeholder="Втора граница (по избор)" aria-label="Втора стойност">
+              </div>
+              <p class="sl2-flt-hint">Използвайте <code>?</code> за произволен единичен знак и <code>*</code> за поредица от знаци.</p>
+            ` : `
+              <div class="sl2-val-list-box">
+                <label class="sl2-val-all"><input type="checkbox" class="sl2-vf-all"${allChecked ? ' checked' : ''}> <strong>(Select All)</strong></label>
+                <div class="sl2-val-items">
+                  ${uniqueValues.map((v, idx) => `
+                    <label><input type="checkbox" class="sl2-vf-item" data-val-idx="${idx}"${checkedValues.has(v) ? ' checked' : ''}> ${esc(v || '(Празни)')}</label>
+                  `).join('')}
+                </div>
+              </div>
+            `}
+          </div>
+          <div class="sl2-win-buttons">
+            <button type="button" class="pc-btn sl2-cf-clear">Clear Filter</button>
+            <button type="button" class="pc-btn primary sl2-cf-ok">OK</button>
+            <button type="button" class="pc-btn sl2-win-cancel">Cancel</button>
+          </div>
+        </div>`;
+    };
+
+    draw();
+
+    const syncInputs = () => {
+      if (activeTab === 'custom') {
+        const op1El = dialog.querySelector<HTMLSelectElement>('.sl2-cf-op1');
+        const val1El = dialog.querySelector<HTMLInputElement>('.sl2-cf-val1');
+        const op2El = dialog.querySelector<HTMLSelectElement>('.sl2-cf-op2');
+        const val2El = dialog.querySelector<HTMLInputElement>('.sl2-cf-val2');
+        const logicEl = dialog.querySelector<HTMLInputElement>('input[name$="-cf-logic"]:checked');
+        if (op1El) op1 = op1El.value as FilterOp;
+        if (val1El) val1 = val1El.value;
+        if (op2El) op2 = op2El.value as FilterOp;
+        if (val2El) val2 = val2El.value;
+        if (logicEl) logic = logicEl.value as 'and' | 'or';
+      }
+    };
+
+    dialog.onchange = e => {
+      const t = e.target as HTMLElement;
+      syncInputs();
+      if (t.classList.contains('sl2-vf-all')) {
+        const on = (t as HTMLInputElement).checked;
+        checkedValues = on ? new Set(uniqueValues) : new Set();
+        draw();
+      } else if (t.classList.contains('sl2-vf-item')) {
+        const idx = Number(t.dataset.valIdx);
+        const val = uniqueValues[idx];
+        if ((t as HTMLInputElement).checked) checkedValues.add(val);
+        else checkedValues.delete(val);
+        const allBox = dialog.querySelector<HTMLInputElement>('.sl2-vf-all');
+        if (allBox) allBox.checked = uniqueValues.every(v => checkedValues.has(v));
+      }
+    };
+
+    dialog.onclick = e => {
+      const btn = (e.target as Element).closest('button');
+      if (!btn) return;
+      if (btn.dataset.fltTab) {
+        syncInputs();
+        activeTab = btn.dataset.fltTab as 'custom' | 'values';
+        draw();
+        return;
+      }
+      if (btn.classList.contains('sl2-cf-clear')) {
+        delete colFilters[col];
+        advancedFilterRows = null;
+        dialog.hidden = true;
+        paint();
+        grid.focus();
+        return;
+      }
+      if (btn.classList.contains('sl2-cf-ok')) {
+        syncInputs();
+        advancedFilterRows = null;
+        if (activeTab === 'custom') {
+          if (!op1 || val1.trim() === '') {
+            delete colFilters[col];
+          } else {
+            colFilters[col] = {
+              kind: 'custom',
+              op1,
+              val1: val1.trim(),
+              logic,
+              op2: op2 && val2.trim() !== '' ? op2 : undefined,
+              val2: op2 && val2.trim() !== '' ? val2.trim() : undefined,
+            };
+          }
+        } else {
+          if (checkedValues.size === uniqueValues.length) {
+            delete colFilters[col];
+          } else {
+            colFilters[col] = { kind: 'values', allowed: Array.from(checkedValues) };
+          }
+        }
+        dialog.hidden = true;
+        paint();
+        grid.focus();
+      }
+    };
+  }
+
+  // ----- Advanced Filter -----
+
+  function advancedFilterDialog() {
+    if (!table) return;
+    dialog.onclick = null;
+    dialog.onchange = null;
+    dialog.hidden = false;
+
+    const critPreview = () => {
+      const cArea = parseArea(lastCriteriaRangeText);
+      if (!cArea) return '';
+      const headers: string[] = [];
+      for (let c = cArea.c1; c <= cArea.c2; c++) headers.push(raw(c, cArea.r1) || colName(c));
+      const rowsHtml: string[] = [];
+      for (let r = cArea.r1 + 1; r <= cArea.r2; r++) {
+        const cells: string[] = [];
+        for (let c = cArea.c1; c <= cArea.c2; c++) cells.push(raw(c, r));
+        rowsHtml.push(`<tr>${cells.map(v => `<td>${esc(v || '-')}</td>`).join('')}</tr>`);
+      }
+      return `<div class="sl2-flt-hint">Текущи условия в <strong>${esc(lastCriteriaRangeText)}</strong>:
+        <table class="ca-table" style="margin-top:6px;font-size:0.8rem"><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rowsHtml.join('')}</tbody></table>
+      </div>`;
+    };
+
+    dialog.innerHTML = `
+      <div class="sl2-win" role="dialog" aria-modal="true" aria-label="Advanced Filter">
+        <div class="sl2-win-title">Advanced Filter</div>
+        <div class="sl2-win-body">
+          <div class="sl2-adv-group">
+            <p class="sl2-win-q">Action</p>
+            <label><input type="radio" name="${esc(comp.id)}-adv-act" value="inplace" checked> Filter the list, in-place</label>
+            <label><input type="radio" name="${esc(comp.id)}-adv-act" value="copy" disabled> Copy to another location</label>
+          </div>
+          <div class="sl2-form-grid">
+            <label for="${esc(comp.id)}-adv-list">List range:</label>
+            <input id="${esc(comp.id)}-adv-list" type="text" class="sl2-adv-list" value="${esc(lastListRangeText)}" placeholder="A1:E15">
+            <label for="${esc(comp.id)}-adv-crit">Criteria range:</label>
+            <input id="${esc(comp.id)}-adv-crit" type="text" class="sl2-adv-crit" value="${esc(lastCriteriaRangeText)}" placeholder="G1:J2">
+          </div>
+          ${critPreview()}
+          <label class="sl2-adv-uniq"><input type="checkbox" class="sl2-adv-unique"> Unique records only</label>
+        </div>
+        <div class="sl2-win-buttons">
+          <button type="button" class="pc-btn primary sl2-adv-ok">OK</button>
+          <button type="button" class="pc-btn sl2-win-cancel">Cancel</button>
+        </div>
+      </div>`;
+
+    dialog.onclick = e => {
+      const btn = (e.target as Element).closest('button');
+      if (!btn || !btn.classList.contains('sl2-adv-ok')) return;
+      const listTxt = dialog.querySelector<HTMLInputElement>('.sl2-adv-list')!.value.trim().replace(/\$/g, '');
+      const critTxt = dialog.querySelector<HTMLInputElement>('.sl2-adv-crit')!.value.trim().replace(/\$/g, '');
+      const listArea = parseArea(listTxt);
+      const critArea = parseArea(critTxt);
+      if (!listArea || !critArea || critArea.r2 <= critArea.r1) {
+        status.innerHTML = '<strong>Грешка в диапазоните:</strong> Посочете валиден основен диапазон (напр. A1:E15) и диапазон с критерии с поне един ред под заглавията (напр. G1:J2).';
+        dialog.hidden = true;
+        return;
+      }
+      lastListRangeText = listTxt;
+      lastCriteriaRangeText = critTxt;
+
+      const critHeaders: string[] = [];
+      for (let c = critArea.c1; c <= critArea.c2; c++) {
+        critHeaders.push(raw(c, critArea.r1).trim());
+      }
+
+      const critRows: string[][] = [];
+      for (let r = critArea.r1 + 1; r <= critArea.r2; r++) {
+        const rowCells: string[] = [];
+        for (let c = critArea.c1; c <= critArea.c2; c++) {
+          rowCells.push(raw(c, r).trim());
+        }
+        if (rowCells.some(Boolean)) critRows.push(rowCells);
+      }
+
+      colFilters = {};
+      const matched = new Set<number>();
+      for (let r = listArea.r1 + 1; r <= listArea.r2; r++) {
+        const rowMap: Record<string, string | number | null> = {};
+        for (let c = listArea.c1; c <= listArea.c2; c++) {
+          const h = raw(c, listArea.r1).trim();
+          const v = values[addr(c, r)];
+          rowMap[h] = v == null || isErr(v) ? raw(c, r).trim() : v;
+        }
+        const ok = critRows.length === 0 || critRows.some(cr => matchAdvancedCriteriaRow(rowMap, critHeaders, cr));
+        if (ok) matched.add(r);
+      }
+      advancedFilterRows = matched;
+      dialog.hidden = true;
+      paint();
+      grid.focus();
+    };
+  }
+
+  // ----- Data Validation Dialog -----
+
+  function dataValidationDialog() {
+    const targetRange = defaultValidationRangeForSelection();
+    const existing = validationForCell(sel.col, sel.row);
+
+    let tab: 'settings' | 'input' | 'error' = 'settings';
+    let rangeText = existing?.range || targetRange;
+    let allow: ValidationAllow = existing?.allow || 'any';
+    let operator: ValidationDataOp = existing?.operator || 'between';
+    let minVal = existing?.min ?? '';
+    let maxVal = existing?.max ?? '';
+    let sourceVal = existing?.source ?? '';
+    let ignoreBlank = existing?.ignoreBlank !== false;
+    let inputTitle = existing?.inputTitle ?? '';
+    let inputMessage = existing?.inputMessage ?? '';
+    let errorStyle: ValidationErrorStyle = existing?.errorStyle || 'stop';
+    let errorTitle = existing?.errorTitle ?? '';
+    let errorMessage = existing?.errorMessage ?? '';
+
+    const syncForm = () => {
+      const rEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-range');
+      if (rEl) rangeText = rEl.value.trim().toUpperCase();
+      if (tab === 'settings') {
+        const aEl = dialog.querySelector<HTMLSelectElement>('.sl2-dv-allow');
+        const oEl = dialog.querySelector<HTMLSelectElement>('.sl2-dv-op');
+        const minEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-min');
+        const maxEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-max');
+        const srcEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-source');
+        const ibEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-blank');
+        if (aEl) allow = aEl.value as ValidationAllow;
+        if (oEl) operator = oEl.value as ValidationDataOp;
+        if (minEl) minVal = minEl.value;
+        if (maxEl) maxVal = maxEl.value;
+        if (srcEl) sourceVal = srcEl.value;
+        if (ibEl) ignoreBlank = ibEl.checked;
+      } else if (tab === 'input') {
+        const itEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-ititle');
+        const imEl = dialog.querySelector<HTMLTextAreaElement>('.sl2-dv-imsg');
+        if (itEl) inputTitle = itEl.value;
+        if (imEl) inputMessage = imEl.value;
+      } else if (tab === 'error') {
+        const esEl = dialog.querySelector<HTMLSelectElement>('.sl2-dv-estyle');
+        const etEl = dialog.querySelector<HTMLInputElement>('.sl2-dv-etitle');
+        const emEl = dialog.querySelector<HTMLTextAreaElement>('.sl2-dv-emsg');
+        if (esEl) errorStyle = esEl.value as ValidationErrorStyle;
+        if (etEl) errorTitle = etEl.value;
+        if (emEl) errorMessage = emEl.value;
+      }
+    };
+
+    const draw = () => {
+      dialog.hidden = false;
+      const needsNumericOp = allow === 'whole' || allow === 'decimal' || allow === 'textLength';
+      const needsTwoBounds = needsNumericOp && (operator === 'between' || operator === 'notBetween');
+      const minLabel = needsTwoBounds ? 'Minimum:' : operator === 'greaterThan' || operator === 'greaterOrEqual' ? 'Minimum:' : operator === 'lessThan' || operator === 'lessOrEqual' ? 'Maximum:' : 'Value:';
+
+      dialog.innerHTML = `
+        <div class="sl2-win" role="dialog" aria-modal="true" aria-label="Data Validation">
+          <div class="sl2-win-title">Data Validation</div>
+          <div class="sl2-tabs" role="tablist">
+            <button type="button" class="sl2-tab${tab === 'settings' ? ' on' : ''}" data-dv-tab="settings">Settings</button>
+            <button type="button" class="sl2-tab${tab === 'input' ? ' on' : ''}" data-dv-tab="input">Input Message</button>
+            <button type="button" class="sl2-tab${tab === 'error' ? ' on' : ''}" data-dv-tab="error">Error Alert</button>
+          </div>
+          <div class="sl2-win-body">
+            <div class="sl2-form-grid">
+              <label for="${esc(comp.id)}-dv-range">Applies to range:</label>
+              <input id="${esc(comp.id)}-dv-range" type="text" class="sl2-dv-range" value="${esc(rangeText)}" placeholder="D2:D8">
+            </div>
+            ${tab === 'settings' ? `
+              <p class="sl2-win-q">Validation criteria</p>
+              <div class="sl2-form-grid">
+                <label for="${esc(comp.id)}-dv-allow">Allow:</label>
+                <select id="${esc(comp.id)}-dv-allow" class="sl2-dv-allow">
+                  ${VALIDATION_ALLOW_OPTS.map(([v, l]) => `<option value="${esc(v)}"${v === allow ? ' selected' : ''}>${esc(l)}</option>`).join('')}
+                </select>
+                ${needsNumericOp ? `
+                  <label for="${esc(comp.id)}-dv-op">Data:</label>
+                  <select id="${esc(comp.id)}-dv-op" class="sl2-dv-op">
+                    ${VALIDATION_DATA_OPS.map(([v, l]) => `<option value="${esc(v)}"${v === operator ? ' selected' : ''}>${esc(l)}</option>`).join('')}
+                  </select>
+                  <label for="${esc(comp.id)}-dv-min">${minLabel}</label>
+                  <input id="${esc(comp.id)}-dv-min" type="text" class="sl2-dv-min" value="${esc(minVal)}" placeholder="напр. 1 или 1000">
+                  ${needsTwoBounds ? `
+                    <label for="${esc(comp.id)}-dv-max">Maximum:</label>
+                    <input id="${esc(comp.id)}-dv-max" type="text" class="sl2-dv-max" value="${esc(maxVal)}" placeholder="напр. 30">
+                  ` : ''}
+                ` : ''}
+                ${allow === 'list' ? `
+                  <label for="${esc(comp.id)}-dv-source">Source:</label>
+                  <input id="${esc(comp.id)}-dv-source" type="text" class="sl2-dv-source" value="${esc(sourceVal)}" placeholder="Учебник; Химикал; Бележник">
+                ` : ''}
+              </div>
+              <label><input type="checkbox" class="sl2-dv-blank"${ignoreBlank ? ' checked' : ''}> Ignore blank (Игнорирай празни клетки)</label>
+              ${allow === 'list' ? '<p class="sl2-flt-hint">Въведете позволените стойности в полето <strong>Source</strong>, разделени с точка и запетая или запетая, без кавички.</p>' : ''}
+            ` : tab === 'input' ? `
+              <p class="sl2-win-q">When cell is selected, show this input message:</p>
+              <div class="sl2-form-grid">
+                <label for="${esc(comp.id)}-dv-ititle">Title:</label>
+                <input id="${esc(comp.id)}-dv-ititle" type="text" class="sl2-dv-ititle" value="${esc(inputTitle)}" placeholder="напр. Дата на получаване">
+                <label for="${esc(comp.id)}-dv-imsg">Input message:</label>
+                <textarea id="${esc(comp.id)}-dv-imsg" class="sl2-dv-imsg" rows="3" placeholder="напр. Въведете дата от 1 до 30">${esc(inputMessage)}</textarea>
+              </div>
+            ` : `
+              <p class="sl2-win-q">When user enters invalid data, show this error alert:</p>
+              <div class="sl2-form-grid">
+                <label for="${esc(comp.id)}-dv-estyle">Style:</label>
+                <select id="${esc(comp.id)}-dv-estyle" class="sl2-dv-estyle">
+                  <option value="stop"${errorStyle === 'stop' ? ' selected' : ''}>Stop (Спира и блокира невалидната стойност)</option>
+                  <option value="warning"${errorStyle === 'warning' ? ' selected' : ''}>Warning (Предупреждава с избор Yes / No / Cancel)</option>
+                  <option value="information"${errorStyle === 'information' ? ' selected' : ''}>Information (Информира с бутони OK / Cancel)</option>
+                </select>
+                <label for="${esc(comp.id)}-dv-etitle">Title:</label>
+                <input id="${esc(comp.id)}-dv-etitle" type="text" class="sl2-dv-etitle" value="${esc(errorTitle)}" placeholder="напр. Грешка">
+                <label for="${esc(comp.id)}-dv-emsg">Error message:</label>
+                <textarea id="${esc(comp.id)}-dv-emsg" class="sl2-dv-emsg" rows="3" placeholder="напр. Въведете вярна дата">${esc(errorMessage)}</textarea>
+              </div>
+            `}
+          </div>
+          <div class="sl2-win-buttons">
+            <button type="button" class="pc-btn sl2-dv-clear">Clear All</button>
+            <button type="button" class="pc-btn primary sl2-dv-ok">OK</button>
+            <button type="button" class="pc-btn sl2-win-cancel">Cancel</button>
+          </div>
+        </div>`;
+    };
+
+    draw();
+
+    dialog.onchange = e => {
+      const t = e.target as HTMLElement;
+      syncForm();
+      if (t.classList.contains('sl2-dv-allow') || t.classList.contains('sl2-dv-op')) {
+        draw();
+      }
+    };
+
+    dialog.onclick = e => {
+      const btn = (e.target as Element).closest('button');
+      if (!btn) return;
+      if (btn.dataset.dvTab) {
+        syncForm();
+        tab = btn.dataset.dvTab as 'settings' | 'input' | 'error';
+        draw();
+        return;
+      }
+      if (btn.classList.contains('sl2-dv-clear')) {
+        syncForm();
+        validationRules = validationRules.filter(r => r.range.toUpperCase() !== rangeText.toUpperCase());
+        dialog.hidden = true;
+        paint();
+        status.innerHTML = `Премахнато е валидирането за област ${esc(rangeText)}.`;
+        grid.focus();
+        return;
+      }
+      if (btn.classList.contains('sl2-dv-ok')) {
+        syncForm();
+        const parsed = parseArea(rangeText);
+        if (!parsed) {
+          status.innerHTML = 'Посочете валиден диапазон от клетки (напр. D2:D8).';
+          return;
+        }
+        validationRules = validationRules.filter(r => r.range.toUpperCase() !== rangeText.toUpperCase());
+        if (allow !== 'any' || inputMessage.trim() || errorMessage.trim()) {
+          validationRules.push({
+            range: rangeText,
+            allow,
+            operator,
+            min: minVal.trim(),
+            max: maxVal.trim(),
+            source: sourceVal.trim(),
+            ignoreBlank,
+            inputTitle: inputTitle.trim(),
+            inputMessage: inputMessage.trim(),
+            errorStyle,
+            errorTitle: errorTitle.trim(),
+            errorMessage: errorMessage.trim(),
+          });
+        }
+        dialog.hidden = true;
+        paint();
+        status.innerHTML = `Зададено е правило за валидност върху област ${esc(rangeText)}.`;
+        grid.focus();
+      }
+    };
+  }
+
   // ----- events -----
 
   root.addEventListener('click', e => {
@@ -787,10 +1543,73 @@ export function init(comp: ComponentData) {
     if (t.closest('.sl2-az')) { quickSort('asc'); return; }
     if (t.closest('.sl2-za')) { quickSort('desc'); return; }
     if (t.closest('.sl2-sort')) { sortDialog(); return; }
+    if (t.closest('.sl2-filter-toggle')) {
+      filterButtonsOn = !filterButtonsOn;
+      if (!filterButtonsOn) { colFilters = {}; advancedFilterRows = null; }
+      paint();
+      return;
+    }
+    if (t.closest('.sl2-filter-clear')) {
+      colFilters = {};
+      advancedFilterRows = null;
+      paint();
+      status.innerHTML = 'Филтърът е изчистен и всички редове отново са видими.';
+      return;
+    }
+    if (t.closest('.sl2-advanced')) { advancedFilterDialog(); return; }
+    if (t.closest('.sl2-validation')) { dataValidationDialog(); return; }
+    if (t.closest('.sl2-circle-invalid')) {
+      showInvalidCircles = !showInvalidCircles;
+      if (showInvalidCircles) everCircledInvalid = true;
+      paint();
+      if (showInvalidCircles) {
+        const count = grid.querySelectorAll('.sl2-cell.is-invalid-circle').length;
+        status.innerHTML = count > 0
+          ? `<strong>Circle Invalid Data:</strong> Открити са <strong>${count}</strong> клетки с вече въведени невалидни стойности (оградени с червен овал).`
+          : '<strong>Circle Invalid Data:</strong> Всички стойности в таблицата отговарят на зададените правила за валидност.';
+      }
+      return;
+    }
+    const fltBtn = t.closest<HTMLElement>('.sl2-flt-btn');
+    if (fltBtn) {
+      e.stopPropagation();
+      columnFilterDialog(Number(fltBtn.dataset.fltCol));
+      return;
+    }
+    const listBtn = t.closest<HTMLElement>('.sl2-list-btn');
+    if (listBtn) {
+      e.stopPropagation();
+      const cellKey = listBtn.dataset.listCell || '';
+      openListCell = openListCell === cellKey ? null : cellKey;
+      paintGrid();
+      return;
+    }
+    const listOpt = t.closest<HTMLElement>('.sl2-list-opt');
+    if (listOpt) {
+      e.stopPropagation();
+      const pickedVal = listOpt.dataset.listPick || '';
+      openListCell = null;
+      if (canEdit(sel.col, sel.row)) {
+        applyCellValue(sel.col, sel.row, pickedVal, 0, 0);
+      }
+      return;
+    }
     if (t.closest('.sl2-show')) { showFormulas = !showFormulas; root.querySelector('.sl2-show')?.classList.toggle('on', showFormulas); paint(); return; }
     if (t.closest('.sl2-undo')) { const last = history.pop(); if (last) { sheet = last; paint(); } return; }
-    if (t.closest('.sl2-reset')) { sheet = { ...initial }; history = []; clip = null; paint(); return; }
-    // the same hint button as in the courses: it opens and closes the box with all hints
+    if (t.closest('.sl2-reset')) {
+      sheet = { ...initial };
+      history = [];
+      clip = null;
+      colFilters = {};
+      advancedFilterRows = null;
+      validationRules = initialValidations.map(v => ({ ...v }));
+      showInvalidCircles = false;
+      everCircledInvalid = false;
+      openListCell = null;
+      stickyMet.clear();
+      paint();
+      return;
+    }
     const hintBtn = t.closest<HTMLElement>('.sl2-hint');
     if (hintBtn && hintBox) {
       hintBox.hidden = !hintBox.hidden;
@@ -810,7 +1629,6 @@ export function init(comp: ComponentData) {
     paintGrid();
   }
 
-  // Puts an address at the caret or replaces the one that was just pointed at
   function point(from: string, to: string) {
     const live = pointRef && caretPos() === pointRef.end;
     const start = live ? pointRef!.start : caretPos();
@@ -822,10 +1640,12 @@ export function init(comp: ComponentData) {
 
   grid.addEventListener('mousedown', e => {
     const t = e.target as HTMLElement;
+    if (t.closest('.sl2-flt-btn') || t.closest('.sl2-list-btn') || t.closest('.sl2-list-opt')) return;
     const cell = t.closest<HTMLElement>('.sl2-cell');
     const colHead = t.closest<HTMLElement>('.sl2-col');
     const rowHead = t.closest<HTMLElement>('.sl2-row');
     if (e.button !== 0) return;
+    openListCell = null;
     if (t.closest('.sl2-fill')) {
       e.preventDefault();
       grid.focus();
@@ -834,13 +1654,10 @@ export function init(comp: ComponentData) {
       window.addEventListener('mouseup', () => {
         const drag = filling;
         filling = null;
-        // a plain click leaves the grid alone, so the square is still there for the second click
         if (drag?.to) fill(drag.from, drag.to);
       }, { once: true });
       return;
     }
-    // While a formula waits for an address, a click puts the address of the cell into it, as in Excel.
-    // Shift+click or dragging from there turns it into a range such as F3:H3.
     if (editing && cell) {
       const ref = addr(Number(cell.dataset.c), Number(cell.dataset.r));
       const live = pointRef && caretPos() === pointRef.end;
@@ -874,7 +1691,6 @@ export function init(comp: ComponentData) {
     if (!cell) return;
     const c = Number(cell.dataset.c), r = Number(cell.dataset.r);
     if (filling) { filling.to = fillTarget(filling.from, c, r); paintGrid(); return; }
-    // While a formula is being written the selection stays on its cell and the drag widens the address instead
     if (editing) { if (pointRef) point(pointRef.from, addr(c, r)); return; }
     sel = { col: c, row: r };
     paint();
@@ -882,6 +1698,7 @@ export function init(comp: ComponentData) {
 
   function startEdit(first: string | null) {
     if (!canEdit(sel.col, sel.row)) return;
+    openListCell = null;
     editing = true;
     typed = first != null;
     editor = cellInput;
@@ -912,7 +1729,7 @@ export function init(comp: ComponentData) {
       paint();
       return;
     }
-    if (k === 'Escape') { clip = null; status.innerHTML = explain(); paintGrid(); return; }
+    if (k === 'Escape') { clip = null; openListCell = null; status.innerHTML = explain(); paintGrid(); return; }
     if (k.length === 1 && !ctrl && !e.altKey) { e.preventDefault(); startEdit(k); }
   });
 
@@ -956,7 +1773,6 @@ export function init(comp: ComponentData) {
         point(e.shiftKey && live ? pointRef!.from : ref, ref);
       }
     });
-    // moving between the cell and the formula bar keeps the edit open
     field.addEventListener('blur', e => { if (editing && e.relatedTarget !== input && e.relatedTarget !== cellInput) commit(0, 0); });
   }
 

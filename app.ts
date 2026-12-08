@@ -180,9 +180,58 @@ function getLessonNumLabel(item: LessonEntry) {
   return `${prefix} ${item.title || ''}`;
 }
 
+function escapeHtmlAttr(text: string) {
+  return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function shortenLessonNavTitle(rawTitle: string) {
+  if (!rawTitle) return '';
+  let text = rawTitle.trim();
+
+  const numMatch = text.match(/^(\d+(?:\.\d+)?\.?\s+)(.+)$/);
+  const numPrefix = numMatch ? numMatch[1] : '';
+  let body = numMatch ? numMatch[2] : text;
+
+  body = body.replace(/^Инструктаж за безопасна работа\.\s+/i, '');
+
+  let suffix = '';
+  const suffixRules: Array<[RegExp, string]> = [
+    [/\s*\(част първа\)\s*$/i, ' (част 1)'],
+    [/\s*\(част втора\)\s*$/i, ' (част 2)'],
+    [/\s*\(част трета\)\s*$/i, ' (част 3)'],
+    [/\s*\(част четвърта\)\s*$/i, ' (част 4)'],
+    [/\s*\(упражнение\)\s*$/i, ' (упр.)'],
+    [/\s*-\s*упражнение\s*$/i, ' (упр.)'],
+    [/\s*\(преговор\)\s*$/i, ' (преговор)'],
+    [/\s*-\s*преговор(?:\s+и\s+систематизиране)?\s*$/i, ' (преговор)'],
+    [/\s*\(тест\)\s*$/i, ' (тест)'],
+  ];
+  for (const [pattern, replacement] of suffixRules) {
+    if (pattern.test(body)) {
+      body = body.replace(pattern, '').trim();
+      suffix = replacement;
+      break;
+    }
+  }
+
+  body = body.replace(/\s*\([^)]*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+  body = body.replace(/\s*-\s*основни функционални характеристики/i, '');
+
+  const maxTotal = 44;
+  const maxBody = maxTotal - numPrefix.length - suffix.length;
+  if (body.length > maxBody && maxBody > 12) {
+    const sliced = body.slice(0, maxBody - 1);
+    const lastSpace = sliced.lastIndexOf(' ');
+    const cut = lastSpace > Math.floor((maxBody - 1) * 0.55) ? sliced.slice(0, lastSpace) : sliced;
+    body = cut.replace(/[.,;:\-\s]+$/, '') + '…';
+  }
+
+  return `${numPrefix}${body}${suffix}`;
+}
+
 // Navigation tags at the end of a lesson pointing to previous and next lessons
 function renderLessonNavTags(course: Course, lessonId: string, useTitles = false) {
-  const label = (item: LessonEntry) => (useTitles ? item.title : getLessonNumLabel(item));
+  const label = (item: LessonEntry) => (useTitles ? shortenLessonNavTitle(item.title || '') : getLessonNumLabel(item));
   const allLessons = (course.sections || []).flatMap(s => s.lessons || []);
   const currentIndex = allLessons.findIndex(l => l.id === lessonId);
   if (currentIndex === -1) return '';
@@ -193,8 +242,9 @@ function renderLessonNavTags(course: Course, lessonId: string, useTitles = false
   let prevHtml = '';
   if (prev && prev.lessonPath) {
     const prevLabel = label(prev);
+    const prevFull = escapeHtmlAttr(prev.title || prevLabel);
     prevHtml = `
-      <a class="lesson-nav-tag prev-lesson-tag" href="#/lesson/${course.id}/${prev.id}">
+      <a class="lesson-nav-tag prev-lesson-tag" href="#/lesson/${course.id}/${prev.id}" title="${prevFull}">
         <i class="fas fa-arrow-left lesson-nav-arrow"></i>
         <span class="lesson-nav-title">${prevLabel}</span>
       </a>`;
@@ -203,8 +253,9 @@ function renderLessonNavTags(course: Course, lessonId: string, useTitles = false
   let nextHtml = '';
   if (next && next.lessonPath) {
     const nextLabel = label(next);
+    const nextFull = escapeHtmlAttr(next.title || nextLabel);
     nextHtml = `
-      <a class="lesson-nav-tag next-lesson-tag" href="#/lesson/${course.id}/${next.id}">
+      <a class="lesson-nav-tag next-lesson-tag" href="#/lesson/${course.id}/${next.id}" title="${nextFull}">
         <span class="lesson-nav-title">${nextLabel}</span>
         <i class="fas fa-arrow-right lesson-nav-arrow"></i>
       </a>`;

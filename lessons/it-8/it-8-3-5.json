@@ -1,0 +1,335 @@
+{
+  "id": "it-8-3-5",
+  "slug": "it-8-application-software-practice",
+  "title": "Урок 3.5: Приложни програми (упражнение)",
+  "grade": 8,
+  "subject": "Информационни технологии",
+  "goal": "Учениците прилагат заедно уменията от Раздел 3 за избор и безопасно инсталиране на приложни програми, работа с виртуални дискове (.iso), екранни снимки, деинсталиране и проверка на архивираната работна папка.",
+  "layout": {
+    "type": "lesson",
+    "accordion": {
+      "itemsAlign": "stretch",
+      "titleAlign": "left",
+      "singleOpen": false
+    }
+  },
+  "components": [
+    {
+      "type": "text",
+      "id": "l35-hero-intro",
+      "content": "В този практически урок ще обедините уменията от **Раздел 3 „Приложни програми“** в един реален работен цикъл - от избора и инсталирането на софтуер до работата с **виртуален диск (.iso)**, екранните снимки, чистото деинсталиране и проверката на готовата папка преди предаване."
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-plan",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false
+      },
+      "items": [
+        {
+          "id": "section-choice",
+          "title": "1. Избор на програми, помощ и архив според задачата",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s1-text",
+              "content": "Преди да инсталирате или архивирате, съобразете три неща с условието:<br>• **Програма:** бюджет в **€**, законен лиценз (**Open Source** / **Freeware**) и **Custom** инсталация без реклами.<br>• **Помощ:** вградената справка (**F1**) и подсказките (**ScreenTip**) работят точно за вашата версия и офлайн.<br>• **Архив:** **.zip** или **SFX (.exe)** с **Create SFX archive** се отварят при получател без WinRAR."
+            },
+            {
+              "type": "software-choice-lab",
+              "id": "software-choice-lab-main",
+              "title": "Избор на програми, помощ и архив според задачата",
+              "lead": "Изберете по една карта в трите колони, проследете схемата на работната станция и натиснете „Провери“."
+            }
+          ]
+        },
+        {
+          "id": "section-virtual-drive",
+          "title": "2. Виртуален диск (.iso) и запис на екранни снимки",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s2-text",
+              "content": "• **Образ (.iso):** файл-копие на оптичен диск. При **монтиране (Mount)** Windows го показва в **Този компютър** като **BD-ROM (H:)**.<br>• **Екранна снимка:** **Print Screen** копира само в **клипборда** - запишете файла (**scan.png**, **windowsmedia.png**, **uninstall.png**) в работната папка.<br>• **Два капана:** не продължавайте **Windows 10 Setup** след **Product key** и не натискайте **Reboot now** преди да запишете **uninstall.png**."
+            },
+            {
+              "type": "concept-media-grid",
+              "id": "s2-media-grid",
+              "items": [
+                {
+                  "title": "Виртуален диск (H:) и Windows 10 Setup",
+                  "description": "Монтираният .iso образ се вижда като BD-ROM (H:), а Setup спира на екрана Product key - това е снимката windowsmedia.png.",
+                  "image": {
+                    "src": "it-8/it-8-3-5/daemon-windows10-setup.webp",
+                    "label": "Виртуален диск BD-ROM (H:) и Windows 10 Setup",
+                    "badge": "Вариант Б",
+                    "icon": "fas fa-compact-disc",
+                    "alt": "Този компютър с монтиран виртуален диск BD-ROM (H:) и отворен прозорец Windows 10 Setup на екран Product key",
+                    "description": "Екранна снимка на Този компютър с виртуално устройство BD-ROM (H:) (3,42 GB) и отворен прозорец Windows 10 Setup на стъпка Product key."
+                  }
+                },
+                {
+                  "title": "Сканиране с Malwarebytes Free",
+                  "description": "При работа с антималуер програма снимката scan.png доказва активното сканиране, преди програмата да се деинсталира.",
+                  "image": {
+                    "src": "it-8/it-8-3-5/malwarebytes-threat-scan.webp",
+                    "label": "Сканиране с Malwarebytes Free",
+                    "badge": "Вариант А",
+                    "icon": "fas fa-shield-halved",
+                    "alt": "Прозорец на Malwarebytes Free по време на Threat Scan",
+                    "description": "Екранна снимка на прозореца на Malwarebytes Free 4.6.8 по време на сканиране (Threat Scan) на системата."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "virtual-drive-lab",
+              "id": "virtual-drive-lab-main",
+              "title": "Монтиране на виртуален диск (.iso) и запис на екранни снимки",
+              "lead": "Действайте директно върху файловете, диска (H:) и прозорците: монтирайте .iso файла, запишете windowsmedia.png, демонтирайте (Eject) диска и деинсталирайте DAEMON Tools Lite без рестарт."
+            }
+          ]
+        },
+        {
+          "id": "section-task-order",
+          "title": "3. Ред на действията в практическата задача",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s3-text",
+              "content": "Стъпките зависят една от друга - ако деинсталирате програмата преди да запишете снимката или архивирате липсващ файл, веригата се прекъсва."
+            },
+            {
+              "type": "task-order-tester",
+              "id": "task-order-tester-main",
+              "title": "Ред на действията в практическата задача",
+              "lead": "Щракнете върху две стъпки, за да ги размените (или ползвайте стрелките), и натиснете „Изпробвай реда“."
+            }
+          ]
+        },
+        {
+          "id": "section-folder-check",
+          "title": "4. Проверка на готовата работна папка преди предаване",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s4-text",
+              "content": "Преди предаване проверете три сигнала: реална снимка в папката (~150-400 KB), малък архив само с **uninstall.png** (не **1 KB** пряк път `.lnk` и не **3,4 GB** `.iso`) и чисто премахване през **Programs and Features**."
+            },
+            {
+              "type": "concept-media-grid",
+              "id": "s4-reference-folders",
+              "items": [
+                {
+                  "title": "Готова папка - Вариант А",
+                  "description": "Съдържа scan, uninstall, малкия архив uninstall, winrar-x64-624 и условието.",
+                  "image": {
+                    "src": "it-8/it-8-3-5/folder-variant-a.webp",
+                    "label": "Примерна завършена папка (Вариант А)",
+                    "badge": "Еталон А",
+                    "icon": "fas fa-folder-open",
+                    "alt": "Завършена работна папка за Вариант А със scan, uninstall, архив uninstall, winrar-x64-624 и условие",
+                    "description": "Екранна снимка на завършена работна папка за Вариант А с файловете scan, uninstall, архив uninstall, winrar-x64-624 и условието на задачата."
+                  }
+                },
+                {
+                  "title": "Готова папка - Вариант Б",
+                  "description": "Съдържа Windows 10 Pro (x64).iso, windowsmedia, uninstall, малкия архив uninstall, winrar-x64-624 и условието.",
+                  "image": {
+                    "src": "it-8/it-8-3-5/folder-variant-b.webp",
+                    "label": "Примерна завършена папка (Вариант Б)",
+                    "badge": "Еталон Б",
+                    "icon": "fas fa-folder-open",
+                    "alt": "Завършена работна папка за Вариант Б с Windows 10 Pro (x64).iso, windowsmedia, uninstall, архив uninstall, winrar-x64-624 и условие",
+                    "description": "Екранна снимка на завършена работна папка за Вариант Б с Windows 10 Pro (x64).iso, windowsmedia, uninstall, архив uninstall, winrar-x64-624 и условието."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "folder-checker",
+              "id": "folder-checker-main",
+              "title": "Проверка на три ученически папки преди предаване",
+              "lead": "Сравнете файловете, размерите, съдържанието на архива и системата за всеки ученик и изберете правилната диагноза."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tag",
+      "id": "exercise-tag-l35",
+      "icon": "fas fa-dumbbell",
+      "text": "Упражнение",
+      "modalTarget": "exercise-modal-l35",
+      "tone": "green",
+      "variant": "exercise",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "exercise-modal-l35",
+      "title": "Практическа задача - Приложни програми",
+      "skipNav": true,
+      "resources": [],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Разархивирайте работната папка на <b>Работния плот</b>, инсталирайте <b>WinRAR</b> и изпълнете зададения вариант:</p><p><strong>Вариант А: WinRAR и Malwarebytes Free</strong></p><ol><li>Инсталирайте <code>Malwarebytes Free</code> (официален сайт), стартирайте сканиране и запишете снимка <code>scan</code> в работната папка.</li><li>Деинсталирайте <code>Malwarebytes</code> през <b>Control Panel -&gt; Programs and Features</b> и запишете снимка <code>uninstall</code> (<code>Uninstall complete</code>).</li><li>Архивирайте файла <code>uninstall</code> с WinRAR и проверете архива.</li></ol><p><strong>Вариант Б: WinRAR, DAEMON Tools Lite и Windows 10 Pro (x64).iso</strong></p><ol><li>Инсталирайте <code>DAEMON Tools Lite</code> (<b>Custom</b>, без реклами), монтирайте <code>Windows 10 Pro (x64).iso</code>, стартирайте <code>Setup.exe</code> до <b>Product key</b> и запишете снимка <code>windowsmedia</code>. Затворете Setup и демонтирайте (<b>Eject</b>) диска.</li><li>Деинсталирайте <code>DAEMON Tools Lite</code> през <b>Programs and Features</b>. Преди да затворите (<b>без Reboot now</b>), запишете снимка <code>uninstall</code> и натиснете <b>Close</b>.</li><li>Архивирайте <b>само файла</b> <code>uninstall</code> (без 3,42 GB <code>.iso</code>) и проверете размера му.</li></ol></div>"
+    },
+    {
+      "type": "tag",
+      "id": "discussion-tag-l35",
+      "icon": "fas fa-comments",
+      "text": "Дискусия",
+      "modalTarget": "discussion-modal-l35",
+      "tone": "purple",
+      "variant": "discussion",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "discussion-modal-l35",
+      "title": "Обобщение на работата с приложни програми",
+      "skipNav": true,
+      "resources": [],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Формулирайте кратки отговори на трите въпроса:</p><ol><li>Защо първо записваме <code>uninstall.png</code> и избираме <b>Close</b>, вместо да натиснем <b>Reboot now</b>?</li><li>Защо в архива за предаване не бива да попада 3,42 GB <code>.iso</code> файл или 1 KB пряк път (<code>.lnk</code>)?</li><li>Каква е разликата между изтриване на икона от Работния плот и деинсталиране през <b>Programs and Features</b>?</li></ol></div>"
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-trial",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false
+      },
+      "items": [
+        {
+          "id": "section-checkpoint-test",
+          "title": "Бързи 5 въпроса",
+          "tone": "green",
+          "icon": "fas fa-bolt",
+          "skipNav": true,
+          "content": [
+            {
+              "type": "quiz",
+              "id": "quiz-it-8-3-5",
+              "questions": [
+                {
+                  "question": "Кое решение е най-подходящо за кабинет с 24 компютъра, бюджет 0 € и отваряне на архивите без WinRAR?",
+                  "options": [
+                    "„Кракнат“ офис пакет и архив във формат .rar",
+                    "Open Source програми (LibreOffice, 7-Zip), вградена помощ (F1) и стандартен .zip архив",
+                    "Платен абонамент за 1080 € и ръчно преименуван файл .exe",
+                    "Пробна версия с изтекъл срок и статия от 2010 г."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Open Source покрива законно бюджета от 0 €, вградената помощ (F1) описва текущата версия, а .zip се отваря на всяка система."
+                },
+                {
+                  "question": "Натиснали сте Print Screen върху Windows 10 Setup. Защо windowsmedia.png все още липсва в папката?",
+                  "options": [
+                    "Защото Print Screen копира само в клипборда - трябва да поставите и запишете снимката като файл",
+                    "Защото Windows крие екранните снимки в системния регистър",
+                    "Защото снимките работят само след деинсталиране на WinRAR",
+                    "Защото виртуалният диск (H:) изтрива снимките"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Клипбордът е временна памет - снимката става файл на диска едва след Paste и Save As."
+                },
+                {
+                  "question": "Деинсталаторът показва „Reboot your PC to finish the uninstallation“ с бутони „Reboot now“ и „Close“. Какво правите?",
+                  "options": [
+                    "Натискате веднага „Reboot now“, за да се запише снимката сама",
+                    "Първо записвате снимката uninstall.png в папката, после натискате „Close“",
+                    "Изключвате компютъра от бутона на кутията",
+                    "Изтривате файла Windows 10 Pro (x64).iso"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "„Reboot now“ рестартира веднага и изтрива клипборда. Първо запишете uninstall.png, след това изберете „Close“."
+                },
+                {
+                  "question": "Архивът uninstall.zip е 1 KB и снимката не се отваря на компютъра на учителя. Каква е причината?",
+                  "options": [
+                    "ZIP не поддържа PNG изображения",
+                    "В архива е сложен само пряк път (.lnk) вместо истинския файл със снимката",
+                    "Компютърът няма достатъчно RAM памет",
+                    "Снимката е с твърде висока разделителна способност"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Прекият път (.lnk, ~1 KB) сочи към локален адрес на стария компютър и не съдържа изображението."
+                },
+                {
+                  "question": "Архивът uninstall.rar е 3,40 GB и не може да се качи. Каква грешка е допусната?",
+                  "options": [
+                    "Липсва парола на архива",
+                    "Архивирана е цялата папка заедно с 3,42 GB .iso файла вместо само снимката uninstall.png",
+                    "Форматът RAR винаги увеличава снимките до 3 GB",
+                    "Файлът не е преименуван на .exe"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Една снимка тежи около 200 KB - размер от 3,40 GB означава, че вътре е попаднал и Windows 10 Pro (x64).iso."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-glossary",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "section-glossary",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "variant": "glossary",
+          "defaultOpen": false,
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "glossary-it-8-3-5",
+              "items": [
+                {
+                  "term": "Образ на диск (.iso)",
+                  "definition": "Единичен файл, който съдържа точно копие на CD, DVD или Blu-ray диск и се зарежда във виртуално устройство."
+                },
+                {
+                  "term": "Монтиране (Mount) и демонтиране (Eject)",
+                  "definition": "Зареждане на .iso файл във виртуално устройство (напр. BD-ROM (H:)) и безопасното му изваждане след приключване."
+                },
+                {
+                  "term": "Клипборд (Clipboard)",
+                  "definition": "Временна памет, в която стоят копираните снимки (Print Screen / Win + Shift + S) до записването им във файл."
+                },
+                {
+                  "term": "Пряк път (.lnk)",
+                  "definition": "Малък файл (~1 KB), който само сочи към оригиналния файл или програма, но не съдържа самите данни."
+                },
+                {
+                  "term": "Разширена инсталация (Custom)",
+                  "definition": "Режим на инсталиране, който позволява да откажете рекламни добавки и да изберете папката."
+                },
+                {
+                  "term": "Саморазархивиращ се архив (SFX - .exe)",
+                  "definition": "Архив с вграден модул за разархивиране (Create SFX archive), който се извлича без инсталиран архиватор."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

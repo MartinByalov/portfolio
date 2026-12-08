@@ -118,7 +118,7 @@ export function init(comp: ComponentData) {
         <button type="button" class="pc-btn primary ff-check" ${p.cause && p.action ? '' : 'disabled'}>Провери диагнозата</button>
         <button type="button" class="pc-btn ff-reset">Нов опит</button>
       </div>
-      <div class="pil-feedback ff-feedback${p.checked ? (p.ok ? ' ok' : ' bad') : ''}">${p.checked ? `<strong>${p.ok ? 'Точна диагноза!' : 'Проверете отново.'}</strong> ${esc(p.ok ? c.explain : 'Прочетете внимателно диагностичното съобщение на WinRAR и преценете каква е техническата причина и как да реагирате безопасно.')}` : ''}</div>`;
+      <div class="pil-feedback ff-feedback${p.checked ? (p.ok ? ' ok' : ' bad') : ''}">${p.checked ? `<strong>${p.ok ? 'Точна диагноза!' : 'Проверете отново.'}</strong> ${esc(p.ok ? c.explain : 'Прочетете внимателно диагностичното съобщение и преценете каква е техническата причина и как да реагирате безопасно.')}` : ''}</div>`;
   }
 
   root.addEventListener('click', e => {

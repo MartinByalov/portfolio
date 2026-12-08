@@ -1,0 +1,804 @@
+{
+  "id": "inf-12-db-28",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "28. Проектиране на БД - определяне на таблици и типове данни",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-table-columns",
+  "goal": "Преобразуване на информационните обекти в релационни таблици и избор на точни типове данни и ограничения за цялост на колоните.",
+  "intro": [
+    {
+      "type": "image-placeholder",
+      "id": "inf-12-db-28-img-overview",
+      "label": "От информационен обект към релационна таблица",
+      "src": "inf-12-db/inf-12-db-28/objects-to-tables-overview.webp",
+      "hideCaption": true,
+      "description": "Схема на български език, 1600×670 px, със светъл фон. Вляво е картата на информационния обект „Ученик“ (ЕГН, Име, Фамилия, Рождена дата, Паралелка) от етапа на предварителния анализ. Вдясно със стрелка е показана реалната MySQL таблица students от SchoolDB (database/init.sql) с колони student_id (INT PRIMARY KEY AUTO_INCREMENT), first_name (VARCHAR(100) NOT NULL), last_name (VARCHAR(100) NOT NULL), egn (CHAR(10) NOT NULL UNIQUE), birth_date (DATE NOT NULL) и class_id (INT NOT NULL)."
+    },
+    {
+      "type": "text",
+      "id": "inf-12-db-28-intro",
+      "content": "След като в предварителния анализ сме определили информационните обекти и техните характеристики, преминаваме към **втори етап от жизнения цикъл: Проектиране**. Всеки информационен обект се превръща в **релационна таблица**, а всяка негова собствена характеристика става **колона (поле)** с точно избран тип данни и ограничения.<br><br>В този урок ще разгледаме как са дефинирани таблиците във файла <code>database/init.sql</code> и проверките във <code>helpers/validation.js</code> на училищната система **SchoolDB** (Node.js + Express + MySQL), след което ще проектираме таблиците и типовете данни за търговската система **„Продажба на стоки“**."
+    }
+  ],
+  "sections": [
+    {
+      "id": "inf-12-db-28-s1",
+      "kind": "content",
+      "title": "От обекти към таблици",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-28-s1-c1",
+          "title": "Правила за именуване и атомарност на колоните",
+          "body": [
+            {
+              "type": "text",
+              "text": "При прехода от концептуален модел към SQL схема спазваме строги инженерни правила. Имената на таблиците и колоните се изписват на латиница с малки букви и долна черта (`snake_case`), а всяко поле пази само по една неделима (атомарна) стойност."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Елемент",
+                "Правило при проектиране",
+                "Пример от SchoolDB (init.sql)"
+              ],
+              "rows": [
+                [
+                  "**Име на таблица**",
+                  "Съществително в множествено число",
+                  "`students`, `teachers`, `classes`, `grades`"
+                ],
+                [
+                  "**Първичен ключ**",
+                  "Уникален целочислен номер за всеки ред",
+                  "`student_id INT PRIMARY KEY AUTO_INCREMENT`"
+                ],
+                [
+                  "**Атомарни колони**",
+                  "Отделни колони за всяка съставна част",
+                  "`first_name` и `last_name`, вместо общо поле `name`"
+                ],
+                [
+                  "**Връзка към друг обект**",
+                  "Пази се численият ключ на другия обект, не текстът му",
+                  "`class_id INT NOT NULL` (вместо текста `'8А'`)"
+                ]
+              ]
+            },
+            {
+              "type": "pair",
+              "question": "Сравнете двете дефиниции на таблицата за ученици. Защо в реалния файл database/init.sql на SchoolDB името на паралелката ('8А') НЕ се записва като текст в таблицата students?",
+              "explanation": "Ако паралелката се записва като текст при всеки ученик, при преминаване на класа от `8А` в `9А` ще трябва да се редактират десетки редове. В `students` се пази само номерът `class_id`, а текстът `'8А'` стои на едно единствено място в таблицата `classes`.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "inf-12-db-28-bad-table",
+                  "title": "Неправилен проект: слети полета и повторен текст",
+                  "code": "CREATE TABLE Uchenik (\n  full_name_and_egn TEXT,\n  class_name VARCHAR(10),\n  average_grade FLOAT\n);"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "inf-12-db-28-good-table",
+                  "title": "Реален код от SchoolDB (database/init.sql)",
+                  "code": "CREATE TABLE students (\n  student_id INT PRIMARY KEY AUTO_INCREMENT,\n  first_name VARCHAR(100) NOT NULL,\n  last_name  VARCHAR(100) NOT NULL,\n  egn        CHAR(10) NOT NULL UNIQUE,\n  birth_date DATE NOT NULL,\n  class_id   INT NOT NULL\n);"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-28-s2",
+      "kind": "content",
+      "title": "Типове данни в SQL",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-28-s2-c1",
+          "title": "Избор на тип според природата на данните",
+          "body": [
+            {
+              "type": "text",
+              "text": "Типът данни на колоната определя какви стойности допуска СУБД, колко памет заемат и какви операции са разрешени върху тях. Неправилно избраният тип води до тиха загуба на данни (отрязване на символи, изтриване на водеща нула или грешно закръгляне)."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "SQL тип (MySQL)",
+                "Аналог в MS Access",
+                "Кога се използва",
+                "Пример от SchoolDB / Търговия"
+              ],
+              "rows": [
+                [
+                  "`INT` / `TINYINT`",
+                  "Number (Long / Byte)",
+                  "Цели числа, броячи и ключове",
+                  "`student_id INT`"
+                ],
+                [
+                  "`DECIMAL(10, 2)`",
+                  "Currency / Decimal",
+                  "Точни парични суми и цени в евро (€)",
+                  "`unit_price DECIMAL(10, 2)`"
+                ],
+                [
+                  "`CHAR(n)`",
+                  "Short Text (фиксиран)",
+                  "Кодове с винаги еднаква дължина",
+                  "`egn CHAR(10)`"
+                ],
+                [
+                  "`VARCHAR(n)`",
+                  "Short Text (до n знака)",
+                  "Текст с променлива дължина до `n` знака",
+                  "`first_name VARCHAR(100)`"
+                ],
+                [
+                  "`ENUM(...)`",
+                  "Lookup Wizard",
+                  "Стойност от предварително фиксиран списък",
+                  "`absence_type ENUM('absence', 'tardy')`"
+                ],
+                [
+                  "`DATE` / `BOOLEAN`",
+                  "Date/Time / Yes-No",
+                  "Календарни дати и логически флагове",
+                  "`birth_date DATE`"
+                ]
+              ]
+            },
+            {
+              "type": "beside",
+              "width": 400,
+              "body": [
+                {
+                  "type": "callout",
+                  "tone": "orange",
+                  "title": "Защо ЕГН, телефон и пощенски код НЕ са числови типове",
+                  "text": "Макар да се състоят от цифри, с ЕГН (`0751126285`) и телефон (`0888 123 456`) никога не се извършват аритметични действия. Ако ги запишем в колона с тип `INT`, СУБД ще премахне водещата нула (`751126285`) и ще отхвърли интервалите или префиксите като `+359`."
+                }
+              ],
+              "media": {
+                "type": "image-placeholder",
+                "id": "inf-12-db-28-img-types",
+                "label": "Ефект от грешен тип данни върху записа",
+                "src": "inf-12-db/inf-12-db-28/sql-data-types-comparison.webp",
+                "hideCaption": true,
+                "description": "Схема на български език, 800×640 px, със светъл фон. Сравняват се три двойки вход-резултат: 1) Вход ЕГН '0751126285' -> в INT губи нулата и става 751126285 (грешка), в CHAR(10) се запазва точно '0751126285'; 2) Вход цена 65.50 € -> в INT се закръгля на 66 (грешка), в DECIMAL(10,2) се запазва 65.50; 3) Вход фамилия 'Карастоянова' -> във VARCHAR(5) се отрязва до 'Карас' (грешка), във VARCHAR(100) се запазва цялата."
+              }
+            },
+            {
+              "type": "predict",
+              "question": "Каква е разликата между CHAR(10) и VARCHAR(100) в таблицата students и защо не използваме CHAR(100) за имената на учениците?",
+              "output": "CHAR(10) винаги заделя точно 10 знака (идеално за ЕГН), докато VARCHAR(100) заема само толкова знака, колкото е реалната дължина на името (до максимум 100).",
+              "explanation": "Ако използваме `CHAR(100)` за име като `'Иван'`, всеки ред ще хаби памет за 100 знака, допълнени с празни позиции. Затова фиксиран `CHAR(n)` се избира само за кодове с постоянна дължина."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-28-s3",
+      "kind": "content",
+      "title": "Ограничения в SchoolDB",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-28-s3-c1",
+          "title": "Двойна защита на данните в SchoolDB",
+          "body": [
+            {
+              "type": "text",
+              "text": "В **SchoolDB** валидността на данните се защитава на две нива: първо в JavaScript кода на сървъра (`helpers/validation.js`), и второ - чрез ограничения за цялост (`NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`) в самата MySQL схема (`database/init.sql`)."
+            },
+            {
+              "type": "pair",
+              "question": "Разгледайте реалния код от validation.js и init.sql в архива school-db.zip. Защо ограничението CHECK (grade_value BETWEEN 2 AND 6) е задължително в базата данни, след като сървърът вече има функция isValidGrade?",
+              "explanation": "Проверката в JavaScript пази само един маршрут на уеб приложението. Ограничението `CHECK` в самата таблица гарантира, че никой друг скрипт, импорт на данни или администраторска SQL заявка не може да запише невалидна оценка `7` или `0`.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "inf-12-db-28-validation-js",
+                  "title": "Проверка в сървъра: school-db/helpers/validation.js",
+                  "code": "function isValidEgn(egn) {\n  if (typeof egn !== 'string') return false;\n  return /^\\d{10}$/.test(egn);\n}\n\nfunction isValidGrade(value) {\n  const isWhole = Number.isInteger(value);\n  return isWhole && value >= 2 && value <= 6;\n}"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "inf-12-db-28-init-sql",
+                  "title": "Защита в базата: school-db/database/init.sql",
+                  "code": "CREATE TABLE grades (\n  grade_id    INT PRIMARY KEY AUTO_INCREMENT,\n  student_id  INT NOT NULL,\n  subject_id  INT NOT NULL,\n  grade_date  DATE NOT NULL,\n  grade_type  ENUM('изпитване', 'тест',\n    'домашно', 'контролно',\n    'класна работа') NOT NULL,\n  grade_value TINYINT NOT NULL\n    CHECK (grade_value BETWEEN 2 AND 6)\n);"
+                }
+              ]
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "Изтегли проекта SchoolDB (ZIP)",
+                  "url": "https://drive.google.com/file/d/1Kw7rSbIDQQF-HisudP3ztb_5rRiLukBO/view?usp=drive_link",
+                  "icon": "fas fa-file-zipper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "inf-12-db-28-s3-c2",
+          "title": "Настройване на типовете и ограниченията в SchoolDB",
+          "body": [
+            {
+              "type": "schema-lab",
+              "id": "inf-12-db-28-schooldb-lab",
+              "mode": "constraints",
+              "lead": "Началната схема на трите таблици от SchoolDB (`students`, `grades`, `schedule`) е оставена с неточни типове и липсващи ограничения. Пуснете проверките, вижте кои записи се повреждат или минават неправомерно, и настройте колоните във всеки от трите раздела.",
+              "goals": [
+                "Всички коректни записи в students, grades и schedule да се приемат без отрязване на текст или загуба на водеща нула.",
+                "Всички некоректни записи (липсващи данни, дублирано ЕГН, несъществуваща дата, оценка 7 или час номер 9) да бъдат отхвърлени."
+              ],
+              "done": "Таблиците students, grades и schedule отговарят напълно на реалната схема в database/init.sql на SchoolDB!",
+              "tables": [
+                {
+                  "name": "students",
+                  "keyColumn": "student_id",
+                  "columns": [
+                    {
+                      "name": "first_name",
+                      "type": "VARCHAR(100)",
+                      "options": ["VARCHAR(5)", "VARCHAR(100)", "INT"],
+                      "notNull": false,
+                      "unique": false
+                    },
+                    {
+                      "name": "last_name",
+                      "type": "VARCHAR(5)",
+                      "options": ["VARCHAR(5)", "VARCHAR(100)", "INT"],
+                      "notNull": false,
+                      "unique": false
+                    },
+                    {
+                      "name": "egn",
+                      "type": "INT",
+                      "options": ["INT", "CHAR(10)", "DATE"],
+                      "notNull": false,
+                      "unique": false
+                    },
+                    {
+                      "name": "birth_date",
+                      "type": "VARCHAR(20)",
+                      "options": ["VARCHAR(20)", "DATE", "INT"],
+                      "notNull": true,
+                      "unique": false
+                    }
+                  ]
+                },
+                {
+                  "name": "grades",
+                  "keyColumn": "grade_id",
+                  "columns": [
+                    {
+                      "name": "grade_date",
+                      "type": "VARCHAR(20)",
+                      "options": ["VARCHAR(20)", "DATE"],
+                      "notNull": true,
+                      "unique": false
+                    },
+                    {
+                      "name": "grade_type",
+                      "type": "VARCHAR(30)",
+                      "options": [
+                        "VARCHAR(30)",
+                        "ENUM('изпитване', 'тест', 'домашно', 'контролно', 'класна работа')"
+                      ],
+                      "notNull": true,
+                      "unique": false
+                    },
+                    {
+                      "name": "grade_value",
+                      "type": "TINYINT",
+                      "options": ["TINYINT", "VARCHAR(10)"],
+                      "notNull": true,
+                      "unique": false,
+                      "min": null,
+                      "max": null
+                    }
+                  ]
+                },
+                {
+                  "name": "schedule",
+                  "keyColumn": "lesson_id",
+                  "columns": [
+                    {
+                      "name": "weekday",
+                      "type": "TINYINT",
+                      "options": ["TINYINT", "VARCHAR(15)"],
+                      "notNull": true,
+                      "unique": false,
+                      "min": null,
+                      "max": null
+                    },
+                    {
+                      "name": "period",
+                      "type": "TINYINT",
+                      "options": ["TINYINT", "VARCHAR(15)"],
+                      "notNull": true,
+                      "unique": false,
+                      "min": null,
+                      "max": null
+                    },
+                    {
+                      "name": "room",
+                      "type": "VARCHAR(10)",
+                      "options": ["VARCHAR(10)", "INT"],
+                      "notNull": true,
+                      "unique": false
+                    }
+                  ]
+                }
+              ],
+              "tests": [
+                {
+                  "table": "students",
+                  "title": "Записване на реален ученик: Никола Карастоянов, ЕГН `0751126285`, роден на `2007-11-12`",
+                  "values": {
+                    "first_name": "Никола",
+                    "last_name": "Карастоянов",
+                    "egn": "0751126285",
+                    "birth_date": "2007-11-12"
+                  },
+                  "expect": "ok",
+                  "whenAltered": "Фамилията е отрязана до 5 знака заради `VARCHAR(5)` или ЕГН е загубило водещата си нула заради числовия тип `INT`. Изберете `VARCHAR(100)` за `last_name` и `CHAR(10)` за `egn`.",
+                  "whenRefused": "Този ученик е с напълно валидни данни и трябва да бъде приет."
+                },
+                {
+                  "table": "students",
+                  "title": "Опит за записване на ученик без собствено име и без ЕГН (`NULL`)",
+                  "values": {
+                    "first_name": "",
+                    "last_name": "Димова",
+                    "egn": "",
+                    "birth_date": "2007-05-19"
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Липсват задължителни данни! Включете отметката „Задължителна“ (`NOT NULL`) за `first_name`, `last_name` и `egn`."
+                },
+                {
+                  "table": "students",
+                  "title": "Опит за записване на втори ученик със същото ЕГН `0751126285`",
+                  "values": {
+                    "first_name": "Георги",
+                    "last_name": "Петров",
+                    "egn": "0751126285",
+                    "birth_date": "2007-11-12"
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Двама ученици не могат да имат едно и също ЕГН! Включете отметката „Уникална“ (`UNIQUE`) за колоната `egn`."
+                },
+                {
+                  "table": "students",
+                  "title": "Опит за записване на ученик с несъществуваща рождена дата `2007-02-30`",
+                  "values": {
+                    "first_name": "Елена",
+                    "last_name": "Димова",
+                    "egn": "0745196290",
+                    "birth_date": "2007-02-30"
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Текстовият тип `VARCHAR(20)` приема несъществуващата дата 30 февруари. Сменете типа на `birth_date` на `DATE`."
+                },
+                {
+                  "table": "grades",
+                  "title": "Въвеждане на редовна оценка `6` от `контролно` на дата `2026-11-15`",
+                  "values": {
+                    "grade_date": "2026-11-15",
+                    "grade_type": "контролно",
+                    "grade_value": 6
+                  },
+                  "expect": "ok",
+                  "whenRefused": "Валидната оценка 6 от контролно трябва да бъде приета. Проверете границите на `grade_value` (от 2 до 6)."
+                },
+                {
+                  "table": "grades",
+                  "title": "Опит за въвеждане на оценка с неразрешен вид `устно препитване`",
+                  "values": {
+                    "grade_date": "2026-11-16",
+                    "grade_type": "устно препитване",
+                    "grade_value": 5
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "В `database/init.sql` колоната `grade_type` допуска само 5 фиксирани вида оценки. Изберете типа `ENUM (списък от стойности)`."
+                },
+                {
+                  "table": "grades",
+                  "title": "Опит за въвеждане на невалидна оценка `7` и невалидна дата `2026-11-31`",
+                  "values": {
+                    "grade_date": "2026-11-31",
+                    "grade_type": "тест",
+                    "grade_value": 7
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Оценката трябва да е между 2 и 6 (`Най-малко: 2`, `Най-много: 6`), а `grade_date` трябва да е с тип `DATE`."
+                },
+                {
+                  "table": "grades",
+                  "title": "Опит за въвеждане на оценка `1` (под минималната стойност 2)",
+                  "values": {
+                    "grade_date": "2026-11-18",
+                    "grade_type": "изпитване",
+                    "grade_value": 1
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "В българското училище най-ниската оценка е 2. Задайте `Най-малко: 2` и `Най-много: 6` за `grade_value`."
+                },
+                {
+                  "table": "schedule",
+                  "title": "Добавяне на учебен час във вторник (`weekday = 2`), 3-ти час (`period = 3`) без уточнен кабинет (`room = NULL`)",
+                  "values": {
+                    "weekday": 2,
+                    "period": 3,
+                    "room": ""
+                  },
+                  "expect": "ok",
+                  "whenRefused": "В `database/init.sql` колоната `room VARCHAR(10) NULL` НЕ е задължителна (например при час във физкултурния салон или онлайн). Махнете отметката „Задължителна“ от `room`."
+                },
+                {
+                  "table": "schedule",
+                  "title": "Опит за добавяне на учебен час в неделя (`weekday = 7`)",
+                  "values": {
+                    "weekday": 7,
+                    "period": 1,
+                    "room": "305"
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Учебните дни в `schedule` са от понеделник (`1`) до петък (`5`). Задайте `Най-малко: 1` и `Най-много: 5` за `weekday`."
+                },
+                {
+                  "table": "schedule",
+                  "title": "Опит за добавяне на 9-ти учебен час (`period = 9`)",
+                  "values": {
+                    "weekday": 3,
+                    "period": 9,
+                    "room": "204"
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Според `CHECK (period BETWEEN 1 AND 7)` в `init.sql`, часовете в дневника са от 1 до 7. Задайте `Най-малко: 1` и `Най-много: 7` за `period`."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-28-s4",
+      "kind": "content",
+      "title": "Таблици за „Продажба на стоки“",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-28-s4-c1",
+          "title": "Проектиране на типовете и ограниченията за търговската база",
+          "body": [
+            {
+              "type": "text",
+              "text": "В Урок 27 определихме четирите информационни обекта за **„Продажба на стоки“**. Сега трябва да дефинираме таблиците `products` (каталог с артикули и цени в евро) и `sales` (продадени позиции по фактури), така че СУБД да не допуска закръгляне на цените до цяло евро, отрицателни количества или дублирани каталожни кодове."
+            },
+            {
+              "type": "schema-lab",
+              "id": "inf-12-db-28-sales-lab",
+              "mode": "constraints",
+              "lead": "Настройте типовете и ограниченията на колоните в таблиците `products` и `sales`, след което натиснете „Пусни проверките“.",
+              "goals": [
+                "Цените в евро (напр. 65.50 €) и наименованията на стоките да се записват точно без закръгляне и без отрязване.",
+                "Базата да отхвърля артикули без име, дублиран каталожен код, невалидна дата на продажба и количество 0 или отрицателно число."
+              ],
+              "done": "Таблиците products и sales за „Продажба на стоки“ са защитени с точни типове и ограничения!",
+              "tables": [
+                {
+                  "name": "products",
+                  "keyColumn": "product_id",
+                  "columns": [
+                    {
+                      "name": "product_code",
+                      "type": "VARCHAR(20)",
+                      "options": ["VARCHAR(20)", "INT"],
+                      "notNull": false,
+                      "unique": false
+                    },
+                    {
+                      "name": "product_name",
+                      "type": "VARCHAR(10)",
+                      "options": ["VARCHAR(10)", "VARCHAR(100)"],
+                      "notNull": false,
+                      "unique": false
+                    },
+                    {
+                      "name": "unit_price",
+                      "type": "INT",
+                      "options": ["INT", "DECIMAL(10, 2)", "VARCHAR(20)"],
+                      "notNull": true,
+                      "unique": false,
+                      "min": null,
+                      "max": null
+                    }
+                  ]
+                },
+                {
+                  "name": "sales",
+                  "keyColumn": "sale_id",
+                  "columns": [
+                    {
+                      "name": "invoice_no",
+                      "type": "INT",
+                      "options": ["INT", "DATE"],
+                      "notNull": false,
+                      "unique": false,
+                      "min": 1,
+                      "max": null,
+                      "locked": false
+                    },
+                    {
+                      "name": "sale_date",
+                      "type": "VARCHAR(20)",
+                      "options": ["VARCHAR(20)", "DATE"],
+                      "notNull": true,
+                      "unique": false
+                    },
+                    {
+                      "name": "quantity",
+                      "type": "INT",
+                      "options": ["INT", "VARCHAR(10)"],
+                      "notNull": true,
+                      "unique": false,
+                      "min": null,
+                      "max": null
+                    }
+                  ]
+                }
+              ],
+              "tests": [
+                {
+                  "table": "products",
+                  "title": "Добавяне на артикул `P-101`: „Механична клавиатура“ с единична цена `65.50` €",
+                  "values": {
+                    "product_code": "P-101",
+                    "product_name": "Механична клавиатура",
+                    "unit_price": 65.5
+                  },
+                  "expect": "ok",
+                  "whenAltered": "Името е отрязано до 10 знака заради `VARCHAR(10)` или цената `65.50` € е закръглена на `66` заради `INT`! Изберете `VARCHAR(100)` за `product_name` и `DECIMAL(10, 2)` за `unit_price`.",
+                  "whenRefused": "Този артикул е с валиден код, име и положителна цена в евро и трябва да бъде приет."
+                },
+                {
+                  "table": "products",
+                  "title": "Опит за добавяне на втори артикул със същия каталожен код `P-101`",
+                  "values": {
+                    "product_code": "P-101",
+                    "product_name": "Безжична мишка",
+                    "unit_price": 25.0
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Каталожният код `product_code` трябва да е уникален! Включете отметките „Задължителна“ (`NOT NULL`) и „Уникална“ (`UNIQUE`) за `product_code`."
+                },
+                {
+                  "table": "products",
+                  "title": "Опит за добавяне на артикул без наименование (`product_name = NULL`)",
+                  "values": {
+                    "product_code": "P-204",
+                    "product_name": "",
+                    "unit_price": 25.0
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Всеки артикул в каталога трябва да има име! Включете отметката „Задължителна“ (`NOT NULL`) за `product_name`."
+                },
+                {
+                  "table": "products",
+                  "title": "Опит за добавяне на артикул с отрицателна цена `-10.00` €",
+                  "values": {
+                    "product_code": "P-305",
+                    "product_name": "USB памет 64 GB",
+                    "unit_price": -10
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Единичната цена не може да бъде отрицателна или нула. Задайте `Най-малко: 1` (или положителна минимална стойност) за `unit_price`."
+                },
+                {
+                  "table": "sales",
+                  "title": "Регистриране на продажба по фактура № `1042` от дата `2026-11-18` за количество `10` бр.",
+                  "values": {
+                    "invoice_no": 1042,
+                    "sale_date": "2026-11-18",
+                    "quantity": 10
+                  },
+                  "expect": "ok",
+                  "whenRefused": "Редовната продажба по фактура № 1042 трябва да бъде приета."
+                },
+                {
+                  "table": "sales",
+                  "title": "Опит за регистриране на продажба без номер на фактура (`invoice_no = NULL`)",
+                  "values": {
+                    "invoice_no": "",
+                    "sale_date": "2026-11-19",
+                    "quantity": 5
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Всяка продажба трябва да има номер на фактура! Включете отметката „Задължителна“ (`NOT NULL`) за `invoice_no`."
+                },
+                {
+                  "table": "sales",
+                  "title": "Опит за регистриране на продажба с несъществуваща дата `2026-11-31`",
+                  "values": {
+                    "invoice_no": 1043,
+                    "sale_date": "2026-11-31",
+                    "quantity": 5
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Месец ноември има 30 дни. Сменете типа на `sale_date` от `VARCHAR(20)` на `DATE`, за да не се приемат невалидни дати."
+                },
+                {
+                  "table": "sales",
+                  "title": "Опит за регистриране на продажба с количество `0` бр.",
+                  "values": {
+                    "invoice_no": 1044,
+                    "sale_date": "2026-11-20",
+                    "quantity": 0
+                  },
+                  "expect": "fail",
+                  "whenAccepted": "Продаденото количество трябва да е поне 1 брой. Задайте `Най-малко: 1` за колоната `quantity`."
+                }
+              ]
+            },
+            {
+              "type": "try",
+              "text": "Натиснете бутона „Покажи командата“ в лабораторията по-горе и прегледайте генерирания `CREATE TABLE` код. Как бихте дефинирали таблицата `cities` с колони за пощенски код (винаги 4 цифри в България) и име на населено място?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-28-summary",
+      "kind": "summary",
+      "title": "Обобщение",
+      "blocks": [
+        {
+          "type": "quiz-cards",
+          "id": "inf-12-db-28-quiz",
+          "title": "Проверка на знанията",
+          "questions": [
+            {
+              "question": "Защо в таблицата students на SchoolDB колоната egn е дефинирана като CHAR(10) NOT NULL UNIQUE, а не като INT?",
+              "options": [
+                "Защото ЕГН има фиксирана дължина от 10 знака и при тип INT би изгубило водещата нула за родените след 2000 г.",
+                "Защото типът INT не поддържа ограничението UNIQUE",
+                "Защото в SQL числовата колона може да съдържа най-много 4 цифри",
+                "Защото CHAR(10) автоматично пресмята възрастта на ученика"
+              ],
+              "correctIndex": 0,
+              "explanation": "ЕГН не участва в аритметични пресмятания, винаги е точно 10 знака и започва с `0` за всички ученици, родени след 2000 г."
+            },
+            {
+              "question": "Кой SQL тип данни е най-подходящ за колоната unit_price (единична цена в евро, напр. 65.50 €) в таблицата products?",
+              "options": [
+                "DECIMAL(10, 2)",
+                "INT",
+                "CHAR(5)",
+                "BOOLEAN"
+              ],
+              "correctIndex": 0,
+              "explanation": "`DECIMAL(10, 2)` пази точни десетични числа с 2 цифри след десетичната точка (евро и евроцентове) без закръгляне до цяло число и без двоични грешки."
+            },
+            {
+              "question": "Каква е ролята на типа ENUM('изпитване', 'тест', 'домашно', 'контролно', 'класна работа') за колоната grade_type в SchoolDB?",
+              "options": [
+                "Разрешава само стойности от изброения списък и отхвърля правописни грешки или произволен текст",
+                "Превръща текстовата оценка в цяло число от 2 до 6",
+                "Позволява в една клетка да се запишат едновременно пет оценки",
+                "Сортира таблицата автоматично по дата на изпитване"
+              ],
+              "correctIndex": 0,
+              "explanation": "Типът `ENUM` ограничава домейнните стойности на колоната до точно дефиниран набор от допустими низове."
+            },
+            {
+              "question": "Кое ограничение в CREATE TABLE grades гарантира, че в базата на SchoolDB не може да се запише оценка 1 или 7?",
+              "options": [
+                "CHECK (grade_value BETWEEN 2 AND 6)",
+                "UNIQUE (grade_value)",
+                "DEFAULT 6",
+                "AUTO_INCREMENT"
+              ],
+              "correctIndex": 0,
+              "explanation": "Клаузата `CHECK (grade_value BETWEEN 2 AND 6)` проверява условието при всеки `INSERT` и `UPDATE` и отказва стойности извън интервала [2; 6]."
+            },
+            {
+              "question": "Защо в таблицата schedule на SchoolDB колоната room VARCHAR(10) е дефинирана с NULL (без NOT NULL)?",
+              "options": [
+                "Защото учебният час може все още да няма разпределен кабинет и полето законно може да остане празно",
+                "Защото в SQL текстовите колони никога не могат да бъдат NOT NULL",
+                "Защото NULL означава, че номерът на стаята е уникален",
+                "Защото кабинетът се изчислява автоматично със заявка AVG"
+              ],
+              "correctIndex": 0,
+              "explanation": "`NOT NULL` се поставя само на задължителните полета (`class_id`, `subject_id`, `weekday`, `period`), докато незадължителните характеристики допускат `NULL`."
+            },
+            {
+              "question": "Какво ще се случи, ако за фамилията на ученика (last_name) изберем VARCHAR(5) вместо VARCHAR(100)?",
+              "options": [
+                "Всяка фамилия с повече от 5 букви ще бъде отрязана или отхвърлена от СУБД",
+                "СУБД автоматично ще прехвърли останалите букви в колоната first_name",
+                "Базата ще приема само точно 5 ученици в таблицата",
+                "Фамилията ще се превърне в число"
+              ],
+              "correctIndex": 0,
+              "explanation": "Параметърът `n` във `VARCHAR(n)` задава максималния брой символи, които могат да се съхранят в клетката."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "accordion",
+      "id": "inf-12-db-28-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-28-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-28-glossary",
+              "items": [
+                {
+                  "term": "Релационна таблица",
+                  "definition": "Двумерна структура от редове (записи) и колони (полета), която представя един информационен обект в базата от данни."
+                },
+                {
+                  "term": "Атомарна колона",
+                  "definition": "Колона, в която всяка клетка съдържа само една неделима стойност (например отделни колони за име и фамилия)."
+                },
+                {
+                  "term": "CHAR(n) и VARCHAR(n)",
+                  "definition": "Символни типове данни: CHAR(n) е с фиксирана дължина от точно n знака, а VARCHAR(n) е с променлива дължина до n знака."
+                },
+                {
+                  "term": "DECIMAL(p, s)",
+                  "definition": "Точен десетичен числов тип с общо p цифри и s цифри след десетичната запетая, използван за парични суми в евро."
+                },
+                {
+                  "term": "ENUM",
+                  "definition": "Тип данни, който ограничава допустимите стойности в колоната до предварително изброен списък."
+                },
+                {
+                  "term": "Ограничение NOT NULL",
+                  "definition": "Правило на колоната, което забранява оставянето на празна (неопределена) стойност NULL при запис."
+                },
+                {
+                  "term": "Ограничение UNIQUE",
+                  "definition": "Правило, което гарантира, че в колоната (или комбинацията от колони) не могат да съществуват два реда с еднаква стойност."
+                },
+                {
+                  "term": "Ограничение CHECK",
+                  "definition": "Логическо условие върху стойностите в колоната (напр. оценка между 2 и 6), което всеки ред трябва да изпълнява."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

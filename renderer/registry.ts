@@ -82,6 +82,10 @@ import * as ArchiveBrief from '../components/archive-brief.js';
 import * as CopyPlaces from '../components/copy-places.js';
 import * as WorkBoard from '../components/work-board.js';
 import * as FaultFinder from '../components/fault-finder.js';
+import * as SoftwareChoiceLab from '../components/software-choice-lab.js';
+import * as VirtualDriveLab from '../components/virtual-drive-lab.js';
+import * as TaskOrderTester from '../components/task-order-tester.js';
+import * as FolderChecker from '../components/folder-checker.js';
 import * as CodePlayground from '../components/code-playground.js';
 
 
@@ -201,6 +205,11 @@ const registry: Record<string, ComponentModule> = {
   // IT 8 - Lesson 3.4
   'work-board': WorkBoard,
   'fault-finder': FaultFinder,
+  // IT 8 - Lesson 3.5
+  'software-choice-lab': SoftwareChoiceLab,
+  'virtual-drive-lab': VirtualDriveLab,
+  'task-order-tester': TaskOrderTester,
+  'folder-checker': FolderChecker,
 };
 
 

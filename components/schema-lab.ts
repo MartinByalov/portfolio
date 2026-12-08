@@ -6,7 +6,14 @@
 
 import { formatInline } from '../utils/course-text.js';
 import * as store from '../utils/course-store.js';
-import { checkInsert, deleteRows, countOrphans, isNumberType } from '../utils/schema-engine.js';
+import {
+  checkInsert,
+  deleteRows,
+  countOrphans,
+  isNumberType,
+  analyzeFlatEvent,
+  buildNormalizedTables,
+} from '../utils/schema-engine.js';
 import type { ColumnDef, Row, ForeignKey, Database } from '../utils/schema-engine.js';
 
 function esc(s: unknown) {
@@ -112,7 +119,11 @@ function constraintsMode(comp: ComponentData, body: HTMLElement, ticks: (met: bo
 
   function paint() {
     const t = state[active];
-    const tabs = state.map((s, i) => `<button type="button" class="sch-tab${i === active ? ' on' : ''}" data-tab="${i}">${esc(s.name)}</button>`).join('');
+    const tabs = state.map((s, i) => {
+      const tRes = results ? results.filter(r => r.test.table === s.name) : [];
+      const mark = results && tRes.length > 0 ? (tRes.every(r => r.pass) ? '&#10003; ' : '&#10007; ') : '';
+      return `<button type="button" class="sch-tab${i === active ? ' on' : ''}" data-tab="${i}">${mark}${esc(s.name)}</button>`;
+    }).join('');
     const head = `<tr><th>Колона</th><th>Тип</th><th>Задължителна</th><th>Уникална</th><th>Най-малко</th><th>Най-много</th></tr>`;
     const rows = t.columns.map((c: any, i: number) => {
       const typeCell = c.options.length > 1
@@ -247,7 +258,7 @@ function relationsMode(comp: ComponentData, body: HTMLElement, ticks: (met: bool
 
   function diagram() {
     const W = comp.width || 820;
-    const boxW = 150;
+    const boxW = comp.boxWidth || 164;
     const lineH = 18;
     const positions: Record<string, { x: number; y: number; h: number }> = {};
     const names = allTables();
@@ -344,8 +355,8 @@ function relationsMode(comp: ComponentData, body: HTMLElement, ticks: (met: bool
       return `<li class="sch-test ${pass ? 'is-pass' : 'is-fail'}">
         <div class="sch-test-head"><span class="sch-mark">${pass ? '&#10003;' : '&#10007;'}</span><span>${formatInline(o.event.title)}</span></div>
         <div class="sch-test-result">${o.result.error ? `<code>${esc(o.result.error)}</code>` : `${deletedText}${orphanText}` || 'Няма какво да се изтрие.'}</div>
-        <div class="sch-test-why">${formatInline(verdict)}</div></li>`;
-    }).join('')}</ul>` : '<p class="sch-hint">След като свържете таблиците, пуснете събитията от живота на училището.</p>';
+        <div class="sch-test-why${pass ? ' ok' : ''}">${formatInline(verdict)}</div></li>`;
+    }).join('')}</ul>` : `<p class="sch-hint">${esc(comp.hint || 'След като свържете таблиците, пуснете събитията за проверка.')}</p>`;
 
     const sql = sqlOfLinks();
     body.innerHTML = `
@@ -446,25 +457,29 @@ function normalizeMode(comp: ComponentData, body: HTMLElement, ticks: (met: bool
   let split = !!saved.split;
 
   const save = () => store.save(keyOf(comp), comp.columns, { seen, guess, assign, split });
-  const matches = (row: Row, where: Record<string, string>) => Object.keys(where).every(k => String(row[k]) === where[k]);
 
   // what an event does to the wide table
   function onFlat(ev: any) {
+    const analysis = analyzeFlatEvent(flat, ev);
     if (ev.kind === 'update') {
-      const hit = flat.filter(r => matches(r, ev.where)).length;
-      return `Новият ръководител трябва да се запише във всеки от ${hit} реда на паралелката. Ако един ред бъде пропуснат, една и съща паралелка ще има двама ръководители.`;
+      if (ev.wideText) {
+        return formatInline(String(ev.wideText).replace(/\{hit\}/g, String(analysis.hitCount)));
+      }
+      return `Новият ръководител трябва да се запише във всеки от ${analysis.hitCount} реда на паралелката. Ако един ред бъде пропуснат, една и съща паралелка ще има двама ръководители.`;
     }
     if (ev.kind === 'insert') {
+      if (ev.wideText) {
+        return formatInline(String(ev.wideText));
+      }
       return 'Всеки ред в таблицата е оценка на ученик по предмет. Паралелка без ученици и оценки няма в кой ред да се запише.';
     }
-    const after = flat.filter(r => !matches(r, ev.where));
-    const lost: string[] = [];
-    (ev.watch as string[]).forEach(col => {
-      const was = new Set(flat.map(r => String(r[col])));
-      const now = new Set(after.map(r => String(r[col])));
-      was.forEach(v => { if (!now.has(v)) lost.push(v); });
-    });
-    return `Изтрива се 1 ред, а с него изчезват и: ${lost.map(f => `<code>${esc(f)}</code>`).join(', ')}.`;
+    const lostMarkup = analysis.lostValues.map(f => `<code>${esc(f)}</code>`).join(', ');
+    if (ev.wideText) {
+      return String(ev.wideText)
+        .replace(/\{hit\}/g, String(analysis.hitCount))
+        .replace(/\{lost\}/g, lostMarkup);
+    }
+    return `Изтрива се ${analysis.hitCount} ред, а с него изчезват и: ${lostMarkup}.`;
   }
 
   function wrongOnes() {
@@ -474,31 +489,8 @@ function normalizeMode(comp: ComponentData, body: HTMLElement, ticks: (met: bool
 
   // builds the new tables: the facts of one thing, plus the name of what it points to
   function buildSplit() {
-    const tables: { name: string; columns: string[]; rows: string[][] }[] = [];
-    owners.forEach(o => {
-      const own = columns.filter(c => assign[c.name] === o.id).map(c => c.name);
-      if (own.length === 0) return;
-      const refs = (o.refs || []).map((id: string) => owners.find(x => x.id === id).key as string);
-      const used = [...own, ...refs];
-      const rows: string[][] = [];
-      const known = new Set<string>();
-      flat.forEach(r => {
-        const tuple = used.map(c => String(r[c]));
-        const id = tuple.join('|');
-        if (!known.has(id)) { known.add(id); rows.push(tuple); }
-      });
-      tables.push({ name: o.table, columns: used.map((c, i) => (i >= own.length ? `${c} (връзка)` : c)), rows });
-    });
-    // how many rows must change when one value changes
-    const places = (column: string, value: string) => {
-      let n = 0;
-      tables.forEach(t => {
-        const i = t.columns.indexOf(column);
-        if (i >= 0) n += t.rows.filter(row => row[i] === value).length;
-      });
-      return n;
-    };
-    return { tables, places };
+    const res = buildNormalizedTables(flat, columns, owners, assign);
+    return { tables: res.tables, places: res.countOccurrences };
   }
 
   function paintTable(cols: string[], rows: any[][]) {
@@ -539,11 +531,17 @@ function normalizeMode(comp: ComponentData, body: HTMLElement, ticks: (met: bool
           if (ev.kind === 'update') {
             const before = flat.filter(r => String(r[ev.column]) === ev.value).length;
             const now = built.places(ev.column, ev.value);
-            text = `Преди: ${before} реда. Сега: ${now} ${now === 1 ? 'ред' : 'реда'}.`;
+            text = ev.splitText
+              ? formatInline(String(ev.splitText).replace(/\{before\}/g, String(before)).replace(/\{now\}/g, String(now)))
+              : `Преди: ${before} реда. Сега: ${now} ${now === 1 ? 'ред' : 'реда'}.`;
           } else if (ev.kind === 'insert') {
-            text = 'В таблицата с паралелките се добавя един ред. Не са нужни ученик, предмет и оценка.';
+            text = ev.splitText
+              ? formatInline(String(ev.splitText))
+              : 'В таблицата с паралелките се добавя един ред. Не са нужни ученик, предмет и оценка.';
           } else {
-            text = 'Изтрива се един ред от оценките. Ученикът, паралелката и нейният ръководител остават.';
+            text = ev.splitText
+              ? formatInline(String(ev.splitText))
+              : 'Изтрива се един ред от оценките. Ученикът, паралелката и нейният ръководител остават.';
           }
           return `<li class="sch-test is-pass"><div class="sch-test-head"><span class="sch-mark">&#10003;</span><span>${formatInline(ev.title)}</span></div>
             <div class="sch-test-result">${text}</div></li>`;
@@ -555,8 +553,8 @@ function normalizeMode(comp: ComponentData, body: HTMLElement, ticks: (met: bool
     }
 
     body.innerHTML = `
-      <div class="sch-sub">Таблицата на секретаря</div>${paintTable(flatCols, flatRows)}
-      <div class="sch-sub">Какво се случва в училището</div><ul class="sch-tests">${eventHtml}</ul>
+      <div class="sch-sub">${esc(comp.wideTitle || 'Таблицата на секретаря')}</div>${paintTable(flatCols, flatRows)}
+      <div class="sch-sub">${esc(comp.eventsTitle || 'Какво се случва в училището')}</div><ul class="sch-tests">${eventHtml}</ul>
       <div class="sch-sub">Разделяне на таблицата</div>
       <p class="sch-hint">${formatInline(comp.splitLead || '')}</p>
       <div class="sch-scroll"><table class="sch-def"><thead><tr><th>Колона</th><th>Този факт се отнася за</th></tr></thead><tbody>${assignRows}</tbody></table></div>

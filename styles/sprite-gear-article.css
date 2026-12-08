@@ -207,12 +207,6 @@
   align-self: center;
 }
 
-[data-theme="dark"] .sg-gear-tiles .gp-tile img,
-body.dark-mode .sg-gear-tiles .gp-tile img {
-  background: #0f172a;
-  border-color: var(--card-border);
-}
-
 .sg-bar-fill {
   background: #d97706 !important;
 }
@@ -451,57 +445,6 @@ body.dark-mode .sg-gear-tiles .gp-tile img {
   background: var(--light-gray, #f8fafc);
   color: var(--text-main);
   border-color: var(--card-border);
-}
-
-/* Dark theme adaptation for the architecture diagram */
-[data-theme="dark"] .sg-arch-node,
-body.dark-mode .sg-arch-node {
-  color: #f1f5f9;
-}
-
-[data-theme="dark"] .sg-arch-amber,
-body.dark-mode .sg-arch-amber {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(245, 158, 11, 0.55);
-}
-
-[data-theme="dark"] .sg-arch-cyan,
-body.dark-mode .sg-arch-cyan {
-  background: rgba(139, 92, 246, 0.16);
-  border-color: rgba(167, 139, 250, 0.55);
-}
-
-[data-theme="dark"] .sg-arch-two .sg-arch-node:first-child,
-body.dark-mode .sg-arch-two .sg-arch-node:first-child {
-  background: rgba(59, 130, 246, 0.16);
-  border-color: rgba(96, 165, 250, 0.55);
-}
-
-[data-theme="dark"] .sg-arch-emerald,
-body.dark-mode .sg-arch-emerald {
-  background: rgba(34, 197, 94, 0.15);
-  border-color: rgba(74, 222, 128, 0.55);
-}
-
-[data-theme="dark"] .sg-arch-path,
-body.dark-mode .sg-arch-path {
-  color: #f8fafc;
-}
-
-[data-theme="dark"] .sg-arch-node p,
-body.dark-mode .sg-arch-node p {
-  color: #cbd5e1;
-}
-
-[data-theme="dark"] .sg-arch-route,
-[data-theme="dark"] .sg-arch-badges span,
-[data-theme="dark"] .sg-arch-node code,
-body.dark-mode .sg-arch-route,
-body.dark-mode .sg-arch-badges span,
-body.dark-mode .sg-arch-node code {
-  background: rgba(15, 23, 42, 0.65);
-  color: #e2e8f0;
-  border-color: rgba(148, 163, 184, 0.28);
 }
 
 /* Full playable 2D Raid Arena viewport & in-game HUD (matches web/style.css) */

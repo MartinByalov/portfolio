@@ -9,7 +9,7 @@
     "noEmit": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["globals.d.ts", "server.ts", "scripts/*.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts", "worker/*.ts"],
+  "include": ["globals.d.ts", "server.ts", "scripts/*.ts", "components/*.test.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts", "worker/*.ts"],
   "exclude": [
     "scripts/accessibility-widget.ts",
     "scripts/clone-guard.ts",

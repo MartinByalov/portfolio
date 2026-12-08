@@ -6,10 +6,16 @@ function sanitizePath(src: string) {
 function renderImageOrPlaceholder(src: string, alt = '') {
   if (!src) return '';
   const cleanPath = sanitizePath(src);
-  const displayTitle = alt || 'Изображение';
+  const displayTitle = esc(alt || 'Изображение');
+  const shortName = cleanPath.split('/').pop() || cleanPath;
   return `
-    <div style="height: 240px; width: 100%; display: flex; align-items: center; justify-content: center; margin: 0.75rem 0; overflow: hidden; border-radius: 10px; background: rgba(0,0,0,0.02);">
-      <img src="${src}" data-media-src="${src}" alt="${displayTitle}" data-path="${cleanPath}" style="max-width: 100%; max-height: 100%; height: 240px; width: 100%; object-fit: contain; border-radius: 10px;" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.onerror=null;this.parentElement.innerHTML='<div class=\\'image-placeholder-box\\' style=\\'background: var(--surface-alt, #f8fafc); border: 2px dashed #cbd5e1; border-radius: 10px; padding: 1.25rem 1rem; text-align: center; color: #64748b; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;\\'><i class=\\'fas fa-desktop\\' style=\\'font-size: 2rem; color: #94a3b8; margin-bottom: 0.35rem; display: block;\\'></i><strong style=\\'display: block; font-size: 0.85rem; color: #334155; font-family: monospace;\\'>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';" />
+    <div style="height: 220px; width: 100%; display: flex; align-items: center; justify-content: center; margin: 0.75rem 0; overflow: hidden; border-radius: 10px; background: rgba(0,0,0,0.02); position: relative;">
+      <img src="${esc(src)}" data-media-src="${esc(src)}" alt="${displayTitle}" data-path="${esc(cleanPath)}" style="display: none; max-width: 100%; max-height: 100%; height: 220px; width: 100%; object-fit: contain; border-radius: 10px;" onload="this.style.display='block'; var p=this.nextElementSibling; if(p) p.style.display='none';" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.onerror=null;" />
+      <div class="image-placeholder-box" style="background: var(--surface-alt, #f8fafc); border: 2px dashed #cbd5e1; border-radius: 10px; padding: 1.15rem 1rem; text-align: center; color: #64748b; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; box-sizing: border-box;">
+        <i class="fas fa-diagram-project" style="font-size: 1.9rem; color: #94a3b8; display: block;"></i>
+        <strong style="display: block; font-size: 0.85rem; color: #334155; font-family: monospace;">${esc(shortName)}</strong>
+        <span style="font-size: 0.85rem; color: #64748b;">${displayTitle}</span>
+      </div>
     </div>
   `;
 }

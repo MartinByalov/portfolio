@@ -1400,16 +1400,20 @@ button.lesson-tag:hover {
   gap: 16px;
   margin-top: 32px;
   padding: 0 4px 16px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .lesson-nav-prev {
   display: flex;
+  max-width: calc(50% - 8px);
+  min-width: 0;
 }
 
 .lesson-nav-next {
   display: flex;
   margin-left: auto;
+  max-width: calc(50% - 8px);
+  min-width: 0;
 }
 
 .lesson-nav-tag,
@@ -1419,6 +1423,8 @@ button.lesson-tag:hover {
   align-items: center;
   gap: 10px;
   box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
   min-height: 40px;
   padding: 0 18px;
   background: #1d1b31;
@@ -1451,12 +1457,26 @@ button.lesson-tag:hover {
 .next-lesson-title {
   color: #ffffff;
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lesson-nav-arrow,
 .next-lesson-arrow {
   font-size: 0.85rem;
   color: #ffffff;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .lesson-nav-wrap {
+    flex-wrap: wrap;
+  }
+  .lesson-nav-prev,
+  .lesson-nav-next {
+    max-width: 100%;
+  }
 }
 
 /* Tone color palettes */

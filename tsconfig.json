@@ -19,6 +19,6 @@
     "tools/hardware/**/*.ts",
     "utils/**/*.ts"
   ],
-  "exclude": ["server.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts"],
+  "exclude": ["server.ts", "components/*.test.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts"],
   "references": []
 }

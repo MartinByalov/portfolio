@@ -1,0 +1,673 @@
+{
+  "id": "inf-12-db-29",
+  "courseId": "inf-12-db",
+  "style": "article",
+  "title": "29. Проектиране на БД - ключови полета и релации между таблици",
+  "meta": "12. КЛАС // ИНФОРМАТИКА // МОДУЛ 3",
+  "themeClass": "theme-blue",
+  "icon": "fa-solid fa-diagram-project",
+  "goal": "Определяне на първични, външни и съставни ключове, моделиране на релации 1:1, 1:N и M:N и настройване на правилата за референтна цялост.",
+  "intro": [
+    {
+      "type": "image-placeholder",
+      "id": "inf-12-db-29-img-er",
+      "label": "ER-диаграма на свързаните таблици в SchoolDB",
+      "src": "inf-12-db/inf-12-db-29/school-db-er-relations.webp",
+      "hideCaption": true,
+      "description": "Техническа ER-диаграма на базата данни SchoolDB (1600×670 px) върху светла инженерна мрежа. В центъра са таблиците classes, students, teachers и subjects, а между тях са свързващите таблици teacher_classes и parent_students и детайлната таблица grades. До първичните ключове има икона на златен ключ (PK), а външните ключове (FK) са свързани със съединителни линии: единична черта (|) за 1:1 при classes.class_teacher_id -> teachers.teacher_id и пачи крак (crow's foot) за 1:N при students.class_id -> classes.class_id и grades.student_id -> students.student_id."
+    },
+    {
+      "type": "text",
+      "id": "inf-12-db-29-intro",
+      "content": "В предходния урок дефинирахме таблиците и точните типове на техните колони, но всяка таблица все още съществува изолирано. Ако в таблицата <code>students</code> записваме името на класа като обикновен текст <code>'12А'</code>, а в <code>grades</code> копираме имената на ученика, базата данни няма как да гарантира, че става дума за един и същ клас или ученик.<br><br>В тази втора част от етапа <strong>Проектиране</strong> превръщаме отделните таблици в <strong>свързан релационен модел</strong>: определяме <strong>първичен ключ (<code>PRIMARY KEY</code>)</strong> за всяка таблица, свързваме таблиците чрез <strong>външни ключове (<code>FOREIGN KEY</code>)</strong> или <strong>свързващи таблици</strong> и задаваме правила за <strong>референтна цялост</strong>, които защитават данните от осиротели записи."
+    }
+  ],
+  "sections": [
+    {
+      "id": "inf-12-db-29-s1",
+      "kind": "content",
+      "title": "Първичен и външен ключ",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-29-s1-c1",
+          "title": "Роля на ключовите полета в релационната схема",
+          "body": [
+            {
+              "type": "text",
+              "text": "Връзката между две таблици винаги стъпва върху двойка ключови полета: уникалния идентификатор на родителския запис и препратката към него в дъщерната таблица."
+            },
+            {
+              "type": "visualization",
+              "id": "inf-12-db-29-keys-vis",
+              "title": "Три вида ключови конструкции в SchoolDB",
+              "nodes": [
+                {
+                  "icon": "fa-solid fa-key",
+                  "label": "Първичен ключ (PRIMARY KEY)",
+                  "description": "Еднозначен паспорт на реда. Не допуска NULL нито дублиране (UNIQUE). В SchoolDB такива са student_id, class_id и teacher_id.",
+                  "color": "#d97706"
+                },
+                {
+                  "icon": "fa-solid fa-link",
+                  "label": "Външен ключ (FOREIGN KEY)",
+                  "description": "Колона в дъщерна таблица, чиято стойност сочи към съществуващ първичен ключ в родителската таблица (например students.class_id).",
+                  "color": "#2563eb"
+                },
+                {
+                  "icon": "fa-solid fa-layer-group",
+                  "label": "Съставен ключ (Composite PK)",
+                  "description": "Първичен ключ от две или повече колони: в teacher_classes двойката PRIMARY KEY (teacher_id, class_id) забранява дублиране на една и съща връзка.",
+                  "color": "#059669"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Вид ключ",
+                "SQL дефиниция в SchoolDB",
+                "Правило и роля в модела"
+              ],
+              "rows": [
+                [
+                  "**Първичен (`PK`)**",
+                  "`class_id INT PRIMARY KEY`",
+                  "Уникален и задължителен (`NOT NULL`) идентификатор на реда"
+                ],
+                [
+                  "**Външен (`FK`)**",
+                  "`FOREIGN KEY (class_id)` към `classes(class_id)`",
+                  "Свързва много ученици с един клас (`1:N`) без повторен текст"
+                ],
+                [
+                  "**Уникален (`FK + UNIQUE`)**",
+                  "`class_teacher_id INT NULL UNIQUE`",
+                  "Най-много по 1 път в таблицата: ограничава връзката до `1:1`"
+                ],
+                [
+                  "**Съставен (`Composite PK`)**",
+                  "`PRIMARY KEY (teacher_id, class_id)`",
+                  "Уникална двойка от два външни ключа в свързваща таблица (`M:N`)"
+                ]
+              ]
+            },
+            {
+              "type": "pair",
+              "question": "Как външните ключове в database/init.sql позволяват на заявката SELECT_STUDENTS в routes/students.js да сглоби пълния профил на ученика без дублиране на текст?",
+              "explanation": "Таблицата `students` пази само числото `class_id`, а `classes` пази само числото `class_teacher_id`. Заявката в `routes/students.js` съединява таблиците с `JOIN` точно по тези двойки `PK = FK` и извлича актуалното име на класа и класния ръководител от едно-единствено място.",
+              "windows": [
+                {
+                  "type": "code-playground",
+                  "id": "inf-12-db-29-sql-fk",
+                  "title": "1. Дефиниране на ключовете (database/init.sql)",
+                  "code": "CREATE TABLE classes (\n  class_id INT PRIMARY KEY,\n  class_name VARCHAR(10) NOT NULL,\n  class_teacher_id INT NULL UNIQUE,\n  FOREIGN KEY (class_teacher_id)\n    REFERENCES teachers(teacher_id)\n);\n\nCREATE TABLE students (\n  student_id INT PRIMARY KEY,\n  first_name VARCHAR(100) NOT NULL,\n  last_name  VARCHAR(100) NOT NULL,\n  class_id   INT NOT NULL,\n  FOREIGN KEY (class_id)\n    REFERENCES classes(class_id)\n);"
+                },
+                {
+                  "type": "code-playground",
+                  "id": "inf-12-db-29-js-join",
+                  "title": "2. Съединяване по ключовете (routes/students.js)",
+                  "code": "const SELECT_STUDENTS = `\n  SELECT s.student_id,\n         s.first_name, s.last_name,\n         s.class_id, c.class_name,\n         t.last_name AS teacher\n  FROM students s\n  JOIN classes c\n    ON c.class_id = s.class_id\n  LEFT JOIN teachers t\n    ON t.teacher_id =\n       c.class_teacher_id\n`;"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "blue",
+              "title": "Съвпадение на типовете между PK и FK:",
+              "text": "Външният ключ и първичният ключ, към който той сочи, задължително имат **един и същ тип данни** (например и двете колони са `INT`). Името на колоната може да е по-описателно (`classes.class_teacher_id` сочи към `teachers.teacher_id`), но типът на данните е идентичен."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-29-s2",
+      "kind": "content",
+      "title": "Видове релации: 1:1, 1:N и M:N",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-29-s2-c1",
+          "title": "Как разположението на външния ключ определя кардиналността",
+          "body": [
+            {
+              "type": "text",
+              "text": "В зависимост от това къде поставяме външния ключ и дали върху него има ограничение `UNIQUE`, в релационната схема реализираме трите вида връзки: **едно към едно (`1:1`)**, **едно към много (`1:N`)** и **много към много (`M:N`)**."
+            },
+            {
+              "type": "concept-media-grid",
+              "id": "inf-12-db-29-cardinality-grid",
+              "items": [
+                {
+                  "title": "1. Връзка едно към едно (1:1)",
+                  "description": "Външният ключ има ограничение UNIQUE. В SchoolDB колоната classes.class_teacher_id е UNIQUE FK към teachers.teacher_id (всеки учител ръководи най-много един клас), а students.user_id е UNIQUE FK към users.user_id.",
+                  "image": {
+                    "label": "Релация 1:1 чрез UNIQUE FK",
+                    "src": "inf-12-db/inf-12-db-29/1-to-1-unique-fk.webp",
+                    "description": "Диаграма на връзка 1:1 между таблиците teachers (PK teacher_id) и classes (PK class_id, FK UNIQUE class_teacher_id). Съединителната линия завършва с единична напречна черта (|) от двете страни."
+                  }
+                },
+                {
+                  "title": "2. Връзка едно към много (1:N)",
+                  "description": "Външният ключ се поставя в таблицата от страната „много“ без UNIQUE. Един клас има много ученици (students.class_id -> classes.class_id), а един ученик получава много оценки (grades.student_id -> students.student_id).",
+                  "image": {
+                    "label": "Релация 1:N чрез FK от страната „много“",
+                    "src": "inf-12-db/inf-12-db-29/1-to-many-fk.webp",
+                    "description": "Диаграма на връзка 1:N между таблиците classes (PK class_id) и students (PK student_id, FK class_id). Линията тръгва с единична черта (|) от classes и завършва с разклонение пачи крак (crow's foot) към students."
+                  }
+                },
+                {
+                  "title": "3. Връзка много към много (M:N)",
+                  "description": "Реализира се чрез трета (свързваща) таблица с два външни ключа от тип 1:N и съставен първичен ключ. В SchoolDB такива са teacher_classes (teacher_id, class_id) и parent_students (parent_id, student_id).",
+                  "image": {
+                    "label": "Релация M:N чрез свързваща таблица",
+                    "src": "inf-12-db/inf-12-db-29/many-to-many-junction.webp",
+                    "description": "Диаграма на връзка M:N между teachers и classes, разградена на две връзки 1:N към междинната таблица teacher_classes (PK/FK teacher_id, PK/FK class_id)."
+                  }
+                },
+                {
+                  "title": "4. Рефлексивна връзка (1:N към себе си)",
+                  "description": "Таблицата съдържа външен ключ, който сочи към собствения ѝ първичен ключ. Например в таблица employees колоната manager_id INT NULL сочи към employee_id на прекия ръководител.",
+                  "image": {
+                    "label": "Рефлексивна релация (Self-Referencing)",
+                    "src": "inf-12-db/inf-12-db-29/self-referencing-fk.webp",
+                    "description": "Диаграма на таблица employees (PK employee_id, full_name, FK manager_id), при която съединителна линия излиза от manager_id и се връща обратно към employee_id в същата таблица."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "category-sorter",
+              "id": "inf-12-db-29-rel-sorter",
+              "title": "Класифицирайте релациите според начина им на реализация",
+              "categories": [
+                {
+                  "id": "rel-1-1",
+                  "name": "Връзка 1:1 (външен ключ с UNIQUE)"
+                },
+                {
+                  "id": "rel-1-n",
+                  "name": "Връзка 1:N (външен ключ от страната „много“)"
+                },
+                {
+                  "id": "rel-m-n",
+                  "name": "Връзка M:N (свързваща таблица със съставен PK)"
+                }
+              ],
+              "items": [
+                {
+                  "text": "Всеки профил на родител в таблица parents съдържа поле user_id INT NULL UNIQUE към таблицата за вход users",
+                  "categoryId": "rel-1-1"
+                },
+                {
+                  "text": "Всяко здравно досие в health_cards съдържа поле student_id INT NOT NULL UNIQUE към точно един ученик",
+                  "categoryId": "rel-1-1"
+                },
+                {
+                  "text": "Таблицата за отсъствия absences съдържа колона student_id без UNIQUE, тъй като един ученик може да има много отсъствия",
+                  "categoryId": "rel-1-n"
+                },
+                {
+                  "text": "Всяко домашно задание в tasks се възлага на един клас чрез колона class_id, но един клас получава много задания през срока",
+                  "categoryId": "rel-1-n"
+                },
+                {
+                  "text": "Учениците се записват в няколко училищни клуба, а във всеки клуб участват много ученици чрез таблица club_members (club_id, student_id)",
+                  "categoryId": "rel-m-n"
+                },
+                {
+                  "text": "Един ученик се явява на няколко олимпиади, а на всяка олимпиада се състезават много ученици чрез таблица olympiad_entries (olympiad_id, student_id)",
+                  "categoryId": "rel-m-n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-29-s3",
+      "kind": "content",
+      "title": "Референтна цялост в SchoolDB",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "inf-12-db-29-s3-c1",
+          "title": "Защита от осиротели записи: RESTRICT срещу CASCADE",
+          "body": [
+            {
+              "type": "beside",
+              "width": 280,
+              "body": [
+                {
+                  "type": "text",
+                  "text": "**Референтната цялост (Referential Integrity)** гарантира, че всяка стойност на външен ключ в дъщерната таблица отговаря на реален първичен ключ в родителската таблица. СУБД не позволява да запишем оценка за несъществуващ ученик, нито да изтрием родителски запис така, че след него да останат „осиротели“ редове."
+                },
+                {
+                  "type": "text",
+                  "text": "В **MS Access** референтната цялост се включва с отметката **Enforce Referential Integrity** в диалоговия прозорец **Edit Relationships**, а каскадното изтриване се активира с **Cascade Delete Related Records**. В **SQL** същите правила се задават с `ON DELETE RESTRICT` (по подразбиране) и `ON DELETE CASCADE`."
+                }
+              ],
+              "media": {
+                "type": "image-placeholder",
+                "id": "inf-12-db-29-img-access-ri",
+                "size": "compact",
+                "label": "Edit Relationships в MS Access",
+                "src": "inf-12-db/inf-12-db-29/access-relations.webp",
+                "hideCaption": true,
+                "description": "Диалогов прозорец Edit Relationships в MS Access за връзката students (student_id) -> grades (student_id) с отметки Enforce Referential Integrity и Cascade Delete Related Records."
+              }
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Политика в SQL / Access",
+                "Поведение на СУБД при DELETE",
+                "Къде се прилага в SchoolDB"
+              ],
+              "rows": [
+                [
+                  "`ON DELETE RESTRICT` (само *Enforce RI*)",
+                  "Отказва изтриването на родителя, ако към него има дъщерни записи",
+                  "`students.class_id` към `classes` и `grades.subject_id` към `subjects`"
+                ],
+                [
+                  "`ON DELETE CASCADE` (*+ Cascade Delete*)",
+                  "Изтрива родителя и автоматично почиства всички негови дъщерни записи",
+                  "`grades.student_id` към `students` и `teacher_classes` към `teachers`"
+                ],
+                [
+                  "`ON DELETE SET NULL` (освобождаване)",
+                  "Записва `NULL` във външния ключ на дъщерния ред, без да го трие",
+                  "`classes.class_teacher_id` към `teachers` (класът остава без класен)"
+                ]
+              ]
+            },
+            {
+              "type": "schema-lab",
+              "id": "inf-12-db-29-schooldb-rel",
+              "mode": "relations",
+              "boxWidth": 168,
+              "title": "Симулатор: ER-диаграма и референтна цялост в SchoolDB",
+              "subtitle": "Свържете таблиците чрез външни ключове и свързващата таблица teacher_classes, настройте RESTRICT или CASCADE и пуснете трите събития.",
+              "hint": "След като свържете таблиците, пуснете събитията от живота на училището.",
+              "goals": [
+                "Всички 5 релации в SchoolDB (включително свързващата таблица teacher_classes) са свързани на диаграмата",
+                "Трите събития при изтриване преминават успешно без осиротели записи и без загуба на класове или предмети"
+              ],
+              "tables": [
+                {
+                  "name": "teachers",
+                  "columns": ["teacher_id", "full_name", "subject_specialty"],
+                  "pos": [16, 18]
+                },
+                {
+                  "name": "subjects",
+                  "columns": ["subject_id", "subject_name", "teacher_id"],
+                  "pos": [16, 195]
+                },
+                {
+                  "name": "classes",
+                  "columns": ["class_id", "class_name", "school_year", "class_teacher_id"],
+                  "unique": ["class_teacher_id"],
+                  "pos": [296, 175]
+                },
+                {
+                  "name": "students",
+                  "columns": ["student_id", "full_name", "egn", "class_id"],
+                  "pos": [586, 18]
+                },
+                {
+                  "name": "grades",
+                  "columns": ["grade_id", "student_id", "subject_id", "grade_value"],
+                  "pos": [586, 175]
+                }
+              ],
+              "junctions": [
+                {
+                  "name": "teacher_classes",
+                  "pos": [296, 18],
+                  "a": { "table": "teachers", "column": "teacher_id" },
+                  "b": { "table": "classes", "column": "class_id" }
+                }
+              ],
+              "questions": [
+                {
+                  "text": "Всеки клас има класен ръководител от таблица teachers (1:1 през class_teacher_id)",
+                  "needs": ["classes.class_teacher_id->teachers"]
+                },
+                {
+                  "text": "Всеки ученик е записан в точно един клас от таблица classes (1:N през class_id)",
+                  "needs": ["students.class_id->classes"]
+                },
+                {
+                  "text": "Всеки предмет се води от преподавател от таблица teachers (1:N през teacher_id)",
+                  "needs": ["subjects.teacher_id->teachers"]
+                },
+                {
+                  "text": "Всяка оценка принадлежи на ученик и на предмет (1:N от grades към students и subjects)",
+                  "needs": ["grades.student_id->students", "grades.subject_id->subjects"]
+                },
+                {
+                  "text": "Много учители преподават на много класове чрез свързващата таблица teacher_classes (M:N)",
+                  "needs": ["teacher_classes.teacher_id->teachers", "teacher_classes.class_id->classes"]
+                }
+              ],
+              "rows": {
+                "teachers": [
+                  { "teacher_id": 1, "full_name": "Мария Николова", "subject_specialty": "Информатика" },
+                  { "teacher_id": 2, "full_name": "Георги Стоянов", "subject_specialty": "Математика" }
+                ],
+                "classes": [
+                  { "class_id": 1, "class_name": "12А", "school_year": "2025/2026", "class_teacher_id": 1 },
+                  { "class_id": 2, "class_name": "12Б", "school_year": "2025/2026", "class_teacher_id": 2 }
+                ],
+                "teacher_classes": [
+                  { "teacher_id": 1, "class_id": 1 },
+                  { "teacher_id": 1, "class_id": 2 },
+                  { "teacher_id": 2, "class_id": 1 }
+                ],
+                "students": [
+                  { "student_id": 101, "full_name": "Александър Илиев", "egn": "0751126285", "class_id": 1 },
+                  { "student_id": 102, "full_name": "Борис Георгиев", "egn": "0752084193", "class_id": 1 }
+                ],
+                "subjects": [
+                  { "subject_id": 10, "subject_name": "Информатика", "teacher_id": 1 },
+                  { "subject_id": 20, "subject_name": "Математика", "teacher_id": 2 }
+                ],
+                "grades": [
+                  { "grade_id": 501, "student_id": 101, "subject_id": 10, "grade_value": 6 },
+                  { "grade_id": 502, "student_id": 101, "subject_id": 20, "grade_value": 5 },
+                  { "grade_id": 503, "student_id": 102, "subject_id": 10, "grade_value": 6 }
+                ]
+              },
+              "implied": [
+                { "table": "classes", "column": "class_teacher_id", "refTable": "teachers", "refColumn": "teacher_id" },
+                { "table": "students", "column": "class_id", "refTable": "classes", "refColumn": "class_id" },
+                { "table": "subjects", "column": "teacher_id", "refTable": "teachers", "refColumn": "teacher_id" },
+                { "table": "grades", "column": "student_id", "refTable": "students", "refColumn": "student_id" },
+                { "table": "grades", "column": "subject_id", "refTable": "subjects", "refColumn": "subject_id" },
+                { "table": "teacher_classes", "column": "teacher_id", "refTable": "teachers", "refColumn": "teacher_id" },
+                { "table": "teacher_classes", "column": "class_id", "refTable": "classes", "refColumn": "class_id" }
+              ],
+              "events": [
+                {
+                  "title": "Събитие 1: Опит за изтриване на клас 12А (class_id = 1), в който има записани ученици",
+                  "table": "classes",
+                  "column": "class_id",
+                  "value": 1,
+                  "expect": "refuse",
+                  "pass": "Отлично! ON DELETE RESTRICT върху students.class_id -> classes блокира изтриването на клас 12А, докато в него има записани ученици.",
+                  "when_deleted": "Клас 12А беше изтрит! Проверете дали сте свързали students.class_id -> classes и дали политиката е настроена на „забрани“ (RESTRICT), а не CASCADE."
+                },
+                {
+                  "title": "Събитие 2: Отписване на ученик Александър Илиев (student_id = 101) и почистване на неговите оценки",
+                  "table": "students",
+                  "column": "student_id",
+                  "value": 101,
+                  "expect": "delete",
+                  "keep": ["classes", "subjects"],
+                  "pass": "Точно така! ON DELETE CASCADE върху grades.student_id -> students автоматично изчисти двете оценки на отписания ученик, без да засяга класовете и предметите.",
+                  "when_orphans": "Ученикът беше изтрит, но оценките му останаха осиротели в таблица grades! Свържете grades.student_id -> students с политика CASCADE.",
+                  "when_refused": "Връзката grades.student_id -> students е настроена на „забрани“ (RESTRICT). Променете я на „изтрий и зависимите“ (CASCADE), за да се изчистват оценките на отписан ученик.",
+                  "when_lost": "Изтриването на ученика засегна таблици classes или subjects, които трябва да останат непокътнати."
+                },
+                {
+                  "title": "Събитие 3: Опит за изтриване на предмет Информатика (subject_id = 10), по който вече има нанесени оценки",
+                  "table": "subjects",
+                  "column": "subject_id",
+                  "value": 10,
+                  "expect": "refuse",
+                  "pass": "Правилно! ON DELETE RESTRICT върху grades.subject_id -> subjects предпазва учебния предмет от случайно изтриване, след като по него вече са вписани оценки.",
+                  "when_deleted": "Предметът Информатика беше изтрит! Свържете grades.subject_id -> subjects и оставете политиката „забрани“ (RESTRICT), за да защитите оценките."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-12-db-29-task",
+      "kind": "task",
+      "title": "Релационен модел на „Магазин“",
+      "blocks": [
+        {
+          "type": "task",
+          "title": "Изградете релациите и правилата за цялост на БД „Магазин“",
+          "lead": "В третия етап от курсовия проект за магазин („Продажба на стоки“) свържете справочните таблици (`cities`, `categories`), основните таблици (`clients`, `products`, `sales`) и разрешете връзката `M:N` между продажби и стоки чрез свързващата таблица `sold_items`.",
+          "steps": [
+            "Свържете таблицата `clients` към `cities` (през `city_id`) и таблицата `products` към `categories` (през `category_id`) с политика `RESTRICT`.",
+            "Свържете таблицата `sales` към `clients` (през `client_id`) с политика `RESTRICT`, за да не може да се изтрие клиент с издадени продажби.",
+            "Създайте свързващата таблица `sold_items` между `sales` и `products`, за да реализирате връзката много към много (`M:N`).",
+            "В списъка с връзки променете `sold_items.sale_id -> sales` на `CASCADE` (при анулиране на продажба се изчистват нейните редове), а оставете `sold_items.product_id -> products` на `RESTRICT` (не трием стока, която вече е продавана). Пуснете събитията!"
+          ],
+          "editor": {
+            "type": "schema-lab",
+            "id": "inf-12-db-29-shop-rel",
+            "mode": "relations",
+            "boxWidth": 168,
+            "title": "Релационна схема и тестови събития за БД „Магазин“",
+            "subtitle": "Добавете външните ключове и свързващата таблица sold_items, след което проверете поведението при трите събития.",
+            "hint": "След като свържете таблиците, пуснете събитията за БД „Магазин“.",
+            "goals": [
+              "Всички 4 бизнес връзки в БД „Магазин“ (включително свързващата таблица sold_items) са изградени",
+              "Трите събития за изтриване в магазина преминават успешно според счетоводните правила"
+            ],
+            "tables": [
+              {
+                "name": "cities",
+                "columns": ["city_id", "city_name"],
+                "pos": [16, 18]
+              },
+              {
+                "name": "categories",
+                "columns": ["category_id", "category_name"],
+                "pos": [16, 195]
+              },
+              {
+                "name": "clients",
+                "columns": ["client_id", "full_name", "phone", "city_id"],
+                "pos": [296, 18]
+              },
+              {
+                "name": "products",
+                "columns": ["product_id", "product_name", "unit_price", "category_id"],
+                "pos": [296, 175]
+              },
+              {
+                "name": "sales",
+                "columns": ["sale_id", "sale_date", "client_id"],
+                "pos": [586, 18]
+              }
+            ],
+            "junctions": [
+              {
+                "name": "sold_items",
+                "pos": [586, 185],
+                "a": { "table": "sales", "column": "sale_id" },
+                "b": { "table": "products", "column": "product_id" }
+              }
+            ],
+            "questions": [
+              {
+                "text": "Всеки клиент е регистриран в населено място от таблица cities (1:N през city_id)",
+                "needs": ["clients.city_id->cities"]
+              },
+              {
+                "text": "Всяка стока принадлежи към вид стока от таблица categories (1:N през category_id)",
+                "needs": ["products.category_id->categories"]
+              },
+              {
+                "text": "Всяка продажба се извършва от клиент от таблица clients (1:N през client_id)",
+                "needs": ["sales.client_id->clients"]
+              },
+              {
+                "text": "Една продажба включва много стоки и една стока участва в много продажби чрез sold_items (M:N)",
+                "needs": ["sold_items.sale_id->sales", "sold_items.product_id->products"]
+              }
+            ],
+            "rows": {
+              "cities": [
+                { "city_id": 1, "city_name": "София" },
+                { "city_id": 2, "city_name": "Пловдив" }
+              ],
+              "categories": [
+                { "category_id": 1, "category_name": "Преносими компютри" },
+                { "category_id": 2, "category_name": "Периферия" }
+              ],
+              "clients": [
+                { "client_id": 11, "full_name": "Иван Петров", "phone": "+359888112233", "city_id": 1 },
+                { "client_id": 12, "full_name": "Елена Димитрова", "phone": "+359887445566", "city_id": 2 }
+              ],
+              "products": [
+                { "product_id": 101, "product_name": "Лаптоп Lenovo", "unit_price": 849.90, "category_id": 1 },
+                { "product_id": 102, "product_name": "Безжична мишка", "unit_price": 24.50, "category_id": 2 }
+              ],
+              "sales": [
+                { "sale_id": 5001, "sale_date": "2026-03-10", "client_id": 11 },
+                { "sale_id": 5002, "sale_date": "2026-03-11", "client_id": 12 }
+              ],
+              "sold_items": [
+                { "sale_id": 5001, "product_id": 101 },
+                { "sale_id": 5001, "product_id": 102 },
+                { "sale_id": 5002, "product_id": 102 }
+              ]
+            },
+            "implied": [
+              { "table": "clients", "column": "city_id", "refTable": "cities", "refColumn": "city_id" },
+              { "table": "products", "column": "category_id", "refTable": "categories", "refColumn": "category_id" },
+              { "table": "sales", "column": "client_id", "refTable": "clients", "refColumn": "client_id" },
+              { "table": "sold_items", "column": "sale_id", "refTable": "sales", "refColumn": "sale_id" },
+              { "table": "sold_items", "column": "product_id", "refTable": "products", "refColumn": "product_id" }
+            ],
+            "events": [
+              {
+                "title": "Събитие 1: Опит за изтриване на стока Лаптоп Lenovo (product_id = 101), която вече фигурира в продажба №5001",
+                "table": "products",
+                "column": "product_id",
+                "value": 101,
+                "expect": "refuse",
+                "requires": "sold_items",
+                "pass": "Отлично! ON DELETE RESTRICT върху sold_items.product_id -> products не позволява да изтрием стока, която вече участва в приключена продажба.",
+                "when_missing": "Първо създайте свързващата таблица sold_items между sales и products!",
+                "when_deleted": "Стоката беше изтрита! Променете политиката на sold_items.product_id -> products на „забрани“ (RESTRICT), за да защитите историята на продажбите."
+              },
+              {
+                "title": "Събитие 2: Анулиране на сгрешена продажба №5002 (sale_id = 5002) заедно с нейните редове в sold_items",
+                "table": "sales",
+                "column": "sale_id",
+                "value": 5002,
+                "expect": "delete",
+                "requires": "sold_items",
+                "keep": ["products", "clients"],
+                "pass": "Безупречно! ON DELETE CASCADE върху sold_items.sale_id -> sales изчисти автоматично позициите на анулираната продажба №5002, без да засяга каталога със стоки.",
+                "when_missing": "Първо създайте свързващата таблица sold_items между sales и products!",
+                "when_orphans": "Продажба №5002 беше изтрита, но редовете ѝ останаха осиротели в sold_items! Свържете sold_items.sale_id -> sales с политика CASCADE.",
+                "when_refused": "Връзката sold_items.sale_id -> sales е настроена на „забрани“ (RESTRICT). Променете я на „изтрий и зависимите“ (CASCADE), за да се изчистват редовете на анулирана продажба.",
+                "when_lost": "Анулирането на продажбата засегна таблиците products или clients, които трябва да останат непокътнати."
+              },
+              {
+                "title": "Събитие 3: Опит за изтриване на клиент Иван Петров (client_id = 11), който има издадена продажба №5001",
+                "table": "clients",
+                "column": "client_id",
+                "value": 11,
+                "expect": "refuse",
+                "pass": "Точно така! ON DELETE RESTRICT върху sales.client_id -> clients предпазва клиента от изтриване, тъй като към него има регистрирана продажба.",
+                "when_deleted": "Клиентът беше изтрит! Свържете sales.client_id -> clients и оставете политиката „забрани“ (RESTRICT), за да предпазите историята на продажбите."
+              }
+            ]
+          }
+        },
+        {
+          "type": "questions",
+          "title": "Инженерни въпроси за проверка на модела",
+          "items": [
+            {
+              "question": "Кога в таблицата `sold_items` съставният първичен ключ `PRIMARY KEY (sale_id, product_id)` е достатъчен и кога се налага отделен сурогатен ключ?",
+              "answer": "Съставният ключ `PRIMARY KEY (sale_id, product_id)` гарантира, че в една и съща продажба дадена стока присъства само на един ред (с общо количество `quantity`). Ако обаче касата записва всяко маркиране с баркод скенера като отделен ред за същата стока в рамките на един бон, тогава се добавя отделен сурогатен първичен ключ `sold_item_id`."
+            },
+            {
+              "question": "Защо в една и съща свързваща таблица `sold_items` настройваме `sold_items.sale_id -> sales` на `ON DELETE CASCADE`, но `sold_items.product_id -> products` на `ON DELETE RESTRICT`?",
+              "answer": "Редовете в `sold_items` са съставна част от конкретната продажба (ако продажбата се анулира, нейните редове нямат самостоятелен смисъл и се изчистват с `CASCADE`). Обратно, стоката в `products` е обект от каталога и не бива да се изтрива, докато фигурира в исторически продажби (`RESTRICT`)."
+            },
+            {
+              "question": "Как се моделира йерархия от категории и подкатегории стоки (например „Компютри“ -> „Преносими компютри“), без да се създава нова таблица за всяко ниво?",
+              "answer": "Чрез рефлексивна (себеотнасяща се) релация `1:N` в същата таблица `categories`: добавя се колона `parent_category_id INT NULL`, която е външен ключ, сочещ към първичния ключ `categories.category_id`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "type": "tag",
+      "id": "inf-12-db-29-assignment-tag",
+      "tone": "orange",
+      "variant": "task",
+      "icon": "fas fa-clipboard-check",
+      "text": "Задание 2: Релационен модел и ER-диаграма на БД „Магазин“",
+      "modalTarget": "inf-12-db-29-assignment-modal"
+    },
+    {
+      "type": "exercise-modal",
+      "id": "inf-12-db-29-assignment-modal",
+      "title": "Задание 2: Проектиране на ключови полета и релации за БД „Магазин“",
+      "mediaInstruction": "Етап 3 от курсовия проект за информационна система „Продажба на стоки“ (Магазин.accdb): свързване на шестте таблици чрез първични и външни ключове и задаване на референтна цялост.",
+      "instructions": "<h4>1. Първични и външни ключове в шестте таблици</h4><p>Върху дефинираните в предходния етап таблици определете първичния ключ (PK) и външните ключове (FK) със съвпадащи целочислени типове (<code>INT</code> / <code>Long Integer</code>):</p><ul><li><strong>Град (<code>cities</code>):</strong> PK <code>city_id</code> (<code>INT AUTO_INCREMENT</code> / <code>AutoNumber</code>).</li><li><strong>Клиент (<code>clients</code>):</strong> PK <code>client_id</code>, FK <code>city_id</code> (<code>INT NOT NULL</code>) &rarr; <code>Град(city_id)</code>.</li><li><strong>Вид стока (<code>categories</code>):</strong> PK <code>category_id</code> (<code>INT AUTO_INCREMENT</code> / <code>AutoNumber</code>).</li><li><strong>Стока (<code>products</code>):</strong> PK <code>product_id</code>, FK <code>category_id</code> (<code>INT NOT NULL</code>) &rarr; <code>Вид стока(category_id)</code>.</li><li><strong>Продажба (<code>sales</code>):</strong> PK <code>sale_id</code>, FK <code>client_id</code> (<code>INT NOT NULL</code>) &rarr; <code>Клиент(client_id)</code>.</li><li><strong>Продадени стоки (<code>sold_items</code>):</strong> съставен PK <code>(sale_id, product_id)</code>, FK <code>sale_id</code> &rarr; <code>Продажба</code>, FK <code>product_id</code> &rarr; <code>Стока</code> и <code>quantity INT NOT NULL</code>.</li></ul><h4>2. Изграждане на релациите в MS Access (Магазин.accdb)</h4><p>Отворете <code>Магазин.accdb</code>, изберете <strong>Database Tools &rarr; Relationships</strong>, добавете шестте таблици и създайте петте връзки <code>1:N</code> (две от които реализират <code>M:N</code> през таблицата „Продадени стоки“) с включена отметка <strong>Enforce Referential Integrity</strong>.</p><h4>3. Аргументация на политиките при изтриване</h4><p>В проектната документация опишете за коя релация избирате <code>ON DELETE CASCADE</code> и за кои оставяте <code>ON DELETE RESTRICT</code>.</p>",
+      "userUploadInstruction": "Прикачете екранна снимка от прозореца Relationships в MS Access за БД „Магазин“ с видими означения 1 и ∞ (безкрайност) върху петте релационни линии."
+    },
+    {
+      "type": "accordion",
+      "id": "inf-12-db-29-words",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "inf-12-db-29-glossary-section",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "inf-12-db-29-glossary",
+              "items": [
+                {
+                  "term": "Първичен ключ (PRIMARY KEY, PK)",
+                  "definition": "Поле или минимална комбинация от полета, която идентифицира уникално всеки запис в таблицата и не допуска стойности NULL."
+                },
+                {
+                  "term": "Външен ключ (FOREIGN KEY, FK)",
+                  "definition": "Поле в дъщерна таблица, чиито стойности препращат към първичния ключ на родителска таблица и осъществяват логическата връзка между тях."
+                },
+                {
+                  "term": "Съставен първичен ключ (Composite Primary Key)",
+                  "definition": "Първичен ключ, формиран от две или повече колони взети заедно, например PRIMARY KEY (teacher_id, class_id) в свързваща таблица."
+                },
+                {
+                  "term": "Свързваща таблица (Junction / Bridge Table)",
+                  "definition": "Междинна таблица, която разгражда релация много към много (M:N) на две релации едно към много (1:N) чрез два външни ключа."
+                },
+                {
+                  "term": "Референтна цялост (Referential Integrity)",
+                  "definition": "Система от ограничения в СУБД, която гарантира, че всеки външен ключ сочи към съществуващ родителски запис и предотвратява появата на осиротели редове."
+                },
+                {
+                  "term": "Каскадно изтриване (ON DELETE CASCADE)",
+                  "definition": "Правило към външния ключ, при което изтриването на родителски запис автоматично изтрива всички свързани с него записи в дъщерната таблица."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

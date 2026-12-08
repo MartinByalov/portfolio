@@ -1,0 +1,734 @@
+{
+  "skeleton": {
+    "spine": "3.8",
+    "width": 64,
+    "height": 64,
+    "fps": 30
+  },
+  "bones": [
+    {
+      "name": "root",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "x": 0,
+      "y": 10
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "x": 0,
+      "y": 6
+    },
+    {
+      "name": "arm_L",
+      "parent": "torso",
+      "x": -1.5,
+      "y": 1.5,
+      "length": 4
+    },
+    {
+      "name": "hand_L",
+      "parent": "arm_L",
+      "x": 0,
+      "y": -4,
+      "length": 2
+    },
+    {
+      "name": "arm_R",
+      "parent": "torso",
+      "x": 4.0,
+      "y": 1.0,
+      "length": 4
+    },
+    {
+      "name": "hand_R",
+      "parent": "arm_R",
+      "x": 0,
+      "y": -4,
+      "length": 2
+    }
+  ],
+  "slots": [
+    {
+      "name": "arm_R",
+      "bone": "arm_R",
+      "attachment": "arm_sleeve_side"
+    },
+    {
+      "name": "hand_R",
+      "bone": "hand_R",
+      "attachment": "hand_fist"
+    },
+    {
+      "name": "shield",
+      "bone": "hand_R",
+      "attachment": "shield"
+    },
+    {
+      "name": "body",
+      "bone": "torso",
+      "attachment": "body_side_0"
+    },
+    {
+      "name": "dress",
+      "bone": "torso",
+      "attachment": null
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "attachment": "head_side"
+    },
+    {
+      "name": "helmet",
+      "bone": "head",
+      "attachment": null
+    },
+    {
+      "name": "arm_L",
+      "bone": "arm_L",
+      "attachment": "arm_sleeve_side"
+    },
+    {
+      "name": "hand_L",
+      "bone": "hand_L",
+      "attachment": "hand_fist"
+    },
+    {
+      "name": "weapon",
+      "bone": "hand_L",
+      "attachment": "sword"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "body": {
+          "body_side_0": {
+            "x": -0.5,
+            "y": -5.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 10,
+            "height": 10,
+            "path": "body_side_0"
+          },
+          "body_side_1": {
+            "x": -0.5,
+            "y": -4.5,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 10,
+            "height": 11,
+            "path": "body_side_1"
+          },
+          "body_side_2": {
+            "x": 0.0,
+            "y": -5.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 11,
+            "height": 10,
+            "path": "body_side_2"
+          },
+          "body_side_3": {
+            "x": -0.5,
+            "y": -4.5,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 10,
+            "height": 11,
+            "path": "body_side_3"
+          }
+        },
+        "head": {
+          "head_side": {
+            "x": 0.0,
+            "y": -0.5,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 17,
+            "height": 15,
+            "path": "head_side"
+          }
+        },
+        "dress": {
+          "dress": {
+            "x": 0.5,
+            "y": -7.5,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 16,
+            "height": 5,
+            "path": "dress_side"
+          }
+        },
+        "helmet": {
+          "helm_plate": {
+            "x": 0.0,
+            "y": 2.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 17,
+            "height": 12,
+            "path": "helm_plate"
+          },
+          "hat_mage": {
+            "x": -0.5,
+            "y": 11.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 22,
+            "height": 18,
+            "path": "hat_mage"
+          },
+          "circlet": {
+            "x": 0.0,
+            "y": 1.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 15,
+            "height": 4,
+            "path": "circlet"
+          },
+          "halo": {
+            "x": 0.0,
+            "y": 11.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 19,
+            "height": 8,
+            "path": "halo"
+          }
+        },
+        "arm_L": {
+          "arm_sleeve_side": {
+            "x": 0.0,
+            "y": -1.5,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 7,
+            "height": 8,
+            "path": "arm_sleeve_side"
+          }
+        },
+        "arm_R": {
+          "arm_sleeve_side": {
+            "x": 0.0,
+            "y": -1.5,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 7,
+            "height": 8,
+            "path": "arm_sleeve_side"
+          }
+        },
+        "hand_L": {
+          "hand_fist": {
+            "x": 0.0,
+            "y": 0.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 5,
+            "height": 5,
+            "path": "hand_fist"
+          }
+        },
+        "hand_R": {
+          "hand_fist": {
+            "x": 0.0,
+            "y": 0.0,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 5,
+            "height": 5,
+            "path": "hand_fist"
+          }
+        },
+        "weapon": {
+          "sword": {
+            "x": -0.5,
+            "y": 4.0,
+            "rotation": -40.0,
+            "scaleX": 0.9,
+            "scaleY": 0.9,
+            "width": 7,
+            "height": 16,
+            "path": "items/w_sword"
+          },
+          "paladin_sword": {
+            "x": -0.5,
+            "y": 4.0,
+            "rotation": -40.0,
+            "scaleX": 0.9,
+            "scaleY": 0.9,
+            "width": 7,
+            "height": 16,
+            "path": "items/w_paladin_sword"
+          },
+          "greatsword": {
+            "x": 0.5,
+            "y": 7.0,
+            "rotation": -38.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "width": 8,
+            "height": 22,
+            "path": "items/w_greatsword"
+          },
+          "runeblade": {
+            "x": 1.5,
+            "y": 11.5,
+            "rotation": -38.0,
+            "scaleX": 0.95,
+            "scaleY": 0.95,
+            "width": 15,
+            "height": 41,
+            "path": "items/w_runeblade"
+          },
+          "axe": {
+            "x": -1.0,
+            "y": 5.5,
+            "rotation": -38.0,
+            "scaleX": 0.95,
+            "scaleY": 0.95,
+            "width": 8,
+            "height": 19,
+            "path": "items/w_axe"
+          },
+          "hammer": {
+            "x": -0.0,
+            "y": 6.5,
+            "rotation": -38.0,
+            "scaleX": 0.95,
+            "scaleY": 0.95,
+            "width": 10,
+            "height": 21,
+            "path": "items/w_hammer"
+          },
+          "maul": {
+            "x": -0.5,
+            "y": 6.0,
+            "rotation": -38.0,
+            "scaleX": 0.95,
+            "scaleY": 0.95,
+            "width": 11,
+            "height": 20,
+            "path": "items/w_maul"
+          },
+          "mace": {
+            "x": -0.5,
+            "y": 5.0,
+            "rotation": -38.0,
+            "scaleX": 0.9,
+            "scaleY": 0.9,
+            "width": 9,
+            "height": 18,
+            "path": "items/w_mace"
+          },
+          "staff": {
+            "x": -0.5,
+            "y": 7.5,
+            "rotation": -28.0,
+            "scaleX": 0.92,
+            "scaleY": 0.92,
+            "width": 11,
+            "height": 27,
+            "path": "items/w_staff"
+          },
+          "staff_holy": {
+            "x": -0.5,
+            "y": 7.5,
+            "rotation": -28.0,
+            "scaleX": 0.92,
+            "scaleY": 0.92,
+            "width": 11,
+            "height": 27,
+            "path": "items/w_staff_holy"
+          },
+          "staff_fire": {
+            "x": -0.5,
+            "y": 7.5,
+            "rotation": -28.0,
+            "scaleX": 0.92,
+            "scaleY": 0.92,
+            "width": 11,
+            "height": 27,
+            "path": "items/w_staff_fire"
+          }
+        },
+        "shield": {
+          "shield": {
+            "x": 0.5,
+            "y": -0.5,
+            "rotation": 0.0,
+            "scaleX": 0.39,
+            "scaleY": 0.58,
+            "width": 19,
+            "height": 19,
+            "path": "items/s_shield"
+          },
+          "shield_kite_gold": {
+            "x": 0.5,
+            "y": -0.5,
+            "rotation": 0.0,
+            "scaleX": 0.38,
+            "scaleY": 0.56,
+            "width": 18,
+            "height": 24,
+            "path": "items/s_shield_kite_gold"
+          },
+          "shield_kite_blue": {
+            "x": 0.5,
+            "y": -0.5,
+            "rotation": 0.0,
+            "scaleX": 0.38,
+            "scaleY": 0.56,
+            "width": 18,
+            "height": 24,
+            "path": "items/s_shield_kite_blue"
+          },
+          "shield_kite_crimson": {
+            "x": 0.5,
+            "y": -0.5,
+            "rotation": 0.0,
+            "scaleX": 0.38,
+            "scaleY": 0.56,
+            "width": 18,
+            "height": 24,
+            "path": "items/s_shield_kite_crimson"
+          },
+          "shield_kite_emerald": {
+            "x": 0.5,
+            "y": -0.5,
+            "rotation": 0.0,
+            "scaleX": 0.38,
+            "scaleY": 0.56,
+            "width": 18,
+            "height": 24,
+            "path": "items/s_shield_kite_emerald"
+          },
+          "shield_crest": {
+            "x": 0.5,
+            "y": -0.5,
+            "rotation": 0.0,
+            "scaleX": 0.38,
+            "scaleY": 0.56,
+            "width": 17,
+            "height": 22,
+            "path": "items/s_shield_crest"
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "idle": {
+      "bones": {
+        "head": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "x": 0,
+              "y": -0.6
+            },
+            {
+              "time": 0.9,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "arm_L": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": -4
+            },
+            {
+              "time": 0.45,
+              "angle": 4
+            },
+            {
+              "time": 0.9,
+              "angle": -4
+            }
+          ],
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "x": 0,
+              "y": -0.5
+            },
+            {
+              "time": 0.9,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "arm_R": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": 3
+            },
+            {
+              "time": 0.45,
+              "angle": -3
+            },
+            {
+              "time": 0.9,
+              "angle": 3
+            }
+          ],
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "x": 0,
+              "y": -0.5
+            },
+            {
+              "time": 0.9,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      }
+    },
+    "walk": {
+      "slots": {
+        "body": {
+          "attachment": [
+            {
+              "time": 0.0,
+              "name": "body_side_0"
+            },
+            {
+              "time": 0.14,
+              "name": "body_side_1"
+            },
+            {
+              "time": 0.28,
+              "name": "body_side_2"
+            },
+            {
+              "time": 0.42,
+              "name": "body_side_3"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "torso": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.14,
+              "x": 0,
+              "y": 0.9
+            },
+            {
+              "time": 0.28,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.42,
+              "x": 0,
+              "y": 0.9
+            },
+            {
+              "time": 0.56,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "arm_L": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": -24.0
+            },
+            {
+              "time": 0.14,
+              "angle": 0
+            },
+            {
+              "time": 0.28,
+              "angle": 26.0
+            },
+            {
+              "time": 0.42,
+              "angle": 0
+            },
+            {
+              "time": 0.56,
+              "angle": -24.0
+            }
+          ]
+        },
+        "hand_L": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": -10.0
+            },
+            {
+              "time": 0.28,
+              "angle": 12.0
+            },
+            {
+              "time": 0.56,
+              "angle": -10.0
+            }
+          ]
+        },
+        "arm_R": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": 18.0
+            },
+            {
+              "time": 0.14,
+              "angle": 0
+            },
+            {
+              "time": 0.28,
+              "angle": -18.0
+            },
+            {
+              "time": 0.42,
+              "angle": 0
+            },
+            {
+              "time": 0.56,
+              "angle": 18.0
+            }
+          ]
+        }
+      }
+    },
+    "attack": {
+      "bones": {
+        "torso": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": 0
+            },
+            {
+              "time": 0.1,
+              "angle": -10
+            },
+            {
+              "time": 0.22,
+              "angle": 12
+            },
+            {
+              "time": 0.42,
+              "angle": 0
+            }
+          ]
+        },
+        "arm_L": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": 0
+            },
+            {
+              "time": 0.1,
+              "angle": -65
+            },
+            {
+              "time": 0.22,
+              "angle": 88
+            },
+            {
+              "time": 0.42,
+              "angle": 0
+            }
+          ]
+        },
+        "hand_L": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": 0
+            },
+            {
+              "time": 0.1,
+              "angle": -22.8
+            },
+            {
+              "time": 0.22,
+              "angle": 30.8
+            },
+            {
+              "time": 0.42,
+              "angle": 0
+            }
+          ]
+        },
+        "arm_R": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "angle": 0
+            },
+            {
+              "time": 0.14,
+              "angle": -16.8
+            },
+            {
+              "time": 0.42,
+              "angle": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

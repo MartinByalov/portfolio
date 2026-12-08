@@ -6,6 +6,7 @@ import { renderMellowfinArticle } from './mellowfin-article.js';
 import { renderStonktrooperArticle } from './stonktrooper-article.js';
 import { renderWorldArticle, initWorldArticle } from './world-article.js';
 import { renderPythonGttsArticle, initPythonGttsArticle } from './python-gtts-article.js';
+import { renderSpriteGearArticle, initSpriteGearArticle } from './sprite-gear-article.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
 declare global {
@@ -35,6 +36,7 @@ export function renderOtherPage(subRoute?: string) {
   if (subRoute === 'stonktrooper') return renderStonktrooperArticle();
   if (subRoute === 'world-and-lots') return renderWorldArticle();
   if (subRoute === 'python-gtts') return renderPythonGttsArticle();
+  if (subRoute === 'sprite-gear-pipeline') return renderSpriteGearArticle();
   if (subRoute === 'nft-generator') {
     return renderNftTutorial();
   }
@@ -78,6 +80,8 @@ export async function initOtherPage(subRoute: any) {
     await initBlenderArticle();
   } else if (subRoute === 'python-gtts') {
     initPythonGttsArticle();
+  } else if (subRoute === 'sprite-gear-pipeline') {
+    await initSpriteGearArticle();
   } else if (subRoute === 'nft-generator') {
     initNftTutorialDemo();
   } else if (subRoute === 'charts' || subRoute === 'graph-js') {
@@ -98,6 +102,33 @@ function renderCardsCatalog() {
   return `
     <div class="other-catalog-container">
       <div class="other-cards-grid">
+        <!-- 2D Combat Engine, Procedural Arena & Web Studio card -->
+        <a href="#/blog/sprite-gear-pipeline" class="other-card sprite-gear-card" id="cardSpriteGearPipeline">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge orange">
+                <i class="fa-solid fa-dungeon"></i> Canvas 2D, Node &amp; Python
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~18 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">2D боен двигател, процедурна арена и уеб студио с Canvas 2D, Rigby2D и Python</h2>
+              <p class="other-card-desc">
+                Как с чисти ES модули, HTML5 Canvas 2D, Node.js сървър и Python (Pillow, NumPy) се изгражда 2D бойна арена с телеграфи и Y-сортиране, двойна система за герои (скелетен риг и слоеве) и вградено уеб студио за асети и VFX.
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+
         <!-- Python & AI (gTTS + Deep Learning Flappy Bird) tutorial card -->
         <a href="#/blog/python-gtts" class="other-card python-gtts-card" id="cardPythonGtts">
           <div class="other-card-content">

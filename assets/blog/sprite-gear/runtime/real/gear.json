@@ -1,0 +1,270 @@
+{
+ "weapons": {
+  "sw1h_a13": {
+   "label": "A13 Blood Blade",
+   "kind": "sword",
+   "category": "1H Swords",
+   "file": "sw1h_a13",
+   "w": 18,
+   "h": 42,
+   "gx": 9.0,
+   "gy": 34.05,
+   "reach": 34.0,
+   "draw": 0.66,
+   "fx": [
+    "#960b1b",
+    "#c80f24",
+    "#f53e37"
+   ]
+  },
+  "sw1h_a17": {
+   "label": "A17 Amber Blade",
+   "kind": "sword",
+   "category": "1H Swords",
+   "file": "sw1h_a17",
+   "w": 17,
+   "h": 45,
+   "gx": 8.5,
+   "gy": 38.05,
+   "reach": 38.0,
+   "draw": 0.66,
+   "fx": [
+    "#e98627",
+    "#ffcf05",
+    "#ffcf05"
+   ]
+  },
+  "sw1h_f5": {
+   "label": "F5 Flame Blade",
+   "kind": "sword",
+   "category": "1H Swords",
+   "file": "sw1h_f5",
+   "w": 29,
+   "h": 45,
+   "gx": 14.5,
+   "gy": 33.05,
+   "reach": 33.0,
+   "draw": 0.66,
+   "fx": [
+    "#be4a2f",
+    "#fee761",
+    "#fee761"
+   ]
+  },
+  "sword": {
+   "label": "1H Broadsword",
+   "kind": "sword",
+   "category": "",
+   "file": "sword",
+   "w": 7,
+   "h": 16,
+   "gx": 3.5,
+   "gy": 14.5,
+   "reach": 14.5,
+   "draw": 1.0,
+   "fx": null
+  },
+  "paladin_sword": {
+   "label": "Sunblade",
+   "kind": "sword",
+   "category": "",
+   "file": "paladin_sword",
+   "w": 7,
+   "h": 16,
+   "gx": 3.5,
+   "gy": 14.5,
+   "reach": 14.5,
+   "draw": 1.0,
+   "fx": null
+  },
+  "greatsword": {
+   "label": "2H Greatsword",
+   "kind": "sword",
+   "category": "",
+   "file": "greatsword",
+   "w": 8,
+   "h": 22,
+   "gx": 4.5,
+   "gy": 20.5,
+   "reach": 20.5,
+   "draw": 1.0,
+   "fx": null
+  },
+  "runeblade": {
+   "label": "Frost Runeblade",
+   "kind": "sword",
+   "category": "",
+   "file": "runeblade",
+   "w": 12,
+   "h": 16,
+   "gx": 6.5,
+   "gy": 13.5,
+   "reach": 13.5,
+   "draw": 1.0,
+   "fx": null
+  },
+  "axe": {
+   "label": "Battle Axe",
+   "kind": "haft",
+   "category": "",
+   "file": "axe",
+   "w": 8,
+   "h": 19,
+   "gx": 3.5,
+   "gy": 14.5,
+   "reach": 14.5,
+   "draw": 1.0,
+   "fx": null
+  },
+  "hammer": {
+   "label": "Warhammer",
+   "kind": "haft",
+   "category": "",
+   "file": "hammer",
+   "w": 10,
+   "h": 21,
+   "gx": 5.5,
+   "gy": 15.0,
+   "reach": 15.0,
+   "draw": 1.0,
+   "fx": null
+  },
+  "maul": {
+   "label": "Holy Maul",
+   "kind": "haft",
+   "category": "",
+   "file": "maul",
+   "w": 11,
+   "h": 20,
+   "gx": 5.5,
+   "gy": 14.0,
+   "reach": 14.0,
+   "draw": 1.0,
+   "fx": null
+  },
+  "mace": {
+   "label": "Morning Star",
+   "kind": "haft",
+   "category": "",
+   "file": "mace",
+   "w": 9,
+   "h": 18,
+   "gx": 4.5,
+   "gy": 13.5,
+   "reach": 13.5,
+   "draw": 1.0,
+   "fx": null
+  },
+  "staff": {
+   "label": "Arcane Staff",
+   "kind": "staff",
+   "category": "",
+   "file": "staff",
+   "w": 11,
+   "h": 27,
+   "gx": 5.5,
+   "gy": 16.62,
+   "reach": 16.6,
+   "draw": 1.0,
+   "fx": null
+  },
+  "staff_holy": {
+   "label": "Verdant Staff",
+   "kind": "staff",
+   "category": "",
+   "file": "staff_holy",
+   "w": 11,
+   "h": 27,
+   "gx": 5.5,
+   "gy": 16.62,
+   "reach": 16.6,
+   "draw": 1.0,
+   "fx": null
+  },
+  "staff_fire": {
+   "label": "Ruby Fire Staff",
+   "kind": "staff",
+   "category": "",
+   "file": "staff_fire",
+   "w": 11,
+   "h": 27,
+   "gx": 5.5,
+   "gy": 16.62,
+   "reach": 16.6,
+   "draw": 1.0,
+   "fx": null
+  }
+ },
+ "shields": {
+  "shield": {
+   "label": "Round Iron",
+   "file": "shield",
+   "w": 10,
+   "h": 10
+  },
+  "shield_kite_gold": {
+   "label": "Gold Kite",
+   "file": "shield_kite_gold",
+   "w": 10,
+   "h": 13
+  },
+  "shield_kite_blue": {
+   "label": "Azure Kite",
+   "file": "shield_kite_blue",
+   "w": 10,
+   "h": 13
+  },
+  "shield_kite_crimson": {
+   "label": "Crimson Kite",
+   "file": "shield_kite_crimson",
+   "w": 10,
+   "h": 13
+  },
+  "shield_kite_emerald": {
+   "label": "Emerald Kite",
+   "file": "shield_kite_emerald",
+   "w": 10,
+   "h": 13
+  },
+  "shield_crest": {
+   "label": "Oak Crest",
+   "file": "shield_crest",
+   "w": 10,
+   "h": 13
+  }
+ },
+ "helmets": {
+  "helm_plate": {
+   "label": "Plate Helm",
+   "file": "helm_plate",
+   "w": 17,
+   "h": 12,
+   "dy": -5,
+   "tint": true
+  },
+  "hat_mage": {
+   "label": "Mage Hat",
+   "file": "hat_mage",
+   "w": 22,
+   "h": 18,
+   "dy": -12,
+   "tint": true
+  },
+  "circlet": {
+   "label": "Circlet",
+   "file": "circlet",
+   "w": 15,
+   "h": 4,
+   "dy": 6,
+   "tint": false
+  },
+  "halo": {
+   "label": "Halo",
+   "file": "halo",
+   "w": 19,
+   "h": 8,
+   "dy": -9,
+   "tint": false
+  }
+ }
+}

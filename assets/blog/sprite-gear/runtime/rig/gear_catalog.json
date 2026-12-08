@@ -1,0 +1,272 @@
+{
+  "weapons": {
+    "sword": {
+      "label": "1H Broadsword",
+      "file": "items/w_sword",
+      "w": 7,
+      "h": 16,
+      "pose": "melee",
+      "fit": {
+        "x": 0.5,
+        "y": 4.0,
+        "rot": 124.0,
+        "scale": 0.9
+      }
+    },
+    "paladin_sword": {
+      "label": "Sunblade",
+      "file": "items/w_paladin_sword",
+      "w": 7,
+      "h": 16,
+      "pose": "melee",
+      "fit": {
+        "x": 0.5,
+        "y": 4.0,
+        "rot": 124.0,
+        "scale": 0.9
+      }
+    },
+    "greatsword": {
+      "label": "2H Greatsword",
+      "file": "items/w_greatsword",
+      "w": 8,
+      "h": 22,
+      "pose": "melee",
+      "fit": {
+        "x": 0.0,
+        "y": 6.0,
+        "rot": 122.0,
+        "scale": 0.98
+      }
+    },
+    "runeblade": {
+      "label": "Frost Runeblade",
+      "file": "items/w_runeblade",
+      "w": 15,
+      "h": 41,
+      "pose": "melee",
+      "fit": {
+        "x": -1.5,
+        "y": 10.5,
+        "rot": 122.0,
+        "scale": 0.95
+      }
+    },
+    "axe": {
+      "label": "Battle Axe",
+      "file": "items/w_axe",
+      "w": 8,
+      "h": 19,
+      "pose": "melee",
+      "fit": {
+        "x": 1.0,
+        "y": 4.5,
+        "rot": 122.0,
+        "scale": 0.95
+      }
+    },
+    "hammer": {
+      "label": "Warhammer",
+      "file": "items/w_hammer",
+      "w": 10,
+      "h": 21,
+      "pose": "melee",
+      "fit": {
+        "x": 0.0,
+        "y": 4.5,
+        "rot": 122.0,
+        "scale": 0.95
+      }
+    },
+    "maul": {
+      "label": "Holy Maul",
+      "file": "items/w_maul",
+      "w": 11,
+      "h": 20,
+      "pose": "melee",
+      "fit": {
+        "x": 0.5,
+        "y": 5.0,
+        "rot": 122.0,
+        "scale": 0.95
+      }
+    },
+    "mace": {
+      "label": "Morning Star",
+      "file": "items/w_mace",
+      "w": 9,
+      "h": 18,
+      "pose": "melee",
+      "fit": {
+        "x": 0.5,
+        "y": 5.0,
+        "rot": 124.0,
+        "scale": 0.9
+      }
+    },
+    "staff": {
+      "label": "Arcane Staff",
+      "file": "items/w_staff",
+      "w": 11,
+      "h": 27,
+      "pose": "staff",
+      "fit": {
+        "x": 0.5,
+        "y": 3.5,
+        "rot": 16.0,
+        "scale": 0.92
+      }
+    },
+    "staff_holy": {
+      "label": "Verdant Staff",
+      "file": "items/w_staff_holy",
+      "w": 11,
+      "h": 27,
+      "pose": "staff",
+      "fit": {
+        "x": 0.5,
+        "y": 3.5,
+        "rot": 16.0,
+        "scale": 0.92
+      }
+    },
+    "staff_fire": {
+      "label": "Ruby Fire Staff",
+      "file": "items/w_staff_fire",
+      "w": 11,
+      "h": 27,
+      "pose": "staff",
+      "fit": {
+        "x": 0.5,
+        "y": 3.5,
+        "rot": 16.0,
+        "scale": 0.92
+      }
+    }
+  },
+  "shields": {
+    "shield": {
+      "label": "Round Iron",
+      "file": "items/s_shield",
+      "w": 19,
+      "h": 19,
+      "fit": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "scale": 0.56
+      }
+    },
+    "shield_kite_gold": {
+      "label": "Gold Kite",
+      "file": "items/s_shield_kite_gold",
+      "w": 18,
+      "h": 24,
+      "fit": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "scale": 0.54
+      }
+    },
+    "shield_kite_blue": {
+      "label": "Azure Kite",
+      "file": "items/s_shield_kite_blue",
+      "w": 18,
+      "h": 24,
+      "fit": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "scale": 0.54
+      }
+    },
+    "shield_kite_crimson": {
+      "label": "Crimson Kite",
+      "file": "items/s_shield_kite_crimson",
+      "w": 18,
+      "h": 24,
+      "fit": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "scale": 0.54
+      }
+    },
+    "shield_kite_emerald": {
+      "label": "Emerald Kite",
+      "file": "items/s_shield_kite_emerald",
+      "w": 18,
+      "h": 24,
+      "fit": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "scale": 0.54
+      }
+    },
+    "shield_crest": {
+      "label": "Oak Crest",
+      "file": "items/s_shield_crest",
+      "w": 17,
+      "h": 22,
+      "fit": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "scale": 0.54
+      }
+    }
+  },
+  "helmets": {
+    "": {
+      "label": "None",
+      "fit": {
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "scale": 1
+      }
+    },
+    "helm_plate": {
+      "label": "Plate Helm",
+      "file": "helm_plate",
+      "fit": {
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "scale": 1
+      }
+    },
+    "hat_mage": {
+      "label": "Mage Hat",
+      "file": "hat_mage",
+      "fit": {
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "scale": 1
+      }
+    },
+    "circlet": {
+      "label": "Circlet",
+      "file": "circlet",
+      "fit": {
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "scale": 1
+      }
+    },
+    "halo": {
+      "label": "Halo",
+      "file": "halo",
+      "fit": {
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "scale": 1
+      }
+    }
+  }
+}

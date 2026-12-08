@@ -16,6 +16,7 @@ import * as Other from './layout/other.js';
 import { cleanupBlenderArticle } from './layout/blender-article.js';
 import { cleanupWorldArticle } from './layout/world-article.js';
 import { cleanupPythonGttsArticle } from './layout/python-gtts-article.js';
+import { cleanupSpriteGearArticle } from './layout/sprite-gear-article.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
 import { initLightbox } from './components/lightbox.js';
@@ -230,6 +231,7 @@ async function route() {
   cleanupBlenderArticle();
   cleanupWorldArticle();
   cleanupPythonGttsArticle();
+  cleanupSpriteGearArticle();
   About.cleanupAboutAudio();
   Home.cleanupLanding();
   Glossary.cleanupGlossaryPage?.();
@@ -337,6 +339,9 @@ async function route() {
       } else if (sub === 'python-gtts') {
         Header.setTitle('Модули и ИИ - Текст в говор с gTTS', 'fa-brands fa-python');
         document.title = 'Модули и ИИ - Текст в говор с gTTS';
+      } else if (sub === 'sprite-gear-pipeline') {
+        Header.setTitle('2D боен двигател и уеб студио с Canvas 2D и Python', 'fa-solid fa-dungeon');
+        document.title = '2D боен двигател и уеб студио с Canvas 2D и Python';
       } else if (sub === 'stonktrooper') {
         Header.setTitle('Игра с вход и запис', 'fa-solid fa-briefcase');
         document.title = 'Игра с вход и запис';

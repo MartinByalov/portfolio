@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentYearlyData = [];
 
+    // yearly return (%) and horizon (years) of the three ready plans
+    const PRESETS = { savings: [4, 5], index: [8, 15], aggressive: [12, 20] };
+
     // Sync sliders and inputs
     annualReturnIn.addEventListener("input", () => {
         returnSlider.value = annualReturnIn.value;
@@ -50,23 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Preset buttons
     document.querySelectorAll(".preset-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-            const preset = btn.dataset.preset;
-            if (preset === "savings") {
-                annualReturnIn.value = 4;
-                returnSlider.value = 4;
-                yearsIn.value = 5;
-                yearsSlider.value = 5;
-            } else if (preset === "index") {
-                annualReturnIn.value = 8;
-                returnSlider.value = 8;
-                yearsIn.value = 15;
-                yearsSlider.value = 15;
-            } else if (preset === "aggressive") {
-                annualReturnIn.value = 12;
-                returnSlider.value = 12;
-                yearsIn.value = 20;
-                yearsSlider.value = 20;
-            }
+            const [rate, horizon] = PRESETS[btn.dataset.preset];
+            annualReturnIn.value = returnSlider.value = rate;
+            yearsIn.value = yearsSlider.value = horizon;
             recalculate();
         });
     });
@@ -118,6 +107,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         currentYearlyData = yearlyData;
 
+        // a plan stays chosen only while the fields hold its values
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+            const [r, h] = PRESETS[btn.dataset.preset];
+            const chosen = parseFloat(annualReturnIn.value) === r && parseInt(yearsIn.value, 10) === h;
+            btn.classList.toggle("active", chosen);
+            btn.setAttribute("aria-pressed", chosen);
+        });
+
         // Metrics output
         const finalBalance = balance;
         const finalInvested = totalInvested;
@@ -137,8 +134,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderChart(data) {
         if (!data || data.length === 0) return;
 
-        const width = 800;
-        const height = 300;
+        // drawn at the real size of the box, so the labels are never stretched
+        const width = growthChartSvg.parentElement.clientWidth || 800;
+        const height = growthChartSvg.parentElement.clientHeight || 300;
+        growthChartSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
         const padding = { top: 20, right: 20, bottom: 35, left: 65 };
         const chartW = width - padding.left - padding.right;
         const chartH = height - padding.top - padding.bottom;
@@ -177,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <title>Година ${d.year}: Внесени: ${fmt(d.totalInvested)}</title>
                     </rect>
                     <!-- Interest bar (stacked on top) -->
-                    <rect x="${x}" y="${yInterest}" width="${barWidth}" height="${interestH}" fill="#10b981" rx="2" opacity="0.95">
+                    <rect x="${x}" y="${yInterest}" width="${barWidth}" height="${interestH}" fill="#059669" rx="2" opacity="0.95">
                         <title>Година ${d.year}: Лихва: ${fmt(d.cumulativeInterest)} | Общо: ${fmt(d.balance)}</title>
                     </rect>
                     <!-- X label (every year if <= 15, else every 2 or 5) -->
@@ -198,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tr.innerHTML = `
                 <td><strong>Г. ${d.year}</strong></td>
                 <td>${fmt(d.totalInvested)}</td>
-                <td style="color: #10b981;">+${fmt(d.yearInterest)}</td>
+                <td style="color: #059669;">+${fmt(d.yearInterest)}</td>
                 <td style="color: #059669; font-weight: 600;">${fmt(d.cumulativeInterest)}</td>
                 <td><strong>${fmt(d.balance)}</strong></td>
             `;
@@ -223,6 +222,9 @@ document.addEventListener("DOMContentLoaded", () => {
         link.click();
         URL.revokeObjectURL(url);
     });
+
+    // the box changes with the window and when the site header and sidebar are added around the tool
+    new ResizeObserver(() => renderChart(currentYearlyData)).observe(growthChartSvg.parentElement);
 
     // Initial calculation
     recalculate();

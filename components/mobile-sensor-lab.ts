@@ -111,7 +111,7 @@ export function render(comp: ComponentData) {
               <!-- Dynamic Controls based on selected sensor -->
             </div>
 
-            <div style="padding: 0.85rem; background: var(--surface-alt, #f8fafc); border-radius: 10px; border-left: 4px solid var(--accent-blue, #3b82f6);">
+            <div style="padding: 0.85rem; background: var(--surface-alt, #f8fafc); border-radius: 10px;">
               <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-color, #1e293b); margin-bottom: 0.35rem;">
                 Как работи този сензор?
               </div>

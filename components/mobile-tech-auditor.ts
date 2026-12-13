@@ -175,7 +175,7 @@ export function render(comp: ComponentData) {
         }
 
         .mta-btn:hover:not(:disabled) {
-          border-color: #2563eb;
+          border-color: var(--btn-sel-border);
           transform: translateY(-2px) scale(1.06);
           box-shadow: 0 4px 10px rgba(37,99,235,0.15);
         }
@@ -212,7 +212,7 @@ export function render(comp: ComponentData) {
         ${claims.map((item: any) => `
           <div class="mta-card" data-id="${esc(item.id)}" data-fact="${item.isFact}">
             <div class="mta-card-head">
-              <span class="mta-topic-tag" style="border-left: 3px solid ${item.color};">
+              <span class="mta-topic-tag" style="">
                 <i class="${esc(item.icon)}" style="color: ${item.color};" aria-hidden="true"></i>
                 ${esc(item.topic)}
               </span>

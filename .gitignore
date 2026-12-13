@@ -18,13 +18,16 @@ worker/.dev.vars
 /methodics/
 
 # Internal project files - methodology and prompts, never published to GitHub
+GUIDELINES.md
 LESSON_GUIDELINES.md
-GLOSSARY_PROMPTS.md
 PRESENTATION_GUIDELINES.md
+PROFILE_LESSON_GUIDELINES.md
+GLOSSARY_PROMPTS.md
 CLAUDE.md
 RULES_CONTRACT.md
-PROFILE_LESSON_GUIDELINES.md
 .agents/
+.claude/
+.vscode/
 
 # Lesson Studio is a private, locked tool. Its instructions are never published
 tools/lesson-studio/**/*.md

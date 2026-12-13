@@ -84,7 +84,7 @@ export const CustomSlide: React.FC<CustomSlideProps> = ({
 
   // Styled after portfolio lesson presentations (materials/presentations/theme/slides.css)
   const slideBg = isDark
-    ? 'bg-gradient-to-br from-[#1d1b31] via-[#131224] to-[#0a0c14] text-slate-100 border-[#262e4a]'
+    ? 'bg-gradient-to-br from-[#111111] via-[#131224] to-[#0a0c14] text-slate-100 border-[#262e4a]'
     : isBlue
       ? 'bg-gradient-to-br from-[#e8f1fd] via-[#f4f7f6] to-[#dbeafe] text-[#1e293b] border-[#c4dbf7]'
       : 'bg-[#f4f7f6] text-[#1e293b] border-slate-200';

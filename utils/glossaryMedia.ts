@@ -283,7 +283,9 @@ export const GLOSSARY_TERM_MAP: Record<string, string> = {
   'SMTP (Simple Mail Transfer Protocol)': 'smtp.webp',
   'Subtotal (Междинни суми в електронни таблици)': 'subtotal.webp',
   'TCP (Transmission Control Protocol)': 'tcp.webp',
-  'WWW (World Wide Web)': 'www.webp'
+  'WWW (World Wide Web)': 'www.webp',
+  'Глобален символ (Wildcard: * и ?)': 'globalen-simvol-wildcard.webp',
+  'Разрешения за сигурност (App Permissions)': 'razresheniya-za-sigurnost-permissions.webp'
 };
 
 // Resolve a glossary term or phrase to its matching .webp filename in assets/glossary/

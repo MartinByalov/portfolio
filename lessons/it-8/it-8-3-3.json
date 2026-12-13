@@ -234,7 +234,7 @@
       "icon": "fas fa-comments",
       "text": "Дискусия",
       "modalTarget": "discussion-modal-archive",
-      "tone": "purple",
+      "tone": "lime",
       "variant": "discussion",
       "skipNav": true
     },
@@ -258,7 +258,7 @@
         {
           "id": "section-checkpoint-test",
           "title": "Бързи 5 въпроса",
-          "tone": "green",
+          "tone": "teal",
           "icon": "fas fa-bolt",
           "skipNav": true,
           "content": [

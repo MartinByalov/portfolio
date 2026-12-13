@@ -101,12 +101,16 @@ function renderCardsCatalog() {
   const firestoreCardBg = resolveMediaUrl('blog/firestore/firestore-classroom-bg.webp');
   return `
     <div class="other-catalog-container">
+      <header class="page-hero">
+        <div class="page-hero-eyebrow">Articles · Projects · Tutorials</div>
+        <h1 class="page-hero-title">Блог</h1>
+      </header>
       <div class="other-cards-grid">
         <!-- 2D Combat Engine, Procedural Arena & Web Studio card -->
         <a href="#/blog/sprite-gear-pipeline" class="other-card sprite-gear-card" id="cardSpriteGearPipeline">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge orange">
+              <span class="other-card-badge tone-red">
                 <i class="fa-solid fa-dungeon"></i> Canvas 2D, Node &amp; Python
               </span>
               <span class="other-card-time">
@@ -123,7 +127,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -133,7 +137,7 @@ function renderCardsCatalog() {
         <a href="#/blog/python-gtts" class="other-card python-gtts-card" id="cardPythonGtts">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge blue">
+              <span class="other-card-badge tone-blue">
                 <i class="fa-brands fa-python"></i> Python &amp; ИИ
               </span>
               <span class="other-card-time">
@@ -150,7 +154,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -160,7 +164,7 @@ function renderCardsCatalog() {
         <a href="#/blog/blender-blueprints" class="other-card blender-card" id="cardBlenderBlueprints" style="--blender-card-bg: url('${blenderCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge green">
+              <span class="other-card-badge tone-magenta">
                 <i class="fa-solid fa-cubes"></i> Blender &amp; Python
               </span>
               <span class="other-card-time">
@@ -177,7 +181,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -186,7 +190,7 @@ function renderCardsCatalog() {
         <a href="#/blog/mellowfin" class="other-card mellowfin-card" id="cardMellowfin">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge blue">
+              <span class="other-card-badge tone-lime">
                 <i class="fa-solid fa-fish"></i> Python, SciPy &amp; Canvas 2D
               </span>
               <span class="other-card-time">
@@ -203,7 +207,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -213,7 +217,7 @@ function renderCardsCatalog() {
         <a href="#/blog/stonktrooper" class="other-card stonktrooper-card" id="cardStonktrooper">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge green">
+              <span class="other-card-badge tone-green">
                 <i class="fa-solid fa-briefcase"></i> Cloudflare &amp; Google
               </span>
               <span class="other-card-time">
@@ -230,7 +234,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -240,7 +244,7 @@ function renderCardsCatalog() {
         <a href="#/blog/world-and-lots" class="other-card world-card" id="cardWorldLots">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge blue">
+              <span class="other-card-badge tone-gold">
                 <i class="fa-solid fa-earth-europe"></i> Three.js, H3 &amp; WebCrypto
               </span>
               <span class="other-card-time">
@@ -257,7 +261,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -267,7 +271,7 @@ function renderCardsCatalog() {
         <a href="#/blog/nft-generator" class="other-card nft-card" id="cardNftGenerator" style="--nft-card-bg: url('${nftCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge orange">
+              <span class="other-card-badge tone-purple">
                 <i class="fa-solid fa-cube"></i> Canvas &amp; Алгоритми
               </span>
               <span class="other-card-time">
@@ -284,7 +288,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -294,7 +298,7 @@ function renderCardsCatalog() {
         <a href="#/blog/charts" class="other-card charts-card" id="cardCharts" style="--charts-card-bg: url('${chartsCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge blue">
+              <span class="other-card-badge tone-teal">
                 <i class="fa-solid fa-chart-line"></i> Визуализация на данни
               </span>
               <span class="other-card-time">
@@ -311,7 +315,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>
@@ -321,7 +325,7 @@ function renderCardsCatalog() {
         <a href="#/blog/firestore-collections" class="other-card firestore-card" id="cardFirestoreClassroom" style="--firestore-card-bg: url('${firestoreCardBg}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
-              <span class="other-card-badge green">
+              <span class="other-card-badge tone-orange">
                 <i class="fa-solid fa-database"></i> Firebase &amp; Firestore
               </span>
               <span class="other-card-time">
@@ -338,7 +342,7 @@ function renderCardsCatalog() {
 
             <div class="other-card-footer">
               <span class="other-card-cta">
-                Прочети <i class="fa-solid fa-arrow-right"></i>
+                Прочети
               </span>
             </div>
           </div>

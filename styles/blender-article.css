@@ -30,11 +30,6 @@
 }
 .other-card.blender-card:hover::before { transform: scale(1.05); filter: brightness(1.08); }
 .other-card.blender-card:hover { border-color: #48e868; box-shadow: 0 16px 36px rgba(72, 232, 104, 0.22); }
-.blender-card .other-card-badge.green {
-  background: rgba(10, 40, 22, 0.85);
-  border-color: rgba(72, 232, 104, 0.7);
-  color: #b8f5c9;
-}
 .blender-article, .blender-article p, .blender-article li { font-family: 'Nunito', sans-serif; }
 .blender-article { --tut-text: var(--text-main); --tut-muted: var(--text-muted); }
 .blender-section { margin: 36px 0 48px; scroll-margin-top: 90px; }

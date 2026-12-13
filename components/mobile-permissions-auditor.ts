@@ -32,7 +32,7 @@ export function render(comp: ComponentData) {
       id: 'photofx',
       name: 'PhotoFX Studio (Фоторедактор)',
       category: 'Фотография и видео',
-      icon: 'fas fa-wand-magic-sparkles',
+      icon: 'fas fa-camera',
       iconColor: '#ec4899',
       initialScore: 55,
       initialLevel: 'warning',
@@ -95,7 +95,7 @@ export function render(comp: ComponentData) {
       <!-- App Selection Selector -->
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.25rem;">
         ${apps.map((app, idx) => `
-          <button type="button" class="perm-app-btn ${idx === 0 ? 'active' : ''}" data-app="${app.id}" style="width: 100%; min-height: 58px; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid ${idx === 0 ? 'var(--accent-blue, #3b82f6)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? '#eff6ff' : '#ffffff'}; color: ${idx === 0 ? '#1d4ed8' : 'var(--text-color, #1e293b)'}; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease; text-align: left;">
+          <button type="button" class="perm-app-btn ${idx === 0 ? 'active' : ''}" data-app="${app.id}" style="width: 100%; min-height: 58px; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid ${idx === 0 ? 'var(--btn-sel-border)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? 'var(--btn-sel-bg)' : '#ffffff'}; color: ${idx === 0 ? 'var(--btn-sel-text)' : 'var(--text-color, #1e293b)'}; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease; text-align: left;">
             <i class="${app.icon}" style="color: ${app.iconColor};"></i>
             <span>${esc(app.name)}</span>
           </button>
@@ -258,9 +258,9 @@ export function init(comp: ComponentData) {
         b.style.borderColor = 'var(--border-color, #e2e8f0)';
         b.style.color = 'var(--text-color, #1e293b)';
       });
-      btn.style.background = '#eff6ff';
-      btn.style.borderColor = 'var(--accent-blue, #3b82f6)';
-      btn.style.color = '#1d4ed8';
+      btn.style.background = 'var(--btn-sel-bg)';
+      btn.style.borderColor = 'var(--btn-sel-border)';
+      btn.style.color = 'var(--btn-sel-text)';
 
       appCards.forEach(card => {
         card.style.display = card.getAttribute('data-app-card') === appId ? 'block' : 'none';

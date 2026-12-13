@@ -3,7 +3,7 @@
 body {
     margin: 0;
     background-color: #f4f7f6;
-    color: #11101d;
+    color: #111111;
 }
 
 html body.tools-embedded .tools-page-shell {
@@ -11,7 +11,7 @@ html body.tools-embedded .tools-page-shell {
 }
 
 .tools-showcase {
-    --ts-dark: #11101d;
+    --ts-dark: #111111;
     --ts-orange: #f17a3e;
     --ts-page-bg: #f4f7f6;
     --ts-card-bg: #ffffff;
@@ -28,7 +28,7 @@ html body.tools-embedded .tools-page-shell {
 .tools-header {
     max-width: 1200px;
     margin: 0 auto 44px;
-    text-align: left;
+    text-align: center;
 }
 
 .tools-eyebrow {
@@ -50,10 +50,10 @@ html body.tools-embedded .tools-page-shell {
 }
 
 .tools-grid {
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -61,13 +61,14 @@ html body.tools-embedded .tools-page-shell {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 332px;
-    padding: 24px;
-    background: var(--ts-card-bg);
-    border: 1px solid var(--ts-border);
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    color: var(--ts-dark);
+    min-height: 460px;
+    padding: 18px;
+    container-type: inline-size;
+    overflow: hidden;
+    border: 0 solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    color: #ffffff;
     text-decoration: none;
     text-align: left;
     cursor: pointer;
@@ -75,99 +76,124 @@ html body.tools-embedded .tools-page-shell {
 }
 
 .tool-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(241, 122, 62, 0.3);
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.10);
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28);
 }
 
-.tool-mark {
-    width: 64px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
-    border-radius: 16px;
-    background: #f4f7f6;
-    color: var(--ts-dark);
-    font-size: 1.55rem;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+/* a close-up of the tool over the whole card, darkened downwards in the colour of its category, as in the blog */
+.tool-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgb(var(--tint));
+    background-image:
+        linear-gradient(180deg, rgba(var(--tint), 0.12) 0%, rgba(var(--tint), 0.34) 30%, rgba(var(--tint), 0.88) 50%, rgba(var(--tint), 0.97) 74%, rgb(var(--tint)) 100%),
+        var(--tool-bg, none);
+    background-size: cover;
+    background-position: center top;
+    /* lifted a little, so the dark button stays visible on the card */
+    box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-.tool-card:hover .tool-mark {
-    background: rgba(241, 122, 62, 0.12);
-    color: var(--ts-orange);
+.tool-card:hover::before {
     transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+/* the outline is painted over the picture, so nothing shows between it and the rounded corner */
+.tool-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid;
+    border-color: inherit;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.tool-card > :not(.tool-lock-badge) {
+    position: relative;
 }
 
 .tool-category {
-    margin-bottom: 6px;
-    color: var(--ts-orange);
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: auto;
+    padding: 4px 10px;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
 }
 
 .tool-name {
     margin: 0 0 10px;
-    color: var(--ts-dark);
-    font-size: 1.32rem;
-    font-weight: 700;
+    color: #ffffff;
+    font-size: min(1.32rem, 10cqw); /* a long word still fits on a narrow card */
+    font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.025em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 .tool-description {
     margin: 0;
-    color: var(--ts-text);
+    color: #e2e8f0;
     font-size: 0.9rem;
     line-height: 1.55;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
 }
 
 .tool-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: auto;
-    padding-top: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .tool-tag {
     display: inline-flex;
     align-items: center;
     padding: 5px 10px;
-    background: #f4f7f6;
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 20px;
-    color: var(--ts-text);
+    color: #e2e8f0;
     font-size: 0.72rem;
     font-weight: 600;
 }
 
 .tool-action {
-    display: flex;
+    display: inline-flex;
+    align-self: flex-start;
     align-items: center;
-    justify-content: space-between;
+    gap: 10px;
     margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--ts-border);
-    color: var(--ts-dark);
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 18px;
+    background: #f17a3e;
+    border: 2px solid #f17a3e;
+    border-radius: 12px;
+    color: #ffffff;
     font-size: 0.84rem;
-    font-weight: 700;
-    transition: color 0.2s ease;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.tool-card:hover .tool-action {
-    color: var(--ts-orange);
-}
-
-.tool-action-arrow {
-    font-size: 0.95rem;
-    transition: transform 0.2s ease;
-}
-
-.tool-card:hover .tool-action-arrow {
-    transform: translateX(4px);
+.tool-action:hover {
+    background: #111111;
+    border-color: #111111;
 }
 
 .tool-lock-badge {

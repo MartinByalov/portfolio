@@ -36,14 +36,12 @@ function renderImageBlock(b: any) {
   if (isVideo) {
     const posterAttr = b.poster ? ' poster="' + esc(b.poster) + '"' : '';
     const onError = 'window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)';
-    return '<figure class="lb-image">'
+    return '<figure class="lb-image' + (b.col ? ' lb-col' : '') + '">'
       + '<video class="lesson-video-gif" src="' + esc(b.src) + '" data-media-src="' + esc(b.src) + '"' + posterAttr + ' aria-label="' + esc(b.alt || '') + '" autoplay loop muted playsinline preload="auto" disablepictureinpicture onerror="' + onError + '"></video>'
-      + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
       + '</figure>';
   }
-  return '<figure class="lb-image">'
+  return '<figure class="lb-image' + (b.col ? ' lb-col' : '') + '">'
     + '<img src="' + esc(b.src) + '" data-media-src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '" loading="lazy" onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)">'
-    + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
     + '</figure>';
 }
 
@@ -94,7 +92,6 @@ function renderImagePlaceholderBlock(b: any) {
       + '<div class="lesson-micro-title">' + esc(displayTitle) + '</div>'
       + (displayFile ? '<div class="lesson-micro-path" title="Очакван файл: ' + esc(displayFile) + '"><i class="' + fileIcon + '" style="margin-right: 4px;"></i>' + esc(fileName || displayFile) + '</div>' : '')
       + '</div>'
-      + (!hideMetadata && (cleanDesc || displayFile) ? '<div class="lesson-micro-caption">' + (cleanDesc ? esc(cleanDesc) : '') + (fileName ? '<span class="lesson-media-file-tag" title="Очакван файл"><i class="' + fileIcon + '"></i> Файл: ' + esc(fileName) + '</span>' : '') + '</div>' : '')
       + '</div>'
       + '</div>';
   }
@@ -106,8 +103,9 @@ function renderImagePlaceholderBlock(b: any) {
     : '';
 
   const side = Number(b.side) || 0;
+  const fill = b.fill === true ? ' lb-image-fill' : '';
 
-  return '<figure class="lb-image image-placeholder-wrapper' + (side ? ' lesson-media-side' : '') + '" style="margin: 1.5rem 0; text-align: center;' + (side ? ' --side: ' + side + 'px;' : '') + '">'
+  return '<figure class="lb-image image-placeholder-wrapper' + (side ? ' lesson-media-side' : '') + fill + '" style="margin: 1.5rem 0; text-align: center;' + (side ? ' --side: ' + side + 'px;' : '') + '">'
     + fullMediaEl
     + '<div class="lesson-image-placeholder">'
     + '<div class="placeholder-badge"><i class="' + (isVideo ? 'fas fa-film' : 'fas fa-camera') + '"></i> ' + esc(stepText)
@@ -122,7 +120,6 @@ function renderImagePlaceholderBlock(b: any) {
     + '</div>'
     + '</div>'
     + '</div>'
-    + (!hideMetadata && (label || cleanDesc) ? '<figcaption class="image-placeholder-caption" style="margin-top: 0.6rem; font-size: 0.88rem; color: #64748b;"><strong>' + esc(label) + '</strong>' + (cleanDesc ? ' - ' + esc(cleanDesc) : '') + (fileName ? '<span class="lesson-media-file-tag" title="Очакван файл"><i class="' + fileIcon + '"></i> Файл: ' + esc(fileName) + '</span>' : '') + '</figcaption>' : '')
     + '</figure>';
 }
 
@@ -159,11 +156,48 @@ function renderVizBlock(b: any) {
       + '</div>';
   }).join(split ? '' : '<div class="viz-link">&#8594;</div>');
 
-  return '<div class="lb-viz"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
+  return '<div class="lb-viz' + (b.col ? ' lb-col' : '') + '"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
     + (b.title ? '<div class="lb-viz-title">' + esc(b.title) + '</div>' : '')
     + (flow ? '<div class="viz-flow">' + esc(flow) + '</div>' : '')
     + '<div class="viz-nodes' + (split ? ' split' : '') + '">' + nodeHtml + '</div>'
     + '</div>';
+}
+
+// Text on the left, its picture on the right (stacked on narrow screens)
+function renderBesideBlock(b: any): string {
+  const body: string = (b.body || []).map(renderBlock).join('');
+  const media: string = b.media ? renderBlock(b.media) : '';
+  return '<div class="lb-beside"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
+    + '<div class="lb-beside-main">' + body + '</div>'
+    + '<div class="lb-beside-media">' + media + '</div>'
+    + '</div>';
+}
+
+// Picks the picture column width at which the picture and the text are closest to the same height
+function fitBeside(el: HTMLElement) {
+  const main = el.querySelector<HTMLElement>(':scope > .lb-beside-main');
+  const media = el.querySelector<HTMLElement>(':scope > .lb-beside-media');
+  if (!main || !media) return;
+  let lastWidth = 0;
+  const fit = () => {
+    const width = el.clientWidth;
+    if (!width) return;
+    lastWidth = width;
+    el.style.removeProperty('--beside-media');
+    let best = 0, bestDiff = Infinity;
+    for (let share = 0.36; share <= 0.58; share += 0.01) {
+      const px = Math.round(width * share);
+      el.style.setProperty('--beside-media', px + 'px');
+      const diff = Math.abs(main.offsetHeight - media.offsetHeight);
+      if (diff < bestDiff) { best = px; bestDiff = diff; }
+    }
+    el.style.setProperty('--beside-media', best + 'px');
+  };
+  // fires also when a closed accordion item is opened
+  new ResizeObserver(() => { if (el.clientWidth !== lastWidth) fit(); }).observe(el);
+  media.addEventListener('load', fit, true);
+  media.addEventListener('loadeddata', fit, true);
+  document.fonts?.ready.then(fit);
 }
 
 function renderSubsectionBlock(b: any) {
@@ -195,7 +229,7 @@ function renderQuizBlock(b: any) {
       + '</label>'
     ).join('');
 
-    const qText = /^\d+[\.\)]\s*/.test(q.question) ? formatInline(q.question) : (qi + 1) + '. ' + formatInline(q.question);
+    const qText = '<span class="matching-num">' + (qi + 1) + '</span><span>' + formatInline(String(q.question).replace(/^\s*\d+[\.\)]\s*/, '')) + '</span>';
     const expl = q.explanation
       ? '<div class="quiz-explanation" style="display:none;"><i class="fas fa-lightbulb"></i> <span>' + formatInline(q.explanation) + '</span></div>'
       : '';
@@ -207,8 +241,8 @@ function renderQuizBlock(b: any) {
       + '</div>';
   }).join('');
 
-  return '<form class="quiz-form"' + (b.id ? ' id="' + esc(b.id) + '-form"' : '') + '>'
-    + (b.title ? '<h4 class="quiz-block-title">' + esc(b.title) + '</h4>' : '')
+  return '<form class="quiz-form quiz-task"' + (b.id ? ' id="' + esc(b.id) + '-form"' : '') + '>'
+    + (b.title ? '<header class="quiz-task-header"><h3>' + esc(b.title) + '</h3></header>' : '')
     + questions
     + '<div class="quiz-actions">'
     + '<button type="button" class="btn-activity quiz-submit">Провери</button>'
@@ -325,6 +359,7 @@ function renderBlock(b: any) {
     case 'media-types':
     case 'video':                  return renderRichBlock(b);
     case 'subsection':             return renderSubsectionBlock(b);
+    case 'beside':                 return renderBesideBlock(b);
     case 'quiz':                   return renderQuizBlock(b);
     case 'interactive-matching':   return InteractiveMatching.render(b);
     case 'interactive-fill':       return InteractiveFill.render(b);
@@ -400,6 +435,10 @@ function initBlock(b: any, root: HTMLElement) {
   if (b.type === 'subsection' && Array.isArray(b.content)) {
     b.content.forEach((subB: any) => initBlock(subB, root));
   }
+  if (b.type === 'beside') {
+    (b.body || []).forEach((subB: any) => initBlock(subB, root));
+    if (b.media) initBlock(b.media, root);
+  }
 }
 
 export function init(comp: ComponentData) {
@@ -419,4 +458,5 @@ export function init(comp: ComponentData) {
   (comp.items || []).forEach((it: any) => {
     (it.content || []).forEach((b: any) => initBlock(b, root));
   });
+  root.querySelectorAll<HTMLElement>('.lb-beside').forEach(fitBeside);
 }

@@ -21,7 +21,7 @@ const POPUP_STYLE = `
   .tool-popup-overlay.open .tool-popup { transform: scale(1); }
   .tool-popup-header {
     display: flex; align-items: center; gap: 10px;
-    padding: 10px 16px; background: #1d1b31; color: #fff;
+    padding: 10px 16px; background: #111111; color: #fff;
   }
   .tool-popup-header i { font-size: 1.1rem; }
   .tool-popup-title { font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -201,7 +201,7 @@
         {
           "id": "task-checklist-item",
           "title": "Чек-лист",
-          "tone": "orange",
+          "tone": "magenta",
           "icon": "fas fa-list-check",
           "variant": "checklist",
           "defaultOpen": false,
@@ -230,7 +230,7 @@
       "icon": "fas fa-comments",
       "text": "Дискусия",
       "modalTarget": "discussion-modal-practice",
-      "tone": "purple",
+      "tone": "lime",
       "variant": "discussion",
       "skipNav": true
     },
@@ -254,7 +254,7 @@
         {
           "id": "section-checkpoint-test",
           "title": "Бързи 5 въпроса",
-          "tone": "green",
+          "tone": "teal",
           "icon": "fas fa-bolt",
           "skipNav": true,
           "content": [

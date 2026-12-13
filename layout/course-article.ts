@@ -1,6 +1,7 @@
 // Course pages (lesson JSON with style "article") rendered in the same visual style as the blog posts
 
 import { escapeText, formatInline, formatParagraphs } from '../utils/course-text.js';
+import { initAccordion } from '../components/accordion-behavior.js';
 import { renderComponent, initComponent } from '../renderer/registry.js';
 import * as store from '../utils/course-store.js';
 import * as python from '../utils/python-runner.js';
@@ -8,13 +9,12 @@ import * as python from '../utils/python-runner.js';
 // Quiz options sit in two columns when every one of them is this short
 const SHORT_OPTION = 28;
 // Steps go through this many colours (ca-tone-0 and up in the stylesheet), then start over
-const STEP_TONES = 10;
 
 const stripNumber = (title: string) => String(title || '').replace(/^\d+(\.\d+)*\.?\s+/, '');
 
 function card(title: string, body: string, id?: string) {
   return `<div class="step-block"${id ? ` id="${escapeText(id)}"` : ''}>
-    <div class="step-head"><h3>${formatInline(title)}</h3></div>
+    ${title ? `<div class="step-head"><h3>${formatInline(title)}</h3></div>` : ''}
     <div class="step-body">${body}</div>
   </div>`;
 }
@@ -127,7 +127,7 @@ function initQuizzes() {
 
 function renderBlock(block: any, context: any) {
   switch (block.type) {
-    case 'card': return card(block.title, block.body.map((b: any) => renderBlock(b, context)).join(''), block.id);
+    case 'card': return `<div class="lb-subsection"${block.id ? ` id="${escapeText(block.id)}"` : ''}><h4 class="lb-subsection-heading">${formatInline(block.title)}</h4>${block.body.map((b: any) => renderBlock(b, context)).join('')}</div>`;
     // a text with "content" is the white text box of the lessons, as in the opening of a grade 8 lesson
     case 'text': return block.content ? renderComponent(block) : formatParagraphs(block.text);
     case 'table': return table(block);
@@ -169,31 +169,20 @@ function collectAccordionNavItems(components: any[] = []) {
   return nav;
 }
 
-export function build(article: any, { withSidebar = false } = {}) {
+// The page is laid out like the 8th grade lessons: title, goal and the sections in one accordion
+export function build(article: any) {
   const sections = article.sections || [];
   let step = 0;
-  const pills: any[] = [];
-  const navItems = [];
-  const body = sections.map((s: any) => {
+  const navItems: any[] = [];
+  const items = sections.map((s: any, i: number) => {
     const cleanTitle = stripNumber(s.title);
-    const title = formatInline(cleanTitle);
-    let badge = '';
-    // the whole step takes one colour: its badge and everything marked inside the section
-    let tone = '';
-    // Only content sections are numbered steps; tasks and questions carry no badge
-    if (s.kind === 'content') {
-      step += 1;
-      tone = ` ca-step ca-tone-${(step - 1) % STEP_TONES}`;
-      badge = `<span class="sh-badge ca-badge">Стъпка ${step}</span>`;
-      pills.push(`<a href="#${escapeText(s.id)}" class="tut-header-pill">${step}. ${escapeText(cleanTitle)}</a>`);
-      navItems.push({ id: s.id, label: `${step}. ${cleanTitle}` });
-    } else if (s.id && cleanTitle) {
-      navItems.push({ id: s.id, label: cleanTitle });
-    }
-    return `<section class="tut-section gp-section${tone}" id="${escapeText(s.id)}">
-      <div class="sh">${badge}<h2>${title}</h2><div class="line"></div></div>
-      ${(s.blocks || []).map((b: any) => renderBlock(b, { courseId: article.courseId, id: article.id, sectionId: s.id })).join('')}
-    </section>`;
+    // only content sections are numbered; tasks and questions keep their own title
+    const label = s.kind === 'content' ? `${++step}. ${cleanTitle}` : cleanTitle;
+    if (s.id && label) navItems.push({ id: s.id, label });
+    return `<div class="accordion-item${i === 0 ? ' active' : ''}" id="${escapeText(s.id)}">
+      <div class="accordion-header"><span class="card-title">${formatInline(label)}</span><i class="fas fa-chevron-down card-icon-mini"></i></div>
+      <div class="accordion-content">${(s.blocks || []).map((b: any) => renderBlock(b, { courseId: article.courseId, id: article.id, sectionId: s.id })).join('')}</div>
+    </div>`;
   }).join('');
 
   navItems.push(...collectAccordionNavItems(article.components));
@@ -201,65 +190,23 @@ export function build(article: any, { withSidebar = false } = {}) {
   const introHtml = (article.intro || []).map((b: any) => renderBlock(b, { courseId: article.courseId, id: article.id })).join('');
   const componentsHtml = (article.components || []).map(renderComponent).join('');
 
-  if (withSidebar) {
-    const goalHtml = article.goal
-      ? `<div class="lesson-goal-line tone-orange tag-goal" style="margin-bottom: 24px;"><span class="lesson-goal-ico"><i class="fas fa-bullseye"></i></span><span class="lesson-goal-text"><strong>Цел:</strong> ${formatInline(article.goal)}</span></div>`
-      : '';
-    const mainHtml = `
-      <div class="course-article course-${escapeText(article.courseId)} ca-with-sidebar">
-        <header class="tut-header ${escapeText(article.themeClass || 'theme-blue')}" style="margin-top: 0; margin-bottom: 26px; max-width: 100%;">
-          <div class="tut-header-inner">
-            <div class="tut-header-logo"><i class="${escapeText(article.icon || 'fa-solid fa-code')}" aria-hidden="true"></i></div>
-            <div>
-              <div class="tut-header-meta">${escapeText(article.meta || '')}</div>
-              <h1>${escapeText(stripNumber(article.title))}</h1>
-            </div>
-          </div>
-        </header>
-        ${goalHtml}
-        <div class="lesson-body">
-          <div class="tut-main">
-            ${introHtml}
-            ${body}
-            ${componentsHtml}
-          </div>
-        </div>
+  const mainHtml = `
+    <div class="course-article course-${escapeText(article.courseId)} ca-with-sidebar">
+      <div class="course-header-info">
+        <span class="sidebar-badge-inline">${escapeText(String(article.meta || '').replaceAll(' // ', ' · '))}</span>
+        <h1 class="page-title">${escapeText(stripNumber(article.title))}</h1>
+        ${article.goal ? `<div class="lesson-goal-line tone-orange tag-goal" style="margin-top: 1rem;"><span class="lesson-goal-ico"><i class="fas fa-bullseye"></i></span><span class="lesson-goal-text"><strong>Цел:</strong> ${formatInline(article.goal)}</span></div>` : ''}
       </div>
-    `;
-    return { navItems, mainHtml };
-  }
-
-  const html = `
-    <div class="tutorial-view-container game-article course-article course-${escapeText(article.courseId)}">
-      <div class="tutorial-top-bar">
-        <a href="#/course/${escapeText(article.courseId)}" class="tutorial-back-btn">
-          <i class="fa-solid fa-arrow-left"></i> Обратно
-        </a>
-      </div>
-
-      <header class="tut-header ${escapeText(article.themeClass || 'theme-blue')}">
-        <div class="tut-header-inner">
-          <div class="tut-header-logo"><i class="${escapeText(article.icon || 'fa-solid fa-code')}" aria-hidden="true"></i></div>
-          <div>
-            <div class="tut-header-meta">${escapeText(article.meta || '')}</div>
-            <h1>${escapeText(stripNumber(article.title))}</h1>
-            <div class="tut-header-nav" aria-label="Раздели на публикацията">${pills.join('')}</div>
-          </div>
-        </div>
-      </header>
-
-      <main class="tut-main">
+      <div class="lesson-body">
         ${introHtml}
-        ${body}
+        <section class="component accordion items-stretch" data-title-align="left" id="lesson-sections">
+          <div class="accordion">${items}</div>
+        </section>
         ${componentsHtml}
-      </main>
+      </div>
     </div>
   `;
-  return { navItems, mainHtml: html };
-}
-
-export function render(article: any) {
-  return build(article, { withSidebar: false }).mainHtml;
+  return { navItems, mainHtml };
 }
 
 // The blocks this page draws itself; everything else comes from the component registry
@@ -310,6 +257,13 @@ export function init(article: any) {
     if (block.type === 'interactive-checklist') keepChecklist(article, block);
   });
   (article.components || []).forEach(initComponent);
+  const accordion = document.querySelector<HTMLElement>('#lesson-sections > .accordion');
+  if (accordion) {
+    initAccordion(accordion);
+    accordion.querySelectorAll<HTMLElement>(':scope > .accordion-item').forEach(item => {
+      item.querySelector<HTMLElement>(':scope > .accordion-content')!.style.display = item.classList.contains('active') ? 'block' : 'none';
+    });
+  }
   keepTaskSteps(article);
   initQuizzes();
 }

@@ -462,7 +462,7 @@ export default function App() {
           onDeleteLesson={handleDeleteLesson}
         />
       ) : (
-        <div className="w-screen h-screen flex flex-col bg-[#f4f7f6] text-[#1d1b31] overflow-hidden font-sans">
+        <div className="w-screen h-screen flex flex-col bg-[#f4f7f6] text-[#111111] overflow-hidden font-sans">
           {mode === 'presentation' ? (
             <PresentationView
               lesson={lesson}

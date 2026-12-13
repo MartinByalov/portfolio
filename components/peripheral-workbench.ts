@@ -186,14 +186,14 @@ export function render(comp: ComponentData) {
         }
 
         .pwb-select-btn:hover:not(:disabled) {
-          border-color: #2563eb;
-          color: #1d4ed8;
-          background: #eff6ff;
+          border-color: var(--btn-sel-border);
+          color: var(--btn-sel-text);
+          background: var(--btn-sel-bg);
         }
 
         .pwb-select-btn.active {
-          background: #2563eb;
-          border-color: #1d4ed8;
+          background: var(--btn-solid);
+          border-color: var(--btn-solid);
           color: #ffffff;
         }
 

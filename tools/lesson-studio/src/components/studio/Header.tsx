@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-[58px] bg-[#1d1b31] text-white border-b border-white/10 pr-5 flex items-center justify-between select-none shrink-0 z-20 shadow-sm">
+    <header className="h-[58px] bg-[#111111] text-white border-b border-white/10 pr-5 flex items-center justify-between select-none shrink-0 z-20 shadow-sm">
       {/* Left: Width matched to SceneNavigator (w-64 = 256px) so right edge aligns with Slides column */}
       <div className="w-64 shrink-0 h-full pl-3 pr-2.5 border-r border-white/15 flex items-center gap-2 min-w-0">
         <button

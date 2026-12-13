@@ -144,7 +144,7 @@ export function render(comp: ComponentData) {
           font-weight: 700;
           color: #0369a1;
           background: #f0f9ff;
-          border-left: 4px solid #0284c7;
+
           padding: 8px 12px;
           border-radius: 0 8px 8px 0;
           margin-bottom: 0;
@@ -182,7 +182,7 @@ export function render(comp: ComponentData) {
         }
 
         .osc-target-btn:hover:not(:disabled) {
-          border-color: #3b82f6;
+          border-color: var(--btn-sel-border);
           background: #f8fafc;
           transform: translateY(-2px);
           box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);

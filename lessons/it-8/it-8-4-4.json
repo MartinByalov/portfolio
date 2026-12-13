@@ -1,0 +1,320 @@
+{
+  "id": "it-8-4-4",
+  "slug": "it-8-ai-in-programming-practice",
+  "title": "Урок 4.4: Приложение на ИИ в програмирането (упражнение)",
+  "grade": 8,
+  "subject": "Информационни технологии",
+  "goal": "Учениците инсталират и импортират външни модули за изкуствен интелект в Python (gTTS), трансформират текст в говор, различават отпечатване с print() от връщане на стойност с return и създават функция say(text, language) за озвучаване на програми чрез поток в оперативната памет.",
+  "layout": {
+    "type": "lesson",
+    "accordion": {
+      "itemsAlign": "stretch",
+      "titleAlign": "left",
+      "singleOpen": false
+    }
+  },
+  "components": [
+    {
+      "type": "text",
+      "id": "l44-hero-intro",
+      "content": "В този практически урок ще използвате скриптовия език **Python** и библиотеката **gTTS (Google Text-to-Speech)**, за да превърнете текста в реч - от записването на звуков файл <code>.mp3</code> до изграждането на собствена функция <code>say(text, language)</code> в оперативната памет."
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-plan",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false
+      },
+      "items": [
+        {
+          "id": "section-gtts-module",
+          "title": "1. Модули за ИИ и синтез на реч с gTTS (Задачи 1, 2 и 3)",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s1-text",
+              "content": "• **Вградени срещу външни модули:** модули като <code>turtle</code> и <code>random</code> са част от стандартния пакет на **интерпретатора**, докато <code>gtts</code> се инсталира допълнително (напр. в **Thonny** от **Tools -> Manage packages...**).<br>• **Два начина за импортиране:** при <code>import gtts</code> извикваме функцията с префикс <code>gtts.gTTS(...)</code>, а при <code>from gtts import *</code> - директно с <code>gTTS(...)</code>.<br>• **Функцията gTTS():** <code>gTTS(text, lang='en', slow=False)</code> приема текст, код на език (<code>'en'</code> по подразбиране или <code>'bg'</code>) и скорост на четене (<code>slow=False</code> или <code>slow=True</code>), а <code>.save('hello.mp3')</code> записва аудио файла."
+            },
+            {
+              "type": "concept-media-grid",
+              "id": "s1-media-grid",
+              "items": [
+                {
+                  "title": "Инсталиране на пакета gtts в среда за програмиране",
+                  "description": "Задача 1: Инсталиране на външната библиотека gtts през мениджъра на пакети в Thonny, Mu Editor или PyCharm.",
+                  "image": {
+                    "src": "it-8/it-8-4-4/ide-install-gtts.webp",
+                    "label": "Инсталиране на външната библиотека gtts в Python IDE",
+                    "badge": "Задача 1",
+                    "icon": "fas fa-box-open",
+                    "alt": "Прозорец за управление на пакети в Thonny и PyCharm при търсене и инсталиране на библиотеката gtts",
+                    "description": "Екранна снимка на мениджъра на пакети в среда за разработка (Thonny -> Tools -> Manage packages) с избран пакет gTTS от хранилището PyPI и бутон Install."
+                  }
+                },
+                {
+                  "title": "Генериране на звуков файл hello.mp3 с gTTS()",
+                  "description": "Задача 2 и 3: Изпълнение на скрипта за синтез на реч и поява на готовия файл hello.mp3 в папката на проекта.",
+                  "image": {
+                    "src": "it-8/it-8-4-4/gtts-hello-mp3-project.webp",
+                    "label": "Програмен код с gTTS и генериран файл hello.mp3",
+                    "badge": "Задача 2 и 3",
+                    "icon": "fas fa-file-audio",
+                    "alt": "Редактор на Python код със скрипта за gTTS и файловия списък на проекта с генерирания файл hello.mp3",
+                    "description": "Илюстрация на Python скрипт с import gtts, output = gtts.gTTS('Hello from Bulgaria') и output.save('hello.mp3'), заедно с папката на проекта, в която е създаден звуковият файл hello.mp3."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ide-module-sim",
+              "id": "ide-module-sim-main",
+              "title": "Инсталиране на gtts в Thonny и синтез на реч в .mp3 файл",
+              "lead": "Инсталирайте пакета gtts през Tools -> Manage packages..., съгласувайте начина на импортиране с извикването на gTTS(), генерирайте .mp3 файла и го прослушайте."
+            }
+          ]
+        },
+        {
+          "id": "section-functions-return",
+          "title": "2. Дефиниране на функция: print() срещу return",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s2-text",
+              "content": "• **Потребителска функция (<code>def</code>):** именуван блок от код с входни параметри (напр. <code>def bigger(a, b):</code>), който може да се извиква многократно с различни аргументи.<br>• **Отпечатване с <code>print()</code>:** <strong>вградената функция</strong> <code>print(a, 'е по-голямо')</code> само показва текст на екрана, но не връща стойност към програмата (в променлива <code>x</code> се записва <code>None</code>).<br>• **Връщане на резултат с <code>return</code>:** във функцията <code>bigger2(a, b)</code> операторът <code>return a</code> или <code>return b</code> връща самото число, за да се запише в променлива (<code>x = bigger2(12, -25)</code>) или да участва в израз.<br><div class=\"callout-highlight-box\"><span>Когато резултатът от една функция трябва да се подаде към друга функция (например към гласовия модул), използваме <strong>return</strong> вместо <strong>print()</strong>.</span></div>"
+            },
+            {
+              "type": "return-trace-lab",
+              "id": "return-trace-lab-main",
+              "title": "Проследяване на функция ред по ред: print() срещу return",
+              "lead": "Изпълнете двете функции стъпка по стъпка и наблюдавайте какво се записва в променливата x в RAM паметта, след което поправете bigger2(a, b)."
+            }
+          ]
+        },
+        {
+          "id": "section-say-pipeline",
+          "title": "3. Поток в оперативната памет за функцията say(text, language) (Задачи 4 и 5)",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s3-text",
+              "content": "• **Защо без <code>.save()</code> на диска:** ако при всяко изречение записваме нов <code>.mp3</code> файл, папката се пълни с излишни файлове. Вместо това модулът <code>BytesIO</code> (от <code>io</code>) приема аудио данните като поток директно в **оперативната памет (RAM)**.<br>• **Ролята на <code>file.seek(0)</code>:** след записа чрез <code>output.write_to_fp(file)</code> указателят за четене стои в края на буфера. Командата <code>file.seek(0)</code> го връща в началото (байт 0), за да може <code>pygame.mixer.music.load(file, \"mp3\")</code> да прочете звука.<br>• **Цикъл за изчакване:** <code>while pygame.mixer.music.get_busy(): pygame.time.Clock().tick(10)</code> задържа програмата активна, докато възпроизвеждането приключи."
+            },
+            {
+              "type": "image-placeholder",
+              "id": "s3-pipeline-diagram",
+              "src": "it-8/it-8-4-4/bytesio-pygame-memory-pipeline.webp",
+              "label": "Поток на аудио данните в паметта при функцията say(text, language)",
+              "badge": "Схема",
+              "icon": "fas fa-diagram-project",
+              "alt": "Блок-схема на потока от данни във функцията say(text, language): gTTS синтез, запис в буфер BytesIO в RAM, връщане на указателя с file.seek(0) и възпроизвеждане чрез pygame.mixer",
+              "description": "Диаграма на 4-те етапа във функцията say(text, language): 1) gTTS(text, lang=language) синтезира речта; 2) output.write_to_fp(file) записва байтовете в RAM буфера BytesIO; 3) file.seek(0) връща четящата глава в началото на буфера; 4) pygame.mixer.music.load(file, 'mp3') и .play() възпроизвеждат звука през високоговорителите."
+            },
+            {
+              "type": "say-order-builder",
+              "id": "say-order-builder-main",
+              "title": "Подреждане на потока в паметта за функцията say(text, language)",
+              "lead": "Щракнете върху две команди, за да ги размените (или ползвайте стрелките), и натиснете „Изпробвай функцията say()“."
+            }
+          ]
+        },
+        {
+          "id": "section-voice-refactor",
+          "title": "4. Преобразуване на конзолни програми с функцията say() (Задача 6)",
+          "skipNav": false,
+          "content": [
+            {
+              "type": "text",
+              "id": "s4-text",
+              "content": "В **Задача 6** познатите конзолни програми се преобразуват така, че да изговарят резултата чрез <code>say(text, language)</code> вместо да го изписват с <code>print()</code>. Внимавайте за три типични грешки:<br>• **Числата се преобразуват в текст:** <code>gTTS</code> очаква текстов низ (<code>str</code>), затова числото се конкатенира чрез <code>str(a) + ' е по-голямо'</code>.<br>• **Два аргумента при извикване:** функцията <code>say(text, language)</code> изисква и текста, и кода на езика (напр. <code>say(\"Проба\", \"bg\")</code>).<br>• **Всички клонове на <code>if / else</code>:** заменете <code>print()</code> със <code>say()</code> във всяко разклонение на проверката."
+            },
+            {
+              "type": "voice-bug-inspector",
+              "id": "voice-bug-inspector-main",
+              "title": "Откриване на грешки при преобразуване на програми с функцията say()",
+              "lead": "Щракнете върху грешния ред директно в програмния прозорец, след което изберете правилната корекция и тествайте гласовия изход."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tag",
+      "id": "exercise-tag-l44",
+      "icon": "fas fa-dumbbell",
+      "text": "Упражнение",
+      "modalTarget": "exercise-modal-l44",
+      "tone": "green",
+      "variant": "exercise",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "exercise-modal-l44",
+      "title": "Практически задачи - Приложение на ИИ в програмирането",
+      "skipNav": true,
+      "resources": [
+        {
+          "name": "Задача_4 ( Изходен код на Python с gTTS, BytesIO и pygame )",
+          "url": "https://docs.google.com/document/d/1z8P4mBQxMel3MSIy3ZDG9N7FhKLLhl7-NBvT9lKW2hs/export?format=txt"
+        }
+      ],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изпълнете последователно практическите задачи в избраната среда за програмиране на Python (<b>Thonny</b>, <b>Mu Editor</b> или <b>PyCharm</b>):</p><ol><li><b>Задача 1 и Задача 2:</b> Създайте нов проект и инсталирайте библиотеката <code>gtts</code> (в Thonny: <b>Tools -&gt; Manage packages...</b>). Въведете и стартирайте кода:<br><code>import gtts</code><br><code>output = gtts.gTTS('Hello from Bulgaria')</code><br><code>output.save('hello.mp3')</code><br>Отворете папката на проекта и прослушайте генерирания звуков файл <code>hello.mp3</code>.</li><li><b>Задача 3:</b> Експериментирайте с допълнителните параметри на функцията <code>gTTS(text, lang='en', slow=False)</code> - задайте български текст с <code>lang='bg'</code> и изпробвайте бавно четене със <code>slow=True</code>.</li><li><b>Задача 4 и Задача 5:</b> Отворете кода от ресурса <b>„Задача_4“</b> (с модулите <code>gtts</code>, <code>BytesIO</code> и <code>pygame</code>). Преобразувайте кода във функция <code>def say(text, language):</code> с два параметъра, така че при извикване <code>say(\"Проба\", \"bg\")</code> програмата да изговаря текста директно без запис на файл върху диска.</li><li><b>Задача 6:</b> Отворете създавани до момента конзолни програми (например функцията <code>bigger(a, b)</code> за по-голямо от две числа) и ги преобразувайте така, че да използват функцията <code>say()</code> вместо <code>print()</code>.</li></ol></div>"
+    },
+    {
+      "type": "tag",
+      "id": "discussion-tag-l44",
+      "icon": "fas fa-comments",
+      "text": "Дискусия",
+      "modalTarget": "discussion-modal-l44",
+      "tone": "lime",
+      "variant": "discussion",
+      "skipNav": true
+    },
+    {
+      "type": "exercise-modal",
+      "id": "discussion-modal-l44",
+      "title": "Дискусия - Синтез на реч и функции в Python",
+      "skipNav": true,
+      "resources": [],
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Обсъдете и отговорете на въпросите:</p><ol><li>Каква е разликата между импортиране с <code>import gtts</code> и <code>from gtts import *</code> при извикването на функцията <code>gTTS()</code> в кода?</li><li>Защо във функцията <code>say(text, language)</code> използваме буфера <code>BytesIO()</code> и командата <code>file.seek(0)</code> в оперативната памет вместо <code>output.save('hello.mp3')</code>?</li><li>Кога в една функция е по-подходящо да използваме оператора <code>return</code> (като в <code>bigger2</code>) вместо вградената функция <code>print()</code>?</li></ol></div>"
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-trial",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false
+      },
+      "items": [
+        {
+          "id": "section-checkpoint-test",
+          "title": "Бързи 5 въпроса",
+          "tone": "teal",
+          "icon": "fas fa-bolt",
+          "skipNav": true,
+          "content": [
+            {
+              "type": "quiz",
+              "id": "quiz-it-8-4-4",
+              "questions": [
+                {
+                  "question": "При стартиране на програма с import gtts интерпретаторът на Python извежда грешка ModuleNotFoundError: No module named 'gtts'. Каква е причината?",
+                  "options": [
+                    "Библиотеката gtts е външна и трябва предварително да се инсталира през мениджъра на пакети в IDE или чрез pip install gtts",
+                    "Python не поддържа работа с текстови низове и аудио файлове",
+                    "Командата import е изписана с малки букви вместо с главни",
+                    "Файлът hello.mp3 вече съществува в папката на проекта"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "За разлика от вградените модули като turtle и random, библиотеката gtts е външна и се инсталира допълнително в средата за програмиране."
+                },
+                {
+                  "question": "Кой ред за създаване на обект в gTTS е синтактично правилен, ако в началото на програмата сме написали само import gtts?",
+                  "options": [
+                    "output = gtts.gTTS('Здравейте', lang='bg')",
+                    "output = gTTS('Здравейте', lang='bg')",
+                    "output = import.gTTS('Здравейте', lang='bg')",
+                    "output = save.gTTS('Здравейте', lang='bg')"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "При стандартен import gtts функциите от модула се извикват с префикса на модула и точка: gtts.gTTS(). Директно gTTS() се използва при from gtts import *."
+                },
+                {
+                  "question": "Каква е основната разлика между функциите bigger(a, b) с print() и bigger2(a, b) с оператора return?",
+                  "options": [
+                    "print() само показва текста на екрана, докато return връща изчислената стойност обратно към извикващия код, за да се запише в променлива или израз",
+                    "return работи само с отрицателни числа, а print() - само с положителни",
+                    "bigger2(a, b) не може да приема параметри в скобите",
+                    "Операторът return автоматично записва звуков файл .mp3 на твърдия диск"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Когато функцията връща резултат чрез return, върнатата стойност може да се присвои на променлива (x = bigger2(12, -25)) или да се подаде към друга функция."
+                },
+                {
+                  "question": "Каква е ролята на обекта BytesIO() и метода file.seek(0) във функцията say(text, language) от Задача 4 и 5?",
+                  "options": [
+                    "Съхраняват генерирания аудио поток в буфер в оперативната памет (RAM) и връщат указателя в началото му, за да се прочете от pygame.mixer без запис на файл върху диска",
+                    "Изтриват всички програми от твърдия диск след края на записа",
+                    "Превеждат автоматично текста от английски на български език",
+                    "Увеличават скоростта на интернет връзката към Google Translate"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "BytesIO създава виртуален файл в RAM паметта, а file.seek(0) връща четящата глава в байт 0 след записа, така че pygame.mixer да възпроизведе звука без временни файлове на диска."
+                },
+                {
+                  "question": "Защо във функцията say(text, language) след pygame.mixer.music.play() се поставя цикълът while pygame.mixer.music.get_busy():?",
+                  "options": [
+                    "За да изчака програмата, докато аудио възпроизвеждането приключи, вместо скриптът да спре веднага след стартирането на звука",
+                    "За да се повтаря аудио файлът безкрайно без спиране",
+                    "За да се компилира Python кодът до машинен файл .exe",
+                    "За да се инсталира автоматично библиотеката pygame"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Методът play() стартира звука асинхронно. Цикълът с get_busy() проверява дали миксерът все още възпроизвежда аудио и задържа програмата активна до края на изречението."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "id": "lesson-glossary",
+      "options": {
+        "itemsAlign": "stretch",
+        "titleAlign": "left",
+        "singleOpen": false,
+        "startClosed": true
+      },
+      "items": [
+        {
+          "id": "section-glossary",
+          "title": "Речник",
+          "tone": "dark",
+          "icon": "fas fa-book-bookmark",
+          "variant": "glossary",
+          "defaultOpen": false,
+          "content": [
+            {
+              "type": "glossary-list",
+              "id": "glossary-it-8-4-4",
+              "items": [
+                {
+                  "term": "Интерпретатор (Interpreter)",
+                  "definition": "Програма, която прочита, превежда и изпълнява изходния код на скриптов език (като Python) ред по ред в реално време."
+                },
+                {
+                  "term": "Вградена функция (Built-in Function)",
+                  "definition": "Функция, която е налична директно в стандартния език Python без нужда от импортиране на модул (например print(), input(), len())."
+                },
+                {
+                  "term": "Функция (Function)",
+                  "definition": "Обособен и именуван блок от програмен код (дефиниран с ключовата дума def в Python), който приема входни параметри, изпълнява конкретна задача и може да връща резултат чрез return."
+                },
+                {
+                  "term": "Модул / Библиотека (Module / Library)",
+                  "definition": "Файл или пакет с готови функции и класове, който се добавя в програмата чрез командата import (напр. вграденият turtle или външните gtts и pygame)."
+                },
+                {
+                  "term": "Синтез на реч (Text-to-Speech / gTTS)",
+                  "definition": "Технология с изкуствен интелект и библиотека за Python (Google Text-to-Speech), която преобразува писмен текст в естествено звучащ говор."
+                },
+                {
+                  "term": "Поток в паметта (BytesIO)",
+                  "definition": "Клас от стандартния модул io в Python, който позволява двоични данни (като MP3 аудио) да се записват и четат като буфер директно в оперативната памет (RAM) без създаване на файл на диска."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

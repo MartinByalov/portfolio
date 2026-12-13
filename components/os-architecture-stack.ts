@@ -58,211 +58,143 @@ export function render(comp: ComponentData) {
 
   const scenarios = comp.scenarios || SCENARIOS;
 
-  const layers = [
-    { id: 'user', name: 'Потребител (User)', role: 'Човекът, който работи, учи, твори или играе', icon: 'fas fa-user', color: '#6366f1' },
-    { id: 'apps', name: 'Приложен софтуер (Applications)', role: 'Програми за конкретни задачи (Word, Chrome, Игри, Photoshop)', icon: 'fas fa-shapes', color: '#0ea5e9' },
-    { id: 'shell', name: 'Потребителски интерфейс / Обвивка (Shell)', role: 'Графична среда (GUI) или команден ред (CLI) за взаимодействие', icon: 'fas fa-desktop', color: '#10b981' },
-    { id: 'kernel', name: 'Ядро на ОС (Kernel)', role: 'Сърцето на ОС - разпределя CPU, памет, процеси и сигурност', icon: 'fas fa-microchip', color: '#f59e0b' },
-    { id: 'drivers', name: 'Системни услуги и драйвери (Drivers)', role: 'Специален софтуер, превеждащ командите на ОС към конкретния хардуер', icon: 'fas fa-cogs', color: '#ec4899' },
-    { id: 'hardware', name: 'Компютърен хардуер (Hardware)', role: 'Физическите компоненти (CPU, RAM, SSD, Видеокарта, Периферия)', icon: 'fas fa-server', color: '#64748b' }
-  ];
+  const layers = layersOf();
 
   return `
-    <div id="${esc(id)}" class="os-architecture-stack" data-active-scenario="0">
-      <div class="os-stack-header">
-        <h3>${esc(title)}</h3>
-        <p>${esc(subtitle)}</p>
+    <div id="${esc(id)}" class="os-architecture-stack sbx">
+      ${title ? `<div class="lb-viz-title lb-viz-pill sbx-title">${esc(title)}</div>` : ''}
+      ${subtitle ? `<p class="sbx-intro">${esc(subtitle)}</p>` : ''}
+
+      <div class="sbx-label">Сценарий</div>
+      <div class="sbx-modes">
+        ${scenarios.map((sc: any, idx: number) => `
+          <button type="button" class="sbx-btn os-scenario-btn${idx === 0 ? ' active' : ''}" data-scenario-idx="${idx}"><i class="${esc(sc.icon)}"></i> ${esc(sc.title)}</button>
+        `).join('')}
+        <button type="button" class="sbx-btn os-trace-play-btn"><i class="fas fa-play"></i> Стартирай</button>
       </div>
 
-      <div class="os-scenario-selector">
-        <div class="os-scenario-top-bar">
-          ${scenarios.map((sc: any, idx: number) => `
-            <button type="button" class="os-scenario-btn ${idx === 0 ? 'active' : ''}" data-scenario-idx="${idx}">
-              <i class="${esc(sc.icon)}"></i> ${esc(sc.title)}
-            </button>
-          `).join('')}
-          <button type="button" class="btn-activity os-trace-play-btn">
-            <i class="fas fa-play"></i> Стартирай
-          </button>
-        </div>
-      </div>
-
-      <div class="os-scenario-details">
-        <div class="os-scenario-desc-box">
-          <strong class="os-scenario-desc-title">Сценарий:</strong>
-          <span class="os-scenario-desc-text">${esc(scenarios[0].desc)}</span>
-        </div>
-      </div>
-
-      <div class="os-stack-layout">
-        <!-- 6 слоя, подредени в 2 колони от по 3 -->
-        <div class="os-layers-grid">
-          ${layers.map((l) => `
-            <div class="os-layer-card" data-layer-id="${esc(l.id)}" style="--layer-color: ${l.color};">
-              <div class="os-layer-indicator">
-                <i class="${esc(l.icon)}"></i>
-              </div>
-              <div class="os-layer-body">
-                <div class="os-layer-name">${esc(l.name)}</div>
-                <div class="os-layer-role">${esc(l.role)}</div>
-                <div class="os-layer-step-msg" style="display:none;"></div>
-              </div>
-              <div class="os-layer-signal"></div>
+      <div class="sbx-cols">
+        <div class="sbx-panel os-layers">
+          <div class="sbx-titlebar"><span class="sbx-wintitle">Слоеве на системата</span></div>
+          <div class="sbx-panel-body">
+            <div class="sbx-blocks">
+              ${layers.map((l, i) => `
+                <button type="button" class="sbx-block os-layer${i === 0 ? ' active' : ''}" data-layer-id="${l.id}">
+                  <span class="sbx-block-head"><span class="sbx-block-ico">${i + 1}</span><span class="sbx-block-name">${esc(l.name)}</span></span>
+                </button>
+              `).join('')}
             </div>
-          `).join('')}
+          </div>
         </div>
 
-        <!-- Layer Isolation Probe & Insights (отдолу под 6-те слоя) -->
-        <div class="os-stack-insight-panel">
-          <div class="os-insight-header">
-            <h4>Изследване на изолацията</h4>
-            <p>Какво би се случило, ако липсва даден софтуерен слой?</p>
+        <div class="sbx-panel">
+          <div class="sbx-titlebar"><span class="sbx-wintitle">Инспекция на слоя</span></div>
+          <div class="sbx-panel-body">
+            <div class="sbx-detail-title os-detail-title">${esc(layers[0].name)}</div>
+            <p class="sbx-detail-text os-detail-text">${esc(layers[0].role)}</p>
+            <div class="sbx-note">
+              <div class="sbx-note-label">Сценарий</div>
+              <div class="sbx-note-value os-scenario-desc-text">${esc(scenarios[0].desc)}</div>
+            </div>
+            <div class="sbx-note">
+              <div class="sbx-note-label">Действие на слоя в сценария</div>
+              <div class="sbx-note-value os-step-text">${esc(scenarios[0].steps[0].text)}</div>
+            </div>
           </div>
-
-          <div class="os-isolation-buttons">
-            <button type="button" class="os-isolation-btn" data-missing="drivers">
-              <i class="fas fa-ban"></i> Без драйвери
-            </button>
-            <button type="button" class="os-isolation-btn" data-missing="kernel">
-              <i class="fas fa-skull"></i> Без операционна система (ядро)
-            </button>
-            <button type="button" class="os-isolation-btn" data-missing="shell">
-              <i class="fas fa-terminal"></i> Без графична обвивка (GUI)
-            </button>
-          </div>
-
-          <div class="os-isolation-result-box" aria-live="polite"></div>
         </div>
+      </div>
+
+      <div class="os-isolation">
+        <div class="sbx-label">Какво би се случило, ако липсва даден софтуерен слой?</div>
+        <div class="sbx-row">
+          <button type="button" class="sbx-btn os-isolation-btn" data-missing="drivers">Без драйвери</button>
+          <button type="button" class="sbx-btn os-isolation-btn" data-missing="kernel">Без операционна система (ядро)</button>
+          <button type="button" class="sbx-btn os-isolation-btn" data-missing="shell">Без графична обвивка (GUI)</button>
+        </div>
+        <div class="sbx-note os-isolation-result" aria-live="polite" hidden></div>
       </div>
     </div>
   `;
 }
 
+function layersOf() {
+  return [
+    { id: 'user', name: 'Потребител (User)', role: 'Човекът, който работи, учи, твори или играе' },
+    { id: 'apps', name: 'Приложен софтуер (Applications)', role: 'Програми за конкретни задачи (Word, Chrome, Игри, Photoshop)' },
+    { id: 'shell', name: 'Потребителски интерфейс / Обвивка (Shell)', role: 'Графична среда (GUI) или команден ред (CLI) за взаимодействие' },
+    { id: 'kernel', name: 'Ядро на ОС (Kernel)', role: 'Сърцето на ОС - разпределя CPU, памет, процеси и сигурност' },
+    { id: 'drivers', name: 'Системни услуги и драйвери (Drivers)', role: 'Специален софтуер, превеждащ командите на ОС към конкретния хардуер' },
+    { id: 'hardware', name: 'Компютърен хардуер (Hardware)', role: 'Физическите компоненти (CPU, RAM, SSD, Видеокарта, Периферия)' }
+  ];
+}
+
 export function init(comp: ComponentData) {
-  const root = document.getElementById(comp.id);
+  const root = document.getElementById(comp.id || 'os-architecture-stack');
   if (!root) return;
 
   const scenarios = comp.scenarios || SCENARIOS;
+  const layers = layersOf();
+  let scenario = 0;
+  let timer: ReturnType<typeof setInterval> | undefined;
 
-  let currentScenarioIdx = 0;
-  let traceTimer: any = null;
+  const all = (selector: string) => root.querySelectorAll<HTMLElement>(selector);
+  const one = (selector: string) => root.querySelector<HTMLElement>(selector)!;
+  const playBtn = one('.os-trace-play-btn') as HTMLButtonElement;
 
-  const scenarioBtns = root.querySelectorAll<HTMLElement>('.os-scenario-btn');
-  const descText = root.querySelector<HTMLElement>('.os-scenario-desc-text');
-  const playBtn = root.querySelector<HTMLButtonElement>('.os-trace-play-btn');
-  const layerCards = root.querySelectorAll<HTMLElement>('.os-layer-card');
-  const isolationBtns = root.querySelectorAll<HTMLElement>('.os-isolation-btn');
-  const isolationResult = root.querySelector<HTMLElement>('.os-isolation-result-box');
-
-  function updateScenario(idx: number) {
-    currentScenarioIdx = idx;
-    scenarioBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-    if (descText) descText.textContent = scenarios[idx].desc;
-    resetTrace();
+  function show(layerId: string) {
+    const layer = layers.find(l => l.id === layerId)!;
+    all('.os-layer').forEach(b => b.classList.toggle('active', b.dataset.layerId === layerId));
+    one('.os-detail-title').textContent = layer.name;
+    one('.os-detail-text').textContent = layer.role;
+    one('.os-step-text').textContent = scenarios[scenario].steps.find((s: any) => s.layer === layerId)?.text || '';
   }
 
-  function resetTrace() {
-    if (traceTimer) clearInterval(traceTimer);
-    layerCards.forEach(card => {
-      card.classList.remove('active-step', 'passed-step');
-      const msg = card.querySelector<HTMLElement>('.os-layer-step-msg');
-      if (msg) {
-        msg.style.display = 'none';
-        msg.textContent = '';
-      }
-    });
-    if (playBtn) {
-      playBtn.innerHTML = '<i class="fas fa-play"></i> Стартирай';
-      playBtn.disabled = false;
-    }
+  function stop(label = '<i class="fas fa-play"></i> Стартирай') {
+    clearInterval(timer);
+    playBtn.innerHTML = label;
+    playBtn.disabled = false;
   }
 
-  function runTrace() {
-    resetTrace();
-    const sc = scenarios[currentScenarioIdx];
-    let stepIndex = 0;
+  all('.os-layer').forEach(btn => btn.addEventListener('click', () => { stop(); show(btn.dataset.layerId!); }));
 
-    if (playBtn) {
-      playBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Стартиране...';
-      playBtn.disabled = true;
-    }
+  all('.os-scenario-btn').forEach(btn => btn.addEventListener('click', () => {
+    stop();
+    scenario = Number(btn.dataset.scenarioIdx);
+    all('.os-scenario-btn').forEach(b => b.classList.toggle('active', b === btn));
+    one('.os-scenario-desc-text').textContent = scenarios[scenario].desc;
+    show('user');
+  }));
 
-    traceTimer = setInterval(() => {
-      if (stepIndex >= sc.steps.length) {
-        clearInterval(traceTimer);
-        if (playBtn) {
-          playBtn.innerHTML = '<i class="fas fa-rotate-right"></i> Стартирай отново';
-          playBtn.disabled = false;
-        }
-        return;
-      }
-
-      const step = sc.steps[stepIndex];
-      layerCards.forEach(c => {
-        if (c.dataset.layerId === step.layer) {
-          c.classList.add('active-step');
-          const msg = c.querySelector<HTMLElement>('.os-layer-step-msg');
-          if (msg) {
-            msg.textContent = step.text;
-            msg.style.display = 'block';
-          }
-        } else {
-          if (c.classList.contains('active-step')) {
-            c.classList.remove('active-step');
-            c.classList.add('passed-step');
-          }
-        }
-      });
-
-      stepIndex++;
+  playBtn.addEventListener('click', () => {
+    stop();
+    const { steps } = scenarios[scenario];
+    let i = 0;
+    show(steps[i++].layer);
+    playBtn.disabled = true;
+    timer = setInterval(() => {
+      if (i >= steps.length) return stop('<i class="fas fa-rotate-right"></i> Стартирай отново');
+      show(steps[i++].layer);
     }, 1100);
-  }
-
-  scenarioBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.scenarioIdx!, 10);
-      updateScenario(idx);
-    });
   });
-
-  if (playBtn) {
-    playBtn.addEventListener('click', runTrace);
-  }
 
   const isolationData: Record<string, any> = {
     drivers: {
-      title: 'Ако липсват драйвери за устройствата:',
-      icon: 'fas fa-triangle-exclamation',
-      color: '#d97706',
       content: 'Операционната система разпознава физическото устройство като „Непознато устройство“ (Unknown Device), но не знае неговия специфичен микроезик. Принтерът няма да отпечата нито един ред, звуковата карта ще остане без звук, а мощната видеокарта ще работи само с бавен базов софтуерен режим.'
     },
     kernel: {
-      title: 'Ако липсва операционната система (ядрото):',
-      icon: 'fas fa-bomb',
-      color: '#dc2626',
       content: 'Всяка приложна програма би трябвало сама да знае как директно да програмира секторите на SSD диска и чиповете на RAM. Две едновременно отворени програми биха се презаписали взаимно в паметта и дискът би бил напълно разрушен от конфликти. Хардуерът без ОС е като оркестър без партитура и без диригент - настъпва пълен хаос!'
     },
     shell: {
-      title: 'Ако липсва графичната обвивка (GUI):',
-      icon: 'fas fa-terminal',
-      color: '#2563eb',
       content: 'Компютърът и ядрото работят отлично, но потребителят не вижда прозорци, мишка, кошче или икони. Цялото управление се извършва изключително чрез въвеждане на текстови команди в черен терминал (Command Prompt / Linux Bash). Точно така работят повечето съвременни интернет сървъри и суперкомпютри!'
     }
   };
 
-  isolationBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      isolationBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const missing = btn.dataset.missing;
-      const data = isolationData[missing!];
-      if (data && isolationResult) {
-        isolationResult.innerHTML = `
-          <div class="os-isolation-card" style="border-left: 4px solid ${data.color};">
-            <p style="margin: 0; color: #334155; line-height: 1.55; font-size: 0.95rem;">${data.content}</p>
-          </div>
-        `;
-      }
-    });
-  });
+  all('.os-isolation-btn').forEach(btn => btn.addEventListener('click', () => {
+    const missing = btn.dataset.missing!;
+    all('.os-isolation-btn').forEach(b => b.classList.toggle('active', b === btn));
+    all('.os-layer').forEach(b => b.classList.toggle('missing', b.dataset.layerId === missing));
+    const result = one('.os-isolation-result');
+    result.textContent = isolationData[missing].content;
+    result.hidden = false;
+  }));
 }

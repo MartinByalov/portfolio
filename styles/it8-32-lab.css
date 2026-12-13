@@ -11,19 +11,19 @@
 .hr-move { display: flex; gap: 4px; margin-left: auto; }
 .hr-move button { width: 28px; height: 28px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #334155; cursor: pointer; }
 .hr-move button:disabled { opacity: 0.35; cursor: default; }
-.hr-move button:focus-visible, .hr-route:focus-visible, .tb-opt:focus-visible, .tb-step-btn:focus-visible, .tb-mode:focus-visible, .tt-result:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.hr-move button:focus-visible, .hr-route:focus-visible, .tb-opt:focus-visible, .tb-step-btn:focus-visible, .tb-mode:focus-visible, .tt-result:focus-visible { outline: 3px solid var(--btn-sel-border); outline-offset: 2px; }
 
 /* help-route-log: log */
 .hr-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 @media (max-width: 640px) { .hr-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hr-tab { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; background: #ffffff; font: inherit; font-size: 0.9rem; font-weight: 700; color: #475569; cursor: pointer; }
 .hr-tab:hover { border-color: #cbd5e1; }
-.hr-tab.on { border-color: #2563eb; background: #eff6ff; color: #1e3a8a; }
+.hr-tab.on { border-color: var(--btn-sel-border); background: var(--btn-sel-bg); color: var(--btn-sel-text); }
 .hr-tab-ico { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 0.75rem; }
 .hr-tab.is-done .hr-tab-ico { background: #16a34a; color: #ffffff; }
-.hr-tab:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.hr-tab:focus-visible { outline: 3px solid var(--btn-sel-border); outline-offset: 2px; }
 .hr-item { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; }
-.hr-item.is-done { border-color: #bbf7d0; box-shadow: inset 4px 0 0 #16a34a; }
+.hr-item.is-done { border-color: #bbf7d0; box-shadow: inset 0 0 0 1px #16a34a; }
 .hr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 24px; }
 @media (max-width: 760px) { .hr-grid { grid-template-columns: 1fr; } }
 .hr-col { display: flex; flex-direction: column; gap: 14px; }
@@ -45,7 +45,7 @@
 .hr-n { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 0.72rem; font-weight: 700; }
 .hr-n:empty { background: transparent; border: 1.5px dashed #cbd5e1; }
 .hr-route.on .hr-n { background: #2563eb; color: #ffffff; }
-.hr-note { margin: 0 !important; padding: 10px 12px 10px 28px !important; border-left: 4px solid #8b5cf6; border-radius: 0 8px 8px 0; background: #faf5ff; font-size: 0.84rem; color: #334155; line-height: 1.5; }
+.hr-note { margin: 0 !important; padding: 10px 12px 10px 28px !important; border-radius: 8px; background: #faf5ff; font-size: 0.84rem; color: #334155; line-height: 1.5; }
 .hr-note li + li { margin-top: 4px; }
 
 /* help-route-log: ladder */
@@ -100,7 +100,7 @@
 .tt-chat { display: flex; flex-direction: column; gap: 8px; }
 .tt-chat-q { align-self: flex-end; max-width: 85%; margin: 0 !important; padding: 8px 12px; border-radius: 12px 12px 4px 12px; background: #2563eb; color: #ffffff; }
 .tt-chat-a { align-self: flex-start; max-width: 90%; margin: 0 !important; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px 12px 12px 4px; background: #f8fafc; }
-.tt-lateral { margin: 0 16px 12px; padding: 10px 14px; border: 1px solid #e2cbb2; border-left: 4px solid #92400e; border-radius: 0 8px 8px 0; background: #f6efe7; font-size: 0.86rem; color: #3f2a12; }
+.tt-lateral { margin: 0 16px 12px; padding: 10px 14px; border: 1px solid #e2cbb2; border-radius: 8px; background: #f6efe7; font-size: 0.86rem; color: #3f2a12; }
 .tt-lateral p { margin: 4px 0 0; }
 .tt-lateral-head { font-weight: 700; color: #7c4a1e; }
 .tt-use { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
@@ -129,7 +129,7 @@
 .tb-options, .tb-pool { display: flex; flex-direction: column; gap: 6px; }
 .tb-opt, .tb-step-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #ffffff; font: inherit; font-size: 0.86rem; color: #1e293b; text-align: left; cursor: pointer; }
 .tb-opt:hover, .tb-step-btn:hover:not(:disabled) { border-color: #cbd5e1; background: #f8fafc; }
-.tb-opt[aria-pressed="true"] { border-color: #2563eb; background: #eff6ff; color: #1e3a8a; font-weight: 600; }
+.tb-opt[aria-pressed="true"] { border-color: var(--btn-sel-border); background: var(--btn-sel-bg); color: var(--btn-sel-text); font-weight: 600; }
 .tb-step-btn i { color: #64748b; font-size: 0.78rem; }
 .tb-step-btn.is-used { opacity: 0.45; cursor: default; }
 .tb-chosen { list-style: none; margin: 10px 0 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 6px; }
@@ -157,7 +157,7 @@
 .tb-ok[aria-pressed="true"] { border-color: #16a34a; background: #f0fdf4; color: #14532d; }
 .tb-reasons { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
 .tb-reason[aria-pressed="true"] { border-color: #dc2626; background: #fdeaea; }
-.tb-swap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; padding: 12px 14px; border: 1px solid #f5c0c0; border-left: 4px solid #dc2626; border-radius: 0 8px 8px 0; background: #fdeaea; font-size: 0.88rem; color: #3f1212; line-height: 1.5; }
+.tb-swap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; padding: 12px 14px; border: 1px solid #f5c0c0; border-radius: 8px; background: #fdeaea; font-size: 0.88rem; color: #3f1212; line-height: 1.5; }
 .tb-swap i { margin-top: 3px; color: #dc2626; }
 .tb-final { margin-top: 16px; }
 .tb-report { margin: 12px 0 0 !important; padding-left: 20px !important; font-size: 0.88rem; line-height: 1.5; }

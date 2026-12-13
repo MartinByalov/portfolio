@@ -11,7 +11,7 @@ const STANDBY = 0xffa21f;
 function makeDesktopTexture(): THREE.CanvasTexture {
   const { canvas, context: ctx } = createCanvas(1024, 616);
   const sky = ctx.createLinearGradient(0, 0, 0, 616);
-  sky.addColorStop(0, '#1d1b31');
+  sky.addColorStop(0, '#111111');
   sky.addColorStop(0.62, '#5b4b8a');
   sky.addColorStop(1, '#f17a3e');
   ctx.fillStyle = sky;
@@ -33,7 +33,7 @@ function makeDesktopTexture(): THREE.CanvasTexture {
   // A window
   ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
   ctx.fillRect(90, 90, 430, 270);
-  ctx.fillStyle = '#1d1b31';
+  ctx.fillStyle = '#111111';
   ctx.fillRect(90, 90, 430, 46);
   ['#f17a3e', '#f4c20d', '#2fd67c'].forEach((color, i) => {
     ctx.fillStyle = color;

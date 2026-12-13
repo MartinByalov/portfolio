@@ -55,10 +55,10 @@ export const Timeline: React.FC<TimelineProps> = ({
     <div className="bg-white border-t border-slate-200 flex flex-col select-none relative shrink-0">
       {/* Compact Header with Timecode and Speed control on the right */}
       <div className="px-5 py-1.5 bg-[#f4f7f6] border-b border-slate-200 flex items-center justify-between text-xs text-slate-600">
-        <span className="font-semibold text-[#1d1b31] font-sans">Времева линия</span>
+        <span className="font-semibold text-[#111111] font-sans">Времева линия</span>
         <div className="flex items-center gap-3">
           <div className="font-mono text-xs font-bold text-slate-700">
-            <span className="text-white bg-[#1d1b31] px-2 py-0.5 rounded">{formatTimelineTime(globalTime)}</span>
+            <span className="text-white bg-[#111111] px-2 py-0.5 rounded">{formatTimelineTime(globalTime)}</span>
             <span className="mx-1 text-slate-400">/</span>
             <span>{formatTimelineTime(totalDuration)}</span>
           </div>
@@ -74,8 +74,8 @@ export const Timeline: React.FC<TimelineProps> = ({
                 onClick={() => onChangePlaybackRate(rate)}
                 className={`h-6 px-2 rounded transition-colors flex items-center justify-center cursor-pointer ${
                   playbackRate === rate
-                    ? 'bg-[#1d1b31] text-white font-bold'
-                    : 'text-slate-600 hover:text-[#1d1b31]'
+                    ? 'bg-[#111111] text-white font-bold'
+                    : 'text-slate-600 hover:text-[#111111]'
                 }`}
               >
                 {rate}x
@@ -114,7 +114,7 @@ export const Timeline: React.FC<TimelineProps> = ({
                   }}
                   className={`absolute h-8 rounded-lg flex items-center justify-between px-2 text-xs font-sans font-bold truncate transition-colors border cursor-pointer ${
                     isActive
-                      ? 'bg-[#1d1b31] text-white border-[#1d1b31] shadow-xs'
+                      ? 'bg-[#111111] text-white border-[#111111] shadow-xs'
                       : 'bg-white border-slate-200 text-slate-700 hover:border-[#f17a3e]/60 hover:bg-orange-50/40'
                   }`}
                   title={`Слайд ${scene.sceneNumber}: ${scene.title}`}

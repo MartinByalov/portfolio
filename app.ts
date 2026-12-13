@@ -128,21 +128,15 @@ async function renderLessonView(courseId: string, lessonId: string) {
   const glossaryHtml = glossary ? CourseShell.renderLessonGlossary(glossary) : '';
 
   if (lesson.style === 'article') {
-    if (isProfileCourse || lesson.sidebar === true) {
-      const { navItems, mainHtml } = CourseArticle.build(lesson, { withSidebar: true });
-      const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
-      const viewRoot = document.getElementById('view-root')!;
-      viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml, glossaryHtml);
-      if (glossary) CourseShell.markSideGlossary(viewRoot, glossary);
-      viewRoot.querySelector('.course-main')?.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
-      CourseArticle.init(lesson);
-      CourseShell.init(viewRoot);
-      initScrollSpy();
-      return;
-    }
-    document.getElementById('view-root')!.innerHTML = CourseArticle.render(lesson);
-    document.querySelector('#view-root .tut-main')!.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
+    const { navItems, mainHtml } = CourseArticle.build(lesson);
+    const asideHtml = CourseShell.renderLessonNav(courseId, navItems, lessonTitleNum);
+    const viewRoot = document.getElementById('view-root')!;
+    viewRoot.innerHTML = CourseShell.render(asideHtml, mainHtml, glossaryHtml);
+    if (glossary) CourseShell.markSideGlossary(viewRoot, glossary);
+    viewRoot.querySelector('.course-main')?.insertAdjacentHTML('beforeend', renderLessonNavTags(course, lessonMeta.id, true));
     CourseArticle.init(lesson);
+    CourseShell.init(viewRoot);
+    initScrollSpy();
     return;
   }
 

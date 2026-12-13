@@ -49,15 +49,15 @@ export const Inspector: React.FC<InspectorProps> = ({
     <aside className="w-80 bg-white border-l border-slate-200 flex flex-col shrink-0 select-none overflow-hidden">
       {/* Inspector Header */}
       <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-[#f4f7f6]">
-        <div className="flex items-center gap-2 text-[#1d1b31]">
+        <div className="flex items-center gap-2 text-[#111111]">
           <Terminal className="w-4 h-4 text-[#f17a3e]" />
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1d1b31]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
             Инспектор
           </span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#f17a3e] animate-pulse" />
-          <span className="text-[10px] font-mono text-[#1d1b31] font-medium bg-orange-50 px-1.5 py-0.5 rounded border border-orange-200">
+          <span className="text-[10px] font-mono text-[#111111] font-medium bg-orange-50 px-1.5 py-0.5 rounded border border-orange-200">
             На живо
           </span>
         </div>
@@ -72,11 +72,11 @@ export const Inspector: React.FC<InspectorProps> = ({
               <Activity className="w-3.5 h-3.5 text-[#f17a3e]" />
               <span>Текуща фаза</span>
             </div>
-            <span className="text-[10px] bg-slate-100 text-[#1d1b31] px-1.5 py-0.5 rounded border border-slate-200 font-mono font-medium">
+            <span className="text-[10px] bg-slate-100 text-[#111111] px-1.5 py-0.5 rounded border border-slate-200 font-mono font-medium">
               Фаза {currentPhase.number}/8
             </span>
           </div>
-          <div className="text-sm font-bold text-[#1d1b31] font-sans truncate">
+          <div className="text-sm font-bold text-[#111111] font-sans truncate">
             {currentPhase.name}
           </div>
           <div className="text-[11px] text-slate-500 font-sans truncate">
@@ -91,7 +91,7 @@ export const Inspector: React.FC<InspectorProps> = ({
               <Clock className="w-3 h-3 text-slate-500" />
               <span>Общо време</span>
             </div>
-            <div className="text-sm font-bold text-[#1d1b31] mt-1 tabular-nums font-mono">
+            <div className="text-sm font-bold text-[#111111] mt-1 tabular-nums font-mono">
               {formatMillisecondTime(globalTime)}
             </div>
           </div>

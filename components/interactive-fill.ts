@@ -67,7 +67,7 @@ export function render(comp: ComponentData) {
 
     return `
       <div class="fill-sentence-row" data-answer="${esc(item.answer)}">
-        <span class="fill-item-num">${idx + 1}.</span>
+        <span class="matching-num fill-item-num">${idx + 1}</span>
         <span class="fill-text-wrapper">${contentHtml}</span>
       </div>
     `;

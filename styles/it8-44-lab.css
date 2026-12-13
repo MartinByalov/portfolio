@@ -1,0 +1,1511 @@
+/* IT 8, Lesson 4.4 - Four distinct visual architectures for the 4 practical Python + AI activities.
+   Follows Grade 8 platform tokens with strict spatial rhythm, single-level elevation,
+   equal-height grids, zero thick left accent bars, zero pill metadata clutter, and dual-theme support. */
+
+.l44-ide-card,
+.l44-trace-card,
+.l44-order-card,
+.l44-bug-card {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.l44-ide-card *,
+.l44-trace-card *,
+.l44-order-card *,
+.l44-bug-card * {
+  box-sizing: border-box;
+}
+
+/* Shared header row, segmented tabs, quiet score */
+.l44-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.l44-sub-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.l44-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.l44-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #475569;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.l44-tab:hover {
+  color: #1e293b;
+}
+
+.l44-tab.on {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: var(--btn-sel-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.l44-tab-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.l44-tab.on .l44-tab-dot {
+  background: var(--btn-solid);
+  color: #ffffff;
+}
+
+.l44-tab.is-done .l44-tab-dot {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.l44-score {
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.l44-tab:focus-visible,
+.l44-tool-btn:focus-visible,
+.l44-file-tile:focus-visible,
+.l44-code-select:focus-visible,
+.l44-chip-btn:focus-visible,
+.l44-flow-body:focus-visible,
+.l44-flow-shift button:focus-visible,
+.l44-bug-line:focus-visible,
+.l44-diag-card:focus-visible {
+  outline: 3px solid var(--btn-sel-border);
+  outline-offset: 2px;
+}
+
+/* =========================================================================
+   1. Visual Thonny IDE & Package Manager Simulator (ide-module-sim)
+   ========================================================================= */
+
+.l44-vd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.l44-rail {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+}
+
+@media (max-width: 780px) {
+  .l44-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.l44-rail-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 2px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.l44-rail-step.is-done {
+  border-bottom-color: #16a34a;
+  color: #15803d;
+}
+
+.l44-rail-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 50%;
+  font-size: 0.65rem;
+}
+
+.l44-rail-step.is-done .l44-rail-dot {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.l44-ide-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.35fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .l44-ide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.l44-explorer-panel,
+.l44-ide-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.l44-subblock {
+  padding: 12px 14px;
+}
+
+.l44-subblock + .l44-subblock {
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  flex: 1;
+}
+
+.l44-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.l44-sub-meta {
+  font-weight: 500;
+  color: #64748b;
+  font-size: 0.76rem;
+}
+
+.l44-pkg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.l44-pkg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.l44-pkg-row.is-missing {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.l44-pkg-row.is-installed {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.l44-ico-ok {
+  color: #16a34a;
+  font-size: 1.05rem;
+}
+
+.l44-ico-warn {
+  color: #d97706;
+  font-size: 1.05rem;
+}
+
+.l44-pkg-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.l44-pkg-row-info strong {
+  font-size: 0.83rem;
+  color: #1e293b;
+}
+
+.l44-pkg-row-info small {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.l44-mini-install {
+  padding: 5px 10px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.l44-file-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.l44-file-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 98px;
+  padding: 10px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+  text-align: center;
+}
+
+.l44-file-tile > i {
+  font-size: 1.5rem;
+}
+
+.l44-file-tile.is-script > i {
+  color: #2563eb;
+}
+
+.l44-file-tile.is-empty {
+  border-style: dashed;
+  background: #f8fafc;
+}
+
+.l44-file-tile.is-empty > i {
+  color: #94a3b8;
+}
+
+.l44-file-tile.is-audio {
+  border: 1.5px solid #2563eb;
+  background: #eff6ff;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.l44-file-tile.is-audio:hover {
+  transform: translateY(-1px);
+}
+
+.l44-file-tile.is-audio > i {
+  color: #2563eb;
+}
+
+.l44-file-tile.is-audio.is-played {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.l44-file-tile.is-audio.is-played > i {
+  color: #16a34a;
+}
+
+.l44-file-tile strong {
+  font-size: 0.81rem;
+  color: #1e293b;
+}
+
+.l44-file-tile small {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right IDE panel */
+.l44-ide-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.l44-ide-brand {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.l44-ide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.l44-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.l44-tool-btn.is-primary {
+  border-color: var(--btn-sel-border);
+  background: var(--btn-solid);
+  color: #ffffff;
+}
+
+.l44-editor-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.l44-code-sheet {
+  padding: 10px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.l44-code-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 4px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.83rem;
+}
+
+.l44-ln {
+  flex: 0 0 22px;
+  text-align: right;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.l44-lc {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #1e293b;
+}
+
+.l44-mono-preview {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.l44-code-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.l44-kw {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.l44-inline-label {
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.l44-code-select {
+  padding: 5px 8px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.l44-code-select.is-warn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.l44-code-select.is-ok {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.l44-inline-input {
+  width: 185px;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid #93c5fd;
+  border-radius: 5px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.l44-param-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.l44-param-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.l44-param-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.l44-chip-btn {
+  padding: 5px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.l44-chip-btn.on {
+  border-color: var(--btn-sel-border);
+  background: var(--btn-sel-bg);
+  color: var(--btn-sel-text);
+}
+
+.l44-shell-box {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #f8fafc;
+}
+
+.l44-shell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.l44-shell-pre {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #334155;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.l44-shell-pre.is-err {
+  color: #b91c1c;
+  background: #fff1f2;
+}
+
+.l44-shell-pre.is-ok {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+/* Package Manager Dialog inside IDE */
+.l44-pkg-modal {
+  margin: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.l44-pkg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.l44-win-close {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.l44-pkg-body {
+  padding: 14px;
+}
+
+.l44-pkg-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  font-size: 0.82rem;
+}
+
+.l44-pkg-query {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.l44-pkg-source {
+  color: #64748b;
+  font-size: 0.76rem;
+}
+
+.l44-pkg-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.l44-pkg-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.l44-pkg-info strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.88rem;
+  color: #1e293b;
+}
+
+.l44-pkg-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.l44-pkg-installed {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.l44-vd-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.l44-vd-footer .pil-feedback {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .l44-vd-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+   2. Step-by-Step Python Interpreter Tracer (return-trace-lab)
+   ========================================================================= */
+
+.l44-trace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 820px) {
+  .l44-trace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.l44-trace-codebox,
+.l44-trace-membox,
+.l44-challenge-box {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.l44-trace-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  flex: 1;
+}
+
+.l44-trace-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.83rem;
+}
+
+.l44-trace-line.is-current {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.l44-trace-ptr {
+  flex: 0 0 14px;
+  color: #2563eb;
+  font-size: 0.74rem;
+}
+
+.l44-trace-code {
+  white-space: pre;
+}
+
+.l44-trace-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.l44-ram-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.l44-ram-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #f8fafc;
+  font-size: 0.83rem;
+}
+
+.l44-ram-row.is-ok {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.l44-ram-row.is-warn {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.l44-ram-row.is-bad {
+  border-color: #fca5a5;
+  background: #fff1f2;
+}
+
+.l44-ram-k {
+  color: #475569;
+}
+
+.l44-ram-v {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
+}
+
+.l44-console-mini {
+  margin-top: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.l44-console-label {
+  padding: 6px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.l44-console-pre {
+  margin: 0;
+  padding: 9px 10px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #1e293b;
+  white-space: pre-wrap;
+}
+
+.l44-indent {
+  white-space: pre;
+}
+
+.l44-test-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .l44-test-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+.l44-test-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.l44-test-item.is-pass {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.l44-test-item.is-fail {
+  border-color: #fca5a5;
+  background: #fff1f2;
+}
+
+.l44-test-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  font-size: 0.78rem;
+}
+
+.l44-test-item.is-pass .l44-test-ico {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.l44-test-item.is-fail .l44-test-ico {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.l44-test-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.l44-test-meta strong {
+  font-size: 0.83rem;
+  color: #1e293b;
+}
+
+.l44-test-meta small {
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+/* =========================================================================
+   3. Visual 3x2 Code-Card Pipeline Sequencer (say-order-builder)
+   ========================================================================= */
+
+.l44-ws-stage {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.l44-ws-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.l44-ws-bar strong {
+  color: #1e293b;
+  font-size: 0.9rem;
+}
+
+.l44-ws-specs {
+  color: #475569;
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+
+.l44-ws-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .l44-ws-flow {
+    grid-template-columns: 1fr;
+  }
+  .l44-ws-arrow {
+    display: none;
+  }
+}
+
+.l44-ws-arrow {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.l44-ws-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 10px 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.l44-ws-node.is-set {
+  border-style: solid;
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.l44-ws-node.is-ok {
+  border-style: solid;
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.l44-ws-node.is-bad {
+  border-style: solid;
+  border-color: #fca5a5;
+  background: #fff1f2;
+}
+
+.l44-ws-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.l44-ws-node.is-set .l44-ws-ico { background: #dbeafe; color: #1d4ed8; }
+.l44-ws-node.is-ok .l44-ws-ico { background: #dcfce7; color: #15803d; }
+.l44-ws-node.is-bad .l44-ws-ico { background: #fee2e2; color: #b91c1c; }
+
+.l44-ws-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.l44-ws-k {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.l44-ws-meta strong {
+  font-size: 0.83rem;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l44-ws-meta small {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.l44-flow-grid {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+@media (max-width: 820px) {
+  .l44-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .l44-flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.l44-flow-card {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.l44-flow-card.is-picked {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.l44-flow-card.is-pass {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.l44-flow-card.is-fail {
+  border-color: #f87171;
+  background: #fff1f2;
+}
+
+.l44-flow-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.l44-flow-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.l44-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.l44-flow-card.is-pass .l44-step-num { background: #16a34a; color: #ffffff; }
+.l44-flow-card.is-fail .l44-step-num { background: #dc2626; color: #ffffff; }
+
+.l44-flow-ico {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.l44-flow-card.is-pass .l44-flow-ico { color: #16a34a; }
+.l44-flow-card.is-fail .l44-flow-ico { color: #dc2626; }
+
+.l44-flow-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.81rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.l44-flow-body small {
+  font-size: 0.76rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.l44-flow-shift {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px 10px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.l44-flow-shift button {
+  width: 28px;
+  height: 26px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.l44-flow-shift button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* =========================================================================
+   4. Numbered Code Bug Inspector (voice-bug-inspector)
+   ========================================================================= */
+
+.l44-fc-window {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 14px;
+}
+
+.l44-fc-window .os-window-titlebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.l44-win-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.l44-bug-editor {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 3px;
+  background: #ffffff;
+}
+
+.l44-bug-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.83rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.l44-bug-line:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.l44-bug-line.is-target-found {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.l44-bug-line.is-wrong-line {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.l44-bug-line.is-fixed {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.l44-bug-code {
+  flex: 1;
+  min-width: 0;
+  color: #1e293b;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.l44-bug-tag {
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.l44-bug-line.is-target-found .l44-bug-tag {
+  color: #1d4ed8;
+}
+
+.l44-bug-line.is-fixed .l44-bug-tag {
+  color: #15803d;
+}
+
+.l44-traceback-bar {
+  padding: 10px 14px;
+  border-top: 1px solid #fecaca;
+  background: #fff1f2;
+}
+
+.l44-traceback-bar.is-resolved {
+  border-top-color: #86efac;
+  background: #f0fdf4;
+}
+
+.l44-tb-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.l44-traceback-bar.is-resolved .l44-tb-label {
+  color: #15803d;
+}
+
+.l44-tb-pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #7f1d1d;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.l44-traceback-bar.is-resolved .l44-tb-pre {
+  color: #14532d;
+}
+
+.l44-fix-head {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.l44-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+@media (max-width: 780px) {
+  .l44-diag-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.l44-diag-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.l44-diag-card:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.l44-diag-card.is-selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.l44-diag-card.is-right {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.l44-diag-card.is-wrong {
+  border-color: #dc2626;
+  background: #fff1f2;
+}
+
+.l44-diag-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.86rem;
+}
+
+.l44-diag-card.is-selected .l44-diag-ico { background: #2563eb; color: #ffffff; }
+.l44-diag-card.is-right .l44-diag-ico { background: #16a34a; color: #ffffff; }
+.l44-diag-card.is-wrong .l44-diag-ico { background: #dc2626; color: #ffffff; }
+
+.l44-fix-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.l44-diag-card small {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* =========================================================================
+   Dark Mode Support
+   ========================================================================= */
+
+[data-theme="dark"] .l44-tabs,
+body.dark-mode .l44-tabs {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .l44-subblock + .l44-subblock,
+[data-theme="dark"] .l44-pkg-row,
+[data-theme="dark"] .l44-ide-toolbar,
+[data-theme="dark"] .l44-param-strip,
+[data-theme="dark"] .l44-shell-box,
+[data-theme="dark"] .l44-trace-lines,
+[data-theme="dark"] .l44-ram-row,
+[data-theme="dark"] .l44-console-mini,
+[data-theme="dark"] .l44-ws-stage,
+[data-theme="dark"] .l44-flow-shift,
+[data-theme="dark"] .l44-fc-window .os-window-titlebar,
+body.dark-mode .l44-subblock + .l44-subblock,
+body.dark-mode .l44-pkg-row,
+body.dark-mode .l44-ide-toolbar,
+body.dark-mode .l44-param-strip,
+body.dark-mode .l44-shell-box,
+body.dark-mode .l44-trace-lines,
+body.dark-mode .l44-ram-row,
+body.dark-mode .l44-console-mini,
+body.dark-mode .l44-ws-stage,
+body.dark-mode .l44-flow-shift,
+body.dark-mode .l44-fc-window .os-window-titlebar {
+  background: #171b2d;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .l44-tab.on,
+[data-theme="dark"] .l44-explorer-panel,
+[data-theme="dark"] .l44-ide-panel,
+[data-theme="dark"] .l44-code-sheet,
+[data-theme="dark"] .l44-file-tile,
+[data-theme="dark"] .l44-tool-btn,
+[data-theme="dark"] .l44-chip-btn,
+[data-theme="dark"] .l44-pkg-modal,
+[data-theme="dark"] .l44-pkg-card,
+[data-theme="dark"] .l44-trace-codebox,
+[data-theme="dark"] .l44-trace-membox,
+[data-theme="dark"] .l44-challenge-box,
+[data-theme="dark"] .l44-ws-node,
+[data-theme="dark"] .l44-flow-card,
+[data-theme="dark"] .l44-flow-shift button,
+[data-theme="dark"] .l44-fc-window,
+[data-theme="dark"] .l44-bug-editor,
+[data-theme="dark"] .l44-diag-card,
+body.dark-mode .l44-tab.on,
+body.dark-mode .l44-explorer-panel,
+body.dark-mode .l44-ide-panel,
+body.dark-mode .l44-code-sheet,
+body.dark-mode .l44-file-tile,
+body.dark-mode .l44-tool-btn,
+body.dark-mode .l44-chip-btn,
+body.dark-mode .l44-pkg-modal,
+body.dark-mode .l44-pkg-card,
+body.dark-mode .l44-trace-codebox,
+body.dark-mode .l44-trace-membox,
+body.dark-mode .l44-challenge-box,
+body.dark-mode .l44-ws-node,
+body.dark-mode .l44-flow-card,
+body.dark-mode .l44-flow-shift button,
+body.dark-mode .l44-fc-window,
+body.dark-mode .l44-bug-editor,
+body.dark-mode .l44-diag-card {
+  background: #1e243a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .l44-pkg-row-info strong,
+[data-theme="dark"] .l44-file-tile strong,
+[data-theme="dark"] .l44-ide-brand,
+[data-theme="dark"] .l44-lc,
+[data-theme="dark"] .l44-ram-v,
+[data-theme="dark"] .l44-console-pre,
+[data-theme="dark"] .l44-ws-bar strong,
+[data-theme="dark"] .l44-ws-meta strong,
+[data-theme="dark"] .l44-flow-code,
+[data-theme="dark"] .l44-bug-code,
+[data-theme="dark"] .l44-fix-code,
+body.dark-mode .l44-pkg-row-info strong,
+body.dark-mode .l44-file-tile strong,
+body.dark-mode .l44-ide-brand,
+body.dark-mode .l44-lc,
+body.dark-mode .l44-ram-v,
+body.dark-mode .l44-console-pre,
+body.dark-mode .l44-ws-bar strong,
+body.dark-mode .l44-ws-meta strong,
+body.dark-mode .l44-flow-code,
+body.dark-mode .l44-bug-code,
+body.dark-mode .l44-fix-code {
+  color: #f1f5f9;
+}

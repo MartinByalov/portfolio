@@ -150,7 +150,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
             style={{ width: `${progressPercent}%` }}
             className="h-full rounded-full bg-[#f17a3e] relative transition-all"
           >
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-white shadow-md border-2 border-[#1d1b31] group-hover:scale-125 transition-transform" />
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-white shadow-md border-2 border-[#111111] group-hover:scale-125 transition-transform" />
           </div>
         </div>
 
@@ -159,7 +159,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           <div className="flex items-center gap-2.5">
             <button
               onClick={onPreviousScene}
-              className="p-2 rounded-lg text-slate-600 hover:text-[#1d1b31] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-600 hover:text-[#111111] hover:bg-slate-100 transition-colors cursor-pointer"
               title="Предишен слайд (лява стрелка)"
             >
               <SkipBack className="w-4 h-4" />
@@ -167,7 +167,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
 
             <button
               onClick={onTogglePlay}
-              className="p-2.5 rounded-xl bg-[#1d1b31] hover:bg-[#2a2747] text-white font-semibold transition-all active:scale-95 cursor-pointer shadow-md"
+              className="p-2.5 rounded-xl bg-[#111111] hover:bg-[#2a2747] text-white font-semibold transition-all active:scale-95 cursor-pointer shadow-md"
               title="Пусни / Пауза (Space)"
             >
               {isPlaying ? <Pause className="w-4 h-4 fill-[#f17a3e] text-[#f17a3e]" /> : <Play className="w-4 h-4 fill-[#f17a3e] text-[#f17a3e] ml-0.5" />}
@@ -175,7 +175,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
 
             <button
               onClick={onNextScene}
-              className="p-2 rounded-lg text-slate-600 hover:text-[#1d1b31] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-600 hover:text-[#111111] hover:bg-slate-100 transition-colors cursor-pointer"
               title="Следващ слайд (дясна стрелка)"
             >
               <SkipForward className="w-4 h-4" />
@@ -183,7 +183,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
 
             <button
               onClick={onRestartScene}
-              className="p-2 rounded-lg text-slate-500 hover:text-[#1d1b31] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-500 hover:text-[#111111] hover:bg-slate-100 transition-colors cursor-pointer"
               title="Рестартирай сцената (R)"
             >
               <RotateCcw className="w-4 h-4" />
@@ -202,7 +202,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
               type="button"
               onClick={() => void handleExportPdf()}
               disabled={isExportingPdf}
-              className="p-2 rounded-lg text-slate-600 hover:text-[#1d1b31] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-wait"
+              className="p-2 rounded-lg text-slate-600 hover:text-[#111111] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-wait"
               title="Изтегли PDF"
               aria-label="Изтегли PDF"
             >
@@ -211,7 +211,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
 
             <button
               onClick={toggleBrowserFullscreen}
-              className="p-2 rounded-lg text-slate-600 hover:text-[#1d1b31] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-600 hover:text-[#111111] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
               title={isFullscreen ? 'Изход от цял екран' : 'Цял екран (1080p 16:9)'}
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -219,7 +219,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
 
             <button
               onClick={onExitPresentation}
-              className="px-3.5 py-1.5 rounded-lg bg-[#1d1b31] hover:bg-[#2a2747] text-xs font-bold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-[#111111] hover:bg-[#2a2747] text-xs font-bold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Изход от презентацията (Esc)"
             >
               <X className="w-4 h-4 text-[#f17a3e]" />

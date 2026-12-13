@@ -14,9 +14,9 @@ export function render(comp: ComponentData) {
   const cardsHtml = symbols.map((item: any, idx: number) => {
     const examples = (item.examples || []).map((ex: any) => `<li><code>${esc(ex)}</code></li>`).join('');
     return `
-      <div class="wildcard-card" style="border-top-color: ${esc(item.color || '#3B82F6')}">
+      <div class="wildcard-card" style="--k: ${esc(item.color || '#2563eb')}">
         <div class="wildcard-header">
-          <span class="wildcard-symbol-badge" style="background: ${esc(item.color || '#3B82F6')}">${esc(item.symbol)}</span>
+          <span class="wildcard-symbol-badge" style="background: ${esc(item.color || '#2563eb')}">${esc(item.symbol)}</span>
         </div>
         <p class="wildcard-rule">${esc(item.rule)}</p>
         <div class="wildcard-examples-box">

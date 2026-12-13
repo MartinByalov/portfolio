@@ -123,7 +123,7 @@ export const RecordingModal: React.FC<RecordingModalProps> = ({
     <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 select-none">
       <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#1d1b31] text-white">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#111111] text-white">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#f17a3e] flex items-center justify-center text-white shadow-sm">
               <Video className="w-4 h-4 fill-white" />

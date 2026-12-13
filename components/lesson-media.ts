@@ -15,11 +15,45 @@ function tint(color: any) {
   return /^#[0-9a-fA-F]{6}$/.test(c) ? c + '22' : c;
 }
 
+// The ten palette colours (GUIDELINES A7). Any colour in a lesson is snapped to the nearest one.
+const PALETTE = ['#2563eb', '#d97706', '#7c3aed', '#059669', '#dc2626', '#0891b2', '#db2777', '#4f46e5', '#0f766e', '#475569'];
+
+function rgb(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function pal(color: any) {
+  const c = String(color || '');
+  if (!/^#[0-9a-fA-F]{6}$/.test(c)) return PALETTE[0];
+  const a = rgb(c);
+  let best = PALETTE[0];
+  let bestD = Infinity;
+  PALETTE.forEach(function (p) {
+    const b = rgb(p);
+    const d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+    if (d < bestD) { bestD = d; best = p; }
+  });
+  return best;
+}
+
+// Inline style that sets the card colour; palette.css-style tint and edge come from .viz-k in components.css
+// Colour is an accent, not decoration: blocks are neutral unless the block sets "colored": true
+let colored = false;
+function kStyle(color: any, accent?: any) {
+  return colored || accent ? ' style="--k:' + pal(color) + '"' : '';
+}
+
+function ico(cls: any, fallback: string) {
+  return '<i class="' + esc(cls || fallback) + '"></i>';
+}
+
 // Common card wrapper matching lesson styling
 function vizWrapper(b: any, innerHtml: any) {
   const showTitle = b.title && b.type !== 'video';
   return '<div class="lb-viz"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
-    + (showTitle ? '<div class="lb-viz-title">' + esc(b.title) + '</div>' : '')
+    + (showTitle ? '<div class="lb-viz-title' + (b.titlePill ? ' lb-viz-pill' : '') + '">' + esc(b.title) + '</div>' : '')
+    + (b.subtitle ? '<div class="lb-viz-sub">' + esc(b.subtitle) + '</div>' : '')
     + innerHtml
     + '</div>';
 }
@@ -29,18 +63,16 @@ function vizWrapper(b: any, innerHtml: any) {
 function renderSplitDiagram(spec: any) {
   const c = spec.centerNode || {};
   const branches = (spec.branches || []).map((br: any) =>
-    '<div class="sd-branch" style="border-color:' + esc(br.color) + '">'
-    + '<div class="sd-branch-ico" style="background:' + esc(br.color) + '">'
-    + '<i class="' + esc(br.iconClass || 'fas fa-circle') + '"></i></div>'
-    + '<div class="sd-branch-label" style="color:' + esc(br.color) + '">' + esc(br.label || '') + '</div>'
+    '<div class="sd-branch viz-k"' + kStyle(br.color) + '>'
+    + '<div class="viz-ico">' + ico(br.iconClass, 'fas fa-circle') + '</div>'
+    + '<div class="sd-branch-label">' + esc(br.label || '') + '</div>'
     + (br.subtext ? '<div class="sd-branch-sub">' + esc(br.subtext) + '</div>' : '')
     + '</div>'
   ).join('');
   return '<div class="split-diagram">'
-    + '<div class="sd-center" style="background:' + esc(c.color || '#6D28D9')
-    + ';color:' + esc(c.textColor || '#FFFFFF') + '">' + esc(c.label || '') + '</div>'
+    + '<div class="sd-center">' + esc(c.label || '') + '</div>'
     + '<div class="sd-connector"></div>'
-    + '<div class="sd-branches">' + branches + '</div>'
+    + '<div class="sd-branches" style="--n:' + (spec.branches || []).length + '">' + branches + '</div>'
     + '</div>';
 }
 
@@ -49,11 +81,13 @@ function renderSplitDiagram(spec: any) {
 function renderTreeDiagram(spec: any) {
   const nodes = (spec.nodes || []).slice().sort((a: any, b: any) => (a.level || 0) - (b.level || 0));
   const rows = nodes.map((n: any) =>
-    '<div class="tree-node" style="background:' + esc(n.color) + '">'
+    '<div class="tree-node viz-k"' + kStyle(n.color) + '>'
+    + '<div class="viz-ico">' + ico(n.icon, 'fas fa-circle') + '</div>'
+    + '<div class="tree-node-body">'
     + '<span class="tree-node-title">' + esc(n.title || '') + '</span>'
     + (n.subtitle ? '<span class="tree-node-sub">' + esc(n.subtitle) + '</span>' : '')
-    + '</div>'
-  ).join('<div class="tree-connector"></div>');
+    + '</div></div>'
+  ).join('<div class="tree-connector"><i class="fas fa-chevron-down"></i></div>');
   return '<div class="tree-diagram">' + rows + '</div>';
 }
 
@@ -64,17 +98,16 @@ function renderMindmap(spec: any) {
   const nodes = spec.nodes || [];
   const half = Math.ceil(nodes.length / 2);
   const nodeHtml = (n: any) =>
-    '<div class="mm-node">'
-    + '<div class="mm-node-ico" style="background:' + esc(n.color) + '">'
-    + '<i class="' + esc(n.icon || 'fas fa-star') + '"></i></div>'
+    '<div class="mm-node viz-k"' + kStyle(n.color) + '>'
+    + '<div class="viz-ico">' + ico(n.icon, 'fas fa-star') + '</div>'
     + '<div class="mm-node-body">'
-    + '<div class="mm-node-title" style="color:' + esc(n.color) + '">' + esc(n.title || '') + '</div>'
+    + '<div class="mm-node-title">' + esc(n.title || '') + '</div>'
     + (n.desc ? '<div class="mm-node-desc">' + esc(n.desc) + '</div>' : '')
     + '</div>'
     + '</div>';
   return '<div class="mindmap">'
     + '<div class="mm-col mm-left">' + nodes.slice(0, half).map(nodeHtml).join('') + '</div>'
-    + '<div class="mm-center" style="background:' + esc(c.color || '#6D28D9') + '">' + esc(c.title || '') + '</div>'
+    + '<div class="mm-center">' + esc(c.title || '') + '</div>'
     + '<div class="mm-col mm-right">' + nodes.slice(half).map(nodeHtml).join('') + '</div>'
     + '</div>';
 }
@@ -83,35 +116,72 @@ function renderMindmap(spec: any) {
 
 function renderFlowchart(spec: any) {
   const steps = (spec.steps || []).map((s: any) =>
-    '<div class="flow-step" style="border-color:' + esc(s.color) + ';background:' + tint(s.color) + '">'
-    + '<span class="flow-step-num" style="background:' + esc(s.color) + '">' + esc(s.step || '') + '</span>'
-    + '<div class="flow-step-title" style="color:' + esc(s.color) + '">' + esc(s.title || '') + '</div>'
+    '<div class="flow-step viz-k"' + kStyle(s.color, s.accent) + '>'
+    + '<span class="flow-step-num">' + esc(s.step || '') + '</span>'
+    + '<div class="flow-step-title">' + esc(s.title || '') + '</div>'
     + (s.desc ? '<div class="flow-step-desc">' + esc(s.desc) + '</div>' : '')
     + '</div>'
   ).join('<div class="flow-arrow"><i class="fas fa-chevron-right"></i></div>');
+  const warn = String(spec.footerWarning || '').replace(/^[^\p{L}\p{N}]+/u, '');
   return '<div class="flow-steps">' + steps + '</div>'
-    + (spec.footerWarning ? '<div class="flow-warning">' + esc(spec.footerWarning) + '</div>' : '');
+    + (warn ? '<div class="flow-warning"><i class="fas fa-triangle-exclamation"></i><span>' + esc(warn) + '</span></div>' : '');
+}
+
+// Card grid: icon, title and a short text per card (columns: 2-4)
+function renderCardGrid(spec: any) {
+  const cols = Math.min(4, Math.max(1, Number(spec.columns) || 3));
+  const cards = (spec.cards || []).map((c: any) => {
+    const tile = c.logo
+      ? '<div class="viz-ico viz-logo">' + renderLoopingMedia(c.logo, c.title || '').replace('<img ', '<img class="no-lightbox" ') + '</div>'
+      : c.logoIcon
+        ? '<div class="viz-ico viz-logo">' + ico(c.logoIcon, 'fas fa-circle') + '</div>'
+        : '<div class="viz-ico"' + (spec.iconColor ? ' style="background:' + pal(spec.iconColor) + '"' : '') + '>' + ico(c.icon, 'fas fa-circle') + '</div>';
+    return '<div class="cg-card viz-k"' + kStyle(spec.tone || c.color) + '>'
+      + tile
+      + '<div class="cg-body">'
+      + '<div class="cg-title">' + esc(c.title || '') + '</div>'
+      + (c.text ? '<div class="cg-text">' + esc(c.text) + '</div>' : '')
+      + '</div>'
+      + '</div>';
+  }).join('');
+  return '<div class="card-grid cols-' + cols + '">' + cards + '</div>';
+}
+
+// Two or more columns of short points, each column with its own colour
+function renderCompareLists(spec: any) {
+  const cols = (spec.columns || []).map((col: any) =>
+    '<div class="cl-col viz-k"' + kStyle(col.color) + '>'
+    + '<div class="cl-head"><div class="viz-ico">' + ico(col.icon, 'fas fa-circle') + '</div>'
+    + '<div class="cl-title">' + esc(col.title || '') + '</div></div>'
+    + '<ul class="cl-list">' + (col.items || []).map((it: any) =>
+      '<li><i class="' + esc(col.itemIcon || 'fas fa-check') + '"></i><span>' + esc(it) + '</span></li>'
+    ).join('') + '</ul>'
+    + '</div>'
+  ).join('');
+  return '<div class="compare-lists">' + cols + '</div>';
 }
 
 // Infographic grid component
 
 function renderRiskGrid(spec: any) {
   const cards = (spec.cards || []).map((card: any) =>
-    '<div class="risk-card" style="border-left-color:' + esc(card.color) + '">'
-    + '<span class="risk-card-icon" style="color:' + esc(card.color) + '">' + esc(card.icon || '⚠') + '</span>'
-    + '<div class="risk-card-title">' + esc(card.title || '') + '</div>'
-    + (card.subtext ? '<div class="risk-card-sub">' + esc(card.subtext) + '</div>' : '')
+    '<div class="cg-card viz-k"' + kStyle(spec.tone || card.color) + '>'
+    + '<div class="viz-ico">' + ico(card.icon, 'fas fa-triangle-exclamation') + '</div>'
+    + '<div class="cg-body">'
+    + '<div class="cg-title">' + esc(card.title || '') + '</div>'
+    + (card.subtext ? '<div class="cg-text">' + esc(card.subtext) + '</div>' : '')
+    + '</div>'
     + '</div>'
   ).join('');
-  return '<div class="risk-grid">' + cards + '</div>';
+  return '<div class="card-grid cols-3">' + cards + '</div>';
 }
 
 function renderChecklist(spec: any) {
   const items = (spec.items || []).map((it: any, i: number) =>
-    '<div class="checklist-item">'
-    + '<span class="checklist-badge" style="background:' + esc(it.color) + '">' + (i + 1) + '</span>'
+    '<div class="checklist-item viz-k"' + kStyle(it.color) + '>'
+    + '<span class="checklist-badge">' + (i + 1) + '</span>'
     + '<div class="checklist-body">'
-    + '<div class="checklist-q" style="color:' + esc(it.color) + '">' + esc(it.question || '') + '</div>'
+    + '<div class="checklist-q">' + esc(it.question || '') + '</div>'
     + (it.sub ? '<div class="checklist-sub">' + esc(it.sub) + '</div>' : '')
     + '</div>'
     + '</div>'
@@ -194,9 +264,8 @@ function renderTitledImage(b: any) {
     ? '<div class="lb-text lb-rich-body">' + b.bodyHtml + '</div>'
     : '';
   return body
-    + '<figure class="lb-image titled-image">'
+    + '<figure class="lb-image titled-image' + (b.fullWidth ? ' is-full' : '') + '">'
     + renderLoopingMedia(b.src || '', b.alt || '', { dezoom: b.dezoom, noAudio: b.noAudio })
-    + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '')
     + '</figure>';
 }
 
@@ -207,34 +276,24 @@ function renderMediaTypes(b: any) {
   const introHtml = b.intro
     ? '<p class="media-types-intro">' + esc(b.intro) + '</p>'
     : '';
-  const sideTitleText = b.sideTitle || (!b.title ? 'Медийни типове' : '');
-  const sideTitleHtml = sideTitleText
-    ? '<div class="mockup-side-title">' + esc(sideTitleText) + '</div>'
-    : '';
-  const items = (b.items || []).map((t: any) => {
-    const color = esc(t.color);
-    const label = esc(t.label || '');
-    if (t.desc) {
-      return '<div class="mockup-side-item has-desc" style="border-left-color:' + color + '">'
-        + '<div class="mockup-side-copy">'
-        + '<div class="mockup-side-label">' + label + '</div>'
-        + '<div class="mockup-side-desc">' + esc(t.desc) + '</div>'
-        + '</div>'
-        + '</div>';
-    }
-    return '<div class="mockup-side-item">'
-      + label
-      + '</div>';
-  }).join('');
+  const cards = (b.items || []).map((t: any) =>
+    '<div class="mt-item viz-k"' + kStyle(t.color) + '>'
+    + '<div class="viz-ico">' + ico(t.icon, 'fas fa-circle') + '</div>'
+    + '<div class="mockup-side-copy">'
+    + '<div class="mockup-side-label">' + esc(t.label || '') + '</div>'
+    + (t.desc ? '<div class="mockup-side-desc">' + esc(t.desc) + '</div>' : '')
+    + '</div>'
+    + '</div>'
+  );
+  // the picture stands in the middle, half of the cards on each side
+  const half = Math.ceil(cards.length / 2);
   return introHtml
     + '<div class="media-types-row">'
+    + '<div class="mt-list">' + cards.slice(0, half).join('') + '</div>'
     + '<figure class="lb-image">'
     + mediaHtml
     + '</figure>'
-    + '<aside class="mockup-side">'
-    + sideTitleHtml
-    + items
-    + '</aside>'
+    + '<div class="mt-list">' + cards.slice(half).join('') + '</div>'
     + '</div>';
 }
 
@@ -261,7 +320,7 @@ function renderComparisonCardsSync(spec: any) {
       '<li><i class="fas fa-check-circle" style="color:' + esc(card.color) + '"></i><span>' + esc(p) + '</span></li>'
     ).join('');
 
-    return '<div class="sync-card" style="border-top-color:' + esc(card.color) + '">'
+    return '<div class="sync-card" style="--k:' + esc(card.color) + '">'
       + '<div class="sync-card-header">'
       + '<div class="sync-card-icon" style="background:' + tint(card.color) + ';color:' + esc(card.color) + '">'
       + '<i class="' + esc(card.icon || 'fas fa-video') + '"></i>'
@@ -293,7 +352,7 @@ function renderCloudStorageMockup(spec: any, b: any) {
 // Permission matrix cards
 function renderPermissionMatrix(spec: any) {
   const cards = (spec.permissions || []).map((p: any) =>
-    '<div class="perm-card" style="border-top-color:' + esc(p.color) + '">'
+    '<div class="perm-card" style="--k:' + esc(p.color) + '">'
     + '<div class="perm-icon-wrapper" style="background:' + tint(p.color) + ';color:' + esc(p.color) + '">'
     + '<i class="' + esc(p.icon || 'fas fa-shield-alt') + '"></i>'
     + '</div>'
@@ -323,13 +382,13 @@ function renderRealtimeDocEditor(spec: any) {
       ...u,
       key: idx === 0 ? 'maria' : (idx === 1 ? 'ivan' : `u${idx}`)
     })),
-    { name: 'Ти (Ученик)', color: '#2563EB', avatar: 'Т', key: 'you' }
+    { name: 'Ти (Ученик)', color: '#2563eb', avatar: 'Т', key: 'you' }
   ];
 
   const commentList = spec.sideComments.map((c: any, idx: number) => ({ ...c, target: idx === 0 ? 'maria' : 'ivan' }));
 
   const avatars = userList.map(u =>
-    '<span class="editor-user-avatar" data-rt-avatar="' + esc(u.key) + '" style="background:' + esc(u.color) + '" title="' + esc(u.name) + '">'
+    '<span class="editor-user-avatar" data-rt-avatar="' + esc(u.key) + '" style="background:' + esc(u.color) + ';--u:' + esc(u.color) + '" title="' + esc(u.name) + '">'
     + esc(u.avatar || (u.name ? u.name.charAt(0) : 'U'))
     + '</span>'
   ).join('');
@@ -345,7 +404,7 @@ function renderRealtimeDocEditor(spec: any) {
   ).join('');
 
   const highlight = spec.featureHighlight
-    ? '<div class="editor-footer-highlight"><i class="fas fa-history"></i> <span>' + esc(spec.featureHighlight) + '</span></div>'
+    ? '<div class="callout-highlight-box editor-footer-highlight"><span>' + esc(spec.featureHighlight) + '</span></div>'
     : '';
 
   return '<div class="doc-editor-mockup rt-live-editor" data-rt-editor="1">'
@@ -387,13 +446,13 @@ function renderRealtimeDocEditor(spec: any) {
     + '<div class="editor-page-content" data-rt-doc>'
     + '<p class="editor-para" data-rt-para="maria">'
     + '<span data-rt-base="maria">' + esc(text.maria) + '</span>'
-    + '<span class="rt-typed-chunk" data-rt-typed="maria"></span>'
-    + '<span class="live-cursor" style="border-left-color:#10B981"><span class="cursor-flag" style="background:#10B981">Мария</span></span>'
+    + '<span class="rt-typed-chunk" data-rt-typed="maria" style="--u:' + esc(userList[0].color) + '"></span>'
+    + '<span class="live-cursor" style="border-left-color:#059669"><span class="cursor-flag" style="background:#059669">Мария</span></span>'
     + '</p>'
     + '<p class="editor-para" data-rt-para="ivan">'
     + '<span data-rt-base="ivan">' + esc(text.ivan) + '</span>'
-    + '<span class="rt-typed-chunk" data-rt-typed="ivan"></span>'
-    + '<span class="live-cursor" style="border-left-color:#8B5CF6"><span class="cursor-flag" style="background:#8B5CF6">Иван</span></span>'
+    + '<span class="rt-typed-chunk" data-rt-typed="ivan" style="--u:' + esc(userList[1].color) + '"></span>'
+    + '<span class="live-cursor" style="border-left-color:#7c3aed"><span class="cursor-flag" style="background:#7c3aed">Иван</span></span>'
     + '</p>'
     + '<p class="editor-para editor-student-para" data-rt-student contenteditable="true" spellcheck="false" data-placeholder="Кликнете тук и допишете ваше изречение за проекта..."></p>'
     + '</div>'
@@ -424,7 +483,7 @@ function renderRealtimeDocEditor(spec: any) {
 function renderVideoBlock(b: any) {
   const spec = b.mediaSpec || {};
   const topics = (spec.topicsCovered || []).map((top: any) =>
-    '<div class="topic-item"><i class="fas fa-check-circle"></i><span>' + esc(top) + '</span></div>'
+    '<div class="topic-item"><i class="fas fa-check"></i><span>' + esc(top) + '</span></div>'
   ).join('');
 
   const videoUrl = spec.videoUrl;
@@ -452,7 +511,7 @@ function renderVideoBlock(b: any) {
     + '<div class="video-info-pane">'
     + (b.title ? '<div class="video-info-title">' + esc(b.title) + '</div>' : '')
     + '<div class="video-topics-list">'
-    + '<div class="topics-heading"><i class="fas fa-list-check"></i> Ключови акценти:</div>'
+    + '<div class="topics-heading">Ключови акценти:</div>'
     + topics
     + '</div>'
     + '</div>'
@@ -462,31 +521,32 @@ function renderVideoBlock(b: any) {
 // 2x2 grid infographic (also supports grid-2x3 / 5-card layouts via same card style)
 function renderInfographicGrid2x2(spec: any) {
   const cards = (spec.cards || []).map((c: any) =>
-    '<div class="info-card" style="border-left-color:' + esc(c.color) + '">'
-    + '<div class="info-card-header">'
-    + '<div class="info-icon" style="background:' + tint(c.color) + ';color:' + esc(c.color) + '">'
-    + '<i class="' + esc(c.icon || 'fas fa-info') + '"></i>'
+    '<div class="cg-card viz-k"' + kStyle(spec.tone || c.color) + '>'
+    + '<div class="viz-ico"' + (spec.iconColor ? ' style="background:' + pal(spec.iconColor) + '"' : '') + '>' + ico(c.icon, 'fas fa-info') + '</div>'
+    + '<div class="cg-body">'
+    + '<div class="cg-title">' + esc(c.title || '') + '</div>'
+    + '<div class="cg-text">' + esc(c.text || c.subtext || '') + '</div>'
     + '</div>'
-    + '<div class="info-title" style="color:' + esc(c.color) + '">' + esc(c.title || '') + '</div>'
     + '</div>'
-    + '<div class="info-body">' + esc(c.text || c.subtext || '') + '</div>'
-    + '</div>'
-    ).join('');
-
+  ).join('');
   const layoutClass = spec.layout || 'grid-2x2';
-  return '<div class="infographic-2x2-grid ' + esc(layoutClass) + '">' + cards + '</div>';
+  const cols = Number(spec.columns) || (layoutClass === 'grid-2x3' ? 3 : 2);
+  return '<div class="card-grid cols-' + cols + (spec.align === 'mindmap' ? ' cg-mm' : '') + '">' + cards + '</div>';
 }
 
 // Block dispatcher
 
 export function renderRichBlock(b: any) {
   const spec = b.mediaSpec || {};
+  colored = Boolean(b.colored || spec.colored);
   if (b.type === 'visualization') {
     switch (b.visualType) {
       case 'split-diagram':          return vizWrapper(b, renderSplitDiagram(spec));
       case 'tree-diagram':           return vizWrapper(b, renderTreeDiagram(spec));
       case 'mindmap':                return vizWrapper(b, renderMindmap(spec));
       case 'flowchart-horizontal':   return vizWrapper(b, renderFlowchart(spec));
+      case 'card-grid':              return vizWrapper(b, renderCardGrid(spec));
+      case 'compare-lists':          return vizWrapper(b, renderCompareLists(spec));
       case 'lms-ecosystem-diagram':  return vizWrapper(b, renderLmsEcosystem(spec, b));
       case 'comparison-cards-sync':  return vizWrapper(b, renderComparisonCardsSync(spec));
       case 'online-session-screenshare-ill': return vizWrapper(b, renderOnlineSessionScreenshareIll());
@@ -891,53 +951,53 @@ function renderOnlineSessionScreenshareIll() {
   return '<div class="os-ill-wrap">'
     + '<svg class="os-ill-svg" viewBox="0 0 760 220" role="img" aria-label="Сравнение между безопасно споделяне на един прозорец и рисково споделяне на целия работен плот" font-family="Poppins, system-ui, sans-serif">'
     + '<rect x="0" y="0" width="760" height="220" rx="12" fill="#f8fafc"/>'
-    + '<rect x="16" y="16" width="352" height="188" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>'
+    + '<rect x="16" y="16" width="352" height="188" rx="10" fill="#e4f3ef" stroke="#afddcf" stroke-width="1.5"/>'
     + '<circle cx="40" cy="40" r="12" fill="#059669"/>'
     + '<path d="M34 40 l4 4 l8 -8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<text x="60" y="45" font-size="13.5" font-weight="700" fill="#065f46">Само необходимият прозорец</text>'
-    + '<rect x="40" y="64" width="304" height="114" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>'
-    + '<rect x="40" y="64" width="304" height="24" rx="8" fill="#d1fae5"/>'
-    + '<rect x="40" y="80" width="304" height="8" fill="#d1fae5"/>'
-    + '<circle cx="56" cy="76" r="3.5" fill="#10b981"/>'
-    + '<circle cx="68" cy="76" r="3.5" fill="#34d399"/>'
-    + '<circle cx="80" cy="76" r="3.5" fill="#6ee7b7"/>'
-    + '<text x="96" y="80" font-size="10.5" font-weight="600" fill="#065f46">Учебна презентация.pptx</text>'
+    + '<text x="60" y="45" font-size="13.5" font-weight="700" fill="#111111">Само необходимият прозорец</text>'
+    + '<rect x="40" y="64" width="304" height="114" rx="8" fill="#ffffff" stroke="#afddcf" stroke-width="1.5"/>'
+    + '<rect x="40" y="64" width="304" height="24" rx="8" fill="#cdeae1"/>'
+    + '<rect x="40" y="80" width="304" height="8" fill="#cdeae1"/>'
+    + '<circle cx="56" cy="76" r="3.5" fill="#059669"/>'
+    + '<circle cx="68" cy="76" r="3.5" fill="#82cbb4"/>'
+    + '<circle cx="80" cy="76" r="3.5" fill="#afddcf"/>'
+    + '<text x="96" y="80" font-size="10.5" font-weight="600" fill="#111111">Учебна презентация.pptx</text>'
     + '<rect x="60" y="102" width="136" height="12" rx="4" fill="#2563eb" opacity="0.18"/>'
     + '<rect x="60" y="122" width="185" height="8" rx="4" fill="#cbd5e1"/>'
     + '<rect x="60" y="138" width="165" height="8" rx="4" fill="#cbd5e1"/>'
     + '<rect x="60" y="154" width="130" height="8" rx="4" fill="#cbd5e1"/>'
-    + '<rect x="260" y="100" width="66" height="58" rx="6" fill="#eff6ff" stroke="#93c5fd"/>'
-    + '<circle cx="293" cy="122" r="10" fill="#3b82f6" opacity="0.25"/>'
+    + '<rect x="260" y="100" width="66" height="58" rx="6" fill="#e7eefd" stroke="#b9cdf9"/>'
+    + '<circle cx="293" cy="122" r="10" fill="#2563eb" opacity="0.25"/>'
     + '<path d="M276 148 q17 -14 34 0" fill="none" stroke="#2563eb" stroke-width="2"/>'
-    + '<text x="192" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Личните съобщения и пощата остават скрити</text>'
-    + '<rect x="392" y="16" width="352" height="188" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>'
+    + '<text x="192" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">Личните съобщения и пощата остават скрити</text>'
+    + '<rect x="392" y="16" width="352" height="188" rx="10" fill="#fbe7e7" stroke="#f4baba" stroke-width="1.5"/>'
     + '<circle cx="416" cy="40" r="12" fill="#dc2626"/>'
     + '<path d="M411 35 l10 10 M421 35 l-10 10" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>'
-    + '<text x="436" y="45" font-size="13.5" font-weight="700" fill="#991b1b">Целият работен плот</text>'
-    + '<rect x="416" y="64" width="304" height="114" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>'
+    + '<text x="436" y="45" font-size="13.5" font-weight="700" fill="#111111">Целият работен плот</text>'
+    + '<rect x="416" y="64" width="304" height="114" rx="8" fill="#f8d4d4" stroke="#ee9393" stroke-width="1.5"/>'
     + '<rect x="428" y="76" width="150" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1"/>'
     + '<rect x="428" y="76" width="150" height="18" rx="6" fill="#e2e8f0"/>'
     + '<text x="438" y="89" font-size="9.5" font-weight="700" fill="#334155">Презентация</text>'
     + '<rect x="440" y="104" width="110" height="7" rx="3" fill="#cbd5e1"/>'
     + '<rect x="440" y="118" width="90" height="7" rx="3" fill="#cbd5e1"/>'
-    + '<rect x="540" y="86" width="166" height="58" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/>'
-    + '<rect x="540" y="86" width="166" height="18" rx="6" fill="#fecaca"/>'
-    + '<text x="550" y="99" font-size="9.5" font-weight="700" fill="#991b1b">Лична поща</text>'
-    + '<rect x="552" y="112" width="130" height="7" rx="3" fill="#fca5a5"/>'
-    + '<rect x="552" y="126" width="95" height="7" rx="3" fill="#fecaca"/>'
-    + '<rect x="442" y="138" width="232" height="32" rx="6" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>'
-    + '<text x="558" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Известие: Ново лично съобщение</text>'
-    + '<text x="568" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">Виждат се чужди прозорци и известия</text>'
+    + '<rect x="540" y="86" width="166" height="58" rx="6" fill="#ffffff" stroke="#ee9393" stroke-width="1.5"/>'
+    + '<rect x="540" y="86" width="166" height="18" rx="6" fill="#f4baba"/>'
+    + '<text x="550" y="99" font-size="9.5" font-weight="700" fill="#111111">Лична поща</text>'
+    + '<rect x="552" y="112" width="130" height="7" rx="3" fill="#ee9393"/>'
+    + '<rect x="552" y="126" width="95" height="7" rx="3" fill="#f4baba"/>'
+    + '<rect x="442" y="138" width="232" height="32" rx="6" fill="#fbf0e4" stroke="#d97706" stroke-width="1.5"/>'
+    + '<text x="558" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#111111">Известие: Ново лично съобщение</text>'
+    + '<text x="568" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">Виждат се чужди прозорци и известия</text>'
     + '</svg>'
     + '</div>';
 }
 
 function renderOnlineSessionModerationIll() {
   const students = [
-    { id: 'maria', initial: 'М', name: 'Мария', color: '#10b981', hand: false },
-    { id: 'ivan', initial: 'И', name: 'Иван', color: '#8b5cf6', hand: true },
-    { id: 'elena', initial: 'Е', name: 'Елена', color: '#0284c7', hand: false },
-    { id: 'petar', initial: 'П', name: 'Петър', color: '#ec4899', hand: false }
+    { id: 'maria', initial: 'М', name: 'Мария', color: '#059669', hand: false },
+    { id: 'ivan', initial: 'И', name: 'Иван', color: '#7c3aed', hand: true },
+    { id: 'elena', initial: 'Е', name: 'Елена', color: '#0891b2', hand: false },
+    { id: 'petar', initial: 'П', name: 'Петър', color: '#db2777', hand: false }
   ];
 
   const studentCards = students.map(s =>
@@ -1097,32 +1157,32 @@ function renderOnlineSessionRecordingIll() {
   return '<div class="os-ill-wrap">'
     + '<svg class="os-ill-svg" viewBox="0 0 760 175" role="img" aria-label="Жизнен цикъл на аудио- и видеозапис: 1. Уведомяване, 2. Запис (REC), 3. Защитен архив, 4. Изтриване" font-family="Poppins, system-ui, sans-serif">'
     + '<rect x="0" y="0" width="760" height="175" rx="12" fill="#f8fafc"/>'
-    + '<rect x="16" y="20" width="160" height="135" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>'
-    + '<circle cx="96" cy="52" r="18" fill="#eff6ff"/>'
-    + '<path d="M89 55 a7 7 0 0 1 14 0 v4 h-14 z M96 42 v3 M93 61 h6" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<text x="96" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. Уведомяване</text>'
+    + '<rect x="16" y="20" width="160" height="135" rx="10" fill="#e7eefd" stroke="#b9cdf9" stroke-width="1.5"/>'
+    + '<circle cx="96" cy="52" r="18" fill="#2563eb"/>'
+    + '<path d="M89 55 a7 7 0 0 1 14 0 v4 h-14 z M96 42 v3 M93 61 h6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="96" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">1. Уведомяване</text>'
     + '<text x="96" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Всички знаят преди</text>'
     + '<text x="96" y="130" text-anchor="middle" font-size="10.5" fill="#475569">старта на записа</text>'
     + '<path d="M180 88 h20 m-5 -4 l5 4 l-5 4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<rect x="204" y="20" width="160" height="135" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>'
-    + '<circle cx="284" cy="52" r="18" fill="#fef2f2"/>'
-    + '<circle cx="284" cy="52" r="7" fill="#dc2626"/>'
-    + '<text x="284" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">2. Запис (REC)</text>'
+    + '<rect x="204" y="20" width="160" height="135" rx="10" fill="#fbe7e7" stroke="#f4baba" stroke-width="1.5"/>'
+    + '<circle cx="284" cy="52" r="18" fill="#dc2626"/>'
+    + '<circle cx="284" cy="52" r="7" fill="#ffffff"/>'
+    + '<text x="284" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">2. Запис (REC)</text>'
     + '<text x="284" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Звук, видео, екран</text>'
     + '<text x="284" y="130" text-anchor="middle" font-size="10.5" fill="#475569">и чат с ясна цел</text>'
     + '<path d="M368 88 h20 m-5 -4 l5 4 l-5 4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<rect x="392" y="20" width="160" height="135" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>'
-    + '<circle cx="472" cy="52" r="18" fill="#ecfdf5"/>'
-    + '<rect x="464" y="50" width="16" height="12" rx="2" fill="none" stroke="#059669" stroke-width="2"/>'
-    + '<path d="M468 50 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#059669" stroke-width="2"/>'
-    + '<text x="472" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">3. Защитен архив</text>'
+    + '<rect x="392" y="20" width="160" height="135" rx="10" fill="#e4f3ef" stroke="#afddcf" stroke-width="1.5"/>'
+    + '<circle cx="472" cy="52" r="18" fill="#059669"/>'
+    + '<rect x="464" y="50" width="16" height="12" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>'
+    + '<path d="M468 50 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#ffffff" stroke-width="2"/>'
+    + '<text x="472" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">3. Защитен архив</text>'
     + '<text x="472" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Достъп само в групата</text>'
     + '<text x="472" y="130" text-anchor="middle" font-size="10.5" fill="#475569">за определен срок</text>'
     + '<path d="M556 88 h20 m-5 -4 l5 4 l-5 4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<rect x="580" y="20" width="164" height="135" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>'
-    + '<circle cx="662" cy="52" r="18" fill="#fffbeb"/>'
-    + '<path d="M654 47 h16 m-13 0 v12 a1 1 0 0 0 1 1 h8 a1 1 0 0 0 1 -1 v-12 m-8 -3 h4" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<text x="662" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">4. Изтриване</text>'
+    + '<rect x="580" y="20" width="164" height="135" rx="10" fill="#fbf0e4" stroke="#f3d4af" stroke-width="1.5"/>'
+    + '<circle cx="662" cy="52" r="18" fill="#d97706"/>'
+    + '<path d="M654 47 h16 m-13 0 v12 a1 1 0 0 0 1 1 h8 a1 1 0 0 0 1 -1 v-12 m-8 -3 h4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="662" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">4. Изтриване</text>'
     + '<text x="662" y="114" text-anchor="middle" font-size="10.5" fill="#475569">Премахва се, когато</text>'
     + '<text x="662" y="130" text-anchor="middle" font-size="10.5" fill="#475569">вече не е нужен</text>'
     + '</svg>'

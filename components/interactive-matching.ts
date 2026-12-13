@@ -66,7 +66,7 @@ export function render(comp: ComponentData) {
 
     return `
       <div class="interactive-matching-card scattered-matching-container" id="${id}">
-        <header class="scattered-matching-header">
+        <header class="interactive-matching-header scattered-matching-header">
           <h3>${esc(title)}</h3>
         </header>
 

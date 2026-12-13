@@ -283,3 +283,6 @@
 @media (max-width: 680px) and (orientation: landscape), (pointer: coarse) and (orientation: landscape), (max-height: 480px) and (orientation: landscape) {
   .discovery .card-copy { width: 88%; max-width: none; }
 }
+
+/* Every close button: a 32px square, as on the rest of the site. */
+button.dialog-close.dialog-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(255, 255, 255, .2); border-radius: 6px; font-size: 22px; line-height: 1; }

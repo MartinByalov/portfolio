@@ -52,13 +52,13 @@
 }
 
 .hw-button:hover {
-    border-color: #1d1b31;
+    border-color: #111111;
 }
 
 .hw-button-dark,
 .hw-toggle[aria-pressed="true"] {
-    background: #1d1b31;
-    border-color: #1d1b31;
+    background: #111111;
+    border-color: #111111;
     color: #ffffff;
 }
 
@@ -91,7 +91,7 @@ body.dark-mode .hw-toggle[aria-pressed="true"] {
 }
 
 .hw-lang button[aria-pressed="true"] {
-    background: #1d1b31;
+    background: #111111;
     color: #ffffff;
 }
 
@@ -149,7 +149,7 @@ body.dark-mode .hw-lang button[aria-pressed="true"] {
     border: 1px solid var(--card-border);
     border-radius: 10px;
     background: var(--card-bg);
-    box-shadow: 0 12px 30px rgba(29, 27, 49, 0.2);
+    box-shadow: 0 12px 30px rgba(17, 17, 17, 0.2);
 }
 
 .hw-device-list button {
@@ -193,6 +193,12 @@ body.dark-mode .hw-lang button[aria-pressed="true"] {
     font-size: 0.85rem;
 }
 
+.hw-search:hover,
+.hw-search:focus {
+    border-color: #f17a3e;
+    outline: none;
+}
+
 /* STAGE */
 
 .hw-stage {
@@ -204,7 +210,7 @@ body.dark-mode .hw-lang button[aria-pressed="true"] {
     border: 1px solid var(--card-border);
     border-radius: 20px;
     background: radial-gradient(ellipse 85% 78% at 50% 44%, #f6f7f9 0%, #e4e7ec 58%, #cdd2da 100%);
-    box-shadow: 0 4px 18px rgba(29, 27, 49, 0.08);
+    box-shadow: 0 4px 18px rgba(17, 17, 17, 0.08);
     user-select: none;
 }
 
@@ -228,7 +234,7 @@ body.dark-mode .hw-stage {
     top: 20px;
     left: 24px;
     max-width: 360px;
-    color: #1d1b31;
+    color: #111111;
     pointer-events: none;
 }
 
@@ -262,7 +268,7 @@ body.dark-mode .hw-stage {
 }
 
 .hw-callouts circle {
-    fill: #1d1b31;
+    fill: #111111;
 }
 
 .hw-callouts g.selected line {
@@ -286,8 +292,8 @@ body.dark-mode .hw-stage {
     border: 1px solid #94a3b8;
     border-radius: 999px;
     background: #ffffff;
-    color: #1d1b31;
-    box-shadow: 0 2px 6px rgba(29, 27, 49, 0.18);
+    color: #111111;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.18);
     pointer-events: auto;
     cursor: pointer;
 }
@@ -299,7 +305,7 @@ body.dark-mode .hw-stage {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #1d1b31;
+    background: #111111;
     color: #ffffff;
     font-size: 0.7rem;
     font-weight: 700;
@@ -344,7 +350,7 @@ body.dark-mode .hw-stage {
     z-index: 3;
     padding: 5px 10px;
     border-radius: 6px;
-    background: #1d1b31;
+    background: #111111;
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 600;
@@ -366,13 +372,13 @@ body.dark-mode .hw-stage {
     padding-top: 48px;
     border-left: 1px solid var(--card-border);
     background: var(--card-bg);
-    box-shadow: 0 8px 30px rgba(29, 27, 49, 0.18);
+    box-shadow: 0 8px 30px rgba(17, 17, 17, 0.18);
     user-select: text;
 }
 
 .hw-panel-close {
     position: absolute;
-    top: 4px;
+    top: 8px;
     right: 8px;
 }
 
@@ -404,7 +410,7 @@ body.dark-mode .hw-stage {
 }
 
 .hw-part.active {
-    border-right-color: #1d1b31;
+    border-right-color: #111111;
 }
 
 body.dark-mode .hw-part.active {
@@ -418,7 +424,7 @@ body.dark-mode .hw-part.active {
     justify-content: center;
     height: 22px;
     border-radius: 50%;
-    background: #1d1b31;
+    background: #111111;
     color: #ffffff;
     font-size: 0.68rem;
     font-weight: 700;
@@ -553,9 +559,9 @@ body.dark-mode .hw-part.active {
     width: 260px;
     padding: 10px 12px;
     border-radius: 8px;
-    background: #1d1b31;
+    background: #111111;
     color: #ffffff;
-    box-shadow: 0 8px 24px rgba(29, 27, 49, 0.3);
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.3);
     font-size: 0.74rem;
     line-height: 1.5;
     pointer-events: none;
@@ -619,7 +625,7 @@ body.dark-mode .hw-part.active {
     padding: 5px 14px;
     border: 0;
     border-radius: 10px 10px 0 0;
-    background: #1d1b31;
+    background: #111111;
     color: #ffffff;
     font-size: 0.72rem;
     font-weight: 700;
@@ -637,7 +643,7 @@ body.dark-mode .hw-part.active {
     border: 1px solid var(--card-border);
     border-radius: 12px;
     background: var(--card-bg);
-    box-shadow: 0 8px 28px rgba(29, 27, 49, 0.16);
+    box-shadow: 0 8px 28px rgba(17, 17, 17, 0.16);
 }
 
 .hw-slider {
@@ -652,7 +658,7 @@ body.dark-mode .hw-part.active {
 
 .hw-slider input {
     width: 120px;
-    accent-color: #1d1b31;
+    accent-color: #111111;
     cursor: pointer;
 }
 

@@ -15,7 +15,7 @@ export function render(comp: ComponentData) {
       query: "north AND america",
       effect: "Изисква едновременното присъствие и на двете думи във файла.",
       activeRegion: "intersection",
-      color: "#3B82F6"
+      color: "#2563eb"
     },
     {
       name: "OR",
@@ -49,10 +49,6 @@ export function render(comp: ComponentData) {
         </div>
       </div>
       
-      <div class="venn-operator-tabs">
-        ${tabsHtml}
-      </div>
-
       <div class="venn-display-area">
         <div class="venn-svg-wrapper">
           <svg viewBox="0 0 420 240" class="venn-svg" aria-label="Вен диаграма за логически оператори">
@@ -77,7 +73,7 @@ export function render(comp: ComponentData) {
             <path class="venn-region venn-region-right" d="M 260 35 A 85 85 0 0 1 260 205 A 85 85 0 0 1 210 188 A 85 85 0 0 0 210 52 A 85 85 0 0 1 260 35 Z" fill="transparent" />
 
             <!-- Intersection region -->
-            <path class="venn-region venn-region-intersection" d="M 210 52 A 85 85 0 0 1 210 188 A 85 85 0 0 1 210 52 Z" fill="#3B82F6" opacity="0.8" />
+            <path class="venn-region venn-region-intersection" d="M 210 52 A 85 85 0 0 1 210 188 A 85 85 0 0 1 210 52 Z" fill="#2563eb" opacity="0.8" />
 
             <!-- Borders -->
             <circle cx="160" cy="120" r="85" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="none" />
@@ -103,6 +99,10 @@ export function render(comp: ComponentData) {
             </ul>
           </div>
         </div>
+      </div>
+
+      <div class="venn-operator-tabs">
+        ${tabsHtml}
       </div>
     </div>
   `;

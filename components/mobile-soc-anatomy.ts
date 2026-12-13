@@ -12,14 +12,14 @@ export function render(comp: ComponentData) {
   const subtitle = comp.subtitle || '';
 
   const blocks = [
-    { id: 'cpu', name: 'CPU (Централен процесор)', short: 'CPU', desc: 'Многоядрен процесор с архитектура big.LITTLE (високопроизводителни ядра за тежки задачи и енергоефективни ядра за фонова работа).', icon: 'fas fa-microchip', color: '#3b82f6' },
-    { id: 'gpu', name: 'GPU (Графичен ускорител)', short: 'GPU', desc: 'Рендерира 3D графики за мобилни игри, анимации на потребителския интерфейс и обработва видео съдържание с висока честота на опресняване.', icon: 'fas fa-gamepad', color: '#8b5cf6' },
-    { id: 'npu', name: 'NPU / AI Engine (Невронен процесор)', short: 'NPU / AI', desc: 'Специализиран хардуерен блок за невронни мрежи, машинно самообучение, разпознаване на лица, гласова обработка и изчислителна фотография в реално време.', icon: 'fas fa-brain', color: '#ec4899' },
-    { id: 'isp', name: 'ISP (Процесор за изображения)', short: 'ISP Камера', desc: 'Обработва суровия оптичен сигнал от сензорите на камерата: премахва шум, коригира цветовете (HDR), фокусира и стабилизира кадрите със светкавична скорост.', icon: 'fas fa-camera', color: '#f59e0b' },
-    { id: 'modem', name: '5G / 4G Клетъчен модем', short: '5G Модем', desc: 'Преобразува цифровите данни в радиосигнали и обратно, поддържайки високоскоростна връзка с клетъчните кули и сателитите за навигация (GPS).', icon: 'fas fa-tower-cell', color: '#10b981' },
-    { id: 'ram', name: 'LPDDR RAM & Памет контролер', short: 'LPDDR RAM', desc: 'Свръхбърза оперативна памет с ниска консумация на напрежение (Low Power DDR), разположена директно върху или до кристала за максимална пропускателна способност.', icon: 'fas fa-memory', color: '#06b6d4' },
-    { id: 'security', name: 'Secure Enclave (Защитен чип)', short: 'Сигурност', desc: 'Изолиран криптографски модул за съхранение на биометрични данни (пръстови отпечатъци, Face ID) и ключове за криптиране, недостъпен дори за операционната система.', icon: 'fas fa-shield-halved', color: '#64748b' },
-    { id: 'pmu', name: 'PMU (Контролер на захранването)', short: 'PMU Енергия', desc: 'Динамично регулира напрежението и тактовата честота на всеки блок милиони пъти в секунда за удължаване на живота на батерията. Обикновено е отделен чип до SoC.', icon: 'fas fa-bolt', color: '#eab308' }
+    { id: 'cpu', name: 'CPU (Централен процесор)', short: 'CPU', desc: 'Многоядрен процесор с архитектура big.LITTLE (високопроизводителни ядра за тежки задачи и енергоефективни ядра за фонова работа).', icon: 'fas fa-microchip' },
+    { id: 'gpu', name: 'GPU (Графичен ускорител)', short: 'GPU', desc: 'Рендерира 3D графики за мобилни игри, анимации на потребителския интерфейс и обработва видео съдържание с висока честота на опресняване.', icon: 'fas fa-gamepad' },
+    { id: 'npu', name: 'NPU / AI Engine (Невронен процесор)', short: 'NPU / AI', desc: 'Специализиран хардуерен блок за невронни мрежи, машинно самообучение, разпознаване на лица, гласова обработка и изчислителна фотография в реално време.', icon: 'fas fa-brain' },
+    { id: 'isp', name: 'ISP (Процесор за изображения)', short: 'ISP Камера', desc: 'Обработва суровия оптичен сигнал от сензорите на камерата: премахва шум, коригира цветовете (HDR), фокусира и стабилизира кадрите със светкавична скорост.', icon: 'fas fa-camera' },
+    { id: 'modem', name: '5G / 4G Клетъчен модем', short: '5G Модем', desc: 'Преобразува цифровите данни в радиосигнали и обратно, поддържайки високоскоростна връзка с клетъчните кули и сателитите за навигация (GPS).', icon: 'fas fa-tower-cell' },
+    { id: 'ram', name: 'LPDDR RAM & Памет контролер', short: 'LPDDR RAM', desc: 'Свръхбърза оперативна памет с ниска консумация на напрежение (Low Power DDR), разположена директно върху или до кристала за максимална пропускателна способност.', icon: 'fas fa-memory' },
+    { id: 'security', name: 'Secure Enclave (Защитен чип)', short: 'Сигурност', desc: 'Изолиран криптографски модул за съхранение на биометрични данни (пръстови отпечатъци, Face ID) и ключове за криптиране, недостъпен дори за операционната система.', icon: 'fas fa-shield-halved' },
+    { id: 'pmu', name: 'PMU (Контролер на захранването)', short: 'PMU Енергия', desc: 'Динамично регулира напрежението и тактовата честота на всеки блок милиони пъти в секунда за удължаване на живота на батерията. Обикновено е отделен чип до SoC.', icon: 'fas fa-bolt' }
   ];
 
   const modes = [
@@ -30,104 +30,58 @@ export function render(comp: ComponentData) {
   ];
 
   return `
-    <div id="${esc(id)}" class="mobile-soc-anatomy-wrapper" style="margin: 1.5rem 0; background: var(--surface-alt, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 1.5rem;">
-      ${(title || subtitle) ? `
-        <div style="margin-bottom: 1.25rem;">
-          ${title ? `<h3 style="margin: 0 0 0.4rem 0; font-size: 1.25rem; color: var(--text-color, #1e293b); font-weight: 700;">${esc(title)}</h3>` : ''}
-          ${subtitle ? `<p style="margin: 0; font-size: 0.95rem; color: var(--text-muted, #64748b); line-height: 1.5;">${esc(subtitle)}</p>` : ''}
-        </div>
-      ` : ''}
+    <div id="${esc(id)}" class="mobile-soc-anatomy-wrapper sbx">
+      ${title ? `<div class="lb-viz-title lb-viz-pill sbx-title">${esc(title)}</div>` : ""}
+      ${subtitle ? `<p class="sbx-intro">${esc(subtitle)}</p>` : ""}
 
-      <!-- Mode Selector -->
-      <div style="margin-bottom: 1.5rem;">
-        <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted, #64748b); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
-          Симулирай сценарий на натоварване:
-        </div>
-        <div class="soc-mode-tabs" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
-          ${modes.map((m, idx) => `
-            <button type="button" class="soc-mode-btn ${idx === 0 ? 'active' : ''}" data-mode="${m.id}" style="padding: 0.55rem 0.5rem; border-radius: 10px; border: 1.5px solid ${idx === 0 ? 'var(--accent-blue, #3b82f6)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? '#eff6ff' : '#ffffff'}; color: ${idx === 0 ? '#1d4ed8' : 'var(--text-color, #1e293b)'}; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s ease; white-space: nowrap;">
-              <i class="${m.icon}"></i>
-              <span>${esc(m.name)}</span>
-            </button>
-          `).join('')}
-        </div>
+      <div class="sbx-label">Симулирай сценарий на натоварване:</div>
+      <div class="sbx-modes">
+        ${modes.map((m, idx) => `
+          <button type="button" class="sbx-btn soc-mode-btn${idx === 0 ? " active" : ""}" data-mode="${m.id}">
+            <i class="${m.icon}"></i>
+            <span>${esc(m.name)}</span>
+          </button>
+        `).join("")}
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: stretch;">
-        <!-- Left: SoC Silicon Chip Window (Theme styled after Sandbox Dual Windows) -->
-        <div class="os-cli-window" style="background: #0f172a; border-radius: 12px; border: 1px solid #334155; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.25); display: flex; flex-direction: column;">
-          <div class="os-window-titlebar dark" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1rem; background: #1e293b; color: #f1f5f9; border-bottom: 1px solid #334155;">
-            <div class="os-win-dots" style="display: flex; gap: 6px;">
-              <span class="win-dot red" style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
-              <span class="win-dot yellow" style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
-              <span class="win-dot green" style="width: 10px; height: 10px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-            </div>
-            <div class="os-win-title" style="font-size: 0.82rem; font-family: monospace; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600;">
-              <i class="fas fa-microchip" style="color: #38bdf8; margin-right: 0.35rem;"></i> SYSTEM ON A CHIP (SoC) · 4nm
-            </div>
+      <div class="sbx-cols">
+        <div class="sbx-screen">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle sbx-mono">SYSTEM ON A CHIP (SoC) · 4nm</span>
           </div>
-
-          <div style="padding: 1.25rem 1rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <div class="soc-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; width: 100%; margin: auto 0;">
+          <div class="sbx-screen-body">
+            <div class="sbx-blocks">
               ${blocks.map(b => {
                 const isActive = modes[0].activeBlocks.includes(b.id);
                 return `
-                <div class="soc-chip-block ${isActive ? 'active' : ''}" data-block="${b.id}" style="background: ${isActive ? 'rgba(30, 41, 59, 0.95)' : 'rgba(15, 23, 42, 0.8)'}; border: 1.5px solid ${isActive ? b.color : '#334155'}; border-radius: 10px; padding: 0.65rem 0.75rem; min-height: 68px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: all 0.25s ease; position: relative; box-sizing: border-box;">
-                  <div style="display: flex; align-items: center; gap: 0.45rem; min-width: 0;">
-                    <span style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; background: ${b.color}22; color: ${b.color}; font-size: 0.85rem; flex-shrink: 0;">
-                      <i class="${b.icon}"></i>
-                    </span>
-                    <span style="color: #f8fafc; font-weight: 700; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(b.short)}</span>
+                <div class="sbx-block soc-chip-block${isActive ? " active" : ""}" data-block="${b.id}">
+                  <div class="sbx-block-head">
+                    <span class="sbx-block-ico"><i class="${b.icon}"></i></span>
+                    <span class="sbx-block-name">${esc(b.short)}</span>
                   </div>
-                  <div class="soc-pulse-indicator" style="visibility: ${isActive ? 'visible' : 'hidden'}; height: 16px; font-size: 0.72rem; color: ${b.color}; font-weight: 600; display: flex; align-items: center; gap: 0.25rem; margin-top: 4px;">
-                    <i class="fas fa-bolt" style="font-size: 0.68rem;"></i> Активен
-                  </div>
-                </div>
-              `;
-              }).join('')}
+                  <div class="sbx-block-state soc-pulse-indicator"><i class="fas fa-bolt"></i> Активен</div>
+                </div>`;
+              }).join("")}
             </div>
           </div>
         </div>
 
-        <!-- Right: Block Information & Real-time Telemetry Window -->
-        <div class="os-gui-window" style="background: #ffffff; border-radius: 12px; border: 1px solid var(--border-color, #e2e8f0); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);">
-          <div class="os-window-titlebar light" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1rem; background: #f1f5f9; color: #334155; border-bottom: 1px solid #e2e8f0;">
-            <div class="os-win-dots" style="display: flex; gap: 6px;">
-              <span class="win-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; display: inline-block;"></span>
-              <span class="win-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; display: inline-block;"></span>
-              <span class="win-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; display: inline-block;"></span>
-            </div>
-            <div class="os-win-title" style="font-size: 0.82rem; font-weight: 600; color: #475569;">
-              <i class="fas fa-circle-info" style="color: #3b82f6; margin-right: 0.35rem;"></i> Инспекция на компонента
-            </div>
+        <div class="sbx-panel">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Инспекция на компонента</span>
           </div>
-
-          <div style="padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1;">
-            <div id="${esc(id)}-detail-title" style="font-size: 1.15rem; font-weight: 700; color: var(--text-color, #1e293b); margin-bottom: 0.5rem;">
-              ${esc(blocks[0].name)}
+          <div class="sbx-panel-body">
+            <div id="${esc(id)}-detail-title" class="sbx-detail-title">${esc(blocks[0].name)}</div>
+            <p id="${esc(id)}-detail-desc" class="sbx-detail-text">${esc(blocks[0].desc)}</p>
+            <div class="sbx-note">
+              <div class="sbx-note-label">Енергийна консумация:</div>
+              <div id="${esc(id)}-energy-badge" class="sbx-energy" data-level="${modes[0].energy}"><i class="fas fa-bolt"></i> Консумация: ${modes[0].energy}</div>
             </div>
-            <p id="${esc(id)}-detail-desc" style="font-size: 0.95rem; color: var(--text-color, #334155); line-height: 1.6; margin: 0 0 1rem 0; flex-grow: 1;">
-              ${esc(blocks[0].desc)}
-            </p>
-
-            <!-- Energy Consumption displayed before system load -->
-            <div style="background: var(--surface-alt, #f8fafc); border-radius: 10px; padding: 0.75rem 0.85rem; border: 1px solid var(--border-color, #e2e8f0); margin-bottom: 0.65rem;">
-              <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted, #64748b); margin-bottom: 0.25rem;">
-                Енергийна консумация:
-              </div>
-              <div id="${esc(id)}-energy-badge" style="font-size: 0.9rem; font-weight: 700; color: #2563eb; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <i class="fas fa-bolt" style="color: #eab308;"></i> Консумация: ${modes[0].energy}
-              </div>
-            </div>
-
-            <!-- Current System Load -->
-            <div style="background: var(--surface-alt, #f8fafc); border-radius: 10px; padding: 0.75rem 0.85rem; border: 1px solid var(--border-color, #e2e8f0);">
-              <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted, #64748b); margin-bottom: 0.25rem;">
-                Текущо натоварване на системата:
-              </div>
-              <div id="${esc(id)}-load-info" style="font-size: 0.88rem; font-weight: 700; color: var(--text-color, #1e293b); font-family: monospace;">
-                ${modes[0].load}
-              </div>
+            <div class="sbx-note">
+              <div class="sbx-note-label">Текущо натоварване на системата:</div>
+              <div id="${esc(id)}-load-info" class="sbx-mono sbx-note-value">${modes[0].load}</div>
             </div>
           </div>
         </div>
@@ -178,30 +132,17 @@ export function init(comp: ComponentData) {
     if (!mode) return;
 
     modeButtons.forEach(btn => {
-      const isActive = btn.getAttribute('data-mode') === modeId;
-      btn.style.borderColor = isActive ? 'var(--accent-blue, #3b82f6)' : 'var(--border-color, #e2e8f0)';
-      btn.style.background = isActive ? '#eff6ff' : '#ffffff';
-      btn.style.color = isActive ? '#1d4ed8' : 'var(--text-color, #1e293b)';
+      btn.classList.toggle("active", btn.getAttribute("data-mode") === modeId);
     });
 
     chipBlocks.forEach(blk => {
-      const bId = blk.getAttribute('data-block');
-      const isActive = mode.active.includes(bId);
-      const indicator = blk.querySelector<HTMLElement>('.soc-pulse-indicator');
-      if (indicator) indicator.style.visibility = isActive ? 'visible' : 'hidden';
-      blk.style.background = isActive ? 'rgba(30, 41, 59, 0.95)' : 'rgba(15, 23, 42, 0.8)';
-      blk.style.opacity = isActive ? '1' : '0.45';
-      blk.style.borderColor = isActive && indicator ? indicator.style.color : '#334155';
+      blk.classList.toggle("active", mode.active.includes(blk.getAttribute("data-block")));
     });
 
     if (loadEl) loadEl.textContent = mode.load;
     if (energyBadge) {
-      let color = '#2563eb';
-      if (mode.energy === 'Висока') color = '#dc2626';
-      else if (mode.energy === 'Средна') color = '#d97706';
-      else if (mode.energy === 'Минимална') color = '#059669';
-      energyBadge.style.color = color;
-      energyBadge.innerHTML = `<i class="fas fa-bolt" style="color: #eab308;"></i> Консумация: ${mode.energy}`;
+      energyBadge.setAttribute("data-level", mode.energy);
+      energyBadge.innerHTML = '<i class="fas fa-bolt"></i> Консумация: ' + mode.energy;
     }
   }
 

@@ -36,7 +36,7 @@ function renderHardwareImage(src: string, alt = '', caption = '') {
 }
 
 function renderComponentView(part: any) {
-  const accentColor = part.color || '#0284c7';
+  const accentColor = part.color || '#2563eb';
   const characteristics = part.characteristics || [];
 
   return `
@@ -82,7 +82,7 @@ function renderComponentView(part: any) {
       <div class="sam-bottom-characteristics">
         <div class="sam-char-header">
           <div class="sam-char-title">
-            <i class="fas fa-sliders"></i> Характеристики: Ключови параметри при избор
+            Характеристики: Ключови параметри при избор
           </div>
         </div>
 
@@ -91,7 +91,7 @@ function renderComponentView(part: any) {
             ${characteristics.map((c: any) => `
               <div class="sam-char-card">
                 <div class="sam-char-card-header">
-                  <span class="sam-char-bullet"><i class="fas fa-check-circle"></i></span>
+                  <span class="sam-char-bullet"><i class="fas fa-check"></i></span>
                   <strong class="sam-char-name">${esc(c.name)}</strong>
                 </div>
                 <p class="sam-char-desc">${esc(c.desc)}</p>
@@ -125,7 +125,7 @@ export function render(comp: ComponentData) {
               type="button"
               class="sam-table-btn ${idx === 0 ? 'active' : ''}"
               data-index="${idx}"
-              style="--btn-accent: ${esc(p.color || '#0284c7')}"
+              style="--btn-accent: ${esc(p.color || '#2563eb')}"
               role="tab"
               aria-selected="${idx === 0 ? 'true' : 'false'}"
             >

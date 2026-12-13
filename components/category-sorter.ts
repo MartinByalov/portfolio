@@ -20,7 +20,7 @@ export function render(comp: ComponentData) {
   const rows = items.map((item: any, idx: number) => `
     <div class="category-sorter-row" data-target-category="${esc(item.categoryId)}">
       <div class="sorter-item-info">
-        <span class="sorter-item-num">${idx + 1}.</span>
+        <span class="sorter-item-num">${idx + 1}</span>
         <span class="sorter-item-text">${esc(item.text)}</span>
       </div>
       <div class="sorter-item-select-wrap">

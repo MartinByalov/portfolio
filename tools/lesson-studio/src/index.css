@@ -8,7 +8,7 @@
 @theme {
   --font-sans: "Poppins", "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
-  --color-site-primary: #1d1b31;
+  --color-site-primary: #111111;
   --color-site-orange: #f17a3e;
   --color-site-bg: #f0f0f0;
   --color-site-section: #f4f7f6;
@@ -23,7 +23,7 @@
     background: rgba(241, 245, 249, 0.85);
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(29, 27, 49, 0.22);
+    background: rgba(17, 17, 17, 0.22);
     border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {

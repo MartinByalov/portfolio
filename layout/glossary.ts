@@ -161,14 +161,17 @@ export function renderGlossaryPage() {
     <section class="home-section">
       <div class="home-content">
         <div class="main-portfolio-content">
-          <h2 class="page-title">Речник на термините</h2>
+          <header class="page-hero">
+            <div class="page-hero-eyebrow">Terms · Definitions · Flashcards</div>
+            <h1 class="page-hero-title">Речник на термините</h1>
+          </header>
           <p class="page-description" id="glossary-description">Всички термини, дефиниции и понятия от уроците по Информационни технологии.</p>
           <div class="glossary-tools">
             <div class="glossary-modes" id="glossary-modes" role="tablist" aria-label="Речник">
               <button type="button" class="glossary-mode active" data-mode="list"><i class="fas fa-list"></i> Списък</button>
               <button type="button" class="glossary-mode" data-mode="flash"><i class="fas fa-layer-group"></i> Флаш карти</button>
             </div>
-            <input type="text" id="glossary-filter" class="glossary-filter" placeholder="Търсене по термин, понятие или урок...">
+            <div class="glossary-search"><input type="text" id="glossary-filter" class="glossary-filter" placeholder="Търси тема, понятие, урок..."></div>
             <div class="glossary-alphabet" id="glossary-alphabet">
               <button type="button" class="glossary-letter active" data-letter="">Всички</button>
             </div>
@@ -226,15 +229,17 @@ export function initGlossaryPage() {
       `<button type="button" class="glossary-letter" data-letter="${letter}">${letter}</button>`).join(''));
     grid.innerHTML = terms.map(renderTermCard).join('');
     apply();
-    alignSearch();
-    document.fonts?.ready.then(alignSearch); // the letters change width when the font arrives
+    alignTools();
+    document.fonts?.ready.then(alignTools); // the letters change width when the font arrives
   });
 
-  // The search field ends exactly where the letter "Е" ends in the row below it
-  function alignSearch() {
-    const letter = alphabet.querySelector<HTMLElement>('.glossary-letter[data-letter="Е"]');
-    if (!letter?.offsetWidth) return;
-    input!.style.width = `${letter.getBoundingClientRect().right - input!.getBoundingClientRect().left}px`;
+  // The two mode buttons and the search field end where the letter "Г" ends in the row below them
+  function alignTools() {
+    const letter = alphabet.querySelector<HTMLElement>('.glossary-letter[data-letter="Г"]');
+    const tools = alphabet.parentElement;
+    if (!letter?.offsetWidth || !tools) return;
+    const width = letter.getBoundingClientRect().right - tools.getBoundingClientRect().left;
+    tools.style.gridTemplateColumns = `${width}px 1fr`;
   }
 
   function visibleTerms() {
@@ -273,43 +278,47 @@ export function initGlossaryPage() {
     const safeTerm = escapeHtmlGlossary(term.term);
     const safeFilename = escapeHtmlGlossary(getGlossaryFilename(term.term));
 
+    // two curved arrows that only hint the card can be turned
+    const arrow = (side: string) => `<svg class="flash-arrow flash-arrow-${side}" viewBox="0 0 48 32"><path d="M5 27C8 6 36 4 40 22"/><path d="M33.5 22.4 46.1 19.6 41.8 30Z"/></svg>`;
+    // shown on the front only, the back is left to the picture
+    const arrows = `<div class="flash-arrows" aria-hidden="true">${arrow('left')}${arrow('right')}</div>`;
+    // own icons with 2.5px strokes: the thinner ones looked grey on the buttons
+    const icon = (d: string) => `<svg class="flash-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+    const close = `<button type="button" class="flash-close" aria-label="Затвори">${icon('M3.5 3.5l9 9M12.5 3.5l-9 9')}</button>`;
+
     const overlay = document.createElement('div');
     overlay.className = 'flash-overlay';
     overlay.id = 'flash-overlay';
     overlay.innerHTML = `
       <div class="flash-modal" role="dialog" aria-modal="true" aria-label="${safeTerm}">
-        <button type="button" class="flash-close" id="flash-close" aria-label="Затвори">&times;</button>
-        <div class="flash-inner" id="flash-inner">
+        <div class="flash-inner" id="flash-inner" tabindex="0" aria-label="Завърти картата">
           <div class="flash-face flash-front">
+            <div class="flash-actions">${close}</div>
             <h3 class="flash-term-title">${safeTerm}</h3>
-            <div class="flash-body-centered">
-              <div class="flash-image-wrapper" id="flash-image-wrapper">
-                <div class="flash-image-loading" id="flash-image-loading">
-                  <i class="fas fa-spinner fa-spin"></i>
-                </div>
-                <img src="${cdnUrl}"
-                     data-media-src="glossary/${safeFilename}"
-                     alt="${safeTerm}"
-                     class="flash-term-img"
-                     loading="eager"
-                     onload="this.style.opacity='1'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';"
-                     onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'; const fb = document.getElementById('flash-fallback-icon'); if(fb) fb.style.display='flex'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';"
-                     style="opacity: 0; transition: opacity 0.25s ease;"
-                     title="Кликнете за увеличение (Zoom)" />
-                <div class="flash-micro-fallback" id="flash-fallback-icon" style="display: none;">
-                  <i class="fas fa-layer-group"></i>
-                  <span>${safeTerm}</span>
-                </div>
+            ${arrows}
+          </div>
+          <div class="flash-face flash-back" inert>
+            <div class="flash-actions">
+              <button type="button" class="flash-zoom" aria-label="Увеличи изображението" title="Увеличи изображението">${icon('M8 2.5v11M2.5 8h11')}</button>
+              ${close}
+            </div>
+            <div class="flash-image-wrapper" id="flash-image-wrapper">
+              <div class="flash-image-loading" id="flash-image-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+              </div>
+              <img src="${cdnUrl}"
+                   data-media-src="glossary/${safeFilename}"
+                   alt="${safeTerm}"
+                   class="flash-term-img"
+                   loading="eager"
+                   onload="this.style.opacity='1'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';"
+                   onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'; const fb = document.getElementById('flash-fallback-icon'); if(fb) fb.style.display='flex'; const spin = document.getElementById('flash-image-loading'); if(spin) spin.style.display='none';"
+                   style="opacity: 0; transition: opacity 0.25s ease;" />
+              <div class="flash-micro-fallback" id="flash-fallback-icon" style="display: none;">
+                <i class="fas fa-layer-group"></i>
+                <span>${safeTerm}</span>
               </div>
             </div>
-            <span class="flash-flip-hint" aria-hidden="true" title="Завърти картата"><i class="fas fa-rotate"></i></span>
-          </div>
-          <div class="flash-face flash-back">
-            <h3 class="flash-back-title">${safeTerm}</h3>
-            <div class="flash-body-centered">
-              <p class="flash-definition-text">${escapeHtmlGlossary(term.definition)}</p>
-            </div>
-            <span class="flash-flip-hint" aria-hidden="true" title="Завърти картата"><i class="fas fa-rotate"></i></span>
           </div>
         </div>
       </div>`;
@@ -317,9 +326,7 @@ export function initGlossaryPage() {
     requestAnimationFrame(() => overlay.classList.add('open'));
 
     // Zoom image handler
-    const handleZoom = (e: Event) => {
-      e.stopPropagation();
-      e.preventDefault();
+    const handleZoom = () => {
       const img = overlay.querySelector<HTMLImageElement>('.flash-term-img');
       if (!img || img.style.display === 'none' || img.style.opacity === '0') return;
       const src = img.currentSrc || img.src;
@@ -328,18 +335,35 @@ export function initGlossaryPage() {
       }
     };
 
-    overlay.querySelector<HTMLImageElement>('.flash-term-img')?.addEventListener('click', handleZoom);
-
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) closeFlash();
     });
-    document.getElementById('flash-close')?.addEventListener('click', closeFlash);
-    document.getElementById('flash-inner')?.addEventListener('click', (e) => {
-      // Do not flip when the image is clicked to open the lightbox
-      if ((e.target as Element).closest('.flash-term-img')) {
-        return;
+
+    // A click anywhere on the card turns it, always in the same direction.
+    // The side that faces away is inert, so its buttons cannot take the focus.
+    const modal = overlay.querySelector<HTMLElement>('.flash-modal')!;
+    const inner = document.getElementById('flash-inner')!;
+    const front = inner.querySelector<HTMLElement>('.flash-front')!;
+    const back = inner.querySelector<HTMLElement>('.flash-back')!;
+    let angle = 0;
+    const turn = () => {
+      angle += 180;
+      inner.style.transform = `rotateY(${angle}deg)`;
+      const showBack = modal.classList.toggle('flipped');
+      front.toggleAttribute('inert', showBack);
+      back.toggleAttribute('inert', !showBack);
+    };
+    inner.addEventListener('click', (e) => {
+      const button = (e.target as Element).closest('button');
+      if (button?.classList.contains('flash-close')) return closeFlash();
+      if (button?.classList.contains('flash-zoom')) return handleZoom();
+      turn();
+    });
+    inner.addEventListener('keydown', (e) => {
+      if (e.target === inner && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        turn();
       }
-      document.querySelector('.flash-modal')?.classList.toggle('flipped');
     });
     document.addEventListener('keydown', flashKey);
   }

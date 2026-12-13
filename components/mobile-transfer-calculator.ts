@@ -44,7 +44,7 @@ export function render(comp: ComponentData) {
         </div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem;">
           ${filePresets.map((p, idx) => `
-            <button type="button" class="calc-file-btn ${idx === 1 ? 'active' : ''}" data-size="${p.sizeMB}" style="width: 100%; box-sizing: border-box; padding: 0.65rem 0.85rem; border-radius: 10px; border: 1.5px solid ${idx === 1 ? '#3b82f6' : '#cbd5e1'}; background: ${idx === 1 ? '#eff6ff' : '#ffffff'}; color: ${idx === 1 ? '#1d4ed8' : '#334155'}; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; transition: all 0.2s ease;">
+            <button type="button" class="calc-file-btn ${idx === 1 ? 'active' : ''}" data-size="${p.sizeMB}" style="width: 100%; box-sizing: border-box; padding: 0.65rem 0.85rem; border-radius: 10px; border: 1.5px solid ${idx === 1 ? 'var(--btn-sel-border)' : '#cbd5e1'}; background: ${idx === 1 ? 'var(--btn-sel-bg)' : '#ffffff'}; color: ${idx === 1 ? 'var(--btn-sel-text)' : '#334155'}; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; transition: all 0.2s ease;">
               <span style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                 <i class="${p.icon}"></i>
                 <span style="overflow: hidden; text-overflow: ellipsis;">${esc(p.label)}</span>
@@ -130,7 +130,7 @@ export function render(comp: ComponentData) {
               <span id="calc-sim-animal" aria-label="Животно, което показва скоростта на трансфера" style="position: absolute; left: 0%; top: 50%; transform: translate(-50%, -50%) scaleX(-1); font-size: 1.35rem; line-height: 1; transition: left 0.1s linear; pointer-events: none;">🐌</span>
             </div>
             <div style="margin-top: 0.55rem; display: flex; justify-content: flex-start;">
-              <button type="button" id="calc-sim-start-btn" style="padding: 0.5rem 1.15rem; border-radius: 8px; border: 1px solid #0284c7; background: #0284c7; color: #ffffff; font-weight: 700; font-size: 0.85rem; font-family: monospace; cursor: pointer; display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease;">
+              <button type="button" id="calc-sim-start-btn" style="padding: 0.5rem 1.15rem; border-radius: 8px; border: 1px solid var(--btn-solid); background: var(--btn-solid); color: #ffffff; font-weight: 700; font-size: 0.85rem; font-family: monospace; cursor: pointer; display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease;">
                 <i class="fas fa-play"></i>
                 <span>Тест</span>
               </button>
@@ -244,9 +244,9 @@ export function init(comp: ComponentData) {
         b.style.borderColor = '#cbd5e1';
         b.style.color = '#334155';
       });
-      btn.style.background = '#eff6ff';
-      btn.style.borderColor = '#3b82f6';
-      btn.style.color = '#1d4ed8';
+      btn.style.background = 'var(--btn-sel-bg)';
+      btn.style.borderColor = 'var(--btn-sel-border)';
+      btn.style.color = 'var(--btn-sel-text)';
 
       currentSizeMB = parseFloat(btn.getAttribute('data-size')!);
       updateDashboard();

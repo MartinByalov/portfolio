@@ -1,0 +1,79 @@
+/* Site palette (see GUIDELINES.md, A7): navy and orange, plus the blog's ten colours.
+   Goal line, tags and toned accordion items are tinted with their tone colour, the icon is solid. */
+
+:root { --pal-line: #e3e2ea; }
+[data-theme="dark"], body.dark-mode { --pal-line: var(--card-border); }
+
+.tone-blue { --k: #2563eb; }
+.tone-orange { --k: #d97706; }
+.tone-purple { --k: #7c3aed; }
+.tone-green { --k: #059669; }
+.tone-red { --k: #dc2626; }
+.tone-lime { --k: #0891b2; }
+.tone-magenta { --k: #db2777; }
+.tone-gold, .tone-accent { --k: #4f46e5; }
+.tone-teal { --k: #0f766e; }
+.tone-brown { --k: #475569; }
+.tone-dark { --k: #111111; }
+.lesson-goal-line.tag-goal { --k: var(--accent-orange); }
+.tag-sandbox { --k: #111111; }
+body.dark-mode .tone-dark, [data-theme="dark"] .tone-dark, body.dark-mode .tag-sandbox, [data-theme="dark"] .tag-sandbox { --k: #475569; }
+
+/* The tint is the tone colour thinned into the card colour, so every label stays in the palette */
+:root { --tint-share: 11%; --edge-share: 32%; }
+[data-theme="dark"], body.dark-mode { --tint-share: 20%; --edge-share: 45%; }
+:is([class*="tone-"], .tag-sandbox) {
+  --tint: color-mix(in srgb, var(--k) var(--tint-share), var(--card-bg));
+  --edge: color-mix(in srgb, var(--k) var(--edge-share), var(--card-bg));
+}
+
+/* :root body lifts these above the older per-tone rules, light and dark */
+:root body .lesson-tag[class*="tone-"],
+:root body .lesson-tag.tag-sandbox,
+:root body .lesson-goal-line[class*="tone-"] {
+  background: var(--tint) !important;
+  border: 1px solid var(--edge) !important;
+  color: var(--text-main) !important;
+}
+:root body .accordion-item[class*="tone-"],
+:root body .accordion-item.tag-sandbox {
+  background: var(--card-bg);
+  border: 1px solid var(--edge) !important;
+}
+:root body .accordion-item[class*="tone-"] > .accordion-header,
+:root body .accordion-item.tag-sandbox > .accordion-header {
+  background: var(--tint) !important;
+  color: var(--text-main) !important;
+}
+:root body .accordion-item[class*="tone-"] > .accordion-header :is(.card-title, .card-icon-mini),
+:root body .accordion-item.tag-sandbox > .accordion-header :is(.card-title, .card-icon-mini),
+:root body .lesson-tag[class*="tone-"] :is(.lesson-tag-text, .lesson-tag-arrow),
+:root body .lesson-goal-line[class*="tone-"] :is(.lesson-goal-text, .lesson-goal-text strong) {
+  color: var(--text-main) !important;
+}
+:root body [class*="tone-"] :is(.lesson-tag-ico, .acc-tone-ico, .lesson-goal-ico),
+:root body .tag-sandbox :is(.lesson-tag-ico, .acc-tone-ico) {
+  background: var(--k) !important;
+  color: #ffffff !important;
+}
+:root body :is(.lesson-tag-ico, .acc-tone-ico, .lesson-goal-ico) > i {
+  font-size: 18px;
+}
+
+/* Sandbox label and accordion header are solid dark with white text */
+:root body .accordion-item.tag-sandbox { border-color: #111111 !important; }
+:root body .accordion-item.tag-sandbox > .accordion-header,
+:root body .lesson-tag.tag-sandbox {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+:root body .lesson-tag.tag-sandbox { border-color: #111111 !important; }
+:root body .accordion-item.tag-sandbox > .accordion-header :is(.card-title, .card-icon-mini, *),
+:root body .lesson-tag.tag-sandbox :is(.lesson-tag-text, .lesson-tag-arrow, *) {
+  color: #ffffff !important;
+}
+:root body .accordion-item.tag-sandbox > .accordion-header .acc-tone-ico,
+:root body .lesson-tag.tag-sandbox .lesson-tag-ico { background: #ffffff !important; }
+:root body .accordion-item.tag-sandbox > .accordion-header :is(.acc-tone-ico, .acc-tone-ico *),
+:root body .lesson-tag.tag-sandbox :is(.lesson-tag-ico, .lesson-tag-ico *) { color: #111111 !important; }
+[data-theme="dark"] body .accordion-item.tag-sandbox, body.dark-mode .accordion-item.tag-sandbox { border-color: #35315a !important; }

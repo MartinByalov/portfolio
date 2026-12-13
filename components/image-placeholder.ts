@@ -44,8 +44,6 @@ export function render(comp: ComponentData) {
   const isMini = comp.size === 'mini' || comp.variant === 'mini' || comp.size === 'compact' || comp.variant === 'compact';
   const isFloat = comp.float === 'right' || comp.align === 'right';
   const hideMetadata = comp.hideMetadata === true;
-  // no caption under the loaded picture, while the empty placeholder still says what the picture must show
-  const hideCaption = hideMetadata || comp.hideCaption === true;
 
   const { fullPath, relativePath, fileName } = getCleanMediaInfo(rawPath);
   const displayTitle = comp.label || comp.title || alt;
@@ -79,12 +77,6 @@ export function render(comp: ComponentData) {
             <div class="lesson-micro-title">${esc(displayTitle)}</div>
             ${displayFile ? `<div class="lesson-micro-path" title="Очакван файл: ${esc(displayFile)}"><i class="${fileIcon}" style="margin-right: 4px;"></i>${esc(fileName || displayFile)}</div>` : ''}
           </div>
-          ${!hideMetadata && (cleanDesc || displayFile) ? `
-            <div class="lesson-micro-caption">
-              ${cleanDesc ? esc(cleanDesc) : ''}
-              ${fileName ? `<span class="lesson-media-file-tag" title="Очакван файл"><i class="${fileIcon}"></i> Файл: ${esc(fileName)}</span>` : ''}
-            </div>
-          ` : ''}
         </div>
       </div>
     `;
@@ -111,6 +103,7 @@ export function render(comp: ComponentData) {
           <div class="placeholder-text-wrap">
             ${hideMetadata ? '' : `<h4 class="placeholder-heading">${esc(displayTitle)}</h4>`}
             ${hideMetadata || !description ? '' : `<p class="placeholder-desc">${formatDescriptionWithFileTag(description, fileName)}</p>`}
+            ${comp.prompt ? `<div class="placeholder-prompt" style="margin-top: 10px; font-size: 0.84rem; line-height: 1.5; color: #334155; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px dashed #94a3b8;"><strong style="color: #0f172a;">Промпт:</strong> <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">${esc(comp.prompt)}</span></div>` : ''}
             ${displayFile ? `
               <div class="placeholder-file-path" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: #334155; background: #e2e8f0; padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
                 <i class="${fileIcon}" style="color: #64748b;"></i>
@@ -122,12 +115,6 @@ export function render(comp: ComponentData) {
         </div>
         <div class="image-placeholder-note" style="margin-top: 12px; font-size: 0.8rem; color: #64748b;">* Очакван файл: ${esc(displayFile || alt)}</div>
       </div>
-      ${!hideCaption && (alt || cleanDesc) ? `
-        <p class="image-placeholder-caption" style="margin-top: 0.6rem; font-size: 0.88rem; color: #64748b; text-align: center;">
-          <strong>${esc(alt)}</strong>${cleanDesc ? ' - ' + esc(cleanDesc) : ''}
-          ${fileName ? `<span class="lesson-media-file-tag" title="Очакван файл"><i class="${fileIcon}"></i> Файл: ${esc(fileName)}</span>` : ''}
-        </p>
-      ` : ''}
     </div>
   `;
 }

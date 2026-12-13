@@ -85,7 +85,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
     <div className="bg-white border-t border-slate-200 px-6 py-3 flex flex-col gap-2 select-none shrink-0">
       {/* Top Row: Global Lesson Progress Bar */}
       <div className="flex items-center gap-3 w-full">
-        <span className="text-xs font-mono font-bold text-[#1d1b31] w-12 text-right tabular-nums">
+        <span className="text-xs font-mono font-bold text-[#111111] w-12 text-right tabular-nums">
           {formatPlayerTime(globalTime)}
         </span>
 
@@ -107,7 +107,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
             style={{ width: `${progressPercent}%` }}
             className="h-1.5 rounded-full bg-[#f17a3e] relative z-20 transition-all duration-75"
           >
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow border-2 border-[#1d1b31] group-hover:scale-125 transition-transform" />
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow border-2 border-[#111111] group-hover:scale-125 transition-transform" />
           </div>
         </div>
 
@@ -121,7 +121,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
         {/* Restart & Auto (left of Previous) */}
         <button
           onClick={onRestartScene}
-          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#1d1b31] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#111111] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors flex items-center justify-center cursor-pointer"
           title="Рестартирай слайда (R)"
           aria-label="Рестартирай слайда"
         >
@@ -132,8 +132,8 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
           onClick={onToggleAutoPlay}
           className={`w-9 h-9 rounded-lg transition-colors flex items-center justify-center cursor-pointer border ${
             isAutoPlay
-              ? 'bg-[#1d1b31] text-[#f17a3e] border-[#1d1b31]'
-              : 'bg-slate-100 text-slate-500 border-slate-200 hover:text-[#1d1b31]'
+              ? 'bg-[#111111] text-[#f17a3e] border-[#111111]'
+              : 'bg-slate-100 text-slate-500 border-slate-200 hover:text-[#111111]'
           }`}
           title={isAutoPlay ? 'Автоматично преминаване: Вкл.' : 'Автоматично преминаване: Изкл.'}
           aria-label="Автоматично преминаване"
@@ -145,7 +145,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
         {/* Previous (borderless) */}
         <button
           onClick={onPreviousScene}
-          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#1d1b31] hover:bg-slate-100 transition-colors flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#111111] hover:bg-slate-100 transition-colors flex items-center justify-center cursor-pointer"
           title="Предишен слайд (лява стрелка)"
           aria-label="Предишен слайд"
         >
@@ -169,7 +169,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
         {/* Next (borderless) */}
         <button
           onClick={onNextScene}
-          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#1d1b31] hover:bg-slate-100 transition-colors flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#111111] hover:bg-slate-100 transition-colors flex items-center justify-center cursor-pointer"
           title="Следващ слайд (дясна стрелка)"
           aria-label="Следващ слайд"
         >
@@ -179,7 +179,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
         {/* Mute & Coordinates (right of Next) */}
         <button
           onClick={onToggleMute}
-          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#1d1b31] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg text-slate-600 hover:text-[#111111] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors flex items-center justify-center cursor-pointer"
           title={isMuted ? 'Включи звука' : 'Заглуши звука'}
           aria-label={isMuted ? 'Включи звука' : 'Заглуши звука'}
         >
@@ -191,7 +191,7 @@ export const PlayerControls: React.FC<PlayerControlsProps> = ({
           className={`w-9 h-9 rounded-lg transition-all flex items-center justify-center cursor-pointer border ${
             isCoordMode
               ? 'bg-[#f17a3e] text-white border-[#e06a2e] shadow-sm ring-2 ring-[#f17a3e]/30'
-              : 'bg-slate-100 text-slate-600 border-slate-200 hover:text-[#1d1b31] hover:bg-slate-200/80'
+              : 'bg-slate-100 text-slate-600 border-slate-200 hover:text-[#111111] hover:bg-slate-200/80'
           }`}
           title="Режим координати (X, Y) — показване на точните координати (1600×900) при движение с мишката над слайда"
           aria-label="Режим координати"

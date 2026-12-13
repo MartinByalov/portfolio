@@ -8,10 +8,10 @@ function esc(value: unknown) {
 
 function optionMarkup(group: any, selected?: any) {
   return group.options.map((option: any) => `
-    <button type="button" class="sbl-part ${option.id === selected ? 'selected' : ''}" data-group="${esc(group.id)}" data-option="${esc(option.id)}">
-      <span class="sbl-part-icon"><i class="${esc(option.icon)}"></i></span>
-      <span><strong>${esc(option.label)}</strong><small>${esc(option.fact)}</small></span>
-    </button>
+    <div class="sbl-choice">
+      <button type="button" class="sbl-part ${option.id === selected ? 'selected' : ''}" data-group="${esc(group.id)}" data-option="${esc(option.id)}">${esc(option.label)}</button>
+      <p class="sbl-choice-note">${esc(option.fact)}</p>
+    </div>
   `).join('');
 }
 
@@ -20,9 +20,10 @@ export function render(comp: ComponentData) {
   const groups = comp.parts || [];
   const firstProfile = profiles[0] || {};
   const profileCards = profiles.map((profile: any, index: number) => `
-    <button type="button" class="sbl-profile ${index === 0 ? 'selected' : ''}" data-profile="${esc(profile.id)}">
-      <i class="${esc(profile.icon)}"></i><strong>${esc(profile.label)}</strong><span>${esc(profile.brief)}</span>
-    </button>
+    <div class="sbl-choice">
+      <button type="button" class="sbl-profile ${index === 0 ? 'selected' : ''}" data-profile="${esc(profile.id)}">${esc(profile.label)}</button>
+      <p class="sbl-choice-note">${esc(profile.brief)}</p>
+    </div>
   `).join('');
   const partGroups = groups.map((group: any) => `
     <div class="sbl-part-group">
@@ -32,9 +33,10 @@ export function render(comp: ComponentData) {
   `).join('');
 
   return `
-    <section class="system-builder-lab" id="${esc(comp.id)}">
+    <section class="system-builder-lab sbx" id="${esc(comp.id)}">
       <header class="sbl-console-header">
-        <div><h2>${esc(comp.title)}</h2><p>${esc(comp.intro)}</p></div>
+        <div class="lb-viz-title lb-viz-pill sbx-title">${esc(comp.title)}</div>
+        <p class="sbx-intro">${esc(comp.intro)}</p>
       </header>
 
       <nav class="sbl-stage-nav" aria-label="Етапи на лабораторията">
@@ -49,8 +51,8 @@ export function render(comp: ComponentData) {
       <div class="sbl-stage active" data-stage-panel="brief">
         <div class="sbl-stage-copy"><span class="sbl-step">СТЪПКА 01</span><h3>Получавате поръчка. За какво ще служи системата?</h3><p>Няма универсално „най-добър компютър“. Предназначението определя кои ресурси са важни. Изберете клиент и запомнете ограниченията му.</p></div>
         <div class="sbl-profile-grid">${profileCards}</div>
-        <div class="sbl-brief-card"><div><span>АКТИВНА ПОРЪЧКА</span><strong class="sbl-brief-title">${esc(firstProfile.label)}</strong></div><p class="sbl-brief-text">${esc(firstProfile.challenge)}</p><div class="sbl-budget"><i class="fas fa-coins"></i> Бюджет: <strong class="sbl-budget-value">${esc(firstProfile.budget)}</strong></div></div>
-        <button type="button" class="btn-activity sbl-next" data-next="build">Напред <i class="fas fa-arrow-right"></i></button>
+        <div class="sbl-brief-card"><div><span>АКТИВНА ПОРЪЧКА</span><strong class="sbl-brief-title">${esc(firstProfile.label)}</strong></div><p class="sbl-brief-text">${esc(firstProfile.challenge)}</p><div class="sbl-budget">Бюджет: <strong class="sbl-budget-value">${esc(firstProfile.budget)}</strong></div></div>
+        <button type="button" class="btn-activity sbl-next" data-next="build">Напред</button>
       </div>
 
       <div class="sbl-stage" data-stage-panel="build">
@@ -58,7 +60,7 @@ export function render(comp: ComponentData) {
         <div class="sbl-build-layout">
           <div class="sbl-parts-panel">${partGroups}</div>
         </div>
-        <div class="sbl-build-actions"><button type="button" class="btn-activity sbl-check-build"><i class="fas fa-wrench"></i> Провери</button><div class="sbl-build-feedback" aria-live="polite"></div></div>
+        <div class="sbl-build-actions"><button type="button" class="btn-activity sbl-check-build">Провери</button><div class="sbl-build-feedback" aria-live="polite"></div></div>
       </div>
 
       <div class="sbl-stage" data-stage-panel="post">
@@ -86,7 +88,7 @@ export function render(comp: ComponentData) {
         </div>
         <button type="button" class="btn-activity sbl-run-command"><i class="fas fa-play"></i> Изпълни командата</button>
         <div class="sbl-binary-strip">00000000 00000000 00000000</div>
-        <p class="sbl-command-explanation">Изберете команда и я изпълнете.</p>
+        <p class="sbl-command-explanation"></p>
       </div>
 
       <div class="sbl-stage" data-stage-panel="stress">

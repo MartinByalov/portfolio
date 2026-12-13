@@ -7,7 +7,9 @@ import(`${rootUrl}scripts/accessibility-widget.js`).catch(err => console.warn('A
 const SITE_CSS = [
   `${rootUrl}styles/theme.css`,
   `${rootUrl}styles/layout.css`,
-  `${rootUrl}styles/components.css`
+  `${rootUrl}styles/components.css`,
+  `${rootUrl}styles/icons.css`,
+  `${rootUrl}styles/ui.css`
 ];
 const FONT_CSS = [
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',

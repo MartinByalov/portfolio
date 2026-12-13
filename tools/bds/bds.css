@@ -7,7 +7,7 @@ body {
     padding: 30px 20px 60px;
     background: #f4f7f6;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    color: #11101d;
+    color: #111111;
 }
 
 .bds-wrap {
@@ -41,7 +41,7 @@ body {
     border-radius: 10px;
     background: #fff;
     font-size: 0.95rem;
-    color: #11101d;
+    color: #111111;
     min-width: 240px;
 }
 
@@ -114,7 +114,7 @@ body {
 
 #storyParagraph .current-char {
     display: inline-block;
-    color: #11101d;
+    color: #111111;
     font-weight: 800;
     font-style: normal;
     text-decoration: underline;
@@ -165,7 +165,7 @@ textarea#storyTextArea {
     resize: vertical;
     outline: none;
     background: #fff;
-    color: #11101d;
+    color: #111111;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }

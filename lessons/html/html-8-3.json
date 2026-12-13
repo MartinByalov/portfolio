@@ -50,7 +50,7 @@
                 },
                 {
                   "title": "Публикуване",
-                  "text": "Безплатно чрез GitHub Pages."
+                  "text": "Безплатно чрез **GitHub Pages**."
                 }
               ]
             }
@@ -388,15 +388,15 @@
                 },
                 {
                   "title": "Хранилище",
-                  "text": "Натиснете New, кръстете го `techparts-site`, изберете Public и накрая Create repository."
+                  "text": "Натиснете New, кръстете го `techparts-site`, изберете Public и накрая **Create repository**."
                 },
                 {
                   "title": "Качване",
-                  "text": "Изберете Add file и после Upload files, плъзнете съдържанието на папката `techparts-site` заедно с папките `css`, `js` и `images` и натиснете Commit changes."
+                  "text": "Изберете Add file и после Upload files, плъзнете съдържанието на папката `techparts-site` заедно с папките `css`, `js` и `images` и натиснете **Commit changes**."
                 },
                 {
                   "title": "GitHub Pages",
-                  "text": "Отворете Settings, после Pages, в Branch изберете `main` и папка / (root) и натиснете Save."
+                  "text": "Отворете Settings, после Pages, в **Branch** изберете `main` и папка / (root) и натиснете Save."
                 },
                 {
                   "title": "Адрес",

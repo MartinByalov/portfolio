@@ -185,8 +185,7 @@
   position: relative;
   padding: 8px 14px;
   background: var(--pg-light);
-  border-left: 3px solid var(--tut-green, var(--pg-green));
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
   font-size: 13px;
   color: var(--pg-text);
   line-height: 1.5;

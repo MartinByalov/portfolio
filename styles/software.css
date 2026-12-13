@@ -1,7 +1,7 @@
 /* Software page styles scoped under .hall-of-source */
 
 .hall-of-source {
-  --hall-dark-bg: #11101d;
+  --hall-dark-bg: #111111;
   --hall-accent-orange: #f17a3e;
   --hall-page-bg: #f4f7f6;
   --hall-card-bg: #ffffff;
@@ -16,29 +16,6 @@
   color: var(--hall-dark-bg);
 }
 
-.hall-header {
-  max-width: 1200px;
-  margin: 0 auto 55px;
-}
-
-.hall-eyebrow {
-  margin-bottom: 18px;
-  color: var(--hall-accent-orange);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.hall-title {
-  margin: 0;
-  color: var(--hall-dark-bg);
-  font-size: clamp(4rem, 9vw, 7rem);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -0.065em;
-}
-
 .hall-grid {
   max-width: 1200px;
   margin: 0 auto;
@@ -47,17 +24,22 @@
   gap: 20px;
 }
 
+/* the card layout of the Tools page on a white card: the logo is the picture and fades downwards */
 .source-card {
+  --paper: #ffffff;
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 390px;
-  padding: 25px;
-  background: var(--hall-card-bg);
+  min-height: 460px;
+  padding: 18px;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--paper);
   border: 1px solid var(--hall-border);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  color: var(--hall-dark-bg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .source-card:hover {
@@ -66,26 +48,40 @@
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.10);
 }
 
+.source-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--paper) 25%, transparent) 30%,
+    color-mix(in srgb, var(--paper) 92%, transparent) 50%,
+    var(--paper) 74%);
+}
+
+.source-card > :not(.source-logo) {
+  position: relative;
+  z-index: 1;
+}
+
 .source-logo {
-  width: 72px;
-  height: 72px;
+  position: absolute;
+  top: 50px;
+  left: 0;
+  right: 0;
+  height: 144px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 32px;
-  border-radius: 16px;
-  background: #f4f7f6;
-  overflow: hidden;
 }
 
 .source-logo img {
-  width: 48px;
-  height: 48px;
+  width: 128px;
+  height: 128px;
   object-fit: contain;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
-
 
 .source-logo img[hidden],
 .source-logo-fallback[hidden] {
@@ -94,51 +90,70 @@
 
 .source-logo-fallback {
   color: var(--hall-dark-bg);
-  font-size: 1rem;
+  font-size: 4rem;
   font-weight: 800;
   letter-spacing: -0.06em;
 }
 
 .source-card:hover .source-logo img {
-  transform: scale(1.12);
+  transform: scale(1.08);
 }
 
-.source-category {
-  margin-bottom: 7px;
-  color: var(--hall-accent-orange);
+/* the label of the Blog cards: solid palette colour, white text, 25px from the corner */
+.source-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 auto 6px;
+  padding: 4px 10px;
+  background: var(--badge);
+  border: 1px solid var(--badge);
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
 }
 
-.source-name {
-  margin: 0 0 12px;
+.source-card[data-tone="blue"] { --badge: #2563eb; }
+.source-card[data-tone="cyan"] { --badge: #0891b2; }
+.source-card[data-tone="teal"] { --badge: #0f766e; }
+.source-card[data-tone="amber"] { --badge: #d97706; }
+.source-card[data-tone="purple"] { --badge: #7c3aed; }
+.source-card[data-tone="pink"] { --badge: #db2777; }
+.source-card[data-tone="red"] { --badge: #dc2626; }
+
+.hall-of-source .source-name {
+  margin: 0 0 10px;
   color: var(--hall-dark-bg);
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: min(1.32rem, 10cqw);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
-.source-description {
+.hall-of-source .source-description {
   margin: 0;
   color: var(--hall-text);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .source-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: auto;
-  padding-top: 25px;
+  gap: 6px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hall-border);
 }
 
 .source-tag {
   display: inline-flex;
   align-items: center;
-  padding: 6px 10px;
+  padding: 5px 10px;
   background: #f4f7f6;
   border-radius: 20px;
   color: var(--hall-text);
@@ -147,30 +162,26 @@
 }
 
 .source-download {
-  display: flex;
+  display: inline-flex;
+  align-self: flex-start;
   align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--hall-border);
-  color: var(--hall-dark-bg);
-  font-size: 0.85rem;
-  font-weight: 700;
+  box-sizing: border-box;
+  height: 40px;
+  margin-top: 16px;
+  padding: 0 18px;
+  background: var(--btn-solid, #111111);
+  border: 2px solid var(--btn-solid, #111111);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .source-download:hover {
-  color: var(--hall-accent-orange);
-}
-
-.source-download-arrow {
-  font-size: 1rem;
-  transition: transform 0.2s ease;
-}
-
-.source-download:hover .source-download-arrow {
-  transform: translateX(4px);
+  background: #f17a3e;
+  border-color: #f17a3e;
 }
 
 .hall-statement {
@@ -193,6 +204,14 @@
   color: var(--hall-muted);
 }
 
+/* narrow window: less side padding, so the two tags stay on one line */
+@media (max-width: 1300px) {
+  .hall-of-source .source-card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
 @media (max-width: 1050px) {
   .hall-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -210,17 +229,11 @@
   .source-card {
     min-height: 350px;
   }
-  .hall-title {
-    font-size: clamp(4rem, 18vw, 6rem);
-  }
 }
 
 @media (max-width: 480px) {
   .hall-of-source {
     padding: 45px 16px 60px;
-  }
-  .hall-header {
-    margin-bottom: 40px;
   }
   .source-card {
     padding: 22px;

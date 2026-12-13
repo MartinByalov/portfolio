@@ -53,11 +53,6 @@
 .other-card.mellowfin-card:hover::before,
 .other-card.stonktrooper-card:hover::before { transform: scale(1.05); filter: brightness(1.08); }
 .other-card.mellowfin-card:hover { border-color: #3ec7d6; box-shadow: 0 16px 36px rgba(62, 199, 214, 0.22); }
-.mellowfin-card .other-card-badge.blue {
-  background: rgba(6, 40, 52, 0.85);
-  border-color: rgba(62, 199, 214, 0.7);
-  color: #bdf1f7;
-}
 .other-card.stonktrooper-card {
   background: linear-gradient(145deg, #0b1220 0%, #1e293b 100%);
   color: #ffffff;
@@ -78,12 +73,6 @@
   z-index: 1;
 }
 .other-card.stonktrooper-card:hover { border-color: #55d6ae; box-shadow: 0 16px 36px rgba(85, 214, 174, 0.22); }
-.stonktrooper-card .other-card-badge.green {
-  background: rgba(8, 40, 32, 0.85);
-  border-color: rgba(85, 214, 174, 0.7);
-  color: #c4f5e6;
-}
-
 /* Page text. */
 .game-article, .game-article p, .game-article li { font-family: 'Nunito', sans-serif; }
 .game-article { --tut-text: var(--text-main); --tut-muted: var(--text-muted); }

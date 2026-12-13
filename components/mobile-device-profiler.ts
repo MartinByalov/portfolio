@@ -118,7 +118,7 @@ export function render(comp: ComponentData) {
       <!-- Device Tabs Navigation (All 4 on one line) -->
       <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; width: 100%;">
         ${devices.map((d, idx) => `
-          <button type="button" class="device-tab-btn ${idx === 0 ? 'active' : ''}" data-device="${d.id}" style="flex: 1 1 0; min-width: 0; padding: 0.65rem 0.4rem; border-radius: 10px; border: 1px solid ${idx === 0 ? 'var(--accent-blue, #3b82f6)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? '#eff6ff' : '#ffffff'}; color: ${idx === 0 ? '#1d4ed8' : 'var(--text-color, #1e293b)'}; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; transition: all 0.2s ease; white-space: nowrap; text-align: center;">
+          <button type="button" class="device-tab-btn ${idx === 0 ? 'active' : ''}" data-device="${d.id}" style="flex: 1 1 0; min-width: 0; padding: 0.65rem 0.4rem; border-radius: 10px; border: 1px solid ${idx === 0 ? 'var(--btn-sel-border)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? 'var(--btn-sel-bg)' : '#ffffff'}; color: ${idx === 0 ? 'var(--btn-sel-text)' : 'var(--text-color, #1e293b)'}; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; transition: all 0.2s ease; white-space: nowrap; text-align: center;">
             <i class="${d.icon}" style="color: ${d.badgeColor}; flex-shrink: 0;"></i>
             <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(d.name)}</span>
           </button>
@@ -141,27 +141,27 @@ export function render(comp: ComponentData) {
 
             <!-- Spec Grid -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; font-size: 0.88rem;">
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px; border-left: 3px solid #3b82f6;">
+              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
                 <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Процесор (SoC)</div>
                 <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.soc)}</div>
               </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px; border-left: 3px solid #8b5cf6;">
+              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
                 <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Оперативна памет (RAM)</div>
                 <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.ram)}</div>
               </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px; border-left: 3px solid #06b6d4;">
+              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
                 <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Вградена памет за файлове</div>
                 <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.storage)}</div>
               </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px; border-left: 3px solid #f59e0b;">
+              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
                 <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Дисплей и опресняване</div>
                 <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.display)}</div>
               </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px; border-left: 3px solid #10b981;">
+              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
                 <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Батерия и зареждане</div>
                 <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.battery)}</div>
               </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px; border-left: 3px solid #ef4444;">
+              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
                 <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">USB-C порт и трансфер</div>
                 <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.port)}</div>
               </div>
@@ -221,9 +221,9 @@ export function init(comp: ComponentData) {
         b.style.borderColor = 'var(--border-color, #e2e8f0)';
         b.style.color = 'var(--text-color, #1e293b)';
       });
-      btn.style.background = '#eff6ff';
-      btn.style.borderColor = 'var(--accent-blue, #3b82f6)';
-      btn.style.color = '#1d4ed8';
+      btn.style.background = 'var(--btn-sel-bg)';
+      btn.style.borderColor = 'var(--btn-sel-border)';
+      btn.style.color = 'var(--btn-sel-text)';
 
       specCards.forEach(card => {
         card.style.display = card.id === `spec-${devId}` ? 'block' : 'none';

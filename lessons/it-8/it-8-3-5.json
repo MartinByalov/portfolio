@@ -36,7 +36,7 @@
             {
               "type": "text",
               "id": "s1-text",
-              "content": "Преди да инсталирате или архивирате, съобразете три неща с условието:<br>• **Програма:** бюджет в **€**, законен лиценз (**Open Source** / **Freeware**) и **Custom** инсталация без реклами.<br>• **Помощ:** вградената справка (**F1**) и подсказките (**ScreenTip**) работят точно за вашата версия и офлайн.<br>• **Архив:** **.zip** или **SFX (.exe)** с **Create SFX archive** се отварят при получател без WinRAR."
+              "content": "Преди да инсталирате или архивирате, съобразете три неща с условието:<br>• **Програма:** бюджет в €, законен лиценз (**Open Source** / **Freeware**) и **Custom** инсталация без реклами.<br>• **Помощ:** вградената справка (**F1**) и подсказките (**ScreenTip**) работят точно за вашата версия и офлайн.<br>• **Архив:** **.zip** или **SFX (.exe)** с **Create SFX archive** се отварят при получател без WinRAR."
             },
             {
               "type": "software-choice-lab",
@@ -186,7 +186,7 @@
       "icon": "fas fa-comments",
       "text": "Дискусия",
       "modalTarget": "discussion-modal-l35",
-      "tone": "purple",
+      "tone": "lime",
       "variant": "discussion",
       "skipNav": true
     },
@@ -210,7 +210,7 @@
         {
           "id": "section-checkpoint-test",
           "title": "Бързи 5 въпроса",
-          "tone": "green",
+          "tone": "teal",
           "icon": "fas fa-bolt",
           "skipNav": true,
           "content": [

@@ -5,14 +5,9 @@ export function renderSoftwarePage() {
   return `
     <section class="hall-of-source">
 
-      <header class="hall-header">
-        <div class="hall-eyebrow">
-          Open Source · Education · IT
-        </div>
-        <h1 class="hall-title">
-          Hall of<br>
-          Source.
-        </h1>
+      <header class="page-hero">
+        <div class="page-hero-eyebrow">Open Source · Education · IT</div>
+        <h1 class="page-hero-title">Софтуер</h1>
       </header>
 
       <div class="hall-grid" id="hallGrid"></div>
@@ -28,7 +23,7 @@ const SOURCES = [
     mark: "Py",
     category: "Програмен език",
     desc: "Програмен език, с който учениците могат да преминат от алгоритми към реален код.",
-    tags: ["Програмиране", "За начинаещи", "Автоматизация"],
+    tags: ["Програмиране", "За начинаещи"],
     url: "https://www.python.org/"
   },
   {
@@ -37,7 +32,7 @@ const SOURCES = [
     mark: "PC",
     category: "Разработка",
     desc: "Интегрирана среда за разработка, създадена специално за Python.",
-    tags: ["Python", "IDE", "Разработка"],
+    tags: ["Python", "IDE"],
     url: "https://www.jetbrains.com/pycharm/"
   },
   {
@@ -46,7 +41,7 @@ const SOURCES = [
     mark: "VS",
     category: "Разработка",
     desc: "Лек и разширяем редактор за програмиране с огромна екосистема от разширения.",
-    tags: ["Редактор", "Код", "Разширения"],
+    tags: ["Редактор", "Код"],
     url: "https://code.visualstudio.com/"
   },
   {
@@ -55,7 +50,7 @@ const SOURCES = [
     mark: "Fx",
     category: "Уеб",
     desc: "Отворен уеб браузър за работа и експериментиране със съвременни уеб технологии.",
-    tags: ["Уеб", "Браузър", "Open Source"],
+    tags: ["Уеб", "Браузър"],
     url: "https://www.mozilla.org/firefox/"
   },
   {
@@ -64,7 +59,7 @@ const SOURCES = [
     mark: "GP",
     category: "Графика",
     desc: "Свободен инструмент за обработка и редактиране на изображения.",
-    tags: ["Графика", "Дизайн", "Свободен софтуер"],
+    tags: ["Графика", "Дизайн"],
     url: "https://www.gimp.org/"
   },
   {
@@ -73,7 +68,7 @@ const SOURCES = [
     mark: "IS",
     category: "Графика",
     desc: "Векторен графичен редактор за създаване на илюстрации, диаграми и графични проекти.",
-    tags: ["Векторна графика", "Дизайн", "SVG"],
+    tags: ["Векторна графика", "Дизайн"],
     url: "https://inkscape.org/"
   },
   {
@@ -82,7 +77,7 @@ const SOURCES = [
     mark: "BC",
     category: "Система",
     desc: "Инструмент за управление и премахване на инсталиран софтуер от Windows.",
-    tags: ["Windows", "Система", "Управление"],
+    tags: ["Windows", "Система"],
     url: "https://www.bcuninstaller.com/"
   },
   {
@@ -91,7 +86,7 @@ const SOURCES = [
     mark: "CC",
     category: "Видео",
     desc: "Инструмент за създаване и редактиране на видео съдържание.",
-    tags: ["Видео", "Монтаж", "Мултимедия"],
+    tags: ["Видео", "Монтаж"],
     url: "https://clipchamp.com/"
   },
   {
@@ -100,7 +95,7 @@ const SOURCES = [
     mark: "JS",
     category: "Разработка",
     desc: "JavaScript runtime среда за изграждане на приложения извън браузъра.",
-    tags: ["JavaScript", "Backend", "Runtime"],
+    tags: ["JavaScript", "Backend"],
     url: "https://nodejs.org/"
   },
   {
@@ -109,7 +104,7 @@ const SOURCES = [
     mark: "X",
     category: "Web Development",
     desc: "Локална среда за разработка с Apache, MariaDB, PHP и Perl.",
-    tags: ["PHP", "Apache", "MariaDB"],
+    tags: ["PHP", "Apache"],
     url: "https://www.apachefriends.org/"
   },
   {
@@ -118,7 +113,7 @@ const SOURCES = [
     mark: "WR",
     category: "Система",
     desc: "Инструмент за компресиране, архивиране и управление на файлове.",
-    tags: ["Архиви", "Файлове", "Windows"],
+    tags: ["Архиви", "Файлове"],
     url: "https://www.win-rar.com/"
   }
 ];
@@ -127,26 +122,38 @@ export function initSoftwarePage() {
   const hallGrid = document.getElementById('hallGrid');
   if (!hallGrid) return;
 
+  // category label: icon and color tone, the same labels as on the Blog cards
+  const BADGES: Record<string, [string, string]> = {
+    'Програмен език': ['fa-code', 'blue'],
+    'Разработка': ['fa-laptop-code', 'purple'],
+    'Уеб': ['fa-globe', 'cyan'],
+    'Web Development': ['fa-globe', 'teal'],
+    'Графика': ['fa-palette', 'pink'],
+    'Система': ['fa-gear', 'amber'],
+    'Видео': ['fa-video', 'red']
+  };
+
   SOURCES.forEach(source => {
+    const [icon, tone] = BADGES[source.category];
     const card = document.createElement('article');
     card.className = 'source-card';
+    card.dataset.tone = tone;
 
     const tags = source.tags
       .map(tag => `<span class="source-tag">${tag}</span>`)
       .join('');
 
     card.innerHTML = `
+      <div class="source-badge"><i class="fa-solid ${icon}" aria-hidden="true"></i> ${source.category}</div>
       <div class="source-logo">
         <img src="${resolveMediaUrl(source.logo)}" alt="${source.name}" loading="lazy">
         <span class="source-logo-fallback" aria-hidden="true" hidden>${source.mark || ''}</span>
       </div>
-      <div class="source-category">${source.category}</div>
       <h2 class="source-name">${source.name}</h2>
       <p class="source-description">${source.desc}</p>
       <div class="source-tags">${tags}</div>
       <a class="source-download" href="${source.url}" target="_blank" rel="noopener noreferrer">
         <span>Изтегли</span>
-        <span class="source-download-arrow">↗</span>
       </a>
     `;
 

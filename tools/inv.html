@@ -10,8 +10,7 @@
     <style>
         :root {
             --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --accent: #10b981;
+            --accent: #059669;
             --surface: #ffffff;
             --bg: #f8fafc;
             --border: #e2e8f0;
@@ -34,13 +33,13 @@
         }
 
         .inv-container {
-            max-width: 1200px;
+            max-width: 1500px;
             margin: 0 auto;
         }
 
         .inv-header {
             margin-bottom: 24px;
-            padding-bottom: 16px;
+            padding-bottom: 24px; /* the same as above the title */
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -58,41 +57,52 @@
             gap: 10px;
         }
 
-        .inv-header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
-
         .inv-presets {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
 
+        /* switch buttons, GUIDELINES A6: the chosen one is dark, the others are light and turn orange on hover */
         .preset-btn {
-            padding: 6px 12px;
+            height: 40px;
+            padding: 0 16px;
             background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 0.8rem;
+            border: 2px solid #d3d8df;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.85rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: #555555;
             cursor: pointer;
-            transition: all 0.15s;
+            transition: all 0.2s;
         }
 
         .preset-btn:hover {
-            background: #f1f5f9;
-            color: var(--primary);
-            border-color: var(--primary);
+            border-color: #f17a3e;
+            color: #f17a3e;
+        }
+
+        .preset-btn.active {
+            background: #111111;
+            border-color: #111111;
+            color: #ffffff;
         }
 
         .inv-grid {
             display: grid;
-            grid-template-columns: 380px 1fr;
+            grid-template-columns: 380px minmax(0, 1fr);
             gap: 24px;
-            align-items: flex-start;
+        }
+
+        /* the chart takes the rest of the height, so it ends where the parameters end */
+        .inv-results {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-card {
+            grid-column: 1 / -1;
         }
 
         @media (max-width: 960px) {
@@ -155,6 +165,21 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
+        /* own chevron, as on the lesson accordions, set in from the edge like the € and % signs */
+        .input-wrapper select {
+            -webkit-appearance: none;
+            appearance: none;
+            padding-right: 40px;
+            background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px 18px;
+            cursor: pointer;
+        }
+
+        /* the number fields and the menu are equally high */
+        .input-wrapper input[type="number"],
+        .input-wrapper select {
+            height: 44px;
+        }
+
         /* Keep numeric fields editable without the browser spin buttons. */
         .input-wrapper input[type="number"] {
             -moz-appearance: textfield;
@@ -190,7 +215,7 @@
         /* METRICS SUMMARY */
         .metrics-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
             margin-bottom: 24px;
         }
@@ -203,28 +228,6 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
             position: relative;
             overflow: hidden;
-        }
-
-        .metric-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--primary);
-        }
-
-        .metric-card.accent::before {
-            background: var(--accent);
-        }
-
-        .metric-card.warning::before {
-            background: #f59e0b;
-        }
-
-        .metric-card.neutral::before {
-            background: #64748b;
         }
 
         .metric-label {
@@ -250,14 +253,16 @@
 
         /* CHART CONTAINER */
         .chart-card {
-            margin-bottom: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .chart-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            margin-bottom: 24px; /* the same as the card padding, so the title sits in the middle */
         }
 
         .chart-legend {
@@ -279,17 +284,18 @@
         }
 
         .legend-principal {
-            background: #2563eb;
+            background: var(--primary);
         }
 
         .legend-interest {
-            background: #10b981;
+            background: var(--accent);
         }
 
         .chart-box {
             position: relative;
             width: 100%;
-            height: 300px;
+            flex: 1;
+            min-height: 260px;
             border: 1px solid var(--border);
             border-radius: 8px;
             background: #fafafa;
@@ -297,6 +303,8 @@
         }
 
         #growthChart {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
         }
@@ -338,24 +346,27 @@
             background: #f1f5f9;
         }
 
+        /* dark button, GUIDELINES A6: turns orange on hover */
         .btn-action {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 8px 14px;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: #334155;
+            height: 40px;
+            padding: 0 16px;
+            background: #111111;
+            border: 2px solid #111111;
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: inherit;
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s;
+            transition: all 0.2s;
         }
 
         .btn-action:hover {
-            background: #f8fafc;
-            border-color: #cbd5e1;
+            background: #f17a3e;
+            border-color: #f17a3e;
         }
     </style>
 </head>
@@ -364,8 +375,7 @@
 <div class="inv-container">
     <header class="inv-header">
         <div>
-            <h1>📈 Инвестиционен калкулатор</h1>
-            <p>Симулация на сложна лихва, регулярни месечни вноски и дългосрочен капиталов растеж</p>
+            <h1>Инвестиционен калкулатор</h1>
         </div>
 
         <div class="inv-presets">
@@ -439,7 +449,7 @@
         </div>
 
         <!-- RESULTS -->
-        <div>
+        <div class="inv-results">
             <!-- METRICS -->
             <div class="metrics-row">
                 <div class="metric-card accent">
@@ -487,28 +497,28 @@
                     <svg id="growthChart" viewBox="0 0 800 300" preserveAspectRatio="none"></svg>
                 </div>
             </div>
+        </div>
 
-            <!-- TABLE CARD -->
-            <div class="card">
-                <div class="chart-header">
-                    <h3 class="card-title" style="margin-bottom: 0;">Годишна разбивка</h3>
-                    <button class="btn-action" id="btnExportCsv">📥 Експорт (CSV)</button>
-                </div>
+        <!-- TABLE CARD -->
+        <div class="card table-card">
+            <div class="chart-header">
+                <h3 class="card-title" style="margin-bottom: 0;">Годишна разбивка</h3>
+                <button class="btn-action" id="btnExportCsv">Експорт (CSV)</button>
+            </div>
 
-                <div class="table-responsive">
-                    <table id="growthTable">
-                        <thead>
-                            <tr>
-                                <th>Година</th>
-                                <th>Внесени общо</th>
-                                <th>Годишна лихва</th>
-                                <th>Натрупана лихва</th>
-                                <th>Краен баланс</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
+            <div class="table-responsive">
+                <table id="growthTable">
+                    <thead>
+                        <tr>
+                            <th>Година</th>
+                            <th>Внесени общо</th>
+                            <th>Годишна лихва</th>
+                            <th>Натрупана лихва</th>
+                            <th>Краен баланс</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
             </div>
         </div>
     </div>

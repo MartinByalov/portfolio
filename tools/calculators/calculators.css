@@ -50,26 +50,6 @@ main {
 /* HEADER                                            */
 /* ================================================= */
 
-.calc-header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-}
-
-.calc-header h1 {
-    font-size: 2.25rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
-}
-
-.calc-sub {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    max-width: 500px;
-    margin: 0 auto;
-}
-
 /* ================================================= */
 /* SEARCH                                            */
 /* ================================================= */
@@ -108,9 +88,13 @@ main {
     transition: all 0.15s ease;
 }
 
+.search-box input:hover {
+    border-color: #f17a3e;
+}
+
 .search-box input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-light);
+    border-color: #f17a3e;
+    box-shadow: 0 0 0 3px rgba(241, 122, 62, 0.18);
 }
 
 .search-box input::placeholder {
@@ -129,27 +113,30 @@ main {
     margin-bottom: 3rem;
 }
 
+/* switch buttons, GUIDELINES A6: the chosen one is dark, the others are light and turn orange on hover */
 .category-btn {
     appearance: none;
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--text-secondary);
+    height: 40px;
+    padding: 0 16px;
+    background: #ffffff;
+    border: 2px solid #d3d8df;
+    border-radius: 12px;
+    color: #555555;
     font-family: inherit;
     font-size: 0.875rem;
-    font-weight: 500;
-    padding: 0.4rem 0.85rem;
-    border-radius: var(--radius-sm);
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.2s ease;
 }
 
 .category-btn:hover {
-    color: var(--text-primary);
-    background-color: var(--bg-subtle);
+    border-color: #f17a3e;
+    color: #f17a3e;
 }
 
 .category-btn.active {
-    background-color: var(--text-primary);
+    background: #111111;
+    border-color: #111111;
     color: #ffffff;
 }
 
@@ -217,15 +204,20 @@ main {
 }
 
 .calculator-card-arrow {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    transition: transform 0.15s ease, color 0.15s ease;
+    display: inline-flex;
+    flex-shrink: 0;
     padding-left: 1rem;
+    color: #111111;
 }
 
-.calculator-card:hover .calculator-card-arrow {
-    color: var(--accent);
-    transform: translateX(3px);
+.calculator-card-arrow svg {
+    width: 18.4px;
+    height: 18.4px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .no-results {
@@ -286,27 +278,14 @@ main {
 
 .modal-close {
     position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
+    top: 16px;
+    right: 16px;
     appearance: none;
-    background: transparent;
-    border: none;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--text-muted);
     cursor: pointer;
-    border-radius: var(--radius-sm);
-    width: 2rem;
-    height: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s ease;
-}
-
-.modal-close:hover {
-    color: var(--text-primary);
-    background-color: var(--bg-subtle);
+    transition: background-color 0.2s ease;
 }
 
 .modal-header {
@@ -314,8 +293,26 @@ main {
     flex-direction: column;
     align-items: center;
     margin-bottom: 1.5rem;
-    padding: 0 2rem;
     text-align: center;
+}
+
+/* equal space above the title and under the subtitle, equal space left and right */
+:root body .calculator-modal-window .modal-header {
+    padding: 0 2rem 20px !important;
+}
+
+/* the title stands on the row of the X button, the description halfway between the title and the line */
+.calculator-modal-window {
+    padding-top: 16px;
+}
+
+:root body .calculator-modal-window .modal-header h2 {
+    margin: 0;
+    line-height: 32px;
+}
+
+:root body .calculator-modal-window .modal-header p {
+    margin-top: 12px;
 }
 
 .modal-header h2 {

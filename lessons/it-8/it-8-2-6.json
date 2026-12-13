@@ -29,7 +29,7 @@
             {
               "type": "text",
               "id": "intro-lead-text",
-              "content": "<p>Когато свържем периферно устройство, операционната система не управлява директно неговите електронни сигнали. Между програмите и устройството работят няколко слоя.</p><p><strong>Портът</strong> е физическото гнездо за свързване. <strong>Интерфейсът</strong> определя правилата и сигналите за обмен. <strong>Контролерът</strong> управлява хардуерната комуникация, а <strong>драйвърът</strong> позволява на операционната система да използва конкретното устройство.</p>"
+              "content": "<p>Когато свържем <strong>периферно устройство</strong>, операционната система не управлява директно неговите електронни сигнали. Между програмите и устройството работят няколко слоя.</p><p><strong>Портът</strong> е физическото гнездо за свързване. <strong>Интерфейсът</strong> определя правилата и сигналите за обмен. <strong>Контролерът</strong> управлява хардуерната комуникация, а <strong>драйвърът</strong> позволява на операционната система да използва конкретното устройство.</p>"
             },
             {
               "type": "image-placeholder",
@@ -216,7 +216,7 @@
             {
               "type": "text",
               "id": "pnp-flow-visual",
-              "content": "<div class=\"pnp-flow-grid\"><div class=\"pnp-step-box\"><i class=\"fas fa-plug\"></i> 1. Свързване</div><div class=\"pnp-step-box\"><i class=\"fas fa-search\"></i> 2. Разпознаване</div><div class=\"pnp-step-box\"><i class=\"fas fa-file-code\"></i> 3. Търсене на драйвер</div><div class=\"pnp-step-box\"><i class=\"fas fa-download\"></i> 4. Инсталиране</div><div class=\"pnp-step-box\"><i class=\"fas fa-check-double\"></i> 5. Тестване</div></div><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px;\"><div style=\"padding: 18px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e;\"><h3 style=\"margin: 0 0 8px 0; color: #166534; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;\"><i class=\"fa-solid fa-circle-check\"></i> Автоматично</h3><p style=\"margin: 0; font-size: 0.9rem; color: #374151; line-height: 1.55;\">ОС разполага с подходящ драйвер или го получава чрез стандартния механизъм за актуализация. Устройството започва да работи без допълнителни действия.</p></div><div style=\"padding: 18px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6;\"><h3 style=\"margin: 0 0 8px 0; color: #1e40af; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;\"><i class=\"fa-solid fa-download\"></i> Ръчно</h3><p style=\"margin: 0; font-size: 0.9rem; color: #374151; line-height: 1.55;\">При липсващи или ограничени функции се използва драйвер от <b>официалния сайт на производителя</b>, съобразен с модела и версията на ОС.</p></div></div><div class=\"callout-highlight-box warn\" style=\"margin-top: 14px;\"><span><strong>Правило за сигурност:</strong> драйвери не се изтеглят от случайни сайтове. Неподходящ или заразен драйвер може да доведе до нестабилност или риск за сигурността.</span></div>"
+              "content": "<div class=\"pnp-flow-grid\"><div class=\"pnp-step-box\"><i class=\"fas fa-plug\"></i> 1. Свързване</div><div class=\"pnp-step-box\"><i class=\"fas fa-search\"></i> 2. Разпознаване</div><div class=\"pnp-step-box\"><i class=\"fas fa-file-code\"></i> 3. Търсене на драйвер</div><div class=\"pnp-step-box\"><i class=\"fas fa-download\"></i> 4. Инсталиране</div><div class=\"pnp-step-box\"><i class=\"fas fa-check-double\"></i> 5. Тестване</div></div><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px;\"><div style=\"padding: 18px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0;\"><h3 style=\"margin: 0 0 8px 0; color: #166534; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;\"><i class=\"fa-solid fa-circle-check\"></i> Автоматично</h3><p style=\"margin: 0; font-size: 0.9rem; color: #374151; line-height: 1.55;\">ОС разполага с подходящ драйвер или го получава чрез стандартния механизъм за актуализация. Устройството започва да работи без допълнителни действия.</p></div><div style=\"padding: 18px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe;\"><h3 style=\"margin: 0 0 8px 0; color: #1e40af; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;\"><i class=\"fa-solid fa-download\"></i> Ръчно</h3><p style=\"margin: 0; font-size: 0.9rem; color: #374151; line-height: 1.55;\">При липсващи или ограничени функции се използва драйвер от <b>официалния сайт на производителя</b>, съобразен с модела и версията на ОС.</p></div></div><div class=\"callout-highlight-box warn\" style=\"margin-top: 14px;\"><span><strong>Правило за сигурност:</strong> драйвери не се изтеглят от случайни сайтове. Неподходящ или заразен драйвер може да доведе до нестабилност или риск за сигурността.</span></div>"
             }
           ]
         },
@@ -239,7 +239,7 @@
         {
           "id": "sandbox-peripheral-install-item",
           "title": "Sandbox: Периферия",
-          "tone": "orange",
+          "tone": "dark",
           "icon": "fas fa-laptop-code",
           "variant": "sandbox",
           "skipNav": true,
@@ -291,7 +291,7 @@
       "icon": "fas fa-comments",
       "text": "Дискусия",
       "modalTarget": "modal-discussion-safety",
-      "tone": "purple",
+      "tone": "lime",
       "variant": "discussion",
       "skipNav": true
     },
@@ -378,7 +378,7 @@
             {
               "type": "text",
               "id": "safety-cards-grid",
-              "content": "<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;\"><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #ef4444;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-plug-circle-xmark\"></i> Не използвайте сила</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Ако конекторът не влиза лесно, проверяваме вида на порта и правилната посока. Използването на повече сила от необходимото може да повреди порта или конектора.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #10b981;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-eject\"></i> Безопасно премахване</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">При външен носител изчакваме записването да приключи и използваме безопасно премахване, когато е необходимо.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #f59e0b;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-file-circle-xmark\"></i> Не прекъсвайте трансфер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Изключване по време на копиране може да доведе до повредени или загубени файлове.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #3b82f6;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-shield-halved\"></i> Официален софтуер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Инсталатори, помощни програми и драйвери се вземат от надежден, официален източник.</p></div></div>"
+              "content": "<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;\"><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-plug-circle-xmark\"></i> Не използвайте сила</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Ако конекторът не влиза лесно, проверяваме вида на порта и правилната посока. Използването на повече сила от необходимото може да повреди порта или конектора.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-eject\"></i> Безопасно премахване</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">При външен носител изчакваме записването да приключи и използваме безопасно премахване, когато е необходимо.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-file-circle-xmark\"></i> Не прекъсвайте трансфер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Изключване по време на копиране може да доведе до повредени или загубени файлове.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-shield-halved\"></i> Официален софтуер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Инсталатори, помощни програми и драйвери се вземат от надежден, официален източник.</p></div></div>"
             }
           ]
         }
@@ -396,7 +396,7 @@
         {
           "id": "section-7-summary-quiz",
           "title": "Бързи 5 въпроса",
-          "tone": "green",
+          "tone": "teal",
           "icon": "fas fa-bolt",
           "skipNav": true,
           "content": [

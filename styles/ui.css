@@ -1,0 +1,168 @@
+/* Shared interface measures: close buttons and the distance between blocks */
+
+:root {
+  --block-gap: 14px;   /* between sections, accordions, tags and cards */
+  --close-size: 32px;  /* every close button: a square as big as the menu button in the header */
+}
+
+/* ---------- Close button of pop-up windows ---------- */
+
+:root body :is(.close-modal, .modal-close, .lb-lightbox-close, .flash-close, .flash-zoom, .plans-close, .cal-close, .nft-close-btn, .os-modal-close) {
+  width: var(--close-size) !important;
+  height: var(--close-size) !important;
+  min-width: var(--close-size);
+  flex: 0 0 var(--close-size);
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--accent-orange, #f17a3e) !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  line-height: 1;
+}
+/* the enlarge button of a flash card is dark, so it differs from the close button next to it */
+:root body .flash-zoom {
+  background: #111111 !important;
+  font-size: 16px !important;
+}
+/* on hover the dark button turns orange and the orange one turns dark */
+:root body .flash-zoom:hover { background: var(--accent-orange, #f17a3e) !important; }
+:root body :is(.flash-close, .cal-close, .modal-close):hover { background: #111111 !important; }
+
+/* the same space above, below and to the right of the button */
+:root body :is(.modal-header, .plans-header, .cal-popup-header, .nft-header) {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+  padding-right: 16px !important;
+}
+:root body :is(.modal-header, .plans-header, .cal-popup-header, .nft-header) :is(h2, h3, h4) {
+  margin: 0;
+}
+
+/* ---------- Dropdown menus: the arrow stands 12px from the right edge ---------- */
+
+/* the Excel simulation (.sl2-*) keeps its own look */
+:root body select:not([multiple], [size], [class^="sl2-"], .sl2-level *) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px !important;
+  padding-right: 36px !important;
+}
+
+/* ---------- Text boxes: no resizing by hand, a scrollbar appears when the text is longer ---------- */
+
+:root body textarea {
+  resize: none !important;
+}
+
+/* ---------- A picture on its own: the frame hugs the picture, no empty bands at the sides ---------- */
+
+:root body .lesson-body :not(.lb-beside-media) > .lb-image:not(.lb-image-fill):not(.lesson-media-side) {
+  display: table;
+  max-width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* the caption takes the width of the picture and wraps under it, it never widens the frame */
+:root body .lesson-body :not(.lb-beside-media) > .lb-image:not(.lb-image-fill):not(.lesson-media-side) > figcaption {
+  display: table-caption;
+  caption-side: bottom;
+}
+:root body .lesson-body :not(.lb-beside-media) > .lb-image:not(.lb-image-fill):not(.lesson-media-side) img {
+  max-height: min(560px, 72vh) !important;
+}
+
+/* a full-width ("col") picture is a block, so its caption is a normal line under it, not a table caption */
+:root body .lesson-body :not(.lb-beside-media) > .lb-image.lb-col:not(.lb-image-fill):not(.lesson-media-side) > figcaption { display: block; }
+/* inside a white sub-point the picture needs no second frame */
+:root body .lesson-body .lb-subsection > .lb-image { border: 0; background: transparent; padding: 0; }
+
+/* ---------- Blocks with "col": true share one frame width (GUIDELINES A6, symmetry) ---------- */
+
+:root body .lesson-body :not(.lb-beside-media) > .lb-image.lb-col:not(.lb-image-fill):not(.lesson-media-side),
+:root body .lesson-body .lb-viz.lb-col {
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  box-sizing: border-box;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+:root body .lesson-body :not(.lb-beside-media) > .lb-image.lb-col:not(.lb-image-fill):not(.lesson-media-side) img {
+  /* the picture fills the frame width and keeps its proportions: the same gap left, top and right (and bottom) */
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: fill;
+}
+:root body .lesson-body .lb-viz.lb-col .viz-nodes {
+  --viz-img-h: 160px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 16px;
+  margin: 0;
+}
+:root body .lesson-body .lb-viz.lb-col .viz-node,
+:root body .lesson-body .lb-viz.lb-col .viz-nodes.split .viz-node {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+:root body .lesson-body .lb-viz.lb-col .viz-node-img img,
+:root body .lesson-body .lb-viz.lb-col .viz-nodes.split .viz-node-img img {
+  height: 160px;
+}
+@media (max-width: 700px) {
+  :root body .lesson-body .lb-viz.lb-col .viz-nodes { flex-wrap: wrap; }
+  :root body .lesson-body .lb-viz.lb-col .viz-node { flex: 1 1 100%; }
+}
+
+/* ---------- One distance between the blocks of a lesson ---------- */
+
+:root body .course-header-info:has(> .lesson-goal-line:last-child) {
+  margin-bottom: var(--block-gap);
+}
+:root body .course-header-info > .lesson-goal-line:last-child {
+  margin-bottom: 0 !important;
+}
+:root body .lesson-goal-line {
+  margin-top: 0 !important;
+  margin-bottom: var(--block-gap) !important;
+}
+:root body .lesson-body > * {
+  margin-top: 0 !important;
+  margin-bottom: var(--block-gap) !important;
+}
+:root body .lesson-body > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ---------- Page heading of Речник and Калкулатори, the same as in Инструменти ---------- */
+
+.page-hero {
+  margin-bottom: 44px;
+  text-align: center;
+  font-family: Poppins, sans-serif;
+}
+.page-hero-eyebrow {
+  margin-bottom: 14px;
+  color: var(--accent-orange, #f17a3e);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+:root body .page-hero-title {
+  margin: 0;
+  color: #111111;
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+[data-theme="dark"] body .page-hero-title,
+:root body.dark-mode .page-hero-title { color: #ffffff; }

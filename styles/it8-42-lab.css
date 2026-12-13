@@ -1,0 +1,649 @@
+/* ==========================================================================
+   IT 8 Lesson 4.2 ("Урок 4.2: Машинно обучение и Deepfake")
+   Canonical Light Palette (#ffffff, #f8fafc, #e2e8f0, #cbd5e1, #2563eb, #16a34a, #f59e0b, #dc2626)
+   Zero button piles, zero walls of text, 100% symmetrical 2-column visual workbenches
+   ========================================================================== */
+
+/* 3-Tab and 4-Tab Bar (matching .cl-tabs / .ab-tabs from it8-33-lab.css) */
+.l42-tabs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.l42-tabs-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.l42-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.l42-tab-btn:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.l42-tab-btn.is-active {
+  border-color: var(--btn-sel-border);
+  background: var(--btn-sel-bg);
+  color: var(--btn-sel-text);
+}
+
+.l42-tab-btn.is-active .l41-num-circle {
+  background: var(--btn-solid);
+  color: #ffffff;
+}
+
+.l42-tab-btn.is-done .l41-num-circle {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+/* Symmetrical 2-Column Visual Workbench */
+.l42-workbench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.l42-pane {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.l42-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.l42-pane-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.l42-pane-badge.is-green {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.l42-pane-badge.is-amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.l42-pane-badge.is-red {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.l42-pane-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   Component 1: Quick, Draw! Interactive Drawing Canvas + CAPTCHA 3x3 + Semantris
+   ========================================================================== */
+
+.l42-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.l42-seg-group {
+  display: inline-flex;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.l42-seg-btn {
+  padding: 6px 12px;
+  border: 0;
+  border-right: 1px solid #cbd5e1;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.l42-seg-btn:last-child {
+  border-right: 0;
+}
+
+.l42-seg-btn:hover {
+  background: #f8fafc;
+}
+
+.l42-seg-btn.is-active {
+  background: var(--btn-solid);
+  color: #ffffff;
+}
+
+.l42-canvas-frame {
+  position: relative;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 220px;
+}
+
+.l42-draw-canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  cursor: crosshair;
+  touch-action: none;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.l42-action-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.l42-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.l42-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.l42-btn.is-primary {
+  background: var(--btn-solid);
+  border-color: var(--btn-sel-border);
+  color: #ffffff;
+}
+
+.l42-btn.is-primary:hover {
+  background: var(--btn-solid-hover);
+}
+
+/* AI Speech Bubble for Quick, Draw! */
+.l42-ai-guess-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  font-size: 0.86rem;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.l42-ai-guess-banner.is-solved {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.l42-ai-guess-banner strong {
+  color: #1e3a8a;
+}
+
+.l42-ai-guess-banner.is-solved strong {
+  color: #14532d;
+}
+
+/* CAPTCHA 3x3 Interactive Photo Grid */
+.l42-captcha-box {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.l42-captcha-header {
+  padding: 10px 12px;
+  background: #2563eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.l42-captcha-header span {
+  font-size: 0.8rem;
+  opacity: 0.92;
+}
+
+.l42-captcha-header strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.l42-captcha-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #f8fafc;
+  flex: 1;
+}
+
+.l42-captcha-tile {
+  position: relative;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.l42-captcha-tile:hover {
+  border-color: #94a3b8;
+}
+
+.l42-captcha-tile.is-selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: scale(0.96);
+}
+
+.l42-captcha-tile svg {
+  width: 100%;
+  max-width: 78px;
+  height: 54px;
+  display: block;
+}
+
+.l42-captcha-tile-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.l42-captcha-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.l42-captcha-tile.is-selected .l42-captcha-check {
+  display: inline-flex;
+}
+
+/* Semantris Word Tower */
+.l42-semantris-tower {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.l42-semantris-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1e293b;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.l42-semantris-block.is-target {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.l42-semantris-block.is-matched {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+.l42-word-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Component 2: Visual GAN Portrait Studio & Discriminator Scanner
+   ========================================================================== */
+
+.l42-gan-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.l42-portrait-stage {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.l42-portrait-svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  display: block;
+}
+
+.l42-checkpoint-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+}
+
+.l42-checkpoint-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.l42-checkpoint-card.is-flagged {
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.l42-checkpoint-card.is-passed {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.l42-checkpoint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.l42-checkpoint-status {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.l42-checkpoint-card.is-flagged .l42-checkpoint-status {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.l42-checkpoint-card.is-passed .l42-checkpoint-status {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.l42-checkpoint-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   Component 3: Deepfake Forensic Loupe & Hotspot Inspector
+   ========================================================================== */
+
+.l42-forensic-scene-wrap {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.l42-forensic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.l42-hotspot-node {
+  cursor: pointer;
+}
+
+.l42-loupe-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.l42-loupe-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.l42-loupe-card.is-anomaly {
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.l42-loupe-card.is-clean {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.l42-loupe-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.l42-loupe-card.is-anomaly .l42-loupe-tag {
+  color: #9f1239;
+}
+
+.l42-loupe-card.is-clean .l42-loupe-tag {
+  color: #14532d;
+}
+
+.l42-loupe-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.l42-verdict-box {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.l42-verdict-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.l42-verdict-btn {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.l42-verdict-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.l42-verdict-btn.is-correct {
+  background: #f0fdf4;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.l42-verdict-btn.is-wrong {
+  background: #fff1f2;
+  border-color: #dc2626;
+  color: #9f1239;
+}
+
+.l42-verdict-feedback {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.42;
+}
+
+.l42-verdict-feedback.is-ok {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+}
+
+.l42-verdict-feedback.is-bad {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+}
+
+@media (max-width: 900px) {
+  .l42-workbench {
+    grid-template-columns: 1fr;
+  }
+  .l42-tabs-4,
+  .l42-gan-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .l42-tabs-3,
+  .l42-tabs-4,
+  .l42-gan-stepper,
+  .l42-checkpoint-list,
+  .l42-loupe-compare-grid,
+  .l42-verdict-btns,
+  .l42-word-chips {
+    grid-template-columns: 1fr;
+  }
+}

@@ -55,7 +55,7 @@ const PLANS_STYLE = `
   .plans-overlay.open { opacity: 1; }
   .plans-popup {
     width: min(620px, 96vw); max-height: 92vh;
-    background: #fff; color: #1d1b31; border-radius: 12px; text-align: left;
+    background: #fff; color: #111111; border-radius: 12px; text-align: left;
     display: flex; flex-direction: column;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
     transform: scale(0.96); transition: transform 0.18s ease;
@@ -64,7 +64,7 @@ const PLANS_STYLE = `
   .plans-overlay.open .plans-popup { transform: scale(1); }
   .plans-header {
     display: flex; align-items: center; gap: 10px;
-    padding: 12px 18px; background: #1d1b31; color: #fff;
+    padding: 12px 18px; background: #111111; color: #fff;
   }
   .plans-title { font-weight: 600; flex: 1; }
   .plans-close {
@@ -82,7 +82,7 @@ const PLANS_STYLE = `
   .plans-list a, .plans-item {
     display: flex; align-items: center; gap: 10px;
     padding: 9px 12px; border-radius: 8px;
-    border-left: 3px solid #f17a3e; background: #fafafa;
+ background: #fafafa;
     color: inherit; text-decoration: none; font-size: 0.9rem;
     transition: background 0.2s ease;
   }

@@ -12,7 +12,7 @@ interface CreateVideoModalProps {
   }) => void;
 }
 
-const COLOR_OPTIONS = ['#f17a3e', '#1d1b31', '#3498db', '#059669', '#dc2626', '#7c3aed'];
+const COLOR_OPTIONS = ['#f17a3e', '#111111', '#3498db', '#059669', '#dc2626', '#7c3aed'];
 
 export const CreateVideoModal: React.FC<CreateVideoModalProps> = ({ isOpen, onClose, onCreate }) => {
   const [title, setTitle] = useState('');
@@ -34,12 +34,12 @@ export const CreateVideoModal: React.FC<CreateVideoModalProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#1d1b31]/70 backdrop-blur-xs flex items-center justify-center p-4 select-none">
+    <div className="fixed inset-0 z-50 bg-[#111111]/70 backdrop-blur-xs flex items-center justify-center p-4 select-none">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col"
       >
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#1d1b31] text-white">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#111111] text-white">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#f17a3e] text-white flex items-center justify-center">
               <Film className="w-4 h-4" />
@@ -57,36 +57,36 @@ export const CreateVideoModal: React.FC<CreateVideoModalProps> = ({ isOpen, onCl
 
         <div className="p-6 space-y-4 text-xs">
           <div className="space-y-1.5">
-            <label className="block font-semibold text-[#1d1b31]">Заглавие на видеото</label>
+            <label className="block font-semibold text-[#111111]">Заглавие на видеото</label>
             <input
               type="text"
               autoFocus
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Напр. Инсталиране на Windows Update"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-sm text-[#1d1b31] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-sm text-[#111111] font-medium"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block font-semibold text-[#1d1b31]">Предмет / Категория</label>
+            <label className="block font-semibold text-[#111111]">Предмет / Категория</label>
             <input
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-sm text-[#1d1b31]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-sm text-[#111111]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block font-semibold text-[#1d1b31]">Начален шаблон</label>
+            <label className="block font-semibold text-[#111111]">Начален шаблон</label>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => setTemplate('blank')}
                 className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
                   template === 'blank'
-                    ? 'border-[#f17a3e] bg-orange-50/70 text-[#1d1b31] ring-1 ring-[#f17a3e]'
+                    ? 'border-[#f17a3e] bg-orange-50/70 text-[#111111] ring-1 ring-[#f17a3e]'
                     : 'border-slate-200 hover:border-slate-300 text-slate-700'
                 }`}
               >
@@ -98,7 +98,7 @@ export const CreateVideoModal: React.FC<CreateVideoModalProps> = ({ isOpen, onCl
                 onClick={() => setTemplate('three-slides')}
                 className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
                   template === 'three-slides'
-                    ? 'border-[#f17a3e] bg-orange-50/70 text-[#1d1b31] ring-1 ring-[#f17a3e]'
+                    ? 'border-[#f17a3e] bg-orange-50/70 text-[#111111] ring-1 ring-[#f17a3e]'
                     : 'border-slate-200 hover:border-slate-300 text-slate-700'
                 }`}
               >
@@ -109,7 +109,7 @@ export const CreateVideoModal: React.FC<CreateVideoModalProps> = ({ isOpen, onCl
           </div>
 
           <div className="space-y-1.5">
-            <label className="block font-semibold text-[#1d1b31]">Акцентен цвят</label>
+            <label className="block font-semibold text-[#111111]">Акцентен цвят</label>
             <div className="flex items-center gap-2.5">
               {COLOR_OPTIONS.map((color) => (
                 <button
@@ -117,7 +117,7 @@ export const CreateVideoModal: React.FC<CreateVideoModalProps> = ({ isOpen, onCl
                   type="button"
                   onClick={() => setAccentColor(color)}
                   className={`w-7 h-7 rounded-full cursor-pointer transition-transform ${
-                    accentColor === color ? 'ring-2 ring-offset-2 ring-[#1d1b31] scale-110' : ''
+                    accentColor === color ? 'ring-2 ring-offset-2 ring-[#111111] scale-110' : ''
                   }`}
                   style={{ backgroundColor: color }}
                   aria-label={`Цвят ${color}`}

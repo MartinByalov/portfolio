@@ -19,9 +19,9 @@ export function render(comp: ComponentData) {
     + '    <span class="bug-card-num">' + (i + 1) + '</span>'
     + '    <span class="bug-card-title">' + esc(b.bugTitle || ('Ситуация ' + (i + 1))) + '</span>'
     + '  </div>'
-    + '  <span class="bug-card-hint" style="white-space: nowrap;"><i class="fas fa-magnifying-glass"></i> Провери</span>'
+    + '  <span class="bug-card-hint" style="white-space: nowrap;">Провери</span>'
     + '</div>'
-    + '<div class="bug-card-expl" style="display:none; margin-top: 10px; border-left: 3px solid #f59e0b; padding-left: 12px; width: 100%; box-sizing: border-box;">'
+    + '<div class="bug-card-expl" style="display:none; margin-top: 10px; padding-left: 12px; width: 100%; box-sizing: border-box;">'
     + esc(b.explanation || '')
     + '</div>'
     + '</div>'
@@ -53,9 +53,7 @@ export function init(comp: ComponentData) {
       c.setAttribute('aria-expanded', String(!isOpen));
       if (expl) expl.style.display = isOpen ? 'none' : 'block';
       if (hint) {
-        hint.innerHTML = isOpen
-          ? '<i class="fas fa-magnifying-glass"></i> Провери'
-          : '<i class="fas fa-check-circle"></i> Скрий';
+        hint.textContent = isOpen ? 'Провери' : 'Скрий';
       }
     };
 

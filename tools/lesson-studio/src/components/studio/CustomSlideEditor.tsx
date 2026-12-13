@@ -7,7 +7,7 @@ interface CustomSlideEditorProps {
   onUpdateScene: (updated: SceneDefinition) => void;
 }
 
-const ACCENT_PRESETS = ['#f17a3e', '#1d1b31', '#3498db', '#059669', '#dc2626', '#7c3aed'];
+const ACCENT_PRESETS = ['#f17a3e', '#111111', '#3498db', '#059669', '#dc2626', '#7c3aed'];
 
 export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onUpdateScene }) => {
   const content: CustomSlideContent = scene.customContent || {
@@ -74,14 +74,14 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
     <aside className="w-80 bg-white border-l border-slate-200 flex flex-col shrink-0 select-none overflow-hidden">
       <div className="px-4 py-3 border-b border-slate-200 flex items-center gap-2 bg-[#f4f7f6]">
         <Sliders className="w-4 h-4 text-[#f17a3e]" />
-        <span className="text-xs font-bold uppercase tracking-wider text-[#1d1b31]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
           Редактор · Слайд {scene.sceneNumber}
         </span>
       </div>
 
       <div className="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs custom-scrollbar">
         <div className="space-y-1.5">
-          <label className="block font-semibold text-[#1d1b31]">Тема на слайда</label>
+          <label className="block font-semibold text-[#111111]">Тема на слайда</label>
           <div className="grid grid-cols-3 gap-1.5">
             {(
               [
@@ -96,7 +96,7 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
                 onClick={() => updateContent({ theme: t.id })}
                 className={`py-1.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
                   content.theme === t.id
-                    ? 'bg-[#1d1b31] text-white border-[#1d1b31]'
+                    ? 'bg-[#111111] text-white border-[#111111]'
                     : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                 }`}
               >
@@ -107,7 +107,7 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
         </div>
 
         <div className="space-y-1.5">
-          <label className="block font-semibold text-[#1d1b31]">Акцентен цвят</label>
+          <label className="block font-semibold text-[#111111]">Акцентен цвят</label>
           <div className="flex items-center gap-2">
             {ACCENT_PRESETS.map((color) => (
               <button
@@ -115,7 +115,7 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
                 type="button"
                 onClick={() => updateContent({ accentColor: color })}
                 className={`w-6 h-6 rounded-full cursor-pointer transition-transform ${
-                  content.accentColor === color ? 'ring-2 ring-offset-2 ring-[#1d1b31] scale-110' : ''
+                  content.accentColor === color ? 'ring-2 ring-offset-2 ring-[#111111] scale-110' : ''
                 }`}
                 style={{ backgroundColor: color }}
                 aria-label={`Цвят ${color}`}
@@ -128,7 +128,7 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
           <button
             type="button"
             onClick={() => updateContent({ elementOffsets: undefined })}
-            className="w-full py-1.5 rounded-lg border border-slate-200 bg-[#f4f7f6] hover:border-[#f17a3e] text-[#1d1b31] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full py-1.5 rounded-lg border border-slate-200 bg-[#f4f7f6] hover:border-[#f17a3e] text-[#111111] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5 text-[#f17a3e]" />
             <span>Нулирай подредбата</span>
@@ -136,40 +136,40 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
         )}
 
         <div className="space-y-1">
-          <label className="block font-semibold text-[#1d1b31]">Заглавие</label>
+          <label className="block font-semibold text-[#111111]">Заглавие</label>
           <input
             type="text"
             value={content.heading}
             onChange={(e) => updateContent({ heading: e.target.value })}
-            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#1d1b31] font-medium"
+            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#111111] font-medium"
             placeholder="Заглавие на слайда"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="block font-semibold text-[#1d1b31]">Подзаглавие</label>
+          <label className="block font-semibold text-[#111111]">Подзаглавие</label>
           <input
             type="text"
             value={content.subheading || ''}
             onChange={(e) => updateContent({ subheading: e.target.value })}
-            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#1d1b31]"
+            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#111111]"
             placeholder="Кратко описание"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="block font-semibold text-[#1d1b31]">Текст / Точки</label>
+          <label className="block font-semibold text-[#111111]">Текст / Точки</label>
           <textarea
             rows={3}
             value={content.body || ''}
             onChange={(e) => updateContent({ body: e.target.value })}
-            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#1d1b31] leading-relaxed resize-y"
+            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#111111] leading-relaxed resize-y"
             placeholder="Въведете текст или списък с точки..."
           />
         </div>
 
         <div className="space-y-1">
-          <label className="flex items-center gap-1.5 font-semibold text-[#1d1b31]">
+          <label className="flex items-center gap-1.5 font-semibold text-[#111111]">
             <Clock className="w-3.5 h-3.5 text-[#f17a3e]" />
             <span>Продължителност (сек)</span>
           </label>
@@ -179,13 +179,13 @@ export const CustomSlideEditor: React.FC<CustomSlideEditorProps> = ({ scene, onU
             max={120}
             value={duration}
             onChange={(e) => updateDuration(parseFloat(e.target.value))}
-            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#1d1b31] font-mono"
+            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#f17a3e] focus:outline-none text-[#111111] font-mono"
           />
         </div>
 
         <div className="space-y-1.5 pt-2 border-t border-slate-200">
-          <label className="block font-semibold text-[#1d1b31]">Медия</label>
-          <label className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-dashed border-slate-300 hover:border-[#f17a3e] hover:bg-orange-50/40 text-[#1d1b31] font-semibold cursor-pointer transition-colors">
+          <label className="block font-semibold text-[#111111]">Медия</label>
+          <label className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-dashed border-slate-300 hover:border-[#f17a3e] hover:bg-orange-50/40 text-[#111111] font-semibold cursor-pointer transition-colors">
             <Upload className="w-4 h-4 text-[#f17a3e]" />
             <span>Качи изображение / видео</span>
             <input

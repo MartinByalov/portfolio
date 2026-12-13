@@ -32,9 +32,9 @@ export const SceneNavigator: React.FC<SceneNavigatorProps> = ({
     <aside className="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 select-none">
       {/* Header */}
       <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-[#f4f7f6]">
-        <div className="flex items-center gap-2 text-[#1d1b31]">
+        <div className="flex items-center gap-2 text-[#111111]">
           <Layers className="w-4 h-4 text-[#f17a3e]" />
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1d1b31]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
             Слайдове ({lesson.scenes.length})
           </span>
         </div>
@@ -107,8 +107,8 @@ export const SceneNavigator: React.FC<SceneNavigatorProps> = ({
                 isDropTarget ? 'ring-2 ring-[#f17a3e] bg-orange-50' : ''
               } ${
                 isActive
-                  ? 'bg-orange-50/75 border border-[#f17a3e]/60 text-[#1d1b31] shadow-2xs font-semibold'
-                  : 'hover:bg-slate-50 border border-transparent text-slate-600 hover:text-[#1d1b31]'
+                  ? 'bg-orange-50/75 border border-[#f17a3e]/60 text-[#111111] shadow-2xs font-semibold'
+                  : 'hover:bg-slate-50 border border-transparent text-slate-600 hover:text-[#111111]'
               }`}
             >
               {onReorderScenes && (
@@ -119,7 +119,7 @@ export const SceneNavigator: React.FC<SceneNavigatorProps> = ({
                 className={`w-5 h-5 rounded-md flex items-center justify-center font-mono text-[11px] font-bold shrink-0 mt-0.5 ${
                   isActive
                     ? 'bg-[#f17a3e] text-white'
-                    : 'bg-slate-100 text-slate-500 group-hover:bg-[#1d1b31] group-hover:text-white'
+                    : 'bg-slate-100 text-slate-500 group-hover:bg-[#111111] group-hover:text-white'
                 }`}
               >
                 {(idx + 1).toString().padStart(2, '0')}
@@ -130,7 +130,7 @@ export const SceneNavigator: React.FC<SceneNavigatorProps> = ({
                 <div className="flex items-center justify-between gap-1">
                   <h4
                     className={`text-xs truncate ${
-                      isActive ? 'text-[#1d1b31] font-bold' : 'text-slate-700 group-hover:text-[#1d1b31]'
+                      isActive ? 'text-[#111111] font-bold' : 'text-slate-700 group-hover:text-[#111111]'
                     }`}
                   >
                     {scene.title}
@@ -164,7 +164,7 @@ export const SceneNavigator: React.FC<SceneNavigatorProps> = ({
 
                 {/* Badges: Duration & Audio files count */}
                 <div className="flex items-center gap-2 mt-1.5 text-[10px] font-mono text-slate-500">
-                  <span className="font-semibold text-[#1d1b31]">{formatTime(duration)}</span>
+                  <span className="font-semibold text-[#111111]">{formatTime(duration)}</span>
                   {!lesson.isCustom && (
                     <>
                       <span>·</span>

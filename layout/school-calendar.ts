@@ -101,67 +101,63 @@ const CALENDAR_STYLE = `
   .cal-popup-scroll { overflow-y: auto; }
   .cal-popup-header {
     display: flex; align-items: center; gap: 10px;
-    padding: 12px 18px; background: #1d1b31; color: #fff;
+    padding: 12px 18px; background: #fff; color: #111111;
+    border-bottom: 1px solid #edf2f7;
   }
   .cal-popup-header > i { font-size: 1.1rem; }
   .cal-popup-title { font-weight: 600; flex: 1; }
   .cal-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   .cal-nav button {
-    background: rgba(255, 255, 255, 0.1); border: none; color: #fff;
-    width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
-    font-size: 1rem; transition: background 0.2s;
+    width: var(--close-size, 32px); height: var(--close-size, 32px); padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--btn-solid, #111111); border: none; color: #fff;
+    border-radius: 6px; cursor: pointer; transition: background 0.2s ease;
+  }
+  .cal-nav button svg {
+    width: 16px; height: 16px; fill: none; stroke: currentColor;
+    stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
   }
   .cal-nav button:hover:not(:disabled) { background: #f17a3e; }
   .cal-nav button:disabled { opacity: 0.35; cursor: default; }
   .cal-close {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: var(--accent-orange, #f17a3e); border: none; color: #fff;
-    font-size: 20px; line-height: 1;
     display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0;
-    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: pointer; transition: background 0.2s ease;
   }
-  .cal-close:hover { background: #d96429; color: #fff; transform: scale(1.08); }
   .cal-body { padding: 18px; }
-  .cal-month-title { text-align: center; margin: 0 0 14px; font-size: 1.15rem; color: #1d1b31; }
+  .cal-month-title { text-align: center; margin: 0 0 14px; font-size: 1.15rem; color: #111111; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .cal-weekday { text-align: center; font-weight: 700; font-size: 0.8rem; color: #888; padding: 4px 0; }
+  .cal-weekday { text-align: center; font-weight: 700; font-size: 0.8rem; color: #64748b; padding: 4px 0; }
   .cal-day {
-    min-height: 52px; border-radius: 8px; border: 1px solid #eee;
-    background: #fff; padding: 5px 7px; font-size: 0.85rem; color: #1d1b31;
+    min-height: 52px; border-radius: 8px; border: 1px solid #edf2f7;
+    background: #fff; padding: 5px 7px; font-size: 0.85rem; color: #111111;
     display: flex; flex-direction: column; justify-content: space-between;
   }
   .cal-day-num { font-weight: 600; }
-  .cal-day-dot { width: 7px; height: 7px; border-radius: 50%; background: #f17a3e; }
-  .cal-day.weekend { background: #f4f4f9; color: #8a8f98; }
-  .cal-day.weekend .cal-day-dot { background: #8a8f98; }
+  .cal-day-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
+  .cal-day.weekend { background: #f4f7f6; color: #64748b; }
   .cal-day.out { visibility: hidden; }
-  .cal-day.today { outline: 2px solid #1d1b31; outline-offset: -2px; }
-  .cal-day.vacation { background: #ffc59d; border: 2px solid #f17a3e; }
-  .cal-day.vacation .cal-day-num { color: #7a3a12; }
-  .cal-day.holiday { background: #ffe58f; border: 2px solid #e0a800; }
-  .cal-day.holiday .cal-day-num { color: #7a5b00; }
-  .cal-day.exam { background: #ffc2ba; border: 2px solid #dc3545; }
-  .cal-day.exam .cal-day-dot { background: #dc3545; }
-  .cal-day.exam .cal-day-num { color: #8a1a11; }
-  .cal-day.special { background: #b9e8cb; border: 2px solid #2e9e5b; }
-  .cal-day.special .cal-day-dot { background: #2e9e5b; }
-  .cal-day.special .cal-day-num { color: #14602f; }
-  .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 4px; font-size: 0.8rem; color: #555; }
+  .cal-day.today { outline: 2px solid #111111; outline-offset: -2px; }
+  .cal-popup .special { --k: #059669; }
+  .cal-popup .vacation { --k: #2563eb; }
+  .cal-popup .holiday { --k: #d97706; }
+  .cal-popup .exam { --k: #dc2626; }
+  .cal-day.typed {
+    background: color-mix(in srgb, var(--k) 11%, #fff);
+    border: 1px solid color-mix(in srgb, var(--k) 32%, #fff);
+    color: #111111;
+  }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 4px; font-size: 0.8rem; color: #64748b; }
   .cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .cal-legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
-  .cal-events-title { font-size: 0.95rem; color: #1d1b31; margin: 14px 0 8px; }
+  .cal-legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; background: var(--k); }
+  .cal-legend i.weekend { background: #f4f7f6; border: 1px solid #d3d8df; }
+  .cal-events-title { font-size: 0.95rem; color: #111111; margin: 14px 0 8px; }
   .cal-events-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px; }
   .cal-events-list li {
     display: flex; flex-direction: column; gap: 2px;
     padding: 7px 10px; border-radius: 8px; font-size: 0.82rem;
-    border-left: 3px solid #ccc; background: #fafafa;
+    background: #f2f6f9;
   }
-  .cal-event-vacation { border-left-color: #f17a3e; }
-  .cal-event-holiday { border-left-color: #e0a800; }
-  .cal-event-exam { border-left-color: #dc3545; }
-  .cal-event-special { border-left-color: #2e9e5b; }
-  .cal-event-dates { color: #777; font-size: 0.78rem; }
+  .cal-event-dates { color: #64748b; font-size: 0.78rem; }
   
   /* Dark mode overrides for calendar */
   [data-theme="dark"] .cal-popup,
@@ -196,6 +192,14 @@ const CALENDAR_STYLE = `
   }
   [data-theme="dark"] .cal-event-dates,
   body.dark-mode .cal-event-dates { color: #94a3b8; }
+  [data-theme="dark"] .cal-popup-header,
+  body.dark-mode .cal-popup-header { background: #171b2d; color: #f1f5f9; border-color: #262e4a; }
+  [data-theme="dark"] .cal-day.typed,
+  body.dark-mode .cal-day.typed {
+    background: color-mix(in srgb, var(--k) 20%, #1d2238);
+    border-color: color-mix(in srgb, var(--k) 45%, #1d2238);
+    color: #f1f5f9;
+  }
 `;
 
 function ensureStyle() {
@@ -243,7 +247,7 @@ function renderMonth() {
     const weekday = new Date(year, month, day).getDay();
     const isWeekend = weekday === 0 || weekday === 6;
     const labels = events.map((e: any) => e.bg).join(' | ');
-    html += `<div class="cal-day ${type} ${isWeekend ? 'weekend' : ''} ${key === TODAY_KEY ? 'today' : ''}"${labels ? ` title="${escapeHtmlCal(labels)}"` : ''}>
+    html += `<div class="cal-day ${type ? 'typed ' + type : ''} ${isWeekend ? 'weekend' : ''} ${key === TODAY_KEY ? 'today' : ''}"${labels ? ` title="${escapeHtmlCal(labels)}"` : ''}>
       <span class="cal-day-num">${day}</span>
       ${type ? '<span class="cal-day-dot"></span>' : ''}
     </div>`;
@@ -277,8 +281,8 @@ export function open() {
         <i class="fas fa-calendar-days"></i>
         <span class="cal-popup-title">Учебен календар 2026/2027 г.</span>
         <span class="cal-nav">
-          <button type="button" id="cal-prev" title="Предходен месец">&lsaquo;</button>
-          <button type="button" id="cal-next" title="Следващ месец">&rsaquo;</button>
+          <button type="button" id="cal-prev" title="Предходен месец" aria-label="Предходен месец"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button type="button" id="cal-next" title="Следващ месец" aria-label="Следващ месец"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </span>
         <button type="button" class="cal-close" title="Затвори" aria-label="Затвори">&times;</button>
       </div>
@@ -287,11 +291,11 @@ export function open() {
           <h3 class="cal-month-title" id="cal-month-title"></h3>
           <div class="cal-grid" id="cal-grid"></div>
           <div class="cal-legend">
-            <span><i style="background:#b9e8cb; border:2px solid #2e9e5b;"></i> Начало / край на срок и занятия</span>
-            <span><i style="background:#ffc59d; border:2px solid #f17a3e;"></i> Ваканция</span>
-            <span><i style="background:#ffe58f; border:2px solid #e0a800;"></i> Неучебен ден (празник)</span>
-            <span><i style="background:#ffc2ba; border:2px solid #dc3545;"></i> НВО / ДЗИ</span>
-            <span><i style="background:#f4f4f9; border:1px solid #ddd;"></i> Уикенд</span>
+            <span><i class="special"></i> Начало / край на срок и занятия</span>
+            <span><i class="vacation"></i> Ваканция</span>
+            <span><i class="holiday"></i> Неучебен ден (празник)</span>
+            <span><i class="exam"></i> НВО / ДЗИ</span>
+            <span><i class="weekend"></i> Уикенд</span>
           </div>
           <h4 class="cal-events-title">Важни дати</h4>
           <ul class="cal-events-list" id="cal-events-list"></ul>

@@ -12,6 +12,7 @@ h2 { margin:0 0 8px; font-size:1.35rem; }
 .hidden { display:none !important; }
 label { display:block; margin-top:18px; font-weight:700; }
 input,textarea { display:block; width:100%; margin-top:7px; padding:11px 12px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:#fff; font:inherit; }
+textarea { resize:none; }
 input:focus,textarea:focus { outline:3px solid #2563eb26; border-color:var(--blue); }
 button,.button { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:0; border-radius:9px; padding:10px 15px; font:700 14px inherit; cursor:pointer; text-decoration:none; }
 .primary { margin-top:20px; background:var(--blue); color:#fff; }

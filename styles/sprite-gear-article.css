@@ -131,12 +131,6 @@
   box-shadow: 0 16px 36px rgba(245, 158, 11, 0.24);
 }
 
-.sprite-gear-card .other-card-badge.orange {
-  background: rgba(46, 28, 14, 0.88);
-  border-color: rgba(245, 158, 11, 0.72);
-  color: #fde68a;
-}
-
 /* Symmetrical 4-column overview & 4x2 gear tiles */
 .sg-overview {
   grid-template-columns: repeat(4, minmax(0, 1fr));

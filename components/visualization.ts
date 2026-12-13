@@ -1,6 +1,6 @@
 export function render(comp: ComponentData) {
   const nodesHtml = comp.nodes.map((n: any) => `
-    <div class="vis-node" style="border-left: 4px solid ${n.color || '#ccc'}; padding: 1rem; background: var(--surface); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+    <div class="vis-node" style=" padding: 1rem; background: var(--surface); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
         <i class="${n.icon}" style="color: ${n.color || '#333'}; font-size: 1.5rem;"></i>
         <h4 style="margin: 0; font-size: 1.1rem; color: var(--text-color);">${n.label}</h4>

@@ -113,7 +113,7 @@ export function render(comp: ComponentData) {
                 <input type="text" class="sml-query-input" placeholder="Въведете заявка с оператори..." />
               </div>
               <button type="button" class="sml-test-btn"><i class="fas fa-play"></i> Тествай</button>
-              <button type="button" class="sml-autofill-btn" title="Постави примерна точна заявка"><i class="fas fa-wand-magic-sparkles"></i> Пример</button>
+              <button type="button" class="sml-autofill-btn" title="Постави примерна точна заявка"><i class="fas fa-lightbulb"></i> Пример</button>
             </div>
           </div>
 

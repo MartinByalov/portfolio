@@ -16,16 +16,16 @@ export function render(b: any) {
   return `
     <div class="avp-container" id="${esc(id)}">
       <div class="avp-header">
-        <h3 class="avp-main-title">${esc(title)}</h3>
+        <div class="lb-viz-title lb-viz-pill">${esc(title)}</div>
       </div>
       <div class="avp-comparison-grid">
         <div class="avp-card pravetz">
           <div class="avp-card-badge"><i class="fas fa-history"></i> 1982 г.</div>
           <h4 class="avp-card-title">${esc(prav.name || 'Правец 82 / Apple II')}</h4>
           <ul class="avp-specs-list">
-            <li><i class="fas fa-microchip"></i> <strong>Процесор:</strong> ${esc(prav.cpu || '1 MHz')}</li>
-            <li><i class="fas fa-memory"></i> <strong>Оперативна памет:</strong> ${esc(prav.ram || '64 KB RAM')}</li>
-            <li><i class="fas fa-compact-disc"></i> <strong>Памет за съхранение:</strong> ${esc(prav.storage || '5.25" Флопи (475 KB)')}</li>
+            <li><i class="fas fa-microchip"></i> <strong>Процесор:</strong> <span>${esc(prav.cpu || '1 MHz')}</span></li>
+            <li><i class="fas fa-memory"></i> <strong>Оперативна памет:</strong> <span>${esc(prav.ram || '64 KB RAM')}</span></li>
+            <li><i class="fas fa-compact-disc"></i> <strong>Памет за съхранение:</strong> <span>${esc(prav.storage || '5.25" Флопи (475 KB)')}</span></li>
           </ul>
         </div>
 
@@ -37,9 +37,9 @@ export function render(b: any) {
           <div class="avp-card-badge modern-badge"><i class="fas fa-bolt"></i> Днес</div>
           <h4 class="avp-card-title">${esc(mod.name || 'Съвременен компютър')}</h4>
           <ul class="avp-specs-list">
-            <li><i class="fas fa-microchip"></i> <strong>Процесор:</strong> ${esc(mod.cpu || 'Intel i5 3.3 GHz')}</li>
-            <li><i class="fas fa-memory"></i> <strong>Оперативна памет:</strong> ${esc(mod.ram || '16 GB RAM')}</li>
-            <li><i class="fas fa-hdd"></i> <strong>Памет за съхранение:</strong> ${esc(mod.storage || '1 TB SSD')}</li>
+            <li><i class="fas fa-microchip"></i> <strong>Процесор:</strong> <span>${esc(mod.cpu || 'Intel i5 3.3 GHz')}</span></li>
+            <li><i class="fas fa-memory"></i> <strong>Оперативна памет:</strong> <span>${esc(mod.ram || '16 GB RAM')}</span></li>
+            <li><i class="fas fa-hdd"></i> <strong>Памет за съхранение:</strong> <span>${esc(mod.storage || '1 TB SSD')}</span></li>
           </ul>
         </div>
       </div>

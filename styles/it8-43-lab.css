@@ -1,0 +1,182 @@
+/* IT 8 Lesson 4.3 layout for llm-token-gpu-lab, prompt-transformer-lab, and hallucination-multimodal-lab */
+
+.l43-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Shared Symmetrical Selector Strip (Full-Width Equal Columns) */
+.l43-seg-bar { display: grid; gap: 8px; margin-bottom: 14px; }
+.l43-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .l43-cols-3 { grid-template-columns: 1fr; } }
+
+.l43-seg-item { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border: 1.5px solid #e2e8f0; border-radius: 9px; background: #ffffff; font: inherit; font-size: 0.86rem; font-weight: 700; color: #475569; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease; }
+.l43-seg-item:hover { border-color: #cbd5e1; background: #f8fafc; }
+.l43-seg-item.is-on { border-color: var(--btn-sel-border); background: var(--btn-sel-bg); color: var(--btn-sel-text); }
+.l43-seg-item:focus-visible { outline: 3px solid var(--btn-sel-border); outline-offset: 2px; }
+.l43-seg-stack { flex-direction: column; gap: 2px; padding: 10px 12px; }
+.l43-seg-stack strong { font-size: 0.88rem; color: inherit; }
+.l43-seg-stack small { font-size: 0.76rem; font-weight: 600; color: #64748b; }
+.l43-seg-item.is-on small { color: var(--btn-sel-text); }
+
+.l43-step-dot { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 21px; width: 21px; height: 21px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 0.74rem; font-weight: 800; }
+.l43-seg-item.is-on .l43-step-dot { background: var(--btn-solid); color: #ffffff; }
+.l43-seg-item.is-done .l43-step-dot { background: #16a34a; color: #ffffff; }
+
+.l43-link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--btn-sel-text); cursor: pointer; }
+.l43-link-btn:hover { background: var(--btn-sel-bg); }
+.l43-subtle-note { font-size: 0.78rem; font-weight: 600; color: #64748b; }
+
+/* Symmetrical 2-Column Equal-Height Grid */
+.l43-sym-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+@media (max-width: 820px) { .l43-sym-grid { grid-template-columns: 1fr; } }
+.l43-sym-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; }
+.l43-sym-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+.l43-sym-card-head strong { font-size: 0.9rem; color: #0f172a; }
+.l43-sym-card-head span { font-size: 0.78rem; font-weight: 700; color: #64748b; }
+
+/* Section 1A: Balanced Sentence Completion Bar & Equal-Height Reveal */
+.l43-completion-card { padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; margin-bottom: 14px; }
+.l43-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-bottom: 10px; }
+.l43-card-top .hr-q-label { margin: 0; }
+.l43-completion-form { display: flex; flex-direction: column; gap: 10px; }
+
+.l43-inline-composer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; }
+.l43-prefix-text { font-size: 0.98rem; font-weight: 700; color: #0f172a; line-height: 1.5; }
+.l43-word-input { flex: 1 1 180px; min-width: 150px; padding: 8px 12px; border: 1.5px solid #2563eb; border-radius: 7px; background: #eff6ff; font: inherit; font-size: 0.95rem; font-weight: 700; color: #1e3a8a; transition: box-shadow 0.15s ease, background 0.15s ease; }
+.l43-word-input::placeholder { color: #64748b; font-weight: 500; }
+.l43-word-input:focus { outline: none; background: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+.l43-submit-btn { flex: 0 0 auto; white-space: nowrap; }
+
+.l43-code-prefix { margin: 0; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; line-height: 1.55; color: #0f172a; overflow-x: auto; }
+.l43-input-group { display: flex; gap: 10px; align-items: stretch; }
+@media (max-width: 560px) { .l43-input-group { flex-direction: column; } }
+
+.l43-locked-panel { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px 22px; border: 1px dashed #94a3b8; border-radius: 10px; background: #f8fafc; color: #475569; }
+.l43-locked-panel i { font-size: 1.3rem; color: #64748b; flex: 0 0 auto; }
+.l43-locked-panel strong { display: block; font-size: 0.92rem; color: #1e293b; margin-bottom: 2px; }
+.l43-locked-panel p { margin: 0; font-size: 0.85rem; line-height: 1.45; }
+
+.l43-prob-bars { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; }
+.l43-prob-row { display: grid; grid-template-columns: minmax(115px, 145px) minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 7px; border: 1px solid #e2e8f0; background: #f8fafc; }
+.l43-prob-row.is-match { border-color: #16a34a; background: #f0fdf4; }
+.l43-prob-label { display: flex; flex-direction: column; gap: 2px; font-size: 0.86rem; color: #0f172a; min-width: 0; }
+.l43-prob-label strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.l43-match-tag { align-self: flex-start; padding: 1px 6px; border-radius: 4px; background: #dcfce7; color: #15803d; font-size: 0.68rem; font-weight: 700; }
+.l43-prob-track { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.l43-prob-fill { display: block; height: 100%; border-radius: 999px; background: #2563eb; transition: width 0.2s ease; }
+.l43-prob-row.is-match .l43-prob-fill { background: #16a34a; }
+.l43-prob-pct { text-align: right; font-size: 0.84rem; font-weight: 800; color: #1e293b; font-variant-numeric: tabular-nums; }
+
+.l43-verdict-box { padding: 11px 13px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; line-height: 1.5; }
+.l43-verdict-box.is-ok { border-color: #bbf7d0; background: #f0fdf4; color: #14532d; }
+.l43-verdict-box.is-warn { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+.l43-verdict-box strong { display: block; margin-bottom: 4px; font-size: 0.88rem; }
+.l43-verdict-box p { margin: 0; }
+
+.l43-temp-box { padding: 11px 13px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+.l43-temp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; }
+.l43-temp-top .hr-q-label { margin: 0; font-size: 0.84rem; }
+.l43-temp-desc { font-size: 0.76rem; font-weight: 600; color: #2563eb; }
+.l43-temp-box input[type="range"] { width: 100%; margin: 4px 0; cursor: pointer; }
+.l43-temp-scale { display: flex; justify-content: space-between; font-size: 0.73rem; color: #64748b; }
+
+/* Section 1B: Symmetrical Side-by-Side CPU vs GPU Arena */
+.l43-race-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; margin-bottom: 14px; }
+.l43-race-btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.l43-race-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 0.84rem; color: #334155; font-variant-numeric: tabular-nums; }
+
+.l43-arena-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #ffffff; transition: border-color 0.2s ease, background 0.2s ease; }
+.l43-arena-card.is-complete-cpu { border-color: #f59e0b; background: #fffbeb; }
+.l43-arena-card.is-complete-gpu { border-color: #16a34a; background: #f0fdf4; }
+.l43-arena-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.l43-arena-head strong { display: block; font-size: 0.94rem; color: #0f172a; }
+.l43-arena-head small { display: block; font-size: 0.77rem; color: #64748b; }
+.l43-track-pct { font-size: 1.05rem; font-weight: 800; color: #1e293b; font-variant-numeric: tabular-nums; }
+
+.l43-batch-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.l43-batch-cell { height: 14px; border-radius: 3px; border: 1px solid #cbd5e1; background: #f1f5f9; transition: background 0.12s ease, border-color 0.12s ease; }
+.l43-batch-cell.is-done-cpu { background: #f59e0b; border-color: #d97706; }
+.l43-batch-cell.is-done-gpu { background: #16a34a; border-color: #15803d; }
+.l43-batch-cell.is-active { background: #3b82f6; border-color: #1d4ed8; }
+
+.l43-arena-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 0.82rem; color: #475569; }
+.l43-arena-foot strong { font-size: 0.86rem; text-align: right; }
+.l43-text-warn { color: #b45309 !important; }
+.l43-text-ok { color: #15803d !important; }
+.l43-race-verdict { margin-top: 14px; }
+
+/* Section 2: Symmetrical AI Chat & Live Transformer X-Ray (Zero Button Piles) */
+.l43-chat-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 14px; align-items: stretch; }
+@media (max-width: 860px) { .l43-chat-workspace { grid-template-columns: 1fr; } }
+
+.l43-chat-panel,
+.l43-xray-panel { display: flex; flex-direction: column; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; overflow: hidden; }
+
+.l43-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+.l43-panel-title { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #0f172a; }
+.l43-panel-title i { color: #2563eb; }
+.l43-progress-pill { padding: 2px 8px; border-radius: 6px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.l43-chat-thread { flex: 1 1 0; min-height: 360px; max-height: 520px; display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow-y: auto; background: #f8fafc; }
+.l43-msg { display: flex; flex-direction: column; gap: 3px; max-width: 92%; }
+.l43-msg.is-user { align-self: flex-end; align-items: flex-end; }
+.l43-msg.is-ai { align-self: flex-start; align-items: flex-start; }
+.l43-msg-meta { font-size: 0.72rem; font-weight: 700; color: #64748b; padding: 0 4px; }
+.l43-bubble { padding: 9px 12px; border-radius: 10px; font-size: 0.87rem; line-height: 1.5; white-space: pre-line; }
+.l43-msg.is-user .l43-bubble { background: #2563eb; color: #ffffff; border-bottom-right-radius: 3px; }
+.l43-msg.is-user.is-initial .l43-bubble { background: #e2e8f0; color: #1e293b; }
+.l43-msg.is-ai .l43-bubble { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; border-bottom-left-radius: 3px; }
+.l43-msg.is-ai.is-weak .l43-bubble { border-color: #fde68a; background: #fffbeb; color: #451a03; }
+.l43-msg.is-ai.is-solved .l43-bubble { border-color: #86efac; background: #f0fdf4; color: #14532d; }
+
+.l43-chat-composer { margin-top: auto; display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid #e2e8f0; background: #ffffff; }
+.l43-chat-input { flex: 1; min-height: 56px; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font: inherit; font-size: 0.86rem; line-height: 1.45; color: #0f172a; resize: none; }
+.l43-chat-input:focus { outline: none; border-color: #2563eb; background: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+.l43-send-btn { flex: 0 0 auto; white-space: nowrap; }
+
+.l43-mission-brief { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; background: #fffbeb; font-size: 0.84rem; line-height: 1.48; color: #1e293b; }
+.l43-xray-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+
+.l43-xray-status { display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px; font-size: 0.82rem; line-height: 1.45; }
+.l43-xray-status i { margin-top: 2px; flex: 0 0 auto; }
+.l43-xray-status.is-idle { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; }
+.l43-xray-status.is-warn { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+.l43-xray-status.is-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+
+.l43-xray-rules { list-style: none; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+.l43-rule-item { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; }
+.l43-rule-item.is-ok { border-color: #bbf7d0; background: #f0fdf4; }
+.l43-rule-item.is-bad { border-color: #fecdd3; background: #fff1f2; }
+.l43-rule-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; margin-top: 1px; font-size: 0.72rem; background: #e2e8f0; color: #475569; }
+.l43-rule-item.is-ok .l43-rule-ico { background: #16a34a; color: #ffffff; }
+.l43-rule-item.is-bad .l43-rule-ico { background: #dc2626; color: #ffffff; }
+.l43-rule-item strong { display: block; font-size: 0.83rem; color: #0f172a; }
+.l43-rule-item small { display: block; margin-top: 2px; font-size: 0.77rem; line-height: 1.4; color: #475569; }
+
+.l43-pipeline-box { margin-top: auto; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+.l43-pipe-label { display: block; margin-bottom: 6px; font-size: 0.74rem; font-weight: 700; color: #64748b; }
+.l43-token-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.l43-code-chip { padding: 2px 7px; border-radius: 5px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.74rem; font-weight: 600; }
+.l43-code-chip.is-muted { background: #ffffff; border-color: #cbd5e1; color: #64748b; }
+
+.l43-hint-disclosure { padding: 9px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.8rem; color: #475569; }
+.l43-hint-disclosure summary { font-weight: 700; color: #2563eb; cursor: pointer; }
+.l43-hint-disclosure p { margin: 6px 0 0; line-height: 1.45; color: #334155; }
+
+/* Section 3: Dual-Canvas Multimodal Studio & Inline Claim Verification */
+.l43-studio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.l43-studio-bar .hr-q-label { margin: 0; }
+.l43-three-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+@media (max-width: 760px) { .l43-three-controls { grid-template-columns: 1fr; } }
+.l43-stat-val { font-size: 0.95rem !important; }
+.l43-svg-box { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #ffffff; }
+.l43-art-svg { display: block; width: 100%; height: auto; }
+.l43-prompt-bar { margin-top: 14px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+.l43-prompt-bar p { margin: 6px 0 0; font-size: 0.9rem; font-weight: 600; color: #1e293b; }
+
+.l43-cutoff-strip { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; margin-bottom: 14px; }
+@media (max-width: 720px) { .l43-cutoff-strip { grid-template-columns: 1fr; text-align: left; } }
+.l43-cutoff-cell { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; }
+.l43-cutoff-cell.is-known strong { color: #15803d; }
+.l43-cutoff-cell.is-unknown { text-align: right; }
+@media (max-width: 720px) { .l43-cutoff-cell.is-unknown { text-align: left; } }
+.l43-cutoff-cell.is-unknown strong { color: #b45309; }
+.l43-cutoff-badge { padding: 4px 10px; border-radius: 6px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; font-size: 0.76rem; font-weight: 800; text-align: center; }

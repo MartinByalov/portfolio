@@ -11,15 +11,15 @@ export function render(comp: ComponentData) {
 
     return `
       <div class="quiz-question" data-correct="${q.correctIndex}">
-        <p class="quiz-question-text">${qi + 1}. ${q.question}</p>
+        <p class="quiz-question-text"><span class="matching-num">${qi + 1}</span><span>${String(q.question).replace(/^\s*\d+\.\s*/, '')}</span></p>
         <div class="quiz-options">${options}</div>
       </div>
     `;
   }).join('');
 
   return `
-    <section class="component quiz" id="${comp.id || ''}">
-      ${(comp.heading || comp.title) ? `<h2 class="component-heading">${comp.heading || comp.title}</h2>` : ''}
+    <section class="component quiz quiz-task" id="${comp.id || ''}">
+      ${(comp.heading || comp.title) ? `<header class="quiz-task-header"><h3>${comp.heading || comp.title}</h3></header>` : ''}
       <form class="quiz-form">
         ${questions}
         <div class="quiz-actions">

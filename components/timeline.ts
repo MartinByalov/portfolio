@@ -8,7 +8,7 @@ function renderImageOrPlaceholder(src: string, alt = '') {
   const cleanPath = sanitizePath(src);
   const displayTitle = alt || 'Изображение';
   return `
-    <img src="${src}" data-media-src="${src}" alt="${displayTitle}" data-path="${cleanPath}" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: block;" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.onerror=null;this.outerHTML='<div class=\\'image-placeholder-box\\' style=\\'background: var(--surface-alt, #f8fafc); border: 2px dashed #cbd5e1; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; color: #64748b; margin: 0.5rem 0;\\'><i class=\\'fas fa-image\\' style=\\'font-size: 2rem; color: #94a3b8; margin-bottom: 0.5rem; display: block;\\'></i><strong style=\\'display: block; font-size: 0.95rem; color: #334155; margin-bottom: 0.25rem; font-family: monospace;\\'>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';" />
+    <img src="${src}" data-media-src="${src}" alt="${displayTitle}" data-path="${cleanPath}" style="max-width: 100%; height: auto; border-radius: 12px; display: block;" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.onerror=null;this.outerHTML='<div class=\\'image-placeholder-box\\' style=\\'background: var(--surface-alt, #f8fafc); border: 2px dashed #cbd5e1; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; color: #64748b; margin: 0.5rem 0;\\'><i class=\\'fas fa-image\\' style=\\'font-size: 2rem; color: #94a3b8; margin-bottom: 0.5rem; display: block;\\'></i><strong style=\\'display: block; font-size: 0.95rem; color: #334155; margin-bottom: 0.25rem; font-family: monospace;\\'>' + this.getAttribute('data-path') + '</strong><span>' + (this.getAttribute('alt') || '') + '</span></div>';" />
   `;
 }
 
@@ -25,8 +25,8 @@ export function render(comp: ComponentData) {
       const milestones = era.milestones || [];
       const milestonesHtml = milestones.map((m: any) => `
         <div class="timeline-milestone" style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
-          <div style="position: absolute; left: 0; top: 0.3rem; width: 10px; height: 10px; border-radius: 50%; background: ${era.color || '#3b82f6'}; border: 2px solid var(--background, #ffffff);"></div>
-          <div style="font-weight: bold; color: ${era.color || '#3b82f6'}; font-size: 0.9rem; margin-bottom: 0.25rem;">${m.year}</div>
+          <div style="position: absolute; left: 0; top: 0.3rem; width: 10px; height: 10px; border-radius: 50%; background: ${era.color || '#2563eb'}; border: 2px solid var(--background, #ffffff);"></div>
+          <div style="font-weight: bold; color: ${era.color || '#2563eb'}; font-size: 0.9rem; margin-bottom: 0.25rem;">${m.year}</div>
           <h5 style="margin: 0 0 0.25rem 0; font-size: 1.05rem;">${m.title}</h5>
           <p style="margin: 0; font-size: 0.95rem; color: var(--text-muted, #64748b);">${m.description}</p>
         </div>
@@ -34,16 +34,16 @@ export function render(comp: ComponentData) {
 
       erasHtml += `
         <div class="timeline-era" style="margin-bottom: 2rem;">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid ${era.color || '#3b82f6'};">
-            <div style="width: 40px; height: 40px; border-radius: 50%; background: ${era.color || '#3b82f6'}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid ${era.color || '#2563eb'};">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: ${era.color || '#2563eb'}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
               <i class="${era.icon || 'fas fa-clock'}"></i>
             </div>
             <div>
-              <h4 style="margin: 0; font-size: 1.25rem; color: ${era.color || '#3b82f6'};">${era.label}</h4>
+              <h4 style="margin: 0; font-size: 1.25rem; color: ${era.color || '#2563eb'};">${era.label}</h4>
               <div style="font-size: 0.9rem; color: var(--text-muted, #64748b); font-weight: 500;">${era.range}</div>
             </div>
           </div>
-          <div class="milestones-container" style="border-left: 2px solid ${era.color || '#3b82f6'}; margin-left: 19px; padding-top: 0.5rem;">
+          <div class="milestones-container" style="border-left: 2px solid ${era.color || '#2563eb'}; margin-left: 19px; padding-top: 0.5rem;">
             ${milestonesHtml}
           </div>
         </div>
@@ -61,19 +61,18 @@ export function render(comp: ComponentData) {
     `;
   }
 
-  // Interactive Era Selector Timeline
-  const colors = ["#8b5cf6", "#3b82f6", "#10b981", "#ef4444"];
+  // Interactive Era Selector Timeline. Colours come from the site palette, styling is in components.css
+  const colors = ["#7c3aed", "#2563eb", "#059669", "#dc2626"];
 
   const tabsHtml = eras.map((era: any, idx: number) => {
     const active = idx === 0;
-    const color = colors[idx % colors.length];
     return `
-      <button class="era-tab-btn ${active ? 'active' : ''}" data-idx="${idx}" style="flex: 1; min-width: 140px; padding: 0.85rem 0.5rem; border: none; background: ${active ? color : 'var(--surface-alt, #f1f5f9)'}; color: ${active ? '#ffffff' : '#475569'}; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.25s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; box-shadow: ${active ? '0 4px 12px rgba(0,0,0,0.1)' : 'none'};">
-        <div style="display: flex; align-items: center; gap: 0.4rem;">
-          <i class="${era.icon || 'fas fa-history'}" style="font-size: 1rem;"></i>
+      <button type="button" class="era-tab-btn ${active ? 'active' : ''}" data-idx="${idx}" style="--k: ${colors[idx % colors.length]}">
+        <span class="era-tab-name">
+          <i class="${era.icon || 'fas fa-history'}"></i>
           <span>${era.tabLabel || era.label.replace(/\s+етап$/i, '')}</span>
-        </div>
-        <span style="font-size: 0.75rem; opacity: 0.85; font-weight: normal;">${era.range}</span>
+        </span>
+        <span class="era-tab-range">${era.range}</span>
       </button>
     `;
   }).join('');
@@ -82,36 +81,28 @@ export function render(comp: ComponentData) {
     const active = idx === 0;
     const color = colors[idx % colors.length];
     return `
-      <div class="era-panel" data-idx="${idx}" style="display: ${active ? 'block' : 'none'}; background: var(--surface, #ffffff); border: 2px solid ${color}; border-radius: 16px; padding: 2rem; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem; margin-bottom: 1.25rem;">
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: ${color}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
-              <i class="${era.icon || 'fas fa-history'}"></i>
-            </div>
+      <div class="era-panel" data-idx="${idx}" style="--k: ${color}; display: ${active ? 'block' : 'none'};">
+        <div class="era-panel-head">
+          <div class="era-panel-title">
+            <div class="era-panel-icon"><i class="${era.icon || 'fas fa-history'}"></i></div>
             <div>
-              <h4 style="margin: 0; font-size: 1.35rem; color: var(--text-color, #1e293b);">${era.label}</h4>
-              <span style="font-size: 0.85rem; color: #64748b; font-weight: 600;">Период: ${era.range}</span>
+              <h4>${era.label}</h4>
+              <span class="era-panel-range">Период: ${era.range}</span>
             </div>
           </div>
-          <span style="background: ${color}20; color: ${color}; border: 1px solid ${color}40; padding: 0.35rem 0.85rem; border-radius: 20px; font-weight: 700; font-size: 0.85rem;">
-            Етап ${idx + 1} от ${eras.length}
-          </span>
+          <span class="era-panel-step">Етап ${idx + 1} от ${eras.length}</span>
         </div>
 
-        <p style="font-size: 1.05rem; font-weight: 600; color: ${color}; margin-top: 0; margin-bottom: 1rem;">
-          <i class="fas fa-info-circle" style="margin-right: 0.4rem;"></i> ${era.summary}
-        </p>
+        ${era.summary ? `<p class="era-panel-summary"><i class="fas fa-info-circle"></i> ${era.summary}</p>` : ''}
 
-        ${renderImageOrPlaceholder(era.image, era.imageCaption || era.content || era.label)}
+        ${era.image ? `<div class="era-image-frame">${renderImageOrPlaceholder(era.image, era.imageCaption || era.content || era.label)}</div>` : ''}
 
-        <p style="font-size: 1rem; line-height: 1.6; color: var(--text-color, #334155); margin: 1.25rem 0;">
-          ${era.content}
-        </p>
+        <p class="era-panel-text">${era.content}</p>
 
         ${era.keyPoint ? `
-          <div style="background: #f8fafc; border-left: 4px solid ${color}; padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin-top: 1.25rem;">
-            <strong style="color: ${color}; display: block; margin-bottom: 0.25rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">Извод:</strong>
-            <span style="font-size: 0.95rem; color: #1e293b; font-weight: 500;">${era.keyPoint}</span>
+          <div class="era-panel-key">
+            <strong>Извод:</strong>
+            <span>${era.keyPoint}</span>
           </div>
         ` : ''}
       </div>
@@ -121,16 +112,16 @@ export function render(comp: ComponentData) {
   const hasHeader = Boolean(comp.badge || comp.title || comp.subtitle);
 
   return `
-    <div id="${comp.id}" class="timeline-component-container" style="margin: 0.5rem 0 1.25rem 0; padding: 1.25rem; background: var(--surface-alt, #f8fafc); border-radius: 20px; border: 1px solid var(--border-color, #e2e8f0);">
+    <div id="${comp.id}" class="timeline-component-container era-timeline${comp.fullWidth ? ' era-full-width' : ''}">
       ${hasHeader ? `
-        <div style="text-align: center; max-width: 700px; margin: 0 auto 1.25rem auto;">
-          ${comp.badge ? `<span style="background: #dbeafe; color: #1e40af; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase;">${comp.badge}</span>` : ''}
-          ${comp.title ? `<h3 style="margin: 0.5rem 0 0.25rem 0; font-size: 1.5rem; color: var(--text-color);">${comp.title}</h3>` : ''}
-          ${comp.subtitle ? `<p style="margin: 0.25rem 0 0 0; color: #64748b; font-size: 0.95rem;">${comp.subtitle}</p>` : ''}
+        <div class="era-timeline-header">
+          ${comp.badge ? `<span class="era-timeline-badge">${comp.badge}</span>` : ''}
+          ${comp.title ? `<div class="lb-viz-title lb-viz-pill">${comp.title}</div>` : ''}
+          ${comp.subtitle ? `<p>${comp.subtitle}</p>` : ''}
         </div>
       ` : ''}
 
-      <div class="era-tabs-container" style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; justify-content: center;">
+      <div class="era-tabs-container">
         ${tabsHtml}
       </div>
 
@@ -147,25 +138,12 @@ export function init(comp: ComponentData) {
 
   const tabBtns = root.querySelectorAll<HTMLElement>('.era-tab-btn');
   const panels = root.querySelectorAll<HTMLElement>('.era-panel');
-  const colors = ["#8b5cf6", "#3b82f6", "#10b981", "#ef4444"];
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.dataset.idx!, 10);
-      const color = colors[idx % colors.length];
-
-      tabBtns.forEach((b, bIdx) => {
-        b.classList.remove('active');
-        b.style.background = 'var(--surface-alt, #f1f5f9)';
-        b.style.color = '#475569';
-        b.style.boxShadow = 'none';
-      });
-
+      tabBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      btn.style.background = color;
-      btn.style.color = '#ffffff';
-      btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-
       panels.forEach(p => {
         p.style.display = parseInt(p.dataset.idx!, 10) === idx ? 'block' : 'none';
       });

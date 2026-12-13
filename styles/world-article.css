@@ -35,22 +35,16 @@
 }
 .other-card.world-card:hover::before { transform: scale(1.05); filter: brightness(1.08); }
 .other-card.world-card:hover { border-color: #bfdbfe; box-shadow: 0 16px 36px rgba(191, 219, 254, 0.22); }
-.world-card .other-card-badge.blue {
-  background: rgba(8, 22, 46, 0.85);
-  border-color: rgba(191, 219, 254, 0.7);
-  color: #dbeafe;
-}
-
 /* The divider between the two parts. */
-.wd-part { display: flex; align-items: center; gap: 16px; margin: 56px 0 8px; padding: 18px 22px; border: 1px solid var(--tut-border); border-left: 5px solid var(--tut-blue); border-radius: var(--tut-radius); background: var(--tut-white); color: var(--text-main); }
-.wd-part-void { border-left-color: var(--tut-purple); }
+.wd-part { display: flex; align-items: center; gap: 16px; margin: 56px 0 8px; padding: 18px 22px; border: 1px solid var(--tut-border); border-radius: var(--tut-radius); background: var(--tut-white); color: var(--text-main); }
+.wd-part-void { }
 .wd-part-number { flex: none; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; color: #ffffff; background: var(--tut-blue); }
 .wd-part-void .wd-part-number { background: var(--tut-purple); }
 .wd-part > div { min-width: 0; }
 .wd-part h2 { margin: 0; font-size: 1.25rem; color: var(--text-main); }
 .wd-part p { margin: 4px 0 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
-[data-theme="dark"] .wd-part, body.dark-mode .wd-part { background: var(--card-bg); border-color: var(--card-border); border-left-color: var(--tut-blue); }
-[data-theme="dark"] .wd-part-void, body.dark-mode .wd-part-void { border-left-color: var(--tut-purple); }
+[data-theme="dark"] .wd-part, body.dark-mode .wd-part { background: var(--card-bg); border-color: var(--card-border); }
+[data-theme="dark"] .wd-part-void, body.dark-mode .wd-part-void { }
 
 /* Bars of the numbers of a figure, one flat colour of the site. */
 .wd-bars { display: grid; gap: 8px; margin: 6px 0 14px; padding: 0; list-style: none; }

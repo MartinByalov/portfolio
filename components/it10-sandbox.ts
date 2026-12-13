@@ -6,9 +6,106 @@ function esc(s: unknown) {
   });
 }
 
+// The two sandboxes of the lesson, in the Sandbox look of the site (styles/sandbox.css)
+function frame(compId: string, mode: string, title: string, task: string, body: string) {
+  return `
+    <section class="component it10-sandbox-container">
+      <div class="sbx" id="${esc(compId)}" data-mode="${esc(mode)}">
+        <div class="sbx-title lb-viz-title lb-viz-pill">${esc(title)}</div>
+        <p class="sbx-intro">${esc(task)}</p>
+        ${body}
+      </div>
+    </section>
+  `;
+}
+
+const metric = (label: string, cls: string, value: string) =>
+  `<div class="sbx-field-row"><span class="sbx-note-label">${label}</span><span class="sbx-note-value ${cls}">${value}</span></div>`;
+
+const port = (number: string, label: string, checked: boolean) =>
+  `<label class="sbx-check fw-port-label-${number}"><span>${label}</span><input type="checkbox"${checked ? ' checked' : ''} class="fw-port" data-port="${number}" value="${number}"></label>`;
+
+const networksBody = `
+  <div class="sbx-cols sbx-cols-side">
+    <div class="sbx-panel"><div class="sbx-panel-body sbx-fields">
+      <label class="sbx-field"><span class="sbx-field-label">Мрежова топология</span>
+        <select class="sbx-select net-topology-select">
+          <option value="star">Звезда (Star - с централен комутатор/Switch)</option>
+          <option value="ring">Кръг (Ring - пръстенна последователност)</option>
+          <option value="bus">Шина (Bus - общ преносен канал с терминатори)</option>
+          <option value="tree">Дървовидна (Tree - йерархична)</option>
+        </select>
+      </label>
+      <label class="sbx-field"><span class="sbx-field-label">Преносна среда (кабел)</span>
+        <select class="sbx-select net-cable-select">
+          <option value="twisted">Усукана двойка (UTP/STP Cat 6e - 1 Gb/s, до 100 m)</option>
+          <option value="fiber">Оптичен кабел (Single-Mode Fiber - 10+ Gb/s, до 40 km)</option>
+          <option value="coax">Коаксиален кабел (RG-58 - 10 Mb/s, исторически)</option>
+        </select>
+      </label>
+      <div class="sbx-note net-metrics-panel">
+        ${metric('Макс. скорост', 'net-speed-val', '1 Gb/s (1000 Mb/s)')}
+        ${metric('Макс. сегмент', 'net-dist-val', '100 метра')}
+        ${metric('Устойчивост на шум', 'net-noise-val', 'Средна')}
+      </div>
+      <button type="button" class="sbx-btn net-simulate-fail-btn">Симулирай прекъснат кабел</button>
+    </div></div>
+    <div class="sbx-panel">
+      <div class="sbx-titlebar"><span class="sbx-wintitle">Схема на предаване на пакети</span><span class="sbx-badge net-status-badge">Мрежата е активна (100%)</span></div>
+      <div class="sbx-panel-body">
+        <div class="sbx-canvas net-canvas-container"><svg class="net-topology-svg" width="100%" height="250" viewBox="0 0 500 250"></svg></div>
+        <p class="sbx-note net-explanation-text"></p>
+      </div>
+    </div>
+  </div>`;
+
+const securityBody = `
+  <div class="sbx-cols">
+    <div class="sbx-panel">
+      <div class="sbx-titlebar"><span class="sbx-wintitle">DNS преобразуване</span></div>
+      <div class="sbx-panel-body sbx-fields">
+        <p class="sbx-detail-text">DNS превежда лесно запомнящите се домейн имена в машинно-четими IP адреси (IPv4 / IPv6).</p>
+        <div class="sbx-row">
+          <input type="text" class="sbx-select sbx-mono dns-input" value="google.com" aria-label="Домейн">
+          <button type="button" class="sbx-btn active dns-resolve-btn"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> DNS Търсене</button>
+        </div>
+        <div class="sbx-screen"><div class="sbx-screen-body sbx-trace dns-trace-box">
+          <div>[Готовност за DNS заявка]</div>
+          <div>Натиснете "DNS Търсене", за да проследите резолвера.</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="sbx-panel">
+      <div class="sbx-titlebar"><span class="sbx-wintitle">Сигурност на парола и защитна стена</span></div>
+      <div class="sbx-panel-body sbx-fields">
+        <label class="sbx-field"><span class="sbx-field-label">Тествай парола за вход</span>
+          <input type="text" class="sbx-select sbx-mono pwd-input" placeholder="Въведете парола..." value="Parola123!">
+        </label>
+        <div class="sbx-meter sbx-meter-light"><div class="sbx-meter-fill pwd-strength-bar" data-level="high" style="width: 60%;"></div></div>
+        <div class="sbx-note-value pwd-feedback">Сила: Средна. Време за разбиване с Brute-force: около 3 дни.</div>
+        <div class="sbx-field-row">
+          <span class="sbx-field-label">Правила на защитната стена (Firewall)</span>
+          <span class="sbx-badge fw-status-badge">Филтрирането е активно</span>
+        </div>
+        <div class="sbx-checks sbx-field">
+          ${port('443', 'Порт 443 (HTTPS)', true)}
+          ${port('80', 'Порт 80 (HTTP)', true)}
+          ${port('22', 'Порт 22 (SSH)', false)}
+        </div>
+        <div class="sbx-note fw-feedback"></div>
+      </div>
+    </div>
+  </div>`;
+
 export function render(comp: ComponentData) {
   const compId = comp.id || 'it10-sandbox';
   const mode = comp.mode || 'all'; // 'all', 'networks', 'security', 'excel'
+  if (mode === 'networks') {
+    return frame(compId, mode, comp.title || 'Мрежова топология', 'Изберете топология и кабел, после прекъснете кабел и вижте кое спира да работи.', networksBody);
+  }
+  if (mode === 'security') {
+    return frame(compId, mode, comp.title || 'DNS и защитна стена', 'Проследете DNS заявка, изпробвайте парола и променете отворените портове.', securityBody);
+  }
   const title = comp.title || (
     mode === 'networks' || mode === 'security' ? '' :
     mode === 'excel' ? 'Интерактивна лаборатория: Анализ на данни в Excel' :
@@ -228,7 +325,7 @@ export function render(comp: ComponentData) {
             </div>
 
             <!-- Validation simulation dialog -->
-            <div style="margin-top:12px; padding:10px 14px; background:#1e3a8a33; border-left:4px solid #3b82f6; border-radius:4px; font-size:12.5px; color:#93c5fd;">
+            <div style="margin-top:12px; padding:10px 14px; background:#1e3a8a33; border-radius:4px; font-size:12.5px; color:#93c5fd;">
               <strong>Data Validation правило за колона F:</strong> Разрешени стойности: <code>Whole number (цяло число) между 0 и 30</code>. При въвеждане на некоректна стойност (напр. 35 или текст), Excel показва предупредителен прозорец <code>Error Alert: Stop</code>.
             </div>
 
@@ -313,7 +410,7 @@ export function init(comp: ComponentData) {
     let linesHtml = '';
     let devicesHtml = '';
 
-    const activeLineColor = isCableBroken ? '#dc2626' : '#16a34a';
+    const activeLineColor = isCableBroken ? '#dc2626' : '#059669';
 
     if (topo === 'star') {
       const clients = [
@@ -339,12 +436,12 @@ export function init(comp: ComponentData) {
       clients.forEach((c, idx) => {
         const isBrokenNode = isCableBroken && idx === 1;
         devicesHtml += `<rect x="${c.x - 24}" y="${c.y - 14}" width="48" height="28" rx="6" fill="#ffffff" stroke="${isBrokenNode ? '#dc2626' : '#94a3b8'}" stroke-width="1.8"/>`;
-        devicesHtml += `<text x="${c.x}" y="${c.y + 4}" fill="${isBrokenNode ? '#dc2626' : '#1e293b'}" font-size="11" text-anchor="middle" font-weight="700">${c.name}</text>`;
+        devicesHtml += `<text x="${c.x}" y="${c.y + 4}" fill="${isBrokenNode ? '#dc2626' : '#111111'}" font-size="11" text-anchor="middle" font-weight="700">${c.name}</text>`;
       });
 
       if (explanationText) {
         explanationText.innerHTML = isCableBroken
-          ? `<span style="color:#ef4444; font-weight:700;">[Диагностика]: Кабелът към PC-2 е прекъснат!</span> Въпреки това, централният Switch изолира повредата - всички останали компютри (PC-1, PC-3, PC-4 и Сървърът) запазват пълна мрежова свързаност.`
+          ? `<span style="color:#dc2626; font-weight:700;">[Диагностика]: Кабелът към PC-2 е прекъснат!</span> Въпреки това, централният Switch изолира повредата - всички останали компютри (PC-1, PC-3, PC-4 и Сървърът) запазват пълна мрежова свързаност.`
           : `В топология <strong>Звезда</strong> всички компютри са свързани директно към централен суич (Switch). Ако единичен кабел към клиент прекъсне, останалите компютри продължават комуникацията без смущения.`;
       }
     } else if (topo === 'ring') {
@@ -367,12 +464,12 @@ export function init(comp: ComponentData) {
       // 2. DEVICES ON TOP
       ringNodes.forEach((n) => {
         devicesHtml += `<circle cx="${n.x}" cy="${n.y}" r="20" fill="#ffffff" stroke="${isCableBroken ? '#dc2626' : '#2563eb'}" stroke-width="2"/>`;
-        devicesHtml += `<text x="${n.x}" y="${n.y + 4}" fill="#1e293b" font-size="10.5" font-weight="700" text-anchor="middle">${n.name}</text>`;
+        devicesHtml += `<text x="${n.x}" y="${n.y + 4}" fill="#111111" font-size="10.5" font-weight="700" text-anchor="middle">${n.name}</text>`;
       });
 
       if (explanationText) {
         explanationText.innerHTML = isCableBroken
-          ? `<span style="color:#ef4444; font-weight:700;">[Критична повреда]: Прекъсване в пръстена!</span> При класическия Кръг прекъсването на една линия нарушава циркулацията на токена/пакета и цялата мрежа спира работа.`
+          ? `<span style="color:#dc2626; font-weight:700;">[Критична повреда]: Прекъсване в пръстена!</span> При класическия Кръг прекъсването на една линия нарушава циркулацията на токена/пакета и цялата мрежа спира работа.`
           : `В топология <strong>Кръг (Ring)</strong> всеки възел е свързан точно с два съседни. Сигналът се предава еднопосочно от компютър на компютър под формата на електронен маркер (токен).`;
       }
     } else if (topo === 'bus') {
@@ -398,12 +495,12 @@ export function init(comp: ComponentData) {
 
       busClients.forEach(c => {
         devicesHtml += `<rect x="${c.x - 38}" y="${c.y - 13}" width="76" height="26" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>`;
-        devicesHtml += `<text x="${c.x}" y="${c.y + 4}" fill="#1e293b" font-size="9.5" font-weight="600" text-anchor="middle">${c.name}</text>`;
+        devicesHtml += `<text x="${c.x}" y="${c.y + 4}" fill="#111111" font-size="9.5" font-weight="600" text-anchor="middle">${c.name}</text>`;
       });
 
       if (explanationText) {
         explanationText.innerHTML = isCableBroken
-          ? `<span style="color:#ef4444; font-weight:700;">[Срив на магистралата]:</span> Кабелът на шината е прекъснат. Сигналът се отразява обратно (липсва заземяване от терминатора) и цялата комуникация по шината прекъсва.`
+          ? `<span style="color:#dc2626; font-weight:700;">[Срив на магистралата]:</span> Кабелът на шината е прекъснат. Сигналът се отразява обратно (липсва заземяване от терминатора) и цялата комуникация по шината прекъсва.`
           : `В топология <strong>Шина (Bus)</strong> всички устройства ползват един общ комуникационен канал (коаксиален кабел), завършващ с терминатори в двата края.`;
       }
     } else if (topo === 'tree') {
@@ -420,21 +517,21 @@ export function init(comp: ComponentData) {
       devicesHtml += `<circle cx="250" cy="40" r="20" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>`;
       devicesHtml += `<text x="250" y="44" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">Root</text>`;
 
-      devicesHtml += `<circle cx="160" cy="120" r="16" fill="#16a34a" stroke="#15803d" stroke-width="1.5"/>`;
+      devicesHtml += `<circle cx="160" cy="120" r="16" fill="#059669" stroke="#047857" stroke-width="1.5"/>`;
       devicesHtml += `<text x="160" y="124" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">SW-1</text>`;
 
-      devicesHtml += `<circle cx="340" cy="120" r="16" fill="${isCableBroken ? '#dc2626' : '#16a34a'}" stroke="${isCableBroken ? '#b91c1c' : '#15803d'}" stroke-width="1.5"/>`;
+      devicesHtml += `<circle cx="340" cy="120" r="16" fill="${isCableBroken ? '#dc2626' : '#059669'}" stroke="${isCableBroken ? '#b91c1c' : '#047857'}" stroke-width="1.5"/>`;
       devicesHtml += `<text x="340" y="124" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">SW-2</text>`;
 
       [110, 210, 290, 390].forEach((x, i) => {
         const isDown = isCableBroken && (x === 290 || x === 390);
         devicesHtml += `<rect x="${x - 18}" y="190" width="36" height="22" rx="4" fill="#ffffff" stroke="${isDown ? '#dc2626' : '#94a3b8'}" stroke-width="1.5"/>`;
-        devicesHtml += `<text x="${x}" y="${205}" fill="${isDown ? '#dc2626' : '#1e293b'}" font-size="9.5" font-weight="700" text-anchor="middle">L${i + 1}</text>`;
+        devicesHtml += `<text x="${x}" y="${205}" fill="${isDown ? '#dc2626' : '#111111'}" font-size="9.5" font-weight="700" text-anchor="middle">L${i + 1}</text>`;
       });
 
       if (explanationText) {
         explanationText.innerHTML = isCableBroken
-          ? `<span style="color:#ef4444; font-weight:700;">[Изолиран клон]:</span> Връзката към десния разпределител SW-2 прекъсна. Неговите подвъзли L3 и L4 губят контакт с главния сървър, но левият клон (L1, L2) остава напълно функциониращ!`
+          ? `<span style="color:#dc2626; font-weight:700;">[Изолиран клон]:</span> Връзката към десния разпределител SW-2 прекъсна. Неговите подвъзли L3 и L4 губят контакт с главния сървър, но левият клон (L1, L2) остава напълно функциониращ!`
           : `В <strong>Дървовидната топология</strong> има йерархично групиране на комутаторите. Широко се използва в големи училищни и университетски сгради (Campus LAN).`;
       }
     }
@@ -446,14 +543,12 @@ export function init(comp: ComponentData) {
     topologySelect.addEventListener('change', () => {
       isCableBroken = false;
       if (statusBadge) {
-        statusBadge.style.background = '#16a34a';
+        statusBadge.style.background = '#059669';
         statusBadge.textContent = 'Мрежата е активна (100%)';
       }
       if (failBtn) {
         failBtn.textContent = 'Симулирай прекъснат кабел';
-        failBtn.style.borderColor = '#c2410c';
-        failBtn.style.color = '#ffffff';
-        failBtn.style.background = '#ea580c';
+        failBtn.classList.remove('active');
       }
       drawTopology();
     });
@@ -464,20 +559,16 @@ export function init(comp: ComponentData) {
       isCableBroken = !isCableBroken;
       if (isCableBroken) {
         failBtn.textContent = 'Възстанови кабела';
-        failBtn.style.borderColor = '#16a34a';
-        failBtn.style.color = '#ffffff';
-        failBtn.style.background = '#16a34a';
+        failBtn.classList.add('active');
         if (statusBadge) {
           statusBadge.style.background = '#dc2626';
           statusBadge.textContent = 'Открит дефект в трасето!';
         }
       } else {
         failBtn.textContent = 'Симулирай прекъснат кабел';
-        failBtn.style.borderColor = '#c2410c';
-        failBtn.style.color = '#ffffff';
-        failBtn.style.background = '#ea580c';
+        failBtn.classList.remove('active');
         if (statusBadge) {
-          statusBadge.style.background = '#16a34a';
+          statusBadge.style.background = '#059669';
           statusBadge.textContent = 'Мрежата е активна (100%)';
         }
       }
@@ -508,7 +599,7 @@ export function init(comp: ComponentData) {
       const tldMatch = domain.match(/\.([a-z]{2,})$/i);
       const tld = tldMatch ? `.${tldMatch[1]}` : '.com';
 
-      dnsTrace.innerHTML = `<div style="color: #38bdf8; font-weight: 600;">[Заявка стартирана] Преобразуване на: ${esc(domain)}...</div>`;
+      dnsTrace.innerHTML = `<div style="color: #93c5fd; font-weight: 600;">[Заявка стартирана] Преобразуване на: ${esc(domain)}...</div>`;
       
       setTimeout(() => {
         dnsTrace.innerHTML += `<div style="color: #94a3b8;">1. Проверка в локален кеш (Client Cache) -> Не е намерено</div>`;
@@ -521,7 +612,7 @@ export function init(comp: ComponentData) {
       setTimeout(() => {
         dnsTrace.innerHTML += `
           <div style="color: #94a3b8;">3. Root TLD (${tld}) -> Authoritative Nameserver</div>
-          <div style="color: #4ade80; font-weight: bold; margin-top: 6px;">
+          <div style="color: #6ee7b7; font-weight: bold; margin-top: 6px;">
             ✓ УСПЕШЕН ОТГОВОР: ${esc(domain)} -> IPv4 [${ip}]
           </div>
         `;
@@ -532,19 +623,19 @@ export function init(comp: ComponentData) {
 
         if (!p443 && !p80) {
           dnsTrace.innerHTML += `
-            <div style="color: #ef4444; font-weight: bold; margin-top: 8px; padding: 6px 8px; background: rgba(239, 68, 68, 0.15); border-radius: 4px; border: 1px solid #ef4444;">
+            <div style="color: #fca5a5; font-weight: bold; margin-top: 8px; padding: 6px 8px; background: rgba(239, 68, 68, 0.15); border-radius: 12px; border: 1px solid #fca5a5;">
               ✕ БЛОКИРАНО ОТ FIREWALL: Портове 80 (HTTP) и 443 (HTTPS) са забранени! Защитната стена отказа връзката към ${esc(domain)}.
             </div>
           `;
         } else if (!p443) {
           dnsTrace.innerHTML += `
-            <div style="color: #f59e0b; font-weight: bold; margin-top: 8px; padding: 6px 8px; background: rgba(245, 158, 11, 0.15); border-radius: 4px; border: 1px solid #f59e0b;">
+            <div style="color: #fcd34d; font-weight: bold; margin-top: 8px; padding: 6px 8px; background: rgba(245, 158, 11, 0.15); border-radius: 12px; border: 1px solid #fcd34d;">
               ⚠ FIREWALL ПРЕДУПРЕЖДЕНИЕ: Порт 443 (HTTPS) е блокиран! Възможен е само нешифрован HTTP (Порт 80).
             </div>
           `;
         } else {
           dnsTrace.innerHTML += `
-            <div style="color: #38bdf8; font-size: 11.5px; margin-top: 6px;">
+            <div style="color: #93c5fd; font-size: 11.5px; margin-top: 6px;">
               ✓ Firewall проверка: Порт 443 (HTTPS) е разрешен. Криптираният трафик преминава успешно през защитната стена.
             </div>
           `;
@@ -571,16 +662,16 @@ export function init(comp: ComponentData) {
       pwdBar.style.width = score + '%';
 
       if (score < 40) {
-        pwdBar.style.background = '#ef4444';
-        pwdFeedback.style.color = '#f87171';
+        pwdBar.dataset.level = 'crit';
+        pwdFeedback.style.color = '#dc2626';
         pwdFeedback.textContent = 'Сила: Слаба! Разбива се за секунди. Добавете повече символи, главни букви и знаци.';
       } else if (score < 75) {
-        pwdBar.style.background = '#f59e0b';
-        pwdFeedback.style.color = '#fcd34d';
+        pwdBar.dataset.level = 'high';
+        pwdFeedback.style.color = '#d97706';
         pwdFeedback.textContent = 'Сила: Средна. Време за разбиване с Brute-force: няколко седмици.';
       } else {
-        pwdBar.style.background = '#22c55e';
-        pwdFeedback.style.color = '#86efac';
+        pwdBar.dataset.level = 'ok';
+        pwdFeedback.style.color = '#059669';
         pwdFeedback.textContent = 'Сила: Много добра / Силна парола! Време за разбиване: хиляди години.';
       }
     });
@@ -601,24 +692,24 @@ export function init(comp: ComponentData) {
     const lbl80 = root.querySelector<HTMLElement>('.fw-port-label-80');
     const lbl22 = root.querySelector<HTMLElement>('.fw-port-label-22');
 
-    if (lbl443) lbl443.style.color = p443 ? '#4ade80' : '#f87171';
-    if (lbl80) lbl80.style.color = p80 ? '#4ade80' : '#f87171';
-    if (lbl22) lbl22.style.color = p22 ? '#f59e0b' : '#94a3b8';
+    if (lbl443) lbl443.style.color = p443 ? '#059669' : '#dc2626';
+    if (lbl80) lbl80.style.color = p80 ? '#059669' : '#dc2626';
+    if (lbl22) lbl22.style.color = p22 ? '#d97706' : '#94a3b8';
 
     const messages = [];
 
     if (!p443 && !p80) {
-      messages.push('<strong style="color:#ef4444;">[Уеб трафикът е блокиран]:</strong> Портове 80 и 443 са изключени. Браузърите в мрежата нямат достъп до уеб сайтове.');
+      messages.push('<strong style="color:#dc2626;">[Уеб трафикът е блокиран]:</strong> Портове 80 и 443 са изключени. Браузърите в мрежата нямат достъп до уеб сайтове.');
     } else if (!p443) {
-      messages.push('<strong style="color:#f59e0b;">[Частична забрана]:</strong> Порт 443 (HTTPS) е блокиран. Защитените сайтове не могат да се отворят.');
+      messages.push('<strong style="color:#d97706;">[Частична забрана]:</strong> Порт 443 (HTTPS) е блокиран. Защитените сайтове не могат да се отворят.');
     } else if (!p80) {
-      messages.push('<strong style="color:#38bdf8;">[Повишена сигурност]:</strong> Нешифрованият HTTP (80) е спрян, разрешен е само криптиран HTTPS (443).');
+      messages.push('<strong style="color:#2563eb;">[Повишена сигурност]:</strong> Нешифрованият HTTP (80) е спрян, разрешен е само криптиран HTTPS (443).');
     } else {
-      messages.push('<strong style="color:#4ade80;">[Стандартен уеб достъп]:</strong> Портове 80 и 443 са разрешени (HTTP & HTTPS уеб страниците се зареждат).');
+      messages.push('<strong style="color:#059669;">[Стандартен уеб достъп]:</strong> Портове 80 и 443 са разрешени (HTTP & HTTPS уеб страниците се зареждат).');
     }
 
     if (p22) {
-      messages.push('<strong style="color:#f59e0b;">[Риск за сигурността]:</strong> Порт 22 (SSH) е ОТВОРЕН! Системата е открита за отдалечени администраторски опити за вход.');
+      messages.push('<strong style="color:#d97706;">[Риск за сигурността]:</strong> Порт 22 (SSH) е ОТВОРЕН! Системата е открита за отдалечени администраторски опити за вход.');
     } else {
       messages.push('<span style="color:#94a3b8;">Порт 22 (SSH) е блокиран - защита срещу отдалечен неоторизиран достъп.</span>');
     }
@@ -633,7 +724,7 @@ export function init(comp: ComponentData) {
         fwStatusBadge.style.background = '#d97706';
         fwStatusBadge.textContent = 'Внимание: Отворен порт 22';
       } else {
-        fwStatusBadge.style.background = '#16a34a';
+        fwStatusBadge.style.background = '#059669';
         fwStatusBadge.textContent = 'Филтрирането е активно';
       }
     }
@@ -675,7 +766,7 @@ export function init(comp: ComponentData) {
         if (highlightFilter === 'ИТ' && r.spec === 'ИТ') isHighlighted = true;
       }
 
-      const rowBg = isHighlighted ? 'background: #14532d; font-weight: 600;' : (i % 2 === 0 ? 'background: #0f172a;' : 'background: #1e293b;');
+      const rowBg = isHighlighted ? 'background: #14532d; font-weight: 600;' : (i % 2 === 0 ? 'background: #0f172a;' : 'background: #111111;');
       return `
         <tr style="${rowBg} border-bottom: 1px solid #334155;">
           <td style="padding: 7px 10px; border-right: 1px solid #334155; color: #64748b; font-family: monospace;">${i + 2}</td>
@@ -683,7 +774,7 @@ export function init(comp: ComponentData) {
           <td style="padding: 7px 10px; border-right: 1px solid #334155; color: #cbd5e1;">${esc(r.grade)}</td>
           <td style="padding: 7px 10px; border-right: 1px solid #334155; color: #cbd5e1;">${esc(r.spec)}</td>
           <td style="padding: 7px 10px; border-right: 1px solid #334155; color: #94a3b8; font-family: monospace;">${r.score9.toFixed(2)}</td>
-          <td style="padding: 7px 10px; border-right: 1px solid #334155; color: ${r.points >= 25 ? '#4ade80' : (r.points < 15 ? '#f87171' : '#60a5fa')}; font-weight: bold; font-family: monospace;">${r.points} т.</td>
+          <td style="padding: 7px 10px; border-right: 1px solid #334155; color: ${r.points >= 25 ? '#059669' : (r.points < 15 ? '#dc2626' : '#60a5fa')}; font-weight: bold; font-family: monospace;">${r.points} т.</td>
           <td style="padding: 7px 10px; color: #cbd5e1;">${esc(r.status)}</td>
         </tr>
       `;

@@ -87,6 +87,20 @@ import * as VirtualDriveLab from '../components/virtual-drive-lab.js';
 import * as TaskOrderTester from '../components/task-order-tester.js';
 import * as FolderChecker from '../components/folder-checker.js';
 import * as CodePlayground from '../components/code-playground.js';
+import * as AiSpectrumLab from '../components/ai-spectrum-lab.js';
+import * as AiHistoryCurve from '../components/ai-history-curve.js';
+import * as SmartAgentLab from '../components/smart-agent-lab.js';
+import * as AiDomainsPrivacyLab from '../components/ai-domains-privacy-lab.js';
+import * as MlRecognitionLab from '../components/ml-recognition-lab.js';
+import * as GanDuelLab from '../components/gan-duel-lab.js';
+import * as DeepfakeDetectiveLab from '../components/deepfake-detective-lab.js';
+import * as LlmTokenGpuLab from '../components/llm-token-gpu-lab.js';
+import * as PromptTransformerLab from '../components/prompt-transformer-lab.js';
+import * as HallucinationMultimodalLab from '../components/hallucination-multimodal-lab.js';
+import * as IdeModuleSim from '../components/ide-module-sim.js';
+import * as ReturnTraceLab from '../components/return-trace-lab.js';
+import * as SayOrderBuilder from '../components/say-order-builder.js';
+import * as VoiceBugInspector from '../components/voice-bug-inspector.js';
 
 
 export interface LessonComponent extends ComponentData {
@@ -210,6 +224,24 @@ const registry: Record<string, ComponentModule> = {
   'virtual-drive-lab': VirtualDriveLab,
   'task-order-tester': TaskOrderTester,
   'folder-checker': FolderChecker,
+  // IT 8 - Lesson 4.1
+  'ai-spectrum-lab': AiSpectrumLab,
+  'ai-history-curve': AiHistoryCurve,
+  'smart-agent-lab': SmartAgentLab,
+  'ai-domains-privacy-lab': AiDomainsPrivacyLab,
+  // IT 8 - Lesson 4.2
+  'ml-recognition-lab': MlRecognitionLab,
+  'gan-duel-lab': GanDuelLab,
+  'deepfake-detective-lab': DeepfakeDetectiveLab,
+  // IT 8 - Lesson 4.3
+  'llm-token-gpu-lab': LlmTokenGpuLab,
+  'prompt-transformer-lab': PromptTransformerLab,
+  'hallucination-multimodal-lab': HallucinationMultimodalLab,
+  // IT 8 - Lesson 4.4
+  'ide-module-sim': IdeModuleSim,
+  'return-trace-lab': ReturnTraceLab,
+  'say-order-builder': SayOrderBuilder,
+  'voice-bug-inspector': VoiceBugInspector,
 };
 
 

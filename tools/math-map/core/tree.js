@@ -130,3 +130,148 @@ export function buildBreadcrumbs(root, nodePath) {
     };
   });
 }
+
+export function getAncestorPaths(nodePath) {
+  const segments = normalizePath(nodePath).split('/').filter(Boolean);
+  const paths = [];
+  for (let i = 0; i < segments.length; i++) {
+    paths.push(segments.slice(0, i + 1).join('/'));
+  }
+  return paths;
+}
+
+export function collectTimelineEvents(node) {
+  const nodes = flattenTree(node);
+  return nodes
+    .filter((n) => n.type === 'lesson' && Number.isFinite(n.lesson?.meta?.year))
+    .map((n) => ({
+      path: n.path,
+      id: n.lesson.meta.id,
+      year: n.lesson.meta.year,
+      yearLabel: n.lesson.meta.yearLabel || { bg: String(n.lesson.meta.year), en: String(n.lesson.meta.year) },
+      figure: n.lesson.meta.figure || { bg: '', en: '' },
+      timelineNote: n.lesson.meta.timelineNote || { bg: n.lesson.bg.history, en: n.lesson.en.history },
+      title: n.title,
+    }))
+    .sort((a, b) => a.year - b.year || a.path.localeCompare(b.path));
+}
+
+export function getPrevLesson(root, currentPath) {
+  const normalized = normalizePath(currentPath);
+  const lessons = flattenTree(root).filter((n) => n.type === 'lesson');
+  const idx = lessons.findIndex((n) => n.path === normalized);
+  if (idx <= 0) return null;
+  return lessons[idx - 1];
+}
+
+export function getNextLesson(root, currentPath) {
+  const normalized = normalizePath(currentPath);
+  const lessons = flattenTree(root).filter((n) => n.type === 'lesson');
+  const idx = lessons.findIndex((n) => n.path === normalized);
+  if (idx === -1 || idx + 1 >= lessons.length) return null;
+  return lessons[idx + 1];
+}
+
+export function countDirectBranches(node) {
+  if (!node || !Array.isArray(node.children)) return 0;
+  return node.children.filter((ch) => ch.type === 'branch').length;
+}
+
+export function collectAllBranchPaths(node) {
+  if (!node || node.type !== 'branch') return [];
+  const result = [];
+  if (node.children && node.children.length > 0) {
+    result.push(node.path);
+    for (const child of node.children) {
+      if (child.type === 'branch') {
+        result.push(...collectAllBranchPaths(child));
+      }
+    }
+  }
+  return result;
+}
+
+export function countVisibleEnds(node, expandedSet) {
+  if (!node) return 0;
+  if (node.type === 'lesson' || !node.children || node.children.length === 0) return 1;
+  if (!expandedSet.has(node.path)) return 1;
+  return node.children.reduce((sum, ch) => sum + countVisibleEnds(ch, expandedSet), 0);
+}
+
+export function computeInitialExpandedPaths(focusNode, options = {}) {
+  const maxAutoFullLessons = options.maxAutoFullLessons ?? 8;
+  const maxAutoTwoLevels = options.maxAutoTwoLevels ?? 10;
+  const expanded = new Set();
+  if (!focusNode) return expanded;
+
+  expanded.add(focusNode.path);
+  if (countLessons(focusNode) <= maxAutoFullLessons) {
+    for (const p of collectAllBranchPaths(focusNode)) {
+      expanded.add(p);
+    }
+    return expanded;
+  }
+
+  const twoLevel = new Set([focusNode.path]);
+  for (const child of focusNode.children || []) {
+    if (child.type === 'branch' && child.children && child.children.length > 0) {
+      twoLevel.add(child.path);
+    }
+  }
+
+  if (countVisibleEnds(focusNode, twoLevel) <= maxAutoTwoLevels) {
+    return twoLevel;
+  }
+
+  return expanded;
+}
+
+export function getDeepestVisibleAncestor(nodePath, visiblePathSet) {
+  if (!nodePath || !visiblePathSet || visiblePathSet.size === 0) return null;
+  const ancestors = getAncestorPaths(nodePath);
+  for (let i = ancestors.length - 1; i >= 0; i--) {
+    if (visiblePathSet.has(ancestors[i])) return ancestors[i];
+  }
+  return null;
+}
+
+export function computeFitTransform(viewportWidth, viewportHeight, contentWidth, contentHeight, options = {}) {
+  const padX = options.padX ?? 48;
+  const padTop = options.padTop ?? 32;
+  const padBottom = options.padBottom ?? 76;
+  const minScale = options.minScale ?? 0.42;
+  const maxScale = options.maxScale ?? 1;
+
+  const availW = Math.max(120, viewportWidth - padX * 2);
+  const availH = Math.max(120, viewportHeight - padTop - padBottom);
+  const safeW = Math.max(1, contentWidth);
+  const safeH = Math.max(1, contentHeight);
+
+  const rawScale = Math.min(availW / safeW, availH / safeH);
+  const scale = Math.max(minScale, Math.min(maxScale, rawScale));
+  const scaledW = safeW * scale;
+  const scaledH = safeH * scale;
+
+  const x = Math.round(padX + (availW - scaledW) / 2);
+  const y = Math.round(padTop + (availH - scaledH) / 2);
+  return { scale: Number(scale.toFixed(4)), x, y };
+}
+
+export function computeZoomAtPoint(currentTransform, factor, pivotX, pivotY, options = {}) {
+  const minScale = options.minScale ?? 0.3;
+  const maxScale = options.maxScale ?? 2.6;
+  const prevScale = currentTransform.scale > 0 ? currentTransform.scale : 1;
+  const rawNext = prevScale * factor;
+  const nextScale = Number(Math.max(minScale, Math.min(maxScale, rawNext)).toFixed(4));
+  const ratio = nextScale / prevScale;
+
+  return {
+    scale: nextScale,
+    x: Number((pivotX - (pivotX - currentTransform.x) * ratio).toFixed(2)),
+    y: Number((pivotY - (pivotY - currentTransform.y) * ratio).toFixed(2)),
+  };
+}
+
+
+
+

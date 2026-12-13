@@ -447,9 +447,9 @@ footer {
     background-color: #ff585d;
     color: white;
     border: none;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
     font-size: 1.2em;
     display: flex;
     align-items: center;
@@ -607,8 +607,6 @@ footer {
     }
 
     #close-gallery-button-top {
-        width: 25px;
-        height: 25px;
         font-size: 1em;
         top: 5px;
         right: 5px;

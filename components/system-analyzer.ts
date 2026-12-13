@@ -17,7 +17,7 @@ export function render(comp: ComponentData) {
         .sta-card {
           background: #ffffff;
           border: 1px solid #e2e8f0;
-          border-radius: 16px;
+          border-radius: 12px;
           padding: 24px;
           margin: 20px 0;
           box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
@@ -41,16 +41,18 @@ export function render(comp: ComponentData) {
           font-weight: 600;
           color: #475569;
           margin-bottom: 12px;
+          text-align: center;
         }
 
         .sta-items-pool {
-          display: flex;
-          flex-wrap: wrap;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
           gap: 10px;
+          align-content: center;
           min-height: 60px;
           padding: 14px;
-          background: #f8fafc;
-          border: 2px dashed #cbd5e1;
+          background: #f2f6f9;
+          border: 1px solid #e2e8f0;
           border-radius: 12px;
           margin-bottom: 20px;
         }
@@ -58,15 +60,16 @@ export function render(comp: ComponentData) {
         .sta-item-card {
           background: #ffffff;
           border: 1px solid #cbd5e1;
-          border-radius: 8px;
+          border-radius: 12px;
           padding: 10px 16px;
           font-size: 0.88rem;
           font-weight: 600;
           color: #334155;
           cursor: grab;
           user-select: none;
-          display: inline-flex;
+          display: flex;
           align-items: center;
+          justify-content: center;
           gap: 8px;
           transition: all 0.2s ease;
           box-shadow: 0 2px 4px rgba(0,0,0,0.04);
@@ -77,10 +80,8 @@ export function render(comp: ComponentData) {
         }
 
         .sta-item-card:hover {
-          border-color: #2563eb;
-          color: #1d4ed8;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(37,99,235,0.15);
+          border-color: #f17a3e;
+          color: #f17a3e;
         }
 
         .sta-item-card.dragging {
@@ -89,9 +90,9 @@ export function render(comp: ComponentData) {
         }
 
         .sta-item-card.selected {
-          border-color: #2563eb;
-          background: #eff6ff;
-          box-shadow: 0 0 0 2px rgba(37,99,235,0.3);
+          border-color: #f17a3e;
+          background: #fef1e8;
+          color: #9a3f0f;
         }
 
         .sta-item-card.placed {
@@ -121,45 +122,28 @@ export function render(comp: ComponentData) {
           position: relative;
         }
 
-        .sta-zone-hw {
-          background: #fffbeb;
-          border: 2px solid #fde68a;
-        }
-
-        .sta-zone-sw {
-          background: #f0f9ff;
-          border: 2px solid #bae6fd;
-        }
-
-        .sta-zone-data {
-          background: #ecfdf5;
-          border: 2px solid #a7f3d0;
+        .sta-zone {
+          background: #f2f6f9;
+          border: 1px solid #e2e8f0;
         }
 
         .sta-zone.drag-over {
-          transform: scale(1.02);
-          box-shadow: 0 0 0 4px rgba(37,99,235,0.25);
-          border-style: dashed;
+          background: #fef1e8;
+          border-color: #f17a3e;
         }
-
-        .sta-zone-hw.drag-over { background: #fef3c7; border-color: #d97706; }
-        .sta-zone-sw.drag-over { background: #e0f2fe; border-color: #0284c7; }
-        .sta-zone-data.drag-over { background: #d1fae5; border-color: #059669; }
 
         .sta-zone-header {
           display: flex;
           align-items: center;
+          justify-content: center;
           gap: 8px;
+          color: #111111;
           font-weight: 700;
           font-size: 0.95rem;
           margin-bottom: 12px;
           padding-bottom: 8px;
           border-bottom: 1px solid rgba(0,0,0,0.06);
         }
-
-        .sta-zone-hw .sta-zone-header { color: #b45309; }
-        .sta-zone-sw .sta-zone-header { color: #0369a1; }
-        .sta-zone-data .sta-zone-header { color: #047857; }
 
         .sta-zone-content {
           flex: 1;
@@ -170,7 +154,7 @@ export function render(comp: ComponentData) {
 
         .sta-placed-card {
           background: #ffffff;
-          border-radius: 8px;
+          border-radius: 12px;
           padding: 10px 12px;
           font-size: 0.84rem;
           display: flex;
@@ -275,7 +259,7 @@ export function init(comp: ComponentData) {
       placedCard.innerHTML = `
         <div class="sta-placed-head">
           <span><i class="${esc(itemData.icon || 'fas fa-check')}" aria-hidden="true"></i> ${esc(itemData.text)}</span>
-          <i class="fas fa-circle-check" style="color: #10b981;" aria-hidden="true"></i>
+          <i class="fas fa-circle-check" style="color: #059669;" aria-hidden="true"></i>
         </div>
         <div class="sta-placed-reason">${esc(itemData.reason || '')}</div>
       `;

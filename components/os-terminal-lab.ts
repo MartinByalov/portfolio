@@ -8,14 +8,9 @@ function esc(value: unknown) {
 
 export function render(comp: ComponentData) {
   const id = comp.id || 'os-terminal-lab';
-  const title = comp.title || '';
 
   return `
     <div id="${esc(id)}" class="os-terminal-lab">
-      <div class="os-term-header">
-        <h3>${esc(title)}</h3>
-      </div>
-
       <div class="os-term-dual-layout">
         <!-- Left: Terminal CLI -->
         <div class="os-cli-window">
@@ -25,7 +20,7 @@ export function render(comp: ComponentData) {
               <span class="win-dot yellow"></span>
               <span class="win-dot green"></span>
             </div>
-            <div class="os-win-title"><i class="fas fa-terminal"></i> Command Prompt</div>
+            <div class="os-win-title">Command Prompt</div>
           </div>
           <div class="os-cli-body">
             <div class="os-cli-history" aria-live="polite">
@@ -54,11 +49,11 @@ export function render(comp: ComponentData) {
         <div class="os-gui-window">
           <div class="os-window-titlebar light">
             <div class="os-win-dots">
-              <span class="win-dot"></span>
-              <span class="win-dot"></span>
-              <span class="win-dot"></span>
+              <span class="win-dot red"></span>
+              <span class="win-dot yellow"></span>
+              <span class="win-dot green"></span>
             </div>
-            <div class="os-win-title"><i class="fas fa-window-maximize"></i> Файлов браузър / Настройки (GUI)</div>
+            <div class="os-win-title">Файлов браузър / Настройки (GUI)</div>
           </div>
           <div class="os-gui-body">
             <!-- Breadcrumbs / Ribbon -->
@@ -99,7 +94,7 @@ export function render(comp: ComponentData) {
       <div class="os-term-comparison-card">
         <div class="os-comp-grid">
           <div class="os-comp-side">
-            <h5><i class="fas fa-terminal"></i> Интерфейс с команден ред (CLI)</h5>
+            <h5>Интерфейс с команден ред (CLI)</h5>
             <ul>
               <li><strong>Мълниеносна скорост:</strong> Няма нужда компютърът да чертае милиони графични пиксели и менюта.</li>
               <li><strong>Автоматизация (Скриптове):</strong> Можете да преименувате 10,000 файла или да архивирате цял сървър само с 1 ред код.</li>
@@ -108,7 +103,7 @@ export function render(comp: ComponentData) {
             </ul>
           </div>
           <div class="os-comp-side">
-            <h5><i class="fas fa-mouse-pointer"></i> Графичен потребителски интерфейс (GUI)</h5>
+            <h5>Графичен потребителски интерфейс (GUI)</h5>
             <ul>
               <li><strong>Интуитивност и визуалност:</strong> Потребителят вижда веднага какво прави - икони, папки, кошче, плъзгане (Drag &amp; Drop).</li>
               <li><strong>Минимално заучаване:</strong> Дори дете на 5 години може да стартира игра с кликване върху картинка.</li>
@@ -124,7 +119,8 @@ export function render(comp: ComponentData) {
 
 export function init(comp: ComponentData) {
   const root = document.getElementById(comp.id);
-  if (!root) return;
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
 
   const cliHistory = root.querySelector<HTMLElement>('.os-cli-history');
   const cliInput = root.querySelector<HTMLInputElement>('.os-cli-input');
@@ -242,18 +238,17 @@ export function init(comp: ComponentData) {
         &nbsp;&nbsp;14.09.2026&nbsp;&nbsp;10:12&nbsp;&nbsp;&lt;DIR&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;..<br>
         ${rows}<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${filesCount} Файл(а)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${filesBytes.toLocaleString()} байта<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${dirsCount} Директори(и)&nbsp;&nbsp;185,249,153,024 байта свободно<br>
-        <span class="cli-info-note"><i class="fas fa-eye"></i> Списъкът на файловете се синхронизира и освежи и във Файловия браузър (вдясно).</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${dirsCount} Директори(и)&nbsp;&nbsp;185,249,153,024 байта свободно
       `);
     } else if (lower.startsWith('mkdir ') || lower.startsWith('md ')) {
       const name = cmd.replace(/^(mkdir|md)\s+/i, '').trim().replace(/['"]/g, '');
       if (!name) {
-        appendCli('<span style="color:#ef4444;">Синтаксична грешка: Посочете име на новата папка. Пример: mkdir Proekti</span>');
+        appendCli('<span style="color:#dc2626;">Синтаксична грешка: Посочете име на новата папка. Пример: mkdir Proekti</span>');
         return;
       }
       const existing = fileSystem.find(f => f.name.toLowerCase() === name.toLowerCase());
       if (existing) {
-        appendCli(`<span style="color:#eab308;">Поддиректорията или файлът „${esc(name)}“ вече съществува.</span>`);
+        appendCli(`<span style="color:#d97706;">Поддиректорията или файлът „${esc(name)}“ вече съществува.</span>`);
         return;
       }
       fileSystem.push({
@@ -264,24 +259,24 @@ export function init(comp: ComponentData) {
         icon: 'fas fa-folder'
       });
       renderGuiFiles(name);
-      appendCli(`<span style="color:#22c55e;">[OK] Папката „${esc(name)}“ беше успешно създадена!</span><br><span class="cli-info-note"><i class="fas fa-folder-plus"></i> Новата папка се появи моментално и във Файловия браузър (вдясно).</span>`);
+      appendCli(`<span style="color:#059669;">[OK] Папката „${esc(name)}“ беше успешно създадена!</span>`);
     } else if (lower.startsWith('del ') || lower.startsWith('erase ') || lower.startsWith('rmdir ') || lower.startsWith('rd ') || lower.startsWith('rm ')) {
       const targetName = cmd.replace(/^(del|erase|rmdir|rd|rm)\s+/i, '').trim().replace(/['"]/g, '');
       if (!targetName) {
-        appendCli('<span style="color:#ef4444;">Синтаксична грешка: Посочете име на файла или папката за изтриване. Пример: del referat.docx или rmdir Документи</span>');
+        appendCli('<span style="color:#dc2626;">Синтаксична грешка: Посочете име на файла или папката за изтриване. Пример: del referat.docx или rmdir Документи</span>');
         return;
       }
       const index = fileSystem.findIndex(f => f.name.toLowerCase() === targetName.toLowerCase());
       if (index === -1) {
-        appendCli(`<span style="color:#ef4444;">Грешка: Не може да се намери „${esc(targetName)}“. Проверете точното изписване чрез dir.</span>`);
+        appendCli(`<span style="color:#dc2626;">Грешка: Не може да се намери „${esc(targetName)}“. Проверете точното изписване чрез dir.</span>`);
       } else if (fileSystem[index].type === 'folder' && !/^(rmdir|rd) /.test(lower)) {
-        appendCli(`<span style="color:#ef4444;">„${esc(fileSystem[index].name)}“ е папка. За изтриване на празна папка използвайте rmdir.</span>`);
+        appendCli(`<span style="color:#dc2626;">„${esc(fileSystem[index].name)}“ е папка. За изтриване на празна папка използвайте rmdir.</span>`);
       } else if (fileSystem[index].type === 'file' && /^(rmdir|rd) /.test(lower)) {
-        appendCli(`<span style="color:#ef4444;">Името на директорията е невалидно. За изтриване на файл използвайте del.</span>`);
+        appendCli(`<span style="color:#dc2626;">Името на директорията е невалидно. За изтриване на файл използвайте del.</span>`);
       } else {
         const removed = fileSystem.splice(index, 1)[0];
         renderGuiFiles();
-        appendCli(`<span style="color:#22c55e;">[OK] Обектът „${esc(removed.name)}“ беше изтрит от диска.</span><br><span class="cli-info-note"><i class="fas fa-trash-can"></i> „${esc(removed.name)}“ изчезна автоматично и от Файловия браузър (вдясно).</span>`);
+        appendCli(`<span style="color:#059669;">[OK] Обектът „${esc(removed.name)}“ беше изтрит от диска.</span>`);
       }
     } else if (lower === 'ipconfig') {
       showNetworkInGui();
@@ -292,8 +287,7 @@ export function init(comp: ComponentData) {
         &nbsp;&nbsp;IPv4 адрес . . . . . . . . . . . . . : 192.168.1.105<br>
         &nbsp;&nbsp;Маска на подмрежата. . . . . . . . . : 255.255.255.0<br>
         &nbsp;&nbsp;Шлюз по подразбиране . . . . . . . . : 192.168.1.1<br>
-        &nbsp;&nbsp;DNS сървъри. . . . . . . . . . . . . : 8.8.8.8, 1.1.1.1<br>
-        <span class="cli-info-note"><i class="fas fa-network-wired"></i> Мрежовата информация се визуализира в панел „Мрежа“ и във Файловия браузър!</span>
+        &nbsp;&nbsp;DNS сървъри. . . . . . . . . . . . . : 8.8.8.8, 1.1.1.1
       `);
     } else if (lower === 'systeminfo') {
       appendCli(`
@@ -318,7 +312,7 @@ export function init(comp: ComponentData) {
         • <strong>cls</strong> - изчистване на екрана
       `);
     } else {
-      appendCli(`<span style="color:#ef4444;">'${esc(cmd)}' не се разпознава като вътрешна или външна команда. Въведете <strong>help</strong> или кликнете на бързите команди отдолу.</span>`);
+      appendCli(`<span style="color:#dc2626;">'${esc(cmd)}' не се разпознава като вътрешна или външна команда. Въведете <strong>help</strong> или кликнете на бързите команди отдолу.</span>`);
     }
   }
 

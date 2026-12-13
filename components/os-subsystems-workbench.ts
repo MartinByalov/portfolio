@@ -12,35 +12,33 @@ export function render(comp: ComponentData) {
   const subtitle = comp.subtitle || '';
 
   return `
-    <div id="${esc(id)}" class="os-subsystems-workbench">
-      <div class="os-wb-header">
-        <h3>${esc(title)}</h3>
-        <p>${esc(subtitle)}</p>
-      </div>
+    <div id="${esc(id)}" class="os-subsystems-workbench sbx">
+      <div class="lb-viz-title lb-viz-pill sbx-title">${esc(title)}</div>
+      <p class="sbx-intro">${esc(subtitle)}</p>
 
       <nav class="os-wb-nav" aria-label="Подсистеми на операционната система">
-        <button type="button" class="os-wb-tab active" data-tab="cpu">
-          <i class="fas fa-microchip"></i>
-          <span><strong>1. Процеси &amp; Мултитаскинг</strong><small>Разпределяне на процесорното време</small></span>
-        </button>
-        <button type="button" class="os-wb-tab" data-tab="memory">
-          <i class="fas fa-memory"></i>
-          <span><strong>2. Управление на паметта</strong><small>RAM и виртуална памет (Swap)</small></span>
-        </button>
-        <button type="button" class="os-wb-tab" data-tab="fs">
-          <i class="fas fa-folder-tree"></i>
-          <span><strong>3. Файлова система</strong><small>Йерархия, пътища и метаданни</small></span>
-        </button>
-        <button type="button" class="os-wb-tab" data-tab="io">
-          <i class="fas fa-plug"></i>
-          <span><strong>4. Драйвери &amp; Периферия</strong><small>Хардуерна абстракция (HAL)</small></span>
-        </button>
+        <div class="os-wb-choice">
+          <button type="button" class="os-wb-tab active" data-tab="cpu">1. Процеси &amp; Мултитаскинг</button>
+          <p>Разпределяне на процесорното време</p>
+        </div>
+        <div class="os-wb-choice">
+          <button type="button" class="os-wb-tab" data-tab="memory">2. Управление на паметта</button>
+          <p>RAM и виртуална памет (Swap)</p>
+        </div>
+        <div class="os-wb-choice">
+          <button type="button" class="os-wb-tab" data-tab="fs">3. Файлова система</button>
+          <p>Йерархия, пътища и метаданни</p>
+        </div>
+        <div class="os-wb-choice">
+          <button type="button" class="os-wb-tab" data-tab="io">4. Драйвери &amp; Периферия</button>
+          <p>Хардуерна абстракция (HAL)</p>
+        </div>
       </nav>
 
       <!-- Panel 1: CPU & Multitasking -->
       <div class="os-wb-panel active" data-panel="cpu">
         <div class="os-panel-intro">
-          <h4><i class="fas fa-clock"></i> Как работи многозадачността (Мултитаскинг)?</h4>
+          <h4>Как работи многозадачността (Мултитаскинг)?</h4>
           <p>
             Дори процесорът да има само едно ядро, операционната система създава перфектната илюзия, че десетки програми работят абсолютно едновременно.
             Тя разделя времето на миниатюрни отрязъци (<strong>кванти от време</strong> с продължителност няколко милисекунди) и светкавично превключва процесора между тях (<strong>Time-slicing</strong>).
@@ -49,7 +47,7 @@ export function render(comp: ComponentData) {
 
         <div class="os-cpu-sim-box">
           <div class="os-cpu-core-status">
-            <div class="os-cpu-badge"><i class="fas fa-bolt"></i> CPU Core 1</div>
+            <div class="os-cpu-badge">CPU Core 1</div>
             <div class="os-cpu-current-task">Текущо изпълнение: <strong class="os-cpu-active-label">Браузър</strong></div>
             <button type="button" class="btn-activity os-cpu-toggle-btn"><i class="fas fa-pause"></i> Пауза</button>
           </div>
@@ -64,7 +62,7 @@ export function render(comp: ComponentData) {
 
           <!-- Process Lifecycle States -->
           <div class="os-process-states-card">
-            <div class="os-states-title"><i class="fas fa-diagram-project"></i> Жизнен цикъл на един процес в ОС:</div>
+            <div class="os-states-title">Жизнен цикъл на един процес в ОС:</div>
             <div class="os-states-flow">
               <div class="os-state-node" data-state="new"><span>1. Нов</span><small>Създава се в паметта</small></div>
               <i class="fas fa-arrow-right"></i>
@@ -82,7 +80,7 @@ export function render(comp: ComponentData) {
       <!-- Panel 2: Memory & Virtual Memory -->
       <div class="os-wb-panel" data-panel="memory">
         <div class="os-panel-intro">
-          <h4><i class="fas fa-shield-halved"></i> Защита на паметта и виртуална памет (Paging / Swap)</h4>
+          <h4>Защита на паметта и виртуална памет (Paging / Swap)</h4>
           <p>
             Операционната система пази стриктно всяка програма в нейно собствено затворено пространство. Програма A не може да чете или променя паметта на Програма B.
             А когато физическата оперативна памет (RAM) се запълни, ОС прехвърля временно неактивните данни на SSD диска във <strong>файл за виртуална памет (Pagefile/Swap)</strong>.
@@ -135,7 +133,7 @@ export function render(comp: ComponentData) {
       <!-- Panel 3: File System & Hierarchy -->
       <div class="os-wb-panel" data-panel="fs">
         <div class="os-panel-intro">
-          <h4><i class="fas fa-sitemap"></i> Файловата система: Дървовидна структура и метаданни</h4>
+          <h4>Файловата система: Дървовидна структура и метаданни</h4>
           <p>
             Файловата система (напр. <strong>NTFS</strong> при Windows, <strong>ext4</strong> при Linux, <strong>APFS</strong> при Apple) превръща суровите милиарди сектори на диска в логично подредено дърво от папки и файлове с точни адреси (пътища).
           </p>
@@ -188,7 +186,7 @@ export function render(comp: ComponentData) {
             <div class="os-inspect-details">
               <div class="os-inspect-row">
                 <span>Пълен абсолютен път:</span>
-                <code class="os-inspect-path">C:\Users\Student\referat_it.docx</code>
+                <code class="os-inspect-path">C:\\Users\\Student\\referat_it.docx</code>
               </div>
               <div class="os-inspect-row">
                 <span>Еквивалентен път в Linux:</span>
@@ -218,7 +216,7 @@ export function render(comp: ComponentData) {
       <!-- Panel 4: Drivers & I/O Abstraction -->
       <div class="os-wb-panel" data-panel="io">
         <div class="os-panel-intro">
-          <h4><i class="fas fa-microchip"></i> Хардуерна абстракция: Как програмите говорят с периферията?</h4>
+          <h4>Хардуерна абстракция: Как програмите говорят с периферията?</h4>
           <p>
             Приложният софтуер не знае дали вашият монитор е 4K OLED или стар LCD, нито дали принтерът ви е Canon или HP.
             Приложението изпраща универсална команда <code>Print(Document)</code> към операционната система, а <strong>драйверът</strong> я превежда в специфичните електрически сигнали на устройството.
@@ -253,20 +251,18 @@ export function render(comp: ComponentData) {
           </div>
 
           <div class="os-pnp-simulator">
-            <span class="os-pnp-title"><i class="fas fa-bolt"></i> Включване на ново устройство (Plug and Play)</span>
+            <span class="os-pnp-title">Включване на ново устройство (Plug and Play)</span>
             <div class="os-pnp-buttons">
               <button type="button" class="btn-activity os-pnp-btn" data-device="gamepad"><i class="fas fa-gamepad"></i> Включи контролер (USB)</button>
               <button type="button" class="btn-activity os-pnp-btn" data-device="camera"><i class="fas fa-video"></i> Включи уеб камера (USB 3.0)</button>
               <button type="button" class="btn-activity os-pnp-btn" data-device="flash"><i class="fab fa-usb"></i> Включи USB флаш памет</button>
             </div>
-            <div class="os-pnp-cli-window">
-              <div class="os-pnp-cli-titlebar">
-                <div class="os-win-dots">
-                  <span class="win-dot red"></span>
-                  <span class="win-dot yellow"></span>
-                  <span class="win-dot green"></span>
+            <div class="code-wrap os-pnp-window">
+              <div class="code-bar">
+                <div class="code-bar-left">
+                  <div class="code-dots"><div class="code-dot d-r"></div><div class="code-dot d-y"></div><div class="code-dot d-g"></div></div>
+                  <span class="code-fname">Kernel Device Manager (Plug &amp; Play Monitor)</span>
                 </div>
-                <div class="os-pnp-cli-caption"><i class="fas fa-terminal"></i> Kernel Device Manager (Plug &amp; Play Monitor)</div>
               </div>
               <div class="os-pnp-log" aria-live="polite">
                 <div class="os-log-item os-log-intro"><span class="cli-prompt">[Plug &amp; Play]</span> Изберете устройство по-горе, за да проследите Plug &amp; Play разпознаването.</div>
@@ -281,7 +277,9 @@ export function render(comp: ComponentData) {
 
 export function init(comp: ComponentData) {
   const root = document.getElementById(comp.id);
-  if (!root) return;
+  // the accordion may call init a second time, which would double every listener
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
 
   // Tab switching
   const tabs = root.querySelectorAll<HTMLElement>('.os-wb-tab');
@@ -344,7 +342,7 @@ export function init(comp: ComponentData) {
     if (pctLabel) pctLabel.textContent = `${ramPct}%`;
     if (ramBarFill) {
       ramBarFill.style.width = `${ramPct}%`;
-      ramBarFill.style.background = ramPct > 85 ? '#ef4444' : (ramPct > 65 ? '#f59e0b' : '#3b82f6');
+      ramBarFill.style.background = ramPct > 85 ? '#dc2626' : (ramPct > 65 ? '#d97706' : '#111111');
     }
 
     if (currentRamUsed > maxRam) {
@@ -352,7 +350,7 @@ export function init(comp: ComponentData) {
       const swapPct = Math.min(100, Math.round((swapNeeded / 4.0) * 100));
       if (swapBarFill) swapBarFill.style.width = `${swapPct}%`;
       if (swapLabel) {
-        swapLabel.innerHTML = `<span style="color:#ef4444; font-weight:700;">АКТИВНА: ${swapNeeded} GB на SSD диска!</span>`;
+        swapLabel.innerHTML = `<span style="color:#dc2626; font-weight:700;">АКТИВНА: ${swapNeeded} GB на SSD диска!</span>`;
       }
       if (memInsight) {
         memInsight.innerHTML = `<strong>Внимание - RAM е препълнена!</strong> Операционната система активира виртуалната памет на SSD диска. Тъй като SSD е по-бавен от RAM, забелязвате леко забавяне при превключване между тежките програми.`;
@@ -441,7 +439,7 @@ export function init(comp: ComponentData) {
       if (inspectPath) inspectPath.textContent = data.path;
       if (inspectLinux) inspectLinux.textContent = data.linux;
       if (inspectSize) inspectSize.textContent = data.size;
-      if (inspectPerms) inspectPerms.textContent = data.perms;
+      if (inspectPerms) inspectPerms.innerHTML = `<i class="fas ${fileKey === 'doc' ? 'fa-lock-open' : 'fa-lock'}"></i> ${data.perms}`;
       if (inspectDate) inspectDate.textContent = data.date;
     });
   });

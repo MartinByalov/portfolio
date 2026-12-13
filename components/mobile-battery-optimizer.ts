@@ -17,11 +17,15 @@ export function render(comp: ComponentData) {
       ${subtitle ? `<p class="sbx-intro">${esc(subtitle)}</p>` : ""}
 
       <div class="sbx-cols">
-        <div class="sbx-panel">
+        <div class="sbx-panel sbx-black">
+          <div class="sbx-titlebar sbx-titlebar-dark">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Настройки</span>
+          </div>
           <div class="sbx-panel-body sbx-fields">
             <div class="sbx-field">
               <div class="sbx-field-row">
-                <span class="sbx-field-label">Яркост на дисплея:</span>
+                <span class="sbx-field-label"><i class="fas fa-sun mbo-amber"></i>Яркост на дисплея:</span>
                 <span id="opt-bright-val" class="sbx-mono sbx-value">70%</span>
               </div>
               <input type="range" id="opt-bright-slider" class="sbx-range" min="10" max="100" value="70" step="5">
@@ -29,7 +33,7 @@ export function render(comp: ComponentData) {
             </div>
 
             <div class="sbx-field">
-              <div class="sbx-field-label">Честота на опресняване:</div>
+              <div class="sbx-field-label"><i class="fas fa-film mbo-violet"></i>Честота на опресняване:</div>
               <div class="sbx-row">
                 <button type="button" class="sbx-btn opt-hz-btn" data-hz="60">60 Hz (Икономично)</button>
                 <button type="button" class="sbx-btn opt-hz-btn active" data-hz="120">120 Hz (Свръхплавно)</button>
@@ -37,7 +41,7 @@ export function render(comp: ComponentData) {
             </div>
 
             <div class="sbx-field">
-              <div class="sbx-field-label">Мрежова връзка:</div>
+              <div class="sbx-field-label"><i class="fas fa-tower-cell mbo-green"></i>Мрежова връзка:</div>
               <select id="opt-net-select" class="sbx-select">
                 <option value="wifi">Wi-Fi мрежа (Домашен / Училищен интернет - 30 mA)</option>
                 <option value="lte" selected>4G LTE стабилен обхват (60 mA)</option>
@@ -46,7 +50,7 @@ export function render(comp: ComponentData) {
             </div>
 
             <div class="sbx-field">
-              <div class="sbx-field-label">GPS и сателитно позициониране:</div>
+              <div class="sbx-field-label"><i class="fas fa-location-dot mbo-red"></i>GPS и сателитно позициониране:</div>
               <select id="opt-gps-select" class="sbx-select">
                 <option value="off">Изключено (0 mA)</option>
                 <option value="use" selected>Само при използване на карти (40 mA)</option>
@@ -55,41 +59,44 @@ export function render(comp: ComponentData) {
             </div>
 
             <div class="sbx-field sbx-checks">
-              <label class="sbx-check"><span>Always-On Display (Часовник на загасен екран)</span><input type="checkbox" id="opt-aod-toggle" checked></label>
-              <label class="sbx-check"><span>Фоново опресняване на приложения (Background Refresh)</span><input type="checkbox" id="opt-bg-toggle" checked></label>
-              <label class="sbx-check sbx-check-main"><span>Режим за пестене на батерия (Battery Saver)</span><input type="checkbox" id="opt-saver-toggle"></label>
+              <label class="sbx-check"><span><i class="fas fa-clock mbo-slate"></i>Always-On Display (Часовник на загасен екран)</span><input type="checkbox" id="opt-aod-toggle" checked></label>
+              <label class="sbx-check"><span><i class="fas fa-rotate mbo-slate"></i>Фоново опресняване на приложения (Background Refresh)</span><input type="checkbox" id="opt-bg-toggle" checked></label>
+            </div>
+
+            <div class="sbx-field mbo-saver-row">
+              <label class="sbx-check sbx-check-main"><span class="mbo-saver"><i class="fas fa-leaf mbo-green"></i>Режим за пестене на батерия (Battery Saver)</span><input type="checkbox" id="opt-saver-toggle"></label>
             </div>
           </div>
         </div>
 
-        <div class="sbx-screen sbx-gauge">
-          <div class="sbx-screen-body sbx-gauge-body">
-            <div class="sbx-gauge-top">
-              <span class="sbx-gauge-label">Прогноза</span>
-              <span class="sbx-chip">Капацитет: 5000 mAh</span>
-            </div>
-
+        <div class="sbx-panel">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Прогноза</span>
+            <span class="mbo-capacity">Капацитет: <strong>5000 mAh</strong></span>
+          </div>
+          <div class="sbx-panel-body mbo-gauge">
             <div class="sbx-readout">
               <div id="opt-hours-num" class="sbx-big sbx-mono">9.5 ч.</div>
-              <div class="sbx-readout-sub">приблизително време с включен екран (опростена симулация)</div>
+              <div class="sbx-readout-sub">приблизително време с включен екран</div>
             </div>
 
-            <div>
+            <div class="mbo-meter-block">
               <div class="sbx-gauge-row">
                 <span>Моментна консумация: <strong id="opt-ma-num">525 mA</strong></span>
                 <span id="opt-status-badge" class="sbx-status" data-level="normal">Умерена</span>
               </div>
-              <div class="sbx-meter"><div id="opt-gauge-bar" class="sbx-meter-fill" data-level="normal"></div></div>
+              <div class="sbx-meter sbx-meter-light"><div id="opt-gauge-bar" class="sbx-meter-fill" data-level="normal"></div></div>
             </div>
 
-            <div class="sbx-dark-note">
-              <div class="sbx-dark-note-title">Основни консуматори в момента:</div>
-              <div id="opt-breakdown-list" class="sbx-dark-note-list"></div>
+            <div class="sbx-note">
+              <div class="mbo-note-title"><i class="fas fa-fire mbo-red"></i>Основни консуматори в момента:</div>
+              <div id="opt-breakdown-list" class="mbo-note-list"></div>
             </div>
 
-            <div class="sbx-row sbx-gauge-actions">
-              <button type="button" id="opt-preset-travel" class="sbx-btn sbx-btn-dark"><span>Профил „Дълго пътуване“</span></button>
-              <button type="button" id="opt-preset-reset" class="sbx-btn sbx-btn-dark"><i class="fas fa-rotate-right"></i><span>Нулирай</span></button>
+            <div class="sbx-row">
+              <button type="button" id="opt-preset-travel" class="sbx-btn mbo-travel"><span>Профил „Дълго пътуване“</span></button>
+              <button type="button" id="opt-preset-reset" class="sbx-btn mbo-reset"><i class="fas fa-rotate-right"></i><span>Нулирай</span></button>
             </div>
           </div>
         </div>

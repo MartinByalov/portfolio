@@ -12,270 +12,67 @@ export function render(comp: ComponentData) {
   const scenarios = comp.scenarios || [];
 
   return `
-    <section id="${esc(id)}" class="component sts-card" aria-label="${esc(title)}">
+    <section id="${esc(id)}" class="component sbx sts-card" aria-label="${esc(title)}">
       <style>
-        .sts-card {
-          background: #0f172a;
-          border-radius: 16px;
-          padding: 24px;
-          color: #ffffff;
-          position: relative;
-          overflow: hidden;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-          font-family: inherit;
-        }
-
-        .sts-sim-header-bar {
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          border-radius: 12px;
-          padding: 10px 16px;
-          margin-bottom: 20px;
-        }
-
-        .sts-sim-counter-badge {
-          font-size: 0.82rem;
-          font-weight: 700;
-          color: #f8fafc;
-          background: rgba(255,255,255,0.12);
-          padding: 4px 14px;
-          border-radius: 20px;
-          white-space: nowrap;
-        }
-
-        /* Candidate Groups */
-        .sts-candidates-section {
-          margin-bottom: 24px;
-        }
-
-        .sts-cand-group {
-          margin-bottom: 16px;
-          transition: all 0.4s ease;
-        }
-
-        .sts-cand-group.locked {
-          opacity: 0.35;
-          pointer-events: none;
-          filter: grayscale(80%);
-        }
-
-        .sts-cand-group.unlocked {
-          opacity: 1;
-          pointer-events: auto;
-          filter: grayscale(0%);
-          animation: stsFadeIn 0.4s ease-out;
-        }
-
-        @keyframes stsFadeIn {
-          0% { opacity: 0.2; transform: translateY(6px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .sts-cand-label {
-          font-size: 0.82rem;
-          margin-bottom: 8px;
-          font-weight: 700;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-
-        .sts-cand-label span.status-tag {
-          font-size: 0.72rem;
-          padding: 2px 8px;
-          border-radius: 12px;
-          background: rgba(255,255,255,0.1);
-        }
-
-        .sts-cand-btns {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-
-        .sts-cand-btn {
-          background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          color: #e2e8f0;
-          border-radius: 10px;
-          padding: 10px 16px;
-          font-size: 0.86rem;
-          font-weight: 600;
-          cursor: pointer;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          transition: all 0.2s ease;
-        }
-
-        .sts-cand-btn:hover:not(:disabled) {
-          background: rgba(255, 255, 255, 0.2);
-          color: #ffffff;
-          transform: translateY(-1px);
-        }
-
-        .sts-cand-btn.btn-correct {
-          background: #059669 !important;
-          border-color: #34d399 !important;
-          color: #ffffff !important;
-        }
-
-        .sts-cand-btn.btn-incorrect {
-          background: #dc2626 !important;
-          border-color: #fca5a5 !important;
-          color: #ffffff !important;
-          animation: stsShake 0.3s ease;
-        }
-
-        @keyframes stsShake {
-          0%, 100% { transform: translateX(0); }
-          20%, 60% { transform: translateX(-6px); }
-          40%, 80% { transform: translateX(6px); }
-        }
-
-        /* Sockets Section */
-        .sts-sockets-row {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
-          position: relative;
-          z-index: 2;
-          margin-top: 10px;
-        }
-
-        @media (max-width: 640px) {
-          .sts-sockets-row {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .sts-socket {
-          background: rgba(255, 255, 255, 0.05);
-          border: 2px dashed rgba(255, 255, 255, 0.2);
-          border-radius: 12px;
-          padding: 16px;
-          text-align: center;
-          min-height: 110px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          transition: all 0.3s ease;
-        }
-
-        .sts-socket-type {
-          font-size: 0.75rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 1px;
-          margin-bottom: 8px;
-        }
-
-        .sts-socket-hw .sts-socket-type { color: #f59e0b; }
-        .sts-socket-sw .sts-socket-type { color: #38bdf8; }
-        .sts-socket-data .sts-socket-type { color: #34d399; }
-
-        .sts-socket-filled {
-          background: rgba(255, 255, 255, 0.12);
-          border-style: solid;
-        }
-
-        .sts-socket-hw.sts-socket-filled { border-color: #f59e0b; }
-        .sts-socket-sw.sts-socket-filled { border-color: #38bdf8; }
-        .sts-socket-data.sts-socket-filled { border-color: #34d399; }
-
-        .sts-socket-val {
-          font-size: 0.88rem;
-          font-weight: 600;
-          color: #f8fafc;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
-
-        /* Signal Animation Line */
-        .sts-signal-line {
-          height: 6px;
-          background: rgba(255, 255, 255, 0.1);
-          margin: 20px 0;
-          border-radius: 3px;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .sts-signal-pulse {
-          position: absolute;
-          left: 0;
-          top: 0;
-          bottom: 0;
-          width: 0%;
-          background: linear-gradient(90deg, #f59e0b, #38bdf8, #34d399);
-          border-radius: 3px;
-          transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .sts-pulse-active {
-          animation: stsGlow 1.5s infinite alternate;
-        }
-
-        @keyframes stsGlow {
-          0% { box-shadow: 0 0 6px #38bdf8; }
-          100% { box-shadow: 0 0 22px #38bdf8, 0 0 35px #34d399; }
-        }
-
-        .sts-sim-feedback {
-          margin-top: 18px;
-          padding: 16px;
-          border-radius: 12px;
-          font-size: 0.88rem;
-          line-height: 1.5;
-          display: none;
-        }
-
-        .sts-sim-feedback.success {
-          display: block;
-          background: rgba(16, 185, 129, 0.15);
-          border: 1px solid rgba(52, 211, 153, 0.4);
-          color: #a7f3d0;
-        }
-
-        .sts-sim-feedback.error {
-          display: block;
-          background: rgba(239, 68, 68, 0.15);
-          border: 1px solid rgba(248, 113, 113, 0.4);
-          color: #fca5a5;
-        }
+        .sts-card .sts-cand-group { transition: opacity 0.3s ease; }
+        .sts-card .sts-cand-group.locked { opacity: 0.45; pointer-events: none; }
+        .sts-card .sts-cand-group .sbx-label { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 0.88rem; }
+        .sts-card .sts-candidates-section { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 16px; }
+        .sts-card .sts-cand-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .sts-card .sts-cand-btn { height: 56px; padding: 0 8px; white-space: normal; line-height: 1.25; font-size: 0.8rem; }
+        .sts-card .sts-cand-btn.btn-correct { background: #059669; border-color: #059669; color: #ffffff; }
+        .sts-card .sts-cand-btn.btn-incorrect { background: #dc2626; border-color: #dc2626; color: #ffffff; animation: stsShake 0.3s ease; }
+        @keyframes stsShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+        .sts-card .sts-counter { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.75rem; font-weight: 700; }
+        .sts-card .sts-counter strong { padding: 3px 10px; background: #2563eb; color: #ffffff; border-radius: 6px; }
+        .sts-card .sts-screen-body { flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; }
+        .sts-card .sts-socket { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 8px; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; background: rgba(255, 255, 255, 0.04); color: #f8fafc; }
+        .sts-card .sts-socket-filled { background: #2a2a2a; border-color: #e2e8f0; }
+        .sts-card .sts-socket-type { display: flex; align-items: center; gap: 8px; color: rgba(248, 250, 252, 0.7); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .sts-card .sts-socket-val { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 700; }
+        .sts-card .sts-signal-line { height: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.12); border-radius: 12px; }
+        .sts-card .sts-signal-pulse { width: 0%; height: 100%; background: #ffffff; transition: width 0.8s ease; }
+        .sts-card .sts-sim-feedback { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; font-size: 0.88rem; line-height: 1.5; }
+        .sts-card .sts-sim-feedback.success { display: block; background: #d4edda; border: 1px solid #28a745; color: #155724; }
+        .sts-card .sts-sim-feedback.error { display: block; background: #f8d7da; border: 1px solid #dc3545; color: #721c24; }
       </style>
 
-      <div class="sts-candidates-section"></div>
+      <div class="lb-viz-title lb-viz-pill sbx-title">Сглобете триадата</div>
 
-      <div class="sts-sockets-row">
-        <div class="sts-socket sts-socket-hw" data-type="hardware">
-          <div class="sts-socket-type"><i class="fas fa-microchip" aria-hidden="true"></i> 1. Хардуер</div>
-          <div class="sts-socket-val">Изберете...</div>
+      <div class="sbx-cols">
+        <div class="sbx-screen">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Триада</span>
+            <span class="sts-counter">Казус: <strong><span class="sts-cur-sc-num">1</span> от ${scenarios.length}</strong></span>
+          </div>
+          <div class="sbx-screen-body sts-screen-body">
+            <div class="sts-socket sts-socket-hw" data-type="hardware">
+              <div class="sts-socket-type"><i class="fas fa-microchip" aria-hidden="true"></i> 1. Хардуер</div>
+              <div class="sts-socket-val">Изберете...</div>
+            </div>
+            <div class="sts-socket sts-socket-sw" data-type="software">
+              <div class="sts-socket-type"><i class="fas fa-code" aria-hidden="true"></i> 2. Софтуер</div>
+              <div class="sts-socket-val">Изберете...</div>
+            </div>
+            <div class="sts-socket sts-socket-data" data-type="data">
+              <div class="sts-socket-type"><i class="fas fa-database" aria-hidden="true"></i> 3. Данни</div>
+              <div class="sts-socket-val">Изберете...</div>
+            </div>
+            <div class="sts-signal-line">
+              <div class="sts-signal-pulse"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="sts-socket sts-socket-sw" data-type="software">
-          <div class="sts-socket-type"><i class="fas fa-code" aria-hidden="true"></i> 2. Софтуер</div>
-          <div class="sts-socket-val">Изберете...</div>
-        </div>
-
-        <div class="sts-socket sts-socket-data" data-type="data">
-          <div class="sts-socket-type"><i class="fas fa-database" aria-hidden="true"></i> 3. Данни</div>
-          <div class="sts-socket-val">Изберете...</div>
-        </div>
-      </div>
-
-      <div class="sts-signal-line">
-        <div class="sts-signal-pulse"></div>
-      </div>
-
-      <div class="sts-bottom-bar" style="display: flex; justify-content: flex-start; margin-top: 12px;">
-        <div class="sts-sim-counter-badge">
-          Казус <span class="sts-cur-sc-num">1</span> от ${scenarios.length}
+        <div class="sbx-panel">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Избор на компоненти</span>
+          </div>
+          <div class="sbx-panel-body">
+            <div class="sts-candidates-section"></div>
+          </div>
         </div>
       </div>
 
@@ -338,9 +135,9 @@ export function init(comp: ComponentData) {
     updateSockets();
 
     const categories = [
-      { key: 'hardware', step: 1, label: '1. Изберете Хардуерен компонент', icon: 'fas fa-microchip', color: '#f59e0b' },
-      { key: 'software', step: 2, label: '2. Изберете Софтуерен компонент', icon: 'fas fa-code', color: '#38bdf8' },
-      { key: 'data', step: 3, label: '3. Изберете Данни', icon: 'fas fa-database', color: '#34d399' }
+      { key: 'hardware', step: 1, label: '1. Изберете Хардуерен компонент', icon: 'fas fa-microchip' },
+      { key: 'software', step: 2, label: '2. Изберете Софтуерен компонент', icon: 'fas fa-code' },
+      { key: 'data', step: 3, label: '3. Изберете Данни', icon: 'fas fa-database' }
     ];
 
     function shuffleOptions(items: any) {
@@ -359,13 +156,12 @@ export function init(comp: ComponentData) {
 
       html += `
         <div class="sts-cand-group sts-cand-group-${cat.key} ${isLocked ? 'locked' : 'unlocked'}" data-key="${cat.key}" data-step="${cat.step}">
-          <div class="sts-cand-label" style="color: ${cat.color};">
-            <span><i class="${cat.icon}" aria-hidden="true"></i> ${esc(cat.label)}</span>
-            <span class="status-tag status-tag-${cat.key}">${isLocked ? 'Заключено' : 'Активно'}</span>
+          <div class="sbx-label">
+            <i class="${cat.icon}" aria-hidden="true"></i> ${esc(cat.label)}
           </div>
           <div class="sts-cand-btns">
             ${opts.map(opt => `
-              <button type="button" class="sts-cand-btn" data-cat="${cat.key}" data-step="${cat.step}" data-id="${esc(opt.id)}" data-correct="${opt.correct}">
+              <button type="button" class="sbx-btn sts-cand-btn" data-cat="${cat.key}" data-step="${cat.step}" data-id="${esc(opt.id)}" data-correct="${opt.correct}">
                 <i class="${esc(opt.icon || 'fas fa-cube')}" aria-hidden="true"></i>
                 <span>${esc(opt.text)}</span>
               </button>
@@ -425,11 +221,11 @@ export function init(comp: ComponentData) {
             </div>
             <div>${esc(sc.explanation)}</div>
             ${hasNext ? `
-              <div style="margin-top: 10px; font-size: 0.84rem; color: #34d399; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+              <div style="margin-top: 10px; font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                 <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Преминаване към Казус ${activeScenarioIndex + 2}...
               </div>
             ` : `
-              <div style="margin-top: 12px; font-weight: 700; color: #34d399; font-size: 0.95rem;">
+              <div style="margin-top: 12px; font-weight: 700; font-size: 0.95rem;">
                 <i class="fas fa-trophy" aria-hidden="true"></i> Отлично! Успешно сглобихте всички триадни вериги!
               </div>
             `}
@@ -452,8 +248,6 @@ export function init(comp: ComponentData) {
     if (groupEl) {
       groupEl.classList.remove('locked');
       groupEl.classList.add('unlocked');
-      const tag = groupEl.querySelector<HTMLElement>('.status-tag');
-      if (tag) tag.textContent = 'Активно';
     }
   }
 

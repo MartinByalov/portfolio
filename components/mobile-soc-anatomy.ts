@@ -38,7 +38,6 @@ export function render(comp: ComponentData) {
       <div class="sbx-modes">
         ${modes.map((m, idx) => `
           <button type="button" class="sbx-btn soc-mode-btn${idx === 0 ? " active" : ""}" data-mode="${m.id}">
-            <i class="${m.icon}"></i>
             <span>${esc(m.name)}</span>
           </button>
         `).join("")}

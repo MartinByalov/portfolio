@@ -15,9 +15,6 @@ export function render(comp: ComponentData) {
     {
       id: 'budget',
       name: 'Бюджетен модел',
-      subtitle: 'Базов модел за училище и комуникация',
-      badgeColor: '#10b981',
-      icon: 'fas fa-mobile-screen',
       soc: 'MediaTek Helio G85 (12nm, 8 ядра, до 2.0 GHz)',
       ram: '4 GB LPDDR4X (базова за мултитаскинг)',
       storage: '64 GB eMMC 5.1 (~250 MB/s четене)',
@@ -32,9 +29,6 @@ export function render(comp: ComponentData) {
     {
       id: 'creator',
       name: 'Мултимедиен флагман',
-      subtitle: 'За професионална фотография и 4K/8K видео',
-      badgeColor: '#8b5cf6',
-      icon: 'fas fa-camera-retro',
       soc: 'Snapdragon 8 Gen 3 / Apple A17 Pro (3-4nm, мощен NPU/ISP)',
       ram: '12 GB LPDDR5X (свръхбърза памет)',
       storage: '512 GB UFS 4.0 / NVMe (~4200 MB/s четене)',
@@ -49,9 +43,6 @@ export function render(comp: ComponentData) {
     {
       id: 'tablet',
       name: 'Образователен таблет',
-      subtitle: 'За дигитални учебници, чертане и бележки',
-      badgeColor: '#0ea5e9',
-      icon: 'fas fa-tablet-screen-button',
       soc: '8-ядрен енергоспестяващ процесор (6nm, до 2.4 GHz)',
       ram: '6 GB LPDDR4X',
       storage: '128 GB UFS 2.2 (+ слот за microSD карта до 1 TB)',
@@ -66,9 +57,6 @@ export function render(comp: ComponentData) {
     {
       id: 'gaming',
       name: 'Геймърски модел',
-      subtitle: 'Максимална графична мощ и ниска латентност',
-      badgeColor: '#ef4444',
-      icon: 'fas fa-gamepad',
       soc: 'Овърклокнат 4nm SoC с медна изпарителна камера (Vapor Chamber)',
       ram: '16 GB LPDDR5X',
       storage: '512 GB UFS 4.0',
@@ -85,121 +73,83 @@ export function render(comp: ComponentData) {
   const scenarios = [
     {
       id: 'scen-1',
-      title: '1. Видеовлогър и училищен репортер',
+      title: 'Видеовлогър и училищен репортер',
       task: 'Ани подготвя училищни видеорепортажи. Изисква се запис на 4K видео при 60 кадъра/сек, бърз монтаж на телефона и светкавично прехвърляне на 20 GB файлове към лаптоп без интернет.',
       bestDeviceId: 'creator',
       explanation: 'Правилният избор е **Мултимедийният флагман**. Защо? Защото разполага с мощен ISP за 4K видео, бърза UFS 4.0 памет за гладък монтаж и най-важното - **USB 3.2 Gen 2 порт**, който прехвърля 20 GB за по-малко от 30 секунди! Бюджетният телефон има USB 2.0 порт и същият трансфер би отнел над 9 минути.'
     },
     {
       id: 'scen-2',
-      title: '2. Математика, чертане и електронни учебници',
+      title: 'Математика, чертане и електронни учебници',
       task: 'Борис търси дигитално устройство за училище, на което да отваря едновременно PDF учебник и електронен тетрадков лист, да чертае геометрични фигури с писалка и батерията да издържа цял учебен ден.',
       bestDeviceId: 'tablet',
       explanation: 'Правилният избор е **Образователният таблет**. 11-инчовият екран дава достатъчно площ за разделен екран (Split-screen), писалката позволява прецизни математически чертежи, а голямата батерия от 7500 mAh осигурява надеждна автономност.'
     },
     {
       id: 'scen-3',
-      title: '3. Ежедневна комуникация при разумен бюджет',
+      title: 'Ежедневна комуникация при разумен бюджет',
       task: 'Калоян иска надежден телефон за ежедневни разговори, WhatsApp, чат с приятели, навигация в града и социални мрежи, като бюджетът му е ограничен до 150 €.',
       bestDeviceId: 'budget',
       explanation: 'Правилният избор е **Бюджетният модел**. За тези задачи не е необходим скъп 4nm процесор или 8K камера. 4 GB RAM и 5000 mAh батерия с енергоспестяващ IPS екран осигуряват над 1.5 дни комфортна работа на достъпна цена.'
     }
   ];
 
-  return `
-    <div id="${esc(id)}" class="mobile-device-profiler-wrapper" style="margin: 1.5rem 0; background: var(--surface-alt, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 1.5rem;">
-      <div style="margin-bottom: 1.25rem;">
-        <h3 style="margin: 0 0 0.4rem 0; font-size: 1.25rem; color: var(--text-color, #1e293b); font-weight: 700;">
-          ${esc(title)}
-        </h3>
-        ${subtitle ? `<p style="margin: 0; font-size: 0.95rem; color: var(--text-muted, #64748b); line-height: 1.5;">${esc(subtitle)}</p>` : ''}
-      </div>
+  const spec = (label: string, value: string) => `
+    <div class="sbx-note">
+      <div class="sbx-note-label">${label}</div>
+      <div class="sbx-note-value">${esc(value)}</div>
+    </div>`;
 
-      <!-- Device Tabs Navigation (All 4 on one line) -->
-      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; width: 100%;">
+  return `
+    <div id="${esc(id)}" class="mobile-device-profiler-wrapper sbx">
+      ${title ? `<div class="lb-viz-title lb-viz-pill sbx-title">${esc(title)}</div>` : ''}
+      ${subtitle ? `<p class="sbx-intro">${esc(subtitle)}</p>` : ''}
+
+      <div class="sbx-modes">
         ${devices.map((d, idx) => `
-          <button type="button" class="device-tab-btn ${idx === 0 ? 'active' : ''}" data-device="${d.id}" style="flex: 1 1 0; min-width: 0; padding: 0.65rem 0.4rem; border-radius: 10px; border: 1px solid ${idx === 0 ? 'var(--btn-sel-border)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? 'var(--btn-sel-bg)' : '#ffffff'}; color: ${idx === 0 ? 'var(--btn-sel-text)' : 'var(--text-color, #1e293b)'}; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; transition: all 0.2s ease; white-space: nowrap; text-align: center;">
-            <i class="${d.icon}" style="color: ${d.badgeColor}; flex-shrink: 0;"></i>
-            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(d.name)}</span>
-          </button>
+          <button type="button" class="sbx-btn device-tab-btn${idx === 0 ? ' active' : ''}" data-device="${d.id}">${esc(d.name)}</button>
         `).join('')}
       </div>
 
-      <!-- Device Detailed Spec Cards -->
-      <div class="device-spec-container" style="background: #ffffff; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+      <div class="sbx-panel mdp-panel">
         ${devices.map((d, idx) => `
-          <div class="device-spec-card" id="spec-${d.id}" style="display: ${idx === 0 ? 'block' : 'none'};">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
-              <div>
-                <h4 style="margin: 0; font-size: 1.15rem; color: #0f172a; font-weight: 700;">${esc(d.name)}</h4>
-                <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">${esc(d.subtitle)}</div>
-              </div>
-              <div style="background: #f8fafc; padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 0.85rem; font-weight: 700; color: #334155;">
-                Ориентировъчна цена: <span style="color: #0284c7;">${esc(d.priceIndex)}</span>
-              </div>
+          <div class="device-spec-card" data-spec="${d.id}"${idx === 0 ? '' : ' hidden'}>
+            <div class="sbx-titlebar">
+              <span class="sbx-dots"><i></i><i></i><i></i></span>
+              <span class="sbx-wintitle">${esc(d.name)}</span>
+              <span class="mdp-price">Ориентировъчна цена: <strong>${esc(d.priceIndex)}</strong></span>
             </div>
-
-            <!-- Spec Grid -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; font-size: 0.88rem;">
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
-                <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Процесор (SoC)</div>
-                <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.soc)}</div>
+            <div class="sbx-panel-body">
+              <div class="mdp-specs">
+                ${spec('Процесор (SoC)', d.soc)}
+                ${spec('Оперативна памет (RAM)', d.ram)}
+                ${spec('Вградена памет за файлове', d.storage)}
+                ${spec('Дисплей и опресняване', d.display)}
+                ${spec('Батерия и зареждане', d.battery)}
+                ${spec('USB-C порт и трансфер', d.port)}
               </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
-                <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Оперативна памет (RAM)</div>
-                <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.ram)}</div>
-              </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
-                <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Вградена памет за файлове</div>
-                <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.storage)}</div>
-              </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
-                <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Дисплей и опресняване</div>
-                <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.display)}</div>
-              </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
-                <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Батерия и зареждане</div>
-                <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.battery)}</div>
-              </div>
-              <div style="background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 8px;">
-                <div style="color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">USB-C порт и трансфер</div>
-                <div style="color: #1e293b; font-weight: 600; margin-top: 0.2rem;">${esc(d.port)}</div>
-              </div>
-            </div>
-
-            <div style="margin-top: 0.85rem; padding: 0.6rem 0.85rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 0.88rem; color: #166534;">
-              <strong>Оптимално приложение:</strong> ${esc(d.idealFor)}
+              <div class="sbx-feedback" data-level="ok"><i class="fas fa-check"></i><span><strong>Оптимално приложение:</strong> ${esc(d.idealFor)}</span></div>
             </div>
           </div>
         `).join('')}
       </div>
 
-      <!-- Interactive Scenario Challenge -->
-      <div style="background: #ffffff; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; padding: 1.25rem;">
-        <div style="font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 0.75rem;">
-          Кое устройство е най-подходящо?
-        </div>
-        
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-          ${scenarios.map((sc) => `
-            <div class="scenario-box" data-scenario="${sc.id}" style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; background: #fafafa;">
-              <div style="font-weight: 700; font-size: 0.92rem; color: #334155; margin-bottom: 0.3rem;">
-                ${esc(sc.title)}
-              </div>
-              <div style="font-size: 0.87rem; color: #475569; margin-bottom: 0.75rem; line-height: 1.45;">
-                ${esc(sc.task)}
-              </div>
-              <div style="display: flex; gap: 0.4rem; width: 100%;">
+      <div class="interactive-matching-card mdp-task-card">
+        <header class="interactive-matching-header">
+          <h3>Кое устройство е най-подходящо?</h3>
+        </header>
+          ${scenarios.map((sc, idx) => `
+            <div class="mdp-scenario">
+              <div class="mdp-head"><span class="matching-num">${idx + 1}</span><strong>${esc(sc.title)}</strong></div>
+              <p class="mdp-task">${esc(sc.task)}</p>
+              <div class="mdp-choices">
                 ${devices.map(d => `
-                  <button type="button" class="scenario-choice-btn" data-scenario="${sc.id}" data-chosen="${d.id}" data-correct="${sc.bestDeviceId}" style="flex: 1 1 0; min-width: 0; padding: 0.45rem 0.35rem; font-size: 0.8rem; font-weight: 600; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; transition: all 0.15s ease; white-space: nowrap; text-align: center; overflow: hidden; text-overflow: ellipsis;">
-                    ${esc(d.name)}
-                  </button>
+                  <button type="button" class="sbx-btn sbx-switch scenario-choice-btn" data-scenario="${sc.id}" data-chosen="${d.id}" data-correct="${sc.bestDeviceId}">${esc(d.name)}</button>
                 `).join('')}
               </div>
-              <div class="scenario-feedback" id="feedback-${sc.id}" style="display: none; margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.85rem; line-height: 1.45;"></div>
+              <div class="sbx-feedback scenario-feedback" data-feedback="${sc.id}" role="status" hidden></div>
             </div>
           `).join('')}
-        </div>
       </div>
     </div>
   `;
@@ -207,78 +157,42 @@ export function render(comp: ComponentData) {
 
 export function init(comp: ComponentData) {
   const root = document.getElementById(comp.id || 'comp-device-profiler');
-  if (!root) return;
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
 
-  // Tab switching
   const tabBtns = root.querySelectorAll<HTMLElement>('.device-tab-btn');
   const specCards = root.querySelectorAll<HTMLElement>('.device-spec-card');
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const devId = btn.getAttribute('data-device');
-      tabBtns.forEach(b => {
-        b.style.background = '#ffffff';
-        b.style.borderColor = 'var(--border-color, #e2e8f0)';
-        b.style.color = 'var(--text-color, #1e293b)';
-      });
-      btn.style.background = 'var(--btn-sel-bg)';
-      btn.style.borderColor = 'var(--btn-sel-border)';
-      btn.style.color = 'var(--btn-sel-text)';
-
-      specCards.forEach(card => {
-        card.style.display = card.id === `spec-${devId}` ? 'block' : 'none';
-      });
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      specCards.forEach(card => { card.hidden = card.getAttribute('data-spec') !== devId; });
     });
   });
 
-  // Scenario buttons
+  const explanations: Record<string, string> = {
+    'scen-1': '<strong>Отличен избор!</strong> Мултимедийният флагман разполага с UFS 4.0 за бърз 4K монтаж и <strong>USB 3.2 Gen 2 порт (до 10 Gbps)</strong>, който прехвърля 20 GB за ~25 секунди. На бюджетен модел с USB 2.0 това би отнело 9 минути.',
+    'scen-2': '<strong>Точно така!</strong> 11-инчовият екран дава нужната площ за разделяне на екрана между учебник и тетрадка, стилусът е перфектен за чертане, а батерията 7500 mAh издържа над 10 часа учене.',
+    'scen-3': '<strong>Правилен избор!</strong> За чат, WhatsApp и браузване няма нужда от скъп флагмански чип - бюджетният модел с 5000 mAh батерия изпълнява тези задачи перфектно на ниска цена.'
+  };
+
   const choiceBtns = root.querySelectorAll<HTMLElement>('.scenario-choice-btn');
   choiceBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const scenId = btn.getAttribute('data-scenario');
-      const chosen = btn.getAttribute('data-chosen');
-      const correct = btn.getAttribute('data-correct');
-      const fbBox = root.querySelector<HTMLElement>(`#feedback-${scenId}`)!;
+      const scenId = btn.getAttribute('data-scenario')!;
+      const isCorrect = btn.getAttribute('data-chosen') === btn.getAttribute('data-correct');
+      const box = root.querySelector<HTMLElement>(`[data-feedback="${scenId}"]`)!;
 
-      // Reset sibling buttons in this scenario
-      const siblingBtns = root.querySelectorAll<HTMLElement>(`.scenario-choice-btn[data-scenario="${scenId}"]`);
-      siblingBtns.forEach(b => {
-        b.style.background = '#ffffff';
-        b.style.borderColor = '#cbd5e1';
-        b.style.color = '#334155';
-      });
+      root.querySelectorAll<HTMLElement>(`.scenario-choice-btn[data-scenario="${scenId}"]`)
+        .forEach(b => b.removeAttribute('data-state'));
+      btn.setAttribute('data-state', isCorrect ? 'ok' : 'crit');
 
-      const isCorrect = chosen === correct;
-      if (isCorrect) {
-        btn.style.background = '#dcfce7';
-        btn.style.borderColor = '#22c55e';
-        btn.style.color = '#15803d';
-
-        fbBox.style.display = 'block';
-        fbBox.style.background = '#f0fdf4';
-        fbBox.style.border = '1px solid #bbf7d0';
-        fbBox.style.color = '#166534';
-        
-        let explanation = '';
-        if (scenId === 'scen-1') {
-          explanation = '<strong>Отличен избор!</strong> Мултимедийният флагман разполага с UFS 4.0 за бърз 4K монтаж и <strong>USB 3.2 Gen 2 порт (до 10 Gbps)</strong>, който прехвърля 20 GB за ~25 секунди. На бюджетен модел с USB 2.0 това би отнело 9 минути.';
-        } else if (scenId === 'scen-2') {
-          explanation = '<strong>Точно така!</strong> 11-инчовият екран дава нужната площ за разделяне на екрана между учебник и тетрадка, стилусът е перфектен за чертане, а батерията 7500 mAh издържа над 10 часа учене.';
-        } else {
-          explanation = '<strong>Правилен избор!</strong> За чат, WhatsApp и браузване няма нужда от скъп флагмански чип - бюджетният модел с 5000 mAh батерия изпълнява тези задачи перфектно на ниска цена.';
-        }
-        fbBox.innerHTML = explanation;
-      } else {
-        btn.style.background = '#fee2e2';
-        btn.style.borderColor = '#ef4444';
-        btn.style.color = '#b91c1c';
-
-        fbBox.style.display = 'block';
-        fbBox.style.background = '#fef2f2';
-        fbBox.style.border = '1px solid #fecaca';
-        fbBox.style.color = '#991b1b';
-        fbBox.innerHTML = '<strong>Не съвсем.</strong> Проверете изискванията за скорост на пренос (USB стандарт), размер на екрана или бюджета и опитайте отново.';
-      }
+      box.hidden = false;
+      box.setAttribute('data-level', isCorrect ? 'ok' : 'crit');
+      box.innerHTML = isCorrect
+        ? `<i class="fas fa-check"></i><span>${explanations[scenId]}</span>`
+        : '<i class="fas fa-triangle-exclamation"></i><span><strong>Не съвсем.</strong> Проверете изискванията за скорост на пренос (USB стандарт), размер на екрана или бюджета и опитайте отново.</span>';
     });
   });
 }

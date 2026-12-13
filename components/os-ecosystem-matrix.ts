@@ -12,7 +12,7 @@ const osList = [
     name: 'Microsoft Windows',
     badge: 'Десктоп & Гейминг Лидер',
     icon: 'fab fa-windows',
-    color: '#0078d4',
+    color: '#2563eb',
     maker: 'Microsoft',
     license: 'Проприетарен (Платен лиценз)',
     market: 'около 2/3 от настолните компютри',
@@ -25,7 +25,7 @@ const osList = [
     name: 'GNU / Linux',
     badge: 'Сървъри, Облак & Отворен код',
     icon: 'fab fa-linux',
-    color: '#f59e0b',
+    color: '#d97706',
     maker: 'Линус Торвалдс & Отворена общност',
     license: 'Свободен софтуер с отворен код (GPL)',
     market: 'над 60% от уеб сайтовете и всички суперкомпютри в TOP500',
@@ -38,7 +38,7 @@ const osList = [
     name: 'Apple macOS',
     badge: 'Креативност & Премиум дизайн',
     icon: 'fab fa-apple',
-    color: '#1e293b',
+    color: '#475569',
     maker: 'Apple Inc.',
     license: 'Проприетарен (Включен в Mac хардуера)',
     market: 'над 15% от настолните компютри',
@@ -51,7 +51,7 @@ const osList = [
     name: 'Google Android',
     badge: 'Мобилен лидер на планетата',
     icon: 'fab fa-android',
-    color: '#10b981',
+    color: '#059669',
     maker: 'Google / OHA',
     license: 'Отворен код (AOSP) + Google услуги',
     market: 'около 2/3 от смартфоните в света',
@@ -64,7 +64,7 @@ const osList = [
     name: 'Apple iOS',
     badge: 'Сигурност & Мобилна екосистема',
     icon: 'fas fa-mobile-screen',
-    color: '#6366f1',
+    color: '#db2777',
     maker: 'Apple Inc.',
     license: 'Проприетарен (Затворена екосистема)',
     market: 'около 1/3 от смартфоните (лидер в САЩ)',
@@ -116,10 +116,8 @@ export function render(comp: ComponentData) {
 
   return `
     <div id="${esc(id)}" class="os-ecosystem-matrix">
-      <div class="os-matrix-header">
-        <h3>${esc(title)}</h3>
-        <p>${esc(subtitle)}</p>
-      </div>
+      <div class="lb-viz-title lb-viz-pill">${esc(title)}</div>
+      <p class="os-matrix-intro">${esc(subtitle)}</p>
 
       <!-- Filter Controls -->
       <div class="os-matrix-filters">
@@ -148,7 +146,7 @@ export function render(comp: ComponentData) {
             </div>
             <div class="os-card-desc">
               <div class="os-desc-block strength">
-                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-check"></i>
                 <span>${esc(os.strengths)}</span>
               </div>
               <div class="os-desc-block limit">
@@ -162,13 +160,8 @@ export function render(comp: ComponentData) {
 
       <!-- Consultant Mission Interactive Section -->
       <div class="os-consultant-section">
-        <div class="os-consultant-head">
-          <div class="os-consultant-icon"><i class="fas fa-user-tie"></i></div>
-          <div>
-            <h4>Мисия: ИТ Консултант - Изберете правилната ОС за клиента</h4>
-            <p>Прочетете изискванията на клиента и посочете най-подходящата операционна система:</p>
-          </div>
-        </div>
+        <div class="lb-viz-title lb-viz-pill">Мисия: ИТ Консултант - Изберете правилната ОС за клиента</div>
+        <p class="os-matrix-intro">Прочетете изискванията на клиента и посочете най-подходящата операционна система:</p>
 
         <div class="os-case-selector">
           ${consultantCases.map((c, i) => `
@@ -276,17 +269,9 @@ export function init(comp: ComponentData) {
       });
 
       if (feedbackBox) {
-        feedbackBox.style.display = 'block';
+        feedbackBox.style.display = 'flex';
         feedbackBox.className = `os-case-feedback ${isCorrect ? 'correct' : 'wrong'}`;
-        feedbackBox.innerHTML = `
-          <div style="display:flex; align-items:flex-start; gap:0.75rem;">
-            <i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-triangle-exclamation'}" style="font-size:1.4rem; margin-top:0.2rem;"></i>
-            <div>
-              <strong>${isCorrect ? 'Отличен избор!' : 'Не съвсем подходящо за тези изисквания.'}</strong>
-              <p style="margin:0.25rem 0 0 0; font-size:0.92rem; line-height:1.5;">${c.explanation}</p>
-            </div>
-          </div>
-        `;
+        feedbackBox.innerHTML = `<i class="fas ${isCorrect ? 'fa-check' : 'fa-triangle-exclamation'}"></i><span><strong>${isCorrect ? 'Отличен избор!' : 'Не съвсем подходящо за тези изисквания.'}</strong> ${c.explanation}</span>`;
       }
     });
   });

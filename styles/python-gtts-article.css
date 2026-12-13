@@ -271,9 +271,9 @@
 
 .python-gtts-article .pg-ed-dots { display: flex; gap: 6px; }
 .python-gtts-article .pg-ed-dot { width: 10px; height: 10px; border-radius: 50%; }
-.python-gtts-article .pg-d-r { background: #f87171; }
-.python-gtts-article .pg-d-y { background: #fbbf24; }
-.python-gtts-article .pg-d-g { background: #34d399; }
+.python-gtts-article .pg-d-r { background: #dc2626; }
+.python-gtts-article .pg-d-y { background: #f17a3e; }
+.python-gtts-article .pg-d-g { background: #059669; }
 .python-gtts-article .pg-ed-fname { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94a3b8; }
 
 .python-gtts-article textarea.pg-editor {

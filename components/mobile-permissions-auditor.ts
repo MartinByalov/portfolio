@@ -15,8 +15,6 @@ export function render(comp: ComponentData) {
       id: 'torch',
       name: 'Super Bright Torch (Безплатно фенерче)',
       category: 'Инструменти',
-      icon: 'fas fa-lightbulb',
-      iconColor: '#eab308',
       initialScore: 90,
       initialLevel: 'danger',
       description: 'Популярно безплатно фенерче, изтеглено от неофициален магазин или съмнителен уебсайт.',
@@ -32,8 +30,6 @@ export function render(comp: ComponentData) {
       id: 'photofx',
       name: 'PhotoFX Studio (Фоторедактор)',
       category: 'Фотография и видео',
-      icon: 'fas fa-camera',
-      iconColor: '#ec4899',
       initialScore: 55,
       initialLevel: 'warning',
       description: 'Приложение за добавяне на ефекти, филтри и рамки към направените снимки.',
@@ -48,8 +44,6 @@ export function render(comp: ComponentData) {
       id: 'calc',
       name: 'Simple Calc Pro (Офлайн калкулатор)',
       category: 'Производителност',
-      icon: 'fas fa-calculator',
-      iconColor: '#0284c7',
       initialScore: 65,
       initialLevel: 'danger',
       description: 'Математически калкулатор за пресмятане на проценти, дроби и функции.',
@@ -63,8 +57,6 @@ export function render(comp: ComponentData) {
       id: 'maps',
       name: 'City Bike Navigator (Градски карти)',
       category: 'Пътуване и навигация',
-      icon: 'fas fa-map-location-dot',
-      iconColor: '#10b981',
       initialScore: 35,
       initialLevel: 'warning',
       description: 'Навигатор за велосипедни алеи и пешеходни маршрути.',
@@ -78,96 +70,52 @@ export function render(comp: ComponentData) {
   ];
 
   return `
-    <div id="${esc(id)}" class="mobile-perms-auditor-wrapper" style="margin: 1.5rem 0; background: var(--surface-alt, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 1.5rem;">
-      <div class="perms-auditor-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem;">
-        <h3 style="margin: 0 0 0.4rem 0; font-size: 1.25rem; color: var(--text-color, #1e293b); font-weight: 700;">
-          ${esc(title)}
-        </h3>
-        <div class="risk-gauge-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.6rem 1rem; text-align: right; min-width: 200px; flex-shrink: 0;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #64748b;">Ниво на заплаха (Risk Score)</div>
-          <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-top: 0.2rem;">
-            <span class="risk-score-value" style="font-size: 1.4rem; font-weight: 800; font-family: monospace; color: #dc2626;">0</span>
-            <span class="risk-badge" style="font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 6px; background: #fee2e2; color: #b91c1c;">Изчисляване...</span>
-              </div>
-            </div>
-      </div>
+    <div id="${esc(id)}" class="mobile-perms-auditor-wrapper sbx">
+      ${title ? `<div class="lb-viz-title lb-viz-pill sbx-title">${esc(title)}</div>` : ''}
 
-      <!-- App Selection Selector -->
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.25rem;">
+      <div class="mpa-apps">
         ${apps.map((app, idx) => `
-          <button type="button" class="perm-app-btn ${idx === 0 ? 'active' : ''}" data-app="${app.id}" style="width: 100%; min-height: 58px; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid ${idx === 0 ? 'var(--btn-sel-border)' : 'var(--border-color, #e2e8f0)'}; background: ${idx === 0 ? 'var(--btn-sel-bg)' : '#ffffff'}; color: ${idx === 0 ? 'var(--btn-sel-text)' : 'var(--text-color, #1e293b)'}; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease; text-align: left;">
-            <i class="${app.icon}" style="color: ${app.iconColor};"></i>
-            <span>${esc(app.name)}</span>
-          </button>
+          <button type="button" class="sbx-btn sbx-switch perm-app-btn${idx === 0 ? ' active' : ''}" data-app="${app.id}">${esc(app.name)}</button>
         `).join('')}
       </div>
 
-      <!-- App Auditing Workstation -->
-      <div class="perm-workstation" style="background: #ffffff; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+      <div class="sbx-panel">
         ${apps.map((app, idx) => `
-          <div class="perm-app-card" id="${esc(id)}-perm-card-${app.id}" data-app-card="${app.id}" style="display: ${idx === 0 ? 'block' : 'none'};">
-            
-            <!-- App Header & Risk Meter -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f5f9;">
-              <div>
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <div style="width: 36px; height: 36px; border-radius: 8px; background: ${app.iconColor}15; color: ${app.iconColor}; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
-                    <i class="${app.icon}"></i>
-                  </div>
-                  <div>
-                    <h4 style="margin: 0; font-size: 1.1rem; color: #0f172a; font-weight: 700;">${esc(app.name)}</h4>
-                    <span style="font-size: 0.8rem; color: #64748b;">Категория: ${esc(app.category)}</span>
-                  </div>
-                </div>
-                <div style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">${esc(app.description)}</div>
+          <div class="perm-app-card" data-app-card="${app.id}"${idx === 0 ? '' : ' hidden'}>
+            <div class="sbx-titlebar">
+              <span class="sbx-dots"><i></i><i></i><i></i></span>
+              <span class="sbx-wintitle">${esc(app.name)}</span>
+              <span class="mpa-risk">
+                <span class="mpa-score">Ниво на заплаха (Risk Score): <strong class="risk-score-value sbx-mono">0</strong></span>
+              </span>
+            </div>
+            <div class="sbx-panel-body">
+              <p class="mpa-desc">${esc(app.description)} <span>Категория: ${esc(app.category)}</span></p>
+              <div class="mpa-head">Искани системни разрешения (Включете/Изключете за тестване на сигурността):</div>
+              <div class="mpa-list">
+                ${app.permissions.map(p => `
+                  <label class="sbx-note mpa-row">
+                    <span>
+                      <span class="mpa-name">${esc(p.name)}<span class="mpa-badge" data-level="${p.legit ? 'ok' : 'crit'}">${p.legit ? 'Легитимно' : 'Опасно'}</span></span>
+                      <span class="mpa-note">${esc(p.note)}</span>
+                    </span>
+                    <input type="checkbox" class="perm-checkbox" data-risk="${p.risk}" data-legit="${p.legit}" data-permission-name="${esc(p.name)}" ${p.defaultChecked ? 'checked' : ''}>
+                  </label>
+                `).join('')}
               </div>
+              <div class="sbx-feedback auditor-advice-box" role="status"></div>
             </div>
-
-            <!-- Permission Checklist -->
-            <div style="font-size: 0.88rem; font-weight: 700; color: #334155; margin-bottom: 0.75rem; text-transform: uppercase;">
-              Искани системни разрешения (Включете/Изключете за тестване на сигурността):
-            </div>
-
-            <div class="perms-list" style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.25rem;">
-              ${app.permissions.map(p => `
-                <div class="perm-row" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.75rem; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;">
-                  <div style="flex: 1;">
-                    <div style="display: flex; align-items: center; gap: 0.45rem;">
-                      <span style="font-weight: 600; color: #1e293b; font-size: 0.9rem;">${esc(p.name)}</span>
-                      ${p.legit 
-                        ? `<span style="font-size: 0.7rem; font-weight: 700; background: #dcfce7; color: #15803d; padding: 0.1rem 0.4rem; border-radius: 4px;">Легитимно</span>`
-                        : `<span style="font-size: 0.7rem; font-weight: 700; background: #fee2e2; color: #b91c1c; padding: 0.1rem 0.4rem; border-radius: 4px;">Опасно</span>`
-                      }
-                    </div>
-                    <div style="font-size: 0.82rem; color: #64748b; margin-top: 0.2rem; line-height: 1.4;">
-                      ${esc(p.note)}
-                    </div>
-                  </div>
-                  <div>
-                    <label class="switch-label" style="display: inline-flex; align-items: center; cursor: pointer;">
-                      <input type="checkbox" class="perm-checkbox" data-risk="${p.risk}" data-legit="${p.legit}" data-permission-name="${esc(p.name)}" ${p.defaultChecked ? 'checked' : ''} style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer;">
-                    </label>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-
-            <!-- Auditor Advice Box -->
-            <div class="auditor-advice-box" style="padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.88rem; line-height: 1.45; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;">
-              <!-- Dynamically updated advice -->
-            </div>
-
           </div>
         `).join('')}
       </div>
-
     </div>
   `;
 }
 
 export function init(comp: ComponentData) {
   const root = document.getElementById(comp.id || 'comp-perms-auditor')!;
-  if (!root) return;
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
 
   // Tab switching
   const appBtns = root.querySelectorAll<HTMLElement>('.perm-app-btn');
@@ -187,56 +135,28 @@ export function init(comp: ComponentData) {
       }
     });
 
-    const scoreVal = root.querySelector<HTMLElement>('.risk-score-value');
-    const badge = root.querySelector<HTMLElement>('.risk-badge');
+    const scoreVal = card.querySelector('.risk-score-value');
     const adviceBox = card.querySelector('.auditor-advice-box');
 
     const riskScore = Math.min(100, totalScore);
     const count = activeUnjustifiedPermissions.length;
     if (scoreVal) scoreVal.textContent = `${riskScore}/100`;
 
-    if (count === 0) {
-      if (scoreVal) scoreVal.style.color = '#16a34a';
-      if (badge) {
-        badge.textContent = 'Безопасно ниво';
-        badge.style.background = '#dcfce7';
-        badge.style.color = '#15803d';
-      }
-      if (adviceBox) {
-        adviceBox.style.background = '#f0fdf4';
-        adviceBox.style.border = '1px solid #bbf7d0';
-        adviceBox.style.color = '#166534';
-        adviceBox.innerHTML = '<strong>Отличен одит:</strong> Приложението има само необходимите му функционални права. Личните ви данни и сензори са защитени!';
-      }
-    } else if (riskScore <= 45) {
-      if (scoreVal) scoreVal.style.color = '#d97706';
-      if (badge) {
-        badge.textContent = 'Умерено предупреждение';
-        badge.style.background = '#fef3c7';
-        badge.style.color = '#b45309';
-      }
-      if (adviceBox) {
-        adviceBox.style.background = '#fffbeb';
-        adviceBox.style.border = '1px solid #fde68a';
-        adviceBox.style.color = '#92400e';
-        const permissionList = activeUnjustifiedPermissions.join(', ');
-        adviceBox.innerHTML = `<strong>Внимание:</strong> ${count === 1 ? 'Активно е едно неоправдано разрешение' : `Активни са ${count} неоправдани разрешения`}: ${esc(permissionList)}. Препоръчва се да ${count === 1 ? 'го' : 'ги'} деактивирате от системните настройки.`;
-      }
-    } else {
-      if (scoreVal) scoreVal.style.color = '#dc2626';
-      if (badge) {
-        badge.textContent = 'Критичен риск!';
-        badge.style.background = '#fee2e2';
-        badge.style.color = '#b91c1c';
-      }
-      if (adviceBox) {
-        adviceBox.style.background = '#fef2f2';
-        adviceBox.style.border = '1px solid #fecaca';
-        adviceBox.style.color = '#991b1b';
-        const permissionList = activeUnjustifiedPermissions.join(', ');
-        adviceBox.innerHTML = `<strong>Критична заплаха:</strong> ${count === 1 ? 'Активно е едно неоправдано разрешение' : `Активни са ${count} неоправдани разрешения`}: ${esc(permissionList)}. Отнемете ${count === 1 ? 'го' : 'ги'} от системните настройки, а ако приложението не работи безопасно без тях, го деинсталирайте.`;
-      }
-    }
+    const level = count === 0 ? 'ok' : riskScore <= 45 ? 'high' : 'crit';
+    card.querySelector('.mpa-score')?.setAttribute('data-level', level);
+    if (!adviceBox) return;
+
+    const permissionList = activeUnjustifiedPermissions.join(', ');
+    const active = count === 1 ? 'Активно е едно неоправдано разрешение' : `Активни са ${count} неоправдани разрешения`;
+    const them = count === 1 ? 'го' : 'ги';
+    const text = level === 'ok'
+      ? '<strong>Отличен одит:</strong> Приложението има само необходимите му функционални права. Личните ви данни и сензори са защитени!'
+      : level === 'high'
+        ? `${active}: ${esc(permissionList)}. Препоръчва се да ${them} деактивирате от системните настройки.`
+        : `<strong>Критична заплаха:</strong> ${active}: ${esc(permissionList)}. Отнемете ${them} от системните настройки, а ако приложението не работи безопасно без тях, го деинсталирайте.`;
+    const icon = level === 'ok' ? 'fa-check' : level === 'high' ? 'fa-circle-exclamation' : 'fa-triangle-exclamation';
+    adviceBox.setAttribute('data-level', level);
+    adviceBox.innerHTML = `<i class="fas ${icon}"></i><span>${text}</span>`;
   }
 
   // Keep a single score source of truth across all permission toggles including dynamic cards
@@ -253,18 +173,8 @@ export function init(comp: ComponentData) {
   appBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const appId = btn.getAttribute('data-app');
-      appBtns.forEach(b => {
-        b.style.background = '#ffffff';
-        b.style.borderColor = 'var(--border-color, #e2e8f0)';
-        b.style.color = 'var(--text-color, #1e293b)';
-      });
-      btn.style.background = 'var(--btn-sel-bg)';
-      btn.style.borderColor = 'var(--btn-sel-border)';
-      btn.style.color = 'var(--btn-sel-text)';
-
-      appCards.forEach(card => {
-        card.style.display = card.getAttribute('data-app-card') === appId ? 'block' : 'none';
-      });
+      appBtns.forEach(b => b.classList.toggle('active', b === btn));
+      appCards.forEach(card => { card.hidden = card.getAttribute('data-app-card') !== appId; });
       const nextCard = root.querySelector<HTMLElement>(`.perm-app-card[data-app-card="${appId}"]`);
       if (nextCard) {
         selectedCard = nextCard;

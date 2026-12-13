@@ -111,7 +111,7 @@
   inset: 0;
   background-image:
     linear-gradient(180deg, rgba(14, 22, 18, 0.08) 0%, rgba(14, 22, 18, 0.80) 62%, #0e1612 100%),
-    url('/blog/sprite-gear/cover.webp');
+    url('https://it-media-assets.pages.dev/blog/sprite-gear/cover.webp');
   background-size: cover;
   background-position: center 20%;
   background-repeat: no-repeat;
@@ -893,7 +893,7 @@
   width: 34px;
   height: 34px;
   border-radius: 0;
-  background-image: url('/blog/sprite-gear/runtime/ui/skill_icons.webp');
+  background-image: url('https://it-media-assets.pages.dev/blog/sprite-gear/runtime/ui/skill_icons.webp');
   background-size: 510px 272px;
   background-position: calc(var(--ico-x, 0) * -34px) calc(var(--ico-y, 0) * -34px);
   background-repeat: no-repeat;

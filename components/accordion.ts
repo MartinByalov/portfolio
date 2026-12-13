@@ -167,7 +167,7 @@ function renderVizBlock(b: any) {
 function renderBesideBlock(b: any): string {
   const body: string = (b.body || []).map(renderBlock).join('');
   const media: string = b.media ? renderBlock(b.media) : '';
-  return '<div class="lb-beside"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
+  return '<div class="lb-beside"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + (b.minShare ? ' data-min-share="' + Number(b.minShare) + '"' : '') + '>'
     + '<div class="lb-beside-main">' + body + '</div>'
     + '<div class="lb-beside-media">' + media + '</div>'
     + '</div>';
@@ -185,7 +185,7 @@ function fitBeside(el: HTMLElement) {
     lastWidth = width;
     el.style.removeProperty('--beside-media');
     let best = 0, bestDiff = Infinity;
-    for (let share = 0.36; share <= 0.58; share += 0.01) {
+    for (let share = Number(el.dataset.minShare) || 0.36; share <= 0.58; share += 0.01) {
       const px = Math.round(width * share);
       el.style.setProperty('--beside-media', px + 'px');
       const diff = Math.abs(main.offsetHeight - media.offsetHeight);

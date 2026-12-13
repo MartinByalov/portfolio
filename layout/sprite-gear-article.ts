@@ -2,8 +2,9 @@
 // Python asset/VFX pipelines, and embedded web studio. Uses real exported sprites and assets from the project.
 import { snippet, escapeHtml, legend, section, summary, block, list, callout } from './game-article-parts.js';
 import { SpriteGearDemoController } from './sprite-gear-demos.js';
+import { resolveMediaUrl } from '../utils/media.js';
 
-const ASSET_BASE = '/blog/sprite-gear';
+const ASSET_BASE = resolveMediaUrl('blog/sprite-gear');
 const demoController = new SpriteGearDemoController();
 
 export function cleanupSpriteGearArticle() {

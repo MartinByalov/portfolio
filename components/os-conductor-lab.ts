@@ -95,221 +95,55 @@ export function render(comp: ComponentData) {
   const subsystems = comp.subsystems || DEFAULT_SUBSYSTEMS;
 
   return `
-    <section id="${esc(id)}" class="component osc-container" aria-label="${esc(title)}">
+    <section id="${esc(id)}" class="component sbx osc-container" aria-label="${esc(title)}">
       <style>
-        .osc-container {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 16px;
-          padding: 24px;
-          margin: 20px 0;
-          box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-          font-family: inherit;
-        }
-
-        .osc-header {
-          margin-bottom: 20px;
-          text-align: center;
-        }
-
-        .osc-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin: 0;
-        }
-
-        /* Active Event Board */
-        .osc-event-card {
-          background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-          border: 2px solid #e2e8f0;
-          border-radius: 14px;
-          padding: 20px;
-          margin-bottom: 22px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-          transition: all 0.3s ease;
-          position: relative;
-        }
-
-        .osc-event-text {
-          font-size: 1.05rem;
-          font-weight: 600;
-          color: #1e293b;
-          line-height: 1.5;
-          margin-bottom: 12px;
-        }
-
-        .osc-event-question {
-          font-size: 0.88rem;
-          font-weight: 700;
-          color: #0369a1;
-          background: #f0f9ff;
-
-          padding: 8px 12px;
-          border-radius: 0 8px 8px 0;
-          margin-bottom: 0;
-        }
-
-        /* Targets Grid */
-        .osc-targets-title {
-          font-size: 0.85rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          color: #64748b;
-          margin-bottom: 10px;
-        }
-
-        .osc-targets-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 12px;
-          margin-bottom: 18px;
-        }
-
-        .osc-target-btn {
-          background: #ffffff;
-          border: 2px solid #e2e8f0;
-          border-radius: 12px;
-          padding: 14px;
-          text-align: left;
-          cursor: pointer;
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          transition: all 0.2s ease;
-          position: relative;
-        }
-
-        .osc-target-btn:hover:not(:disabled) {
-          border-color: var(--btn-sel-border);
-          background: #f8fafc;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
-        }
-
-        .osc-target-header {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-weight: 700;
-          font-size: 0.92rem;
-          color: #1e293b;
-        }
-
-        .osc-target-desc {
-          font-size: 0.76rem;
-          color: #64748b;
-          line-height: 1.35;
-        }
-
-        .osc-target-btn.btn-correct {
-          background: #ecfdf5 !important;
-          border-color: #10b981 !important;
-          box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
-        }
-
-        .osc-target-btn.btn-correct .osc-target-header {
-          color: #047857 !important;
-        }
-
-        .osc-target-btn.btn-wrong {
-          background: #fef2f2 !important;
-          border-color: #ef4444 !important;
-          animation: oscShake 0.4s ease;
-        }
-
-        .osc-target-btn.btn-wrong .osc-target-header {
-          color: #b91c1c !important;
-        }
-
-        @keyframes oscShake {
-          0%, 100% { transform: translateX(0); }
-          20%, 60% { transform: translateX(-6px); }
-          40%, 80% { transform: translateX(6px); }
-        }
-
-        /* Bottom Progress Meter */
-        .osc-progress-bar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
-          border-radius: 12px;
-          padding: 10px 16px;
-          margin-top: 20px;
-        }
-
-        .osc-progress-stat {
-          font-size: 0.84rem;
-          font-weight: 700;
-          color: #334155;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-
-        .osc-dots {
-          display: flex;
-          gap: 6px;
-        }
-
-        .osc-dot {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          background: #cbd5e1;
-          transition: all 0.3s ease;
-        }
-
-        .osc-dot.current {
-          background: #3b82f6;
-          box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
-          transform: scale(1.2);
-        }
-
-        .osc-dot.done {
-          background: #10b981;
-        }
+        .osc-container .sbx-screen-body { flex-direction: column; align-items: stretch; justify-content: center; gap: 16px; padding: 24px; }
+        .osc-container .osc-event-text { color: #f8fafc; font-size: 1.05rem; font-weight: 600; line-height: 1.6; }
+        .osc-container .osc-event-question { padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: #f8fafc; font-size: 0.92rem; font-weight: 700; line-height: 1.5; }
+        .osc-container .osc-counter { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.75rem; font-weight: 700; }
+        .osc-container .osc-counter strong { padding: 3px 10px; border-radius: 6px; background: #2563eb; color: #ffffff; }
+        .osc-container .osc-targets-grid { display: grid; grid-auto-rows: 1fr; gap: 8px; }
+        .osc-container .osc-target-btn { justify-content: flex-start; gap: 12px; height: auto; min-height: 56px; padding: 8px 14px; text-align: left; white-space: normal; }
+        .osc-container .osc-target-btn i { width: 20px; flex-shrink: 0; font-size: 1.1rem; text-align: center; }
+        .osc-container .osc-target-header { display: block; font-size: 0.88rem; font-weight: 700; }
+        .osc-container .osc-target-desc { display: block; color: var(--text-muted, #64748b); font-size: 0.76rem; font-weight: 500; line-height: 1.35; }
+        .osc-container .osc-target-btn.btn-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .osc-container .osc-target-btn.btn-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; animation: oscShake 0.4s ease; }
+        @keyframes oscShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
       </style>
 
-      ${title ? `
-      <div class="osc-header">
-        <h3 class="osc-title">${esc(title)}</h3>
-      </div>
-      ` : ''}
+      <div class="lb-viz-title lb-viz-pill sbx-title">Изберете подсистемата</div>
 
-      <!-- Play Screen -->
-      <div class="osc-play-screen">
-        <div class="osc-event-card">
-          <div class="osc-event-text"></div>
-          <div class="osc-event-question"></div>
-        </div>
-
-        <div class="osc-targets-title">
-          Изберете подсистемата, която обработва тази заявка:
-        </div>
-
-        <div class="osc-targets-grid">
-          ${subsystems.map((sub: any) => `
-            <button type="button" class="osc-target-btn" data-target="${esc(sub.id)}" style="--accent: ${sub.color};">
-              <div class="osc-target-header">
-                <i class="${esc(sub.icon)}" style="color: ${sub.color};" aria-hidden="true"></i>
-                <span>${esc(sub.label)}</span>
-              </div>
-              <div class="osc-target-desc">${esc(sub.sublabel)}</div>
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- Bottom Progress Meter -->
-        <div class="osc-progress-bar">
-          <div class="osc-progress-stat">
-            Системна заявка <span class="osc-cur-idx">1</span> от ${events.length}
+      <div class="sbx-cols">
+        <div class="sbx-screen">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Системна заявка</span>
+            <span class="osc-counter">Заявка: <strong><span class="osc-cur-idx">1</span> от ${events.length}</strong></span>
           </div>
-          <div class="osc-dots">
-            ${events.map((_: any, i: number) => `<span class="osc-dot ${i === 0 ? 'current' : ''}" data-idx="${i}"></span>`).join('')}
+          <div class="sbx-screen-body">
+            <div class="osc-event-text"></div>
+            <div class="osc-event-question"></div>
+          </div>
+        </div>
+
+        <div class="sbx-panel">
+          <div class="sbx-titlebar">
+            <span class="sbx-dots"><i></i><i></i><i></i></span>
+            <span class="sbx-wintitle">Дялове на операционната система</span>
+          </div>
+          <div class="sbx-panel-body">
+            <div class="osc-targets-grid">
+              ${subsystems.map((sub: any) => `
+                <button type="button" class="sbx-btn osc-target-btn" data-target="${esc(sub.id)}">
+                  <i class="${esc(sub.icon)}" aria-hidden="true"></i>
+                  <span>
+                    <span class="osc-target-header">${esc(sub.label)}</span>
+                    <span class="osc-target-desc">${esc(sub.sublabel)}</span>
+                  </span>
+                </button>
+              `).join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -354,7 +188,7 @@ export function init(comp: ComponentData) {
     questionEl.textContent = ev.question;
 
     targetBtns.forEach(btn => {
-      btn.className = 'osc-target-btn';
+      btn.className = 'sbx-btn osc-target-btn';
       btn.disabled = false;
     });
   }
@@ -395,7 +229,7 @@ export function init(comp: ComponentData) {
       questionEl.style.display = 'none';
       targetBtns.forEach(btn => {
         btn.disabled = true;
-        btn.className = 'osc-target-btn';
+        btn.className = 'sbx-btn osc-target-btn';
       });
     }
   }

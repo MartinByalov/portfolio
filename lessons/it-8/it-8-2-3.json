@@ -34,6 +34,7 @@
             {
               "type": "beside",
               "id": "os-layers-beside",
+              "minShare": 0.45,
               "body": [
                 {
                   "type": "text",
@@ -149,8 +150,7 @@
                   "content": [
                     {
                       "type": "os-terminal-lab",
-                      "id": "comp-terminal-lab",
-                      "title": "Една задача, два интерфейса"
+                      "id": "comp-terminal-lab"
                     }
                   ]
                 }
@@ -192,6 +192,7 @@
             {
               "type": "image-placeholder",
               "id": "img-kernel-subsystems-diagram",
+              "fill": true,
               "label": "Ядрото (Kernel) и четирите ключови подсистеми",
               "src": "it-8/it-8-2-3/kernel-subsystems-diagram.webp",
               "icon": "fas fa-microchip"
@@ -305,6 +306,7 @@
             {
               "type": "image-placeholder",
               "id": "img-os-families-comparison",
+              "fill": true,
               "label": "Съвременни операционни среди",
               "src": "it-8/it-8-2-3/os-families-overview.webp",
               "icon": "fas fa-display"

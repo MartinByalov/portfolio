@@ -3,7 +3,9 @@
 // 2. Full playable 2D Raid Arena (procedural arena, Y-sort, boss telegraphs, 4 classes/specs, keyboard Q/W/E/R + Spells menu, real VFX)
 // 3. Real Canvas 2D Studio Gear Compositor (gear_pipeline.js logic over real sprite atlases & sockets.json)
 
-const ASSET_BASE = '/blog/sprite-gear';
+import { resolveMediaUrl } from '../utils/media.js';
+
+const ASSET_BASE = resolveMediaUrl('blog/sprite-gear');
 const RT = `${ASSET_BASE}/runtime`;
 
 export interface AbilityDef {
@@ -172,6 +174,7 @@ function loadImg(url: string, onLoad?: () => void): HTMLImageElement {
   let im = imgCache.get(url);
   if (!im) {
     im = new Image();
+    im.crossOrigin = 'anonymous'; // the canvas reads pixels of pictures from the media site
     im.src = url;
     if (onLoad) im.addEventListener('load', onLoad, { once: true });
     imgCache.set(url, im);
@@ -299,7 +302,7 @@ class RigHeroEngine {
   ready = false;
 
   async init(signal: AbortSignal) {
-    const rigbyUrl = `${RT}/rigby2d/index.js`;
+    const rigbyUrl = '../vendor/rigby2d/index.js';
     const [rigby, d, u, r, l, cat] = await Promise.all([
       import(rigbyUrl),
       fetch(`${RT}/rig/hero_down.json`, { signal }).then(res => res.json()),

@@ -36,6 +36,18 @@ interface Course {
 
 let catalogCache: any = null;
 
+// What the visitor was looking at before a refresh
+interface SavedView {
+  hash: string;
+  open: boolean[];
+  id: string;
+  top: number;
+  y: number;
+}
+
+const VIEW_KEY = 'platform-view';
+let pendingView: SavedView | null = null;
+
 async function getCatalog() {
   if (!catalogCache) {
     const res = await fetch('data/catalog.json');
@@ -420,7 +432,7 @@ async function route() {
 
   window.scrollTo(0, 0);
   // "#/lesson/<course>/<lesson>/<element id>" opens the lesson at that element
-  if (parts[0] === 'lesson' && parts[3]) revealLessonElement(parts[3]);
+  if (parts[0] === 'lesson' && parts[3] && !pendingView) revealLessonElement(parts[3]);
 }
 
 // Opens the accordion items that hide the element and keeps it under the header while the pictures load
@@ -434,7 +446,11 @@ function revealLessonElement(id: string) {
   }
   closed.forEach(item => item.querySelector<HTMLElement>('.accordion-header')!.click());
 
-  const scroll = () => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80);
+  keepScrolled(() => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80));
+}
+
+// Repeats the scrolling while the page changes its height, for example when pictures arrive
+function keepScrolled(scroll: () => void) {
   const observer = new ResizeObserver(scroll);
   const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
   // The first action of the visitor ends the automatic scrolling, and so does the time limit
@@ -447,6 +463,60 @@ function revealLessonElement(id: string) {
   events.forEach(name => window.addEventListener(name, stop, { passive: true }));
   observer.observe(document.getElementById('view-root')!);
 }
+
+function accordionItems() {
+  return Array.from(document.querySelectorAll('#view-root .accordion-item'));
+}
+
+function saveView() {
+  // The element under the header, in the middle of the content column
+  const column = document.querySelector('#view-root .course-main') || document.getElementById('view-root')!;
+  const box = column.getBoundingClientRect();
+  const el = document.elementFromPoint(box.left + box.width / 2, 120)?.closest('#view-root [id]');
+  const view: SavedView = {
+    hash: location.hash,
+    open: accordionItems().map(item => item.classList.contains('active')),
+    id: el?.id || '',
+    top: el?.getBoundingClientRect().top || 0,
+    y: window.scrollY
+  };
+  try { sessionStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (err) {}
+}
+
+// The first load of the same address in this tab returns to the saved place
+function readSavedView(): SavedView | null {
+  try {
+    const view = JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null') as SavedView | null;
+    return view && view.hash === location.hash ? view : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function restoreView() {
+  const view = pendingView;
+  pendingView = null;
+  if (!view) return;
+  accordionItems().forEach((item, i) => {
+    if (i < view.open.length && view.open[i] !== item.classList.contains('active')) {
+      item.querySelector<HTMLElement>('.accordion-header')?.click();
+    }
+  });
+  keepScrolled(() => {
+    const el = view.id ? document.getElementById(view.id) : null;
+    window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - view.top : view.y, behavior: 'instant' });
+  });
+}
+
+// A link to a part of the page scrolls there and leaves the address of the page as it is
+document.addEventListener('click', event => {
+  const link = (event.target as Element).closest?.('a[href^="#"]:not([href^="#/"])');
+  const id = link?.getAttribute('href')?.slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (!target || !target.closest('#view-root') || event.defaultPrevented) return;
+  event.preventDefault();
+  target.scrollIntoView();
+});
 
 // Mount chrome components and start router
 document.getElementById('header-root')!.innerHTML = Header.render();
@@ -463,4 +533,7 @@ window.addEventListener('hashchange', () => {
   if (h === '' || h === '#' || h.startsWith('#/')) route();
 });
 Sidebar.setStoredMode(initialMode);
-route();
+history.scrollRestoration = 'manual';
+window.addEventListener('pagehide', saveView);
+pendingView = readSavedView();
+route().then(restoreView);

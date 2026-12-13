@@ -17,6 +17,7 @@
     {
       "type": "titled-image",
       "id": "summary-hero",
+      "fullWidth": true,
       "src": "it-8/it-8-2-7/hero-computer-systems-summary.webp",
       "alt": "Обобщаваща визуализация на модул „Компютърни системи“ - от историята на техниката до периферните устройства"
     },

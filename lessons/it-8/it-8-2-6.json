@@ -34,6 +34,8 @@
             {
               "type": "image-placeholder",
               "id": "img-comm-chain",
+              "fill": true,
+              "hideMetadata": true,
               "label": "Схема на комуникационната верига",
               "src": "it-8/it-8-2-6/communication-chain-diagram.webp",
               "icon": "fas fa-diagram-project"
@@ -120,17 +122,24 @@
           "title": "2. Портове и интерфейси",
           "content": [
             {
-              "type": "text",
-              "id": "ports-lead-text",
-              "content": "<p>Периферното устройство трябва да бъде свързано към подходящ порт. Формата на конектора е първият ориентир, но тя не описва непременно всички възможности на интерфейса.</p><p><strong>USB</strong> се използва за мишки, клавиатури, принтери, флаш памети и множество други устройства. <strong>HDMI</strong> и <strong>DisplayPort</strong> пренасят цифрово видео и звук. <strong>LAN (RJ-45)</strong> служи за кабелна мрежова връзка, а <strong>3.5 mm Audio</strong> - за аналогов звук.</p>"
-            },
-            {
-              "type": "image-placeholder",
-              "id": "img-ports-panel",
-              "label": "Изображение: преден и заден панел на компютър",
-              "src": "it-8/it-8-2-6/ports-hotspots-panel.webp",
-              "icon": "fas fa-computer",
-              "hideMetadata": true
+              "type": "beside",
+              "id": "ports-beside",
+              "minShare": 0.5,
+              "body": [
+                {
+                  "type": "text",
+                  "id": "ports-lead-text",
+                  "content": "<p>Периферното устройство трябва да бъде свързано към подходящ порт. Формата на конектора е първият ориентир, но тя не описва непременно всички възможности на интерфейса.</p><p><strong>USB</strong> се използва за мишки, клавиатури, принтери, флаш памети и множество други устройства. <strong>HDMI</strong> и <strong>DisplayPort</strong> пренасят цифрово видео и звук. <strong>LAN (RJ-45)</strong> служи за кабелна мрежова връзка, а <strong>3.5 mm Audio</strong> - за аналогов звук.</p>"
+                }
+              ],
+              "media": {
+                "type": "image-placeholder",
+                "id": "img-ports-panel",
+                "label": "Изображение: преден и заден панел на компютър",
+                "src": "it-8/it-8-2-6/ports-hotspots-panel.webp",
+                "icon": "fas fa-computer",
+                "hideMetadata": true
+              }
             },
             {
               "type": "text",
@@ -216,7 +225,7 @@
             {
               "type": "text",
               "id": "pnp-flow-visual",
-              "content": "<div class=\"pnp-flow-grid\"><div class=\"pnp-step-box\"><i class=\"fas fa-plug\"></i> 1. Свързване</div><div class=\"pnp-step-box\"><i class=\"fas fa-search\"></i> 2. Разпознаване</div><div class=\"pnp-step-box\"><i class=\"fas fa-file-code\"></i> 3. Търсене на драйвер</div><div class=\"pnp-step-box\"><i class=\"fas fa-download\"></i> 4. Инсталиране</div><div class=\"pnp-step-box\"><i class=\"fas fa-check-double\"></i> 5. Тестване</div></div><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px;\"><div style=\"padding: 18px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0;\"><h3 style=\"margin: 0 0 8px 0; color: #166534; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;\"><i class=\"fa-solid fa-circle-check\"></i> Автоматично</h3><p style=\"margin: 0; font-size: 0.9rem; color: #374151; line-height: 1.55;\">ОС разполага с подходящ драйвер или го получава чрез стандартния механизъм за актуализация. Устройството започва да работи без допълнителни действия.</p></div><div style=\"padding: 18px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe;\"><h3 style=\"margin: 0 0 8px 0; color: #1e40af; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;\"><i class=\"fa-solid fa-download\"></i> Ръчно</h3><p style=\"margin: 0; font-size: 0.9rem; color: #374151; line-height: 1.55;\">При липсващи или ограничени функции се използва драйвер от <b>официалния сайт на производителя</b>, съобразен с модела и версията на ОС.</p></div></div><div class=\"callout-highlight-box warn\" style=\"margin-top: 14px;\"><span><strong>Правило за сигурност:</strong> драйвери не се изтеглят от случайни сайтове. Неподходящ или заразен драйвер може да доведе до нестабилност или риск за сигурността.</span></div>"
+              "content": "<div class=\"pnp-flow\"><div class=\"pnp-step\"><span class=\"matching-num\">1</span>Свързване</div><div class=\"flow-arrow\"><i class=\"fas fa-chevron-right\"></i></div><div class=\"pnp-step\"><span class=\"matching-num\">2</span>Разпознаване</div><div class=\"flow-arrow\"><i class=\"fas fa-chevron-right\"></i></div><div class=\"pnp-step\"><span class=\"matching-num\">3</span>Търсене на драйвер</div><div class=\"flow-arrow\"><i class=\"fas fa-chevron-right\"></i></div><div class=\"pnp-step\"><span class=\"matching-num\">4</span>Инсталиране</div><div class=\"flow-arrow\"><i class=\"fas fa-chevron-right\"></i></div><div class=\"pnp-step\"><span class=\"matching-num\">5</span>Тестване</div></div><div class=\"pnp-modes\"><div class=\"pnp-mode\"><h3><i class=\"fa-solid fa-circle-check\"></i> Автоматично</h3><p>ОС разполага с подходящ драйвер или го получава чрез стандартния механизъм за актуализация. Устройството започва да работи без допълнителни действия.</p></div><div class=\"pnp-mode\"><h3><i class=\"fa-solid fa-download\"></i> Ръчно</h3><p>При липсващи или ограничени функции се използва драйвер от <b>официалния сайт на производителя</b>, съобразен с модела и версията на ОС.</p></div></div><div class=\"callout-highlight-box warn\" style=\"margin-top: 14px;\"><span><strong>Правило за сигурност:</strong> драйвери не се изтеглят от случайни сайтове. Неподходящ или заразен драйвер може да доведе до нестабилност или риск за сигурността.</span></div>"
             }
           ]
         },
@@ -317,24 +326,30 @@
           "title": "5. Диагностика на устройствата",
           "content": [
             {
-              "type": "image-placeholder",
-              "id": "img-devmgmt-window",
-              "label": "Device Manager",
-              "src": "it-8/it-8-2-6/device-manager-window.webp",
-              "description": "Изглед на прозореца Device Manager в Windows",
-              "icon": "fas fa-desktop",
-              "size": "mini",
-              "float": "right"
-            },
-            {
-              "type": "text",
-              "id": "devmgmt-lead-text",
-              "content": "<p><strong>Device Manager (Диспечер на устройствата)</strong> показва разпознатия от Windows хардуер и състоянието на неговите драйвери. От него можем да установим дали устройството е открито, дали има проблем и кой драйвер използва.</p><p>Жълт предупредителен знак обикновено означава проблем с устройството или драйвера. В <strong>Properties → Driver</strong> могат да се видят доставчикът, датата и версията на драйвера, както и команди за обновяване или деинсталиране.</p><div style=\"clear: both;\"></div>"
-            },
-            {
-              "type": "text",
-              "id": "diagnostics-lead-text",
-              "content": "<p>Диагностиката започва от най-простото към по-сложното: проверяваме физическата връзка и правилния порт, след това дали Windows разпознава устройството, а едва след това търсим проблем в драйвера или настройките.</p>"
+              "type": "beside",
+              "id": "devmgmt-beside",
+              "minShare": 0.5,
+              "body": [
+                {
+                  "type": "text",
+                  "id": "devmgmt-lead-text",
+                  "content": "<p><strong>Device Manager (Диспечер на устройствата)</strong> показва разпознатия от Windows хардуер и състоянието на неговите драйвери. От него можем да установим дали устройството е открито, дали има проблем и кой драйвер използва.</p><p>Жълт предупредителен знак обикновено означава проблем с устройството или драйвера. В <strong>Properties → Driver</strong> могат да се видят доставчикът, датата и версията на драйвера, както и команди за обновяване или деинсталиране.</p>"
+                },
+                {
+                  "type": "text",
+                  "id": "diagnostics-lead-text",
+                  "content": "<p>Диагностиката започва от най-простото към по-сложното: проверяваме физическата връзка и правилния порт, след това дали Windows разпознава устройството, а едва след това търсим проблем в драйвера или настройките.</p>"
+                }
+              ],
+              "media": {
+                "type": "image-placeholder",
+                "id": "img-devmgmt-window",
+                "label": "Device Manager",
+                "src": "it-8/it-8-2-6/device-manager.mp4",
+                "description": "Изглед на прозореца Device Manager в Windows",
+                "icon": "fas fa-desktop",
+                "hideMetadata": true
+              }
             },
             {
               "type": "text",
@@ -376,9 +391,36 @@
           "title": "6. Безопасно използване на периферия",
           "content": [
             {
-              "type": "text",
+              "type": "visualization",
               "id": "safety-cards-grid",
-              "content": "<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;\"><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-plug-circle-xmark\"></i> Не използвайте сила</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Ако конекторът не влиза лесно, проверяваме вида на порта и правилната посока. Използването на повече сила от необходимото може да повреди порта или конектора.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-eject\"></i> Безопасно премахване</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">При външен носител изчакваме записването да приключи и използваме безопасно премахване, когато е необходимо.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-file-circle-xmark\"></i> Не прекъсвайте трансфер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Изключване по време на копиране може да доведе до повредени или загубени файлове.</p></div><div style=\"padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;\"><h3 style=\"margin: 0 0 6px 0; color: #1e293b; font-size: 0.98rem; display: flex; align-items: center; gap: 6px;\"><i class=\"fa-solid fa-shield-halved\"></i> Официален софтуер</h3><p style=\"margin: 0; font-size: 0.88rem; color: #64748b; line-height: 1.5;\">Инсталатори, помощни програми и драйвери се вземат от надежден, официален източник.</p></div></div>"
+              "visualType": "card-grid",
+              "colored": true,
+              "mediaSpec": {
+                "columns": 2,
+                "tone": "#d97706",
+                "cards": [
+                  {
+                    "title": "Не използвайте сила",
+                    "text": "Ако конекторът не влиза лесно, проверяваме вида на порта и правилната посока. Използването на повече сила от необходимото може да повреди порта или конектора.",
+                    "icon": "fa-solid fa-plug-circle-xmark"
+                  },
+                  {
+                    "title": "Безопасно премахване",
+                    "text": "При външен носител изчакваме записването да приключи и използваме безопасно премахване, когато е необходимо.",
+                    "icon": "fa-solid fa-eject"
+                  },
+                  {
+                    "title": "Не прекъсвайте трансфер",
+                    "text": "Изключване по време на копиране може да доведе до повредени или загубени файлове.",
+                    "icon": "fa-solid fa-file-circle-xmark"
+                  },
+                  {
+                    "title": "Официален софтуер",
+                    "text": "Инсталатори, помощни програми и драйвери се вземат от надежден, официален източник.",
+                    "icon": "fa-solid fa-shield-halved"
+                  }
+                ]
+              }
             }
           ]
         }

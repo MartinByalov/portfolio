@@ -54,9 +54,9 @@ const WHERE: Record<string, string> = { apps: 'Installed apps', startup: 'Startu
 export function render(comp: ComponentData) {
   const id = comp.id || 'cleanup-pc';
   return `
-    <section id="${esc(id)}" class="component il-card cu-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+    <section id="${esc(id)}" class="component il-card it31 sbx cu-card">
+      <div class="lb-viz-title lb-viz-pill sbx-title">${esc(comp.title || '')}</div>
+      ${comp.lead ? `<p class="sbx-intro">${esc(comp.lead)}</p>` : ''}
       <div class="cu-desk">
         <nav class="cu-nav" aria-label="Места в Windows">
           ${TOOLS.map(([k, l, ic]) => `<button type="button" class="cu-tool" data-tool="${k}" aria-pressed="false"><i class="fas ${ic}" aria-hidden="true"></i> ${l}</button>`).join('')}

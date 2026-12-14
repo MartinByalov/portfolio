@@ -797,6 +797,18 @@ body.landing-mode .home-section.subject-section {
   scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
 }
 
+.course-list-nav .course-link {
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 4px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.course-list-nav .course-link i {
+  margin-right: 6px;
+}
+
 .course-list-nav::-webkit-scrollbar {
   width: 6px;
 }

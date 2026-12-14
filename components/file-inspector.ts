@@ -22,7 +22,7 @@ export function render(comp: ComponentData) {
   const id = comp.id || 'file-inspector';
   const files = comp.files || [];
   return `
-    <section id="${esc(id)}" class="component il-card fi-card">
+    <section id="${esc(id)}" class="component il-card it31 fi-card">
       <h3>${esc(comp.title || '')}</h3>
       ${comp.lead ? `<p class="pil-desc">${formatInline(comp.lead)}</p>` : ''}
       <div class="fi-layout">
@@ -76,6 +76,7 @@ export function init(comp: ComponentData) {
     const wrongPins = f.verdict === 'reject' && v === 'reject' ? pinned.filter((r: any) => !r.flag) : [];
     const goodPins = pinned.filter((r: any) => r.flag);
     let ok = false;
+    let partial = false;
     let text;
     if (v !== f.verdict) {
       text = f.verdict === 'install'
@@ -85,6 +86,7 @@ export function init(comp: ComponentData) {
       ok = true;
       text = f.okWhy;
     } else if (!goodPins.length) {
+      partial = !wrongPins.length;
       text = 'Правилно отказахте инсталацията, но не сте маркирали ред в свойствата, който доказва защо файлът е опасен.';
     } else {
       ok = !wrongPins.length;
@@ -94,7 +96,7 @@ export function init(comp: ComponentData) {
       ok = false;
       text += ' ' + wrongPins.map((r: any) => `Свойството „${r.label}: ${r.value}“ е нормално и само по себе си не е признак за опасност.`).join(' ');
     }
-    return { ok, missing: false, text };
+    return { ok, partial, missing: false, text };
   }
 
   function paintList() {
@@ -103,13 +105,13 @@ export function init(comp: ComponentData) {
       const res = checked[i];
       b.classList.toggle('is-open', i === current);
       b.classList.toggle('is-checked-ok', Boolean(res && !res.missing && res.ok));
-      b.classList.toggle('is-checked-bad', Boolean(res && !res.missing && !res.ok));
+      b.classList.toggle('is-checked-bad', Boolean(res && !res.missing && !res.ok && !res.partial));
       b.setAttribute('aria-pressed', String(i === current));
       const v = verdict[i];
       const tag = b.querySelector<HTMLElement>('.fi-file-verdict')!;
       const baseLabel = v === 'install' ? 'Инсталирам' : v === 'reject' ? 'Не инсталирам' : '';
-      const mark = res && !res.missing ? (res.ok ? ' ✓' : ' ✗') : '';
-      tag.textContent = baseLabel + mark;
+      const mark = res && !res.missing ? (res.ok ? '<i class="fas fa-check" role="img" aria-label="вярно"></i>' : res.partial ? '' : '<i class="fas fa-xmark" role="img" aria-label="грешно"></i>') : '';
+      tag.innerHTML = baseLabel + mark;
       tag.className = 'fi-file-verdict' + (v ? ' is-' + v : '');
     });
   }
@@ -151,18 +153,17 @@ export function init(comp: ComponentData) {
       if (!res || res.missing) return;
       checkedCount++;
       if (res.ok) score++;
-      items.push(`<li class="${res.ok ? 'l31-ok' : 'l31-no'}"><strong>${esc(f.name)}</strong> - ${esc(res.text)}</li>`);
+      items.push(`<li class="${res.ok ? 'l31-ok' : res.partial ? '' : 'l31-no'}"><strong>${esc(f.name)}</strong> - ${esc(res.text)}</li>`);
     });
     if (!checkedCount) {
       clearFb();
       return;
     }
     const remaining = files.length - checkedCount;
-    const allOk = checkedCount === files.length && score === files.length;
     const summaryLine = remaining > 0
       ? `Проверени ${checkedCount} от ${files.length} файла.`
       : `Резултат ${score} от ${files.length}.`;
-    fb.className = 'pil-feedback fi-feedback ' + (allOk ? 'ok' : score === checkedCount ? 'ok' : 'bad');
+    fb.className = 'pil-feedback fi-feedback ' + (score === checkedCount ? 'ok' : Object.values(checked).some((r: any) => r && !r.missing && !r.ok && !r.partial) ? 'bad' : 'is-hint');
     fb.innerHTML = `<strong>${summaryLine}</strong><ul>${items.join('')}</ul>`;
   }
 
@@ -186,7 +187,7 @@ export function init(comp: ComponentData) {
       }
     });
     if (!anySelected) {
-      fb.className = 'pil-feedback fi-feedback bad';
+      fb.className = 'pil-feedback fi-feedback is-hint';
       fb.innerHTML = current !== null
         ? `<strong>${esc(files[current].name)}</strong> - Изберете решение („Инсталирам“ или „Не инсталирам“), преди да проверите файла.`
         : '<strong>Изберете файл от папка Downloads вляво</strong> и посочете решение („Инсталирам“ или „Не инсталирам“), за да го проверите.';

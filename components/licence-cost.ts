@@ -14,9 +14,9 @@ export function render(comp: ComponentData) {
   const id = comp.id || 'licence-cost';
   const min = comp.min || 1, max = comp.max || 60, start = comp.start || 25;
   return `
-    <section id="${esc(id)}" class="component il-card lc-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+    <section id="${esc(id)}" class="component il-card it31 sbx lc-card">
+      <div class="lb-viz-title lb-viz-pill sbx-title">${esc(comp.title || '')}</div>
+      ${comp.lead ? `<p class="sbx-intro">${esc(comp.lead)}</p>` : ''}
       <div class="lc-controls">
         <div class="lc-ctl">
           <label class="lc-range-label" for="${esc(id)}-range">Компютри в училището: <strong class="lc-count">${start}</strong></label>

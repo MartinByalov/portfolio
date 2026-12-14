@@ -12,7 +12,7 @@ export function render(comp: ComponentData) {
   const symbols = comp.symbols || [];
 
   const cardsHtml = symbols.map((item: any, idx: number) => {
-    const examples = (item.examples || []).map((ex: any) => `<li><code>${esc(ex)}</code></li>`).join('');
+    const examples = (item.examples || []).map((ex: any) => `<li><code>${esc(ex).replace(/[^\s„“]+\.(?:docx|pptx|pdf|txt)/g, '<strong>$&</strong>')}</code></li>`).join('');
     return `
       <div class="wildcard-card" style="--k: ${esc(item.color || '#2563eb')}">
         <div class="wildcard-header">

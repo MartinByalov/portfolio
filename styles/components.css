@@ -517,6 +517,10 @@ body.dark-mode .callout-highlight-box strong { color: #fef3c7; }
   margin-bottom: 8px;
 }
 
+.resource-item span {
+  font-weight: 700;
+}
+
 .resource-item i {
   color: #059669;
 }

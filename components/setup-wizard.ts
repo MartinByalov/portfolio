@@ -19,9 +19,9 @@ const KIND_LABEL: Record<string, string> = { program: 'основна прогр
 export function render(comp: ComponentData) {
   const id = comp.id || 'setup-wizard';
   return `
-    <section id="${esc(id)}" class="component il-card sw-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+    <section id="${esc(id)}" class="component il-card it31 sbx sw-card">
+      <div class="lb-viz-title lb-viz-pill sbx-title">${esc(comp.title || '')}</div>
+      ${comp.lead ? `<p class="sbx-intro">${esc(comp.lead)}</p>` : ''}
       <div class="sw-window">
         <div class="os-window-titlebar light"><span>Инсталатор на ${APP}</span></div>
         <div class="sw-body">

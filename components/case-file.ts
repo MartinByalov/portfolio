@@ -10,7 +10,7 @@ export function render(comp: ComponentData) {
   const id = comp.id || 'case-file';
   const facts = comp.facts || [];
   return `
-    <section id="${esc(id)}" class="component il-card cf-card">
+    <section id="${esc(id)}" class="component il-card it31 cf-card">
       <h3>${esc(comp.title || '')}</h3>
       ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
       <div class="cf-facts">${facts.map((f: any, i: number) => `<label class="cf-fact"><input type="checkbox" class="cf-box" data-i="${i}"><span>${esc(f.text)}</span></label>`).join('')}</div>

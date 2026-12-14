@@ -42,9 +42,9 @@ const STARTUP = [
 export function render(comp: ComponentData) {
   const id = comp.id || 'process-watch';
   return `
-    <section id="${esc(id)}" class="component il-card pw-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${formatInline(comp.lead)}</p>` : ''}
+    <section id="${esc(id)}" class="component il-card it31 sbx pw-card">
+      <div class="lb-viz-title lb-viz-pill sbx-title">${esc(comp.title || '')}</div>
+      ${comp.lead ? `<p class="sbx-intro">${formatInline(comp.lead)}</p>` : ''}
       <div class="tm-window pw-window">
         <div class="tm-window-toolbar pw-toolbar">
           <div class="tm-tabs" role="tablist">

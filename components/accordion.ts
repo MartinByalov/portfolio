@@ -173,6 +173,14 @@ function renderBesideBlock(b: any): string {
     + '</div>';
 }
 
+// Picture in the middle with equal columns of blocks on both sides
+function renderFlankBlock(b: any): string {
+  const side = (list: any) => '<div class="lb-flank-side">' + (list || []).map(renderBlock).join('') + '</div>';
+  return '<div class="lb-flank"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>'
+    + side(b.left) + '<div class="lb-flank-media">' + (b.media ? renderBlock(b.media) : '') + '</div>' + side(b.right)
+    + '</div>';
+}
+
 // Picks the picture column width at which the picture and the text are closest to the same height
 function fitBeside(el: HTMLElement) {
   const main = el.querySelector<HTMLElement>(':scope > .lb-beside-main');
@@ -360,6 +368,7 @@ function renderBlock(b: any) {
     case 'video':                  return renderRichBlock(b);
     case 'subsection':             return renderSubsectionBlock(b);
     case 'beside':                 return renderBesideBlock(b);
+    case 'flank':                  return renderFlankBlock(b);
     case 'quiz':                   return renderQuizBlock(b);
     case 'interactive-matching':   return InteractiveMatching.render(b);
     case 'interactive-fill':       return InteractiveFill.render(b);
@@ -434,6 +443,9 @@ function initBlock(b: any, root: HTMLElement) {
   if (b.type === 'accordion') init(b);
   if (b.type === 'subsection' && Array.isArray(b.content)) {
     b.content.forEach((subB: any) => initBlock(subB, root));
+  }
+  if (b.type === 'flank') {
+    [...(b.left || []), b.media, ...(b.right || [])].forEach((subB: any) => initBlock(subB, root));
   }
   if (b.type === 'beside') {
     (b.body || []).forEach((subB: any) => initBlock(subB, root));

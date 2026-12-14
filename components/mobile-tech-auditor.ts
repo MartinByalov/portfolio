@@ -11,7 +11,7 @@ const DEFAULT_CLAIMS = [
     id: 'm2',
     topic: 'Безжичен обхват',
     icon: 'fas fa-id-card',
-    color: '#ec4899',
+    color: '#db2777',
     claim: 'NFC технологията предава данни на разстояние до 10 метра, подобно на домашния Wi-Fi.',
     isFact: false
   },
@@ -19,7 +19,7 @@ const DEFAULT_CLAIMS = [
     id: 'm1',
     topic: 'Клетъчни мрежи',
     icon: 'fas fa-tower-cell',
-    color: '#10b981',
+    color: '#059669',
     claim: 'Буквата „G“ в 4G и 5G означава Generation (поколение), а не гигабайти.',
     isFact: true
   },
@@ -27,7 +27,7 @@ const DEFAULT_CLAIMS = [
     id: 'm3',
     topic: 'Мобилен процесор (SoC)',
     icon: 'fas fa-microchip',
-    color: '#f59e0b',
+    color: '#d97706',
     claim: 'Системата върху чип (SoC) обединява в един силициев кристал основни блокове като CPU и GPU, а при много модели и модема.',
     isFact: true
   },
@@ -35,7 +35,7 @@ const DEFAULT_CLAIMS = [
     id: 'm4',
     topic: 'Сигурност на платформите',
     icon: 'fas fa-shield-halved',
-    color: '#3b82f6',
+    color: '#2563eb',
     claim: 'Моделът за сигурност Sandbox позволява на всяко приложение свободно да чете данните на останалите програми.',
     isFact: false
   },
@@ -43,7 +43,7 @@ const DEFAULT_CLAIMS = [
     id: 'm5',
     topic: 'Периферна връзка',
     icon: 'fab fa-bluetooth-b',
-    color: '#8b5cf6',
+    color: '#7c3aed',
     claim: 'Bluetooth е създаден за безжична периферия с минимална консумация на батерия, а не за пренос на гигабайти.',
     isFact: true
   }
@@ -67,25 +67,18 @@ export function render(comp: ComponentData) {
           font-family: inherit;
         }
 
-        .mta-header {
-          text-align: center;
-          margin-bottom: 20px;
-        }
-
-        .mta-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin: 0;
-        }
-
         .mta-grid {
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 16px;
         }
 
+        .mta-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        @media (max-width: 700px) { .mta-grid { grid-template-columns: 1fr; } }
+
         .mta-card {
+          display: flex;
+          flex-direction: column;
           background: #f8fafc;
           border: 1px solid #e2e8f0;
           border-radius: 14px;
@@ -95,13 +88,13 @@ export function render(comp: ComponentData) {
         }
 
         .mta-card.answered-correct {
-          background: #f0fdf4 !important;
-          border-color: #86efac !important;
+          background: color-mix(in srgb, #28a745 11%, #ffffff) !important;
+          border-color: color-mix(in srgb, #28a745 32%, #ffffff) !important;
         }
 
         .mta-card.answered-wrong {
-          background: #fef2f2 !important;
-          border-color: #fca5a5 !important;
+          background: color-mix(in srgb, #dc3545 11%, #ffffff) !important;
+          border-color: color-mix(in srgb, #dc3545 32%, #ffffff) !important;
         }
 
         .mta-card.answered-correct .mta-actions,
@@ -110,6 +103,9 @@ export function render(comp: ComponentData) {
         }
 
         .mta-result-badge {
+          position: absolute;
+          top: 14px;
+          right: 16px;
           font-size: 1.45rem;
           line-height: 1;
           display: inline-flex;
@@ -127,7 +123,7 @@ export function render(comp: ComponentData) {
         .mta-card-head {
           display: flex;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
           margin-bottom: 8px;
         }
 
@@ -154,6 +150,7 @@ export function render(comp: ComponentData) {
 
         .mta-actions {
           display: flex;
+          margin-top: auto;
           justify-content: center;
           gap: 16px;
         }
@@ -177,36 +174,34 @@ export function render(comp: ComponentData) {
         .mta-btn:hover:not(:disabled) {
           border-color: var(--btn-sel-border);
           transform: translateY(-2px) scale(1.06);
-          box-shadow: 0 4px 10px rgba(37,99,235,0.15);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
         }
 
         .mta-btn.btn-fact:hover:not(:disabled) {
-          border-color: #10b981;
-          background: #ecfdf5;
+          border-color: #28a745;
+          background: #d4edda;
         }
 
         .mta-btn.btn-myth:hover:not(:disabled) {
-          border-color: #ef4444;
-          background: #fef2f2;
+          border-color: #dc3545;
+          background: #f8d7da;
         }
 
         .mta-btn.selected-correct {
-          background: #10b981 !important;
-          border-color: #059669 !important;
-          box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+          background: #28a745 !important;
+          border-color: #28a745 !important;
+          box-shadow: 0 0 10px rgba(40, 167, 69, 0.35);
           transform: scale(1.05);
         }
 
         .mta-btn.selected-wrong {
-          background: #ef4444 !important;
-          border-color: #dc2626 !important;
-          box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+          background: #dc3545 !important;
+          border-color: #dc3545 !important;
+          box-shadow: 0 0 10px rgba(220, 53, 69, 0.35);
         }
       </style>
 
-      <div class="mta-header">
-        <h3 class="mta-title">${esc(title)}</h3>
-      </div>
+      <div class="lb-viz-title lb-viz-pill">${esc(title)}</div>
 
       <div class="mta-grid">
         ${claims.map((item: any) => `

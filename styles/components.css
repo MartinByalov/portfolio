@@ -406,7 +406,7 @@ body.dark-mode .callout-highlight-box strong { color: #fef3c7; }
 .modal-wrapper {
   background: #fff;
   border-radius: 12px;
-  width: min(90%, 580px);
+  width: min(90%, 720px);
   max-height: 85vh;
   overflow-y: auto;
 }
@@ -6283,9 +6283,9 @@ button.about-btn-primary {
 .component.accordion .accordion-content:has(> :is(.os-subsystems-workbench, .os-ecosystem-matrix, .os-terminal-lab):last-child) { padding-bottom: 22px; }
 
 /* a task card in an accordion: the same 22px above, below and at the sides */
-.component.accordion .accordion-content > :is(.interactive-fill-card, .interactive-category-sorter-card):first-child { margin-top: 6px; }
-.component.accordion .accordion-content > :is(.interactive-fill-card, .interactive-category-sorter-card):last-child { margin-bottom: 0; }
-.component.accordion .accordion-content:has(> :is(.interactive-fill-card, .interactive-category-sorter-card):last-child) { padding-bottom: 22px; }
+.component.accordion .accordion-content > :is(.interactive-fill-card, .interactive-category-sorter-card, .osc-container):first-child { margin-top: 6px; }
+.component.accordion .accordion-content > :is(.interactive-fill-card, .interactive-category-sorter-card, .osc-container):last-child { margin-bottom: 0; }
+.component.accordion .accordion-content:has(> :is(.interactive-fill-card, .interactive-category-sorter-card, .osc-container):last-child) { padding-bottom: 22px; }
 .interactive-category-sorter-card:has(> .category-sorter-header) { padding: 24px; }
 
 

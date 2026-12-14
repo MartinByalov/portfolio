@@ -35,6 +35,9 @@ export function render(comp: ComponentData) {
   return `
     <section id="${esc(id)}" class="component mq-card" aria-label="${esc(title)}">
       <style>
+        .component.accordion .accordion-content:has(> .mq-card) { padding: 0; }
+        .component.accordion .accordion-content > .mq-card { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+
         .mq-card {
           background: linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(9, 13, 22, 0.88) 100%),
                       url("${esc(bgImg)}") center/cover no-repeat;
@@ -231,17 +234,19 @@ export function render(comp: ComponentData) {
           background: rgba(15, 23, 42, 0.9);
           border: 1px solid rgba(255,255,255,0.1);
           border-radius: 14px;
-          padding: 12px;
+          padding: 0;
           display: flex;
           flex-direction: column-reverse;
           gap: 4px;
+          overflow: hidden;
         }
 
         .mq-ladder-item {
+          flex: 1;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 4px 10px;
+          padding: 4.8px 10px;
           border-radius: 6px;
           font-size: 0.78rem;
           font-weight: 700;

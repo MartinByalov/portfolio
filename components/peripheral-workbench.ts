@@ -54,7 +54,7 @@ const DEFAULT_DEVICES = [
   },
   {
     id: 'mfp',
-    name: 'Многофункционално устройство',
+    name: 'Принтер и скенер',
     icon: 'fas fa-print',
     category: 'bidirectional',
     categoryLabel: 'Двупосочно',
@@ -86,18 +86,6 @@ export function render(comp: ComponentData) {
           margin-bottom: 22px;
         }
 
-        .pwb-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin: 0 0 6px 0;
-        }
-
-        .pwb-subtitle {
-          font-size: 0.88rem;
-          color: #64748b;
-          margin: 0;
-        }
 
         /* Devices Grid */
         .pwb-devices-grid {
@@ -118,8 +106,8 @@ export function render(comp: ComponentData) {
         }
 
         .pwb-device-card.connected {
-          background: #f0fdf4;
-          border-color: #86efac;
+          background: color-mix(in srgb, #28a745 11%, #ffffff);
+          border-color: color-mix(in srgb, #28a745 32%, #ffffff);
         }
 
         .pwb-device-head {
@@ -147,8 +135,8 @@ export function render(comp: ComponentData) {
         }
 
         .pwb-device-card.connected .pwb-device-status-badge {
-          background: #bbf7d0;
-          color: #15803d;
+          background: #d4edda;
+          color: #155724;
         }
 
         .pwb-step-label {
@@ -171,42 +159,35 @@ export function render(comp: ComponentData) {
         }
 
         .pwb-select-btn {
+          height: 40px;
           background: #ffffff;
-          border: 1px solid #cbd5e1;
-          border-radius: 6px;
-          padding: 6px 2px;
+          border: 2px solid #d3d8df;
+          border-radius: 12px;
+          padding: 0 2px;
           font-size: 0.70rem;
           font-weight: 600;
-          color: #334155;
+          color: #555555;
           cursor: pointer;
-          transition: all 0.15s ease;
+          transition: color 0.2s, border-color 0.2s;
           text-align: center;
           white-space: nowrap;
           letter-spacing: -0.2px;
         }
 
-        .pwb-select-btn:hover:not(:disabled) {
-          border-color: var(--btn-sel-border);
-          color: var(--btn-sel-text);
-          background: var(--btn-sel-bg);
-        }
-
-        .pwb-select-btn.active {
-          background: var(--btn-solid);
-          border-color: var(--btn-solid);
-          color: #ffffff;
-        }
+        .pwb-select-btn:hover:not(:disabled) { border-color: #f17a3e; color: #f17a3e; }
+        .pwb-select-btn.active,
+        .pwb-select-btn.active:hover:not(:disabled) { background: #111111; border-color: #111111; color: #ffffff; }
 
         .pwb-select-btn.correct {
-          background: #10b981 !important;
-          border-color: #059669 !important;
-          color: #ffffff !important;
+          background: #d4edda !important;
+          border-color: #28a745 !important;
+          color: #155724 !important;
         }
 
         .pwb-select-btn.wrong {
-          background: #ef4444 !important;
-          border-color: #dc2626 !important;
-          color: #ffffff !important;
+          background: #f8d7da !important;
+          border-color: #dc3545 !important;
+          color: #721c24 !important;
           animation: pwbShake 0.3s ease;
         }
 
@@ -219,21 +200,20 @@ export function render(comp: ComponentData) {
         /* Final Summary Banner */
         .pwb-summary-banner {
           margin-top: 20px;
-          background: #f0fdf4;
-          border: 2px solid #86efac;
+          background: #d4edda;
+          border: 2px solid #28a745;
           border-radius: 12px;
           padding: 14px 18px;
           text-align: center;
           font-size: 0.92rem;
           font-weight: 700;
-          color: #166534;
+          color: #155724;
           display: none;
         }
       </style>
 
       <div class="pwb-header">
-        <h3 class="pwb-title">${esc(title)}</h3>
-        <p class="pwb-subtitle">Конфигурирайте всяко устройство от работната станция: определете неговата роля и правилния порт за връзка!</p>
+        <div class="lb-viz-title lb-viz-pill">${esc(title)}</div>
       </div>
 
       <!-- Devices Grid -->

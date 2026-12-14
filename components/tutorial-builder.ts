@@ -43,7 +43,7 @@ export function render(comp: ComponentData) {
           <div class="sbx-titlebar">${dots}<span class="sbx-wintitle">Документ1 - Word</span></div>
           <div class="sbx-panel-body">
             <div class="dc-stage"><div class="dc-word"></div><p class="dc-log" aria-live="polite" hidden></p></div>
-            <div class="dc-actions"><button type="button" class="sbx-btn sbx-act dc-run">Изпълни самоучителя</button><button type="button" class="sbx-btn sbx-switch dc-reset">Нов опит</button></div>
+            <div class="dc-actions"><button type="button" class="sbx-btn sbx-act dc-run">Изпълни самоучителя</button><button type="button" class="sbx-btn sbx-act dc-reset">Нов опит</button></div>
           </div>
         </div>
       </div>

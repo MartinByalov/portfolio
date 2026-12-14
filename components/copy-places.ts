@@ -1,6 +1,6 @@
 // Copy places (lesson 3.3, section 4): choose backup locations and test survival across five failure incidents
 
-import { TOTAL, fmtMB, esc } from './archive-data.js';
+import { TOTAL, fmtMB, esc, bar, rich, score, showScore } from './archive-data.js';
 
 const PLACES = [
   { id: 'same', icon: 'fa-hard-drive', name: 'Архив на същия диск (C:)', desc: 'Записан в съседна папка на същия лаптоп.' },
@@ -22,18 +22,20 @@ const INCIDENTS = [
     survives: (s: any) => s.size >= 2, why: (s: any) => s.size >= 2 ? 'Разполагате с поне две независими резервни копия и можете да възстановите данните от втория източник.' : 'Разчитате само на едно-единствено резервно копие - ако то се повреди, губите информацията.' }
 ];
 
+// A hidden copy of each row holds both answers, so a click never changes the size and the visible text stays centred
+const head = (i: typeof INCIDENTS[number]) => `<strong>${esc(i.title)}</strong><small>${rich(i.note)}</small>`;
+const ALL = new Set(PLACES.map(p => p.id));
+
 export function render(comp: ComponentData) {
   const id = comp.id || 'copy-places';
   return `
-    <section id="${esc(id)}" class="component il-card cp-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
-      <p class="hr-q-label">Папката <code>trip_files</code> (${fmtMB(TOTAL)}) се намира на вашия лаптоп. Изберете къде ще съхранявате резервни копия:</p>
+    <section id="${esc(id)}" class="component il-card it32 sbx ar-box cp-card">
+      <p class="sbx-intro">Папката <strong>trip_files</strong> (${fmtMB(TOTAL)}) е на вашия лаптоп. Изберете къде да пазите копия и вижте при кои инциденти данните оцеляват.</p>
       <div class="cp-places">${PLACES.map(p => `<button type="button" class="cp-place" data-p="${p.id}" aria-pressed="false"><i class="${p.brand ? 'fab' : 'fas'} ${p.icon}" aria-hidden="true"></i><span class="cp-place-name">${esc(p.name)}</span><small>${esc(p.desc)}</small></button>`).join('')}</div>
-      <div class="cp-scoreline"><span class="cp-count"></span></div>
-      <ul class="cp-incidents">${INCIDENTS.map(i => `<li class="cp-inc" data-i="${i.id}"><span class="cp-mark" aria-hidden="true"></span><span class="cp-inc-text"><strong>${esc(i.title)}</strong><small>${esc(i.note)}</small><span class="cp-why"></span></span><span class="cp-state"></span></li>`).join('')}</ul>
-      <div class="l31-actions"><button type="button" class="pc-btn cp-reset">Нов опит</button></div>
-      <div class="pil-feedback cp-feedback" aria-live="polite"></div>
+      <div class="sbx-panel">${bar(esc(comp.title || ''), score('Оцеляват'))}<div class="sbx-panel-body">
+      <ul class="cp-incidents">${INCIDENTS.map(i => `<li class="cp-inc" data-i="${i.id}"><span class="cp-mark" aria-hidden="true"></span><span class="cp-inc-text"><span class="cp-size" aria-hidden="true">${head(i)}<span class="cp-why"><span>${rich(i.why(new Set()))}</span><span>${rich(i.why(ALL))}</span></span></span><span class="cp-live">${head(i)}<span class="cp-why"></span></span></span><span class="cp-state"></span></li>`).join('')}</ul>
+      </div></div>
+      <div class="l31-actions"><button type="button" class="sbx-btn sbx-act cp-reset">Нов опит</button></div>
     </section>`;
 }
 
@@ -41,7 +43,6 @@ export function init(comp: ComponentData) {
   const root = document.getElementById(comp.id || 'copy-places')!;
   if (!root) return;
   const chosen = new Set();
-  const fb = root.querySelector<HTMLElement>('.cp-feedback')!;
 
   function paint() {
     root.querySelectorAll<HTMLElement>('.cp-place').forEach(b => { const on = chosen.has(b.dataset.p); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
@@ -50,19 +51,14 @@ export function init(comp: ComponentData) {
       const inc = INCIDENTS.find(x => x.id === li.dataset.i);
       const good = inc!.survives(chosen);
       if (good) ok++;
-      li.classList.toggle('is-ok', good); li.classList.toggle('is-bad', !good);
-      li.querySelector<HTMLElement>('.cp-mark')!.innerHTML = `<i class="fas ${good ? 'fa-check' : 'fa-xmark'}"></i>`;
-      li.querySelector<HTMLElement>('.cp-state')!.textContent = good ? 'защитени' : 'загуба';
-      li.querySelector<HTMLElement>('.cp-why')!.textContent = inc!.why(chosen);
+      const judged = chosen.size > 0;
+      li.classList.toggle('is-ok', judged && good); li.classList.toggle('is-bad', judged && !good);
+      li.querySelector<HTMLElement>('.cp-mark')!.innerHTML = judged ? `<i class="fas ${good ? 'fa-check' : 'fa-xmark'}"></i>` : '';
+      li.querySelector<HTMLElement>('.cp-state')!.textContent = !judged ? '' : good ? 'защитени' : 'загуба';
+      li.querySelector<HTMLElement>('.cp-live .cp-why')!.innerHTML = judged ? rich(inc!.why(chosen)) : '';
     });
-    root.querySelector<HTMLElement>('.cp-count')!.innerHTML = `Данните оцеляват при <strong>${ok} от ${INCIDENTS.length}</strong> рискови ситуации`;
-    if (ok === INCIDENTS.length) {
-      fb.className = 'pil-feedback cp-feedback ok';
-      fb.innerHTML = `<strong>Резултат ${ok} от ${INCIDENTS.length}.</strong> Отлична стратегия за защита! Данните са надеждно защитени, когато поддържате поне две резервни копия на физически отделени места (например външен носител у дома и облачно хранилище).`;
-    } else if (chosen.size) {
-      fb.className = 'pil-feedback cp-feedback bad';
-      fb.innerHTML = '<strong>Все още има уязвими сценарии.</strong> Проверете при кои инциденти данните се губят и комбинирайте независими места за съхранение.';
-    } else { fb.className = 'pil-feedback cp-feedback'; fb.innerHTML = ''; }
+    showScore(root, ok, INCIDENTS.length, ok === INCIDENTS.length);
+    if (!chosen.size) root.querySelector<HTMLElement>('.ar-score')!.style.visibility = 'hidden';
   }
 
   root.addEventListener('click', e => {

@@ -60,7 +60,7 @@ export function renderLessonGlossary(glossary: LessonGlossary) {
       </dl>
     `).join('');
   return `
-    <button type="button" class="sidebar-badge" aria-label="Затвори речника"><i class="fas fa-book-bookmark"></i> Речник</button>
+    <button type="button" class="sidebar-badge" aria-label="Затвори речника">Речник</button>
     <div class="course-glossary-list">${rows}</div>
   `;
 }

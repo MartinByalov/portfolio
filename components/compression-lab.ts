@@ -1,11 +1,11 @@
 // Compression lab (lesson 3.3, section 2): interactive canvas PNG vs lossy JPEG encoder with lens zoom and text compression
 
-import { esc, fmtKB } from './archive-data.js';
+import { esc, fmtKB, bar, dots } from './archive-data.js';
 
 const W = 480, H = 320;
 const REGIONS = [
   { id: 'sign', label: 'Табела (дребен текст)', x: 316, y: 236 },
-  { id: 'sky', label: 'Небе (плавен преход)', x: 70, y: 24 },
+  { id: 'sky', label: 'Слънце (рязък ръб)', x: 338, y: 28 },
   { id: 'trees', label: 'Дървета (текстура)', x: 150, y: 214 }
 ];
 const LW = 60, LH = 40, ZOOM = 4;
@@ -58,38 +58,39 @@ export function draw(ctx: any) {
 export function render(comp: ComponentData) {
   const id = comp.id || 'compression-lab';
   return `
-    <section id="${esc(id)}" class="component il-card cl-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+    <div id="${esc(id)}" class="cl-wrap">
+    <section class="component il-card it32 sbx ar-box cl-card">
+      ${comp.lead ? `<p class="sbx-intro">${esc(comp.lead)}</p>` : ''}
       <div class="cl-tabs" role="tablist">
-        <button type="button" role="tab" class="cl-tab on" data-tab="img" aria-selected="true"><i class="fas fa-image" aria-hidden="true"></i> Снимка</button>
-        <button type="button" role="tab" class="cl-tab" data-tab="txt" aria-selected="false"><i class="fas fa-font" aria-hidden="true"></i> Текст</button>
+        <button type="button" role="tab" class="sbx-btn sbx-switch cl-tab active" data-tab="img" aria-selected="true"><i class="fas fa-image" aria-hidden="true"></i> Снимка</button>
+        <button type="button" role="tab" class="sbx-btn sbx-switch cl-tab" data-tab="txt" aria-selected="false"><i class="fas fa-font" aria-hidden="true"></i> Текст</button>
       </div>
       <div class="cl-pane" data-pane="img">
         <div class="cl-controls">
           <div class="cl-ctl"><p class="hr-q-label">Вид компресия</p>
-            <div class="cl-seg" role="group" aria-label="Вид компресия">
-              <button type="button" class="cl-fmt" data-v="png" aria-pressed="false">PNG - без загуба</button>
-              <button type="button" class="cl-fmt" data-v="jpeg" aria-pressed="true">JPEG - със загуба</button></div></div>
+            <div class="cl-row" role="group" aria-label="Вид компресия">
+              <button type="button" class="sbx-btn sbx-switch cl-fmt" data-v="png" aria-pressed="false">PNG - без загуба</button>
+              <button type="button" class="sbx-btn sbx-switch cl-fmt" data-v="jpeg" aria-pressed="true">JPEG - със загуба</button></div></div>
           <div class="cl-ctl"><label class="hr-q-label" for="${esc(id)}-q">Качество: <strong class="cl-qv">60</strong> %</label>
             <input type="range" id="${esc(id)}-q" class="cl-q" min="5" max="100" step="5" value="60"></div>
         </div>
-        <div class="cl-stats" aria-live="polite">
-          <div class="cl-stat"><span>Размер</span><strong class="cl-size">-</strong><small class="cl-ratio"></small></div>
-          <div class="cl-stat"><span>Различни пиксели</span><strong class="cl-diff">-</strong><small class="cl-diffp"></small></div>
-          <div class="cl-stat"><span>Най-голяма разлика в цвят</span><strong class="cl-max">-</strong><small>от 255</small></div>
-        </div>
+        <div class="sbx-screen cl-screen">${bar('Оригинал и след компресия')}<div class="cl-screen-body">
         <div class="cl-views">
           <figure class="cl-fig"><figcaption>Оригинал</figcaption><canvas class="cl-orig" width="${W}" height="${H}" aria-label="Оригинална картина"></canvas></figure>
           <figure class="cl-fig"><figcaption>След компресия</figcaption><canvas class="cl-res" width="${W}" height="${H}" aria-label="Картина след компресия"></canvas></figure>
         </div>
-        <div class="cl-lens">
-          <p class="hr-q-label">Лупа: увеличена област</p>
-          <div class="cl-seg" role="group" aria-label="Област за увеличение">${REGIONS.map((r, i) => `<button type="button" class="cl-reg" data-v="${r.id}" aria-pressed="${i === 0}">${esc(r.label)}</button>`).join('')}</div>
+        </div></div>
+        <div class="sbx-panel cl-lens"><div class="sbx-titlebar">${dots}<span class="sbx-wintitle">Лупа: увеличена област</span></div><div class="sbx-panel-body">
+          <div class="cl-row" role="group" aria-label="Област за увеличение">${REGIONS.map((r, i) => `<button type="button" class="sbx-btn sbx-switch cl-reg${i === 0 ? ' active' : ''}" data-v="${r.id}" aria-pressed="${i === 0}">${esc(r.label)}</button>`).join('')}</div>
           <div class="cl-lens-views">
             <figure class="cl-fig"><figcaption>Оригинал</figcaption><canvas class="cl-lo" width="${LW * ZOOM}" height="${LH * ZOOM}"></canvas></figure>
             <figure class="cl-fig"><figcaption>След компресия</figcaption><canvas class="cl-lr" width="${LW * ZOOM}" height="${LH * ZOOM}"></canvas></figure>
           </div>
+        </div></div>
+        <div class="cl-stats" aria-live="polite">
+          <div class="cl-stat"><span>Размер</span><strong class="cl-size">-</strong><small class="cl-ratio"></small></div>
+          <div class="cl-stat"><span>Различни пиксели</span><strong class="cl-diff">-</strong><small class="cl-diffp"></small></div>
+          <div class="cl-stat"><span>Най-голяма разлика в цвят</span><strong class="cl-max">-</strong><small>от 255</small></div>
         </div>
       </div>
       <div class="cl-pane" data-pane="txt" hidden>
@@ -101,18 +102,22 @@ export function render(comp: ComponentData) {
         </div>
         <ul class="cl-text-check"></ul>
       </div>
+      <div class="l31-actions"><button type="button" class="sbx-btn sbx-act cl-reset">Нов опит</button></div>
+    </section>
+    <section class="component il-card cl-task">
+      <h3>Кой вид компресия е подходящ?</h3>
       <div class="cl-cases">
-        <p class="hr-q-label">Изберете подходящия вид компресия за всяка ситуация:</p>
         <div class="cl-case-list">${CASES.map(c => `
           <div class="cl-case" data-case="${c.id}">
             <span class="cl-case-title">${esc(c.title)}</span>
-            <span class="cl-seg" role="group" aria-label="Вид компресия"><button type="button" class="cl-pick" data-v="lossless" aria-pressed="false">Без загуба (Lossless)</button><button type="button" class="cl-pick" data-v="lossy" aria-pressed="false">Със загуба (Lossy)</button></span>
+            <span class="cl-row" role="group" aria-label="Вид компресия"><button type="button" class="sbx-btn sbx-switch cl-pick" data-v="lossless" aria-pressed="false">Без загуба (Lossless)</button><button type="button" class="sbx-btn sbx-switch cl-pick" data-v="lossy" aria-pressed="false">Със загуба (Lossy)</button></span>
             <span class="cl-case-fb"></span>
           </div>`).join('')}</div>
         <p class="cl-score l31-muted"></p>
       </div>
-      <div class="l31-actions"><button type="button" class="pc-btn cl-reset">Нов опит</button></div>
-    </section>`;
+      <div class="l31-actions"><button type="button" class="sbx-btn sbx-act cl-case-reset">Нов опит</button></div>
+    </section>
+    </div>`;
 }
 
 export function init(comp: ComponentData) {
@@ -139,7 +144,7 @@ export function init(comp: ComponentData) {
   function stats(blob: any, imgData: any) {
     const raw = W * H * 3;
     $('.cl-size')!.textContent = fmtKB(blob.size);
-    $('.cl-ratio')!.textContent = blob.size < raw ? `${(raw / blob.size).toFixed(1)} пъти по-малък обем от некомпресираното изображение (${fmtKB(raw)})` : 'без намаляване спрямо суровия обем';
+    $('.cl-ratio')!.textContent = blob.size < raw ? `${(raw / blob.size).toFixed(1)} пъти по-малък от ${fmtKB(raw)}` : 'без намаляване спрямо суровия обем';
     if (!imgData || !origData) { $('.cl-diff')!.textContent = '-'; $('.cl-diffp')!.textContent = ''; $('.cl-max')!.textContent = '-'; return; }
     let diff = 0, max = 0;
     const a = origData.data, b = imgData.data;
@@ -199,7 +204,7 @@ export function init(comp: ComponentData) {
     root.querySelectorAll<HTMLElement>('.cl-case').forEach(el => {
       const c = CASES.find(x => x.id === el.dataset.case);
       const p = picks[c!.id];
-      el.querySelectorAll<HTMLElement>('.cl-pick').forEach(b => { b.setAttribute('aria-pressed', String(p === b.dataset.v)); b.classList.toggle('on', p === b.dataset.v); });
+      el.querySelectorAll<HTMLElement>('.cl-pick').forEach(b => { b.setAttribute('aria-pressed', String(p === b.dataset.v)); b.classList.toggle('active', p === b.dataset.v); });
       const fbEl = el.querySelector<HTMLElement>('.cl-case-fb')!;
       if (p) { done++; const good = p === c!.answer; if (good) ok++; fbEl.className = 'cl-case-fb ' + (good ? 'l31-ok' : 'l31-no'); fbEl.textContent = good ? c!.yes : c!.no; el.classList.toggle('is-right', good); el.classList.toggle('is-wrong', !good); }
       else { fbEl.textContent = ''; el.classList.remove('is-right', 'is-wrong'); }
@@ -208,13 +213,13 @@ export function init(comp: ComponentData) {
   }
 
   function paintFmt() {
-    root.querySelectorAll<HTMLElement>('.cl-fmt').forEach(b => { const on = b.dataset.v === fmt; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
+    root.querySelectorAll<HTMLElement>('.cl-fmt').forEach(b => { const on = b.dataset.v === fmt; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('active', on); });
   }
 
   root.addEventListener('click', e => {
     const tab = (e.target as Element).closest<HTMLElement>('.cl-tab');
     if (tab) {
-      root.querySelectorAll<HTMLElement>('.cl-tab').forEach(t => { const on = t === tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
+      root.querySelectorAll<HTMLElement>('.cl-tab').forEach(t => { const on = t === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); });
       root.querySelectorAll<HTMLElement>('.cl-pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
       return;
     }
@@ -223,16 +228,17 @@ export function init(comp: ComponentData) {
     const r = (e.target as Element).closest<HTMLElement>('.cl-reg');
     if (r) {
       region = REGIONS.find(x => x.id === r.dataset.v)!;
-      root.querySelectorAll<HTMLElement>('.cl-reg').forEach(b => b.setAttribute('aria-pressed', String(b === r)));
+      root.querySelectorAll<HTMLElement>('.cl-reg').forEach(b => { b.setAttribute('aria-pressed', String(b === r)); b.classList.toggle('active', b === r); });
       lens(lo, orig); lens(lr, res); return;
     }
     const p = (e.target as Element).closest<HTMLElement>('.cl-pick');
     if (p) { picks[p.closest<HTMLElement>('.cl-case')!.dataset.case!] = p.dataset.v; paintCases(); return; }
     if ((e.target as Element).closest<HTMLElement>('.cl-reset')) {
-      picks = {}; fmt = 'jpeg'; q = 60; $<HTMLInputElement>('.cl-q')!.value = '60'; $('.cl-qv')!.textContent = '60'; $<HTMLInputElement>('.cl-t')!.value = '0';
-      region = REGIONS[0]; root.querySelectorAll<HTMLElement>('.cl-reg').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
-      paintFmt(); paintText(); paintCases(); encode();
+      fmt = 'jpeg'; q = 60; $<HTMLInputElement>('.cl-q')!.value = '60'; $('.cl-qv')!.textContent = '60'; $<HTMLInputElement>('.cl-t')!.value = '0';
+      region = REGIONS[0]; root.querySelectorAll<HTMLElement>('.cl-reg').forEach((b, i) => { b.setAttribute('aria-pressed', String(i === 0)); b.classList.toggle('active', i === 0); });
+      paintFmt(); paintText(); encode(); return;
     }
+    if ((e.target as Element).closest<HTMLElement>('.cl-case-reset')) { picks = {}; paintCases(); }
   });
   root.addEventListener('input', e => {
     if ((e.target as HTMLInputElement).classList.contains('cl-q')) { q = Number((e.target as HTMLInputElement).value); $('.cl-qv')!.textContent = String(q); encode(); }

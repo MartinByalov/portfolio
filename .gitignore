@@ -27,6 +27,7 @@ PROFILE_LESSON_GUIDELINES.md
 GLOSSARY_PROMPTS.md
 CLAUDE.md
 RULES_CONTRACT.md
+handoff.md
 .agents/
 .claude/
 .vscode/

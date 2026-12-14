@@ -85,6 +85,16 @@ export const fmtMB = (bytes: number) => (bytes / 1000000).toLocaleString('bg-BG'
 export const fmtKB = (bytes: number) => Math.round(bytes / 1000).toLocaleString('bg-BG') + ' KB';
 export const TOTAL = sum(FILES, 'size');
 
+export const dots = '<span class="sbx-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+export const bar = (title: string, extra = '') => `<div class="sbx-titlebar">${dots}<span class="sbx-wintitle">${title}</span>${extra}</div>`;
+// a result at the right of the title bar takes no extra room and changes no size
+export const score = (label: string) => `<span class="ar-score" style="visibility:hidden" aria-live="polite"><strong>${label}:</strong><b class="ar-val"></b></span>`;
+export const showScore = (root: HTMLElement, hit: number, of: number, good: boolean) => {
+  const box = root.querySelector<HTMLElement>('.ar-score')!, val = box.querySelector<HTMLElement>('.ar-val')!;
+  box.style.visibility = ''; val.textContent = `${hit} от ${of}`; val.classList.toggle('bad', !good);
+};
+export const rich = (s: unknown) => esc(s).replace(/trip_files(\.zip|\\)?|report\.docx|Downloads|\.exe(?![a-z])/g, '<strong>$&</strong>');
+
 export function esc(s: unknown) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch as '&' | '<' | '>' | '"' | "'"]));
 }

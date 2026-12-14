@@ -1,6 +1,6 @@
 // Archive brief (lesson 3.3, section 3): configure 5 archive flags for 4 scenarios with live size estimates from archive-data.js
 
-import { TOTAL, FILES, fmtMB, esc } from './archive-data.js';
+import { TOTAL, FILES, fmtMB, esc, bar, rich } from './archive-data.js';
 
 const MB = 1000000;
 const SFX_BYTES = 220000;
@@ -24,7 +24,7 @@ export function estimate(cfg: any) {
 
 export const CASES = [
   { id: 'backup', tab: 'Резервно копие', action: 'Създай резервно копие',
-    goal: 'Лаптопът ви отива на профилактика в сервиз. Създайте сигурно архивно копие на папката trip_files, без да губите текущите файлове.',
+    goal: 'Предстои да оставите лаптопа си в сервиз за профилактика. Преди това направете архивно копие на папката trip_files и запазете оригиналните файлове.',
     ok: 'Архивът е проверен за грешки с Test, а оригиналните файлове са запазени.',
     checks: [
       { label: 'Включена проверка на архива (Test)', pass: (c: any) => c.test, why: () => 'Без проверка рискувате да разчитате на архив, който е повреден при записа.' },
@@ -67,9 +67,8 @@ const newCfg = () => ({ password: false, sfx: false, test: false, del: false, sp
 export function render(comp: ComponentData) {
   const id = comp.id || 'archive-brief';
   return `
-    <section id="${esc(id)}" class="component il-card ab-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
+    <section id="${esc(id)}" class="component il-card it32 sbx ar-box ab-card">
+      ${comp.lead ? `<p class="sbx-intro">${rich(comp.lead)}</p>` : ''}
       <div class="ab-tabs" role="tablist"></div>
       <div class="ab-stage"></div>
       <p class="ab-score"></p>
@@ -94,9 +93,10 @@ export function init(comp: ComponentData) {
   function paint() {
     const focusKey = document.activeElement && root.contains(document.activeElement) ? document.activeElement.getAttribute('data-k') : null;
     const c = CASES[cur], s = st[cur], cfg = s.cfg, e = estimate(cfg), file = names(cfg, e.parts);
-    tabsEl.innerHTML = CASES.map((x, i) => `<button type="button" role="tab" class="ab-tab${i === cur ? ' on' : ''}${st[i].solved ? ' is-done' : ''}" data-k="tab:${i}" data-tab="${i}" aria-selected="${i === cur}"><span class="ab-tab-ico" aria-hidden="true">${st[i].solved ? '<i class="fas fa-check"></i>' : i + 1}</span>${esc(x.tab)}</button>`).join('');
+    tabsEl.innerHTML = CASES.map((x, i) => `<button type="button" role="tab" class="sbx-btn sbx-switch ab-tab${i === cur ? ' active' : ''}${st[i].solved ? ' is-done' : ''}" data-k="tab:${i}" data-tab="${i}" aria-selected="${i === cur}"><span class="ab-tab-ico" aria-hidden="true">${st[i].solved ? '<i class="fas fa-check"></i>' : i + 1}</span>${esc(x.tab)}</button>`).join('');
     stage.innerHTML = `
-      <div class="ab-goal"><i class="fas fa-bullseye" aria-hidden="true"></i><span>${esc(c.goal)}</span></div>
+      <div class="ab-goal"><span>${rich(c.goal)}</span></div>
+      <div class="sbx-panel">${bar(esc(comp.title || ''))}<div class="sbx-panel-body">
       <div class="ab-grid">
         <div class="ab-switches" role="group" aria-label="Настройки на архива">${SWITCHES.map(([k, ic, l]) => `
           <label class="ab-sw${cfg[k] ? ' on' : ''}"><input type="checkbox" data-k="o:${k}" ${cfg[k] ? 'checked' : ''}><i class="fas ${ic}" aria-hidden="true"></i><span class="ab-sw-label">${esc(l)}</span><span class="ab-track" aria-hidden="true"></span></label>`).join('')}
@@ -106,7 +106,8 @@ export function init(comp: ComponentData) {
           <div><strong>${esc(file[0])}</strong>${e.parts > 1 ? `<small> + още ${e.parts - 1}</small>` : ''}<span class="ab-box-size">${fmtMB(e.total)} · ${e.parts === 1 ? '1 файл' : e.parts + ' части'}</span></div>
         </div>
       </div>
-      <div class="ab-act"><button type="button" class="pc-btn primary ab-go" data-k="go">${esc(c.action)}</button><button type="button" class="pc-btn ab-reset" data-k="reset">Нов опит</button></div>
+      </div></div>
+      <div class="ab-act"><button type="button" class="sbx-btn sbx-act ab-go" data-k="go">${esc(c.action)}</button><button type="button" class="sbx-btn sbx-act ab-reset" data-k="reset">Нов опит</button></div>
       <div class="ab-result" aria-live="polite">${resultHtml(c, s)}</div>`;
     const solved = st.filter((x: any) => x.solved).length;
     scoreEl.innerHTML = solved ? `Решени случаи: <strong>${solved} от ${CASES.length}</strong>` : '';
@@ -119,12 +120,12 @@ export function init(comp: ComponentData) {
     if (r.kind === 'testfail') return '<div class="pil-feedback bad"><strong>Командата Test откри грешка при записа на архива!</strong> Тъй като бяхте включили проверката (Test), архиваторът спря навреме и запази оригиналните файлове непокътнати. Натиснете бутона още веднъж, за да повторите записа.</div>';
     if (r.kind === 'loss') return '<div class="pil-feedback bad"><strong>Загуба на данни!</strong> Възникна грешка при записа на архива, но тъй като избрахте изтриване на оригиналите без включен Test, оригиналните файлове бяха изтрити преди проверката.</div>';
     if (r.kind === 'silent') return '<div class="pil-feedback bad"><strong>Скрита повреда в архива!</strong> Възникна грешка при записа, но без включена опция Test системата не я провери и не ви предупреди.</div>';
-    let html = `<ul class="ab-checklist">${r.checks.map((x: any) => `<li class="${x.ok ? 'is-ok' : 'is-bad'}"><i class="fas ${x.ok ? 'fa-check' : 'fa-xmark'}" aria-hidden="true"></i><span><strong>${esc(x.label)}</strong>${x.ok ? '' : `<small>${esc(x.why)}</small>`}</span></li>`).join('')}</ul>`;
+    let html = `<ul class="ab-checklist">${r.checks.map((x: any) => `<li class="${x.ok ? 'is-ok' : 'is-bad'}"><i class="fas ${x.ok ? 'fa-check' : 'fa-xmark'}" aria-hidden="true"></i><span><strong>${esc(x.label)}</strong>${x.ok ? '' : `<small>${rich(x.why)}</small>`}</span></li>`).join('')}</ul>`;
     if (r.solved) {
-      html += `<div class="pil-feedback ok"><strong>Задачата е изпълнена успешно!</strong> ${esc(typeof c.ok === 'function' ? c.ok(r.e) : c.ok)}</div>`;
+      html += `<div class="pil-feedback ok"><strong>Задачата е изпълнена успешно!</strong> ${rich(typeof c.ok === 'function' ? c.ok(r.e) : c.ok)}</div>`;
       if (c.receiver === 'mail') {
         const x = EXTRACT.find(o => o.id === s.extract);
-        html += `<div class="ab-recv"><span class="hr-q-label">След получаване на всички части получателят разархивира с командата:</span><span class="ab-recv-opts" role="group" aria-label="Команда за разархивиране">${EXTRACT.map(o => `<button type="button" class="pc-chip ab-x${s.extract === o.id ? ' on' : ''}" data-k="x:${o.id}" aria-pressed="${s.extract === o.id}">${esc(o.label)}</button>`).join('')}</span>${x ? `<span class="ab-recv-res ${x.tone === 'good' ? 'l31-ok' : x.tone === 'bad' ? 'l31-no' : ''}">${esc(x.text)}</span>` : ''}</div>`;
+        html += `<div class="ab-recv"><span class="hr-q-label">След получаване на всички части получателят разархивира с командата:</span><span class="ab-recv-opts" role="group" aria-label="Команда за разархивиране">${EXTRACT.map(o => `<button type="button" class="sbx-btn sbx-switch ab-x${s.extract === o.id ? ' active' : ''}" data-k="x:${o.id}" aria-pressed="${s.extract === o.id}">${esc(o.label)}</button>`).join('')}</span>${x ? `<span class="ab-recv-res ${x.tone === 'good' ? 'l31-ok' : x.tone === 'bad' ? 'l31-no' : ''}">${rich(x.text)}</span>` : ''}</div>`;
       }
     } else {
       html += '<div class="pil-feedback bad"><strong>Настройките не отговарят на всички изисквания за този случай.</strong> Проверете указанията по-горе и коригирайте превключвателите.</div>';

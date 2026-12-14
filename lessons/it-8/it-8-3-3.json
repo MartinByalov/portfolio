@@ -17,7 +17,7 @@
     {
       "type": "text",
       "id": "archive-hero-intro",
-      "content": "Когато трябва да изпратите десетки файлове от училищен проект в един общ пакет, да освободите дисково пространство или да запазите сигурно копие на важни документи, използвате **архивиране на данни**. Често понятията *архивиране* и *компресиране* се използват като синоними, но между тях има съществена разлика: архивирането обединява файловете в един контейнер, а компресирането намалява техния обем според типа на информацията."
+      "content": "Когато трябва да изпратите десетки файлове от училищен проект в един общ пакет, да освободите дисково пространство или да запазите сигурно копие на важни документи, използвате **архивиране на данни**. Често понятията <strong>архивиране</strong> и <strong>компресиране</strong> се използват като синоними, но между тях има съществена разлика: архивирането обединява файловете в един контейнер, а компресирането намалява техния обем според типа на информацията."
     },
     {
       "type": "accordion",
@@ -36,7 +36,7 @@
             {
               "type": "text",
               "id": "s1-text",
-              "content": "**Архивирането** е процес на обединяване на един или повече файлове и цели папки в единен файл (наречен **архив**) с цел по-лесно пренасяне, подредено съхранение и създаване на резервно копие. Възстановяването на файловете от архива в първоначалния им вид се нарича **разархивиране (извличане / Extract)**.<br><br>По време на архивирането обикновено се прилага и **компресиране (уплътняване)** - намаляване на информационния обем на данните чрез математически алгоритми за кодиране, които откриват и съкращават повтарящи се поредици от битове. Обратният процес се нарича **декомпресиране**."
+              "content": "<div class='ar-pair'><div class='ar-card'><i class='fas fa-file-zipper' aria-hidden='true'></i><b class='ar-name'>Архивиране</b><p><strong>Архивирането</strong> е процес на обединяване на един или повече файлове и цели папки в единен файл (наречен <strong>архив</strong>) с цел по-лесно пренасяне, подредено съхранение и създаване на резервно копие. Възстановяването на файловете от архива в първоначалния им вид се нарича <strong>разархивиране (извличане / Extract)</strong>.</p></div><div class='ar-card'><i class='fas fa-compress' aria-hidden='true'></i><b class='ar-name'>Компресиране</b><p>По време на архивирането обикновено се прилага и <strong>компресиране (уплътняване)</strong> - намаляване на информационния обем на данните чрез математически алгоритми за кодиране, които откриват и съкращават повтарящи се поредици от битове. Обратният процес се нарича <strong>декомпресиране</strong>.</p></div></div>"
             },
             {
               "type": "subsection",
@@ -46,7 +46,31 @@
                 {
                   "type": "text",
                   "id": "sub-archiver-functions-text",
-                  "content": "Специализираните приложения като **WinRAR**, **7-Zip** и **Bandizip** изпълняват осем основни функции: **създаване** на нов архив, **добавяне** на файлове, **подмяна (обновяване)** на съществуващи файлове в архива, **изтриване**, **преместване**, **справка за съдържанието**, **тестване за грешки (Test)** и **извличане (Extract)**.<br><br>• **Популярни архивни формати:** **.zip** (вградена поддръжка във всички операционни системи), **.rar**, **.7z**, **.tar**, **.ace**, **.arc**, **.iso**.<br>• **Колони за размер:** в прозореца на архиватора колоната **Size** показва оригиналния размер на файла, а **Packed** - неговия компресиран размер вътре в архива.<br>• **Метод Store:** позволява обединяване на файловете в архив **без компресия** (Packed е равен на Size) за максимално бързо опаковане."
+                  "content": "<p class='ar-lead'>Специализираните приложения като <strong>WinRAR</strong>, <strong>7-Zip</strong> и <strong>Bandizip</strong> изпълняват осем основни функции:</p><div class='ar-tiles'><div><i class='fas fa-plus' aria-hidden='true'></i><span>Създаване на нов архив</span></div><div><i class='fas fa-box-archive' aria-hidden='true'></i><span>Добавяне на файлове</span></div><div><i class='fas fa-rotate' aria-hidden='true'></i><span>Подмяна (обновяване)</span></div><div><i class='fas fa-trash-can' aria-hidden='true'></i><span>Изтриване</span></div><div><i class='fas fa-folder-tree' aria-hidden='true'></i><span>Преместване</span></div><div><i class='fas fa-list' aria-hidden='true'></i><span>Справка за съдържанието</span></div><div><i class='fas fa-stethoscope' aria-hidden='true'></i><span>Тестване за грешки (Test)</span></div><div><i class='fas fa-box-open' aria-hidden='true'></i><span>Извличане (Extract)</span></div></div><p class='ar-lead'><strong>Популярни архивни формати</strong></p><div class='ar-formats'><span>.zip</span><span>.rar</span><span>.7z</span><span>.tar</span><span>.ace</span><span>.arc</span><span>.iso</span></div><p class='ar-lead'><strong>.zip</strong> има вградена поддръжка във всички операционни системи.</p>"
+                }
+              ]
+            },
+            {
+              "type": "subsection",
+              "id": "sub-winrar-toolbar",
+              "heading": "Основни команди в лентата на WinRAR",
+              "content": [
+                {
+                  "type": "text",
+                  "id": "sub-winrar-toolbar-text",
+                  "content": "<div class='ar-toolbar'><div><i class='fas fa-plus' aria-hidden='true'></i><b>Add</b><small>добавяне в архив</small></div><div><i class='fas fa-box-open' aria-hidden='true'></i><b>Extract To</b><small>извличане в папка</small></div><div><i class='fas fa-stethoscope' aria-hidden='true'></i><b>Test</b><small>проверка за повреди</small></div><div><i class='fas fa-eye' aria-hidden='true'></i><b>View</b><small>преглед</small></div><div><i class='fas fa-trash-can' aria-hidden='true'></i><b>Delete</b><small>изтриване</small></div><div><i class='fas fa-magnifying-glass' aria-hidden='true'></i><b>Find</b><small>търсене</small></div><div><i class='fas fa-list-check' aria-hidden='true'></i><b>Wizard</b><small>помощник</small></div><div><i class='fas fa-circle-info' aria-hidden='true'></i><b>Info</b><small>информация</small></div><div><i class='fas fa-file-zipper' aria-hidden='true'></i><b>SFX</b><small>архив .exe</small></div></div><p class='ar-lead'>Бутоните на главната лента дават бърз достъп до най-важните операции.</p>"
+                }
+              ]
+            },
+            {
+              "type": "subsection",
+              "id": "sub-size-packed",
+              "heading": "Съпоставка на колоните Size и Packed",
+              "content": [
+                {
+                  "type": "text",
+                  "id": "sub-size-packed-text",
+                  "content": "<div class='ar-pair'><div class='ar-card'><b class='ar-name'>Колони за размер</b><div class='ar-bars'><span>Size</span><i></i><span>Packed</span><i class='ar-small'></i></div><p>В прозореца на архиватора колоната <strong>Size</strong> показва оригиналния размер на файла, а <strong>Packed</strong> - неговия компресиран размер вътре в архива.</p></div><div class='ar-card'><b class='ar-name'>Метод Store</b><div class='ar-bars'><span>Size</span><i></i><span>Packed</span><i class='ar-same'></i></div><p>Позволява обединяване на файловете в архив <strong>без компресия</strong> (Packed е равен на Size) за максимално бързо опаковане.</p></div></div>"
                 }
               ]
             },
@@ -54,42 +78,24 @@
               "type": "text",
               "id": "s1-important-callout",
               "content": "<div class=\"callout-highlight-box\"><span>С компресираните файлове вътре в архива не може да се работи пълноценно директно - преди да редактирате документ или да инсталирате програма от архив с множество файлове, първо трябва да ги <b>разархивирате (извлечете)</b> в обикновена папка.</span></div>"
-            },
-            {
-              "type": "concept-media-grid",
-              "id": "winrar-media",
-              "items": [
-                {
-                  "title": "Основни команди в лентата на WinRAR",
-                  "description": "Бутоните на главната лента дават бърз достъп до най-важните операции: Add (добавяне в архив), Extract To (извличане в папка), Test (проверка за повреди), View, Delete, Find, Wizard, Info и SFX.",
-                  "image": {
-                    "src": "it-8/it-8-3-3/winrar-toolbar.webp",
-                    "label": "Лента с инструменти на WinRAR",
-                    "badge": "Инструменти",
-                    "icon": "fas fa-toolbox",
-                    "alt": "Лентата с инструменти на WinRAR",
-                    "description": "Екранна снимка на основния прозорец на WinRAR с бутоните Add, Extract To, Test, View, Delete, Find, Wizard, Info, VirusScan, Comment, Protect и SFX."
-                  }
-                },
-                {
-                  "title": "Съпоставка на колоните Size и Packed",
-                  "description": "Сравняването на колоната Size (начален обем) и колоната Packed (обем след компресиране) показва колко ефективно се е свил всеки отделен тип файл.",
-                  "image": {
-                    "src": "it-8/it-8-3-3/winrar-size-packed.webp",
-                    "label": "Колоните Size и Packed в отворен архив",
-                    "badge": "Измерване на обема",
-                    "icon": "fas fa-table-columns",
-                    "alt": "Списък на файлове в WinRAR с колони Size и Packed",
-                    "description": "Екранна снимка на WinRAR с отворен архив trip_files и видими колони Name, Size (оригинален размер) и Packed (размер в архива)."
-                  }
-                }
-              ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "sandbox-measure-item",
+          "title": "Sandbox: Измерване",
+          "tone": "dark",
+          "icon": "fas fa-laptop-code",
+          "variant": "sandbox",
+          "skipNav": true,
+          "defaultOpen": false,
+          "content": [
             {
               "type": "predict-measure",
               "id": "predict-measure-main",
               "title": "Колко се свиват различните типове файлове?",
-              "lead": "В папка trip_files има текстов файл (.txt), растерен битмап (.bmp), документ на Word (.docx) и снимки (.jpg). Преместете плъзгачите, за да прогнозирате какъв процент от началния размер (Size) ще остане след архивиране (Packed), и проверете реалните измервания."
+              "lead": "Шестте файла по-долу са от архива trip_files. Преместете плъзгачите и прогнозирайте колко процента от размера им (Size) остава след архивиране (Packed). После проверете измерванията.",
+              "filesHref": "https://drive.usercontent.google.com/download?id=14YH5NyEByQIPQ1bcZfgcPiyQ2ETP5Ztu&export=download&confirm=t"
             }
           ]
         },
@@ -101,13 +107,23 @@
             {
               "type": "text",
               "id": "s2-text",
-              "content": "От експеримента в секция 1 се вижда нещо важно: текстовият файл (**.txt**) и некомпресираната карта (**.bmp**) се свиват драстично, докато снимките (**.jpg**) и документът (**.docx**) почти не променят размера си. Причината се крие в двата фундаментално различни вида компресия:<br><br>• **Компресия без загуба на информация (Lossless):** алгоритъмът премахва само математическите повторения, така че при декомпресиране се възстановява **абсолютно всеки бит от оригинала**. Този метод се използва от всички архивиращи програми (**ZIP**, **RAR**, **7Z**), при графичния формат **PNG** и вътре в самите файлове на Word (**.docx** всъщност представлява готов ZIP контейнер). Задължителен е за текстове, таблици, бази данни и изпълними програми (**.exe**).<br>• **Компресия със загуба на информация (Lossy):** алгоритъмът постига многократно по-малък размер, като **премахва безвъзвратно детайли**, които човешкото зрение или слух трудно забелязват (напр. близки цветови нюанси или неслышими звукови честоти). Използва се при мултимедийни формати като **JPEG** (снимки), **MP3** (аудио) и **MP4** (видео). Тъй като **.jpg** снимките вече са силно компресирани със загуба, повторното им поставяне в ZIP архив не намалява обема им."
-            },
+              "content": "<p class='ar-lead'>От експеримента в секция 1 се вижда нещо важно: текстовият файл (<strong>.txt</strong>) и некомпресираната карта (<strong>.bmp</strong>) се свиват драстично, докато снимките (<strong>.jpg</strong>) и документът (<strong>.docx</strong>) почти не променят размера си. Причината се крие в двата фундаментално различни вида компресия:</p><div class='ar-pair'><div class='ar-card'><i class='fas fa-circle-check' aria-hidden='true'></i><b class='ar-name'>Компресия без загуба (Lossless)</b><p>Алгоритъмът премахва само математическите повторения, така че при декомпресиране се възстановява <strong>абсолютно всеки бит от оригинала</strong>. Този метод се използва от всички архивиращи програми (<strong>ZIP</strong>, <strong>RAR</strong>, <strong>7Z</strong>), при графичния формат <strong>PNG</strong> и вътре в самите файлове на Word (<strong>.docx</strong> всъщност представлява готов ZIP контейнер). Задължителен е за текстове, таблици, бази данни и изпълними програми (<strong>.exe</strong>).</p></div><div class='ar-card'><i class='fas fa-scissors' aria-hidden='true'></i><b class='ar-name'>Компресия със загуба (Lossy)</b><p>Алгоритъмът постига многократно по-малък размер, като <strong>премахва безвъзвратно детайли</strong>, които човешкото зрение или слух трудно забелязват (напр. близки цветови нюанси или неслышими звукови честоти). Използва се при мултимедийни формати като <strong>JPEG</strong> (снимки), <strong>MP3</strong> (аудио) и <strong>MP4</strong> (видео). Тъй като <strong>.jpg</strong> снимките вече са силно компресирани със загуба, повторното им поставяне в ZIP архив не намалява обема им.</p></div></div>"
+            }
+          ]
+        },
+        {
+          "id": "sandbox-compression-item",
+          "title": "Sandbox: Компресия",
+          "tone": "dark",
+          "icon": "fas fa-laptop-code",
+          "variant": "sandbox",
+          "skipNav": true,
+          "defaultOpen": false,
+          "content": [
             {
               "type": "compression-lab",
               "id": "compression-lab-main",
-              "title": "Лаборатория: Размер на файла срещу качество и точност",
-              "lead": "Променяйте вида на компресията (PNG без загуба срещу JPEG със загуба) и качеството с плъзгача. Използвайте лупата, за да видите как компресията със загуба променя пикселите, и проверете защо тя е неприложима за текст и програми."
+              "lead": "Сравнете компресията без загуба и със загуба върху снимка и върху текст."
             }
           ]
         },
@@ -119,7 +135,7 @@
             {
               "type": "text",
               "id": "s3-text",
-              "content": "Архивирането обикновено се извършва с една от три основни цели: **създаване на резервно копие**, **освобождаване на дисково пространство** или **по-лесно пренасяне и изпращане по интернет**. При създаване на архив в диалоговия прозорец *Archive name and parameters* избираме подходящите настройки според ситуацията:<br><br>• **Метод на компресия (Compression method):** от *Store* (без компресия, най-бързо) през *Fast* и *Normal* до *Best* (максимално свиване, но по-бавно изчисление).<br>• **Разделяне на томове (Split to volumes):** разделя големия архив на няколко по-малки части (**part1.rar**, **part2.rar**...), за да се поберат в ограничението за прикачен файл в електронна поща.<br>• **Саморазархивиращ се архив (Create SFX archive):** създава архив с разширение **.exe**, който съдържа вграден модул за разархивиране и може да се отвори дори на компютър без инсталиран архиватор (но не е подходящ за изпращане по имейл, тъй като пощенските сървъри блокират **.exe** файлове).<br>• **Защита с парола (Set password):** криптира съдържанието на архива при пренос на лични или поверителни документи.<br>• **Тестване и изтриване (Test archived files / Delete files after archiving):** опцията за автоматично изтриване на оригиналите освобождава място на диска, но винаги трябва да се комбинира с **Test**, за да сме сигурни, че архивът е записан без грешки."
+              "content": "<p class='ar-lead'>Архивирането обикновено се извършва с една от три основни цели:</p><div class='ar-goals'><div class='ar-k'><span class='ar-ico'><i class='fas fa-floppy-disk' aria-hidden='true'></i></span><span>Създаване на резервно копие</span></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-hard-drive' aria-hidden='true'></i></span><span>Освобождаване на дисково пространство</span></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-paper-plane' aria-hidden='true'></i></span><span>По-лесно пренасяне и изпращане по интернет</span></div></div><p class='ar-lead'>В диалоговия прозорец <strong>Archive name and parameters</strong> задаваме формата (RAR или ZIP) и подходящите настройки според ситуацията:</p><img class='ar-shot' src='https://it-media-assets.pages.dev/it-8/it-8-3-3/winrar-archive-dialog.webp' alt='Прозорецът Archive name and parameters на WinRAR'><div class='ar-krows'><div class='ar-k'><span class='ar-ico'><i class='fas fa-compress' aria-hidden='true'></i></span><div><b>Метод на компресия (Compression method)</b><span>От *Store* (без компресия, най-бързо) през *Fast* и *Normal* до *Best* (максимално свиване, но по-бавно изчисление).</span></div></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-scissors' aria-hidden='true'></i></span><div><b>Разделяне на томове (Split to volumes)</b><span>Разделя големия архив на няколко по-малки части (<strong>part1.rar</strong>, <strong>part2.rar</strong>...), за да се поберат в ограничението за прикачен файл в електронна поща.</span></div></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-box-open' aria-hidden='true'></i></span><div><b>Саморазархивиращ се архив (Create SFX archive)</b><span>Създава архив с разширение <strong>.exe</strong>, който съдържа вграден модул за разархивиране и може да се отвори дори на компютър без инсталиран архиватор (но не е подходящ за изпращане по имейл, тъй като пощенските сървъри блокират <strong>.exe</strong> файлове).</span></div></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-lock' aria-hidden='true'></i></span><div><b>Защита с парола (Set password)</b><span>Криптира съдържанието на архива при пренос на лични или поверителни документи.</span></div></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-stethoscope' aria-hidden='true'></i></span><div><b>Тестване и изтриване (Test archived files / Delete files after archiving)</b><span>Опцията за автоматично изтриване на оригиналите освобождава място на диска, но винаги трябва да се комбинира с <strong>Test</strong>, за да сме сигурни, че архивът е записан без грешки.</span></div></div></div>"
             },
             {
               "type": "subsection",
@@ -129,45 +145,26 @@
                 {
                   "type": "text",
                   "id": "sub-extraction-commands-text",
-                  "content": "При щракване с десен бутон върху архивен файл във File Explorer архиваторът предлага три основни команди за извличане:<br>• **Extract files...** - отваря диалогов прозорец, в който сами избирате целевата папка;<br>• **Extract Here** - извлича файловете директно в текущата папка (крие риск десетки файлове да се смесят с останалите ви документи в **Downloads**);<br>• **Extract to &lt;име на архива&gt;\\** - най-удобният и безопасен вариант, който автоматично създава нова отделна папка с името на архива."
+                  "content": "<p class='ar-lead'>След натискане на десния бутон на мишката върху архивен файл във <strong>File Explorer</strong> архиваторът предлага три основни команди за извличане:</p><img class='ar-shot' src='https://it-media-assets.pages.dev/it-8/it-8-3-3/explorer-winrar-menu.webp' alt='Контекстно меню на File Explorer с командите на WinRAR'><div class='ar-krows'><div class='ar-k'><span class='ar-ico'><i class='fas fa-folder-open' aria-hidden='true'></i></span><div><b>Extract files...</b><span>Отваря диалогов прозорец, в който сами избирате целевата папка.</span></div></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-triangle-exclamation' aria-hidden='true'></i></span><div><b>Extract Here</b><span>Извлича файловете директно в текущата папка. Крие риск десетки файлове да се смесят с останалите ви документи в <strong>Downloads</strong>.</span></div></div><div class='ar-k'><span class='ar-ico'><i class='fas fa-circle-check' aria-hidden='true'></i></span><div><b>Extract to &lt;име на архива&gt;\\</b><span>Най-удобният и безопасен вариант, който автоматично създава нова отделна папка с името на архива.</span></div></div></div><p class='ar-lead'>От същото меню папка се архивира бързо с командата <strong>Add to archive...</strong></p>"
                 }
               ]
-            },
-            {
-              "type": "concept-media-grid",
-              "id": "winrar-dialog-media",
-              "items": [
-                {
-                  "title": "Прозорец с параметри на архива",
-                  "description": "В диалоговия прозорец Archive name and parameters се задават форматът (RAR / ZIP), методът на компресия, разделянето на томове, опциите за SFX, тестването и паролата.",
-                  "image": {
-                    "src": "it-8/it-8-3-3/winrar-archive-dialog.webp",
-                    "label": "Диалогов прозорец Archive name and parameters",
-                    "badge": "Настройки на архива",
-                    "icon": "fas fa-sliders",
-                    "alt": "Прозорецът Archive name and parameters на WinRAR",
-                    "description": "Екранна снимка на прозореца Archive name and parameters в WinRAR с настройките за формат, метод на компресия, разделяне на томове, SFX, парола и проверка."
-                  }
-                },
-                {
-                  "title": "Бързи команди в контекстното меню",
-                  "description": "Чрез контекстното меню във File Explorer можете бързо да архивирате папка (Add to archive...) или да извлечете архив в собствена подпапка (Extract to <име>\\).",
-                  "image": {
-                    "src": "it-8/it-8-3-3/explorer-winrar-menu.webp",
-                    "label": "Команди на WinRAR в контекстното меню на Windows",
-                    "badge": "Бързи команди",
-                    "icon": "fas fa-bars",
-                    "alt": "Контекстно меню на Windows Explorer с командите на WinRAR",
-                    "description": "Екранна снимка на контекстното меню във File Explorer с командите Add to archive..., Extract files..., Extract Here и Extract to \"<име>\\\"."
-                  }
-                }
-              ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "sandbox-archive-item",
+          "title": "Sandbox: Архив",
+          "tone": "dark",
+          "icon": "fas fa-laptop-code",
+          "variant": "sandbox",
+          "skipNav": true,
+          "defaultOpen": false,
+          "content": [
             {
               "type": "archive-brief",
               "id": "archive-brief-main",
-              "title": "Конфигуриране на архив за четири практически сценария",
-              "lead": "За всеки от четирите казуса включете подходящите настройки на архива и проверете дали пратката изпълнява всички изисквания."
+              "title": "Настройки на архива",
+              "lead": "За всеки от четирите казуса включете подходящите настройки и проверете дали пратката изпълнява изискванията."
             }
           ]
         },
@@ -179,7 +176,7 @@
             {
               "type": "text",
               "id": "s4-text",
-              "content": "Създаването на архивен файл с програма като WinRAR е отличен начин да опаковате папка с документи, но за системна защита на данните операционната система Windows разполага и със специализирана служебна програма **Backup (Архивиране и възстановяване)**.<br><br>• **Архивираща програма (WinRAR / 7-Zip):** създава единични архивни файлове по команда на потребителя за пестене на място и пренасяне.<br>• **Системен инструмент Backup на Windows:** работи автоматично по зададен график, копира важните потребителски папки и системни настройки върху външен носител или облачно хранилище и пази история на версиите за бързо възстановяване при срив."
+              "content": "<p class='ar-lead'>Създаването на архивен файл с програма като WinRAR е отличен начин да опаковате папка с документи, но за системна защита на данните операционната система Windows разполага и със специализирана служебна програма <strong>Backup (Архивиране и възстановяване)</strong>.</p><div class='ar-rows ar-tools'><div><i class='fas fa-file-zipper' aria-hidden='true'></i><b>Архивираща програма (WinRAR / 7-Zip)</b><span>Създава единични архивни файлове по команда на потребителя за пестене на място и пренасяне.</span></div><div><i class='fas fa-clock-rotate-left' aria-hidden='true'></i><b>Системен инструмент Backup на Windows</b><span>Работи автоматично по зададен график, копира важните потребителски папки и системни настройки върху външен носител или облачно хранилище и пази история на версиите за бързо възстановяване при срив.</span></div></div>"
             },
             {
               "type": "text",
@@ -187,18 +184,27 @@
               "content": "<div class=\"callout-highlight-box\"><span>Архив, записан в друга папка на <b>същия твърд диск</b>, предпазва само от неволно изтриване на оригинала, но <b>не е истинско резервно копие</b> - ако дискът се повреди физически или лаптопът бъде откраднат, губите и оригинала, и архива. За надеждна защита поддържайте поне две копия на физически отделени места (външен носител и облачно хранилище).</span></div>"
             },
             {
-              "type": "image-placeholder",
+              "type": "titled-image",
               "id": "img-windows-backup",
-              "label": "Настройки за автоматично резервно копиране (Windows Backup)",
               "src": "it-8/it-8-3-3/windows-backup-settings.webp",
-              "description": "Екранна снимка на системния инструмент за резервни копия в Windows с избор на папки, външно устройство и график за автоматично архивиране.",
-              "icon": "fas fa-clock-rotate-left"
-            },
+              "alt": "Настройки за автоматично резервно копиране (Windows Backup)",
+              "fullWidth": true
+            }
+          ]
+        },
+        {
+          "id": "sandbox-copies-item",
+          "title": "Sandbox: Копия",
+          "tone": "dark",
+          "icon": "fas fa-laptop-code",
+          "variant": "sandbox",
+          "skipNav": true,
+          "defaultOpen": false,
+          "content": [
             {
               "type": "copy-places",
               "id": "copy-places-main",
-              "title": "Симулация: Къде да съхраняваме резервните копия?",
-              "lead": "Изберете местата, на които ще поддържате резервни копия на папката trip_files, и проверете при кои от петте рискови инцидента вашите данни ще оцелеят."
+              "title": "Рискови инциденти"
             }
           ]
         }
@@ -217,7 +223,7 @@
     {
       "type": "exercise-modal",
       "id": "exercise-modal-trip",
-      "title": "Практическо упражнение: Архивиране и измерване на trip_files",
+      "title": "Архивиране и измерване",
       "skipNav": true,
       "resources": [
         {
@@ -226,7 +232,7 @@
           "href": "https://drive.usercontent.google.com/download?id=14YH5NyEByQIPQ1bcZfgcPiyQ2ETP5Ztu&export=download&confirm=t"
         }
       ],
-      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изпълнете следните стъпки с архивиращата програма на вашия компютър и сравнете резултатите със секция 1 на урока:</p><ol><li>Изтеглете ресурсния архив <code>trip_files.zip</code> и го разархивирайте в отделна папка чрез <b>Extract to trip_files\\</b>. Разгледайте шестте файла в папката.</li><li>Маркирайте шестте файла, изберете <b>Add to archive...</b> и създайте архив с име <code>trip_store.zip</code>, формат <b>ZIP</b> и метод на компресия <b>Store</b> (без компресия).</li><li>Повторете действието, като този път изберете стандартен метод на компресия <b>Normal</b> и име на архива <code>trip_normal.zip</code>.</li><li>Отворете двата архива в архиватора и сравнете колоните <b>Size</b> (оригинален размер) и <b>Packed</b> (компресиран размер) за всеки файл. Кои файлове са се свили най-силно и кои почти не са променили обема си?</li><li>Маркирайте архива <code>trip_normal.zip</code> и натиснете бутона <b>Test</b> от лентата с инструменти, за да проверите целостта на файловете.</li><li>Разархивирайте <code>trip_normal.zip</code> в нова папка и се уверете, че всички документи и снимки се отварят нормално.</li></ol></div>"
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изпълнете следните стъпки с архивиращата програма на вашия компютър и сравнете резултатите със секция 1 на урока:</p><ol><li>Изтеглете ресурсния архив <b>trip_files.zip</b> и го разархивирайте в отделна папка чрез <b>Extract to trip_files\\</b>. Разгледайте шестте файла в папката.</li><li>Маркирайте шестте файла, изберете <b>Add to archive...</b> и създайте архив с име <b>trip_store.zip</b>, формат <b>ZIP</b> и метод на компресия <b>Store</b> (без компресия).</li><li>Повторете действието, като този път изберете стандартен метод на компресия <b>Normal</b> и име на архива <b>trip_normal.zip</b>.</li><li>Отворете двата архива в архиватора и сравнете колоните <b>Size</b> (оригинален размер) и <b>Packed</b> (компресиран размер) за всеки файл. Кои файлове са се свили най-силно и кои почти не са променили обема си?</li><li>Маркирайте архива <b>trip_normal.zip</b> и натиснете бутона <b>Test</b> от лентата с инструменти, за да проверите целостта на файловете.</li><li>Разархивирайте <b>trip_normal.zip</b> в нова папка и се уверете, че всички документи и снимки се отварят нормално.</li></ol></div>"
     },
     {
       "type": "tag",
@@ -244,7 +250,7 @@
       "title": "Защо не компресираме всички файлове със загуба?",
       "skipNav": true,
       "resources": [],
-      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Обсъдете следните практически въпроси:</p><ol><li>Защо фотоапаратите и телефоните записват снимките във формат <b>JPEG</b> (компресия със загуба), а архивиращите програми като WinRAR и 7-Zip използват само <b>компресия без загуба (Lossless)</b>?</li><li>Ученически екип пази единственото копие на своя годишен проект в архив <code>proekt_backup.rar</code> на работния плот на същия компютър. От какви рискове ги пази този архив и при какви инциденти проектът въпреки това ще бъде загубен?</li></ol></div>"
+      "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Обсъдете следните практически въпроси:</p><ol><li>Защо фотоапаратите и телефоните записват снимките във формат <b>JPEG</b> (компресия със загуба), а архивиращите програми като WinRAR и 7-Zip използват само <b>компресия без загуба (Lossless)</b>?</li><li>Ученически екип пази единственото копие на своя годишен проект в архив <b>proekt_backup.rar</b> на работния плот на същия компютър. От какви рискове ги пази този архив и при какви инциденти проектът въпреки това ще бъде загубен?</li></ol></div>"
     },
     {
       "type": "accordion",

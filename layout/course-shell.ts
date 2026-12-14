@@ -205,8 +205,11 @@ export function init(root: ParentNode = document) {
 }
 
 // Catalog and course sidebar navigation
+// Courses that are not listed anywhere on the site for now. Remove an id to show the course again
+export const HIDDEN_COURSES = new Set(['inf-11-oop', 'inf-11-sda', 'inf-12-db', 'inf-12-is']);
+
 export function renderClassPicker(catalog: any, activeCourseId: any) {
-  const links = (catalog?.grades || []).flatMap((grade: any) => grade.courses).map((course: any) => {
+  const links = (catalog?.grades || []).flatMap((grade: any) => grade.courses).filter((course: any) => !HIDDEN_COURSES.has(course.id)).map((course: any) => {
     const activeClass = course.id === activeCourseId ? ' active' : '';
     const isAvailable = course.available;
     if (!isAvailable) {

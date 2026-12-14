@@ -423,8 +423,7 @@ app.get('/api/news', async (req, res) => {
 });
 
 // Verify Portfolio access code (used only when the Node dev server runs -
-// the public GitHub Pages build is static and verifies a SHA-256 hash in
-// layout/about.ts instead). The plaintext code must never be hardcoded here:
+// the public GitHub Pages build is static and asks the Cloudflare Worker instead). The plaintext code must never be hardcoded here:
 // set PORTFOLIO_ACCESS_CODE in the local environment.
 app.post('/api/portfolio/verify', (req, res) => {
   const { code } = req.body || {};

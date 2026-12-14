@@ -1,6 +1,7 @@
 // Home landing page with subject cards and news feed
 import { newsImageCandidates } from '../utils/newsImages.js';
 import { resolveMediaUrl } from '../utils/media.js';
+import { HIDDEN_COURSES } from './course-shell.js';
 
 declare global {
   interface Window {
@@ -36,7 +37,7 @@ function escapeHtmlLanding(value: any) {
 }
 
 export function renderSubjectsPage() {
-  const cards = SUBJECT_CARDS.map(c => `
+  const cards = SUBJECT_CARDS.filter(c => !HIDDEN_COURSES.has(c.id)).map(c => `
     <a href="${c.href}" class="resource-card">
       <div class="card-badge">${c.badge}</div>
       <div class="card-icon"><i class="${c.icon}"></i></div>
@@ -148,7 +149,7 @@ export function renderLandingPage(catalog: any) {
   const pool = ((catalog && catalog.grades) || []).flatMap((grade: any) => grade.courses.map((course: any) => ({
     ...course,
     grade: grade.label
-  })));
+  }))).filter((course: any) => !HIDDEN_COURSES.has(course.id));
 
   const initial = LANDING_COURSE_IDS.map(id => pool.find((course: any) => course.id === id)).filter(Boolean);
 

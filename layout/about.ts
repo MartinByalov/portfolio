@@ -9,9 +9,6 @@ declare global {
 
 const GATE_STORAGE_KEY = 'portfolio-unlocked';
 
-// SHA-256 hash of case-sensitive 6-char access code for static builds (rotate via scripts/generate-portfolio-hash.ts)
-const PORTFOLIO_CODE_HASH = 'b6f8d434a847fb0f0c1a8d9b936b8ca952e224f205a55f4ba9b2c20f88fdc9e7';
-
 const GATE_ATTEMPT_KEY = 'portfolio-gate-attempts';
 const GATE_LOCK_KEY = 'portfolio-gate-locked-until';
 const GATE_MAX_ATTEMPTS = 5;
@@ -52,11 +49,6 @@ function gateLockRemainingMs() {
   } catch (err) {
     return 0;
   }
-}
-
-async function hashGateCode(code: string) {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
-  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 let pendingGateSuccess: any = null;
@@ -114,7 +106,7 @@ async function verifyGateCodeRemotely(code: string) {
       body: JSON.stringify({ code }),
     });
     if (res.status === 429) return 'rate-limited';
-    // 403 means wrong code from Worker; non-200 transport/config errors fall back to local hash verification
+    // 403 means wrong code from Worker; any other non-200 means the check could not be made
     if (res.status === 403) return 'rejected';
     if (res.status !== 200) return 'unavailable';
     const data = await res.json().catch(() => ({}));
@@ -203,7 +195,7 @@ async function tryGateCode() {
     return;
   }
 
-  // Step 1: try Cloudflare Worker check when configured; Step 2: fall back to local SHA-256 hash
+  // Only the server knows the code: without an answer from it nothing is unlocked
   const lockedMs = gateLockRemainingMs();
   if (lockedMs > 0) {
     const minutes = Math.ceil(lockedMs / 60000);
@@ -227,19 +219,8 @@ async function tryGateCode() {
     return;
   }
 
-  try {
-    const codeHash = await hashGateCode(code);
-    if (codeHash === PORTFOLIO_CODE_HASH) {
-      unlockGate();
-      return;
-    }
-  } catch (err) {
-    showGateError('Възникна грешка при проверката. Опитайте пак.');
-    resetGateInputs();
-    return;
-  }
-
-  failGateCode();
+  showGateError('Проверката не е достъпна в момента. Опитайте по-късно.');
+  resetGateInputs();
 }
 
 export function openPortfolioGate(optionsOrCallback: any = null) {

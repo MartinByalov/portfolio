@@ -156,41 +156,6 @@
 .cp-inc.is-ok .cp-state { color: #15803d; }
 .cp-inc.is-bad .cp-state { color: #b91c1c; }
 
-/* work-board & fault-finder (lesson 3.4) */
-.wb-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-@media (max-width: 760px) { .wb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ff-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 760px) { .ff-tabs { grid-template-columns: 1fr; } }
-.wb-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
-@media (max-width: 820px) { .wb-layout { grid-template-columns: 1fr; } }
-.wb-main { padding: 16px 18px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; }
-.wb-head { margin-bottom: 12px; }
-.wb-badge { display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.76rem; font-weight: 700; }
-.wb-goal { margin: 0; padding: 10px 14px; border-radius: 8px; background: #f2f6f9; font-size: 0.9rem; color: #1e293b; line-height: 1.5; }
-.wb-steps { list-style: none; margin: 12px 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 8px; }
-.wb-steps li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: 0.88rem; color: #334155; line-height: 1.5; }
-.wb-step-n { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 0.78rem; font-weight: 700; }
-.wb-no-steps { margin: 12px 0; }
-.wb-reveal-row { margin: 10px 0 14px; }
-.wb-verify { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
-.wb-verify-title { margin: 0 0 10px; font-size: 0.95rem; color: #1e293b; }
-.wb-q { margin-top: 12px; }
-.wb-opts { display: flex; flex-direction: column; gap: 6px; }
-.wb-tree-pane { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff; }
-.wb-tree-pane .os-window-titlebar i { color: #f59e0b; }
-.wb-tree { list-style: none; margin: 0 !important; padding: 10px 12px !important; display: flex; flex-direction: column; gap: 6px; }
-.wb-tree-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
-.wb-tree-item.is-new { border-color: #bbf7d0; background: #f0fdf4; }
-.wb-tree-item i { width: 18px; text-align: center; color: #2563eb; font-size: 1rem; }
-.wb-tree-item.is-new i { color: #16a34a; }
-.wb-tree-text { display: flex; flex-direction: column; min-width: 0; }
-.wb-tree-text strong { font-size: 0.86rem; color: #1e293b; }
-.wb-tree-text small { font-size: 0.76rem; color: #64748b; }
-.wb-tree-foot { margin: 0; padding: 8px 12px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
-.ff-msg { margin: 12px 0 16px; border: 1px solid #fecdd3; border-radius: 10px; overflow: hidden; background: #fff1f2; }
-.ff-msg .os-window-titlebar i { color: #dc2626; }
-.ff-msg-body { margin: 0; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; color: #881337; white-space: pre-wrap; line-height: 1.5; }
-
 /* Section 1 and 2: the text as equal cards and drawn schemes */
 .ar-lead { margin: 0 0 12px; text-align: center; }
 .ar-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 4px 0; }

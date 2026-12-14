@@ -1,8 +1,61 @@
 // Pure math helpers and interactive lab renderers/binders for early-timeline lessons
+import { formatSvgPrimes } from './format-math.js';
 import {
   renderDiscreteInteractiveMarkup,
   bindDiscreteInteractiveLab,
 } from './discrete-labs.js';
+import {
+  renderDiscrete2InteractiveMarkup,
+  bindDiscrete2InteractiveLab,
+} from './discrete-labs-2.js';
+import {
+  renderAbstractAlgebraInteractiveMarkup,
+  bindAbstractAlgebraInteractiveLab,
+} from './algebra-labs.js';
+import {
+  renderCompletenessInteractiveMarkup,
+  bindCompletenessInteractiveLab,
+} from './completeness-labs.js';
+import {
+  renderCompleteness2InteractiveMarkup,
+  bindCompleteness2InteractiveLab,
+} from './completeness-labs-2.js';
+import {
+  renderCompleteness3InteractiveMarkup,
+  bindCompleteness3InteractiveLab,
+} from './completeness-labs-3.js';
+import {
+  renderCompleteness4InteractiveMarkup,
+  bindCompleteness4InteractiveLab,
+} from './completeness-labs-4.js';
+import {
+  renderCompleteness5InteractiveMarkup,
+  bindCompleteness5InteractiveLab,
+} from './completeness-labs-5.js';
+import {
+  renderCompleteness6InteractiveMarkup,
+  bindCompleteness6InteractiveLab,
+} from './completeness-labs-6.js';
+import {
+  renderCompleteness7InteractiveMarkup,
+  bindCompleteness7InteractiveLab,
+} from './completeness-labs-7.js';
+import {
+  renderCompleteness8InteractiveMarkup,
+  bindCompleteness8InteractiveLab,
+} from './completeness-labs-8.js';
+import {
+  renderCompleteness9InteractiveMarkup,
+  bindCompleteness9InteractiveLab,
+} from './completeness-labs-9.js';
+import {
+  renderCompleteness10InteractiveMarkup,
+  bindCompleteness10InteractiveLab,
+} from './completeness-labs-10.js';
+import {
+  renderCompleteness11InteractiveMarkup,
+  bindCompleteness11InteractiveLab,
+} from './completeness-labs-11.js';
 
 export {
   computeTruthTable,
@@ -12,6 +65,126 @@ export {
   computeKruskalMst,
   computePlanarEuler,
 } from './discrete-labs.js';
+
+export {
+  computeCrtSystem,
+  computeFermatPowers,
+  computeBinarySearchTrace,
+  computeGraphColoring,
+  computeBipartiteMatching,
+  computeDijkstraSteps,
+} from './discrete-labs-2.js';
+
+export {
+  computeDihedralComposition,
+  computeCosetPartition,
+  computeGroupHomomorphism,
+  computeModularRingTable,
+  computeFiniteFieldOps,
+  computeGaloisChain,
+} from './algebra-labs.js';
+
+export {
+  computeTrigEquationSolutions,
+  computeWaveParameters,
+  computeConicSection,
+  computePointPlaneDistance3D,
+  computeProofEquivalence,
+  computeCantorDiagonal,
+} from './completeness-labs.js';
+
+export {
+  computeRsaDemo,
+  computeDpCoinChange,
+  computeQuotientGroup,
+  computePermutationCycles,
+  computePolynomialModReduce,
+  computeContinuedFraction,
+} from './completeness-labs-2.js';
+
+export {
+  computeIsometryTransform,
+  computeSvd2x2,
+  computeCatalanGrid,
+  computeMarkovChain,
+  computeGreenTheorem,
+  computeEulerHamiltonCheck,
+} from './completeness-labs-3.js';
+
+export {
+  computePolarCurve,
+  computeLeastSquaresLine,
+  computePoissonDist,
+  computeLagrangeOpt,
+  computeHuffmanEntropy,
+  computeBurnsideNecklaces,
+} from './completeness-labs-4.js';
+
+export {
+  computeSupremumAnalysis,
+  computeHyperbolicValues,
+  buildRamseyEdges,
+  defaultRamseyColors,
+  computeRamseyTriangles,
+  computeDoubleIntegralFubini,
+  buildQuantifierPreset,
+  computeQuantifierMatrix,
+  computeGaussianInteger,
+} from './completeness-labs-5.js';
+
+export {
+  computeNumberBases,
+  computeRoundingEstimation,
+  computeFractionComparison,
+  computeTriangleCenters,
+  computeRegularPolygon,
+  computeWordProblemModel,
+} from './completeness-labs-6.js';
+
+export {
+  computeUnitConversion,
+  computeLcmDivisibility,
+  computeRadicalSimplify,
+  computeRightTriangleMetrics,
+  computeHeronTriangle,
+  computeRationalExpression,
+} from './completeness-labs-7.js';
+
+export {
+  computeProportionality,
+  computeInterestGrowth,
+  computeCompassConstruction,
+  computeThalesMidsegment,
+  computeLinearFunction,
+  computeParabolaVertex,
+} from './completeness-labs-8.js';
+
+export {
+  computeTriangleInequalityLab,
+  computeInscribedCircumscribedLab,
+  computeMonomialExpressionLab,
+  computeLinearInequalityIntervalLab,
+  computeVietaQuadraticLab,
+  computeQuadraticSystemLab,
+} from './completeness-labs-9.js';
+
+export {
+  computeIntegerSignOpsLab,
+  computeFractionOpsLab,
+  computeTrapezoidSpecialQuadLab,
+  computePowerOfPointLab,
+  computeUnitCircleLab,
+  computeBiquadraticEqLab,
+} from './completeness-labs-10.js';
+
+export {
+  computeDecimalOpsLab,
+  computeFractionalExponentLab,
+  computeAngleBisectorLab,
+  computeSolidNetsLab,
+  computeParametricEqLab,
+  computeDescriptiveStatsLab,
+} from './completeness-labs-11.js';
 
 export function gcd(a, b) {
   let x = Math.abs(Math.trunc(a));
@@ -3780,7 +3953,22 @@ export function renderExtraInteractiveMarkup(type, headerHtml, lang, ui, escapeH
     `;
   }
 
-  return renderDiscreteInteractiveMarkup(type, headerHtml, lang, ui, escapeHtml);
+  return (
+    renderDiscreteInteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderDiscrete2InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderAbstractAlgebraInteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompletenessInteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness2InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness3InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness4InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness5InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness6InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness7InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness8InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness9InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness10InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness11InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml)
+  );
 }
 
 export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = renderMath) {
@@ -4848,7 +5036,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
         const x1 = 54;
         const baseY = 166;
         const x2 = 236;
-        wrapEl.innerHTML = `
+        wrapEl.innerHTML = formatSvgPrimes(`
           <svg class="mm-geo-svg" viewBox="0 0 460 198" role="img" aria-label="Similar right triangles">
             <polygon points="${x1},${baseY} ${x1 + w1},${baseY} ${x1},${baseY - h1}" fill="#1c1e2a" fill-opacity="0.12" stroke="#1c1e2a" stroke-width="2.2" stroke-linejoin="round" />
             <text x="${x1 + w1 / 2}" y="${baseY + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">b = ${fmt(res.b)}</text>
@@ -4860,7 +5048,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
             <text x="${x2 + w2 / 2}" y="${baseY + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">b′ = ${fmt(res.bPrime)}</text>
             <text x="${x2 - 8}" y="${baseY - h2 / 2 + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">${fmt(res.aPrime)}</text>
           </svg>
-        `;
+        `);
       }
     };
 
@@ -6300,7 +6488,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
 
         const [L0, L1, L2] = pts.map(mapLeft);
         const [R0, R1, R2] = pts.map(mapRight);
-        wrapEl.innerHTML = `
+        wrapEl.innerHTML = formatSvgPrimes(`
           <svg class="mm-geo-svg" viewBox="0 0 460 206" role="img" aria-label="Congruent triangles comparison">
             <rect x="14" y="14" width="196" height="178" rx="10" fill="#f7f8fa" stroke="#e3e6ed" />
             <polygon points="${L0.x.toFixed(1)},${L0.y.toFixed(1)} ${L1.x.toFixed(1)},${L1.y.toFixed(1)} ${L2.x.toFixed(1)},${L2.y.toFixed(1)}" fill="#ffffff" stroke="#1c1e2a" stroke-width="2" stroke-linejoin="round" />
@@ -6318,7 +6506,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
             <circle cx="${R0.x.toFixed(1)}" cy="${R0.y.toFixed(1)}" r="4" fill="#e06d38" />
             <text x="348" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">△A′B′C′</text>
           </svg>
-        `;
+        `);
       }
     };
 
@@ -8406,7 +8594,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
           `;
         }
 
-        wrapEl.innerHTML = `
+        wrapEl.innerHTML = formatSvgPrimes(`
           <svg class="mm-geo-svg" viewBox="0 0 460 252" role="img" aria-label="Cubic graph with extrema and inflection point">
             <rect x="20" y="14" width="210" height="224" fill="#f7f8fa" />
             <text x="32" y="30" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#626778">f″ &lt; 0 (∩)</text>
@@ -8418,7 +8606,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
             <circle cx="${cx}" cy="${infY.toFixed(1)}" r="4.8" fill="#1c1e2a" />
             <text x="${cx + 9}" y="${(infY - 6).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#1c1e2a">I(0, ${res.b})</text>
           </svg>
-        `;
+        `);
       }
     };
 
@@ -8532,7 +8720,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
           })
           .join('');
 
-        wrapEl.innerHTML = `
+        wrapEl.innerHTML = formatSvgPrimes(`
           <svg class="mm-geo-svg" viewBox="0 0 460 252" role="img" aria-label="Family of antiderivative curves shifted by C">
             <line x1="20" y1="${cy}" x2="440" y2="${cy}" stroke="#cfd3df" stroke-width="1.3" />
             <line x1="${cx}" y1="14" x2="${cx}" y2="238" stroke="#cfd3df" stroke-width="1.3" />
@@ -8545,7 +8733,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
             <rect x="22" y="14" width="154" height="24" rx="6" fill="#ffffff" stroke="#e3e6ed" />
             <text x="99" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1c1e2a">F′(1) = f(1) = ${res.slopeAt1}</text>
           </svg>
-        `;
+        `);
       }
     };
 
@@ -8700,7 +8888,7 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
             <text x="${toX(res.c).toFixed(1)}" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#c45624">c=${res.c.toFixed(2)}</text>
             <text x="${toX(res.b).toFixed(1)}" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#4f566b">b=${res.b}</text>
             <rect x="54" y="22" width="176" height="24" rx="6" fill="#ffffff" stroke="#e3e6ed" />
-            <text x="142" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#c45624">f′(c) = m = ${res.secantSlope.toFixed(2)}</text>
+            <text x="142" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#c45624">f<tspan class="mm-sym-prime" baseline-shift="super" font-size="74%">′</tspan>(c) = m = ${res.secantSlope.toFixed(2)}</text>
           </svg>
         `;
       }
@@ -10591,5 +10779,18 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
     };
   }
 
-  return bindDiscreteInteractiveLab(type, lang, renderMath, renderLabNote);
+  bindDiscreteInteractiveLab(type, lang, renderMath, renderLabNote);
+  bindDiscrete2InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindAbstractAlgebraInteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompletenessInteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness2InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness3InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness4InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness5InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness6InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness7InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness8InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness9InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness10InteractiveLab(type, lang, renderMath, renderLabNote);
+  return bindCompleteness11InteractiveLab(type, lang, renderMath, renderLabNote);
 }

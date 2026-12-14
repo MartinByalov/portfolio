@@ -23,11 +23,25 @@ import {
 } from './tree.js';
 import {
   buildStructuredBlocks,
+  formatHtmlPrimes,
+  formatSvgPrimes,
   isPromotableEquation,
   splitIntoSentences,
   tokenizeMathText,
 } from './format-math.js';
+import { renderProofDiagram } from './proof-diagrams.js';
+import { getStepProofLessonIds, hasStepProofDiagram, renderProofStepDiagram } from './proof-steps.js';
+import { renderExampleVisual, renderExerciseSolutionVisual } from './solution-diagrams.js';
 import { buildSearchIndex, searchMathIndex, stripLatex } from './search.js';
+import {
+  clamp01,
+  lerp,
+  easeInOutCubic,
+  phaseProgress,
+  getActivePhaseIndex,
+  createDrawHelpers,
+} from './visual-engine.js';
+import { getLessonAnimationSpec, renderVisualizationMarkup } from './visual-registry.js';
 
 import {
   computeAbsDistance,
@@ -94,12 +108,91 @@ import {
   computeVectorMetrics,
   computeVectorSpan,
   computeVolumeRevolution,
+  computeBinarySearchTrace,
+  computeBipartiteMatching,
+  computeCosetPartition,
+  computeCrtSystem,
+  computeDihedralComposition,
+  computeDijkstraSteps,
+  computeFermatPowers,
+  computeFiniteFieldOps,
+  computeGaloisChain,
+  computeGraphColoring,
   computeGraphDegrees,
+  computeGroupHomomorphism,
   computeInductionStep,
   computeKruskalMst,
+  computeModularRingTable,
   computePlanarEuler,
   computeSetOperations,
   computeTruthTable,
+  computeCantorDiagonal,
+  computeConicSection,
+  computePointPlaneDistance3D,
+  computeProofEquivalence,
+  computeTrigEquationSolutions,
+  computeWaveParameters,
+  computeRsaDemo,
+  computeDpCoinChange,
+  computeQuotientGroup,
+  computePermutationCycles,
+  computePolynomialModReduce,
+  computeContinuedFraction,
+  computeIsometryTransform,
+  computeSvd2x2,
+  computeCatalanGrid,
+  computeMarkovChain,
+  computeGreenTheorem,
+  computeEulerHamiltonCheck,
+  computePolarCurve,
+  computeLeastSquaresLine,
+  computePoissonDist,
+  computeLagrangeOpt,
+  computeHuffmanEntropy,
+  computeBurnsideNecklaces,
+  computeSupremumAnalysis,
+  computeHyperbolicValues,
+  computeRamseyTriangles,
+  computeDoubleIntegralFubini,
+  buildQuantifierPreset,
+  computeQuantifierMatrix,
+  computeGaussianInteger,
+  computeNumberBases,
+  computeRoundingEstimation,
+  computeFractionComparison,
+  computeTriangleCenters,
+  computeRegularPolygon,
+  computeWordProblemModel,
+  computeUnitConversion,
+  computeLcmDivisibility,
+  computeRadicalSimplify,
+  computeRightTriangleMetrics,
+  computeHeronTriangle,
+  computeRationalExpression,
+  computeProportionality,
+  computeInterestGrowth,
+  computeCompassConstruction,
+  computeThalesMidsegment,
+  computeLinearFunction,
+  computeParabolaVertex,
+  computeTriangleInequalityLab,
+  computeInscribedCircumscribedLab,
+  computeMonomialExpressionLab,
+  computeLinearInequalityIntervalLab,
+  computeVietaQuadraticLab,
+  computeQuadraticSystemLab,
+  computeIntegerSignOpsLab,
+  computeFractionOpsLab,
+  computeTrapezoidSpecialQuadLab,
+  computePowerOfPointLab,
+  computeUnitCircleLab,
+  computeBiquadraticEqLab,
+  computeDecimalOpsLab,
+  computeFractionalExponentLab,
+  computeAngleBisectorLab,
+  computeSolidNetsLab,
+  computeParametricEqLab,
+  computeDescriptiveStatsLab,
   evaluateSqrt2Approx,
   formatFactorizationLatex,
   gcd,
@@ -147,58 +240,66 @@ test('findNodeByPath, getParentPath, getAncestorPaths, and buildBreadcrumbs reso
 test('collectTimelineEvents returns lessons in chronological order and scopes to subtrees', () => {
   const root = buildTree(BRANCHES, LESSONS);
   const allEvents = collectTimelineEvents(root);
-  assert.equal(allEvents.length, 84);
+  assert.equal(allEvents.length, 162);
   assert.deepEqual(
     allEvents.map((e) => e.year),
-    [-20000, -2000, -1650, -600, -585, -530, -500, -370, -300, -298, -295, -285, -280, -275, -240, -225, -222, -220, -200, -140, 628, 820, 830, 1202, 1350, 1545, 1557, 1572, 1575, 1579, 1585, 1591, 1614, 1629, 1631, 1635, 1636, 1637, 1638, 1639, 1654, 1655, 1665, 1666, 1683, 1684, 1690, 1691, 1708, 1713, 1715, 1733, 1734, 1736, 1747, 1748, 1749, 1750, 1752, 1763, 1764, 1768, 1785, 1797, 1801, 1806, 1807, 1817, 1821, 1823, 1829, 1834, 1844, 1847, 1852, 1857, 1858, 1867, 1874, 1879, 1881, 1889, 1904, 1907]
+    [-20000, -2000, -1650, -600, -585, -585, -530, -500, -370, -350, -300, -298, -296, -295, -295, -290, -285, -280, -275, -240, -225, -222, -220, -220, -210, -200, -140, 60, 250, 400, 450, 625, 628, 820, 830, 1150, 1202, 1202, 1350, 1350, 1360, 1494, 1540, 1544, 1545, 1557, 1572, 1575, 1579, 1585, 1590, 1591, 1591, 1595, 1608, 1614, 1615, 1619, 1629, 1631, 1632, 1635, 1636, 1637, 1638, 1639, 1640, 1654, 1655, 1659, 1662, 1664, 1665, 1666, 1683, 1684, 1690, 1691, 1694, 1703, 1707, 1708, 1713, 1714, 1715, 1725, 1729, 1731, 1733, 1734, 1736, 1737, 1746, 1747, 1748, 1749, 1750, 1752, 1761, 1763, 1764, 1765, 1768, 1770, 1785, 1786, 1788, 1795, 1797, 1797, 1801, 1805, 1806, 1807, 1815, 1816, 1817, 1821, 1823, 1824, 1826, 1828, 1829, 1830, 1832, 1832, 1834, 1837, 1838, 1844, 1847, 1852, 1854, 1857, 1858, 1859, 1867, 1870, 1872, 1872, 1873, 1874, 1879, 1879, 1881, 1882, 1889, 1890, 1891, 1897, 1904, 1906, 1907, 1907, 1921, 1930, 1935, 1946, 1948, 1953, 1959, 1977]
   );
 
   const arithmetic = findNodeByPath(root, 'mathematics/arithmetic');
   const arithmeticEvents = collectTimelineEvents(arithmetic);
-  assert.equal(arithmeticEvents.length, 21);
+  assert.equal(arithmeticEvents.length, 35);
   assert.deepEqual(
     arithmeticEvents.map((e) => e.year),
-    [-20000, -2000, -1650, -500, -370, -300, -295, -285, -240, -220, -200, 628, 1557, 1585, 1614, 1637, 1683, 1801, 1806, 1829, 1889]
+    [-20000, -2000, -1650, -500, -370, -300, -295, -285, -240, -220, -200, 625, 628, 1150, 1202, 1360, 1494, 1544, 1557, 1585, 1595, 1614, 1637, 1662, 1664, 1683, 1703, 1737, 1795, 1801, 1806, 1816, 1829, 1872, 1889]
   );
 
   const geometry = findNodeByPath(root, 'mathematics/geometry');
   const geometryEvents = collectTimelineEvents(geometry);
-  assert.equal(geometryEvents.length, 15);
+  assert.equal(geometryEvents.length, 35);
   assert.deepEqual(
     geometryEvents.map((e) => e.year),
-    [-600, -585, -530, -298, -280, -275, -225, -222, -140, 1579, 1636, 1638, 1639, 1749, 1881]
+    [-600, -585, -585, -530, -298, -296, -295, -290, -280, -275, -225, -222, -220, -210, -140, 60, 450, 1579, 1619, 1636, 1638, 1639, 1694, 1714, 1725, 1729, 1731, 1746, 1749, 1761, 1765, 1797, 1826, 1872, 1881]
   );
 
   const algebra = findNodeByPath(root, 'mathematics/algebra');
   const algebraEvents = collectTimelineEvents(algebra);
-  assert.equal(algebraEvents.length, 16);
+  assert.equal(algebraEvents.length, 28);
   assert.deepEqual(
     algebraEvents.map((e) => e.year),
-    [820, 830, 1545, 1572, 1591, 1631, 1747, 1750, 1764, 1785, 1844, 1852, 1858, 1879, 1904, 1907]
+    [250, 820, 830, 1350, 1540, 1545, 1572, 1590, 1591, 1591, 1608, 1615, 1631, 1632, 1659, 1707, 1747, 1750, 1764, 1785, 1805, 1844, 1852, 1858, 1873, 1879, 1904, 1907]
   );
 
   const combinatorics = findNodeByPath(root, 'mathematics/combinatorics');
   const combinatoricsEvents = collectTimelineEvents(combinatorics);
-  assert.equal(combinatoricsEvents.length, 10);
+  assert.equal(combinatoricsEvents.length, 15);
   assert.deepEqual(
     combinatoricsEvents.map((e) => e.year),
-    [1202, 1654, 1655, 1665, 1708, 1713, 1733, 1763, 1834, 1867]
+    [1202, 1654, 1655, 1665, 1708, 1713, 1733, 1763, 1786, 1834, 1837, 1838, 1867, 1906, 1930]
   );
 
   const analysis = findNodeByPath(root, 'mathematics/analysis');
   const analysisEvents = collectTimelineEvents(analysis);
-  assert.equal(analysisEvents.length, 16);
+  assert.equal(analysisEvents.length, 19);
   assert.deepEqual(
     analysisEvents.map((e) => e.year),
-    [1350, 1629, 1635, 1666, 1684, 1690, 1691, 1715, 1734, 1748, 1768, 1797, 1807, 1817, 1821, 1823]
+    [1350, 1629, 1635, 1666, 1684, 1690, 1691, 1715, 1734, 1748, 1768, 1788, 1797, 1807, 1817, 1821, 1823, 1828, 1907]
   );
 
   const discrete = findNodeByPath(root, 'mathematics/discrete');
   const discreteEvents = collectTimelineEvents(discrete);
-  assert.equal(discreteEvents.length, 6);
+  assert.equal(discreteEvents.length, 19);
   assert.deepEqual(
     discreteEvents.map((e) => e.year),
-    [1575, 1736, 1752, 1847, 1857, 1874]
+    [-350, 400, 1575, 1640, 1736, 1752, 1847, 1857, 1859, 1874, 1879, 1890, 1891, 1935, 1946, 1948, 1953, 1959, 1977]
+  );
+
+  const absAlg = findNodeByPath(root, 'mathematics/abstract-algebra');
+  const absAlgEvents = collectTimelineEvents(absAlg);
+  assert.equal(absAlgEvents.length, 11);
+  assert.deepEqual(
+    absAlgEvents.map((e) => e.year),
+    [1770, 1815, 1824, 1830, 1832, 1832, 1854, 1870, 1882, 1897, 1921]
   );
 });
 
@@ -210,43 +311,87 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/arithmetic/natural/order-of-operations',
     'mathematics/arithmetic/natural/division-with-remainder',
     'mathematics/arithmetic/natural/zero-and-place-value',
+    'mathematics/arithmetic/natural/number-bases-and-binary',
     'mathematics/arithmetic/natural/peano-axioms',
+    'mathematics/arithmetic/natural/rounding-and-estimation',
+    'mathematics/arithmetic/natural/units-and-metric-conversions',
     'mathematics/arithmetic/integers/negative-numbers',
+    'mathematics/arithmetic/integers/integer-operations-and-sign-rules',
     'mathematics/arithmetic/integers/absolute-value',
     'mathematics/arithmetic/integers/divisibility',
     'mathematics/arithmetic/integers/primes-and-factorization',
+    'mathematics/arithmetic/integers/lcm-and-divisibility-rules',
     'mathematics/arithmetic/integers/euclidean-algorithm',
     'mathematics/arithmetic/integers/modular-arithmetic',
     'mathematics/arithmetic/rational/fractions',
+    'mathematics/arithmetic/rational/mixed-numbers-and-fraction-comparison',
+    'mathematics/arithmetic/rational/fraction-operations-and-word-problems',
     'mathematics/arithmetic/rational/decimals-and-percentages',
+    'mathematics/arithmetic/rational/decimal-operations-and-place-value-shifts',
     'mathematics/arithmetic/rational/ratios-and-proportions',
+    'mathematics/arithmetic/rational/direct-and-inverse-proportionality',
     'mathematics/arithmetic/rational/percentages-and-means',
+    'mathematics/arithmetic/rational/simple-and-compound-interest',
+    'mathematics/arithmetic/rational/continued-fractions',
     'mathematics/arithmetic/real/irrational-numbers',
+    'mathematics/arithmetic/real/square-roots-and-rationalization',
     'mathematics/arithmetic/real/powers-and-roots',
+    'mathematics/arithmetic/real/integer-and-fractional-exponents',
     'mathematics/arithmetic/real/scientific-notation',
     'mathematics/arithmetic/real/logarithms',
     'mathematics/arithmetic/real/number-inequalities',
+    'mathematics/arithmetic/real/completeness-and-supremum',
     'mathematics/geometry/euclidean/lines-and-angles',
     'mathematics/geometry/euclidean/congruent-triangles',
+    'mathematics/geometry/euclidean/isosceles-triangle-and-triangle-inequality',
+    'mathematics/geometry/euclidean/compass-and-straightedge-constructions',
     'mathematics/geometry/euclidean/pythagorean-theorem',
+    'mathematics/geometry/euclidean/right-triangle-metric-relations',
+    'mathematics/geometry/euclidean/triangle-centers-and-lines',
     'mathematics/geometry/euclidean/quadrilaterals',
+    'mathematics/geometry/euclidean/trapezoids-and-special-quadrilaterals',
+    'mathematics/geometry/euclidean/polygons-and-regular-polygons',
     'mathematics/geometry/euclidean/area-and-circle',
+    'mathematics/geometry/euclidean/heron-formula-and-triangle-area',
     'mathematics/geometry/euclidean/circle-angles-and-tangents',
+    'mathematics/geometry/euclidean/inscribed-and-circumscribed-circles',
+    'mathematics/geometry/euclidean/metric-relations-in-circle-and-power-of-a-point',
+    'mathematics/geometry/euclidean/thales-theorem-and-midsegment',
     'mathematics/geometry/euclidean/similar-triangles',
+    'mathematics/geometry/euclidean/angle-bisector-theorem-and-triangle-ratios',
     'mathematics/geometry/euclidean/solid-geometry-and-volumes',
+    'mathematics/geometry/euclidean/prisms-pyramids-and-solids-of-revolution',
+    'mathematics/geometry/euclidean/geometric-transformations-and-isometries',
     'mathematics/geometry/analytic/coordinate-plane',
     'mathematics/geometry/analytic/line-equation',
     'mathematics/geometry/analytic/circle-equation',
     'mathematics/geometry/analytic/vectors-in-the-plane',
+    'mathematics/geometry/analytic/conic-sections',
+    'mathematics/geometry/analytic/analytic-geometry-3d',
+    'mathematics/geometry/analytic/polar-coordinates-and-parametric-curves',
     'mathematics/geometry/trigonometry/sine-and-cosine',
+    'mathematics/geometry/trigonometry/unit-circle-radians-and-reduction-formulas',
     'mathematics/geometry/trigonometry/law-of-cosines-and-sines',
     'mathematics/geometry/trigonometry/trigonometric-identities',
+    'mathematics/geometry/trigonometry/inverse-trig-and-equations',
+    'mathematics/geometry/trigonometry/trigonometric-graphs-and-waves',
+    'mathematics/geometry/trigonometry/hyperbolic-functions-and-catenary',
+    'mathematics/algebra/elementary/algebraic-expressions-and-monomials',
     'mathematics/algebra/elementary/linear-equations',
+    'mathematics/algebra/elementary/linear-inequalities-and-intervals',
+    'mathematics/algebra/elementary/linear-functions-and-graphs',
     'mathematics/algebra/elementary/polynomials-and-identities',
+    'mathematics/algebra/elementary/factoring-and-rational-expressions',
+    'mathematics/algebra/elementary/word-problems-and-modeling',
     'mathematics/algebra/elementary/quadratic-equations',
+    'mathematics/algebra/elementary/vietas-formulas-and-quadratic-factoring',
+    'mathematics/algebra/elementary/quadratic-functions-and-parabolas',
     'mathematics/algebra/elementary/polynomial-roots-bezout-and-horner',
+    'mathematics/algebra/elementary/biquadratic-and-substitution-equations',
+    'mathematics/algebra/elementary/parametric-linear-and-quadratic-equations',
     'mathematics/algebra/elementary/algebraic-inequalities',
     'mathematics/algebra/elementary/systems-of-linear-equations',
+    'mathematics/algebra/elementary/nonlinear-and-quadratic-systems',
     'mathematics/algebra/elementary/rational-and-radical-equations',
     'mathematics/algebra/elementary/sequences-and-progressions',
     'mathematics/algebra/elementary/exponential-and-logarithmic-equations',
@@ -257,16 +402,23 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/algebra/linear/matrices/eigenvalues-and-eigenvectors',
     'mathematics/algebra/linear/matrices/orthogonality-and-gram-schmidt',
     'mathematics/algebra/linear/matrices/quadratic-forms-and-sylvester',
+    'mathematics/algebra/linear/matrices/svd-and-low-rank-approximation',
+    'mathematics/algebra/linear/matrices/least-squares-and-orthogonal-projection',
     'mathematics/combinatorics/counting-methods/counting-and-pigeonhole-principles',
     'mathematics/combinatorics/counting-methods/permutations-and-combinations',
     'mathematics/combinatorics/counting-methods/binomial-theorem',
     'mathematics/combinatorics/counting-methods/inclusion-exclusion-and-derangements',
     'mathematics/combinatorics/counting-methods/recurrence-relations-and-generating-functions',
+    'mathematics/combinatorics/counting-methods/catalan-numbers-and-dyck-paths',
+    'mathematics/combinatorics/counting-methods/ramsey-theory-and-pigeonhole-graphs',
+    'mathematics/combinatorics/probability/descriptive-statistics-charts-and-averages',
     'mathematics/combinatorics/probability/classical-probability',
     'mathematics/combinatorics/probability/conditional-probability-and-bayes',
     'mathematics/combinatorics/probability/random-variables-and-binomial-distribution',
     'mathematics/combinatorics/probability/normal-distribution-and-central-limit',
     'mathematics/combinatorics/probability/law-of-large-numbers-and-statistics',
+    'mathematics/combinatorics/probability/markov-chains-and-stationary-distributions',
+    'mathematics/combinatorics/probability/poisson-distribution-and-rare-events',
     'mathematics/analysis/functions/functions-and-graphs',
     'mathematics/analysis/functions/limits-and-continuity',
     'mathematics/analysis/functions/asymptotes-and-limits-at-infinity',
@@ -278,17 +430,44 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/analysis/differential/mean-value-theorem-and-lhopital',
     'mathematics/analysis/differential/taylor-series-and-approximations',
     'mathematics/analysis/differential/multivariable-calculus-and-gradients',
+    'mathematics/analysis/differential/lagrange-multipliers-and-constrained-optimization',
     'mathematics/analysis/integral/definite-integrals',
     'mathematics/analysis/integral/indefinite-integrals-and-techniques',
     'mathematics/analysis/integral/applications-of-integrals-and-volumes',
     'mathematics/analysis/integral/improper-integrals-and-convergence',
     'mathematics/analysis/integral/ordinary-differential-equations',
+    'mathematics/analysis/integral/line-integrals-and-greens-theorem',
+    'mathematics/analysis/integral/double-integrals-and-fubini-theorem',
     'mathematics/discrete/logic-and-sets/propositional-logic-and-de-morgan',
     'mathematics/discrete/logic-and-sets/sets-relations-and-functions',
     'mathematics/discrete/logic-and-sets/mathematical-induction',
+    'mathematics/discrete/logic-and-sets/proof-techniques-contradiction',
+    'mathematics/discrete/logic-and-sets/countability-and-cantor-diagonal',
+    'mathematics/discrete/logic-and-sets/predicate-logic-and-quantifiers',
     'mathematics/discrete/graph-theory/graphs-and-handshaking-lemma',
     'mathematics/discrete/graph-theory/trees-and-spanning-trees',
     'mathematics/discrete/graph-theory/planar-graphs-and-euler-formula',
+    'mathematics/discrete/graph-theory/graph-coloring-and-chromatic-number',
+    'mathematics/discrete/graph-theory/bipartite-graphs-and-matchings',
+    'mathematics/discrete/graph-theory/shortest-paths-and-dijkstra',
+    'mathematics/discrete/graph-theory/eulerian-and-hamiltonian-paths',
+    'mathematics/discrete/number-theory-and-algorithms/chinese-remainder-theorem',
+    'mathematics/discrete/number-theory-and-algorithms/fermats-little-theorem',
+    'mathematics/discrete/number-theory-and-algorithms/algorithmic-complexity-and-binary-search',
+    'mathematics/discrete/number-theory-and-algorithms/euler-totient-and-rsa',
+    'mathematics/discrete/number-theory-and-algorithms/dynamic-programming-and-divide-and-conquer',
+    'mathematics/discrete/number-theory-and-algorithms/shannon-entropy-and-huffman-coding',
+    'mathematics/abstract-algebra/groups-and-symmetry/groups-and-symmetry',
+    'mathematics/abstract-algebra/groups-and-symmetry/subgroups-and-lagrange-theorem',
+    'mathematics/abstract-algebra/groups-and-symmetry/homomorphisms-and-isomorphisms',
+    'mathematics/abstract-algebra/groups-and-symmetry/normal-subgroups-and-quotient-groups',
+    'mathematics/abstract-algebra/groups-and-symmetry/cyclic-and-permutation-groups',
+    'mathematics/abstract-algebra/groups-and-symmetry/group-actions-and-burnside-lemma',
+    'mathematics/abstract-algebra/rings-and-fields/rings-and-ideals',
+    'mathematics/abstract-algebra/rings-and-fields/fields-and-finite-fields',
+    'mathematics/abstract-algebra/rings-and-fields/galois-theory-and-solvability',
+    'mathematics/abstract-algebra/rings-and-fields/polynomial-rings-and-factorization',
+    'mathematics/abstract-algebra/rings-and-fields/gaussian-integers-and-ufd',
   ];
   assert.equal(getPrevLesson(root, seq[0]), null);
   for (let i = 0; i < seq.length - 1; i++) {
@@ -893,23 +1072,730 @@ test('math-labs pure helpers compute gcd, prime factorization, sieve, triangle g
     assert.equal(pl.eulerChar, 2);
     assert.equal(pl.edgesWithinBound, true);
   }
+
+  const crtSunzi = computeCrtSystem(2, 3, 3, 5);
+  assert.equal(crtSunzi.coprime, true);
+  assert.equal(crtSunzi.M, 15);
+  assert.equal(crtSunzi.solution, 8);
+
+  const crtNone = computeCrtSystem(1, 4, 2, 6);
+  assert.equal(crtNone.coprime, false);
+  assert.equal(crtNone.gcd, 2);
+  assert.equal(crtNone.solution, null);
+
+  const flt = computeFermatPowers(3, 7);
+  assert.equal(flt.fermatHolds, true);
+  assert.equal(flt.fermatVal, 1);
+  assert.equal(flt.order, 6);
+  assert.equal(flt.inverse, 5);
+  assert.equal(flt.inverseCheck, true);
+
+  const bsHit = computeBinarySearchTrace(23);
+  assert.equal(bsHit.foundIndex, 6);
+  assert.equal(bsHit.withinBound, true);
+  assert.ok(bsHit.comparisons <= 5);
+
+  const bsMiss = computeBinarySearchTrace(40);
+  assert.equal(bsMiss.foundIndex, -1);
+  assert.equal(bsMiss.withinBound, true);
+
+  const gcolW = computeGraphColoring('wheel5');
+  assert.equal(gcolW.isValid, true);
+  assert.equal(gcolW.chromaticNumber, 4);
+  assert.equal(gcolW.usedColorCount, 4);
+
+  const gcolBad = computeGraphColoring('cycle5', [0, 0, 1, 2, 1]);
+  assert.equal(gcolBad.isValid, false);
+  assert.equal(gcolBad.conflicts.length, 1);
+
+  const bipOk = computeBipartiteMatching('complete-ok');
+  assert.equal(bipOk.hallHolds, true);
+  assert.equal(bipOk.isComplete, true);
+  assert.equal(bipOk.matchingSize, 4);
+
+  const bipFail = computeBipartiteMatching('hall-fail');
+  assert.equal(bipFail.hallHolds, false);
+  assert.equal(bipFail.isComplete, false);
+  assert.equal(bipFail.matchingSize, 3);
+  assert.ok(bipFail.violatingSubset.length > bipFail.violatingNeighbors.length);
+
+  const dijk = computeDijkstraSteps(6);
+  assert.equal(dijk.totalDistToF, 13);
+  assert.deepEqual(
+    dijk.pathToF.map((i) => dijk.vertices[i].id),
+    ['A', 'C', 'B', 'D', 'E', 'F']
+  );
+
+  const d3sr = computeDihedralComposition('s', 'r');
+  assert.equal(d3sr.commutes, false);
+  assert.equal(d3sr.ab.id, 'sr');
+  assert.equal(d3sr.ba.id, 'sr2');
+
+  const d3inv = computeDihedralComposition('r', 'r2');
+  assert.equal(d3inv.commutes, true);
+  assert.equal(d3inv.ab.id, 'e');
+
+  const coset = computeCosetPartition(12, 4);
+  assert.equal(coset.orderH, 3);
+  assert.equal(coset.index, 4);
+  assert.equal(coset.lagrangeHolds, true);
+
+  const hom = computeGroupHomomorphism(2, 6);
+  assert.deepEqual(hom.kernel, [0, 3, 6, 9]);
+  assert.deepEqual(hom.image, [0, 2, 4]);
+  assert.equal(hom.firstIsoHolds, true);
+
+  const ring6 = computeModularRingTable(6);
+  assert.equal(ring6.isField, false);
+  assert.deepEqual(ring6.zeroDivisors, [2, 3, 4]);
+  assert.equal(ring6.units.length, 2);
+
+  const ring7 = computeModularRingTable(7);
+  assert.equal(ring7.isField, true);
+  assert.equal(ring7.zeroDivisors.length, 0);
+
+  const ff7 = computeFiniteFieldOps(7, 3, 5);
+  assert.equal(ff7.aInv, 5);
+  assert.equal(ff7.quotient, 4);
+  assert.equal(ff7.divisionCheck, true);
+
+  const gal4 = computeGaloisChain(4);
+  assert.equal(gal4.solvable, true);
+  assert.equal(gal4.groupOrder, 24);
+
+  const gal5 = computeGaloisChain(5);
+  assert.equal(gal5.solvable, false);
+  assert.equal(gal5.groupOrder, 120);
+
+  const teqSin = computeTrigEquationSolutions('sin', 0.5);
+  assert.equal(teqSin.solvable, true);
+  assert.equal(teqSin.principalDeg, 30);
+  assert.equal(teqSin.secondDeg, 150);
+
+  const teqNone = computeTrigEquationSolutions('cos', 1.5);
+  assert.equal(teqNone.solvable, false);
+
+  const wav = computeWaveParameters(2, 2, 0);
+  assert.equal(wav.amplitude, 2);
+  assert.ok(Math.abs(wav.period - Math.PI) < 1e-3);
+
+  const conEll = computeConicSection(0.6);
+  assert.equal(conEll.kind, 'ellipse');
+  assert.equal(conEll.b, 2.4);
+
+  const conPar = computeConicSection(1);
+  assert.equal(conPar.kind, 'parabola');
+
+  const conHyp = computeConicSection(1.5);
+  assert.equal(conHyp.kind, 'hyperbola');
+
+  const p3d = computePointPlaneDistance3D(2, -2, 1, -4, 3, -1, 2);
+  assert.equal(p3d.distance, 2);
+  assert.equal(p3d.onPlane, false);
+
+  const prf = computeProofEquivalence('even-square');
+  assert.equal(prf.allThreeEquivalent, true);
+  assert.equal(prf.rows.length, 4);
+
+  const cnt = computeCantorDiagonal([
+    [0, 1, 0],
+    [1, 1, 0],
+    [0, 0, 1],
+  ]);
+  assert.deepEqual(cnt.diagonal, [0, 1, 1]);
+  assert.deepEqual(cnt.antiDiagonal, [1, 0, 0]);
+  assert.equal(cnt.matchesAnyRow, false);
+
+  const rsa = computeRsaDemo(5, 11, 3, 9);
+  assert.equal(rsa.valid, true);
+  assert.equal(rsa.n, 55);
+  assert.equal(rsa.phi, 40);
+  assert.equal(rsa.d, 27);
+  assert.equal(rsa.cipher, 14);
+  assert.equal(rsa.decrypted, 9);
+  assert.equal(rsa.roundTripOk, true);
+
+  const dpCoin = computeDpCoinChange(6, [1, 3, 4]);
+  assert.equal(dpCoin.dpCount, 2);
+  assert.equal(dpCoin.greedyCount, 3);
+  assert.equal(dpCoin.dpBeatsGreedy, true);
+
+  const qg = computeQuotientGroup(12, 4);
+  assert.equal(qg.subgroupSize, 3);
+  assert.equal(qg.quotientOrder, 4);
+  assert.deepEqual(qg.cosets[0], [0, 4, 8]);
+  assert.equal(qg.table[2][3], 1);
+
+  const perm = computePermutationCycles([2, 3, 1, 5, 4]);
+  assert.equal(perm.notation, '(1 2 3)(4 5)');
+  assert.equal(perm.order, 6);
+  assert.equal(perm.parity, 'odd');
+  assert.equal(perm.sign, -1);
+
+  const polyC = computePolynomialModReduce(2, 3, 1, -1, 'C');
+  assert.deepEqual(polyC.raw, [2, 1, -3]);
+  assert.deepEqual(polyC.rem, [1, -5]);
+
+  const polyF4 = computePolynomialModReduce(1, 0, 1, 1, 'F4');
+  assert.deepEqual(polyF4.rem, [0, 1]);
+
+  const cf = computeContinuedFraction(43, 19);
+  assert.deepEqual(cf.terms, [2, 3, 1, 4]);
+  assert.equal(cf.convergents[cf.convergents.length - 1].p, 43);
+  assert.equal(cf.convergents[cf.convergents.length - 1].q, 19);
+
+  // Batch 3 pure math helpers
+  const isoRot = computeIsometryTransform('rotate', 90);
+  assert.equal(isoRot.isIsometry, true);
+  assert.equal(isoRot.orientationPreserved, true);
+  assert.equal(isoRot.areaRatio, 1);
+
+  const isoRef = computeIsometryTransform('reflect', 90);
+  assert.equal(isoRef.isIsometry, true);
+  assert.equal(isoRef.orientationPreserved, false);
+
+  const isoHom = computeIsometryTransform('homothety', 2);
+  assert.equal(isoHom.isIsometry, false);
+  assert.equal(isoHom.sideRatio, 2);
+  assert.equal(isoHom.areaRatio, 4);
+
+  const svdDiag = computeSvd2x2(3, 0, 0, 2);
+  assert.equal(svdDiag.sigma1, 3);
+  assert.equal(svdDiag.sigma2, 2);
+  assert.equal(svdDiag.rank, 2);
+  assert.equal(svdDiag.rank1Error, 2);
+  assert.equal(svdDiag.conditionNumber, 1.5);
+
+  const svdRank1 = computeSvd2x2(2, 2, 1, 1);
+  assert.equal(svdRank1.rank, 1);
+  assert.equal(svdRank1.energyRank1Pct, 100);
+
+  const cat4 = computeCatalanGrid(4);
+  assert.equal(cat4.totalPaths, 70);
+  assert.equal(cat4.catalan, 14);
+  assert.equal(cat4.invalidPaths, 56);
+  assert.equal(cat4.paths.length, 14);
+
+  const mk = computeMarkovChain(0.3, 0.5, 1, 15);
+  assert.ok(Math.abs(mk.piA - 0.625) < 1e-4);
+  assert.ok(Math.abs(mk.piB - 0.375) < 1e-4);
+  assert.ok(Math.abs(mk.lambda2 - 0.2) < 1e-4);
+  assert.ok(mk.finalError < 1e-4);
+
+  const grn = computeGreenTheorem(-1, 2, 3, 2);
+  assert.equal(grn.curl, 3);
+  assert.equal(grn.area, 6);
+  assert.equal(grn.circulation, 18);
+  assert.equal(grn.doubleIntegral, 18);
+  assert.equal(grn.matches, true);
+
+  const ehKon = computeEulerHamiltonCheck('konigsberg');
+  assert.equal(ehKon.oddCount, 4);
+  assert.equal(ehKon.eulerStatus, 'none');
+  assert.equal(ehKon.hasHamiltonCycle, false);
+
+  const ehEnv = computeEulerHamiltonCheck('envelope');
+  assert.equal(ehEnv.oddCount, 2);
+  assert.equal(ehEnv.eulerStatus, 'trail');
+  assert.equal(ehEnv.hasHamiltonCycle, true);
+
+  const ehBow = computeEulerHamiltonCheck('bowtie');
+  assert.equal(ehBow.oddCount, 0);
+  assert.equal(ehBow.eulerStatus, 'circuit');
+  assert.equal(ehBow.hasHamiltonCycle, false);
+
+  // Batch 4 pure math helpers
+  const polRose3 = computePolarCurve('rose', 2, 3);
+  assert.equal(polRose3.petalCount, 3);
+  assert.ok(Math.abs(polRose3.exactArea - Math.PI) < 1e-3);
+  assert.ok(Math.abs(polRose3.exactArea - polRose3.numArea) < 1e-2);
+
+  const polRose2 = computePolarCurve('rose', 2, 2);
+  assert.equal(polRose2.petalCount, 4);
+  assert.ok(Math.abs(polRose2.exactArea - 2 * Math.PI) < 1e-3);
+
+  const polCard = computePolarCurve('cardioid', 2, 1);
+  assert.ok(Math.abs(polCard.exactArea - 6 * Math.PI) < 1e-3);
+
+  const lsq = computeLeastSquaresLine([1, 2, 3, 4]);
+  assert.equal(lsq.c0, 0);
+  assert.equal(lsq.c1, 1);
+  assert.equal(lsq.rss, 0);
+  assert.equal(lsq.rSquared, 1);
+
+  const lsqNoisy = computeLeastSquaresLine([1.4, 2.8, 3.2, 5.0]);
+  assert.ok(Math.abs(lsqNoisy.sumResiduals) < 1e-4);
+  assert.ok(Math.abs(lsqNoisy.orthDot) < 1e-4);
+  assert.ok(lsqNoisy.rSquared > 0.9);
+
+  const poi = computePoissonDist(3, 120);
+  assert.equal(poi.mean, 3);
+  assert.equal(poi.variance, 3);
+  assert.ok(Math.abs(poi.pZero - Math.exp(-3)) < 1e-4);
+  assert.ok(poi.maxDiff < 0.005);
+
+  const lag = computeLagrangeOpt(3, 4, 5);
+  assert.equal(lag.maxVal, 25);
+  assert.equal(lag.minVal, -25);
+  assert.equal(lag.maxPt.x, 3);
+  assert.equal(lag.maxPt.y, 4);
+  assert.equal(lag.lambdaMax, 0.5);
+  assert.ok(lag.collinearError < 1e-5);
+
+  const hufDyadic = computeHuffmanEntropy([50, 25, 13, 12]);
+  assert.equal(hufDyadic.kraftSum, 1);
+  assert.equal(hufDyadic.withinShannonBound, true);
+  assert.ok(hufDyadic.avgLength < 2);
+
+  const hufUnif = computeHuffmanEntropy([25, 25, 25, 25]);
+  assert.equal(hufUnif.entropy, 2);
+  assert.equal(hufUnif.avgLength, 2);
+
+  const brn62 = computeBurnsideNecklaces(6, 2);
+  assert.equal(brn62.totalColorings, 64);
+  assert.equal(brn62.sumFixed, 84);
+  assert.equal(brn62.distinctNecklaces, 14);
+
+  const brn43 = computeBurnsideNecklaces(4, 3);
+  assert.equal(brn43.distinctNecklaces, 24);
+
+  // Batch 5 pure math helpers
+  const supHarm = computeSupremumAnalysis('harmonic', 0.1);
+  assert.equal(supHarm.sup, 1);
+  assert.equal(supHarm.inf, 0);
+  assert.equal(supHarm.hasMax, false);
+  assert.ok(supHarm.witnessValue > 0.9 && supHarm.witnessValue <= 1);
+
+  const supSq2 = computeSupremumAnalysis('sqrt2', 0.05);
+  assert.ok(Math.abs(supSq2.sup - Math.SQRT2) < 1e-3);
+  assert.ok(supSq2.witnessValue * supSq2.witnessValue < 2);
+
+  const hypLn2 = computeHyperbolicValues(Math.LN2, 1);
+  assert.ok(Math.abs(hypLn2.coshX - 1.25) < 0.01);
+  assert.ok(Math.abs(hypLn2.sinhX - 0.75) < 0.01);
+  assert.ok(Math.abs(hypLn2.identityDiff - 1) < 1e-5);
+  assert.ok(hypLn2.catenaryY >= hypLn2.parabolaY);
+
+  const ram5 = computeRamseyTriangles(5);
+  assert.equal(ram5.totalMono, 0);
+  const ram6 = computeRamseyTriangles(6);
+  assert.ok(ram6.totalMono >= 2);
+  const ram6All = computeRamseyTriangles(6, Array(15).fill(0));
+  assert.equal(ram6All.orangeTriangles.length, 20);
+
+  const fubPlane = computeDoubleIntegralFubini('plane', 2, 1, 6);
+  assert.equal(fubPlane.exactVolume, 4);
+  assert.ok(Math.abs(fubPlane.riemannSum - 4) < 1e-4);
+
+  const fubPar = computeDoubleIntegralFubini('paraboloid', 3, 3, 8);
+  assert.equal(fubPar.exactVolume, 54);
+  assert.ok(fubPar.absError < 0.3);
+
+  const qEq = computeQuantifierMatrix(buildQuantifierPreset('eq'));
+  assert.equal(qEq.allExists, true);
+  assert.equal(qEq.existsAll, false);
+  const qLe = computeQuantifierMatrix(buildQuantifierPreset('le'));
+  assert.equal(qLe.allExists, true);
+  assert.equal(qLe.existsAll, true);
+  assert.equal(qLe.universalWitnessY, 4);
+
+  const g5 = computeGaussianInteger(5, 0);
+  assert.equal(g5.norm, 25);
+  assert.equal(g5.isPrime, false);
+  assert.ok(g5.factor1 && g5.factor2);
+  assert.equal(g5.factor1.norm * g5.factor2.norm, 25);
+
+  const g3 = computeGaussianInteger(3, 0);
+  assert.equal(g3.isPrime, true);
+  const gDiv = computeGaussianInteger(11, 3, 1, 2);
+  assert.equal(gDiv.quotient.a, 3);
+  assert.equal(gDiv.quotient.b, -4);
+  assert.equal(gDiv.remainder.norm, 1);
+
+  // Batch 6 foundational math pure helpers
+  const nb42 = computeNumberBases(42);
+  assert.equal(nb42.binary, '101010');
+  assert.equal(nb42.binary8, '00101010');
+  assert.equal(nb42.octal, '52');
+  assert.equal(nb42.hex, '2A');
+  assert.equal(nb42.activePowers.length, 3);
+
+  const nb173 = computeNumberBases(173);
+  assert.equal(nb173.binary8, '10101101');
+  assert.equal(nb173.hex, 'AD');
+
+  const rndUp = computeRoundingEstimation(248.65, 1);
+  assert.equal(rndUp.rounded, 249);
+  assert.equal(rndUp.truncated, 248);
+  assert.equal(rndUp.roundUp, true);
+  assert.ok(rndUp.absError <= rndUp.maxError);
+
+  const rndTen = computeRoundingEstimation(248.65, 10);
+  assert.equal(rndTen.rounded, 250);
+  assert.equal(rndTen.midpoint, 245);
+
+  const fracCmp = computeFractionComparison(3, 4, 5, 6);
+  assert.equal(fracCmp.relation, '<');
+  assert.equal(fracCmp.lcd, 12);
+  assert.equal(fracCmp.aScaled, 9);
+  assert.equal(fracCmp.cScaled, 10);
+  assert.equal(fracCmp.mediant.redNum, 4);
+  assert.equal(fracCmp.mediant.redDen, 5);
+  assert.ok(fracCmp.val1 < fracCmp.mediant.val && fracCmp.mediant.val < fracCmp.val2);
+
+  const fracMix = computeFractionComparison(17, 5, 10, 3);
+  assert.deepEqual(fracMix.mixed1, { whole: 3, rem: 2, den: 5 });
+  assert.equal(fracMix.relation, '>');
+
+  const triAcute = computeTriangleCenters(2, 4.5);
+  assert.equal(triAcute.kind, 'acute');
+  assert.ok(Math.abs(triAcute.eulerRatio - 2) < 1e-6);
+
+  const triObtuse = computeTriangleCenters(-1.5, 3);
+  assert.equal(triObtuse.kind, 'obtuse');
+  assert.ok(triObtuse.H.y < 0 && triObtuse.O.y > 3);
+  assert.ok(Math.abs(triObtuse.eulerRatio - 2) < 1e-6);
+
+  const poly8 = computeRegularPolygon(8, 5);
+  assert.equal(poly8.interiorSum, 1080);
+  assert.equal(poly8.interiorAngle, 135);
+  assert.equal(poly8.exteriorAngle, 45);
+  assert.equal(poly8.diagonals, 20);
+  assert.equal(poly8.tilesPlane, false);
+
+  const poly6 = computeRegularPolygon(6, 5);
+  assert.equal(poly6.tilesPlane, true);
+  assert.equal(poly6.interiorAngle, 120);
+
+  const wpMot = computeWordProblemModel('motion', 270, 50, 40);
+  assert.equal(wpMot.time, 3);
+  assert.equal(wpMot.s1, 150);
+  assert.equal(wpMot.s2, 120);
+
+  const wpWork = computeWordProblemModel('work', 6, 3);
+  assert.equal(wpWork.time, 2);
+  assert.ok(Math.abs(wpWork.share1Pct + wpWork.share2Pct - 100) < 1e-6);
+
+  const wpMix = computeWordProblemModel('mixture', 300, 10, 200, 35);
+  assert.equal(wpMix.totalMass, 500);
+  assert.equal(wpMix.totalSolute, 100);
+  assert.equal(wpMix.finalConcPct, 20);
+
+  // Batch 7 foundational math pure helpers
+  const uArea = computeUnitConversion('area', 2.4);
+  assert.equal(uArea.results.dm2, 240);
+  assert.equal(uArea.results.cm2, 24000);
+  const uSpeed = computeUnitConversion('speed', 90);
+  assert.equal(uSpeed.results.ms, 25);
+  const uVol = computeUnitConversion('volume', 1.2);
+  assert.equal(uVol.results.liters, 1200);
+
+  const lcm24 = computeLcmDivisibility(24, 36);
+  assert.equal(lcm24.gcd, 12);
+  assert.equal(lcm24.lcm, 72);
+  assert.equal(lcm24.productMatches, true);
+  assert.deepEqual(lcm24.shared, [2, 2, 3]);
+  const div396 = computeLcmDivisibility(396, 132);
+  assert.equal(div396.digitSum, 18);
+  assert.equal(div396.altSum, 0);
+  assert.equal(div396.rules.find((r) => r.d === 9).ok, true);
+  assert.equal(div396.rules.find((r) => r.d === 11).ok, true);
+
+  const rad72 = computeRadicalSimplify('simplify', { n: 72 });
+  assert.equal(rad72.k, 6);
+  assert.equal(rad72.m, 2);
+  assert.equal(rad72.isPerfectSquare, false);
+  const rad64 = computeRadicalSimplify('simplify', { n: 64 });
+  assert.equal(rad64.k, 8);
+  assert.equal(rad64.isPerfectSquare, true);
+  const radRat = computeRadicalSimplify('rationalize', { p: 6, a: 5, b: 2, sign: '-' });
+  assert.equal(radRat.rawDen, 3);
+  assert.equal(radRat.numCoeff, 2);
+  assert.equal(radRat.denSimp, 1);
+
+  const rt49 = computeRightTriangleMetrics(4, 9);
+  assert.equal(rt49.c, 13);
+  assert.equal(rt49.hc, 6);
+  assert.equal(rt49.mc, 6.5);
+  assert.equal(rt49.altIdentityOk, true);
+  assert.equal(rt49.pythOk, true);
+
+  const her13 = computeHeronTriangle(13, 14, 15);
+  assert.equal(her13.valid, true);
+  assert.equal(her13.p, 21);
+  assert.equal(her13.area, 84);
+  assert.equal(her13.r, 4);
+  assert.equal(her13.R, 8.125);
+  const herBad = computeHeronTriangle(2, 3, 10);
+  assert.equal(herBad.valid, false);
+
+  const ratHole = computeRationalExpression(-3, 3, 2, 3);
+  assert.equal(ratHole.status, 'hole');
+  assert.deepEqual(ratHole.excluded, [2, 3]);
+  assert.equal(ratHole.hole.y, 6);
+  const ratPole = computeRationalExpression(-3, 3, 2, 2);
+  assert.equal(ratPole.status, 'pole');
+  const ratOk = computeRationalExpression(-3, 3, 2, 0);
+  assert.equal(ratOk.status, 'defined');
+  assert.equal(ratOk.originalVal, -1.5);
+
+  // Batch 8 foundational math pure helpers
+  const propDir = computeProportionality('direct', 2.5, 4);
+  assert.equal(propDir.y, 10);
+  assert.equal(propDir.invariant, 2.5);
+  const propInv = computeProportionality('inverse', 24, 6);
+  assert.equal(propInv.y, 4);
+  assert.equal(propInv.invariant, 24);
+
+  const intr = computeInterestGrowth(1000, 10, 2);
+  assert.equal(intr.simpleAmount, 1200);
+  assert.equal(intr.compoundAmount, 1210);
+  assert.equal(intr.bonus, 10);
+  assert.equal(intr.rule72, 7.2);
+  assert.equal(intr.series.length, 3);
+
+  const compPerp = computeCompassConstruction('perp-bisector', 4);
+  assert.equal(compPerp.angleDeg, 90);
+  assert.equal(compPerp.congruence, 'SSS');
+  assert.equal(compPerp.points.M.x, 260);
+  const compAng = computeCompassConstruction('angle-bisector', 3);
+  assert.equal(compAng.halfAngleDeg, 32);
+  const compEq = computeCompassConstruction('equilateral-60', 4);
+  assert.equal(compEq.angleDeg, 60);
+
+  const th = computeThalesMidsegment('thales', 4, 6, 6);
+  assert.equal(th.abp, 9);
+  assert.equal(th.ob, 10);
+  assert.equal(th.obp, 15);
+  const trap = computeThalesMidsegment('trapezoid', 14, 6, 5);
+  assert.equal(trap.midsegment, 10);
+  assert.equal(trap.diagMidSegment, 4);
+  assert.equal(trap.area, 50);
+
+  const linFn = computeLinearFunction(2, -6);
+  assert.equal(linFn.xIntercept, 3);
+  assert.equal(linFn.monotonicity, 'increasing');
+  assert.equal(linFn.triangleArea, 9);
+  const linConst = computeLinearFunction(0, 4);
+  assert.equal(linConst.isConstant, true);
+  assert.equal(linConst.xIntercept, null);
+
+  const par = computeParabolaVertex(1, -4, 3);
+  assert.equal(par.discriminant, 4);
+  assert.equal(par.x0, 2);
+  assert.equal(par.y0, -1);
+  assert.equal(par.extremumType, 'min');
+  assert.deepEqual(par.roots, [1, 3]);
+  const parDown = computeParabolaVertex(-1, 2, -5);
+  assert.equal(parDown.extremumType, 'max');
+  assert.deepEqual(parDown.roots, []);
+
+  // Batch 9 foundational math pure helpers
+  const isoValid = computeTriangleInequalityLab(7, 7, 6);
+  assert.equal(isoValid.valid, true);
+  assert.equal(isoValid.kind, 'isosceles');
+  assert.equal(isoValid.minThird, 0);
+  assert.equal(isoValid.maxThird, 14);
+  assert.equal(isoValid.angles.A, isoValid.angles.B);
+  const isoBad = computeTriangleInequalityLab(4, 4, 9);
+  assert.equal(isoBad.valid, false);
+  assert.equal(isoBad.kind, 'invalid');
+
+  const incRight = computeInscribedCircumscribedLab(6, 8, 10);
+  assert.equal(incRight.valid, true);
+  assert.equal(incRight.p, 12);
+  assert.equal(incRight.area, 24);
+  assert.equal(incRight.r, 2);
+  assert.equal(incRight.R, 5);
+  assert.deepEqual(incRight.tangents, [6, 4, 2]);
+  const incEq = computeInscribedCircumscribedLab(9, 9, 9);
+  assert.equal(incEq.ratioRr, 2);
+
+  const mono = computeMonomialExpressionLab(2, -3, 1, 4, 3);
+  assert.equal(mono.t1, 2);
+  assert.equal(mono.lin, 5);
+  assert.equal(mono.t4, -12);
+  assert.equal(mono.factoredVal, mono.expandedVal);
+  assert.equal(mono.factoredVal, 21);
+
+  const ineqFlip = computeLinearInequalityIntervalLab(-3, 5, 14, '>=');
+  assert.equal(ineqFlip.flipped, true);
+  assert.equal(ineqFlip.solvedOp, '<=');
+  assert.equal(ineqFlip.boundary, -3);
+  assert.equal(ineqFlip.direction, 'left');
+  assert.equal(ineqFlip.inclusive, true);
+  assert.equal(ineqFlip.intervalText, '(-∞, -3]');
+  const ineqKeep = computeLinearInequalityIntervalLab(2, -4, 6, '>');
+  assert.equal(ineqKeep.flipped, false);
+  assert.equal(ineqKeep.boundary, 5);
+  assert.equal(ineqKeep.intervalText, '(5, +∞)');
+
+  const vieta = computeVietaQuadraticLab(1, -2, 5);
+  assert.equal(vieta.b, -3);
+  assert.equal(vieta.c, -10);
+  assert.equal(vieta.sum, 3);
+  assert.equal(vieta.product, -10);
+  assert.equal(vieta.sumSquares, 29);
+  assert.equal(vieta.diffAbs, 7);
+
+  const qSysTwo = computeQuadraticSystemLab(1, 2);
+  assert.equal(qSysTwo.status, 'two');
+  assert.equal(qSysTwo.D, 9);
+  assert.deepEqual(qSysTwo.points, [
+    { x: -1, y: 1 },
+    { x: 2, y: 4 },
+  ]);
+  const qSysTan = computeQuadraticSystemLab(2, -1);
+  assert.equal(qSysTan.status, 'tangent');
+  assert.equal(qSysTan.D, 0);
+  assert.deepEqual(qSysTan.points, [{ x: 1, y: 1 }]);
+  const qSysNone = computeQuadraticSystemLab(0, -2);
+  assert.equal(qSysNone.status, 'none');
+  assert.deepEqual(qSysNone.points, []);
+
+  // Batch 10 foundational math pure helpers
+  const intSign = computeIntegerSignOpsLab(-4, -3, '*', 2);
+  assert.equal(intSign.result, 12);
+  assert.equal(intSign.signRule, 'same-positive');
+  assert.equal(intSign.parenPow, 16);
+  assert.equal(intSign.unparenPow, -16);
+  assert.equal(intSign.powersDiffer, true);
+  const intSub = computeIntegerSignOpsLab(-5, -7, '-', 3);
+  assert.equal(intSub.result, 2);
+  assert.equal(intSub.powersDiffer, false);
+
+  const fracAdd = computeFractionOpsLab(2, 3, 3, 4, '+');
+  assert.equal(fracAdd.lcd, 12);
+  assert.equal(fracAdd.resNum, 17);
+  assert.equal(fracAdd.resDen, 12);
+  assert.deepEqual(fracAdd.mixed, { sign: 1, whole: 1, rem: 5, den: 12 });
+  const fracDiv = computeFractionOpsLab(3, 4, 9, 8, '/');
+  assert.equal(fracDiv.resNum, 2);
+  assert.equal(fracDiv.resDen, 3);
+
+  const trapIso = computeTrapezoidSpecialQuadLab(14, 6, 3, 'isosceles');
+  assert.equal(trapIso.projection, 4);
+  assert.equal(trapIso.legLeft, 5);
+  assert.equal(trapIso.midsegment, 10);
+  assert.equal(trapIso.area, 30);
+  assert.equal(trapIso.perimeter, 30);
+  const rhomb = computeTrapezoidSpecialQuadLab(16, 12, 6, 'rhombus');
+  assert.equal(rhomb.legLeft, 10);
+  assert.equal(rhomb.area, 96);
+  assert.equal(rhomb.perimeter, 40);
+
+  const popOut = computePowerOfPointLab(5, 13, 12);
+  assert.equal(popOut.position, 'outside');
+  assert.equal(popOut.power, 144);
+  assert.equal(popOut.tangent, 12);
+  assert.ok(Math.abs(popOut.product - 144) < 0.05);
+  const popIn = computePowerOfPointLab(6, 3, 30);
+  assert.equal(popIn.position, 'inside');
+  assert.equal(popIn.power, -27);
+  assert.ok(Math.abs(popIn.product - 27) < 0.05);
+
+  const uc150 = computeUnitCircleLab(150);
+  assert.equal(uc150.radText, '5π/6');
+  assert.equal(uc150.quadrant, 'II');
+  assert.equal(uc150.refDeg, 30);
+  assert.equal(uc150.sinVal, 0.5);
+  assert.ok(Math.abs(uc150.cosVal + Math.sqrt(3) / 2) < 0.001);
+  const uc90 = computeUnitCircleLab(90);
+  assert.equal(uc90.tanDefined, false);
+  assert.equal(uc90.sinVal, 1);
+
+  const biq4 = computeBiquadraticEqLab(1, -13, 36);
+  assert.equal(biq4.D, 25);
+  assert.deepEqual(biq4.xRoots, [-3, -2, 2, 3]);
+  const biq2 = computeBiquadraticEqLab(1, -3, -4);
+  assert.deepEqual(biq2.xRoots, [-2, 2]);
+  assert.deepEqual(biq2.rejectedT, [-1]);
+  const biq0 = computeBiquadraticEqLab(1, 5, 4);
+  assert.deepEqual(biq0.xRoots, []);
+
+  // Batch 11 foundational math pure helpers
+  const decMul = computeDecimalOpsLab(2.45, 0.15, '*');
+  assert.equal(decMul.totalDec, 4);
+  assert.equal(decMul.result, 0.3675);
+  const decDiv = computeDecimalOpsLab(4.5, 0.15, '/');
+  assert.equal(decDiv.shiftFactor, 100);
+  assert.equal(decDiv.shiftedA, 450);
+  assert.equal(decDiv.shiftedB, 15);
+  assert.equal(decDiv.result, 30);
+  assert.equal(decDiv.isExact, true);
+
+  const fexpPos = computeFractionalExponentLab(8, 2, 3);
+  assert.equal(fexpPos.value, 4);
+  assert.deepEqual(fexpPos.exactFrac, { num: 4, den: 1 });
+  const fexpNeg = computeFractionalExponentLab(16, -3, 4);
+  assert.equal(fexpNeg.isNegativeExp, true);
+  assert.deepEqual(fexpNeg.exactFrac, { num: 1, den: 8 });
+  assert.equal(fexpNeg.value, 0.125);
+  const fexpZero = computeFractionalExponentLab(7, 0, 3);
+  assert.equal(fexpZero.value, 1);
+
+  const bis = computeAngleBisectorLab(9, 6, 10);
+  assert.equal(bis.valid, true);
+  assert.equal(bis.m, 4);
+  assert.equal(bis.n, 6);
+  assert.ok(Math.abs(bis.lc - Math.sqrt(30)) < 1e-6);
+  const bisBad = computeAngleBisectorLab(3, 4, 10);
+  assert.equal(bisBad.valid, false);
+
+  const cone = computeSolidNetsLab('cone', 3, 4);
+  assert.equal(cone.slant, 5);
+  assert.equal(cone.sectorDeg, 216);
+  assert.ok(Math.abs(cone.totalArea - 24 * Math.PI) < 1e-6);
+  assert.ok(Math.abs(cone.volume - 12 * Math.PI) < 1e-6);
+  const pyr = computeSolidNetsLab('pyramid', 6, 4);
+  assert.equal(pyr.slant, 5);
+  assert.equal(pyr.totalArea, 96);
+  assert.equal(pyr.volume, 48);
+
+  const parLin = computeParametricEqLab(0);
+  assert.equal(parLin.kind, 'linear');
+  assert.equal(parLin.rootCount, 1);
+  assert.deepEqual(parLin.roots, [0.25]);
+  const parTan = computeParametricEqLab(4);
+  assert.equal(parTan.kind, 'double-root');
+  assert.equal(parTan.discriminant, 0);
+  assert.deepEqual(parTan.roots, [0.5]);
+  const parNone = computeParametricEqLab(6);
+  assert.equal(parNone.kind, 'no-real');
+  assert.equal(parNone.rootCount, 0);
+  const parTwo = computeParametricEqLab(3);
+  assert.equal(parTwo.kind, 'two-roots');
+  assert.equal(parTwo.rootSignSummary, 'both-positive');
+
+  const stMod = computeDescriptiveStatsLab([4, 5, 5, 6, 10]);
+  assert.equal(stMod.mean, 6);
+  assert.equal(stMod.median, 5);
+  assert.deepEqual(stMod.modes, [5]);
+  assert.equal(stMod.range, 6);
+  assert.equal(stMod.deviationSum, 0);
+  const stOut = computeDescriptiveStatsLab([4, 5, 5, 6, 30]);
+  assert.equal(stOut.mean, 10);
+  assert.equal(stOut.median, 5);
+  assert.equal(stOut.hasOutlier, true);
+  assert.equal(stOut.deviationSum, 0);
 });
 
 test('progressive mind map expansion, visible ancestor lookup, and canvas fit transform scale cleanly', () => {
   const root = buildTree(BRANCHES, LESSONS);
-  assert.equal(countDirectBranches(root), 6);
+  assert.equal(countDirectBranches(root), 7);
 
-  // At mathematics root (84 lessons, 16 sub-branches > 10), cleanly shows depth 1 pillars so the map never crowds
+  // At mathematics root (96 lessons, 19 sub-branches > 10), cleanly shows depth 1 pillars so the map never crowds
   const rootExpanded = computeInitialExpandedPaths(root);
   assert.deepEqual(Array.from(rootExpanded), ['mathematics']);
-  assert.equal(countVisibleEnds(root, rootExpanded), 6);
+  assert.equal(countVisibleEnds(root, rootExpanded), 7);
 
-  // Allowing up to 18 two-level ends opens level 1 pillars too
-  const wideExpanded = computeInitialExpandedPaths(root, { maxAutoFullLessons: 8, maxAutoTwoLevels: 18 });
+  // Allowing up to 20 two-level ends opens level 1 pillars too
+  const wideExpanded = computeInitialExpandedPaths(root, { maxAutoFullLessons: 8, maxAutoTwoLevels: 20 });
   assert.equal(wideExpanded.has('mathematics/arithmetic'), true);
   assert.equal(wideExpanded.has('mathematics/analysis'), true);
   assert.equal(wideExpanded.has('mathematics/discrete'), true);
-  assert.equal(countVisibleEnds(root, wideExpanded), 16);
+  assert.equal(wideExpanded.has('mathematics/abstract-algebra'), true);
+  assert.equal(countVisibleEnds(root, wideExpanded), 19);
 
   // Small nested subtree (Linear Algebra, 6 lessons <= 8) expands fully so lessons show right away
   const linear = findNodeByPath(root, 'mathematics/algebra/linear');
@@ -917,13 +1803,13 @@ test('progressive mind map expansion, visible ancestor lookup, and canvas fit tr
   assert.equal(linearExpanded.has('mathematics/algebra/linear'), true);
   assert.equal(linearExpanded.has('mathematics/algebra/linear/matrices'), true);
 
-  // Subtree with 10 two-level ends (Combinatorics, 10 lessons <= maxAutoTwoLevels=10) opens both sub-branches
-  const combinatorics = findNodeByPath(root, 'mathematics/combinatorics');
-  const combinatoricsExpanded = computeInitialExpandedPaths(combinatorics);
-  assert.deepEqual(Array.from(combinatoricsExpanded), [
-    'mathematics/combinatorics',
-    'mathematics/combinatorics/counting-methods',
-    'mathematics/combinatorics/probability',
+  // Subtree with 11 two-level ends (Abstract Algebra, 11 lessons <= maxAutoTwoLevels=12) opens both sub-branches
+  const absAlgSub = findNodeByPath(root, 'mathematics/abstract-algebra');
+  const absAlgExpanded = computeInitialExpandedPaths(absAlgSub, { maxAutoFullLessons: 8, maxAutoTwoLevels: 12 });
+  assert.deepEqual(Array.from(absAlgExpanded), [
+    'mathematics/abstract-algebra',
+    'mathematics/abstract-algebra/groups-and-symmetry',
+    'mathematics/abstract-algebra/rings-and-fields',
   ]);
 
   // Larger subtree (Analysis, 16 lessons > 8) opens its 3 sub-branches without crowding all 16 leaves
@@ -932,7 +1818,7 @@ test('progressive mind map expansion, visible ancestor lookup, and canvas fit tr
   assert.deepEqual(Array.from(analysisExpanded), ['mathematics/analysis']);
 
   // Collect all branches returns all collapsible nodes in subtree
-  assert.equal(collectAllBranchPaths(root).length, 24);
+  assert.equal(collectAllBranchPaths(root).length, 28);
 
   // Deepest visible ancestor resolves collapsed lessons to their visible sub-branch
   const visible = new Set([
@@ -1078,7 +1964,510 @@ test('full-knowledge search indexes theorems, lemmas, concepts, properties, less
 
   const handshakeHits = searchMathIndex(index, 'ръкостисканията', 'bg', 10);
   assert.ok(handshakeHits.some((h) => h.path.includes('graphs-and-handshaking-lemma')));
+
+  const crtHits = searchMathIndex(index, 'Китайска', 'bg', 10);
+  assert.ok(crtHits.some((h) => h.path.includes('chinese-remainder-theorem')));
+
+  const dijkstraHits = searchMathIndex(index, 'Дейкстра', 'bg', 10);
+  assert.ok(dijkstraHits.some((h) => h.path.includes('shortest-paths-and-dijkstra')));
+
+  const lagrangeHits = searchMathIndex(index, 'Лагранж подгрупи', 'bg', 10);
+  assert.ok(lagrangeHits.some((h) => h.path.includes('subgroups-and-lagrange-theorem')));
+
+  const galoisHits = searchMathIndex(index, 'Галоа', 'bg', 10);
+  assert.ok(galoisHits.some((h) => h.path.includes('galois-theory-and-solvability')));
+
+  const conicHits = searchMathIndex(index, 'конични сечения', 'bg', 10);
+  assert.ok(conicHits.some((h) => h.path.includes('conic-sections')));
+
+  const arcHits = searchMathIndex(index, 'аркуссинус', 'bg', 10);
+  assert.ok(arcHits.some((h) => h.path.includes('inverse-trig-and-equations')));
+
+  const cantorHits = searchMathIndex(index, 'Кантор', 'bg', 10);
+  assert.ok(cantorHits.some((h) => h.path.includes('countability-and-cantor-diagonal')));
+
+  const rsaHits = searchMathIndex(index, 'RSA', 'bg', 10);
+  assert.ok(rsaHits.some((h) => h.path.includes('euler-totient-and-rsa')));
+
+  const cfHits = searchMathIndex(index, 'верижни дроби', 'bg', 10);
+  assert.ok(cfHits.some((h) => h.path.includes('continued-fractions')));
+
+  const qgHits = searchMathIndex(index, 'факторгрупа', 'bg', 10);
+  assert.ok(qgHits.some((h) => h.path.includes('normal-subgroups-and-quotient-groups')));
+
+  const catHits = searchMathIndex(index, 'Каталан', 'bg', 10);
+  assert.ok(catHits.some((h) => h.path.includes('catalan-numbers-and-dyck-paths')));
+
+  const mkHits = searchMathIndex(index, 'Марков', 'bg', 10);
+  assert.ok(mkHits.some((h) => h.path.includes('markov-chains-and-stationary-distributions')));
+
+  const grnHits = searchMathIndex(index, 'Грийн', 'bg', 10);
+  assert.ok(grnHits.some((h) => h.path.includes('line-integrals-and-greens-theorem')));
+
+  const svdHits = searchMathIndex(index, 'SVD', 'bg', 10);
+  assert.ok(svdHits.some((h) => h.path.includes('svd-and-low-rank-approximation')));
+
+  const polHits = searchMathIndex(index, 'полярни', 'bg', 10);
+  assert.ok(polHits.some((h) => h.path.includes('polar-coordinates-and-parametric-curves')));
+
+  const lsqHits = searchMathIndex(index, 'най-малки квадрати', 'bg', 10);
+  assert.ok(lsqHits.some((h) => h.path.includes('least-squares-and-orthogonal-projection')));
+
+  const poiHits = searchMathIndex(index, 'Поасон', 'bg', 10);
+  assert.ok(poiHits.some((h) => h.path.includes('poisson-distribution-and-rare-events')));
+
+  const lagHits = searchMathIndex(index, 'множители на Лагранж', 'bg', 10);
+  assert.ok(lagHits.some((h) => h.path.includes('lagrange-multipliers-and-constrained-optimization')));
+
+  const shaHits = searchMathIndex(index, 'Шанън', 'bg', 10);
+  assert.ok(shaHits.some((h) => h.path.includes('shannon-entropy-and-huffman-coding')));
+
+  const brnHits = searchMathIndex(index, 'Бърнсайд', 'bg', 10);
+  assert.ok(brnHits.some((h) => h.path.includes('group-actions-and-burnside-lemma')));
+
+  const supHits = searchMathIndex(index, 'супремум', 'bg', 10);
+  assert.ok(supHits.some((h) => h.path.includes('completeness-and-supremum')));
+
+  const hypHits = searchMathIndex(index, 'верижна линия', 'bg', 10);
+  assert.ok(hypHits.some((h) => h.path.includes('hyperbolic-functions-and-catenary')));
+
+  const ramHits = searchMathIndex(index, 'Рамзи', 'bg', 10);
+  assert.ok(ramHits.some((h) => h.path.includes('ramsey-theory-and-pigeonhole-graphs')));
+
+  const fubHits = searchMathIndex(index, 'Фубини', 'bg', 10);
+  assert.ok(fubHits.some((h) => h.path.includes('double-integrals-and-fubini-theorem')));
+
+  const quantHits = searchMathIndex(index, 'квантори', 'bg', 10);
+  assert.ok(quantHits.some((h) => h.path.includes('predicate-logic-and-quantifiers')));
+
+  const gaussHits = searchMathIndex(index, 'гаусови цели', 'bg', 10);
+  assert.ok(gaussHits.some((h) => h.path.includes('gaussian-integers-and-ufd')));
+
+  const binHits = searchMathIndex(index, 'двоична', 'bg', 10);
+  assert.ok(binHits.some((h) => h.path.includes('number-bases-and-binary')));
+
+  const rndHits = searchMathIndex(index, 'закръгляне', 'bg', 10);
+  assert.ok(rndHits.some((h) => h.path.includes('rounding-and-estimation')));
+
+  const medHits = searchMathIndex(index, 'медианта', 'bg', 10);
+  assert.ok(medHits.some((h) => h.path.includes('mixed-numbers-and-fraction-comparison')));
+
+  const triCHits = searchMathIndex(index, 'Медиани', 'bg', 10);
+  assert.ok(triCHits.some((h) => h.path.includes('triangle-centers-and-lines')));
+
+  const polyHits = searchMathIndex(index, 'многоъгълници', 'bg', 10);
+  assert.ok(polyHits.some((h) => h.path.includes('polygons-and-regular-polygons')));
+
+  const wpHits = searchMathIndex(index, 'текстови задачи', 'bg', 10);
+  assert.ok(wpHits.some((h) => h.path.includes('word-problems-and-modeling')));
+
+  const unitHits = searchMathIndex(index, 'метрична', 'bg', 10);
+  assert.ok(unitHits.some((h) => h.path.includes('units-and-metric-conversions')));
+
+  const lcmHits = searchMathIndex(index, 'НОК', 'bg', 10);
+  assert.ok(lcmHits.some((h) => h.path.includes('lcm-and-divisibility-rules')));
+
+  const radHits = searchMathIndex(index, 'рационализиране', 'bg', 10);
+  assert.ok(radHits.some((h) => h.path.includes('square-roots-and-rationalization')));
+
+  const rtHits = searchMathIndex(index, 'метрични зависимости', 'bg', 10);
+  assert.ok(rtHits.some((h) => h.path.includes('right-triangle-metric-relations')));
+
+  const herHits = searchMathIndex(index, 'Херон', 'bg', 10);
+  assert.ok(herHits.some((h) => h.path.includes('heron-formula-and-triangle-area')));
+
+  const ratHits = searchMathIndex(index, 'алгебрични дроби', 'bg', 10);
+  assert.ok(ratHits.some((h) => h.path.includes('factoring-and-rational-expressions')));
+
+  const boyleHits = searchMathIndex(index, 'Бойл', 'bg', 10);
+  assert.ok(boyleHits.some((h) => h.path.includes('direct-and-inverse-proportionality')));
+
+  const intHits = searchMathIndex(index, 'сложна лихва', 'bg', 10);
+  assert.ok(intHits.some((h) => h.path.includes('simple-and-compound-interest')));
+
+  const compHits = searchMathIndex(index, 'пергел', 'bg', 10);
+  assert.ok(compHits.some((h) => h.path.includes('compass-and-straightedge-constructions')));
+
+  const thalHits = searchMathIndex(index, 'Талес', 'bg', 10);
+  assert.ok(thalHits.some((h) => h.path.includes('thales-theorem-and-midsegment')));
+
+  const linFnHits = searchMathIndex(index, 'линейна функция', 'bg', 10);
+  assert.ok(linFnHits.some((h) => h.path.includes('linear-functions-and-graphs')));
+
+  const parHits = searchMathIndex(index, 'парабола', 'bg', 10);
+  assert.ok(parHits.some((h) => h.path.includes('quadratic-functions-and-parabolas')));
+
+  const isoHits = searchMathIndex(index, 'равнобедрен', 'bg', 10);
+  assert.ok(isoHits.some((h) => h.path.includes('isosceles-triangle-and-triangle-inequality')));
+
+  const incHits = searchMathIndex(index, 'вписана окръжност', 'bg', 10);
+  assert.ok(incHits.some((h) => h.path.includes('inscribed-and-circumscribed-circles')));
+
+  const monoHits = searchMathIndex(index, 'едночлен', 'bg', 10);
+  assert.ok(monoHits.some((h) => h.path.includes('algebraic-expressions-and-monomials')));
+
+  const ineqHits = searchMathIndex(index, 'интервали', 'bg', 10);
+  assert.ok(ineqHits.some((h) => h.path.includes('linear-inequalities-and-intervals')));
+
+  const vietaHits = searchMathIndex(index, 'Виет', 'bg', 10);
+  assert.ok(vietaHits.some((h) => h.path.includes('vietas-formulas-and-quadratic-factoring')));
+
+  const qSysHits = searchMathIndex(index, 'симетрични системи', 'bg', 10);
+  assert.ok(qSysHits.some((h) => h.path.includes('nonlinear-and-quadratic-systems')));
+
+  const intOpHits = searchMathIndex(index, 'Брахмагупта', 'bg', 10);
+  assert.ok(intOpHits.some((h) => h.path.includes('integer-operations-and-sign-rules')));
+
+  const fracOpHits = searchMathIndex(index, 'реципрочна', 'bg', 10);
+  assert.ok(fracOpHits.some((h) => h.path.includes('fraction-operations-and-word-problems')));
+
+  const trapHits = searchMathIndex(index, 'равнобедрен трапец', 'bg', 10);
+  assert.ok(trapHits.some((h) => h.path.includes('trapezoids-and-special-quadrilaterals')));
+
+  const popHits = searchMathIndex(index, 'степен на точка', 'bg', 10);
+  assert.ok(popHits.some((h) => h.path.includes('metric-relations-in-circle-and-power-of-a-point')));
+
+  const ucHits = searchMathIndex(index, 'радиани', 'bg', 10);
+  assert.ok(ucHits.some((h) => h.path.includes('unit-circle-radians-and-reduction-formulas')));
+
+  const biqHits = searchMathIndex(index, 'биквадратни', 'bg', 10);
+  assert.ok(biqHits.some((h) => h.path.includes('biquadratic-and-substitution-equations')));
+
+  const decOpHits = searchMathIndex(index, 'Питискус', 'bg', 10);
+  assert.ok(decOpHits.some((h) => h.path.includes('decimal-operations-and-place-value-shifts')));
+
+  const fexpHits = searchMathIndex(index, 'Никол Орем', 'bg', 10);
+  assert.ok(fexpHits.some((h) => h.path.includes('integer-and-fractional-exponents')));
+
+  const bisHits = searchMathIndex(index, 'Аполоний', 'bg', 10);
+  assert.ok(bisHits.some((h) => h.path.includes('angle-bisector-theorem-and-triangle-ratios')));
+
+  const solidHits = searchMathIndex(index, 'апотемата', 'bg', 10);
+  assert.ok(solidHits.some((h) => h.path.includes('prisms-pyramids-and-solids-of-revolution')));
+
+  const parEqHits = searchMathIndex(index, 'параметрично', 'bg', 10);
+  assert.ok(parEqHits.some((h) => h.path.includes('parametric-linear-and-quadratic-equations')));
+
+  const statHits = searchMathIndex(index, 'Плейфеър', 'bg', 10);
+  assert.ok(statHits.some((h) => h.path.includes('descriptive-statistics-charts-and-averages')));
 });
 
+test('visual-engine helpers and all 162 lesson animations run cleanly in BG and EN without errors', () => {
+  assert.equal(clamp01(-0.5), 0);
+  assert.equal(clamp01(0.42), 0.42);
+  assert.equal(clamp01(2.1), 1);
+  assert.equal(lerp(10, 20, 0.25), 12.5);
+  assert.equal(easeInOutCubic(0), 0);
+  assert.equal(easeInOutCubic(0.5), 0.5);
+  assert.equal(easeInOutCubic(1), 1);
+  assert.equal(phaseProgress(0.5, 0.25, 0.75), 0.5);
+  assert.equal(
+    getActivePhaseIndex(0.6, [
+      { start: 0, label: 'a' },
+      { start: 0.4, label: 'b' },
+      { start: 0.8, label: 'c' },
+    ]),
+    1
+  );
 
+  // Lightweight mock Canvas 2D context to dry-run every single lesson animation frame
+  const createMockCtx = () => {
+    const noop = () => {};
+    return {
+      fillStyle: '',
+      strokeStyle: '',
+      lineWidth: 1,
+      lineCap: 'butt',
+      lineJoin: 'miter',
+      globalAlpha: 1,
+      font: '',
+      textAlign: 'left',
+      textBaseline: 'alphabetic',
+      save: noop,
+      restore: noop,
+      translate: noop,
+      rotate: noop,
+      scale: noop,
+      setTransform: noop,
+      beginPath: noop,
+      closePath: noop,
+      moveTo: noop,
+      lineTo: noop,
+      arc: noop,
+      arcTo: noop,
+      ellipse: noop,
+      rect: noop,
+      quadraticCurveTo: noop,
+      bezierCurveTo: noop,
+      clip: noop,
+      fill: noop,
+      stroke: noop,
+      fillRect: noop,
+      strokeRect: noop,
+      clearRect: noop,
+      setLineDash: noop,
+      fillText: noop,
+      strokeText: noop,
+      measureText: (s) => ({ width: String(s).length * 7 }),
+    };
+  };
 
+  const lessonIds = Object.values(LESSONS).map((l) => l.meta.id);
+  assert.equal(lessonIds.length, 162);
+
+  const helpers = createDrawHelpers(createMockCtx(), 720, 340);
+  const timestamps = [0, 0.35, 0.75, 1];
+  const escapeStub = (s) => String(s);
+
+  for (const id of lessonIds) {
+    for (const lang of ['bg', 'en']) {
+      const spec = getLessonAnimationSpec(id, lang);
+      assert.ok(spec, `Missing animation spec for lesson "${id}" (${lang})`);
+      assert.ok(typeof spec.title === 'string' && spec.title.trim().length > 0, `Empty title for "${id}" (${lang})`);
+      assert.ok(Array.isArray(spec.phases) && spec.phases.length >= 2, `Need >= 2 phases for "${id}" (${lang})`);
+      assert.equal(typeof spec.draw, 'function', `Missing draw() for "${id}" (${lang})`);
+
+      for (const ts of timestamps) {
+        assert.doesNotThrow(
+          () => spec.draw(helpers, ts, lang),
+          `draw() threw for lesson "${id}" (${lang}) at t=${ts}`
+        );
+      }
+
+      const markup = renderVisualizationMarkup(id, lang, escapeStub);
+      assert.ok(markup.includes('mm-viz-canvas'), `Missing canvas markup for "${id}" (${lang})`);
+    }
+  }
+});
+
+test('formatSvgPrimes and formatHtmlPrimes upgrade primes cleanly and cover all 150 proof diagrams', () => {
+  const sampleSvg =
+    '<svg aria-label="α′ = α"><text x="10" y="20">α′ = α и f″(x)</text></svg>';
+  const upgradedSvg = formatSvgPrimes(sampleSvg);
+  assert.ok(upgradedSvg.includes('aria-label="α′ = α"'), 'Must not alter SVG attribute values');
+  assert.ok(
+    upgradedSvg.includes('<tspan class="mm-sym-prime" baseline-shift="super" font-size="74%">′</tspan>'),
+    'Must wrap single prime in superscript tspan'
+  );
+  assert.ok(
+    upgradedSvg.includes('<tspan class="mm-sym-prime" baseline-shift="super" font-size="74%">′′</tspan>'),
+    'Must wrap double prime in superscript tspan'
+  );
+  assert.equal(formatSvgPrimes(upgradedSvg), upgradedSvg, 'formatSvgPrimes must be idempotent');
+
+  const sampleHtml = '<span>AA′ ∥ BB′ и f″(x)</span>';
+  const upgradedHtml = formatHtmlPrimes(sampleHtml);
+  assert.equal(
+    upgradedHtml,
+    '<span>AA<sup class="mm-html-prime">′</sup> ∥ BB<sup class="mm-html-prime">′</sup> и f<sup class="mm-html-prime">′′</sup>(x)</span>'
+  );
+  assert.equal(formatHtmlPrimes(upgradedHtml), upgradedHtml, 'formatHtmlPrimes must be idempotent');
+
+  // Audit all 144 proof diagrams in BG and EN to ensure zero unwrapped primes inside <text>
+  let diagramsWithPrimes = 0;
+  for (const lesson of Object.values(LESSONS)) {
+    const id = lesson.meta.id;
+    for (const lang of ['bg', 'en']) {
+      const diag = renderProofDiagram(id, lang);
+      if (!diag || !diag.svg) continue;
+      const textBlocks = diag.svg.match(/<text\b[^>]*>[\s\S]*?<\/text>/g) || [];
+      for (const block of textBlocks) {
+        if (/[′″]/.test(block)) {
+          diagramsWithPrimes++;
+          const strippedWrapped = block.replace(
+            /<tspan\b[^>]*class="[^"]*mm-sym-prime[^"]*"[^>]*>[\s\S]*?<\/tspan>/g,
+            ''
+          );
+          assert.equal(
+            /[′″]/.test(strippedWrapped),
+            false,
+            `Unwrapped prime found in proof diagram "${id}" (${lang}): ${block}`
+          );
+        }
+      }
+    }
+  }
+  assert.ok(diagramsWithPrimes >= 10, `Expected >= 10 proof diagram text elements with primes, saw ${diagramsWithPrimes}`);
+});
+
+test('step-synchronized proof diagrams build progressively across all 4 steps in BG and EN with clean prime formatting', () => {
+  const stepIds = getStepProofLessonIds();
+  assert.equal(stepIds.length, 46, `Expected 46 progressive step-proof lessons, saw ${stepIds.length}`);
+
+  const lessonIdSet = new Set(Object.values(LESSONS).map((l) => l.meta.id));
+  for (const id of stepIds) {
+    assert.ok(lessonIdSet.has(id), `Step-proof lesson "${id}" must exist in LESSONS`);
+    assert.equal(hasStepProofDiagram(id), true);
+
+    for (const lang of ['bg', 'en']) {
+      const svgs = [];
+      for (let s = 0; s < 4; s++) {
+        const diag = renderProofStepDiagram(id, s, lang);
+        assert.ok(diag && typeof diag.svg === 'string' && diag.svg.includes('<svg'), `Missing SVG for "${id}" step ${s} (${lang})`);
+        assert.ok(typeof diag.caption === 'string' && diag.caption.trim().length > 0, `Empty caption for "${id}" step ${s} (${lang})`);
+        assert.ok(typeof diag.title === 'string' && diag.title.trim().length > 0, `Empty title for "${id}" step ${s} (${lang})`);
+        svgs.push(diag.svg);
+
+        // Verify zero unwrapped raw primes inside SVG <text> blocks
+        const textBlocks = diag.svg.match(/<text\b[^>]*>[\s\S]*?<\/text>/g) || [];
+        for (const block of textBlocks) {
+          if (/[′″]/.test(block)) {
+            const stripped = block.replace(
+              /<tspan\b[^>]*class="[^"]*mm-sym-prime[^"]*"[^>]*>[\s\S]*?<\/tspan>/g,
+              ''
+            );
+            assert.equal(
+              /[′″]/.test(stripped),
+              false,
+              `Unwrapped prime found in step proof diagram "${id}" step ${s} (${lang}): ${block}`
+            );
+          }
+        }
+      }
+      assert.notEqual(svgs[0], svgs[1], `Step 0 and Step 1 should be visually distinct for "${id}" (${lang})`);
+      assert.notEqual(svgs[0], svgs[3], `Step 0 and Step 3 should be visually distinct for "${id}" (${lang})`);
+    }
+  }
+
+  // Specific sequence check for lines-and-angles (parallel line p || AB appears at step 2, not step 1)
+  const laStep1 = renderProofStepDiagram('lines-and-angles', 0, 'bg');
+  const laStep2 = renderProofStepDiagram('lines-and-angles', 1, 'bg');
+  const laStep3 = renderProofStepDiagram('lines-and-angles', 2, 'bg');
+  const laStep4 = renderProofStepDiagram('lines-and-angles', 3, 'bg');
+  assert.equal(laStep1.svg.includes('stroke-dasharray'), false, 'Step 1 of lines-and-angles must NOT draw parallel line p yet');
+  assert.equal(laStep2.svg.includes('stroke-dasharray'), true, 'Step 2 of lines-and-angles MUST draw parallel line p');
+  assert.equal(laStep2.svg.includes('α'), true);
+  assert.equal(laStep3.svg.includes('mm-sym-prime'), true, 'Step 3 of lines-and-angles must show formatted α′ and β′');
+  assert.equal(laStep4.svg.includes('180°'), true, 'Step 4 of lines-and-angles must show 180° conclusion');
+});
+
+test('inline worked example and exercise solution diagrams render cleanly with formatted primes', () => {
+  const checkedLessons = [
+    'lines-and-angles',
+    'pythagorean-theorem',
+    'congruent-triangles',
+    'isosceles-triangle-and-triangle-inequality',
+    'inscribed-and-circumscribed-circles',
+    'thales-theorem-and-midsegment',
+    'circle-angles-and-tangents',
+    'quadrilaterals',
+    'similar-triangles',
+    'coordinate-plane',
+    'triangle-centers-and-lines',
+    'algebraic-expressions-and-monomials',
+    'linear-inequalities-and-intervals',
+    'vietas-formulas-and-quadratic-factoring',
+    'nonlinear-and-quadratic-systems',
+    'integer-operations-and-sign-rules',
+    'fraction-operations-and-word-problems',
+    'trapezoids-and-special-quadrilaterals',
+    'metric-relations-in-circle-and-power-of-a-point',
+    'unit-circle-radians-and-reduction-formulas',
+    'biquadratic-and-substitution-equations',
+    'decimal-operations-and-place-value-shifts',
+    'integer-and-fractional-exponents',
+    'angle-bisector-theorem-and-triangle-ratios',
+    'prisms-pyramids-and-solids-of-revolution',
+    'parametric-linear-and-quadratic-equations',
+    'descriptive-statistics-charts-and-averages',
+  ];
+
+  let exampleCount = 0;
+  let solutionCount = 0;
+
+  for (const id of checkedLessons) {
+    for (const lang of ['bg', 'en']) {
+      for (let i = 0; i < 4; i++) {
+        for (const [kind, fn] of [
+          ['example', renderExampleVisual],
+          ['solution', renderExerciseSolutionVisual],
+        ]) {
+          const vis = fn(id, i, lang);
+          if (!vis) continue;
+          if (kind === 'example') exampleCount++;
+          else solutionCount++;
+
+          assert.ok(vis.svg.includes('<svg') && vis.svg.includes('mm-sol-svg'), `Invalid SVG for ${kind} "${id}" #${i}`);
+          assert.ok(typeof vis.title === 'string' && vis.title.trim().length > 0);
+          const textBlocks = vis.svg.match(/<text\b[^>]*>[\s\S]*?<\/text>/g) || [];
+          for (const block of textBlocks) {
+            if (/[′″]/.test(block)) {
+              const stripped = block.replace(
+                /<tspan\b[^>]*class="[^"]*mm-sym-prime[^"]*"[^>]*>[\s\S]*?<\/tspan>/g,
+                ''
+              );
+              assert.equal(
+                /[′″]/.test(stripped),
+                false,
+                `Unwrapped prime in ${kind} diagram "${id}" #${i} (${lang}): ${block}`
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+
+  assert.ok(exampleCount >= 20, `Expected >= 20 worked example visuals across BG/EN, saw ${exampleCount}`);
+  assert.ok(solutionCount >= 20, `Expected >= 20 exercise solution visuals across BG/EN, saw ${solutionCount}`);
+});
+
+test('buildTree assigns contiguous 1-based local lesson numbers within each sub-branch independently', () => {
+  const root = buildTree(BRANCHES, LESSONS);
+  const allBranches = flattenTree(root).filter((n) => n.type === 'branch');
+  let numberedBranches = 0;
+
+  for (const branch of allBranches) {
+    const directLessons = branch.children.filter((c) => c.type === 'lesson');
+    if (directLessons.length === 0) continue;
+    numberedBranches++;
+    directLessons.forEach((lessonNode, idx) => {
+      assert.equal(lessonNode.lessonIndex, idx + 1, `Expected lessonIndex ${idx + 1} for ${lessonNode.path}`);
+      assert.equal(lessonNode.lessonTotal, directLessons.length, `Expected lessonTotal ${directLessons.length} for ${lessonNode.path}`);
+    });
+  }
+
+  assert.ok(numberedBranches >= 15, `Expected >= 15 leaf sub-branches with numbered lessons, saw ${numberedBranches}`);
+
+  const euclideanFirst = findNodeByPath(root, 'mathematics/geometry/euclidean/lines-and-angles');
+  assert.equal(euclideanFirst.lessonIndex, 1);
+  assert.equal(euclideanFirst.lessonTotal, 21);
+
+  const isoscelesNode = findNodeByPath(root, 'mathematics/geometry/euclidean/isosceles-triangle-and-triangle-inequality');
+  assert.equal(isoscelesNode.lessonIndex, 3);
+  assert.equal(isoscelesNode.lessonTotal, 21);
+
+  const elementaryFirst = findNodeByPath(root, 'mathematics/algebra/elementary/algebraic-expressions-and-monomials');
+  assert.equal(elementaryFirst.lessonIndex, 1);
+  assert.equal(elementaryFirst.lessonTotal, 20);
+
+  const naturalFirst = findNodeByPath(root, 'mathematics/arithmetic/natural/counting');
+  assert.equal(naturalFirst.lessonIndex, 1);
+  assert.equal(naturalFirst.lessonTotal, 9);
+
+  const intOpsNode = findNodeByPath(root, 'mathematics/arithmetic/integers/integer-operations-and-sign-rules');
+  assert.equal(intOpsNode.lessonIndex, 2);
+  assert.equal(intOpsNode.lessonTotal, 8);
+
+  const fracOpsNode = findNodeByPath(root, 'mathematics/arithmetic/rational/fraction-operations-and-word-problems');
+  assert.equal(fracOpsNode.lessonIndex, 3);
+  assert.equal(fracOpsNode.lessonTotal, 10);
+
+  const decOpsNode = findNodeByPath(root, 'mathematics/arithmetic/rational/decimal-operations-and-place-value-shifts');
+  assert.equal(decOpsNode.lessonIndex, 5);
+  assert.equal(decOpsNode.lessonTotal, 10);
+
+  const statNode = findNodeByPath(root, 'mathematics/combinatorics/probability/descriptive-statistics-charts-and-averages');
+  assert.equal(statNode.lessonIndex, 1);
+  assert.equal(statNode.lessonTotal, 8);
+
+  const ucNode = findNodeByPath(root, 'mathematics/geometry/trigonometry/unit-circle-radians-and-reduction-formulas');
+  assert.equal(ucNode.lessonIndex, 2);
+  assert.equal(ucNode.lessonTotal, 7);
+
+  const crumbs = buildBreadcrumbs(root, 'mathematics/geometry/euclidean/pythagorean-theorem');
+  const lastCrumb = crumbs[crumbs.length - 1];
+  assert.equal(lastCrumb.lessonIndex, 5);
+  assert.equal(lastCrumb.lessonTotal, 21);
+  assert.equal(crumbs[0].lessonIndex, undefined);
+});

@@ -286,3 +286,57 @@ export function tokenizeMathText(raw) {
   }
   return tokens;
 }
+
+/**
+ * Upgrades raw Unicode prime (′) and double-prime (″) characters inside SVG
+ * <text>...</text> elements into properly superscripted KaTeX_Main <tspan>
+ * elements so primes sit cleanly at shoulder height instead of baseline height.
+ */
+export function formatSvgPrimes(svgMarkup) {
+  const src = String(svgMarkup || '');
+  if (!/[′″]/.test(src)) return src;
+  const singleSpan = '<tspan class="mm-sym-prime" baseline-shift="super" font-size="74%">′</tspan>';
+  const doubleSpan = '<tspan class="mm-sym-prime" baseline-shift="super" font-size="74%">′′</tspan>';
+
+  return src.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (textBlock) => {
+    const parts = textBlock.split(/(<[^>]+>)/g);
+    let insidePrimeSpan = false;
+    return parts
+      .map((part) => {
+        if (part.startsWith('<')) {
+          if (/^<tspan\b[^>]*\bmm-sym-prime\b/.test(part)) {
+            insidePrimeSpan = true;
+          } else if (/^<\/tspan\s*>/.test(part)) {
+            insidePrimeSpan = false;
+          }
+          return part;
+        }
+        if (insidePrimeSpan || !/[′″]/.test(part)) return part;
+        return part.replace(/[′″]/g, (ch) => (ch === '″' ? doubleSpan : singleSpan));
+      })
+      .join('');
+  });
+}
+
+/**
+ * Formats already HTML-escaped strings so prime (′) and double-prime (″)
+ * render as crisp mathematical superscripts in HTML headings, labels, and captions.
+ */
+export function formatHtmlPrimes(escapedHtml) {
+  const src = String(escapedHtml || '');
+  if (!/[′″]/.test(src)) return src;
+  return src
+    .split(/(<[^>]+>)/g)
+    .map((part, idx, arr) => {
+      if (part.startsWith('<')) return part;
+      const prev = arr[idx - 1] || '';
+      if (/^<sup\b[^>]*\bmm-html-prime\b/.test(prev)) return part;
+      return part.replace(/[′″]/g, (ch) =>
+        ch === '″'
+          ? '<sup class="mm-html-prime">′′</sup>'
+          : '<sup class="mm-html-prime">′</sup>'
+      );
+    })
+    .join('');
+}
+

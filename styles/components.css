@@ -534,13 +534,13 @@ body.dark-mode .callout-highlight-box strong { color: #fef3c7; }
   background: #fff;
   border: 1px solid #edf2f7;
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 20px 20px 12px;
   margin-bottom: 14px;
 }
 
 .quiz-question-text {
   font-weight: 600;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -559,6 +559,9 @@ body.dark-mode .callout-highlight-box strong { color: #fef3c7; }
   margin-bottom: 6px;
   cursor: pointer;
   line-height: 24px;
+}
+.quiz-options label:last-child {
+  margin-bottom: 0;
 }
 
 .quiz-options label input[type="radio"] {
@@ -5296,7 +5299,7 @@ button.about-btn-primary {
 
 /* Quiz explanation */
 .quiz-explanation {
-  margin-top: 8px;
+  margin: 8px 0;
   padding: 8px 12px;
   background: #f0fdf4;
   border-radius: 6px;
@@ -5490,14 +5493,15 @@ button.about-btn-primary {
 .bug-card-title { font-weight: 700; color: #111111; }
 /* the hint is a button: dark with white text, like every button of the site (GUIDELINES A6) */
 .bug-card-hint {
-  display: inline-flex; align-items: center;
-  padding: 6px 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 18px;
   border-radius: 12px;
   background: var(--btn-solid, #111111);
   color: #ffffff;
-  font-size: 0.82rem; font-weight: 700; line-height: 1.2;
+  font-size: 0.9rem; font-weight: 600; line-height: 1;
+  transition: background 0.2s;
 }
-.bug-card:hover .bug-card-hint { background: var(--btn-solid-hover, #35315a); }
+.bug-card:hover .bug-card-hint { background: var(--accent-orange, #f17a3e); }
 /* the explanation is a red label (danger), as in A6 */
 .bug-card-expl {
   font-size: 0.85rem; color: #111111; line-height: 1.5;

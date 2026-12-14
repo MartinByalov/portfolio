@@ -78,11 +78,17 @@ export function buildTree(branches, lessons) {
     });
   }
 
-  const sortTree = (node) => {
+  const sortAndNumberTree = (node) => {
     node.children.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
-    node.children.forEach(sortTree);
+    const directLessons = node.children.filter((ch) => ch.type === 'lesson');
+    const total = directLessons.length;
+    directLessons.forEach((lessonNode, idx) => {
+      lessonNode.lessonIndex = idx + 1;
+      lessonNode.lessonTotal = total;
+    });
+    node.children.forEach(sortAndNumberTree);
   };
-  sortTree(root);
+  sortAndNumberTree(root);
 
   return root;
 }
@@ -127,6 +133,9 @@ export function buildBreadcrumbs(root, nodePath) {
     return {
       path: partial,
       title: target ? target.title : { bg: formatSlug(seg), en: formatSlug(seg) },
+      ...(target?.type === 'lesson'
+        ? { lessonIndex: target.lessonIndex, lessonTotal: target.lessonTotal }
+        : {}),
     };
   });
 }

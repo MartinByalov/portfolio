@@ -1,7 +1,30 @@
 // Visual proof diagrams for Math Map lessons (bilingual BG + EN, obsidian/white/copper palette)
 import { renderDiscreteProofDiagram } from './discrete-diagrams.js';
+import { renderDiscreteProofDiagram2 } from './discrete-diagrams-2.js';
+import { renderAbstractAlgebraProofDiagram } from './algebra-diagrams.js';
+import { renderCompletenessProofDiagram } from './completeness-diagrams.js';
+import { renderCompleteness2ProofDiagram } from './completeness-diagrams-2.js';
+import { renderCompleteness3ProofDiagram } from './completeness-diagrams-3.js';
+import { renderCompleteness4ProofDiagram } from './completeness-diagrams-4.js';
+import { renderCompleteness5ProofDiagram } from './completeness-diagrams-5.js';
+import { renderCompleteness6ProofDiagram } from './completeness-diagrams-6.js';
+import { renderCompleteness7ProofDiagram } from './completeness-diagrams-7.js';
+import { renderCompleteness8ProofDiagram } from './completeness-diagrams-8.js';
+import { renderCompleteness9ProofDiagram } from './completeness-diagrams-9.js';
+import { renderCompleteness10ProofDiagram } from './completeness-diagrams-10.js';
+import { renderCompleteness11ProofDiagram } from './completeness-diagrams-11.js';
+import { formatSvgPrimes } from './format-math.js';
 
 export function renderProofDiagram(lessonId, lang) {
+  const diagram = renderProofDiagramRaw(lessonId, lang);
+  if (!diagram || typeof diagram.svg !== 'string') return diagram;
+  return {
+    ...diagram,
+    svg: formatSvgPrimes(diagram.svg),
+  };
+}
+
+function renderProofDiagramRaw(lessonId, lang) {
   const isBg = lang !== 'en';
 
   if (lessonId === 'matrix-rank') {
@@ -4356,5 +4379,20 @@ export function renderProofDiagram(lessonId, lang) {
     return { title, caption, svg };
   }
 
-  return renderDiscreteProofDiagram(lessonId, lang);
+  return (
+    renderDiscreteProofDiagram(lessonId, lang) ||
+    renderDiscreteProofDiagram2(lessonId, lang) ||
+    renderAbstractAlgebraProofDiagram(lessonId, lang) ||
+    renderCompletenessProofDiagram(lessonId, lang) ||
+    renderCompleteness2ProofDiagram(lessonId, lang) ||
+    renderCompleteness3ProofDiagram(lessonId, lang) ||
+    renderCompleteness4ProofDiagram(lessonId, lang) ||
+    renderCompleteness5ProofDiagram(lessonId, lang) ||
+    renderCompleteness6ProofDiagram(lessonId, lang) ||
+    renderCompleteness7ProofDiagram(lessonId, lang) ||
+    renderCompleteness8ProofDiagram(lessonId, lang) ||
+    renderCompleteness9ProofDiagram(lessonId, lang) ||
+    renderCompleteness10ProofDiagram(lessonId, lang) ||
+    renderCompleteness11ProofDiagram(lessonId, lang)
+  );
 }

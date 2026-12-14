@@ -1,0 +1,77 @@
+/* IT 8 lesson 3.4: choice tasks (work-board), archive diagnostics (fault-finder), info rows and warning box. */
+
+.l34-card, .ff-card { --btn-sel-bg: #111111; --btn-sel-border: #111111; --btn-sel-text: #ffffff; margin: 16px 0 0; color: var(--text-main, #111111); }
+.l34-card.quiz-task, .ff-card.quiz-task { margin: 16px 0 0; }
+[data-theme="dark"] .l34-card, body.dark-mode .l34-card, [data-theme="dark"] .ff-card, body.dark-mode .ff-card { --btn-sel-bg: #35315a; --btn-sel-border: #6b66a8; }
+
+.l34-rows { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.l34-rows + .lb-viz-card, .l34-rows + .titled-image, .lb-text + .l34-alert { margin-top: 16px; }
+.l34-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+.l34-ico { display: flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: #f2f6f9; color: var(--accent-orange, #f17a3e); font-size: 1rem; }
+.l34-row div { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 0.95rem; line-height: 1.5; }
+.l34-row b { font-weight: 700; }
+
+/* work-board: 4 symmetric scenario rows */
+.l34-cases { display: flex; flex-direction: column; gap: 12px; }
+.l34-case { display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+.l34-case.is-ok { border-color: #059669; background: color-mix(in srgb, #059669 7%, #ffffff); }
+.l34-case.is-bad { border-color: #dc2626; background: color-mix(in srgb, #dc2626 7%, #ffffff); }
+.l34-case-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; }
+.l34-case-q { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 0.95rem; line-height: 1.45; }
+.l34-case-q .matching-num { flex: none; margin: 0; }
+.l34-case-opts { display: grid; grid-template-columns: repeat(3, minmax(112px, auto)); gap: 8px; }
+.l34-card--actions .l34-case-top { grid-template-columns: 1fr; gap: 10px; }
+.l34-card--actions .l34-case-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.l34-card .l34-opt { height: 40px; padding: 0 14px; }
+.l34-fb-live { margin-top: 10px; padding-left: 36px; font-size: 0.86rem; line-height: 1.45; }
+.l34-fb-live:empty { display: none; }
+.l34-fb-live.ok { color: #065f46; font-weight: 600; }
+.l34-fb-live.bad { color: #9f1239; font-weight: 600; }
+
+.l34-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; }
+.l34-score { margin: 0; font-size: 0.92rem; font-weight: 600; line-height: 1.4; text-align: center; }
+.l34-score:empty { display: none; }
+.l34-score.done { color: #059669; }
+.l34-score.warn { color: #b45309; }
+
+@media (max-width: 900px) {
+  .l34-case-top { grid-template-columns: 1fr; }
+  .l34-fb-live { padding-left: 0; }
+}
+
+/* fault-finder: 3 diagnostic tabs + light Windows message */
+.l34-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.ff-tab-ok { display: inline-flex; align-items: center; color: #059669; font-size: 0.85rem; }
+.ff-tab-ok:empty { display: none; }
+.ff-tab.active .ff-tab-ok { color: #34d399; }
+
+.l34-panels { display: grid; }
+.ff-panel { display: flex; flex-direction: column; grid-area: 1 / 1; gap: 16px; min-width: 0; visibility: hidden; }
+.ff-panel.on { visibility: visible; }
+
+.ff-case { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.ff-card .l34-goal { display: flex; align-items: center; min-width: 0; margin: 0; padding: 16px 20px; border-radius: 12px; background: #f2f6f9; font-size: 0.95rem; line-height: 1.55; }
+.ff-card .l34-goal span { min-width: 0; }
+.ff-msg { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+.ff-msg .os-window-titlebar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #e2e8f0; background: #f2f6f9; color: #111111; font-size: 0.85rem; font-weight: 600; }
+.ff-msg .os-window-titlebar i { color: #dc2626; flex: none; }
+.ff-card .ff-msg-body { flex: 1; display: flex; align-items: center; margin: 0; padding: 16px 20px; border-radius: 0; background: #ffffff; color: #111111; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.65; white-space: pre-wrap; }
+
+.ff-card .l34-block h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+.ff-card .matching-num { flex: none; margin: 0; }
+.l34-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.ff-card .ff-opt { height: auto; min-height: 44px; padding: 8px 12px; white-space: normal; line-height: 1.35; }
+.l34-actions { display: flex; justify-content: center; gap: 12px; }
+.l34-actions .sbx-btn.sbx-act { width: 160px; }
+
+.l34-result { display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 12px 16px; border: 1px solid transparent; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; text-align: center; }
+.l34-result:empty { display: none; }
+.l34-result.ok { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+.l34-result.bad { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+
+/* red warning (GUIDELINES A6): danger or loss */
+.l34-alert { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid color-mix(in srgb, #dc2626 32%, var(--card-bg, #ffffff)); border-radius: 12px; background: color-mix(in srgb, #dc2626 11%, var(--card-bg, #ffffff)); color: var(--text-main, #111111); font-size: 0.95rem; line-height: 1.55; }
+.l34-alert i { flex: none; color: #dc2626; font-size: 1.1rem; }
+
+[data-theme="dark"] .ff-card .l34-goal, body.dark-mode .ff-card .l34-goal, [data-theme="dark"] .l34-ico, body.dark-mode .l34-ico { background: var(--section-bg); color: var(--text-main); }
+[data-theme="dark"] .l34-row, body.dark-mode .l34-row, [data-theme="dark"] .l34-case, body.dark-mode .l34-case, [data-theme="dark"] .ff-msg, body.dark-mode .ff-msg, [data-theme="dark"] .ff-card .ff-msg-body, body.dark-mode .ff-card .ff-msg-body { background: var(--card-bg); border-color: var(--card-border); color: var(--text-main); }

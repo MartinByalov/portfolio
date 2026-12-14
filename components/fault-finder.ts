@@ -1,4 +1,6 @@
-// Fault finder (lesson 3.4, section 4): diagnostic workbench for split-volume, CRC corruption, and password errors
+// Fault finder (lesson 3.4, section 3): why an archive does not open.
+// All 3 cases show a light Windows-style WinRAR diagnostic window and horizontal choice rows.
+// All case panels are stacked in one grid cell, so switching tabs never changes the height.
 
 function esc(s: unknown) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
@@ -6,148 +8,178 @@ function esc(s: unknown) {
   }[ch as '&' | '<' | '>' | '"' | "'"]));
 }
 
-const CASES = [
+function bold(s: string) {
+  return esc(s).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
+interface Case {
+  tab: string;
+  situation: string;
+  winTitle: string;
+  message: string;
+  causeQ: string;
+  causeOpts: string[];
+  causeRight: number;
+  causeHint: string;
+  actionQ: string;
+  actionOpts: string[];
+  actionRight: number;
+  actionHint: string;
+  explain: string;
+}
+
+const CASES: Case[] = [
   {
-    id: 'volumes',
-    tab: '1. Липсваща част от многотомен архив',
-    situation: 'Разделили сте голям архив на три части (primer_2.part1.rar, primer_2.part2.rar и primer_2.part3.rar). В папка Downloads се намират само part1 и part3, а part2 е останала на флаш паметта. Стартирате Extract to primer_2\\.',
-    winrarMsg: 'Diagnostic message: Next volume is required - You need to have the volume "primer_2.part2.rar" to continue extraction.',
-    causeQuestion: 'Какво означава това съобщение на WinRAR?',
-    causes: [
-      { id: 'c1', text: 'Многотомният архив може да се разархивира само когато всички негови части (томове) са налични заедно в една и съща папка', ok: true },
-      { id: 'c2', text: 'Компютърът няма достатъчно оперативна памет (RAM)' },
-      { id: 'c3', text: 'WinRAR изисква закупуване на платен лиценз, за да отвори втория том' }
-    ],
-    actionQuestion: 'Кое е правилното действие за решаване на проблема?',
-    actions: [
-      { id: 'a1', text: 'Да преименуваме part3.rar на part2.rar, за да заблудим програмата' },
-      { id: 'a2', text: 'Да копираме липсващия том primer_2.part2.rar в същата папка до останалите части и да стартираме разархивирането от part1', ok: true },
-      { id: 'a3', text: 'Да изтрием всички части и да преинсталираме Windows' }
-    ],
-    explain: 'Точно така! При многотомен архив данните са разпределени последователно през всички части. За да се възстановят файловете, всички томове трябва да се намират в една обща папка, а извличането винаги се стартира от първия том.'
+    tab: 'Липсваща част',
+    situation: 'В една папка са поставени **video.zip**, **video.z01**, **video.z02** и **video.z03**. Частта **video.z02** е преместена другаде и опитвате да разархивирате **video.zip**.',
+    winTitle: 'WinRAR: Next volume is required',
+    message: 'You need to have the following volume to continue extraction:\nvideo.z02',
+    causeQ: 'Защо WinRAR спира?',
+    causeOpts: ['Архивът е защитен с парола', 'Липсва част от архива', 'Дискът е пълен'],
+    causeRight: 1,
+    causeHint: 'Вижте съобщението: WinRAR търси липсващата част video.z02.',
+    actionQ: 'Какво ще направите?',
+    actionOpts: ['Връщам частта в папката и опитвам пак', 'Преименувам друга част на video.z02', 'Разархивирам всяка част поотделно'],
+    actionRight: 0,
+    actionHint: 'Всички части трябва да са в една папка, преди да разархивирате video.zip.',
+    explain: 'Вярно. Данните са разпределени между всички части. Те трябва да са в една папка, а разархивирането тръгва от video.zip (при RAR от part1).'
   },
   {
-    id: 'corrupt',
-    tab: '2. Прекъснат или повреден архив',
-    situation: 'Изтеглянето на архива proekt_final.zip от интернет е прекъснало преди края. При опит за проверка с командата Test или разархивиране се появява следното съобщение:',
-    winrarMsg: 'Diagnostic message: proekt_final.zip: Unexpected end of archive. / CRC failed in report.docx. The file is corrupt.',
-    causeQuestion: 'Каква е причината за грешката CRC failed / Unexpected end of archive?',
-    causes: [
-      { id: 'c1', text: 'Архивният файл е непълен или физически повреден при преноса и контролната сума (CRC) на данните не съвпада с оригинала', ok: true },
-      { id: 'c2', text: 'Файлът report.docx е твърде кратък за архивиране' },
-      { id: 'c3', text: 'Мониторът работи с ниска разделителна способност' }
-    ],
-    actionQuestion: 'Защо при създаване на архив НЕ бива да изтриваме оригиналните файлове преди проверка с Test?',
-    actions: [
-      { id: 'a1', text: 'Защото ако архивът се окаже повреден (CRC failed), а оригиналите са вече изтрити, информацията се губи безвъзвратно', ok: true },
-      { id: 'a2', text: 'Защото командата Test работи само ако оригиналите са на работния плот' },
-      { id: 'a3', text: 'Защото изтриването на оригиналите променя формата от ZIP на RAR' }
-    ],
-    explain: 'Правилно! Контролната сума (CRC) открива дори един променен или липсващ бит. Затова златното правило гласи: никога не изтривайте оригиналните файлове, преди да сте проверили архива чрез Test или пробно разархивиране.'
+    tab: 'Повреден архив',
+    situation: 'Изтеглянето на **proekt_final.zip** е прекъснало преди края. При проверка с **Test** излиза това съобщение.',
+    winTitle: 'WinRAR: Diagnostic messages',
+    message: 'proekt_final.zip: Unexpected end of archive.\nCRC failed in report.docx. The file is corrupt.',
+    causeQ: 'Какво означава съобщението?',
+    causeOpts: ['report.docx е твърде малък', 'Архивът е непълен и CRC не съвпада', 'Паролата е грешна'],
+    causeRight: 1,
+    causeHint: 'Unexpected end of archive и CRC failed показват непълен или повреден архив.',
+    actionQ: 'Какво ще направите?',
+    actionOpts: ['Изтеглям архива отново и пускам Test', 'Преименувам файла на .rar', 'Изтривам report.docx от архива'],
+    actionRight: 0,
+    actionHint: 'Повреденият файл не може да се поправи с преименуване. Изтеглете архива наново и проверете с Test.',
+    explain: 'Вярно. Контролната сума (CRC) открива дори един променен или липсващ байт. Затова оригиналите се пазят, докато архивът не мине проверката.'
   },
   {
-    id: 'password',
-    tab: '3. Грешна парола при защитен архив',
-    situation: 'Получавате архив с лични документи, защитен с парола. При въвеждане на паролата за разархивиране WinRAR извежда следното предупреждение:',
-    winrarMsg: 'Diagnostic message: Checksum error in the encrypted file "club_flyer.docx". Corrupt file or wrong password.',
-    causeQuestion: 'Какво трябва да проверите на първо място в тази ситуация?',
-    causes: [
-      { id: 'c1', text: 'Дали паролата е въведена точно - включително езика на клавиатурата (кирилица / латиница) и главните и малките букви (Caps Lock)', ok: true },
-      { id: 'c2', text: 'Дали твърдият диск е свързан с HDMI кабел' },
-      { id: 'c3', text: 'Дали в папката има снимки във формат .bmp' }
-    ],
-    actionQuestion: 'Как се държи защитеният с парола архив при правилно въведена парола?',
-    actions: [
-      { id: 'a1', text: 'Дешифрира файловете и ги извлича в избраната папка без загуба на съдържание', ok: true },
-      { id: 'a2', text: 'Превръща всички документи в изображения със загуба на качество' },
-      { id: 'a3', text: 'Изпраща паролата автоматично по имейл до всички потребители' }
-    ],
-    explain: 'Отлично! Паролата в архиватора е чувствителна към малки и главни букви, както и към активната клавиатурна подредба (БДС / Phonetic / EN). При правилна парола файловете се дешифрират и извличат нормално.'
+    tab: 'Грешна парола',
+    situation: 'Получавате архив с документи, защитен с парола. Въвеждате я и излиза това съобщение.',
+    winTitle: 'WinRAR: Diagnostic messages',
+    message: 'Checksum error in the encrypted file "club_flyer.docx".\nCorrupt file or wrong password.',
+    causeQ: 'Какво проверявате първо?',
+    causeOpts: ['Дали в архива има снимки', 'Езика на клавиатурата и Caps Lock', 'Свободното място на диска'],
+    causeRight: 1,
+    causeHint: 'Същата парола на друга клавиатурна подредба или с включен Caps Lock дава други знаци.',
+    actionQ: 'Какво става при вярна парола?',
+    actionOpts: ['Файловете се извличат без загуба', 'Архивът се превръща в .exe', 'Паролата се изтрива от архива'],
+    actionRight: 0,
+    actionHint: 'При вярна парола WinRAR дешифрира и извлича файловете точно такива, каквито са били.',
+    explain: 'Вярно. Паролата различава малки и главни букви и зависи от подредбата на клавиатурата. С вярна парола файлът се отваря непроменен.'
   }
 ];
+
+function renderChoices(q: number, opts: string[]) {
+  return opts.map((o, k) =>
+    `<button type="button" class="sbx-btn sbx-switch ff-opt" data-q="${q}" data-n="${k}" aria-pressed="false">${esc(o)}</button>`
+  ).join('');
+}
+
+function renderPanel(c: Case, i: number) {
+  return `
+    <div class="ff-panel${i === 0 ? ' on' : ''}" role="tabpanel" data-i="${i}">
+      <div class="ff-case">
+        <p class="l34-goal"><span>${bold(c.situation)}</span></p>
+        <div class="ff-msg">
+          <div class="os-window-titlebar light"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>${esc(c.winTitle)}</span></div>
+          <pre class="ff-msg-body">${esc(c.message)}</pre>
+        </div>
+      </div>
+      <div class="l34-block">
+        <h4><span class="matching-num">1</span> ${esc(c.causeQ)}</h4>
+        <div class="l34-choices">${renderChoices(0, c.causeOpts)}</div>
+      </div>
+      <div class="l34-block">
+        <h4><span class="matching-num">2</span> ${esc(c.actionQ)}</h4>
+        <div class="l34-choices">${renderChoices(1, c.actionOpts)}</div>
+      </div>
+      <div class="l34-actions">
+        <button type="button" class="sbx-btn sbx-act ff-check">Провери</button>
+        <button type="button" class="sbx-btn sbx-act ff-reset">Нов опит</button>
+      </div>
+      <div class="l34-result" aria-live="polite"></div>
+    </div>`;
+}
 
 export function render(comp: ComponentData) {
   const id = comp.id || 'fault-finder';
   return `
-    <section id="${esc(id)}" class="component il-card ff-card">
-      <h3>${esc(comp.title || '')}</h3>
-      ${comp.lead ? `<p class="pil-desc">${esc(comp.lead)}</p>` : ''}
-      <div class="ab-tabs ff-tabs" role="tablist"></div>
-      <div class="ff-stage" aria-live="polite"></div>
+    <section id="${esc(id)}" class="component quiz-task ff-card">
+      <header class="quiz-task-header"><h3>Диагностика на грешки в WinRAR</h3></header>
+      <div class="l34-tabs ff-tabs" role="tablist">
+        ${CASES.map((c, i) => `<button type="button" role="tab" class="sbx-btn sbx-switch ff-tab${i === 0 ? ' active' : ''}" data-i="${i}" aria-selected="${i === 0}"><span class="ff-tab-ok" aria-hidden="true"></span>${esc(c.tab)}</button>`).join('')}
+      </div>
+      <div class="l34-panels">${CASES.map(renderPanel).join('')}</div>
     </section>`;
 }
 
 export function init(comp: ComponentData) {
   const root = document.getElementById(comp.id || 'fault-finder');
   if (!root) return;
-  const tabsEl = root.querySelector<HTMLElement>('.ff-tabs')!;
-  const stageEl = root.querySelector<HTMLElement>('.ff-stage')!;
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.ff-tab'));
+  const panels = Array.from(root.querySelectorAll<HTMLElement>('.ff-panel'));
+  const picks = CASES.map(() => [-1, -1]);
 
-  let cur = 0;
-  const picks = CASES.map(() => ({ cause: null as string | null, action: null as string | null, checked: false, ok: false }));
+  function say(i: number, state: '' | 'ok' | 'bad', text: string) {
+    const box = panels[i].querySelector<HTMLElement>('.l34-result')!;
+    box.className = `l34-result${state ? ' ' + state : ''}`;
+    box.textContent = text;
+  }
 
-  function paint() {
-    const c = CASES[cur];
-    const p = picks[cur];
+  function mark(i: number, ok: boolean) {
+    tabs[i].classList.toggle('is-done', ok);
+    tabs[i].querySelector('.ff-tab-ok')!.innerHTML = ok ? '<i class="fas fa-check"></i>' : '';
+  }
 
-    tabsEl.innerHTML = CASES.map((x, i) => `
-      <button type="button" role="tab" class="ab-tab ff-tab${i === cur ? ' on' : ''}${picks[i].ok ? ' is-done' : ''}" data-i="${i}" aria-selected="${i === cur}">
-        <span class="ab-tab-ico" aria-hidden="true">${picks[i].ok ? '<i class="fas fa-check"></i>' : i + 1}</span>
-        <span>${esc(x.tab.replace(/^\d+\.\s*/, ''))}</span>
-      </button>`).join('');
-
-    stageEl.innerHTML = `
-      <div class="ab-goal"><i class="fas fa-circle-exclamation" aria-hidden="true"></i><span>${esc(c.situation)}</span></div>
-      <div class="ff-msg">
-        <div class="os-window-titlebar light"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>WinRAR: Diagnostic messages</span></div>
-        <pre class="ff-msg-body">${esc(c.winrarMsg)}</pre>
-      </div>
-      <div class="wb-q">
-        <p class="hr-q-label">1. ${esc(c.causeQuestion)}</p>
-        <div class="wb-opts">
-          ${c.causes.map(o => `<button type="button" class="tb-opt ff-cause" data-id="${o.id}" aria-pressed="${p.cause === o.id}">${esc(o.text)}</button>`).join('')}
-        </div>
-      </div>
-      <div class="wb-q">
-        <p class="hr-q-label">2. ${esc(c.actionQuestion)}</p>
-        <div class="wb-opts">
-          ${c.actions.map(o => `<button type="button" class="tb-opt ff-action" data-id="${o.id}" aria-pressed="${p.action === o.id}">${esc(o.text)}</button>`).join('')}
-        </div>
-      </div>
-      <div class="l31-actions">
-        <button type="button" class="pc-btn primary ff-check" ${p.cause && p.action ? '' : 'disabled'}>Провери диагнозата</button>
-        <button type="button" class="pc-btn ff-reset">Нов опит</button>
-      </div>
-      <div class="pil-feedback ff-feedback${p.checked ? (p.ok ? ' ok' : ' bad') : ''}">${p.checked ? `<strong>${p.ok ? 'Точна диагноза!' : 'Проверете отново.'}</strong> ${esc(p.ok ? c.explain : 'Прочетете внимателно диагностичното съобщение и преценете каква е техническата причина и как да реагирате безопасно.')}` : ''}</div>`;
+  function press(buttons: NodeListOf<HTMLElement>, on: HTMLElement | null) {
+    buttons.forEach(b => {
+      b.classList.toggle('active', b === on);
+      b.setAttribute('aria-pressed', String(b === on));
+    });
   }
 
   root.addEventListener('click', e => {
-    const tab = (e.target as Element).closest<HTMLElement>('.ff-tab');
-    if (tab) { cur = Number(tab.dataset.i); paint(); return; }
+    const btn = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!btn) return;
 
-    const p = picks[cur];
-    const c = CASES[cur];
-
-    const causeBtn = (e.target as Element).closest<HTMLElement>('.ff-cause');
-    if (causeBtn) { p.cause = causeBtn.dataset.id!; p.checked = false; paint(); return; }
-
-    const actBtn = (e.target as Element).closest<HTMLElement>('.ff-action');
-    if (actBtn) { p.action = actBtn.dataset.id!; p.checked = false; paint(); return; }
-
-    if ((e.target as Element).closest<HTMLElement>('.ff-check')) {
-      const cOk = (c.causes.find(x => x.id === p.cause) || {}).ok;
-      const aOk = (c.actions.find(x => x.id === p.action) || {}).ok;
-      p.checked = true;
-      p.ok = !!(cOk && aOk);
-      paint();
+    if (btn.classList.contains('ff-tab')) {
+      const i = Number(btn.dataset.i);
+      tabs.forEach((t, n) => { t.classList.toggle('active', n === i); t.setAttribute('aria-selected', String(n === i)); });
+      panels.forEach((p, n) => p.classList.toggle('on', n === i));
       return;
     }
 
-    if ((e.target as Element).closest<HTMLElement>('.ff-reset')) {
-      picks[cur] = { cause: null, action: null, checked: false, ok: false };
-      paint();
+    const panel = btn.closest<HTMLElement>('.ff-panel');
+    if (!panel) return;
+    const i = Number(panel.dataset.i);
+    const c = CASES[i];
+
+    if (btn.classList.contains('ff-opt')) {
+      const q = Number(btn.dataset.q);
+      picks[i][q] = Number(btn.dataset.n);
+      press(panel.querySelectorAll<HTMLElement>(`.ff-opt[data-q="${q}"]`), btn);
+      say(i, '', '');
+      mark(i, false);
+    } else if (btn.classList.contains('ff-check')) {
+      if (picks[i].includes(-1)) return say(i, 'bad', 'Изберете отговор и за двата въпроса.');
+      if (picks[i][0] === c.causeRight && picks[i][1] === c.actionRight) {
+        say(i, 'ok', c.explain);
+        return mark(i, true);
+      }
+      say(i, 'bad', picks[i][0] !== c.causeRight ? c.causeHint : c.actionHint);
+      mark(i, false);
+    } else if (btn.classList.contains('ff-reset')) {
+      picks[i] = [-1, -1];
+      press(panel.querySelectorAll<HTMLElement>('.ff-opt'), null);
+      say(i, '', '');
+      mark(i, false);
     }
   });
-
-  paint();
 }

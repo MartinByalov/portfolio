@@ -21,7 +21,7 @@ export default {
       'mathematics/discrete/graph-theory/trees-and-spanning-trees',
       'mathematics/geometry/euclidean/solid-geometry-and-volumes',
     ],
-    next: [],
+    next: ['mathematics/discrete/graph-theory/graph-coloring-and-chromatic-number'],
   },
   bg: {
     title: 'Планарни графи и формула на Ойлер',

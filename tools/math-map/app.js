@@ -19,9 +19,12 @@ import {
   normalizePath,
 } from './core/tree.js';
 import { renderProofDiagram } from './core/proof-diagrams.js';
+import { hasStepProofDiagram, renderProofStepDiagram } from './core/proof-steps.js';
+import { renderExampleVisual, renderExerciseSolutionVisual } from './core/solution-diagrams.js';
 import { bindExtraInteractiveLab, renderExtraInteractiveMarkup } from './core/math-labs.js';
 import { buildStructuredBlocks, splitIntoSentences, tokenizeMathText } from './core/format-math.js';
 import { buildSearchIndex, searchMathIndex } from './core/search.js';
+import { bindVisualizationStage, renderVisualizationMarkup } from './core/visual-registry.js';
 
 const LANG_KEY = 'mathgraph-lang';
 const rootNode = buildTree(BRANCHES, LESSONS);
@@ -37,6 +40,8 @@ let expandedPaths = new Set();
 let mapTransform = { scale: 1, x: 0, y: 0 };
 let mapCleanup = null;
 let labCleanup = null;
+let vizCleanup = null;
+let proofCleanup = null;
 let pendingSectionId = null;
 
 const UI = {
@@ -81,6 +86,7 @@ const UI = {
     notationLead: 'Преди да преминем към теорията, тук са всички знаци и символи, които използваме в урока.',
     axioms: 'Основни правила и дефиниции',
     theorem: 'Теорема',
+    visualization: 'Визуализация',
     proof: 'Доказателство',
     keyProperties: 'Основни свойства',
     examples: 'Примери',
@@ -153,6 +159,12 @@ const UI = {
     mediaZoomIn: 'Увеличи',
     mediaZoomOut: 'Нормален размер',
     nextLessonLabel: 'Следващ урок',
+    proofStepOf: (cur, total) => `Стъпка ${cur} от ${total}`,
+    proofAllSteps: 'Цялата схема',
+    proofPrevStep: 'Предишна стъпка',
+    proofNextStep: 'Следваща стъпка',
+    proofStepBtnAria: (n) => `Покажи чертежа за стъпка ${n}`,
+    lessonNumberOf: (idx, total) => `Урок ${idx} от ${total}`,
   },
   en: {
     appTitle: 'Math Map',
@@ -195,6 +207,7 @@ const UI = {
     notationLead: 'Before diving into the theory, here is how to read every mathematical symbol used in this lesson.',
     axioms: 'Core rules and definitions',
     theorem: 'Theorem',
+    visualization: 'Visualization',
     proof: 'Proof',
     keyProperties: 'Key properties',
     examples: 'Examples',
@@ -267,6 +280,12 @@ const UI = {
     mediaZoomIn: 'Zoom in',
     mediaZoomOut: 'Reset zoom',
     nextLessonLabel: 'Next lesson',
+    proofStepOf: (cur, total) => `Step ${cur} of ${total}`,
+    proofAllSteps: 'Full diagram',
+    proofPrevStep: 'Previous step',
+    proofNextStep: 'Next step',
+    proofStepBtnAria: (n) => `Show diagram for step ${n}`,
+    lessonNumberOf: (idx, total) => `Lesson ${idx} of ${total}`,
   },
 };
 
@@ -499,7 +518,10 @@ function renderTopbar(node) {
     .map((c, idx) => {
       const isLast = idx === crumbs.length - 1;
       const sep = idx > 0 ? `<span class="mm-crumb-sep" aria-hidden="true">/</span>` : '';
-      return `${sep}<a href="#${c.path}" class="mm-crumb ${isLast ? 'current' : ''}">${escapeHtml(c.title[currentLang])}</a>`;
+      const numPrefix = Number.isFinite(c.lessonIndex)
+        ? `<span class="mm-crumb-num">${c.lessonIndex}.</span> `
+        : '';
+      return `${sep}<a href="#${c.path}" class="mm-crumb ${isLast ? 'current' : ''}">${numPrefix}${escapeHtml(c.title[currentLang])}</a>`;
     })
     .join('');
 
@@ -581,6 +603,9 @@ function renderSubtree(node, depth, parentId, rootParentHref) {
       </${tag}>
     `;
   } else if (isLesson) {
+    const lessonNumHtml = Number.isFinite(node.lessonIndex)
+      ? `<span class="mm-node-index">${node.lessonIndex}.</span>`
+      : '';
     cardHtml = `
       <a
         href="#${node.path}"
@@ -589,10 +614,12 @@ function renderSubtree(node, depth, parentId, rootParentHref) {
         data-node-id="${nodeId}"
         data-node-path="${node.path}"
         data-node-type="lesson"
+        data-lesson-index="${node.lessonIndex ?? ''}"
         data-parent-id="${parentId || ''}"
         data-depth="${depth}"
         data-stop-stage
       >
+        ${lessonNumHtml}
         <span class="mm-node-body">
           <span class="mm-node-title">${escapeHtml(titleOf(node))}</span>
         </span>
@@ -1439,8 +1466,8 @@ function openMediaModal(options) {
   } else if (kind === 'visual' && stageEl && cloneNode) {
     const card = document.createElement('div');
     card.className = 'mm-modal-visual-card';
-    // If clicking a proof diagram figure, extract ONLY the pure SVG diagram canvas
-    const svgCanvas = cloneNode.querySelector('.mm-proof-diagram-canvas');
+    // If clicking a proof or solution diagram figure, extract ONLY the pure SVG diagram canvas
+    const svgCanvas = cloneNode.querySelector('.mm-proof-diagram-canvas, .mm-sol-visual-canvas');
     const sourceNode = svgCanvas || cloneNode;
     const cloned = sourceNode.cloneNode(true);
     cloned.querySelectorAll('.mm-visual-expand-btn, .mm-proof-diagram-caption, figcaption, [id]').forEach((el) => {
@@ -1468,23 +1495,6 @@ function openMediaModal(options) {
   overlay.querySelector('#mm-modal-close')?.focus();
 }
 
-const wikiImageRequests = new Map();
-
-function fetchWikiImage(title) {
-  if (!wikiImageRequests.has(title)) {
-    const isWikimedia = (url) => /^https:\/\/[a-z0-9.-]+\.wikimedia\.org\//i.test(url || '');
-    wikiImageRequests.set(title, fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((summary) => {
-        const thumb = [summary?.thumbnail?.source, summary?.originalimage?.source].find(isWikimedia);
-        const full = [summary?.originalimage?.source, summary?.thumbnail?.source].find(isWikimedia);
-        return thumb ? { thumb, full } : null;
-      })
-      .catch(() => null));
-  }
-  return wikiImageRequests.get(title);
-}
-
 function hydrateHistoryImage(lesson) {
   const imgMeta = lesson?.meta?.historyImage;
   const mediaEl = document.getElementById('mm-history-media');
@@ -1493,12 +1503,13 @@ function hydrateHistoryImage(lesson) {
   const ui = t();
   const caption = imgMeta.caption?.[currentLang] || lesson.meta?.figure?.[currentLang] || imgMeta.wikiTitle;
   const title = lesson.meta?.figure?.[currentLang] || lesson[currentLang]?.title || caption;
-  let thumbSrc = '';
-  let fullSrc = '';
+  const thumbSrc = `/api/wiki-image?title=${encodeURIComponent(imgMeta.wikiTitle)}`;
+  const fullSrc = `/api/wiki-image?title=${encodeURIComponent(imgMeta.wikiTitle)}&size=full`;
   const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(imgMeta.wikiTitle)}`;
 
   let imageReady = false;
   const img = document.createElement('img');
+  img.src = thumbSrc;
   img.alt = caption;
   img.referrerPolicy = 'no-referrer';
   img.loading = 'eager';
@@ -1511,13 +1522,6 @@ function hydrateHistoryImage(lesson) {
     mediaEl.appendChild(img);
     if (badge) mediaEl.appendChild(badge);
     mediaEl.classList.add('is-loaded');
-  });
-
-  fetchWikiImage(imgMeta.wikiTitle).then((source) => {
-    if (!source) return;
-    thumbSrc = source.thumb;
-    fullSrc = source.full;
-    img.src = thumbSrc;
   });
 
   mediaEl.addEventListener('click', () => {
@@ -1585,13 +1589,26 @@ function renderLesson(node) {
   const yearLabel = lesson.meta?.yearLabel?.[currentLang] || '';
   const figure = lesson.meta?.figure?.[currentLang] || '';
 
-  const metaParts = [yearLabel, figure].filter(Boolean);
-  const metaLineHtml = metaParts
-    .map((part, idx) =>
-      idx === 0
-        ? `<span>${escapeHtml(part)}</span>`
-        : `<span class="mm-meta-sep" aria-hidden="true">&middot;</span><span>${escapeHtml(part)}</span>`
-    )
+  const lessonNumLabel =
+    Number.isFinite(node.lessonIndex) && Number.isFinite(node.lessonTotal)
+      ? ui.lessonNumberOf(node.lessonIndex, node.lessonTotal)
+      : '';
+
+  const metaItems = [
+    lessonNumLabel ? { text: lessonNumLabel, accent: true } : null,
+    yearLabel ? { text: yearLabel, accent: false } : null,
+    figure ? { text: figure, accent: false } : null,
+  ].filter(Boolean);
+
+  const metaLineHtml = metaItems
+    .map((item, idx) => {
+      const span = item.accent
+        ? `<span class="mm-lesson-num-label">${escapeHtml(item.text)}</span>`
+        : `<span>${escapeHtml(item.text)}</span>`;
+      return idx === 0
+        ? span
+        : `<span class="mm-meta-sep" aria-hidden="true">&middot;</span>${span}`;
+    })
     .join('');
 
   const notationHtml =
@@ -1623,29 +1640,80 @@ function renderLesson(node) {
           .join('')}</ol>`
       : '';
 
-  const proofDiagram = renderProofDiagram(lesson.meta?.id, currentLang);
-  const proofDiagramHtml = proofDiagram
+  const lessonId = lesson.meta?.id;
+  const stepCount = Array.isArray(content.proof) ? content.proof.length : 0;
+  const hasStepDiag = hasStepProofDiagram(lessonId);
+  const fullProofDiagram = renderProofDiagram(lessonId, currentLang);
+  const initialProofDiagram = hasStepDiag
+    ? renderProofStepDiagram(lessonId, 0, currentLang) || fullProofDiagram
+    : fullProofDiagram;
+
+  const proofStepButtonsHtml = Array.from({ length: stepCount }, (_, i) => {
+    const activeCls = i === 0 ? ' is-active' : '';
+    return `<button type="button" class="mm-proof-step-btn${activeCls}" data-proof-tab="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}" aria-label="${escapeHtml(ui.proofStepBtnAria(i + 1))}">${i + 1}</button>`;
+  }).join('');
+
+  const fullTabBtnHtml =
+    hasStepDiag && fullProofDiagram
+      ? `<button type="button" class="mm-proof-step-btn mm-proof-step-btn-full" data-proof-tab="full" aria-pressed="false">${escapeHtml(ui.proofAllSteps)}</button>`
+      : '';
+
+  const proofDiagramHtml = initialProofDiagram
     ? `
-      <figure
-        class="mm-proof-diagram"
-        data-media-visual
-        data-media-title="${escapeHtml(proofDiagram.title)}"
-        data-media-caption="${escapeHtml(proofDiagram.caption)}"
-        tabindex="0"
-        role="button"
-        aria-label="${escapeHtml(ui.mediaExpand)}: ${escapeHtml(proofDiagram.title)}"
+      <div
+        class="mm-proof-stage"
+        id="mm-proof-stage"
+        data-lesson-id="${escapeHtml(lessonId || '')}"
+        data-step-mode="${hasStepDiag ? 'stepped' : 'full'}"
+        data-active-step="0"
+        data-step-count="${stepCount}"
       >
-        <div class="mm-proof-diagram-canvas">${proofDiagram.svg}</div>
-        <figcaption class="mm-proof-diagram-caption">${renderMath(proofDiagram.caption)}</figcaption>
-      </figure>
+        <div class="mm-proof-stage-bar">
+          <span class="mm-proof-stage-status" id="mm-proof-stage-status">${escapeHtml(
+            stepCount > 0 ? ui.proofStepOf(1, stepCount) : initialProofDiagram.title
+          )}</span>
+          ${
+            stepCount > 1
+              ? `<div class="mm-proof-step-tabs" role="group" aria-label="${escapeHtml(ui.proof)}">${proofStepButtonsHtml}${fullTabBtnHtml}</div>`
+              : ''
+          }
+          <div class="mm-proof-stage-actions">
+            ${
+              stepCount > 1
+                ? `<button type="button" class="mm-proof-nav-btn" id="mm-proof-prev" aria-label="${escapeHtml(ui.proofPrevStep)}" title="${escapeHtml(ui.proofPrevStep)}" disabled>&larr;</button>
+                   <button type="button" class="mm-proof-nav-btn" id="mm-proof-next" aria-label="${escapeHtml(ui.proofNextStep)}" title="${escapeHtml(ui.proofNextStep)}">&rarr;</button>`
+                : ''
+            }
+            <button
+              type="button"
+              class="mm-proof-expand-btn"
+              id="mm-proof-expand"
+              aria-label="${escapeHtml(ui.mediaExpand)}: ${escapeHtml(initialProofDiagram.title)}"
+              title="${escapeHtml(ui.mediaExpand)}"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <figure class="mm-proof-diagram mm-proof-stage-figure">
+          <div class="mm-proof-diagram-canvas" id="mm-proof-stage-canvas">${initialProofDiagram.svg}</div>
+          <figcaption class="mm-proof-diagram-caption" id="mm-proof-stage-caption">${renderMath(initialProofDiagram.caption)}</figcaption>
+        </figure>
+      </div>
     `
     : '';
 
   const proofHtml = content.proof
     .map(
       (s, i) => `
-      <div class="mm-proof-step">
-        <div class="mm-step-main"><span class="mm-step-num">${i + 1}.</span> ${renderMath(s.step)}</div>
+      <div class="mm-proof-step${initialProofDiagram ? ' is-interactive' : ''}${initialProofDiagram && i === 0 ? ' is-active' : ''}" data-proof-step="${i}">
+        <div class="mm-step-main">${
+          initialProofDiagram
+            ? `<button type="button" class="mm-step-num-btn" data-proof-step-btn="${i}" aria-label="${escapeHtml(ui.proofStepBtnAria(i + 1))}">${i + 1}.</button>`
+            : `<span class="mm-step-num">${i + 1}.</span>`
+        } ${renderMath(s.step)}</div>
         ${s.formula ? `<div class="mm-step-formula">${renderLatexExpr(s.formula, true)}</div>` : ''}
         <div class="mm-step-reason">${renderMath(s.reason)}</div>
       </div>
@@ -1679,28 +1747,64 @@ function renderLesson(node) {
       : '';
 
   const examplesHtml = content.examples
-    .map(
-      (ex, i) => `
-      <div class="mm-example-card">
+    .map((ex, i) => {
+      const exVis = renderExampleVisual(lessonId, i, currentLang);
+      const exVisHtml = exVis
+        ? `
+          <figure
+            class="mm-sol-visual"
+            data-media-visual
+            data-media-title="${escapeHtml(exVis.title)}"
+            data-media-caption="${escapeHtml(exVis.title)}"
+            tabindex="0"
+            role="button"
+            aria-label="${escapeHtml(ui.mediaExpand)}: ${escapeHtml(exVis.title)}"
+          >
+            <div class="mm-sol-visual-canvas">${exVis.svg}</div>
+          </figure>
+        `
+        : '';
+      return `
+      <div class="mm-example-card${exVis ? ' has-visual' : ''}">
         <span class="mm-example-index">${String(i + 1).padStart(2, '0')}</span>
         <div class="mm-example-body">${renderStructuredProse(ex)}</div>
+        ${exVisHtml}
       </div>
-    `
-    )
+    `;
+    })
     .join('');
 
   const exercisesHtml = content.exercises
-    .map(
-      (ex, i) => `
+    .map((ex, i) => {
+      const solVis = renderExerciseSolutionVisual(lessonId, i, currentLang);
+      const solVisHtml = solVis
+        ? `
+          <figure
+            class="mm-sol-visual"
+            data-media-visual
+            data-media-title="${escapeHtml(solVis.title)}"
+            data-media-caption="${escapeHtml(solVis.title)}"
+            tabindex="0"
+            role="button"
+            aria-label="${escapeHtml(ui.mediaExpand)}: ${escapeHtml(solVis.title)}"
+          >
+            <div class="mm-sol-visual-canvas">${solVis.svg}</div>
+          </figure>
+        `
+        : '';
+      return `
       <div class="mm-exercise">
         <div class="mm-exercise-q"><strong>${i + 1}.</strong> ${renderMath(ex.question)}</div>
         <details>
           <summary>${escapeHtml(ui.solution)}</summary>
-          <div class="mm-exercise-sol">${renderStructuredProse(ex.solution)}</div>
+          <div class="mm-exercise-sol">
+            ${renderStructuredProse(ex.solution)}
+            ${solVisHtml}
+          </div>
         </details>
       </div>
-    `
-    )
+    `;
+    })
     .join('');
 
   const historyFigureHtml = renderHistoryFigure(lesson);
@@ -1714,14 +1818,22 @@ function renderLesson(node) {
             prevLesson
               ? `<a class="mm-lesson-nav-btn prev" href="#${prevLesson.path}">
                   <span class="mm-nav-btn-arrow" aria-hidden="true">&larr;</span>
-                  <span>${escapeHtml(titleOf(prevLesson))}</span>
+                  <span>${
+                    Number.isFinite(prevLesson.lessonIndex)
+                      ? `<span class="mm-nav-lesson-num">${prevLesson.lessonIndex}.</span> `
+                      : ''
+                  }${escapeHtml(titleOf(prevLesson))}</span>
                 </a>`
               : `<span aria-hidden="true"></span>`
           }
           ${
             nextLesson
               ? `<a class="mm-lesson-nav-btn next" href="#${nextLesson.path}">
-                  <span>${escapeHtml(titleOf(nextLesson))}</span>
+                  <span>${
+                    Number.isFinite(nextLesson.lessonIndex)
+                      ? `<span class="mm-nav-lesson-num">${nextLesson.lessonIndex}.</span> `
+                      : ''
+                  }${escapeHtml(titleOf(nextLesson))}</span>
                   <span class="mm-nav-btn-arrow" aria-hidden="true">&rarr;</span>
                 </a>`
               : `<span aria-hidden="true"></span>`
@@ -1729,6 +1841,16 @@ function renderLesson(node) {
         </footer>
       `
       : '';
+
+  const vizMarkup = renderVisualizationMarkup(lesson.meta?.id, currentLang, escapeHtml);
+  const vizSectionHtml = vizMarkup
+    ? `
+        <section class="mm-section mm-viz-section" id="mm-sec-visualization">
+          <h2>${escapeHtml(ui.visualization)}</h2>
+          ${vizMarkup}
+        </section>
+      `
+    : '';
 
   return `
     <div class="mm-lesson-shell">
@@ -1758,6 +1880,8 @@ function renderLesson(node) {
           <h2>${escapeHtml(ui.theorem)}</h2>
           <div class="mm-theorem-box">${renderMath(content.theorem)}</div>
         </section>
+
+        ${vizSectionHtml}
 
         <section class="mm-section" id="mm-sec-proof">
           <h2>${escapeHtml(ui.proof)}</h2>
@@ -2286,6 +2410,204 @@ function syncExerciseSymmetry() {
   }
 }
 
+function bindProofStepSync(lesson) {
+  const stage = document.getElementById('mm-proof-stage');
+  if (!stage) return null;
+
+  const lessonId = lesson?.meta?.id;
+  const ui = t();
+  const hasStepDiag = hasStepProofDiagram(lessonId);
+  const stepCards = Array.from(document.querySelectorAll('#mm-sec-proof .mm-proof-step[data-proof-step]'));
+  const stepCount = stepCards.length;
+  const tabBtns = Array.from(stage.querySelectorAll('[data-proof-tab]'));
+  const statusEl = document.getElementById('mm-proof-stage-status');
+  const canvasEl = document.getElementById('mm-proof-stage-canvas');
+  const captionEl = document.getElementById('mm-proof-stage-caption');
+  const prevBtn = document.getElementById('mm-proof-prev');
+  const nextBtn = document.getElementById('mm-proof-next');
+  const expandBtn = document.getElementById('mm-proof-expand');
+
+  const fullDiagram = renderProofDiagram(lessonId, currentLang);
+  let activeMode = 0; // 0..(stepCount-1) or 'full'
+  let currentDiagram =
+    (hasStepDiag ? renderProofStepDiagram(lessonId, 0, currentLang) : null) || fullDiagram;
+  let scrollLockUntil = 0;
+  let rafId = null;
+
+  const applyStepState = (nextMode, { fromScroll = false } = {}) => {
+    const normalized =
+      nextMode === 'full' && hasStepDiag && fullDiagram
+        ? 'full'
+        : Math.max(0, Math.min(Math.max(0, stepCount - 1), Number(nextMode) || 0));
+
+    if (normalized === activeMode && fromScroll) return;
+    activeMode = normalized;
+    stage.setAttribute('data-active-step', String(activeMode));
+
+    if (statusEl) {
+      statusEl.textContent =
+        activeMode === 'full'
+          ? ui.proofAllSteps
+          : stepCount > 0
+            ? ui.proofStepOf(activeMode + 1, stepCount)
+            : currentDiagram?.title || '';
+    }
+
+    tabBtns.forEach((btn) => {
+      const val = btn.getAttribute('data-proof-tab');
+      const isAct = activeMode === 'full' ? val === 'full' : Number(val) === activeMode;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+
+    stepCards.forEach((card, idx) => {
+      card.classList.toggle('is-active', activeMode !== 'full' && idx === activeMode);
+    });
+
+    if (prevBtn) {
+      prevBtn.disabled = activeMode === 0;
+    }
+    if (nextBtn) {
+      nextBtn.disabled =
+        activeMode === 'full' || (typeof activeMode === 'number' && activeMode >= stepCount - 1);
+    }
+
+    if (hasStepDiag) {
+      const nextDiag =
+        activeMode === 'full'
+          ? fullDiagram
+          : renderProofStepDiagram(lessonId, activeMode, currentLang) || fullDiagram;
+      if (nextDiag) {
+        currentDiagram = nextDiag;
+        if (canvasEl) canvasEl.innerHTML = nextDiag.svg;
+        if (captionEl) captionEl.innerHTML = renderMath(nextDiag.caption);
+        if (expandBtn) {
+          expandBtn.setAttribute('aria-label', `${ui.mediaExpand}: ${nextDiag.title}`);
+        }
+      }
+    }
+  };
+
+  const selectByUser = (nextMode, { scrollCard = false } = {}) => {
+    scrollLockUntil = performance.now() + 850;
+    applyStepState(nextMode, { fromScroll: false });
+    if (scrollCard && typeof nextMode === 'number' && window.innerWidth > 860) {
+      const card = stepCards[nextMode];
+      if (card) {
+        const stageRect = stage.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const desiredTop = stageRect.bottom + 14;
+        if (cardRect.top < desiredTop - 8 || cardRect.bottom > window.innerHeight - 20) {
+          const delta = cardRect.top - desiredTop;
+          window.scrollBy({ top: delta, behavior: 'smooth' });
+        }
+      }
+    }
+  };
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-proof-tab');
+      selectByUser(val === 'full' ? 'full' : Number(val), { scrollCard: true });
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (activeMode === 'full') {
+        selectByUser(Math.max(0, stepCount - 1), { scrollCard: true });
+      } else {
+        selectByUser(Math.max(0, activeMode - 1), { scrollCard: true });
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (typeof activeMode === 'number' && activeMode < stepCount - 1) {
+        selectByUser(activeMode + 1, { scrollCard: true });
+      }
+    });
+  }
+
+  stepCards.forEach((card, idx) => {
+    const numBtn = card.querySelector('[data-proof-step-btn]');
+    if (numBtn) {
+      numBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectByUser(idx);
+      });
+    }
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, summary, details')) return;
+      selectByUser(idx);
+    });
+  });
+
+  const openCurrentInModal = () => {
+    if (!currentDiagram || !canvasEl) return;
+    openMediaModal({
+      kind: 'visual',
+      title: currentDiagram.title,
+      caption: currentDiagram.caption,
+      cloneNode: canvasEl,
+    });
+  };
+
+  if (expandBtn) {
+    expandBtn.addEventListener('click', openCurrentInModal);
+  }
+  if (canvasEl) {
+    canvasEl.addEventListener('click', openCurrentInModal);
+  }
+
+  const syncFromScroll = () => {
+    rafId = null;
+    if (stepCount <= 1 || activeMode === 'full') return;
+    if (window.innerWidth <= 860) return;
+    if (performance.now() < scrollLockUntil) return;
+
+    const section = document.getElementById('mm-sec-proof');
+    if (!section) return;
+    const secRect = section.getBoundingClientRect();
+    if (secRect.bottom < 80 || secRect.top > window.innerHeight) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    const anchorY = stageRect.bottom + 36;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    for (let i = 0; i < stepCards.length; i++) {
+      const rect = stepCards[i].getBoundingClientRect();
+      if (rect.top <= anchorY && rect.bottom >= anchorY) {
+        bestIdx = i;
+        bestDist = 0;
+        break;
+      }
+      const dist = Math.abs(rect.top - anchorY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+
+    if (bestIdx !== activeMode) {
+      applyStepState(bestIdx, { fromScroll: true });
+    }
+  };
+
+  const onScroll = () => {
+    if (rafId !== null) return;
+    rafId = requestAnimationFrame(syncFromScroll);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  return () => {
+    window.removeEventListener('scroll', onScroll);
+    if (rafId !== null) cancelAnimationFrame(rafId);
+  };
+}
+
 function renderCurrentRoute() {
   const app = document.getElementById('math-map-app');
   if (!app) return;
@@ -2304,6 +2626,14 @@ function renderCurrentRoute() {
     labCleanup();
     labCleanup = null;
   }
+  if (vizCleanup) {
+    vizCleanup();
+    vizCleanup = null;
+  }
+  if (proofCleanup) {
+    proofCleanup();
+    proofCleanup = null;
+  }
 
   const reqPath = currentPathFromHash();
   const node = findNodeByPath(rootNode, reqPath) || rootNode;
@@ -2319,7 +2649,9 @@ function renderCurrentRoute() {
 
   if (node.type === 'lesson') {
     activeMapNode = null;
+    vizCleanup = bindVisualizationStage(node.lesson?.meta?.id, currentLang) || null;
     labCleanup = bindInteractiveLab(node.lesson?.interactive?.type) || null;
+    proofCleanup = bindProofStepSync(node.lesson) || null;
     hydrateHistoryImage(node.lesson);
     bindLessonMediaTriggers();
     const targetSection = pendingSectionId;

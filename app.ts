@@ -445,6 +445,8 @@ function revealLessonElement(id: string) {
     if (!item.classList.contains('active')) closed.unshift(item);
   }
   closed.forEach(item => item.querySelector<HTMLElement>('.accordion-header')!.click());
+  // A button that opens a task window is clicked, so the link shows the task itself
+  el.querySelector<HTMLElement>(':scope > [data-modal-target]')?.click();
 
   keepScrolled(() => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80));
 }

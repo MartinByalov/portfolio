@@ -68,7 +68,7 @@ export function renderExperiencePage() {
                             <h4 class="timeline-title">Бакалавър по математика и информатика</h4>
                             <p class="timeline-location">СУ „Св. Климент Охридски“, ФМИ, гр. София</p>
                             <a href="https://students.nacid.bg/graduated" target="_blank" class="timeline-link">
-                                Диплома Серия А-2023 СУ / № 273356
+                                Диплома Серия А-2023 СУ
                             </a>
                             <hr class="experience-separator">
 

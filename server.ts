@@ -427,17 +427,48 @@ app.get('/api/news', async (req, res) => {
 // Verify Portfolio access code (used only when the Node dev server runs -
 // the public GitHub Pages build is static and asks the Cloudflare Worker instead). The plaintext code must never be hardcoded here:
 // set PORTFOLIO_ACCESS_CODE in the local environment.
+const LOCAL_GATE_MAX_ATTEMPTS = 5;
+const LOCAL_GATE_WINDOW_MS = 10 * 60 * 1000;
+const localGateAttempts = new Map<string, { count: number; startedAt: number }>();
+
+function localHashesMatch(input: string, expected: string) {
+  const a = crypto.createHash('sha256').update(input).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
 app.post('/api/portfolio/verify', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
+  const ip = req.ip || 'local';
+  const now = Date.now();
+  const entry = localGateAttempts.get(ip);
+  if (entry && now - entry.startedAt <= LOCAL_GATE_WINDOW_MS && entry.count >= LOCAL_GATE_MAX_ATTEMPTS) {
+    return res.status(429).json({ status: 'error', success: false, message: 'Твърде много опити. Опитайте по-късно.' });
+  }
+  if (entry && now - entry.startedAt > LOCAL_GATE_WINDOW_MS) {
+    localGateAttempts.delete(ip);
+  }
+
   const { code } = req.body || {};
   const correctCode = String(process.env.PORTFOLIO_ACCESS_CODE || '').trim();
-  const inputCode = String(code || '').trim();
+  const inputCode = typeof code === 'string' ? code.trim() : '';
 
   if (!correctCode) {
     return res.status(503).json({ status: 'error', success: false, message: 'Достъпът не е конфигуриран.' });
   }
 
-  if (inputCode && inputCode === correctCode) {
+  if (inputCode && inputCode.length <= 64 && !/\s/.test(inputCode) && localHashesMatch(inputCode, correctCode)) {
+    localGateAttempts.delete(ip);
     return res.json({ status: 'ok', success: true });
+  }
+
+  const cur = localGateAttempts.get(ip);
+  if (!cur || now - cur.startedAt > LOCAL_GATE_WINDOW_MS) {
+    localGateAttempts.set(ip, { count: 1, startedAt: now });
+  } else {
+    cur.count += 1;
   }
   return res.status(403).json({ status: 'error', success: false, message: 'Невалиден код за достъп.' });
 });

@@ -102,6 +102,8 @@ async function verifyGateCodeRemotely(code: string) {
   try {
     const res = await fetch(verifyUrl, {
       method: 'POST',
+      cache: 'no-store',
+      credentials: 'omit',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code }),
     });
@@ -176,7 +178,10 @@ function gateOverlay() {
   return document.getElementById('code-gate-overlay');
 }
 
+let gateSubmitting = false;
+
 function closeGate() {
+  gateSubmitting = false;
   gateOverlay()?.remove();
   document.removeEventListener('keydown', gateKeydown);
 }
@@ -187,6 +192,7 @@ function gateKeydown(e: KeyboardEvent) {
 }
 
 async function tryGateCode() {
+  if (gateSubmitting) return;
   const digits = document.querySelectorAll<HTMLInputElement>('.code-gate-digit');
   const code = Array.from(digits).map(d => d.value).join('');
   const errorEl = document.getElementById('code-gate-error');
@@ -204,23 +210,31 @@ async function tryGateCode() {
     return;
   }
 
-  const remote = await verifyGateCodeRemotely(code);
-  if (remote === 'accepted') {
-    unlockGate();
-    return;
-  }
-  if (remote === 'rate-limited') {
-    showGateError('Твърде много опити към сървъра. Опитайте по-късно.');
-    resetGateInputs();
-    return;
-  }
-  if (remote === 'rejected') {
-    failGateCode();
-    return;
-  }
+  gateSubmitting = true;
+  const okBtn = document.getElementById('code-gate-ok') as HTMLButtonElement | null;
+  if (okBtn) okBtn.disabled = true;
+  try {
+    const remote = await verifyGateCodeRemotely(code);
+    if (remote === 'accepted') {
+      unlockGate();
+      return;
+    }
+    if (remote === 'rate-limited') {
+      showGateError('Твърде много опити към сървъра. Опитайте по-късно.');
+      resetGateInputs();
+      return;
+    }
+    if (remote === 'rejected') {
+      failGateCode();
+      return;
+    }
 
-  showGateError('Проверката не е достъпна в момента. Опитайте по-късно.');
-  resetGateInputs();
+    showGateError('Проверката не е достъпна в момента. Опитайте по-късно.');
+    resetGateInputs();
+  } finally {
+    gateSubmitting = false;
+    if (okBtn) okBtn.disabled = false;
+  }
 }
 
 export function openPortfolioGate(optionsOrCallback: any = null) {
@@ -250,12 +264,12 @@ export function openPortfolioGate(optionsOrCallback: any = null) {
       <h3></h3>
       <p>Моля въведете код за достъп</p>
       <div class="code-gate-digits">
-        <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="0">
-        <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="1">
-        <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="2">
-        <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="3">
-        <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="4">
-        <input type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="5">
+        <input type="password" inputmode="text" maxlength="1" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="0">
+        <input type="password" inputmode="text" maxlength="1" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="1">
+        <input type="password" inputmode="text" maxlength="1" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="2">
+        <input type="password" inputmode="text" maxlength="1" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="3">
+        <input type="password" inputmode="text" maxlength="1" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="4">
+        <input type="password" inputmode="text" maxlength="1" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" class="code-gate-digit" data-index="5">
       </div>
       <p class="code-gate-error" id="code-gate-error"></p>
       <div class="code-gate-actions">

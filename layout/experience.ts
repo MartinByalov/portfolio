@@ -36,7 +36,7 @@ export function renderExperiencePage() {
                             <div class="item-links">
                                 <a href="https://131su.eu/events.php?id=677" target="_blank" class="timeline-link"><i
                                         class="fas fa-link"></i> НОИТ</a>
-                                <a href="https://drive.google.com/file/d/1-PgN1HsV33VsYcmkDMTjW0qQIGIfxT1_/view?usp=drive_link"
+                                <a href="https://drive.google.com/file/d/1TyOJoACNrRlJoWhylwpRltHohH5QcfZa/view?usp=drive_link"
                                     target="_blank" class="timeline-link"><span class="timeline-tag"><i
                                             class="fas fa-award"></i> Грамота</span></a>
                                 <button type="button" class="timeline-link"
@@ -54,7 +54,7 @@ export function renderExperiencePage() {
                             <div class="item-links">
                                 <a href="https://martinbyalov.github.io/gallery/" target="_blank"
                                     class="timeline-link"><i class="fas fa-external-link-alt"></i> Проект: Галерия</a>
-                                <a href="https://drive.google.com/file/d/1Kbbi3ZacQtoxOYGIG8t6n4a1aUfPfAu-/view?usp=drive_link"
+                                <a href="https://drive.google.com/file/d/183WoitTDPqCH2ex_l5fuVaq49KPGmLak/view?usp=drive_link"
                                     target="_blank" class="timeline-link"><span class="timeline-tag"><i
                                             class="fas fa-award"></i> SELFIE Сертификат</span></a>
                             </div>
@@ -109,9 +109,9 @@ export function renderExperiencePage() {
                         <div class="info-card gold">
                             <div class="card-icon"><i class="fas fa-award"></i></div>
                             <div class="card-content">
-                                <a href="https://drive.google.com/file/d/1-nChN7aPV_NGy2bY6IDIQayIz7RWqCrV/view?usp=drive_link"
+                                <a href="https://drive.google.com/file/d/1mXuwggBZeWKL2_iuFVs2MnFxX2TmgeCW/view?usp=drive_link"
                                     target="_blank" class="badge-link">Грамота</a><br>
-                                <a href="https://drive.google.com/file/d/1O0LuKzT2JTz_-SdN1CgJ3KAbLtXVSBNw/view?usp=drive_link"
+                                <a href="https://drive.google.com/file/d/1E0KXEaeYo75nUEbPpIFTiCCIQ-dvm147/view?usp=drive_link"
                                     target="_blank" class="badge-link">Удостоверение (1 кредит)</a>
 
                             </div>
@@ -119,7 +119,7 @@ export function renderExperiencePage() {
                         <div class="info-card">
                             <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
                             <div class="card-content">
-                                <a href="https://drive.google.com/file/d/1J4tRbhDfQOpGIRhOI3lIRUOgJnIsnQ9p/view?usp=drive_link"
+                                <a href="https://drive.google.com/file/d/1gjqVNRH-i02Z2ZQUdHZ8rzvHnI49dGTG/view?usp=drive_link"
                                     target="_blank" class="badge-link">💡 Зеленият стълб</a><br>
                                 <a href="https://spgke.com/uspeh-za-spg-knqginq-evdokia-v-predpriemacheskata-programa-panda-labs/"
                                     target="_blank" class="badge-link">🏆 Зеленоваторите</a>
@@ -132,7 +132,7 @@ export function renderExperiencePage() {
                         <div class="info-card gold">
                             <div class="card-icon"><i class="fas fa-award"></i></div>
                             <div class="card-content">
-                                <a href="https://drive.google.com/file/d/1xih_isX4kz9MUh_JclJY73zVL8GiohM1/view?usp=drive_link"
+                                <a href="https://drive.google.com/file/d/1cHJYjZfonKquMdo-i4lyuB3rTA0foeoA/view?usp=drive_link"
                                     target="_blank" class="badge-link">Удостоверение (3 кредита)</a><br>
                                 <a href="experiences/zaednovchas/index.html"
                                     class="badge-link">Времева линия</a>

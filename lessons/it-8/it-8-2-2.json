@@ -1,7 +1,7 @@
 {
   "id": "it-8-2-2",
   "slug": "it-8-modern-computer-systems",
-  "title": "Урок 2.2: Съвременните компютърни системи",
+  "title": "Урок 2.2 Съвременните компютърни системи",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Разграничаване на хардуер, софтуер и данни, проследяване на пътя на информацията в компютърната система, разпознаване на функционалните компоненти и техните роли, разчитане на характеристики на компютърна конфигурация и обосноваване на избора на система според конкретна задача.",
@@ -956,7 +956,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1ZkHN3AQMU8373mG-u_VO0o_wYCxamQOX/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1ifYlJ1M1qLhkwZcTzZ1zJmXl5UDgmWJy/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

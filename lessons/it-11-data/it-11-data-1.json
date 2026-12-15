@@ -13,7 +13,7 @@
       "id": "it-11-data-1-instruktazh",
       "icon": "fas fa-clipboard-check",
       "text": "Инструктаж",
-      "href": "https://drive.google.com/file/d/1DhGblXDQck1U6BD_JA08m-ep7a1v4BxX/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1AX77SpKwDGq8zHYD5j6C2E_QwDLCjVM5/view?usp=drive_link",
       "tone": "blue"
     },
     {
@@ -1063,7 +1063,7 @@
         {
           "icon": "fa-solid fa-file-excel",
           "label": "admin.xlsx",
-          "href": "https://docs.google.com/spreadsheets/d/1z1vWGOBSIXcNQkna_dp4xekjj48DAALm/edit?usp=drive_link"
+          "href": "https://docs.google.com/spreadsheets/d/1datg9F2eysAT7emOWu3hrU4FflXw_tgt/edit?usp=drive_link"
         }
       ],
       "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Отворете файла <code>admin.xlsx</code> и сортирайте данните в електронната таблица.</p><p class='exercise-text'><b>Задача 1. Комбинирано сортиране</b></p><p class='exercise-text'>Като първи критерий задайте <code>Район</code> по азбучен ред, а като втори - <code>Население</code> в низходящ ред.</p><ol><li>Щракнете в клетка от таблицата и натиснете бутона <code>Sort</code> от панела <code>Sort &amp; Filter</code> на менюто <code>Data</code>.</li><li>Поставете отметка в полето <code>My data has headers</code>.</li><li>От <code>Sort by</code> изберете <code>Район</code>, а от <code>Order</code> изберете <code>A to Z</code>.</li><li>С бутона <code>Add Level</code> добавете втори критерий <code>Население</code> с ред <code>Largest to Smallest</code>.</li></ol><p class='exercise-text'>Проверка: на първия ред е Велико Търново, а на последния - Смолян.</p><p class='exercise-text'><b>Задача 2. Сортиране по потребителски списък</b></p><p class='exercise-text'>Подредете районите в следния ред: Северозападен, Северен централен, Североизточен, Югозападен, Южен централен, Югоизточен.</p><ol><li>В прозореца <code>Sort</code> изберете <code>Custom List...</code> от менюто <code>Order</code> на първия критерий.</li><li>В полето <code>List entries</code> въведете районите, всеки на отделен ред.</li><li>Натиснете <code>Add</code> и <code>OK</code>.</li></ol><p class='exercise-text'>Проверка: на първия ред е Плевен, а на последния - Ямбол.</p></div>"
@@ -1077,12 +1077,12 @@
         {
           "icon": "fa-solid fa-file-excel",
           "label": "11_class.xlsx",
-          "href": "https://docs.google.com/spreadsheets/d/1ujeh-blEUDo_1NagtSo1zvK4rwgaQxlM/edit?usp=drive_link"
+          "href": "https://docs.google.com/spreadsheets/d/11NMi86zzDsHeN6dRAKxe3HtVuUNXCAnm/edit?usp=drive_link"
         },
         {
           "icon": "fa-solid fa-file-excel",
           "label": "admin.xlsx",
-          "href": "https://docs.google.com/spreadsheets/d/1z1vWGOBSIXcNQkna_dp4xekjj48DAALm/edit?usp=drive_link"
+          "href": "https://docs.google.com/spreadsheets/d/1datg9F2eysAT7emOWu3hrU4FflXw_tgt/edit?usp=drive_link"
         }
       ],
       "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изтеглете файла <code>11_class.xlsx</code>, съхранете го във вашата работна папка и го отворете. Таблицата съдържа оценките на 12 ученици по пет предмета.</p><p class='exercise-text'><b>Задача 1. Изчисления</b></p><ol><li>Преобразувайте в числа двете оценки, записани като текст.</li><li>Изчислете средния успех на всеки ученик в диапазона <code>G2:G13</code>.</li><li>Изчислете средния успех по предмети в диапазона <code>B15:G15</code>.</li><li>Изчислете минималния успех в класа в <code>B17</code> и максималния в <code>B18</code>.</li><li>Сортирайте диапазона <code>A1:G13</code> по <code>Среден успех</code> в низходящ ред, а при еднакъв успех - по <code>Ученик</code> в азбучен ред.</li></ol><p class='exercise-text'>Проверка: <code>B17</code> = <code>3,40</code>, <code>B18</code> = <code>5,80</code>, <code>F15</code> = <code>5,25</code>. Първа в списъка е Божидара Илиева, а последен е Кристиян Недев.</p><p class='exercise-text'><b>Задача 2. Диаграми</b></p><ol><li>Създайте колонна диаграма на средния успех на учениците. Маркирайте <code>A1:A13</code> и със задържан клавиш <code>Ctrl</code> диапазона <code>G1:G13</code>.</li><li>Създайте лентова диаграма на средния успех по предмети от диапазоните <code>A1:F1</code> и <code>A15:F15</code>.</li><li>Задайте заглавия на диаграмите, форматирайте ги от менютата <code>Chart Design</code> и <code>Format</code> и ги преместете вдясно от таблицата.</li><li>В клетка <code>A20</code> запишете заключение за първата диаграма, а в <code>A21</code> - за втората.</li></ol><p class='exercise-text'><b>Задача 3. Подготовка за печат</b></p><ol><li>Отпечатайте диапазона <code>A1:G18</code> на една страница.</li><li>Отпечатайте диаграмата на средния успех на учениците.</li><li>Отпечатайте само имената на учениците и техния среден успех. За целта скрийте колоните <code>B:F</code> и след печата ги покажете отново.</li></ol><p class='exercise-text'>Ако няма принтер, използвайте <code>Microsoft Print to PDF</code>.</p><p class='exercise-text'><b>Преди да предадете, проверете:</b></p><ul><li>Всички оценки са числа.</li><li>Средните, минималната и максималната стойност са изчислени с функции.</li><li>Учениците са сортирани по успех и по име.</li><li>Двете диаграми имат заглавия и заключения.</li><li>Таблицата се побира на една страница.</li></ul><p class='exercise-text'><b>Допълнителна задача</b></p><p class='exercise-text'>Отворете файла <code>admin.xlsx</code>.</p><ol><li>Сортирайте данните по колоната <code>Гъстота</code> в низходящ ред. Проверка: първа е София, последна е Ловеч.</li><li>Сортирайте данните по колоната <code>Площ</code> във възходящ ред и създайте подходяща диаграма.</li><li>Сортирайте данните по колоната <code>Население</code> в низходящ ред и създайте линейна диаграма. Сравнете я с колонна диаграма на същите данни и запишете коя е по-подходяща и защо.</li></ol></div>"

@@ -1,6 +1,6 @@
 {
   "id": "it-8-2-5",
-  "title": "Урок 2.5: Съвременни мобилни устройства (упражнение)",
+  "title": "Урок 2.5 Съвременни мобилни устройства (упражнение)",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Придобиване на практически умения за хардуерна диагностика на мобилни устройства, за изчисляване и избор на скоростни канали за файлов трансфер (MTP, Wi-Fi Direct, облак, Bluetooth), за одит на системните разрешения за сигурност (Permissions & Sandbox) и за оптимизация на консумацията на батерията и системната памет.",
@@ -23,7 +23,7 @@
         {
           "icon": "fas fa-file-word",
           "label": "diagnostics.docx",
-          "href": "https://docs.google.com/document/d/1kWGLkFhqNe9S5s10pdkURq6B2N1M5vrx/edit?usp=drive_link&ouid=113456381966226355921&rtpof=true&sd=true"
+          "href": "https://docs.google.com/document/d/1mstqSKMu5AOT9Gb5BYRN4VHDygmcpcpw/edit?usp=drive_link&ouid=113456381966226355921&rtpof=true&sd=true"
         }
       ]
     },
@@ -381,7 +381,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1Lsj49aL1UCb88y6ynLMibCnsgbU9LElC/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/12TYS6l2U5f-CpaZjF6n3oi_LHTsQfbfp/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

@@ -1,7 +1,7 @@
 {
   "id": "it-8-1-2",
   "slug": "it-8-collaborative-tools",
-  "title": "Урок 1.2: Среди и средства за споделена съвместна работа и обучение",
+  "title": "Урок 1.2 Среди и средства за споделена съвместна работа и обучение",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Овладяване на знания и умения за работа в среди за електронно обучение (LMS), облачни услуги, правилно задаване на права за достъп, съвместно редактиране на документи и провеждане на безопасни онлайн сесии.",
@@ -417,7 +417,7 @@
       "id": "exercise-tag",
       "icon": "fas fa-dumbbell",
       "text": "Упражнение",
-      "href": "https://docs.google.com/document/d/17pVAVTJKyp0LYHok7uZsNW0uuM2Kap8O/edit?usp=drive_link&ouid=113456381966226355921&rtpof=true&sd=true",
+      "href": "https://docs.google.com/document/d/1jC5YBQxKdBS091L9nGqaDdNl2FAA-m_R/edit?usp=drive_link&ouid=113456381966226355921&rtpof=true&sd=true",
       "tone": "green",
       "skipNav": true,
       "variant": "exercise"
@@ -527,7 +527,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1AyyWIwg8SZllwfrZeIvf5GwwEWoM6I_6/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/17lrgFxasC5UvWNfgFSOTinfo_ORp6MKi/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

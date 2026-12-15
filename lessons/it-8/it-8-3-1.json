@@ -1,7 +1,7 @@
 {
   "id": "it-8-3-1",
   "slug": "it-8-installing-uninstalling-software",
-  "title": "Урок 3.1: Инсталиране и деинсталиране на програми",
+  "title": "Урок 3.1 Инсталиране и деинсталиране на програми",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Разграничаване на видовете приложен софтуер и лицензионните модели, безопасно инсталиране и деинсталиране на програми, наблюдение на процесите в Task Manager и различаване на хардуерни от софтуерни проблеми.",
@@ -903,6 +903,15 @@
           ]
         }
       ]
+    },
+    {
+      "type": "tag",
+      "id": "presentation-tag",
+      "icon": "fas fa-file-powerpoint",
+      "text": "Презентация",
+      "href": "https://drive.google.com/file/d/1c5ySAV8kUlu2eJ2rpHj-VVT8CqvrYf9o/view?usp=drive_link",
+      "tone": "orange",
+      "skipNav": true
     },
     {
       "type": "accordion",

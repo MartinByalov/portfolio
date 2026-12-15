@@ -1,7 +1,7 @@
 {
   "id": "it-8-2-1",
   "slug": "it-8-history-of-computing",
-  "title": "Урок 2.1: История на компютърната техника",
+  "title": "Урок 2.1 История на компютърната техника",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Проследяване на развитието на изчислителната техника от първите средства за броене до съвременните компютри, разграничаване на четирите основни етапа и свързване на ключови личности и изобретения с техния принос.",
@@ -358,7 +358,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1M5O-Y2AxtjOjoK6DWQWGkQhjjQt-tNvV/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1tF9H2J7oti_c1b3yTeqSdRmFnBuPjYzl/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

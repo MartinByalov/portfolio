@@ -1,6 +1,6 @@
 {
   "id": "it-8-2-4",
-  "title": "Урок 2.4: Принципи на действие на съвременните мобилни устройства",
+  "title": "Урок 2.4 Принципи на действие на съвременните мобилни устройства",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Разбиране на вътрешната архитектура на мобилните устройства (SoC, капацитивни екрани, сензори), на принципите на клетъчната комуникация (Handover, 1G-5G) и безжичните технологии (NFC, Bluetooth, Wi-Fi) и на разликите между Android и iOS. Умения за диагностициране на хардуерните параметри на своето устройство и за избор на оптимални канали за файлов трансфер.",
@@ -389,7 +389,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1Q_SbaEJenLgxtYWVmLi90ka9YcdTkuUm/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/123JZuRdPVVBzWQi08_kq7NgFJ6nzK3Sj/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

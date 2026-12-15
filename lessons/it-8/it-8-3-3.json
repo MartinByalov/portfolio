@@ -1,7 +1,7 @@
 {
   "id": "it-8-3-3",
   "slug": "it-8-data-archiving",
-  "title": "Урок 3.3: Архивиране на данни",
+  "title": "Урок 3.3 Архивиране на данни",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Разграничаване на архивиране от компресиране и на компресия със загуба от компресия без загуба, избор на настройки на архива според целта и планиране на надеждни резервни копия.",
@@ -95,7 +95,7 @@
               "id": "predict-measure-main",
               "title": "Колко се свиват различните типове файлове?",
               "lead": "Шестте файла по-долу са от архива trip_files. Преместете плъзгачите и прогнозирайте колко процента от размера им (Size) остава след архивиране (Packed). После проверете измерванията.",
-              "filesHref": "https://drive.usercontent.google.com/download?id=14YH5NyEByQIPQ1bcZfgcPiyQ2ETP5Ztu&export=download&confirm=t"
+              "filesHref": "https://drive.usercontent.google.com/download?id=1bJveVAwrA3-eG3D1zOXLg7uU0VVbIsvh&export=download&confirm=t"
             }
           ]
         },
@@ -229,7 +229,7 @@
         {
           "icon": "fa-solid fa-file-zipper",
           "label": "trip_files.zip",
-          "href": "https://drive.usercontent.google.com/download?id=14YH5NyEByQIPQ1bcZfgcPiyQ2ETP5Ztu&export=download&confirm=t"
+          "href": "https://drive.usercontent.google.com/download?id=1bJveVAwrA3-eG3D1zOXLg7uU0VVbIsvh&export=download&confirm=t"
         }
       ],
       "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изпълнете следните стъпки с архивиращата програма на вашия компютър и сравнете резултатите със секция 1 на урока:</p><ol><li>Изтеглете ресурсния архив <b>trip_files.zip</b> и го разархивирайте в отделна папка чрез <b>Extract to trip_files\\</b>. Разгледайте шестте файла в папката.</li><li>Маркирайте шестте файла, изберете <b>Add to archive...</b> и създайте архив с име <b>trip_store.zip</b>, формат <b>ZIP</b> и метод на компресия <b>Store</b> (без компресия).</li><li>Повторете действието, като този път изберете стандартен метод на компресия <b>Normal</b> и име на архива <b>trip_normal.zip</b>.</li><li>Отворете двата архива в архиватора и сравнете колоните <b>Size</b> (оригинален размер) и <b>Packed</b> (компресиран размер) за всеки файл. Кои файлове са се свили най-силно и кои почти не са променили обема си?</li><li>Маркирайте архива <b>trip_normal.zip</b> и натиснете бутона <b>Test</b> от лентата с инструменти, за да проверите целостта на файловете.</li><li>Разархивирайте <b>trip_normal.zip</b> в нова папка и се уверете, че всички документи и снимки се отварят нормално.</li></ol></div>"
@@ -332,6 +332,15 @@
           ]
         }
       ]
+    },
+    {
+      "type": "tag",
+      "id": "presentation-tag",
+      "icon": "fas fa-file-powerpoint",
+      "text": "Презентация",
+      "href": "https://drive.google.com/file/d/1hK3tJPxfSVb_fm6JVaQfwa11Dmc7N8iP/view?usp=drive_link",
+      "tone": "orange",
+      "skipNav": true
     },
     {
       "type": "accordion",

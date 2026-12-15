@@ -1,7 +1,7 @@
 {
   "id": "it-8-4-4",
   "slug": "it-8-ai-in-programming-practice",
-  "title": "Урок 4.4: Приложение на ИИ в програмирането (упражнение)",
+  "title": "Урок 4.4 Приложение на ИИ в програмирането (упражнение)",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Учениците инсталират и импортират външни модули за изкуствен интелект в Python (gTTS), трансформират текст в говор, различават отпечатване с print() от връщане на стойност с return и създават функция say(text, language) за озвучаване на програми чрез поток в оперативната памет.",
@@ -160,7 +160,7 @@
       "resources": [
         {
           "name": "Задача_4 ( Изходен код на Python с gTTS, BytesIO и pygame )",
-          "url": "https://docs.google.com/document/d/1z8P4mBQxMel3MSIy3ZDG9N7FhKLLhl7-NBvT9lKW2hs/export?format=txt"
+          "url": "https://drive.usercontent.google.com/download?id=1JnU_Oxhe928ZbHt0KlxZluqBImcxiWRv&export=download&confirm=t"
         }
       ],
       "instructions": "<div class='exercise-instructions'><p class='exercise-text'>Изпълнете последователно практическите задачи в избраната среда за програмиране на Python (<b>Thonny</b>, <b>Mu Editor</b> или <b>PyCharm</b>):</p><ol><li><b>Задача 1 и Задача 2:</b> Създайте нов проект и инсталирайте библиотеката <code>gtts</code> (в Thonny: <b>Tools -&gt; Manage packages...</b>). Въведете и стартирайте кода:<br><code>import gtts</code><br><code>output = gtts.gTTS('Hello from Bulgaria')</code><br><code>output.save('hello.mp3')</code><br>Отворете папката на проекта и прослушайте генерирания звуков файл <code>hello.mp3</code>.</li><li><b>Задача 3:</b> Експериментирайте с допълнителните параметри на функцията <code>gTTS(text, lang='en', slow=False)</code> - задайте български текст с <code>lang='bg'</code> и изпробвайте бавно четене със <code>slow=True</code>.</li><li><b>Задача 4 и Задача 5:</b> Отворете кода от ресурса <b>„Задача_4“</b> (с модулите <code>gtts</code>, <code>BytesIO</code> и <code>pygame</code>). Преобразувайте кода във функция <code>def say(text, language):</code> с два параметъра, така че при извикване <code>say(\"Проба\", \"bg\")</code> програмата да изговаря текста директно без запис на файл върху диска.</li><li><b>Задача 6:</b> Отворете създавани до момента конзолни програми (например функцията <code>bigger(a, b)</code> за по-голямо от две числа) и ги преобразувайте така, че да използват функцията <code>say()</code> вместо <code>print()</code>.</li></ol></div>"

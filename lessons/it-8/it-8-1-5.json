@@ -1,7 +1,7 @@
 {
   "id": "it-8-1-5",
   "slug": "it-8-practice-networks",
-  "title": "Урок 1.5: Компютърни мрежи и услуги (упражнение)",
+  "title": "Урок 1.5 Компютърни мрежи и услуги (упражнение)",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Практическо овладяване на техники за разширено търсене в интернет и локалната файлова система, сигурно споделяне на ресурси в облачна среда и критичен анализ на намерената информация чрез решаване на реални практически казуси.",
@@ -244,7 +244,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1iA1b0MLGR7QCO_43RfHkR_6ky73cqgQP/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1nLkNycpFSMQEZtAsigYAC3lKBXs0tIyN/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },
@@ -309,7 +309,7 @@
         {
           "icon": "fa-solid fa-folder-open",
           "label": "wildcards_exercise",
-          "href": "https://drive.google.com/drive/folders/1m1JHmVlu-Lb2iJIGRNUPTRfqoYY77d6P?usp=drive_link"
+          "href": "https://drive.google.com/drive/folders/1EuVCD-cSgCOEZRmxXnb6hpOo5uFGsxHd?usp=drive_link"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "id": "it-8-2-3",
-  "title": "Урок 2.3: Съвременни операционни системи",
+  "title": "Урок 2.3 Съвременни операционни системи",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Разбиране на ролята на операционната система като посредник между хардуера, софтуера и човека и свързване на основните ѝ функции с наблюдаеми процеси в реалната система.",
@@ -344,7 +344,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1u5kWBxjMND-g6ic7r22UuQhIBNSUHoOD/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1hCN8kjbAHSBPIjiBo1kzLbWg7f2tX3Jj/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

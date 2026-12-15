@@ -1,7 +1,7 @@
 {
   "id": "it-8-1-4",
   "slug": "it-8-information-search",
-  "title": "Урок 1.4: Ефективно търсене на информация",
+  "title": "Урок 1.4 Ефективно търсене на информация",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Овладяване на методи за ефективно търсене на файлове във файловата система на Windows 11 чрез филтри, логически оператори (AND, OR, NOT) и глобални символи (*, ?), работа с търсещи машини в интернет, оператори за точно търсене и критерии за оценка на достоверността.",
@@ -442,7 +442,7 @@
         {
           "icon": "fa-solid fa-folder-open",
           "label": "search_it_8",
-          "href": "https://drive.google.com/drive/folders/1iVxCjve3_BPcJPocypCNnCSV0LWSIVGc?usp=drive_link"
+          "href": "https://drive.google.com/drive/folders/1HGywy2LdSqw7PzNFZxc7BhV5Z0u_j_bp?usp=drive_link"
         }
       ]
     },
@@ -475,7 +475,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1_z60vGnMbE6-PsOUOotfN3EQ21eT9Yz6/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1a9t7Jg4uJSKWxCV_9eExXa1_XUuKmFAl/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

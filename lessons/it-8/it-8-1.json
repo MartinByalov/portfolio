@@ -18,7 +18,7 @@
       "id": "instruktazh-tag",
       "icon": "fas fa-clipboard-check",
       "text": "Инструктаж",
-      "href": "https://drive.google.com/file/d/11tS1PgFSKFEBc27RxfxaV8LljNiaSxi3/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1AX77SpKwDGq8zHYD5j6C2E_QwDLCjVM5/view?usp=drive_link",
       "tone": "brown"
     },
     {
@@ -504,7 +504,7 @@
         {
           "icon": "fa-solid fa-file-excel",
           "label": "electronics.xlsx",
-          "href": "https://docs.google.com/spreadsheets/d/1BlL09n9Btl4Kxkt3m-7ghn79bG9Ez7jo/edit?usp=drive_link&ouid=113456381966226355921&rtpof=true&sd=true"
+          "href": "https://docs.google.com/spreadsheets/d/1J1ROoVbf3-63tMAMDHA69nWpKoOln1Yb/edit?usp=drive_link&ouid=113456381966226355921&rtpof=true&sd=true"
         }
       ]
     },
@@ -658,7 +658,7 @@
       "id": "presentation-tag",
       "icon": "fas fa-file-powerpoint",
       "text": "Презентация",
-      "href": "https://drive.google.com/file/d/1bygMQJnm27nhtxlXXCfOAg3VASp09z85/view?usp=drive_link",
+      "href": "https://drive.google.com/file/d/1HiCTekcqXCfZ11ul8ECTxYgLpjF2hYqP/view?usp=drive_link",
       "tone": "orange",
       "skipNav": true
     },

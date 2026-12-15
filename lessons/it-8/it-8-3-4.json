@@ -1,7 +1,7 @@
 {
   "id": "it-8-3-4",
   "slug": "it-8-working-with-archives-practice",
-  "title": "Урок 3.4: Работа с архивирани данни (упражнение)",
+  "title": "Урок 3.4 Работа с архивирани данни (упражнение)",
   "grade": 8,
   "subject": "Информационни технологии",
   "goal": "Създаване, промяна и проверка на архиви с WinRAR и разчитане на причините, поради които един архив не се отваря.",
@@ -112,7 +112,7 @@
         {
           "icon": "fa-solid fa-file-zipper",
           "label": "razdel3.zip",
-          "href": "https://drive.usercontent.google.com/download?id=1Fk4VBFEB-uwWfi0phObJpyJrLVZ1PZAB&export=download&confirm=t"
+          "href": "https://drive.usercontent.google.com/download?id=1KevvUsfp3sjvRrZi5frVdoRtT8xj-2t8&export=download&confirm=t"
         }
       ],
       "instructions": "<div class='exercise-instructions'><ol><li>Отворете папката <b>razdel3</b>, създайте в нея папка с вашето име и копирайте вътре папките <b>pirin</b> и <b>rila</b>.</li><li>Архивирайте файловете от папката <b>pirin</b> като <b>pirin_1.zip</b> и <b>pirin_2.rar</b>. Отворете прозореца <b>Properties</b> на двата архива и запишете кой от тях е по-малък.</li><li>Създайте от папката <b>rila</b> саморазархивиращ се архив <b>rila_1.exe</b>, като поставите отметката <b>Create SFX archive</b>.</li><li>Изтрийте само от архивите всички <b>.tif</b> файлове в <b>pirin_1.zip</b> и всички <b>.png</b> файлове в <b>pirin_2.rar</b>. Проверете дали оригиналните файлове в папката <b>pirin</b> са запазени.</li><li>Създайте архива <b>rila_2.zip</b>, сравнете размера му с <b>rila_1.exe</b> и запишете защо SFX архивът обикновено е по-голям.</li><li>Маркирайте папките <b>pirin</b> и <b>rila</b> и създайте общ архив <b>planini.zip</b> във формат <b>ZIP</b>.</li><li>Разархивирайте <b>zadachi.zip</b> в нова папка, добавете файловете му към <b>planini.zip</b> и преименувайте архива на <b>arhiv.zip</b>.</li><li>Разархивирайте <b>arhiv.zip</b> в нова папка с име <b>arhiv</b> и проверете дали в нея са папките <b>pirin</b> и <b>rila</b> и файловете от <b>zadachi.zip</b>.</li><li><b>Допълнителна задача:</b> Поставете <b>primer_2.zip</b>, <b>primer_2.z01</b>, <b>primer_2.z02</b> и <b>primer_2.z03</b> в една папка, разархивирайте ги и обяснете защо са нужни всички части.</li><li><b>Допълнителна задача:</b> Отворете <b>proba.zip</b>, добавете файла <b>primer_1.tif</b> и изтрийте един <b>.tif</b> файл от архива.</li></ol></div>"
@@ -215,6 +215,15 @@
           ]
         }
       ]
+    },
+    {
+      "type": "tag",
+      "id": "presentation-tag",
+      "icon": "fas fa-file-powerpoint",
+      "text": "Презентация",
+      "href": "https://drive.google.com/file/d/1mp0KHMAtaC-b7SzcT8Y7iZd8EGPwzVN-/view?usp=drive_link",
+      "tone": "orange",
+      "skipNav": true
     },
     {
       "type": "accordion",

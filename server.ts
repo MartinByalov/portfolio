@@ -11,6 +11,20 @@ import multer from 'multer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Load missing environment variables from local .env without overriding explicit process.env values
+(function loadDotEnv() {
+  const envPath = path.join(__dirname, '.env');
+  if (!fs.existsSync(envPath)) return;
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eq = trimmed.indexOf('=');
+    if (eq <= 0) continue;
+    const key = trimmed.slice(0, eq).trim();
+    if (!(key in process.env)) process.env[key] = trimmed.slice(eq + 1).trim();
+  }
+})();
 const require = createRequire(import.meta.url);
 const typeScriptArgs = [path.join(__dirname, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', path.join(__dirname, 'tsconfig.json')];
 // `npm run dev` builds once before the compiled utils are imported, because dist/ is not in git.
@@ -212,11 +226,9 @@ express.static.mime.define({
   'application/epub+zip': ['epub']
 });
 
-// Serve static assets from project root, assets directory, and lesson directories
-app.use(express.static(path.join(__dirname, 'assets')));
+// Serve static assets from lesson directories
 app.use('/lessons', express.static(path.join(__dirname, 'lessons')));
 app.use('/it-8-2-5', express.static(path.join(__dirname, 'it-8-2-5')));
-app.use('/it-8-2-5', express.static(path.join(__dirname, 'assets', 'it-8-2-5')));
 app.use('/it-8-2-5', express.static(path.join(__dirname, 'lessons', 'it-8', 'it-8-2-5')));
 // Keep the legacy root URL working for links that predate the tools directory.
 app.get('/inv.html', (req, res) => {
@@ -230,8 +242,8 @@ app.get('/tools/calculators/calculators.html', (req, res) => {
 app.get('/favicon.ico', (req, res) => {
   res.redirect('https://it-media-assets.pages.dev/portfolio/favicon.svg');
 });
-// Block static exposure of internal server files, build output, uploads, dependencies, and dotfiles
-const BLOCKED_STATIC_RE = /^\/(?:dist|uploads|worker|node_modules)(?:\/|$)|^\/(?:server\.[jt]s|package(?:-lock)?\.json|[^/]+\.md)$|(?:^|\/)\.[^/]+/i;
+// Block static exposure of internal server files, private sources, build output, uploads, dependencies, and dotfiles
+const BLOCKED_STATIC_RE = /^\/(?:dist|private|uploads|worker|node_modules)(?:\/|$)|^\/(?:server\.[jt]s|package(?:-lock)?\.json|[^/]+\.md)$|(?:^|\/)\.[^/]+/i;
 app.use((req, res, next) => {
   if (req.path.startsWith('/api/') || req.path === '/__live_reload') return next();
   if (BLOCKED_STATIC_RE.test(req.path)) return res.status(404).end();
@@ -453,15 +465,16 @@ app.post('/api/portfolio/verify', (req, res) => {
 
   const { code } = req.body || {};
   const correctCode = String(process.env.PORTFOLIO_ACCESS_CODE || '').trim();
+  const contentKey = String(process.env.PORTFOLIO_CONTENT_KEY || '').trim();
   const inputCode = typeof code === 'string' ? code.trim() : '';
 
-  if (!correctCode) {
+  if (!correctCode || !contentKey) {
     return res.status(503).json({ status: 'error', success: false, message: 'Достъпът не е конфигуриран.' });
   }
 
   if (inputCode && inputCode.length <= 64 && !/\s/.test(inputCode) && localHashesMatch(inputCode, correctCode)) {
     localGateAttempts.delete(ip);
-    return res.json({ status: 'ok', success: true });
+    return res.json({ status: 'ok', success: true, contentKey });
   }
 
   const cur = localGateAttempts.get(ip);

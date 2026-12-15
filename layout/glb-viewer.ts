@@ -1,6 +1,6 @@
-import * as THREE from '../assets/three/build/three.module.js';
-import { GLTFLoader } from '../assets/three/addons/loaders/GLTFLoader.js';
-import { OrbitControls } from '../assets/three/addons/controls/OrbitControls.js';
+import * as THREE from '../scripts/three/build/three.module.js';
+import { GLTFLoader } from '../scripts/three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from '../scripts/three/addons/controls/OrbitControls.js';
 
 export function disposeModel(object: any) {
   const geometries = new Set<any>();

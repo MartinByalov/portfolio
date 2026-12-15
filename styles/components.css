@@ -2598,22 +2598,28 @@ button.timeline-link {
 .code-gate-actions { display: flex; gap: 10px; margin-top: 14px; }
 .code-gate-actions button {
   flex: 1;
-  padding: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  box-sizing: border-box;
   border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  border: 2px solid #111111;
-  background: #fff;
-  color: #111111;
-  transition: background 0.2s, color 0.2s;
+  border: 2px solid #d3d8df;
+  background: #ffffff;
+  color: #555555;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
+.code-gate-actions button:disabled { opacity: 0.65; cursor: wait; }
+.code-gate-actions .code-gate-cancel:hover:not(:disabled) { border-color: #f17a3e; color: #f17a3e; }
 .code-gate-actions .code-gate-ok {
-  background: var(--accent-orange);
-  border-color: var(--accent-orange);
-  color: #fff;
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
 }
-.code-gate-actions .code-gate-ok:hover { background: #e05e1f; border-color: #e05e1f; }
 /* --- lesson accordion component (per-point content, e.g. it-8-1) --- */
 
 .component.accordion .accordion {
@@ -3698,8 +3704,6 @@ body.lb-lightbox-open {
 .psc-complete i { font-size: 1.6rem; }
 .psc-reset { display: none; margin-top: 14px; border: 0; border-radius: 12px; padding: 9px 13px; background: #1e293b; color: #ffffff; cursor: pointer; font: inherit; font-size: 0.82rem; }
 @media (max-width: 700px) { .psc-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.code-gate-actions .code-gate-cancel:hover { background: #f4f4f9; }
 
 button.about-btn-primary {
   border: none;

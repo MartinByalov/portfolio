@@ -1,152 +1,17 @@
-// Portfolio page renderer and slider
-import { resolveMediaUrl } from '../utils/media.js';
+// Protected portfolio page renderer and slider (HTML decrypted only after server key release)
+import { PORTFOLIO_BLOB } from './protected-blobs.js';
+import { decryptProtectedHtml } from '../utils/protected-content.js';
+import { clearPortfolioUnlock, getPortfolioContentKey } from './about.js';
 
-const ZADANIE_TOOLS = [
-  { emoji: '📢', label: 'Регулировчик',   href: 'tools/control/control.html'             },
-  { emoji: '⏱️', label: 'Планировчик',    href: 'tools/planner/planner.html'             },
-  { emoji: '🎲', label: 'Случайни групи', href: 'tools/random-groups/random-groups.html' },
-  { emoji: '⛶',  label: 'QR Code Генератор', href: 'tools/qr_code/qr_code.html'          },
-  { emoji: '⌨️', label: 'WPM',            href: 'tools/wpm/wpm.html'                     },
-  { emoji: '⏳', label: 'Таймер',         href: 'tools/timer/timer.html'                 },
-  { emoji: '🗝️', label: 'Шифър',          href: 'tools/cipher/cipher.html'               },
-  { emoji: '🌐', label: 'PockeTracer',    href: 'tools/pockeTracer/index.html'           },
-  { emoji: '📐', label: 'Чертожник',      href: 'tools/geometry/geometry.html'           },
-  { emoji: '🧮', label: 'Калкулатори',    href: 'tools/calculators/index.html'           },
-  { emoji: '🖱️', label: 'Хардуер в 3D',   href: 'tools/hardware/index.html'              }
-];
-
-const TRAINING_TOOLS = [
-  { img: 'portfolio/smartestIcon.webp',        alt: 'SmarTest',          label: 'СмарТест',        href: 'https://www.smartest.bg/', compactIcon: true },
-  { img: 'portfolio/googleClassroomIcon.webp', alt: 'Google Classroom',  label: 'Google Classroom', href: 'https://edu.google.com/workspace-for-education/products/classroom/', compactIcon: true },
-  { img: 'portfolio/prepodavameBgIcon.webp',     alt: 'Prepodavame.bg',    label: 'Prepodavame.bg',    href: 'https://prepodavame.bg/', compactIcon: true },
-  { img: 'portfolio/uchaSeIcon.webp',          alt: 'Ucha.se',           label: 'Уча.се',            href: 'https://ucha.se/', compactIcon: true },
-  { img: 'portfolio/dominoIcon.webp',          alt: 'Domino Pub.',       label: 'Изд. ДОМИНО',       href: 'https://ebook.domino.bg/', compactIcon: true },
-  { img: 'portfolio/smartdrawIcon.webp',       alt: 'SmartDraw',         label: 'SmartDraw',         href: 'https://www.smartdraw.com/', compactIcon: true },
-  { img: 'portfolio/sqliteOnlineIcon.webp',       alt: 'SQLite Online',     label: 'SQLite Online',     href: 'https://sqliteonline.com/', compactIcon: true },
-  { img: 'portfolio/logicLyIcon.webp',         alt: 'Logic.ly',          label: 'Logic.ly',          href: 'https://logic.ly/demo/', compactIcon: true },
-  { img: 'software/visualStudioCodeLogo.webp', alt: 'VS Code', label: 'VS Code', href: 'https://code.visualstudio.com/', compactIcon: true },
-  { img: 'portfolio/canvaIcon.webp', alt: 'Canva', label: 'Canva', href: 'https://www.canva.com/', compactIcon: true },
-  { img: 'software/pycharmLogo.webp', alt: 'PyCharm', label: 'PyCharm', href: 'https://www.jetbrains.com/pycharm/', compactIcon: true },
-  { img: 'portfolio/phpmyadminIcon.webp', alt: 'phpMyAdmin', label: 'phpMyAdmin', href: 'https://www.phpmyadmin.net/', compactIcon: true },
-  { img: 'portfolio/adobeIllustratorIcon.webp', alt: 'Adobe Illustrator', label: 'Adobe Illustrator', href: 'https://www.adobe.com/products/illustrator.html', compactIcon: true },
-  { img: 'portfolio/adobePhotoshopIcon.webp', alt: 'Adobe Photoshop', label: 'Adobe Photoshop', href: 'https://www.adobe.com/products/photoshop.html', compactIcon: true },
-  { img: 'portfolio/renderIcon.webp', alt: 'Render', label: 'Render', href: 'https://render.com/', compactIcon: true },
-  { img: 'portfolio/botpressIcon.webp', alt: 'Botpress', label: 'Botpress', href: 'https://botpress.com/', compactIcon: true },
-  { img: 'portfolio/notebooklmIcon.webp', alt: 'NotebookLM', label: 'NotebookLM', href: 'https://notebooklm.google.com/', compactIcon: true }
-];
-
-const SKILLS_PROG = [
-  'Microsoft Office', 'Google Workspace', 'HTML', 'CSS', 'GitHub',
-  'JavaScript', 'Python', 'SQL', 'Node.js', 'Express', 'Firebase',
-  'Java', 'C#', 'Hugging Face', '?'
-];
-
-function renderTrack(items: any, renderFn: any) {
-  const half = items.map(renderFn).join('');
-  return half + half;
-}
-
-function renderZadanieTool(t: any) {
-  return `
-    <a href="${t.href}" class="tool-item" target="_blank" rel="noopener">
-      <span class="tool-icon-main">${t.emoji}</span>
-      <span class="tool-label">${t.label}</span>
-    </a>`;
-}
-
-function renderTrainingTool(t: any) {
-  const src = resolveMediaUrl(t.img);
-  return `
-    <a href="${t.href}" class="tool-item" target="_blank" rel="noopener">
-      <span class="tool-icon-main"><img src="${src}" data-media-src="${t.img}" alt="${t.alt}"${t.compactIcon ? ' class="tool-icon-compact"' : ''} onerror="window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)"></span>
-      <span class="tool-label">${t.label}</span>
-    </a>`;
-}
-
-function renderSteps() {
-  return SKILLS_PROG.map((skill, index) => `
-    <div class="skill-step" style="--step: ${index};">
-      <i class="skill-step-person fas fa-person-walking" aria-hidden="true"></i>
-      <span class="skill-step-name">${skill}</span>
-    </div>`).join('');
-}
-
-export function renderPortfolioPage() {
-  const zadanieTrack = renderTrack(ZADANIE_TOOLS, renderZadanieTool);
-  const trainingTrack = renderTrack(TRAINING_TOOLS, renderTrainingTool);
-
-  return `
-    <div class="slider-container">
-      <div class="slider" id="portfolio-slider">
-        <div class="slide slide-0 active">
-          <div class="slide__bg"></div>
-          <div class="slide__content">
-            <div class="slide__text">
-              <h2 class="slide__text-heading">Иновативни подходи в ИТ</h2>
-              <p class="slide__text-desc">Учене чрез действие и интегриране на нови технологии в учебния процес.</p>
-              <a class="slide__text-link" href="tools/index.html?mode=portfolio">Инструменти</a>
-            </div>
-          </div>
-        </div>
-        <div class="slide slide-1">
-          <div class="slide__bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${resolveMediaUrl('portfolio/slider-Backgr.webp')}');"></div>
-          <div class="slide__content">
-            <div class="slide__text">
-              <h2 class="slide__text-heading">Изкуствен интелект</h2>
-              <p class="slide__text-desc">Workflows, Бази знания и персонализация на обучението.</p>
-              <a class="slide__text-link" href="https://cdn.botpress.cloud/webchat/v3.5/shareable.html?configUrl=https://files.bpcontent.cloud/2026/02/07/22/20260207220628-1RC10V1U.json" target="_blank" rel="noopener">Botbook</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="slider-controls">
-        <div class="slider-control left"><i class="fas fa-chevron-left"></i></div>
-        <div class="slider-control right"><i class="fas fa-chevron-right"></i></div>
-      </div>
-      <ul class="slider-pagi" id="portfolio-pagi"></ul>
-    </div>
-
-    <section class="home-section">
-      <div class="home-content">
-        <div class="main-portfolio-content teachers-intro-panel">
-          <div class="intro-header-centered">
-            <div class="portfolio-main-label">УЧИТЕЛСКО ПОРТФОЛИО</div>
-            <h2 class="teacher-name">МАРТИН ВАЛЕНТИНОВ БЯЛОВ</h2>
-            <blockquote class="teacher-motto" style="color: #f5762d;">~</blockquote>
-          </div>
-
-          <div class="profile-overview">
-            <div class="profile-summary-row">
-              <div class="profile-square-img">
-                <img src="${resolveMediaUrl('portfolio/profile.webp')}" data-media-src="portfolio/profile.webp" alt="Мартин Бялов" onerror="if(window.__portfolioMediaFallback && window.__portfolioMediaFallback(this)) return; this.style.display='none'">
-              </div>
-              <div class="profile-info-text">
-                <p class="teacher-role">Учител по ИТ</p>
-                <p class="teacher-experience">Години опит: <span role="img" aria-label="2">2️⃣</span></p>
-                <div class="profile-action-btn">
-                  <a href="#/experience" class="simple-exp-btn">Професионален опит <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="profile-steps">
-              <div class="skill-steps-scroll" role="region" aria-label="Стъпки в технологиите - превъртете хоризонтално" tabindex="0">
-                <div class="skill-steps" style="--last-step: ${SKILLS_PROG.length - 1};">${renderSteps()}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tools-carousel-section" id="tools">
-            <div class="tools-slider">
-              <div class="tools-track">${zadanieTrack}</div>
-            </div>
-            <div class="tools-slider training-slider">
-              <div class="tools-track training-track">${trainingTrack}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
+export async function renderPortfolioPage(): Promise<string | null> {
+  const key = getPortfolioContentKey();
+  if (!key) return null;
+  try {
+    return await decryptProtectedHtml(PORTFOLIO_BLOB, key);
+  } catch {
+    clearPortfolioUnlock();
+    return null;
+  }
 }
 
 // Portfolio slider

@@ -53,8 +53,8 @@ function gateLockRemainingMs() {
 
 let pendingGateSuccess: any = null;
 
-function unlockGate() {
-  try { sessionStorage.setItem(GATE_STORAGE_KEY, '1'); } catch (err) {}
+function unlockGate(contentKey: string) {
+  try { sessionStorage.setItem(GATE_STORAGE_KEY, contentKey); } catch (err) {}
   clearGateAttempts();
   closeGate();
   const next = pendingGateSuccess;
@@ -96,9 +96,9 @@ function portfolioVerifyUrl() {
   return isLocalDevelopment() ? '/api/portfolio/verify' : PORTFOLIO_WORKER_VERIFY_URL;
 }
 
-async function verifyGateCodeRemotely(code: string) {
+async function verifyGateCodeRemotely(code: string): Promise<{ status: 'accepted'; contentKey: string } | { status: 'rate-limited' | 'rejected' | 'unavailable' }> {
   const verifyUrl = portfolioVerifyUrl();
-  if (!verifyUrl) return 'unavailable';
+  if (!verifyUrl) return { status: 'unavailable' };
   try {
     const res = await fetch(verifyUrl, {
       method: 'POST',
@@ -107,14 +107,17 @@ async function verifyGateCodeRemotely(code: string) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code }),
     });
-    if (res.status === 429) return 'rate-limited';
+    if (res.status === 429) return { status: 'rate-limited' };
     // 403 means wrong code from Worker; any other non-200 means the check could not be made
-    if (res.status === 403) return 'rejected';
-    if (res.status !== 200) return 'unavailable';
+    if (res.status === 403) return { status: 'rejected' };
+    if (res.status !== 200) return { status: 'unavailable' };
     const data = await res.json().catch(() => ({}));
-    return data && data.success ? 'accepted' : 'rejected';
+    if (data && data.success && typeof data.contentKey === 'string' && data.contentKey.trim()) {
+      return { status: 'accepted', contentKey: data.contentKey.trim() };
+    }
+    return { status: 'unavailable' };
   } catch (err) {
-    return 'unavailable';
+    return { status: 'unavailable' };
   }
 }
 
@@ -127,12 +130,21 @@ function failGateCode() {
   resetGateInputs();
 }
 
-export function isPortfolioUnlocked() {
+export function getPortfolioContentKey() {
   try {
-    return sessionStorage.getItem(GATE_STORAGE_KEY) === '1';
+    const key = sessionStorage.getItem(GATE_STORAGE_KEY);
+    return key && key.length > 10 ? key : null;
   } catch (err) {
-    return false;
+    return null;
   }
+}
+
+export function clearPortfolioUnlock() {
+  try { sessionStorage.removeItem(GATE_STORAGE_KEY); } catch (err) {}
+}
+
+export function isPortfolioUnlocked() {
+  return Boolean(getPortfolioContentKey());
 }
 
 export function renderAboutPage() {
@@ -215,16 +227,16 @@ async function tryGateCode() {
   if (okBtn) okBtn.disabled = true;
   try {
     const remote = await verifyGateCodeRemotely(code);
-    if (remote === 'accepted') {
-      unlockGate();
+    if (remote.status === 'accepted') {
+      unlockGate(remote.contentKey);
       return;
     }
-    if (remote === 'rate-limited') {
+    if (remote.status === 'rate-limited') {
       showGateError('Твърде много опити към сървъра. Опитайте по-късно.');
       resetGateInputs();
       return;
     }
-    if (remote === 'rejected') {
+    if (remote.status === 'rejected') {
       failGateCode();
       return;
     }

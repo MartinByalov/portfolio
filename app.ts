@@ -322,14 +322,15 @@ async function route() {
       requestAnimationFrame(() => Home.initLandingPage());
     } else if (parts[0] === 'portfolio') {
       // Portfolio access control
-      if (!About.isPortfolioUnlocked()) {
+      const portfolioHtml = await Portfolio.renderPortfolioPage();
+      if (!portfolioHtml) {
         location.hash = '#/about';
         return;
       }
       body.classList.add('portfolio-mode');
       Header.setTitle('Учителско портфолио', 'fa-solid fa-graduation-cap');
       document.title = 'Учителско портфолио';
-      viewRoot.innerHTML = Portfolio.renderPortfolioPage();
+      viewRoot.innerHTML = portfolioHtml;
       requestAnimationFrame(() => Portfolio.initPortfolioPage());
     } else if (parts[0] === 'about') {
       body.classList.add('about-mode');
@@ -349,14 +350,15 @@ async function route() {
       location.replace('tools/pockeTracer/index.html');
       return;
     } else if (parts[0] === 'experience') {
-      if (!About.isPortfolioUnlocked()) {
+      const experienceHtml = await Experience.renderExperiencePage();
+      if (!experienceHtml) {
         location.hash = '#/about';
         return;
       }
       body.classList.add('portfolio-mode');
       Header.setTitle('Професионален опит', 'fa-solid fa-briefcase');
       document.title = 'Професионален опит';
-      viewRoot.innerHTML = Experience.renderExperiencePage();
+      viewRoot.innerHTML = experienceHtml;
     } else if (parts[0] === 'lesson' && parts[1] && parts[2]) {
       Header.setTitle('Урок', 'fa-solid fa-file-lines');
       document.title = 'Урок';

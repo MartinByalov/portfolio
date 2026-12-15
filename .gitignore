@@ -13,6 +13,7 @@ worker/
 # Local teaching materials - never published to GitHub
 /presentations/
 /methodics/
+/private/
 
 # Internal project files - methodology and prompts, never published to GitHub
 GUIDELINES.md

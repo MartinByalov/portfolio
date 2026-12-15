@@ -135,14 +135,14 @@ test('the globe viewer: its data, the packages of the ten zones and Three.js r16
     assert.equal(manifest.mode, 'globe');
     assert.deepEqual(manifest.bounds.center.map((value: any) => Math.round(value * 100) / 100), item.center);
   }
-  const three = readFileSync(new URL('../assets/blog/globe/three/three.module.js', import.meta.url), 'utf8');
+  const three = readFileSync(new URL('../experiences/blog/globe/three/three.module.js', import.meta.url), 'utf8');
   assert.match(three, /const REVISION = '165'/);
-  const loader = readFileSync(new URL('../assets/blog/globe/scripts/runtime/globe-zone-loader.js', import.meta.url), 'utf8');
+  const loader = readFileSync(new URL('../experiences/blog/globe/scripts/runtime/globe-zone-loader.js', import.meta.url), 'utf8');
   assert.match(loader, /from '\.\.\/\.\.\/three\/three\.module\.js'/);
-  assert.match(readFileSync(new URL('../assets/blog/globe/three/TrackballControls.js', import.meta.url), 'utf8'), /from '\.\/three\.module\.js'/);
+  assert.match(readFileSync(new URL('../experiences/blog/globe/three/TrackballControls.js', import.meta.url), 'utf8'), /from '\.\/three\.module\.js'/);
   for (const chip of [...html.matchAll(/data-zone="(\d+)"/g)]) assert.ok(Number(chip[1]) <= 10);
   assert.equal((html.match(/class="gv-chip" data-zone=/g) || []).length, 10 + 11, 'ten zones in the first viewer, ten and the globe in the last');
-  const navigation = readFileSync(new URL('../assets/blog/globe/scripts/focus-navigation.js', import.meta.url), 'utf8');
+  const navigation = readFileSync(new URL('../experiences/blog/globe/scripts/focus-navigation.js', import.meta.url), 'utf8');
   assert.match(navigation, /from '\.\.\/three\/three\.module\.js'/);
   assert.match(navigation, /controls\.mouseButtons\.LEFT=THREE\.MOUSE\.ROTATE/, 'the navigation of the project');
 });

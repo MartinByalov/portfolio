@@ -1,0 +1,12 @@
+# Exclude vendored third-party libraries and standalone compiled bundles from GitHub language stats
+scripts/three/** linguist-vendored
+experiences/blog/** linguist-vendored
+experiences/ants/assets/** linguist-vendored
+experiences/distance-velocity-time/suica.min.js linguist-vendored
+experiences/gallery/js/** linguist-vendored
+experiences/triangle-game/** linguist-vendored
+tools/lesson-studio/assets/** linguist-vendored
+tools/lesson-studio/ffmpeg/** linguist-vendored
+tools/lesson-studio/public/ffmpeg/** linguist-vendored
+tools/wpm/lib/** linguist-vendored
+tools/math-map/** linguist-vendored

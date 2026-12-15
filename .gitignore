@@ -4,26 +4,18 @@ node_modules/
 /dist/
 
 .env
-.env.example
 uploads/
 # Cloudflare Worker: code, secrets and local cache stay on this computer
 worker/
 .wrangler/
 
 # Local teaching materials - never published to GitHub
-/presentations/
 /methodics/
 /private/
 
 # Internal project files - methodology and prompts, never published to GitHub
 GUIDELINES.md
-LESSON_GUIDELINES.md
-PRESENTATION_GUIDELINES.md
-PROFILE_LESSON_GUIDELINES.md
 GLOSSARY_PROMPTS.md
-CLAUDE.md
-RULES_CONTRACT.md
-handoff.md
 interactions.json
 .agents/
 .claude/

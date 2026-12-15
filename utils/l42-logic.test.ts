@@ -74,7 +74,7 @@ describe('Grade 8 Lesson 4.2 - Machine Learning & Deepfake Logic & Schema Tests'
   });
 
   it('4. Lesson 4.2 JSON strictly follows GUIDELINES.md (subsections, image-placeholders, 2x2 concept-media-grid, callout-highlight-box, top-level tags)', () => {
-    const lessonPath = path.resolve('lessons/it-8/it-8-4-2.json');
+    const lessonPath = path.resolve('curriculum/lessons/it-8/it-8-4-2.json');
     const raw = fs.readFileSync(lessonPath, 'utf-8');
     const json = JSON.parse(raw);
 

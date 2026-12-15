@@ -119,7 +119,7 @@ test('Section 3: computeArtbreederRender and HALLUCINATION_CLAIMS remain valid',
 });
 
 test('Lesson JSON it-8-4-3.json is valid and has no em/en dashes or banned lab prefixes', () => {
-  const raw = fs.readFileSync(path.resolve('lessons/it-8/it-8-4-3.json'), 'utf8');
+  const raw = fs.readFileSync(path.resolve('curriculum/lessons/it-8/it-8-4-3.json'), 'utf8');
   assert.equal(raw.includes('—'), false, 'Should not contain em-dash');
   assert.equal(raw.includes('–'), false, 'Should not contain en-dash');
   assert.equal(raw.includes('Интерактивна лаборатория:'), false);

@@ -14,6 +14,10 @@
   "include": [
     "*.ts",
     "components/**/*.ts",
+    "experiences/equal-triangles/scripts.ts",
+    "experiences/foly/js/**/*.ts",
+    "experiences/morphemes/js/pointer.ts",
+    "experiences/zaednovchas/day-six-highlight.ts",
     "layout/**/*.ts",
     "renderer/**/*.ts",
     "scripts/accessibility-widget.ts",

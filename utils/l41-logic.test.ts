@@ -77,8 +77,8 @@ test('AI Domains & Privacy Shield Simulator logic: calculates exposure score and
   assert.ok(highRisk.feedCards.some((c) => c.title.includes('€')));
 });
 
-test('Canonical GUIDELINES.md validation for lessons/it-8/it-8-4-1.json', () => {
-  const filePath = path.resolve(process.cwd(), 'lessons/it-8/it-8-4-1.json');
+test('Canonical GUIDELINES.md validation for curriculum/lessons/it-8/it-8-4-1.json', () => {
+  const filePath = path.resolve(process.cwd(), 'curriculum/lessons/it-8/it-8-4-1.json');
   const raw = fs.readFileSync(filePath, 'utf-8');
 
   assert.equal(raw.includes('—'), false, 'File must not contain em-dash (—)');

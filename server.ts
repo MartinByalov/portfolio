@@ -227,9 +227,9 @@ express.static.mime.define({
 });
 
 // Serve static assets from lesson directories
-app.use('/lessons', express.static(path.join(__dirname, 'lessons')));
+app.use('/lessons', express.static(path.join(__dirname, 'curriculum', 'lessons')));
 app.use('/it-8-2-5', express.static(path.join(__dirname, 'it-8-2-5')));
-app.use('/it-8-2-5', express.static(path.join(__dirname, 'lessons', 'it-8', 'it-8-2-5')));
+app.use('/it-8-2-5', express.static(path.join(__dirname, 'curriculum', 'lessons', 'it-8', 'it-8-2-5')));
 // Keep the legacy root URL working for links that predate the tools directory.
 app.get('/inv.html', (req, res) => {
   res.redirect('/tools/inv.html');

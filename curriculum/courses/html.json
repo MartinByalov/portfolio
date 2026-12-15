@@ -1,0 +1,133 @@
+{
+  "id": "html",
+  "title": "HTML/CSS",
+  "links": [
+    {
+      "label": "Онлайн компилатор",
+      "url": "tools/compiler/index.html",
+      "icon": "fas fa-code"
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Как работи уебът",
+      "lessons": [
+        {
+          "id": "html-1-1",
+          "title": "1.1 Въведение в HTML, CSS и JavaScript",
+          "lessonPath": "curriculum/lessons/html/html-1-1.json"
+        },
+        {
+          "id": "html-1-2",
+          "title": "1.2 Статични и динамични уеб сайтове",
+          "lessonPath": "curriculum/lessons/html/html-1-2.json"
+        },
+        {
+          "id": "html-1-3",
+          "title": "1.3 Домейн, DNS, хостинг и браузър",
+          "lessonPath": "curriculum/lessons/html/html-1-3.json"
+        }
+      ]
+    },
+    {
+      "title": "2. Въведение в HTML",
+      "lessons": [
+        {
+          "id": "html-2-1",
+          "title": "2.1 Скелет на HTML документ",
+          "lessonPath": "curriculum/lessons/html/html-2-1.json"
+        },
+        {
+          "id": "html-2-2",
+          "title": "2.2 Заглавия, параграфи и списъци",
+          "lessonPath": "curriculum/lessons/html/html-2-2.json"
+        }
+      ]
+    },
+    {
+      "title": "3. Въведение в CSS",
+      "lessons": [
+        {
+          "id": "html-3-1",
+          "title": "3.1 CSS синтаксис и начини за включване",
+          "lessonPath": "curriculum/lessons/html/html-3-1.json"
+        }
+      ]
+    },
+    {
+      "title": "4. Още HTML тагове",
+      "lessons": [
+        {
+          "id": "html-4-1",
+          "title": "4.1 Линкове, изображения и навигация",
+          "lessonPath": "curriculum/lessons/html/html-4-1.json"
+        },
+        {
+          "id": "html-4-2",
+          "title": "4.2 Семантични контейнери и форми",
+          "lessonPath": "curriculum/lessons/html/html-4-2.json"
+        }
+      ]
+    },
+    {
+      "title": "5. CSS свойства за текст и визия",
+      "lessons": [
+        {
+          "id": "html-5-1",
+          "title": "5.1 Текст, фон, рамки и ефекти",
+          "lessonPath": "curriculum/lessons/html/html-5-1.json"
+        }
+      ]
+    },
+    {
+      "title": "6. Още CSS селектори",
+      "lessons": [
+        {
+          "id": "html-6-1",
+          "title": "6.1 Комбинирани селектори и CSS променливи",
+          "lessonPath": "curriculum/lessons/html/html-6-1.json"
+        }
+      ]
+    },
+    {
+      "title": "7. CSS подредба",
+      "lessons": [
+        {
+          "id": "html-7-1",
+          "title": "7.1 Box Model - кутиен модел",
+          "lessonPath": "curriculum/lessons/html/html-7-1.json"
+        },
+        {
+          "id": "html-7-2",
+          "title": "7.2 Flexbox - едноизмерна наредба",
+          "lessonPath": "curriculum/lessons/html/html-7-2.json"
+        },
+        {
+          "id": "html-7-3",
+          "title": "7.3 CSS Grid и адаптивен дизайн",
+          "lessonPath": "curriculum/lessons/html/html-7-3.json"
+        }
+      ]
+    },
+    {
+      "title": "8. Проект TechParts (JavaScript и публикуване)",
+      "lessons": [
+        {
+          "id": "html-8-1",
+          "title": "8.1 JavaScript: DOM и събития",
+          "lessonPath": "curriculum/lessons/html/html-8-1.json"
+        },
+        {
+          "id": "html-8-2",
+          "title": "8.2 Каталог от данни: филтър, количка и форма",
+          "lessonPath": "curriculum/lessons/html/html-8-2.json"
+        },
+        {
+          "id": "html-8-3",
+          "title": "8.3 Сглобяване и публикуване на сайта",
+          "lessonPath": "curriculum/lessons/html/html-8-3.json"
+        }
+      ]
+    }
+  ]
+}

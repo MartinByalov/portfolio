@@ -43,7 +43,7 @@ async function loadTerms() {
   }
 
   try {
-    const catalogRes = await fetch('data/catalog.json');
+    const catalogRes = await fetch('curriculum/catalog.json');
     if (!catalogRes.ok) return TERMS;
     const catContentType = catalogRes.headers.get('content-type') || '';
     if (catContentType.includes('text/html')) return TERMS;
@@ -53,7 +53,7 @@ async function loadTerms() {
 
     for (const courseId of knownCourses) {
       try {
-        const courseRes = await fetch(`data/courses/${courseId}.json`);
+        const courseRes = await fetch(`curriculum/courses/${courseId}.json`);
         if (!courseRes.ok) continue;
         const courseContentType = courseRes.headers.get('content-type') || '';
         if (courseContentType.includes('text/html')) continue;

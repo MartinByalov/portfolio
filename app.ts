@@ -50,7 +50,7 @@ let pendingView: SavedView | null = null;
 
 async function getCatalog() {
   if (!catalogCache) {
-    const res = await fetch('data/catalog.json');
+    const res = await fetch('curriculum/catalog.json');
     if (!res.ok) {
       throw new Error('Неуспешно зареждане на каталога.');
     }
@@ -64,7 +64,7 @@ async function getCatalog() {
 }
 
 async function getCourse(courseId: string): Promise<Course> {
-  const res = await fetch(`data/courses/${courseId}.json`);
+  const res = await fetch(`curriculum/courses/${courseId}.json`);
   if (!res.ok) {
     throw new Error(`Курсът "${courseId}" не е намерен.`);
   }

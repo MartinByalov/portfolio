@@ -1,30 +1,39 @@
 // Investment calculator engine
 
+(function() {
 document.addEventListener("DOMContentLoaded", () => {
     // DOM Elements
-    const initDepositIn = document.getElementById("initDeposit");
-    const monthlyDepositIn = document.getElementById("monthlyDeposit");
-    const annualReturnIn = document.getElementById("annualReturn");
-    const returnSlider = document.getElementById("returnSlider");
-    const yearsIn = document.getElementById("years");
-    const yearsSlider = document.getElementById("yearsSlider");
-    const compoundFreqSelect = document.getElementById("compoundFreq");
-    const inflationRateIn = document.getElementById("inflationRate");
+    const initDepositIn = document.getElementById("initDeposit") as HTMLInputElement;
+    const monthlyDepositIn = document.getElementById("monthlyDeposit") as HTMLInputElement;
+    const annualReturnIn = document.getElementById("annualReturn") as HTMLInputElement;
+    const returnSlider = document.getElementById("returnSlider") as HTMLInputElement;
+    const yearsIn = document.getElementById("years") as HTMLInputElement;
+    const yearsSlider = document.getElementById("yearsSlider") as HTMLInputElement;
+    const compoundFreqSelect = document.getElementById("compoundFreq") as HTMLSelectElement;
+    const inflationRateIn = document.getElementById("inflationRate") as HTMLInputElement;
 
-    const resTotalEl = document.getElementById("resTotal");
-    const resInterestEl = document.getElementById("resInterest");
-    const resInterestPercentEl = document.getElementById("resInterestPercent");
-    const resPrincipalEl = document.getElementById("resPrincipal");
-    const resRealTotalEl = document.getElementById("resRealTotal");
+    const resTotalEl = document.getElementById("resTotal")!;
+    const resInterestEl = document.getElementById("resInterest")!;
+    const resInterestPercentEl = document.getElementById("resInterestPercent")!;
+    const resPrincipalEl = document.getElementById("resPrincipal")!;
+    const resRealTotalEl = document.getElementById("resRealTotal")!;
 
-    const growthChartSvg = document.getElementById("growthChart");
-    const growthTableBody = document.querySelector("#growthTable tbody");
-    const btnExportCsv = document.getElementById("btnExportCsv");
+    const growthChartSvg = document.getElementById("growthChart")!;
+    const growthTableBody = document.querySelector("#growthTable tbody")!;
+    const btnExportCsv = document.getElementById("btnExportCsv")!;
 
-    let currentYearlyData = [];
+    interface YearlyRow {
+        year: number;
+        totalInvested: number;
+        yearInterest: number;
+        cumulativeInterest: number;
+        balance: number;
+    }
+
+    let currentYearlyData: YearlyRow[] = [];
 
     // yearly return (%) and horizon (years) of the three ready plans
-    const PRESETS = { savings: [4, 5], index: [8, 15], aggressive: [12, 20] };
+    const PRESETS: Record<string, [number, number]> = { savings: [4, 5], index: [8, 15], aggressive: [12, 20] };
 
     // Sync sliders and inputs
     annualReturnIn.addEventListener("input", () => {
@@ -51,17 +60,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Preset buttons
-    document.querySelectorAll(".preset-btn").forEach(btn => {
+    document.querySelectorAll<HTMLElement>(".preset-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-            const [rate, horizon] = PRESETS[btn.dataset.preset];
-            annualReturnIn.value = returnSlider.value = rate;
-            yearsIn.value = yearsSlider.value = horizon;
+            const preset = PRESETS[btn.dataset.preset || ""];
+            if (!preset) return;
+            const [rate, horizon] = preset;
+            annualReturnIn.value = returnSlider.value = String(rate);
+            yearsIn.value = yearsSlider.value = String(horizon);
             recalculate();
         });
     });
 
     // Formatting helper
-    function fmt(num) {
+    function fmt(num: number) {
         return Math.round(num).toLocaleString("bg-BG") + " €";
     }
 
@@ -76,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let balance = initial;
         let totalInvested = initial;
         let cumulativeInterest = 0;
-        const yearlyData = [];
+        const yearlyData: YearlyRow[] = [];
 
         for (let y = 1; y <= years; y++) {
             const startYearBalance = balance;
@@ -108,11 +119,13 @@ document.addEventListener("DOMContentLoaded", () => {
         currentYearlyData = yearlyData;
 
         // a plan stays chosen only while the fields hold its values
-        document.querySelectorAll(".preset-btn").forEach(btn => {
-            const [r, h] = PRESETS[btn.dataset.preset];
+        document.querySelectorAll<HTMLElement>(".preset-btn").forEach(btn => {
+            const preset = PRESETS[btn.dataset.preset || ""];
+            if (!preset) return;
+            const [r, h] = preset;
             const chosen = parseFloat(annualReturnIn.value) === r && parseInt(yearsIn.value, 10) === h;
             btn.classList.toggle("active", chosen);
-            btn.setAttribute("aria-pressed", chosen);
+            btn.setAttribute("aria-pressed", String(chosen));
         });
 
         // Metrics output
@@ -131,12 +144,13 @@ document.addEventListener("DOMContentLoaded", () => {
         renderTable(yearlyData);
     }
 
-    function renderChart(data) {
+    function renderChart(data: YearlyRow[]) {
         if (!data || data.length === 0) return;
 
         // drawn at the real size of the box, so the labels are never stretched
-        const width = growthChartSvg.parentElement.clientWidth || 800;
-        const height = growthChartSvg.parentElement.clientHeight || 300;
+        const parent = growthChartSvg.parentElement!;
+        const width = parent.clientWidth || 800;
+        const height = parent.clientHeight || 300;
         growthChartSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
         const padding = { top: 20, right: 20, bottom: 35, left: 65 };
         const chartW = width - padding.left - padding.right;
@@ -190,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
         growthChartSvg.innerHTML = svgHtml;
     }
 
-    function renderTable(data) {
+    function renderTable(data: YearlyRow[]) {
         growthTableBody.innerHTML = "";
         data.forEach(d => {
             const tr = document.createElement("tr");
@@ -224,8 +238,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // the box changes with the window and when the site header and sidebar are added around the tool
-    new ResizeObserver(() => renderChart(currentYearlyData)).observe(growthChartSvg.parentElement);
+    new ResizeObserver(() => renderChart(currentYearlyData)).observe(growthChartSvg.parentElement!);
 
     // Initial calculation
     recalculate();
 });
+})();

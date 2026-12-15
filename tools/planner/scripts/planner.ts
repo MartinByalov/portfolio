@@ -1,48 +1,74 @@
+// Lesson timeline planner controller
+
+declare const XLSX: any;
+
+(function() {
 console.log("~ Clean code, clear mind. - ø");
-let appContainer;
-let controlPanel;
-let lessonTopicInput;
-let lessonSelectDropdown;
-let mainTimerDisplay;
-let startBtn;
-let endLessonBtn;
-let timelineContainer;
-let addActivityBtn;
-let timelineProgress;
-let victoryTrophyDisplay;
-let activityModal;
-let modalTitle;
-let activityTemplateSelect;
-let activityTitleInput;
-let activityDurationInput;
-let activityLinkInput;
-let activityImageInput;
-let imageUploadInput;
-let modalSaveBtn;
-let modalCancelBtn;
-let imageUploadButtonContainer;
-let lightbox;
-let lightboxImg;
-let lightboxCloseBtn;
-let importPlanBtn;
-let fileInput;
-let downloadTemplateBtn;
-let startSound;
-let activityCompleteSound;
-let lessonCompleteSound;
-let scheduleData = [
+
+interface ScheduleActivity {
+    title: string;
+    duration: number;
+    linkUrl: string;
+    imageUrl: string;
+    status: 'pending' | 'current' | 'done';
+    side: 'left' | 'right';
+}
+
+interface ImportedLesson {
+    lessonTopic: string;
+    scheduleData: ScheduleActivity[];
+}
+
+let appContainer!: HTMLElement;
+let controlPanel!: HTMLElement | null;
+let lessonTopicInput!: HTMLInputElement;
+let lessonSelectDropdown!: HTMLSelectElement | null;
+let mainTimerDisplay!: HTMLElement;
+let startBtn!: HTMLButtonElement;
+let endLessonBtn!: HTMLButtonElement | null;
+let timelineContainer!: HTMLElement;
+let addActivityBtn!: HTMLElement | null;
+let timelineProgress!: HTMLElement | null;
+let victoryTrophyDisplay!: HTMLElement | null;
+let activityModal!: HTMLElement;
+let modalTitle!: HTMLElement;
+let activityTemplateSelect!: HTMLSelectElement;
+let activityTitleInput!: HTMLInputElement;
+let activityDurationInput!: HTMLInputElement;
+let activityLinkInput!: HTMLInputElement;
+let activityImageInput!: HTMLInputElement;
+let imageUploadInput!: HTMLInputElement | null;
+let modalSaveBtn!: HTMLElement | null;
+let modalCancelBtn!: HTMLElement | null;
+let imageUploadButtonContainer!: HTMLButtonElement;
+let lightbox!: HTMLElement;
+let lightboxImg!: HTMLImageElement;
+let lightboxCloseBtn!: HTMLElement | null;
+let importPlanBtn!: HTMLElement | null;
+let fileInput!: HTMLInputElement;
+let downloadTemplateBtn!: HTMLElement | null;
+let startSound!: HTMLAudioElement | null;
+let activityCompleteSound!: HTMLAudioElement | null;
+let lessonCompleteSound!: HTMLAudioElement | null;
+let helpBtn: HTMLElement | null = null;
+let helpPanel: HTMLElement | null = null;
+let helpOverlay: HTMLElement | null = null;
+let closeHelpBtn: HTMLElement | null = null;
+
+let scheduleData: ScheduleActivity[] = [
     { title: 'Начална дейност', duration: 5, linkUrl: '', imageUrl: '', status: 'pending', side: 'right' },
 ];
-let importedLessons = [];
+let importedLessons: ImportedLesson[] = [];
 let totalDurationSeconds = 0;
-let mainTimerInterval;
+let mainTimerInterval: number | null = null;
 let elapsedTimeSeconds = 0;
 let isRunning = false;
 let currentActivityIndex = -1;
-let editActivityIndex = null;
-let draggedItem = null;
-let dragOverTargetIndex = null;
-const ACTIVITY_TEMPLATES = {
+let editActivityIndex: number | null = null;
+let draggedItem: HTMLElement | null = null;
+let dragOverTargetIndex: number | null = null;
+
+const ACTIVITY_TEMPLATES: Record<string, { title: string; duration: number; imageUrl: string }> = {
     'exercise': {
         title: 'Упражнение',
         duration: 5,
@@ -64,25 +90,30 @@ const ACTIVITY_TEMPLATES = {
         imageUrl: '',
     }
 };
-function playNotificationSound(sound) {
+
+function playNotificationSound(sound: HTMLAudioElement | null) {
     if (sound) {
         sound.currentTime = 0;
         sound.play().catch(e => console.error("Could not play sound:", e));
     }
 }
-function formatTime(totalSeconds) {
+
+function formatTime(totalSeconds: number) {
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = Math.floor(totalSeconds % 60);
     return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 }
+
 function calculateTotalDuration() {
     totalDurationSeconds = Math.round(scheduleData.reduce((total, activity) => total + (activity.duration * 60), 0));
     updateMainTimerDisplay();
 }
+
 function updateMainTimerDisplay() {
     const remaining = totalDurationSeconds - elapsedTimeSeconds;
     mainTimerDisplay.textContent = formatTime(remaining < 0 ? 0 : remaining);
 }
+
 function updateProgressDisplay() {
     const timelineProgressEl = document.getElementById('timeline-progress');
     const timelineContainerEl = document.getElementById('timeline-container-centered');
@@ -94,7 +125,7 @@ function updateProgressDisplay() {
     }
     let progressHeight = 0;
     let accumulatedTime = 0;
-    const cardWrappers = timelineContainerEl.querySelectorAll('.timeline-item-wrapper');
+    const cardWrappers = timelineContainerEl.querySelectorAll<HTMLElement>('.timeline-item-wrapper');
     for (let i = 0; i < scheduleData.length; i++) {
         const activity = scheduleData[i];
         const activityDurationSec = activity.duration * 60;
@@ -122,6 +153,7 @@ function updateProgressDisplay() {
     }
     timelineProgressEl.style.height = `${progressHeight}px`;
 }
+
 function startTimer() {
     if (isRunning) return;
     if (scheduleData.length === 0) {
@@ -156,21 +188,24 @@ function startTimer() {
         }
     }
     renderSchedule();
-    mainTimerInterval = setInterval(() => {
+    mainTimerInterval = window.setInterval(() => {
         elapsedTimeSeconds++;
         updateMainTimerDisplay();
         updateProgressDisplay();
         updateTimelineInfo();
         checkActivityCompletion();
         if (elapsedTimeSeconds >= totalDurationSeconds) {
-            clearInterval(mainTimerInterval);
+            if (mainTimerInterval !== null) window.clearInterval(mainTimerInterval);
+            mainTimerInterval = null;
             finishLesson();
         }
     }, 1000);
 }
+
 function pauseTimer() {
     if (!isRunning) return;
-    clearInterval(mainTimerInterval);
+    if (mainTimerInterval !== null) window.clearInterval(mainTimerInterval);
+    mainTimerInterval = null;
     isRunning = false;
     updateTimelineRunningClass();
     startBtn.textContent = 'СТАРТ';
@@ -184,6 +219,7 @@ function pauseTimer() {
     }
     renderSchedule();
 }
+
 function toggleTimer() {
     if (isRunning) {
         pauseTimer();
@@ -191,8 +227,10 @@ function toggleTimer() {
         startTimer();
     }
 }
+
 function resetLesson() {
-    clearInterval(mainTimerInterval);
+    if (mainTimerInterval !== null) window.clearInterval(mainTimerInterval);
+    mainTimerInterval = null;
     elapsedTimeSeconds = 0;
     currentActivityIndex = -1;
     isRunning = false;
@@ -225,6 +263,7 @@ function resetLesson() {
     renderSchedule();
     updateProgressDisplay();
 }
+
 function checkActivityCompletion() {
     if (currentActivityIndex < 0 || currentActivityIndex >= scheduleData.length) return;
     const activity = scheduleData[currentActivityIndex];
@@ -243,6 +282,7 @@ function checkActivityCompletion() {
         completeActivity(currentActivityIndex);
     }
 }
+
 function updateTimelineInfo() {
     const elapsedTimeInfo = document.getElementById('elapsed-time-info');
     const remainingTimeInfo = document.getElementById('remaining-time-info');
@@ -252,7 +292,8 @@ function updateTimelineInfo() {
     if (elapsedTimeInfo) elapsedTimeInfo.textContent = `${elapsedMinutes} мин.`;
     if (remainingTimeInfo) remainingTimeInfo.textContent = `${remainingMinutes} мин.`;
 }
-function completeActivity(index) {
+
+function completeActivity(index: number) {
     if (index < 0 || index >= scheduleData.length) return;
     playNotificationSound(activityCompleteSound);
     let timeAtEndOfActivity = 0;
@@ -282,7 +323,8 @@ function completeActivity(index) {
         scheduleData[currentActivityIndex].status = 'current';
         if (isRunning) playNotificationSound(startSound);
     } else {
-        clearInterval(mainTimerInterval);
+        if (mainTimerInterval !== null) window.clearInterval(mainTimerInterval);
+        mainTimerInterval = null;
         finishLesson();
         return;
     }
@@ -290,8 +332,10 @@ function completeActivity(index) {
     updateMainTimerDisplay();
     updateProgressDisplay();
 }
+
 function finishLesson() {
-    clearInterval(mainTimerInterval);
+    if (mainTimerInterval !== null) window.clearInterval(mainTimerInterval);
+    mainTimerInterval = null;
     isRunning = false;
     updateTimelineRunningClass();
     currentActivityIndex = -1;
@@ -322,12 +366,14 @@ function finishLesson() {
     updateMainTimerDisplay();
     updateProgressDisplay();
 }
-function toggleActivitySide(index) {
+
+function toggleActivitySide(index: number) {
     if (index < 0 || index >= scheduleData.length) return;
     const currentSide = scheduleData[index].side;
     scheduleData[index].side = currentSide === 'left' ? 'right' : 'left';
     renderSchedule();
 }
+
 function renderSchedule() {
     if (!timelineContainer) return;
     updateTimelineRunningClass();
@@ -356,11 +402,11 @@ function renderSchedule() {
     scheduleData.forEach((activity, index) => {
         const wrapper = document.createElement('div');
         wrapper.className = `timeline-item-wrapper ${activity.side}-side`;
-        wrapper.setAttribute('data-index', index);
+        wrapper.setAttribute('data-index', String(index));
         wrapper.setAttribute('draggable', isRunning ? 'false' : 'true');
         const item = document.createElement('div');
         item.className = `timeline-content ${activity.status}-activity ${activity.imageUrl ? '' : 'no-image'}`;
-        item.setAttribute('data-index', index);
+        item.setAttribute('data-index', String(index));
         const header = document.createElement('div');
         header.className = 'timeline-header';
         const titleArea = document.createElement('div');
@@ -409,7 +455,7 @@ function renderSchedule() {
         item.appendChild(controls);
         const contentArea = document.createElement('div');
         contentArea.className = 'content-area';
-        let displayImageUrl = activity.imageUrl;
+        const displayImageUrl = activity.imageUrl;
         if (displayImageUrl) {
             const imageContainer = document.createElement('div');
             imageContainer.className = 'image-container';
@@ -424,17 +470,17 @@ function renderSchedule() {
         item.appendChild(contentArea);
         const bottomControls = document.createElement('div');
         bottomControls.className = 'activity-bottom-controls';
-        
+
         const durationText = document.createElement('span');
         durationText.className = 'activity-plan-text';
         durationText.textContent = `Продължителност: ${activity.duration} мин.`;
         bottomControls.appendChild(durationText);
-        
+
         // Timer display placement
         const timerDisplay = document.createElement('span');
         timerDisplay.id = `timer-display-${index}`;
         timerDisplay.className = `activity-timer-display ${activity.status}-timer`;
-        
+
         if (activity.status === 'current') {
             let activitiesBeforeCurrentTime = 0;
             for (let i = 0; i < index; i++) {
@@ -443,15 +489,12 @@ function renderSchedule() {
             const timeInCurrentActivity = elapsedTimeSeconds - activitiesBeforeCurrentTime;
             const remainingTime = (activity.duration * 60) - timeInCurrentActivity;
             timerDisplay.textContent = formatTime(remainingTime < 0 ? 0 : remainingTime);
-        } else if (activity.status === 'done') {
-            // Show duration instead of completed label
-            timerDisplay.textContent = formatTime(activity.duration * 60);
         } else {
             timerDisplay.textContent = formatTime(activity.duration * 60);
         }
-        
+
         bottomControls.appendChild(timerDisplay);
-        
+
         const sideSwitchBtn = document.createElement('button');
         sideSwitchBtn.className = 'controls-btn side-switch-button-control';
         sideSwitchBtn.title = activity.side === 'left' ? 'Премести надясно' : 'Премести наляво';
@@ -463,7 +506,7 @@ function renderSchedule() {
             sideSwitchBtn.style.display = 'none';
         }
         bottomControls.appendChild(sideSwitchBtn);
-        
+
         item.appendChild(bottomControls);
         wrapper.appendChild(item);
         const insertBeforeTarget = labelEndEl || endLessonEl || addActivityBtnSingle;
@@ -497,13 +540,7 @@ function renderSchedule() {
             endLessonBtn.setAttribute('data-state', 'final');
             endLessonBtn.style.cursor = 'default';
             endLessonBtn.style.opacity = '0.7';
-        } else if (elapsedTimeSeconds === 0 && !isRunning) {
-            endLessonBtn.textContent = 'КРАЙ';
-            endLessonBtn.disabled = false;
-            endLessonBtn.setAttribute('data-state', 'end');
-            endLessonBtn.style.cursor = 'pointer';
-            endLessonBtn.style.opacity = '1';
-        } else if (elapsedTimeSeconds > 0 && !isRunning) {
+        } else {
             endLessonBtn.textContent = 'КРАЙ';
             endLessonBtn.disabled = false;
             endLessonBtn.setAttribute('data-state', 'end');
@@ -513,7 +550,8 @@ function renderSchedule() {
     }
     updateProgressDisplay();
 }
-function openModal(index) {
+
+function openModal(index: number | null) {
     if (isRunning) return;
     editActivityIndex = index;
     if (index !== null) {
@@ -521,28 +559,25 @@ function openModal(index) {
         const activity = scheduleData[index];
         activityTemplateSelect.value = 'custom';
         activityTitleInput.value = activity.title;
-        activityDurationInput.value = activity.duration;
+        activityDurationInput.value = String(activity.duration);
         activityLinkInput.value = activity.linkUrl;
         activityImageInput.value = activity.imageUrl;
-        activityTitleInput.readOnly = false;
-        activityDurationInput.readOnly = false;
-        activityImageInput.readOnly = false;
-        activityLinkInput.readOnly = false;
     } else {
         modalTitle.textContent = 'Добавяне на Дейност';
         activityTemplateSelect.value = 'custom';
         activityTitleInput.value = '';
-        activityDurationInput.value = 15;
+        activityDurationInput.value = '15';
         activityLinkInput.value = '';
         activityImageInput.value = '';
-        activityTitleInput.readOnly = false;
-        activityDurationInput.readOnly = false;
-        activityImageInput.readOnly = false;
-        activityLinkInput.readOnly = false;
     }
+    activityTitleInput.readOnly = false;
+    activityDurationInput.readOnly = false;
+    activityImageInput.readOnly = false;
+    activityLinkInput.readOnly = false;
     activityModal.classList.add('is-active');
     activityTitleInput.focus();
 }
+
 function closeModal() {
     activityModal.classList.remove('is-active');
     editActivityIndex = null;
@@ -550,12 +585,13 @@ function closeModal() {
     const fileNameDisplay = document.querySelector('.file-name-display');
     if (fileNameDisplay) fileNameDisplay.remove();
 }
+
 function autoFillActivity() {
     const selectedKey = activityTemplateSelect.value;
     const template = ACTIVITY_TEMPLATES[selectedKey];
     if (!template) return;
     activityTitleInput.value = template.title;
-    activityDurationInput.value = template.duration;
+    activityDurationInput.value = String(template.duration);
     activityImageInput.value = template.imageUrl;
     const isDisabled = selectedKey !== 'custom';
     activityTitleInput.readOnly = isDisabled;
@@ -563,32 +599,35 @@ function autoFillActivity() {
     activityImageInput.readOnly = isDisabled;
     activityLinkInput.readOnly = isDisabled;
 }
-async function handleImageUpload(event) {
-    const file = event.target.files[0];
+
+async function handleImageUpload(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
         alert('Моля, изберете валиден файл с изображение.');
-        event.target.value = '';
+        input.value = '';
         return;
     }
-    const uploadButtonEl = imageUploadButtonContainer.querySelector('.upload-btn');
+    const uploadButtonEl = imageUploadButtonContainer.querySelector('.upload-btn')!;
     const originalButtonText = uploadButtonEl.textContent;
-    let fileNameDisplay = imageUploadButtonContainer.parentElement.querySelector('.file-name-display');
+    const parent = imageUploadButtonContainer.parentElement!;
+    let fileNameDisplay = parent.querySelector<HTMLElement>('.file-name-display');
     if (!fileNameDisplay) {
         fileNameDisplay = document.createElement('span');
         fileNameDisplay.className = 'file-name-display';
-        imageUploadButtonContainer.parentElement.insertBefore(fileNameDisplay, imageUploadButtonContainer.nextSibling);
+        parent.insertBefore(fileNameDisplay, imageUploadButtonContainer.nextSibling);
     }
     try {
         uploadButtonEl.textContent = '...';
         imageUploadButtonContainer.disabled = true;
         fileNameDisplay.textContent = `Четене на: ${file.name}...`;
         let fullDataUrl = '';
-        const base64Image = await new Promise((resolve, reject) => {
+        const base64Image = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => {
-                fullDataUrl = reader.result;
-                const base64Data = reader.result.split(',')[1];
+                fullDataUrl = String(reader.result || '');
+                const base64Data = fullDataUrl.split(',')[1] || '';
                 resolve(base64Data);
             };
             reader.onerror = error => reject(error);
@@ -596,7 +635,7 @@ async function handleImageUpload(event) {
         });
         uploadButtonEl.textContent = '...';
         fileNameDisplay.textContent = `Качвам: ${file.name}...`;
-        
+
         let imageUrl = '';
         try {
             const response = await fetch('/api/upload-image', {
@@ -605,7 +644,7 @@ async function handleImageUpload(event) {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    base64Image: base64Image,
+                    base64Image,
                     fileName: file.name
                 })
             });
@@ -613,7 +652,7 @@ async function handleImageUpload(event) {
                 const result = await response.json();
                 imageUrl = result.url;
             }
-        } catch (netErr) {
+        } catch {
             // Static host fallback
         }
 
@@ -627,12 +666,12 @@ async function handleImageUpload(event) {
 
         activityImageInput.value = imageUrl;
         fileNameDisplay.textContent = `Успешно заредено: ${file.name}`;
-        setTimeout(() => {
-            if (fileNameDisplay.parentElement) {
+        window.setTimeout(() => {
+            if (fileNameDisplay?.parentElement) {
                 fileNameDisplay.remove();
             }
         }, 3000);
-    } catch (error) {
+    } catch (error: any) {
         console.error('Image upload error:', error);
         activityImageInput.value = '';
         const displayErrorMessage = `Грешка при качване. ${error.message.substring(0, 50)}...`;
@@ -641,9 +680,10 @@ async function handleImageUpload(event) {
     } finally {
         uploadButtonEl.textContent = originalButtonText;
         imageUploadButtonContainer.disabled = false;
-        event.target.value = '';
+        input.value = '';
     }
 }
+
 function saveActivity() {
     const title = activityTitleInput.value.trim();
     const duration = parseFloat(activityDurationInput.value);
@@ -662,7 +702,7 @@ function saveActivity() {
         activityImageInput.readOnly = false;
         activityLinkInput.readOnly = false;
     }
-    const newActivity = {
+    const newActivity: ScheduleActivity = {
         title,
         duration,
         linkUrl,
@@ -680,27 +720,11 @@ function saveActivity() {
     calculateTotalDuration();
     renderSchedule();
 }
-function deleteActivity(index) {
+
+function deleteActivity(index: number) {
     if (isRunning) return;
     if (confirm(`Сигурни ли сте, че искате да изтриете дейността: "${scheduleData[index].title}"?`)) {
         scheduleData.splice(index, 1);
-        if (isRunning) {
-            if (index < currentActivityIndex) {
-                currentActivityIndex--;
-            } else if (index === currentActivityIndex) {
-                let nextIndex = index;
-                while (nextIndex < scheduleData.length && scheduleData[nextIndex].status !== 'pending') {
-                    nextIndex++;
-                }
-                currentActivityIndex = nextIndex < scheduleData.length ? nextIndex : -1;
-                if (currentActivityIndex >= 0) {
-                    scheduleData[currentActivityIndex].status = 'current';
-                    playNotificationSound(startSound);
-                } else {
-                    finishLesson();
-                }
-            }
-        }
         if (scheduleData.length === 0) {
             elapsedTimeSeconds = 0;
             currentActivityIndex = -1;
@@ -718,13 +742,16 @@ function deleteActivity(index) {
         }
     }
 }
-function openLightbox(imageUrl) {
+
+function openLightbox(imageUrl: string) {
     lightboxImg.src = imageUrl;
     lightbox.classList.add('is-active');
 }
+
 function closeLightbox() {
     lightbox.classList.remove('is-active');
 }
+
 function downloadTemplate() {
     const templateUrl = 'templates/lesson_plan_template.xlsx';
     try {
@@ -740,11 +767,13 @@ function downloadTemplate() {
         window.open(templateUrl, '_blank');
     }
 }
-function handleFileImport(event) {
+
+function handleFileImport(event: Event) {
     if (isRunning) return;
-    const file = event.target.files[0];
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (!file) {
-        event.target.value = '';
+        input.value = '';
         return;
     }
     const fileName = file.name.toLowerCase();
@@ -754,40 +783,34 @@ function handleFileImport(event) {
     const type = isXLSX ? 'Excel' : isCSV ? 'CSV' : isJSON ? 'JSON' : 'Файл';
     if (!isXLSX && !isCSV) {
         alert('Поддържат се само .xlsx и .csv файлове.');
-        event.target.value = '';
+        input.value = '';
         return;
     }
     const reader = new FileReader();
     reader.onload = async function (e) {
-        const data = new Uint8Array(e.target.result);
-        let workbook;
-        const options = { type: 'buffer' };
+        const data = new Uint8Array(e.target?.result as ArrayBuffer);
+        let workbook: any;
         try {
             if (isCSV) {
-                let csvContent;
-                let encoding;
-                if (data[0] === 0xFF && data[1] === 0xFE) {
-                    encoding = 'utf-16le';
-                } else {
-                    encoding = 'windows-1251';
-                }
+                let csvContent: string;
+                const encoding = (data[0] === 0xFF && data[1] === 0xFE) ? 'utf-16le' : 'windows-1251';
                 try {
                     csvContent = new TextDecoder(encoding).decode(data);
-                } catch (e) {
+                } catch {
                     console.log(`Failed to decode with ${encoding}, trying UTF-8 fallback.`);
                     csvContent = new TextDecoder('utf-8').decode(data);
                 }
-                workbook = XLSX.read(csvContent, { type: 'string', ...options });
+                workbook = XLSX.read(csvContent, { type: 'string' });
             } else {
-                workbook = XLSX.read(data, { type: 'array', ...options });
+                workbook = XLSX.read(data, { type: 'array' });
             }
-            let lessons = [];
-            workbook.SheetNames.forEach((sheetName, index) => {
+            const lessons: ImportedLesson[] = [];
+            workbook.SheetNames.forEach((sheetName: string, index: number) => {
                 const worksheet = workbook.Sheets[sheetName];
-                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
                 if (json.length < 2) return;
-                let lessonTopic = sheetName.trim() || `Импортиран урок от XLSX ${index + 1}`;
-                const activities = [];
+                const lessonTopic = sheetName.trim() || `Импортиран урок от XLSX ${index + 1}`;
+                const activities: ScheduleActivity[] = [];
                 const activityTitleCol = 1;
                 const durationCol = 2;
                 const resourceCol = 3;
@@ -809,9 +832,9 @@ function handleFileImport(event) {
                     if (activityTitle && !isNaN(duration) && duration > 0) {
                         activities.push({
                             title: activityTitle,
-                            duration: duration,
-                            linkUrl: linkUrl,
-                            imageUrl: imageUrl,
+                            duration,
+                            linkUrl,
+                            imageUrl,
                             status: 'pending',
                             side: 'left'
                         });
@@ -819,7 +842,7 @@ function handleFileImport(event) {
                 }
                 if (activities.length > 0) {
                     lessons.push({
-                        lessonTopic: lessonTopic,
+                        lessonTopic,
                         scheduleData: activities
                     });
                 }
@@ -832,16 +855,17 @@ function handleFileImport(event) {
             } else {
                 alert('Файлът е импортиран, но не са открити валидни уроци.');
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error('File import error:', error);
             alert(`Грешка при импортиране на файл: ${error.message}`);
         } finally {
-            event.target.value = '';
+            input.value = '';
         }
     };
     reader.readAsArrayBuffer(file);
 }
-function updateLessonDropdown(lessons) {
+
+function updateLessonDropdown(lessons: ImportedLesson[]) {
     if (!lessonSelectDropdown) return;
     lessonSelectDropdown.innerHTML = '';
     if (lessons.length <= 1) {
@@ -850,14 +874,15 @@ function updateLessonDropdown(lessons) {
     }
     lessons.forEach((lesson, index) => {
         const option = document.createElement('option');
-        option.value = index;
+        option.value = String(index);
         option.textContent = lesson.lessonTopic;
-        lessonSelectDropdown.appendChild(option);
+        lessonSelectDropdown!.appendChild(option);
     });
     lessonSelectDropdown.classList.remove('is-hidden');
     lessonSelectDropdown.style.display = 'inline-block';
 }
-function loadLesson(lesson) {
+
+function loadLesson(lesson: ImportedLesson) {
     if (isRunning) return;
     resetLesson();
     lessonTopicInput.value = lesson.lessonTopic;
@@ -869,18 +894,19 @@ function loadLesson(lesson) {
     calculateTotalDuration();
     renderSchedule();
 }
+
 function initializeDOM() {
-    appContainer = document.getElementById('app');
+    appContainer = document.getElementById('app')!;
     controlPanel = document.getElementById('control-panel');
-    lessonTopicInput = document.getElementById('lesson-topic');
-    lessonSelectDropdown = document.getElementById('lesson-select-dropdown');
-    mainTimerDisplay = document.getElementById('main-timer-display');
-    startBtn = document.getElementById('start-btn');
-    timelineContainer = document.getElementById('timeline-container-centered');
+    lessonTopicInput = document.getElementById('lesson-topic') as HTMLInputElement;
+    lessonSelectDropdown = document.getElementById('lesson-select-dropdown') as HTMLSelectElement | null;
+    mainTimerDisplay = document.getElementById('main-timer-display')!;
+    startBtn = document.getElementById('start-btn') as HTMLButtonElement;
+    timelineContainer = document.getElementById('timeline-container-centered')!;
     addActivityBtn = document.getElementById('add-activity-btn-single');
     timelineProgress = document.getElementById('timeline-progress');
     victoryTrophyDisplay = document.getElementById('victory-screen');
-    endLessonBtn = document.getElementById('end-lesson-btn');
+    endLessonBtn = document.getElementById('end-lesson-btn') as HTMLButtonElement | null;
     if (!endLessonBtn) {
         endLessonBtn = document.createElement('button');
         endLessonBtn.id = 'end-lesson-btn';
@@ -889,40 +915,37 @@ function initializeDOM() {
         endLessonBtn.setAttribute('data-state', 'end');
         timelineContainer.appendChild(endLessonBtn);
     }
-    activityModal = document.getElementById('activity-modal');
-    modalTitle = document.getElementById('modal-title');
-    activityTemplateSelect = document.getElementById('activity-template-select');
-    activityTitleInput = document.getElementById('activity-title-input');
-    activityDurationInput = document.getElementById('activity-duration-input');
-    activityLinkInput = document.getElementById('activity-link-input');
-    activityImageInput = document.getElementById('activity-image-input');
-    imageUploadInput = document.getElementById('image-upload-input');
+    activityModal = document.getElementById('activity-modal')!;
+    modalTitle = document.getElementById('modal-title')!;
+    activityTemplateSelect = document.getElementById('activity-template-select') as HTMLSelectElement;
+    activityTitleInput = document.getElementById('activity-title-input') as HTMLInputElement;
+    activityDurationInput = document.getElementById('activity-duration-input') as HTMLInputElement;
+    activityLinkInput = document.getElementById('activity-link-input') as HTMLInputElement;
+    activityImageInput = document.getElementById('activity-image-input') as HTMLInputElement;
+    imageUploadInput = document.getElementById('image-upload-input') as HTMLInputElement | null;
     modalSaveBtn = document.getElementById('modal-save-btn');
     modalCancelBtn = document.getElementById('modal-cancel-btn');
-    imageUploadButtonContainer = document.getElementById('image-upload-btn-container');
-    lightbox = document.getElementById('lightbox');
-    lightboxImg = document.getElementById('lightbox-img');
+    imageUploadButtonContainer = document.getElementById('image-upload-btn-container') as HTMLButtonElement;
+    lightbox = document.getElementById('lightbox')!;
+    lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
     lightboxCloseBtn = document.getElementById('lightbox-close-btn');
     importPlanBtn = document.getElementById('import-plan-btn');
-    fileInput = document.getElementById('file-input');
+    fileInput = document.getElementById('file-input') as HTMLInputElement;
     downloadTemplateBtn = document.getElementById('download-template-btn');
-    startSound = document.getElementById('sound-start');
-    activityCompleteSound = document.getElementById('sound-activity-complete');
-    lessonCompleteSound = document.getElementById('sound-lesson-complete');
-    window.helpBtn = document.getElementById('help-btn');
-    window.helpPanel = document.getElementById('help-panel');
-    window.helpOverlay = document.getElementById('help-overlay');
-    window.closeHelpBtn = document.getElementById('close-help-btn');
+    startSound = document.getElementById('sound-start') as HTMLAudioElement | null;
+    activityCompleteSound = document.getElementById('sound-activity-complete') as HTMLAudioElement | null;
+    lessonCompleteSound = document.getElementById('sound-lesson-complete') as HTMLAudioElement | null;
+    helpBtn = document.getElementById('help-btn');
+    helpPanel = document.getElementById('help-panel');
+    helpOverlay = document.getElementById('help-overlay');
+    closeHelpBtn = document.getElementById('close-help-btn');
 }
+
 function setupEventListeners() {
     if (startBtn) startBtn.addEventListener('click', toggleTimer);
     if (endLessonBtn) {
         endLessonBtn.addEventListener('click', () => {
-            if (isRunning) {
-                return;
-            } else {
-                resetLesson();
-            }
+            if (!isRunning) resetLesson();
         });
     }
     if (victoryTrophyDisplay) {
@@ -935,14 +958,14 @@ function setupEventListeners() {
     if (modalSaveBtn) modalSaveBtn.addEventListener('click', saveActivity);
     if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
     appContainer.addEventListener('click', (e) => {
-        if (e.target.id === 'activity-modal') closeModal();
+        if ((e.target as HTMLElement | null)?.id === 'activity-modal') closeModal();
     });
     if (activityTemplateSelect) activityTemplateSelect.addEventListener('change', autoFillActivity);
     if (imageUploadInput) imageUploadInput.addEventListener('change', handleImageUpload);
     if (imageUploadButtonContainer && imageUploadInput) {
         imageUploadButtonContainer.addEventListener('click', (e) => {
             e.stopPropagation();
-            imageUploadInput.click();
+            imageUploadInput!.click();
         });
     }
     if (downloadTemplateBtn) downloadTemplateBtn.addEventListener('click', downloadTemplate);
@@ -954,53 +977,48 @@ function setupEventListeners() {
     }
     if (lessonSelectDropdown) {
         lessonSelectDropdown.addEventListener('change', (event) => {
-            const index = parseInt(event.target.value);
+            const index = parseInt((event.target as HTMLSelectElement).value);
             if (!isNaN(index) && importedLessons[index]) {
                 loadLesson(importedLessons[index]);
             }
         });
     }
-    if (window.helpBtn) {
-        window.helpBtn.addEventListener('click', toggleHelpPanel);
-    }
-    if (window.closeHelpBtn) {
-        window.closeHelpBtn.addEventListener('click', toggleHelpPanel);
-    }
-    if (window.helpOverlay) {
-        window.helpOverlay.addEventListener('click', toggleHelpPanel);
-    }
+    if (helpBtn) helpBtn.addEventListener('click', toggleHelpPanel);
+    if (closeHelpBtn) closeHelpBtn.addEventListener('click', toggleHelpPanel);
+    if (helpOverlay) helpOverlay.addEventListener('click', toggleHelpPanel);
     window.addEventListener('resize', updateHelpBounds);
     window.addEventListener('scroll', updateHelpBounds, { passive: true });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && window.helpPanel && window.helpPanel.classList.contains('active')) {
+        if (e.key === 'Escape' && helpPanel && helpPanel.classList.contains('active')) {
             toggleHelpPanel();
         }
     });
     setupDragAndDrop();
 }
+
 function setupDragAndDrop() {
     if (!timelineContainer) return;
     timelineContainer.addEventListener('dragstart', (e) => {
         if (isRunning) return;
-        const target = e.target.closest('.timeline-item-wrapper');
-        if (target && target.draggable) {
+        const target = (e.target as Element).closest<HTMLElement>('.timeline-item-wrapper');
+        if (target && target.draggable && e.dataTransfer) {
             draggedItem = target;
             e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', target.dataset.index);
-            setTimeout(() => target.classList.add('dragging'), 0);
+            e.dataTransfer.setData('text/plain', target.dataset.index || '');
+            window.setTimeout(() => target.classList.add('dragging'), 0);
         }
     });
     timelineContainer.addEventListener('dragover', (e) => {
         if (isRunning) return;
         e.preventDefault();
-        const target = e.target.closest('.timeline-item-wrapper');
+        const target = (e.target as Element).closest<HTMLElement>('.timeline-item-wrapper');
         timelineContainer.querySelectorAll('.drop-target-above, .drop-target-below').forEach(el => {
             el.classList.remove('drop-target-above', 'drop-target-below');
         });
         if (target && draggedItem && target !== draggedItem) {
             const rect = target.getBoundingClientRect();
             const offset = e.clientY - rect.top;
-            const targetIndex = parseInt(target.dataset.index);
+            const targetIndex = parseInt(target.dataset.index || '0');
             if (offset < rect.height / 2) {
                 target.classList.add('drop-target-above');
                 dragOverTargetIndex = targetIndex;
@@ -1008,12 +1026,12 @@ function setupDragAndDrop() {
                 target.classList.add('drop-target-below');
                 dragOverTargetIndex = targetIndex + 1;
             }
-            e.dataTransfer.dropEffect = 'move';
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
         } else {
             dragOverTargetIndex = null;
         }
     });
-    timelineContainer.addEventListener('dragleave', (_e) => {
+    timelineContainer.addEventListener('dragleave', () => {
         if (isRunning) return;
         timelineContainer.querySelectorAll('.drop-target-above, .drop-target-below').forEach(el => {
             el.classList.remove('drop-target-above', 'drop-target-below');
@@ -1023,7 +1041,7 @@ function setupDragAndDrop() {
         if (isRunning) return;
         e.preventDefault();
         if (draggedItem && dragOverTargetIndex !== null) {
-            const fromIndex = parseInt(draggedItem.dataset.index);
+            const fromIndex = parseInt(draggedItem.dataset.index || '0');
             let toIndex = dragOverTargetIndex;
             if (fromIndex < toIndex) {
                 toIndex--;
@@ -1055,7 +1073,7 @@ function setupDragAndDrop() {
             dragOverTargetIndex = null;
         }
     });
-    timelineContainer.addEventListener('dragend', (_e) => {
+    timelineContainer.addEventListener('dragend', () => {
         if (draggedItem) {
             draggedItem.classList.remove('dragging');
             draggedItem = null;
@@ -1066,37 +1084,41 @@ function setupDragAndDrop() {
         dragOverTargetIndex = null;
     });
 }
+
 function updateHelpBounds() {
-    if (!window.helpPanel?.classList.contains('active')) return;
+    if (!helpPanel?.classList.contains('active')) return;
     const header = document.querySelector('#header-root .main-header');
     const footer = document.querySelector('#footer-root .main-footer');
     const top = Math.max(0, header?.getBoundingClientRect().bottom || 0);
     const bottom = Math.max(0, window.innerHeight - (footer?.getBoundingClientRect().top ?? window.innerHeight));
     const safeBottom = Math.min(bottom, Math.max(0, window.innerHeight - top - 100));
-    for (const element of [window.helpPanel, window.helpOverlay]) {
+    for (const element of [helpPanel, helpOverlay]) {
+        if (!element) continue;
         element.style.setProperty('--planner-help-top', `${top}px`);
         element.style.setProperty('--planner-help-bottom', `${safeBottom}px`);
     }
 }
+
 function toggleHelpPanel() {
-    if (window.helpPanel && window.helpOverlay) {
-        const isActive = window.helpPanel.classList.contains('active');
+    if (helpPanel && helpOverlay) {
+        const isActive = helpPanel.classList.contains('active');
         if (isActive) {
-            window.helpPanel.classList.remove('active');
-            window.helpOverlay.classList.remove('active');
-            window.helpPanel.setAttribute('aria-hidden', 'true');
-            window.helpBtn?.setAttribute('aria-expanded', 'false');
-            window.helpBtn?.focus();
+            helpPanel.classList.remove('active');
+            helpOverlay.classList.remove('active');
+            helpPanel.setAttribute('aria-hidden', 'true');
+            helpBtn?.setAttribute('aria-expanded', 'false');
+            helpBtn?.focus();
         } else {
-            window.helpPanel.classList.add('active');
-            window.helpOverlay.classList.add('active');
-            window.helpPanel.setAttribute('aria-hidden', 'false');
-            window.helpBtn?.setAttribute('aria-expanded', 'true');
+            helpPanel.classList.add('active');
+            helpOverlay.classList.add('active');
+            helpPanel.setAttribute('aria-hidden', 'false');
+            helpBtn?.setAttribute('aria-expanded', 'true');
             updateHelpBounds();
-            window.closeHelpBtn?.focus();
+            closeHelpBtn?.focus();
         }
     }
 }
+
 function updateTimelineRunningClass() {
     if (timelineContainer) {
         if (isRunning) {
@@ -1106,9 +1128,11 @@ function updateTimelineRunningClass() {
         }
     }
 }
+
 document.addEventListener('DOMContentLoaded', () => {
     initializeDOM();
     setupEventListeners();
     calculateTotalDuration();
     renderSchedule();
 });
+})();

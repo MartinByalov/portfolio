@@ -1,6 +1,6 @@
 // Global configuration
 const CONFIG = (() => {
-  const devicePrices = {
+  const devicePrices: Record<string, number> = {
     'router-2911': 2500,
     'home-router': 300,
     'switch-2960': 800,
@@ -24,7 +24,7 @@ const CONFIG = (() => {
     'phone': 200
   };
 
-  const cablePrices = {
+  const cablePrices: Record<string, number> = {
     'straight': 2,
     'crossover': 3,
     'fiber': 15,
@@ -36,7 +36,7 @@ const CONFIG = (() => {
     'wifi': 0
   };
 
-  const deviceIcons = {
+  const deviceIcons: Record<string, string> = {
     'router-2911': '🔀',
     'home-router': '📶',
     'switch-2960': '⚡',
@@ -62,9 +62,9 @@ const CONFIG = (() => {
 
   const GRID_SIZE = 40;
 
-  const devicePorts = (() => {
-    const map = {};
-    (DEVICE_CATALOG.network.concat(DEVICE_CATALOG.end)).forEach(d => {
+  const devicePorts: Record<string, PtPortDef[]> = (() => {
+    const map: Record<string, PtPortDef[]> = {};
+    DEVICE_CATALOG.network.concat(DEVICE_CATALOG.end).forEach((d) => {
       map[d.type] = d.ports || [];
     });
     return map;

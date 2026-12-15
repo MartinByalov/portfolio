@@ -1,7 +1,22 @@
 // BDS 5237:1978 Bulgarian typewriter keyboard trainer
 
+declare const JSZip: any;
+
+(function() {
+interface BdsKey {
+    id: string;
+    base: string;
+    shift: string;
+}
+
+interface BdsBook {
+    title: string;
+    file: string;
+    chapters?: string[];
+}
+
 // BDS 5237:1978 keyboard layout mapping
-const BDS_ROWS = [
+const BDS_ROWS: BdsKey[][] = [
     [ // Digit row
         { id: 'Digit1', base: '1', shift: '!' }, { id: 'Digit2', base: '2', shift: '?' },
         { id: 'Digit3', base: '3', shift: '+' }, { id: 'Digit4', base: '4', shift: '"' },
@@ -36,7 +51,7 @@ const BDS_ROWS = [
 ];
 
 // Finger color column mapping
-const FINGERS = {
+const FINGERS: Record<number, string[]> = {
     0: ['Digit1', 'KeyQ', 'KeyA', 'KeyZ'],
     1: ['Digit2', 'KeyW', 'KeyS', 'KeyX'],
     2: ['Digit3', 'KeyE', 'KeyD', 'KeyC'],
@@ -47,17 +62,17 @@ const FINGERS = {
     7: ['Digit9', 'KeyO', 'KeyL', 'Period'],
     8: ['Digit0', 'Minus', 'Equal', 'KeyP', 'BracketLeft', 'BracketRight', 'Semicolon', 'Quote', 'Slash']
 };
-const FINGER_CLASS = {
+const FINGER_CLASS: Record<number, string> = {
     0: 'pinky', 1: 'ring', 2: 'middle', 3: 'pointer1st', 4: 'pointer2nd',
     5: 'pointer1st', 6: 'middle', 7: 'ring', 8: 'pinky'
 };
-function fingerOf(id) {
-    for (const col in FINGERS) if (FINGERS[col].includes(id)) return FINGER_CLASS[col];
+function fingerOf(id: string) {
+    for (const col in FINGERS) if (FINGERS[Number(col)].includes(id)) return FINGER_CLASS[Number(col)];
     return 'pinky';
 }
 
 // Character to key code and shift state mapping
-const CHAR_MAP = {};
+const CHAR_MAP: Record<string, { code: string; shift: boolean }> = {};
 BDS_ROWS.flat().forEach(k => {
     CHAR_MAP[k.base] = { code: k.id, shift: false };
     CHAR_MAP[k.shift] = { code: k.id, shift: true };
@@ -67,17 +82,17 @@ CHAR_MAP[' '] = { code: 'Space', shift: false };
 // Keyboard layout rendering
 
 // Build keyboard layout rows
-const keyboardEl = document.getElementById('keyboard');
+const keyboardEl = document.getElementById('keyboard')!;
 keyboardEl.innerHTML = '';
-const keyEls = {};
-const SPECIAL_KEY_IDS = {
+const keyEls: Record<string, HTMLElement> = {};
+const SPECIAL_KEY_IDS: Record<string, string> = {
     CapsLock: 'caps',
     Tab: 'tab',
     Enter: 'enter',
     Backspace: 'back'
 };
 
-function attachKeyEvents(el, id, kObj) {
+function attachKeyEvents(el: HTMLElement, id: string, kObj?: BdsKey) {
     el.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         pressKeyVisual(id, false);
@@ -98,7 +113,7 @@ function attachKeyEvents(el, id, kObj) {
     });
 }
 
-function li(id, cls, label, kObj) {
+function li(id: string, cls: string, label: string, kObj?: BdsKey) {
     const el = document.createElement('li');
     el.id = id;
     el.className = cls;
@@ -108,7 +123,7 @@ function li(id, cls, label, kObj) {
     return el;
 }
 
-function buildRow(cls) {
+function buildRow(cls: string) {
     const ul = document.createElement('ul');
     ul.className = 'row ' + cls;
     return ul;
@@ -146,14 +161,14 @@ r4.appendChild(li('Space', 'pinky', 'SPACE'));
 keyboardEl.appendChild(r4);
 
 // Typing practice logic
-const storyParagraph = document.getElementById('storyParagraph');
-const storyTextArea = document.getElementById('storyTextArea');
-const bookSelect = document.getElementById('bookSelect');
-const statProgress = document.getElementById('statProgress');
-const statWrong = document.getElementById('statWrong');
-const statAccuracy = document.getElementById('statAccuracy');
+const storyParagraph = document.getElementById('storyParagraph')!;
+const storyTextArea = document.getElementById('storyTextArea') as HTMLTextAreaElement;
+const bookSelect = document.getElementById('bookSelect') as HTMLSelectElement;
+const statProgress = document.getElementById('statProgress')!;
+const statWrong = document.getElementById('statWrong')!;
+const statAccuracy = document.getElementById('statAccuracy')!;
 
-const BUILTIN_BOOKS = [
+const BUILTIN_BOOKS: BdsBook[] = [
     {
         title: "Иван Вазов - Под игото",
         file: "builtin-1",
@@ -184,10 +199,10 @@ let targetText = '';   // Target text to type
 let position = 0;      // Current typed position
 let wrongCharacters = 0;
 let totalKeystrokes = 0;
-let books = [...BUILTIN_BOOKS]; // Initialize with built-in books
+let books: BdsBook[] = [...BUILTIN_BOOKS]; // Initialize with built-in books
 
 // Map physical keycodes to BDS characters
-const CODE_TO_BDS = {};
+const CODE_TO_BDS: Record<string, { base: string; shift: string }> = {};
 BDS_ROWS.flat().forEach(k => {
     CODE_TO_BDS[k.id] = { base: k.base, shift: k.shift };
 });
@@ -197,7 +212,7 @@ function clearSelection() {
     document.querySelectorAll('.keyboard .selected').forEach(el => el.classList.remove('selected'));
 }
 
-function escapeHtml(s) {
+function escapeHtml(s: string) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
@@ -221,7 +236,7 @@ function renderTarget() {
 function updateStats() {
     const total = targetText.length || 1;
     statProgress.textContent = Math.round((position / total) * 100) + '%';
-    statWrong.textContent = wrongCharacters;
+    statWrong.textContent = String(wrongCharacters);
     statAccuracy.textContent = totalKeystrokes
         ? Math.max(0, Math.round(100 - (wrongCharacters / totalKeystrokes) * 100)) + '%'
         : '100%';
@@ -247,7 +262,7 @@ function showNextKey() {
     }
 }
 
-function pressKeyVisual(code, isShift) {
+function pressKeyVisual(code: string, isShift: boolean) {
     const pressed = keyEls[code] || keyEls[SPECIAL_KEY_IDS[code]];
     if (pressed) {
         pressed.classList.add('hit');
@@ -260,7 +275,7 @@ function pressKeyVisual(code, isShift) {
     }
 }
 
-function releaseKeyVisual(code, isShift) {
+function releaseKeyVisual(code: string, isShift: boolean) {
     const released = keyEls[code] || keyEls[SPECIAL_KEY_IDS[code]];
     if (released) {
         released.classList.remove('active-pressed');
@@ -272,7 +287,7 @@ function releaseKeyVisual(code, isShift) {
 }
 
 // Global input handler
-function processKeyInput(code, key, explicitChar, isShift) {
+function processKeyInput(code: string, key: string, explicitChar: string | null, isShift: boolean) {
     if (!targetText || position >= targetText.length) return;
     if (['Shift', 'Control', 'Alt', 'CapsLock', 'Meta', 'ContextMenu'].includes(key)) return;
 
@@ -311,7 +326,7 @@ function processKeyInput(code, key, explicitChar, isShift) {
     const bdsChar = CODE_TO_BDS[code] ? (isShift ? CODE_TO_BDS[code].shift : CODE_TO_BDS[code].base) : null;
     const candidate = explicitChar || bdsChar || key;
 
-    const codeMatch = map && (code === map.code && !isShift === !map.shift);
+    const codeMatch = Boolean(map && (code === map.code && !isShift === !map.shift));
     const charMatch = (candidate === expected) || (key === expected) || (bdsChar === expected);
 
     if (codeMatch || charMatch) {
@@ -377,7 +392,6 @@ function loadRandomChapter() {
         updateStats();
         return;
     }
-    if (!book || !book.chapters.length) return;
     const start = Math.floor(Math.random() * book.chapters.length);
     const text = book.chapters[start].replace(/\s+/g, ' ').trim();
     targetText = text;
@@ -394,7 +408,7 @@ function loadRandomChapter() {
 }
 
 // Parse EPUB archive structure
-async function readBook(book) {
+async function readBook(book: BdsBook) {
     if (book.chapters) return;
     book.chapters = [];
     try {
@@ -405,26 +419,28 @@ async function readBook(book) {
 
         const containerXml = await zip.file('META-INF/container.xml').async('string');
         const opfPath = new DOMParser().parseFromString(containerXml, 'application/xml')
-            .querySelector('rootfile').getAttribute('full-path');
+            .querySelector('rootfile')?.getAttribute('full-path') || '';
         const opfDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
         const opf = new DOMParser().parseFromString(await zip.file(opfPath).async('string'), 'application/xml');
 
-        const manifest = {};
+        const manifest: Record<string, string> = {};
         opf.querySelectorAll('manifest > item').forEach(item => {
-            manifest[item.getAttribute('id')] = item.getAttribute('href');
+            const id = item.getAttribute('id');
+            const href = item.getAttribute('href');
+            if (id && href) manifest[id] = href;
         });
-        const chapterFiles = [];
+        const chapterFiles: string[] = [];
         opf.querySelectorAll('spine > itemref').forEach(ref => {
-            const href = manifest[ref.getAttribute('idref')];
+            const href = manifest[ref.getAttribute('idref') || ''];
             if (href) chapterFiles.push(opfDir + decodeURIComponent(href));
         });
 
-        for (const path of chapterFiles) {
-            const file = zip.file(path) || zip.file(path.replace(/^\//, ''));
+        for (const p of chapterFiles) {
+            const file = zip.file(p) || zip.file(p.replace(/^\//, ''));
             if (!file) continue;
             const html = await file.async('string');
             const doc = new DOMParser().parseFromString(html, 'application/xhtml+xml');
-            const text = (doc.body ? doc.body.textContent : doc.textContent).replace(/\s+/g, ' ').trim();
+            const text = ((doc.body ? doc.body.textContent : doc.textContent) || '').replace(/\s+/g, ' ').trim();
             // Keep every readable spine item including short title and end pages
             if (text.length > 20) book.chapters.push(text);
         }
@@ -458,7 +474,7 @@ async function loadBooks() {
             populateBookSelect();
             if (currentVal) bookSelect.value = currentVal;
         }
-    } catch (err) {
+    } catch {
         // Fallback to built-in texts
     }
 }
@@ -472,6 +488,7 @@ bookSelect.addEventListener('change', async () => {
     }
     loadRandomChapter();
 });
-document.getElementById('newPageBtn').addEventListener('click', loadRandomChapter);
+document.getElementById('newPageBtn')?.addEventListener('click', loadRandomChapter);
 
 loadBooks();
+})();

@@ -1,21 +1,28 @@
 // Calculators catalog logic
 
+(function() {
 document.addEventListener('DOMContentLoaded', () => {
 
-    const modal = document.getElementById('calculatorModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDescription');
-    const modalContent = document.getElementById('modalContent');
-    const modalClose = document.getElementById('modalClose');
+    const modal = document.getElementById('calculatorModal')!;
+    const modalTitle = document.getElementById('modalTitle')!;
+    const modalDesc = document.getElementById('modalDescription')!;
+    const modalContent = document.getElementById('modalContent')!;
+    const modalClose = document.getElementById('modalClose')!;
 
-    const searchInput = document.getElementById('calculatorSearch');
-    const categoryBtns = document.querySelectorAll('.category-btn');
-    const catalogCards = document.querySelectorAll('.calculator-card');
-    const catalogGroups = document.querySelectorAll('.catalog-group');
-    const noResults = document.getElementById('noResults');
+    const searchInput = document.getElementById('calculatorSearch') as HTMLInputElement;
+    const categoryBtns = document.querySelectorAll<HTMLElement>('.category-btn');
+    const catalogCards = document.querySelectorAll<HTMLElement>('.calculator-card');
+    const catalogGroups = document.querySelectorAll<HTMLElement>('.catalog-group');
+    const noResults = document.getElementById('noResults')!;
+
+    interface CalculatorDef {
+        title: string;
+        desc: string;
+        render: (container: HTMLElement) => void;
+    }
 
     // Calculator definitions and implementations
-    const calculators = {
+    const calculators: Record<string, CalculatorDef> = {
 
         // Math calculators
         percentage: {
@@ -52,13 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const form = container.querySelector('#pctForm');
-                const valInput = container.querySelector('#pctVal');
-                const totalInput = container.querySelector('#pctTotal');
-                const modeSelect = container.querySelector('#pctMode');
-                const resultBox = container.querySelector('#pctResult');
-                const resultVal = container.querySelector('#pctResultVal');
-                const resultDetail = container.querySelector('#pctResultDetail');
+                const form = container.querySelector('#pctForm') as HTMLFormElement;
+                const valInput = container.querySelector('#pctVal') as HTMLInputElement;
+                const totalInput = container.querySelector('#pctTotal') as HTMLInputElement;
+                const modeSelect = container.querySelector('#pctMode') as HTMLSelectElement;
+                const resultBox = container.querySelector('#pctResult') as HTMLElement;
+                const resultVal = container.querySelector('#pctResultVal')!;
+                const resultDetail = container.querySelector('#pctResultDetail')!;
 
                 function calculate() {
                     const x = parseFloat(valInput.value);
@@ -138,12 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const input = container.querySelector('#avgInput');
-                const resultBox = container.querySelector('#avgResult');
-                const meanEl = container.querySelector('#avgMean');
-                const sumEl = container.querySelector('#avgSum');
-                const countEl = container.querySelector('#avgCount');
-                const minMaxEl = container.querySelector('#avgMinMax');
+                const input = container.querySelector('#avgInput') as HTMLTextAreaElement;
+                const resultBox = container.querySelector('#avgResult') as HTMLElement;
+                const meanEl = container.querySelector('#avgMean')!;
+                const sumEl = container.querySelector('#avgSum')!;
+                const countEl = container.querySelector('#avgCount')!;
+                const minMaxEl = container.querySelector('#avgMinMax')!;
 
                 input.addEventListener('input', () => {
                     const raw = input.value.trim();
@@ -170,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     resultBox.style.display = 'block';
                     meanEl.textContent = formatNumber(avg);
                     sumEl.textContent = formatNumber(sum);
-                    countEl.textContent = numbers.length;
+                    countEl.textContent = String(numbers.length);
                     minMaxEl.textContent = `${formatNumber(min)} / ${formatNumber(max)}`;
                 });
             }
@@ -205,19 +212,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const aInput = container.querySelector('#sideA');
-                const bInput = container.querySelector('#sideB');
-                const cInput = container.querySelector('#sideC');
-                const resultBox = container.querySelector('#pytResult');
-                const resultVal = container.querySelector('#pytResultVal');
-                const resultDetail = container.querySelector('#pytResultDetail');
+                const aInput = container.querySelector('#sideA') as HTMLInputElement;
+                const bInput = container.querySelector('#sideB') as HTMLInputElement;
+                const cInput = container.querySelector('#sideC') as HTMLInputElement;
+                const resultBox = container.querySelector('#pytResult') as HTMLElement;
+                const resultVal = container.querySelector('#pytResultVal')!;
+                const resultDetail = container.querySelector('#pytResultDetail')!;
 
                 function calculate() {
                     const a = parseFloat(aInput.value);
                     const b = parseFloat(bInput.value);
                     const c = parseFloat(cInput.value);
 
-                    let res = null;
+                    let res: number | null = null;
                     let detail = "";
 
                     // Solve for hypotenuse c
@@ -292,12 +299,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const aIn = container.querySelector('#qA');
-                const bIn = container.querySelector('#qB');
-                const cIn = container.querySelector('#qC');
-                const resultBox = container.querySelector('#quadResult');
-                const resultVal = container.querySelector('#quadResultVal');
-                const resultDetail = container.querySelector('#quadResultDetail');
+                const aIn = container.querySelector('#qA') as HTMLInputElement;
+                const bIn = container.querySelector('#qB') as HTMLInputElement;
+                const cIn = container.querySelector('#qC') as HTMLInputElement;
+                const resultBox = container.querySelector('#quadResult') as HTMLElement;
+                const resultVal = container.querySelector('#quadResultVal')!;
+                const resultDetail = container.querySelector('#quadResultDetail')!;
 
                 function calculate() {
                     const a = parseFloat(aIn.value);
@@ -368,12 +375,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
 
-                const bin = container.querySelector('#binIn');
-                const dec = container.querySelector('#decIn');
-                const hex = container.querySelector('#hexIn');
-                const oct = container.querySelector('#octIn');
+                const bin = container.querySelector('#binIn') as HTMLInputElement;
+                const dec = container.querySelector('#decIn') as HTMLInputElement;
+                const hex = container.querySelector('#hexIn') as HTMLInputElement;
+                const oct = container.querySelector('#octIn') as HTMLInputElement;
 
-                function updateAll(val, source) {
+                function updateAll(val: number, source: HTMLInputElement) {
                     if (isNaN(val)) {
                         if (source !== bin) bin.value = '';
                         if (source !== dec) dec.value = '';
@@ -443,11 +450,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const aIn = container.querySelector('#modA');
-                const bIn = container.querySelector('#modB');
-                const resultBox = container.querySelector('#modResult');
-                const resultVal = container.querySelector('#modResultVal');
-                const resultDetail = container.querySelector('#modResultDetail');
+                const aIn = container.querySelector('#modA') as HTMLInputElement;
+                const bIn = container.querySelector('#modB') as HTMLInputElement;
+                const resultBox = container.querySelector('#modResult') as HTMLElement;
+                const resultVal = container.querySelector('#modResultVal')!;
+                const resultDetail = container.querySelector('#modResultDetail')!;
 
                 function calculate() {
                     const a = parseInt(aIn.value, 10);
@@ -469,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const quotient = Math.floor(a / b);
 
                     resultBox.style.display = 'block';
-                    resultVal.textContent = rem;
+                    resultVal.textContent = String(rem);
                     resultDetail.textContent = `${a} = (${b} × ${quotient}) + ${rem}`;
                 }
 
@@ -506,13 +513,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
 
-                const textIn = container.querySelector('#asciiText');
-                const resTextBox = container.querySelector('#asciiResultText');
-                const resCodes = container.querySelector('#asciiResultCodes');
+                const textIn = container.querySelector('#asciiText') as HTMLInputElement;
+                const resTextBox = container.querySelector('#asciiResultText') as HTMLElement;
+                const resCodes = container.querySelector('#asciiResultCodes')!;
 
-                const codeIn = container.querySelector('#asciiCode');
-                const resCharBox = container.querySelector('#asciiResultCharBox');
-                const resChar = container.querySelector('#asciiResultChar');
+                const codeIn = container.querySelector('#asciiCode') as HTMLInputElement;
+                const resCharBox = container.querySelector('#asciiResultCharBox') as HTMLElement;
+                const resChar = container.querySelector('#asciiResultChar')!;
 
                 textIn.addEventListener('input', () => {
                     const val = textIn.value;
@@ -540,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     resCharBox.style.display = 'block';
                     try {
                         resChar.textContent = String.fromCharCode(code);
-                    } catch (e) {
+                    } catch {
                         resChar.textContent = "Невалиден";
                     }
                 });
@@ -581,13 +588,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const targetSelect = container.querySelector('#spdTarget');
-                const label1 = container.querySelector('#labelIn1');
-                const label2 = container.querySelector('#labelIn2');
-                const in1 = container.querySelector('#spdIn1');
-                const in2 = container.querySelector('#spdIn2');
-                const resultBox = container.querySelector('#spdResult');
-                const resultVal = container.querySelector('#spdResultVal');
+                const targetSelect = container.querySelector('#spdTarget') as HTMLSelectElement;
+                const label1 = container.querySelector('#labelIn1')!;
+                const label2 = container.querySelector('#labelIn2')!;
+                const in1 = container.querySelector('#spdIn1') as HTMLInputElement;
+                const in2 = container.querySelector('#spdIn2') as HTMLInputElement;
+                const resultBox = container.querySelector('#spdResult') as HTMLElement;
+                const resultVal = container.querySelector('#spdResultVal')!;
 
                 function updateLabels() {
                     in1.value = '';
@@ -677,14 +684,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const target = container.querySelector('#ohmTarget');
-                const label1 = container.querySelector('#ohmLabel1');
-                const label2 = container.querySelector('#ohmLabel2');
-                const in1 = container.querySelector('#ohmIn1');
-                const in2 = container.querySelector('#ohmIn2');
-                const resBox = container.querySelector('#ohmResult');
-                const resVal = container.querySelector('#ohmResultVal');
-                const resDetail = container.querySelector('#ohmResultDetail');
+                const target = container.querySelector('#ohmTarget') as HTMLSelectElement;
+                const label1 = container.querySelector('#ohmLabel1')!;
+                const label2 = container.querySelector('#ohmLabel2')!;
+                const in1 = container.querySelector('#ohmIn1') as HTMLInputElement;
+                const in2 = container.querySelector('#ohmIn2') as HTMLInputElement;
+                const resBox = container.querySelector('#ohmResult') as HTMLElement;
+                const resVal = container.querySelector('#ohmResultVal')!;
+                const resDetail = container.querySelector('#ohmResultDetail')!;
 
                 function update() {
                     in1.value = '';
@@ -769,10 +776,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const mIn = container.querySelector('#forceM');
-                const aIn = container.querySelector('#forceA');
-                const resBox = container.querySelector('#forceResult');
-                const resVal = container.querySelector('#forceResultVal');
+                const mIn = container.querySelector('#forceM') as HTMLInputElement;
+                const aIn = container.querySelector('#forceA') as HTMLInputElement;
+                const resBox = container.querySelector('#forceResult') as HTMLElement;
+                const resVal = container.querySelector('#forceResultVal')!;
 
                 function calculate() {
                     const m = parseFloat(mIn.value);
@@ -839,13 +846,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const amountIn = container.querySelector('#vatAmount');
-                const rateIn = container.querySelector('#vatRate');
-                const modeSelect = container.querySelector('#vatMode');
-                const resBox = container.querySelector('#vatResult');
-                const netEl = container.querySelector('#vatNet');
-                const taxEl = container.querySelector('#vatTax');
-                const grossEl = container.querySelector('#vatGross');
+                const amountIn = container.querySelector('#vatAmount') as HTMLInputElement;
+                const rateIn = container.querySelector('#vatRate') as HTMLInputElement;
+                const modeSelect = container.querySelector('#vatMode') as HTMLSelectElement;
+                const resBox = container.querySelector('#vatResult') as HTMLElement;
+                const netEl = container.querySelector('#vatNet')!;
+                const taxEl = container.querySelector('#vatTax')!;
+                const grossEl = container.querySelector('#vatGross')!;
 
                 function calculate() {
                     const amount = parseFloat(amountIn.value);
@@ -908,11 +915,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const origIn = container.querySelector('#discOriginal');
-                const pctIn = container.querySelector('#discPercent');
-                const resBox = container.querySelector('#discResult');
-                const finalVal = container.querySelector('#discFinalVal');
-                const savedDetail = container.querySelector('#discSavedDetail');
+                const origIn = container.querySelector('#discOriginal') as HTMLInputElement;
+                const pctIn = container.querySelector('#discPercent') as HTMLInputElement;
+                const resBox = container.querySelector('#discResult') as HTMLElement;
+                const finalVal = container.querySelector('#discFinalVal')!;
+                const savedDetail = container.querySelector('#discSavedDetail')!;
 
                 function calculate() {
                     const orig = parseFloat(origIn.value);
@@ -976,13 +983,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const pIn = container.querySelector('#ciPrincipal');
-                const rIn = container.querySelector('#ciRate');
-                const tIn = container.querySelector('#ciYears');
-                const nSelect = container.querySelector('#ciFrequency');
-                const resBox = container.querySelector('#ciResult');
-                const finalVal = container.querySelector('#ciFinalVal');
-                const earnedDetail = container.querySelector('#ciEarnedDetail');
+                const pIn = container.querySelector('#ciPrincipal') as HTMLInputElement;
+                const rIn = container.querySelector('#ciRate') as HTMLInputElement;
+                const tIn = container.querySelector('#ciYears') as HTMLInputElement;
+                const nSelect = container.querySelector('#ciFrequency') as HTMLSelectElement;
+                const resBox = container.querySelector('#ciResult') as HTMLElement;
+                const finalVal = container.querySelector('#ciFinalVal')!;
+                const earnedDetail = container.querySelector('#ciEarnedDetail')!;
 
                 function calculate() {
                     const P = parseFloat(pIn.value);
@@ -1041,12 +1048,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const aIn = container.querySelector('#infAmount');
-                const rIn = container.querySelector('#infRate');
-                const yIn = container.querySelector('#infYears');
-                const resBox = container.querySelector('#infResult');
-                const resVal = container.querySelector('#infFutureVal');
-                const resDetail = container.querySelector('#infDetail');
+                const aIn = container.querySelector('#infAmount') as HTMLInputElement;
+                const rIn = container.querySelector('#infRate') as HTMLInputElement;
+                const yIn = container.querySelector('#infYears') as HTMLInputElement;
+                const resBox = container.querySelector('#infResult') as HTMLElement;
+                const resVal = container.querySelector('#infFutureVal')!;
+                const resDetail = container.querySelector('#infDetail')!;
 
                 function calculate() {
                     const amount = parseFloat(aIn.value);
@@ -1124,14 +1131,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const initIn = container.querySelector('#invInit');
-                const monthlyIn = container.querySelector('#invMonthly');
-                const returnIn = container.querySelector('#invReturn');
-                const yearsIn = container.querySelector('#invYears');
+                const initIn = container.querySelector('#invInit') as HTMLInputElement;
+                const monthlyIn = container.querySelector('#invMonthly') as HTMLInputElement;
+                const returnIn = container.querySelector('#invReturn') as HTMLInputElement;
+                const yearsIn = container.querySelector('#invYears') as HTMLInputElement;
 
-                const totalValEl = container.querySelector('#invTotalVal');
-                const principalValEl = container.querySelector('#invPrincipalVal');
-                const interestValEl = container.querySelector('#invInterestVal');
+                const totalValEl = container.querySelector('#invTotalVal')!;
+                const principalValEl = container.querySelector('#invPrincipalVal')!;
+                const interestValEl = container.querySelector('#invInterestVal')!;
 
                 function calculate() {
                     const init = Math.max(0, parseFloat(initIn.value) || 0);
@@ -1204,14 +1211,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     </form>
                 `;
 
-                const catSelect = container.querySelector('#unitCategory');
-                const valIn = container.querySelector('#unitVal');
-                const fromSelect = container.querySelector('#unitFrom');
-                const toSelect = container.querySelector('#unitTo');
-                const resBox = container.querySelector('#unitResult');
-                const resVal = container.querySelector('#unitResultVal');
+                const catSelect = container.querySelector('#unitCategory') as HTMLSelectElement;
+                const valIn = container.querySelector('#unitVal') as HTMLInputElement;
+                const fromSelect = container.querySelector('#unitFrom') as HTMLSelectElement;
+                const toSelect = container.querySelector('#unitTo') as HTMLSelectElement;
+                const resBox = container.querySelector('#unitResult') as HTMLElement;
+                const resVal = container.querySelector('#unitResultVal')!;
 
-                const definitions = {
+                interface UnitEntry {
+                    label: string;
+                    toBase: (v: number) => number;
+                    fromBase: (v: number) => number;
+                }
+                const definitions: Record<string, { units: Record<string, UnitEntry> }> = {
                     length: {
                         units: {
                             m: { label: "Метри (m)", toBase: v => v, fromBase: v => v },
@@ -1235,7 +1247,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     temp: {
                         units: {
                             c: { label: "Целзий (°C)", toBase: v => v, fromBase: v => v },
-                            f: { label: "Фаренхайт (°F)", toBase: v => (v - 32) * (5/9), fromBase: v => (v * (9/5)) + 32 },
+                            f: { label: "Фаренхайт (°F)", toBase: v => (v - 32) * (5 / 9), fromBase: v => (v * (9 / 5)) + 32 },
                             k: { label: "Келвин (K)", toBase: v => v - 273.15, fromBase: v => v + 273.15 }
                         }
                     }
@@ -1248,7 +1260,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     fromSelect.innerHTML = '';
                     toSelect.innerHTML = '';
 
-                    Object.keys(u).forEach((k, idx) => {
+                    Object.keys(u).forEach((k) => {
                         const opt1 = new Option(u[k].label, k);
                         const opt2 = new Option(u[k].label, k);
                         fromSelect.add(opt1);
@@ -1316,11 +1328,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
 
-                const minIn = container.querySelector('#rndMin');
-                const maxIn = container.querySelector('#rndMax');
-                const btn = container.querySelector('#rndGenerateBtn');
-                const resBox = container.querySelector('#rndResult');
-                const resVal = container.querySelector('#rndResultVal');
+                const minIn = container.querySelector('#rndMin') as HTMLInputElement;
+                const maxIn = container.querySelector('#rndMax') as HTMLInputElement;
+                const btn = container.querySelector('#rndGenerateBtn') as HTMLButtonElement;
+                const resBox = container.querySelector('#rndResult') as HTMLElement;
+                const resVal = container.querySelector('#rndResultVal')!;
 
                 btn.addEventListener('click', () => {
                     const min = parseInt(minIn.value, 10);
@@ -1333,14 +1345,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
                     resBox.style.display = 'block';
-                    resVal.textContent = randomNum;
+                    resVal.textContent = String(randomNum);
                 });
             }
         }
     };
 
     // Modal control
-    function openCalculator(key) {
+    function openCalculator(key: string) {
         const calc = calculators[key];
         if (!calc) return;
 
@@ -1355,8 +1367,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = 'hidden';
 
         // Focus first interactive element
-        setTimeout(() => {
-            const firstInput = modalContent.querySelector('input, select, textarea, button');
+        window.setTimeout(() => {
+            const firstInput = modalContent.querySelector<HTMLElement>('input, select, textarea, button');
             if (firstInput) firstInput.focus();
         }, 100);
     }
@@ -1369,7 +1381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Handle calculator card open events while preserving mode query param
-    function withMode(url) {
+    function withMode(url: string) {
         try {
             const q = new URLSearchParams(location.search).get('mode');
             if (q === 'portfolio' || q === 'learning') {
@@ -1377,7 +1389,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!u.searchParams.get('mode')) u.searchParams.set('mode', q);
                 return u.pathname + u.search + u.hash;
             }
-        } catch (err) {}
+        } catch {}
         return url;
     }
     catalogCards.forEach(card => {
@@ -1387,7 +1399,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.href = withMode(href);
                 return;
             }
-            const key = card.getAttribute('data-calculator');
+            const key = card.getAttribute('data-calculator') || '';
             if (key === 'investment') {
                 window.location.href = withMode('inv.html');
                 return;
@@ -1420,15 +1432,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         catalogGroups.forEach(group => {
             const groupCategory = group.getAttribute('data-group');
-            const cards = group.querySelectorAll('.calculator-card');
+            const cards = group.querySelectorAll<HTMLElement>('.calculator-card');
             let groupVisibleCards = 0;
 
             // Check group category match
             const categoryMatches = (currentCategory === 'all' || currentCategory === groupCategory);
 
             cards.forEach(card => {
-                const title = card.querySelector('.calculator-card-title').textContent.toLowerCase();
-                const desc = card.querySelector('.calculator-card-description').textContent.toLowerCase();
+                const title = (card.querySelector('.calculator-card-title')?.textContent || '').toLowerCase();
+                const desc = (card.querySelector('.calculator-card-description')?.textContent || '').toLowerCase();
                 const textMatches = title.includes(searchQuery) || desc.includes(searchQuery);
 
                 if (categoryMatches && textMatches) {
@@ -1441,24 +1453,16 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             // Hide group if no calculators are visible
-            if (groupVisibleCards > 0) {
-                group.style.display = 'flex';
-            } else {
-                group.style.display = 'none';
-            }
+            group.style.display = groupVisibleCards > 0 ? 'flex' : 'none';
         });
 
         // Show empty results message when no matches found
-        if (totalVisible === 0) {
-            noResults.hidden = false;
-        } else {
-            noResults.hidden = true;
-        }
+        noResults.hidden = totalVisible !== 0;
     }
 
     // Search input handler
     searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value.toLowerCase().trim();
+        searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
         filterCatalog();
     });
 
@@ -1467,15 +1471,16 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             categoryBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            currentCategory = btn.getAttribute('data-category');
+            currentCategory = btn.getAttribute('data-category') || 'all';
             filterCatalog();
         });
     });
 
     // Helpers
-    function formatNumber(num) {
+    function formatNumber(num: number) {
         if (isNaN(num)) return "-";
         // Round to 4 decimal places and strip trailing zeros
         return parseFloat(num.toFixed(4)).toString();
     }
 });
+})();

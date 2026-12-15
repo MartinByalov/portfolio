@@ -1,7 +1,13 @@
 // The Stonks browser-side generator
 
 export class StonkGenerator {
-  constructor(opts = {}) {
+  basePath: string;
+  config: any;
+  collection: any;
+  _tokenIndex: Map<number, any>;
+  _imageCache: Map<string, Promise<HTMLImageElement | null>>;
+
+  constructor(opts: { basePath?: string } = {}) {
     this.basePath = (opts.basePath || '.').replace(/\/$/, '');
 
     this.config = null;
@@ -53,18 +59,18 @@ export class StonkGenerator {
   }
 
   // Find category by key
-  _categoryByKey(key) {
+  _categoryByKey(key: string) {
     if (!this.config?.categories) {
       return null;
     }
 
     return this.config.categories.find(
-      (category) => category.key === key
+      (category: any) => category.key === key
     ) || null;
   }
 
   // Find option metadata by category and option ID
-  _optionMeta(categoryKey, optionId) {
+  _optionMeta(categoryKey: string, optionId: any) {
     if (optionId === null || optionId === undefined) {
       return null;
     }
@@ -76,12 +82,12 @@ export class StonkGenerator {
     }
 
     return category.options?.find(
-      (option) => option.id === optionId
+      (option: any) => option.id === optionId
     ) || null;
   }
 
   // Extract numeric body type from identifier
-  _getBodyTypeNumber(record) {
+  _getBodyTypeNumber(record: any) {
     const bodyType = record?.traits?.bodyType;
 
     if (!bodyType) {
@@ -98,10 +104,10 @@ export class StonkGenerator {
   }
 
   // Get display name of body or candle trait
-  _getBodyDisplayName(record, optionId) {
+  _getBodyDisplayName(record: any, optionId: string) {
     const bodyType = record?.traits?.bodyType;
 
-    const typeNames = {
+    const typeNames: Record<string, Record<string, string>> = {
       body_type_1: {
         golden: 'Golden Candle',
         green: 'Bullish Candle',
@@ -125,7 +131,7 @@ export class StonkGenerator {
   }
 
   // Build asset file path for trait
-  _buildAssetPath(record, category, optionId) {
+  _buildAssetPath(record: any, category: any, optionId: any) {
     if (optionId === null || optionId === undefined) {
       return null;
     }
@@ -151,7 +157,7 @@ export class StonkGenerator {
     const typeNum = this._getBodyTypeNumber(record);
 
     // Body-type-specific folder mapping
-    const folderMap = {
+    const folderMap: Record<string, string> = {
       body: `body_types/body_type_${typeNum}`,
       eyes: `eyes/eyes_type_${typeNum}`,
       faceFeature: `face_feature/face_feature_type_${typeNum}`,
@@ -177,7 +183,7 @@ export class StonkGenerator {
   }
 
   // Load and cache image element
-  _loadImage(path) {
+  _loadImage(path: string | null) {
     if (!path) {
       return null;
     }
@@ -185,10 +191,10 @@ export class StonkGenerator {
     const cacheKey = path;
 
     if (this._imageCache.has(cacheKey)) {
-      return this._imageCache.get(cacheKey);
+      return this._imageCache.get(cacheKey)!;
     }
 
-    const promise = new Promise((resolve) => {
+    const promise = new Promise<HTMLImageElement | null>((resolve) => {
       const img = new Image();
 
       img.onload = () => resolve(img);
@@ -209,7 +215,7 @@ export class StonkGenerator {
   }
 
   // Assemble full token data for UI rendering
-  getStonk(tokenId) {
+  getStonk(tokenId: number | string) {
     const numericId = Number(tokenId);
 
     const record = this._tokenIndex.get(numericId);
@@ -218,7 +224,7 @@ export class StonkGenerator {
       throw new Error(`No Stonk with id ${tokenId}`);
     }
 
-    const traits = [];
+    const traits: any[] = [];
 
     for (const category of this.config.categories) {
       const optionId = record.traits[category.key];
@@ -269,7 +275,7 @@ export class StonkGenerator {
   }
 
   // Render Stonk composite layers onto canvas
-  async render(tokenId, canvasEl, opts = {}) {
+  async render(tokenId: number | string, canvasEl: HTMLCanvasElement, opts: { size?: number } = {}) {
     const numericId = Number(tokenId);
 
     const record = this._tokenIndex.get(numericId);

@@ -1,5 +1,12 @@
 // / GEOMETRY BOARD /
 
+(function() {
+interface Point2D {
+    x: number;
+    y: number;
+    id?: string;
+}
+
 // / CONSTANTS /
 
 const SVG_WIDTH = 1400;
@@ -12,52 +19,52 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 // / ELEMENTS /
 
-const board = document.getElementById("board");
-const svg = document.getElementById("geometrySvg");
-const objectsLayer = document.getElementById("geometryObjects");
+const board = document.getElementById("board")!;
+const svg = document.getElementById("geometrySvg") as unknown as SVGSVGElement;
+const objectsLayer = document.getElementById("geometryObjects")!;
 const boardEmpty = document.getElementById("boardEmpty");
-const snapIndicator = document.getElementById("snapIndicator");
-const currentToolText = document.getElementById("currentToolText");
-const cursorPosition = document.getElementById("cursorPosition");
-const objectCount = document.getElementById("objectCount");
-const gridBackground = document.getElementById("gridBackground");
-const axisX = document.getElementById("axisX");
-const axisY = document.getElementById("axisY");
-const gridButton = document.getElementById("gridButton");
-const labelsButton = document.getElementById("labelsButton");
-const undoButton = document.getElementById("undoButton");
-const redoButton = document.getElementById("redoButton");
-const clearButton = document.getElementById("clearButton");
-const saveButton = document.getElementById("saveButton");
+const snapIndicator = document.getElementById("snapIndicator")!;
+const currentToolText = document.getElementById("currentToolText")!;
+const cursorPosition = document.getElementById("cursorPosition")!;
+const objectCount = document.getElementById("objectCount")!;
+const gridBackground = document.getElementById("gridBackground") as HTMLElement;
+const axisX = document.getElementById("axisX") as HTMLElement;
+const axisY = document.getElementById("axisY") as HTMLElement;
+const gridButton = document.getElementById("gridButton")!;
+const labelsButton = document.getElementById("labelsButton")!;
+const undoButton = document.getElementById("undoButton")!;
+const redoButton = document.getElementById("redoButton")!;
+const clearButton = document.getElementById("clearButton")!;
+const saveButton = document.getElementById("saveButton")!;
 
 
 // / STATE /
 
 let currentTool = "select";
 
-let objects = [];
+let objects: any[] = [];
 
-let selectedObjectId = null;
+let selectedObjectId: string | null = null;
 
-let temporaryPoints = [];
+let temporaryPoints: Point2D[] = [];
 
-let polygonPoints = [];
+let polygonPoints: Point2D[] = [];
 
-let pencilPoints = [];
+let pencilPoints: Point2D[] = [];
 
 let isDrawing = false;
 
 let isMoving = false;
 
-let moveStart = null;
+let moveStart: Point2D | null = null;
 
-let movingObjectId = null;
+let movingObjectId: string | null = null;
 
 let isDrawingShape = false;
 
-let shapeDragStart = null;
+let shapeDragStart: Point2D | null = null;
 
-let pointDragOrigin = null;
+let pointDragOrigin: Point2D | null = null;
 
 let showGrid = true;
 
@@ -65,14 +72,14 @@ let showLabels = true;
 
 let labelCounter = 0;
 
-let undoStack = [];
+let undoStack: any[][] = [];
 
-let redoStack = [];
+let redoStack: any[][] = [];
 
 
 // / TOOL NAMES /
 
-const toolNames = {
+const toolNames: Record<string, string> = {
     select: "Избери",
     point: "Точка",
     segment: "Отсечка",
@@ -88,14 +95,14 @@ const toolNames = {
 
 // / SVG HELPERS /
 
-function createSvgElement(type) {
+function createSvgElement(type: string) {
     return document.createElementNS(SVG_NS, type);
 }
 
 
 // / POINTER POSITION /
 
-function getSvgPoint(event) {
+function getSvgPoint(event: PointerEvent): Point2D {
     const rect = svg.getBoundingClientRect();
     const scaleX = SVG_WIDTH / rect.width;
     const scaleY = SVG_HEIGHT / rect.height;
@@ -109,7 +116,7 @@ function getSvgPoint(event) {
 
 // / DISTANCE /
 
-function distance(a, b) {
+function distance(a: Point2D, b: Point2D) {
     return Math.sqrt(
         Math.pow(a.x - b.x, 2) +
         Math.pow(a.y - b.y, 2)
@@ -119,8 +126,8 @@ function distance(a, b) {
 
 // / SNAP TO EXISTING POINT /
 
-function snapPoint(point, excludeId = null) {
-    let closest = null;
+function snapPoint(point: Point2D, excludeId: string | null = null): Point2D {
+    let closest: Point2D | null = null;
     let closestDistance = SNAP_DISTANCE;
 
     objects.forEach(object => {
@@ -140,10 +147,11 @@ function snapPoint(point, excludeId = null) {
     });
 
     if (closest) {
-        snapIndicator.setAttribute("cx", closest.x);
-        snapIndicator.setAttribute("cy", closest.y);
+        const hit = closest as Point2D;
+        snapIndicator.setAttribute("cx", String(hit.x));
+        snapIndicator.setAttribute("cy", String(hit.y));
         snapIndicator.setAttribute("opacity", "1");
-        return closest;
+        return hit;
     }
 
     snapIndicator.setAttribute("opacity", "0");
@@ -165,10 +173,10 @@ svg.addEventListener("pointermove", event => {
 
         // If dragging an existing point in select mode:
         if (pointDragOrigin && object.type === "point") {
-            const targetPoint = objects.find(o => o.type === "point" && o.id !== pointDragOrigin.id && distance(point, o) <= SNAP_DISTANCE * 1.5);
+            const targetPoint = objects.find(o => o.type === "point" && o.id !== pointDragOrigin!.id && distance(point, o) <= SNAP_DISTANCE * 1.5);
             if (targetPoint) {
-                snapIndicator.setAttribute("cx", targetPoint.x);
-                snapIndicator.setAttribute("cy", targetPoint.y);
+                snapIndicator.setAttribute("cx", String(targetPoint.x));
+                snapIndicator.setAttribute("cy", String(targetPoint.y));
                 snapIndicator.setAttribute("opacity", "1");
                 renderPreviewLine(pointDragOrigin, targetPoint, "segment");
                 return;
@@ -178,23 +186,24 @@ svg.addEventListener("pointermove", event => {
             }
         }
 
-        const dx = point.x - moveStart.x;
-        const dy = point.y - moveStart.y;
-
-        moveObject(object, dx, dy);
+        if (moveStart) {
+            const dx = point.x - moveStart.x;
+            const dy = point.y - moveStart.y;
+            moveObject(object, dx, dy);
+        }
         moveStart = { x: point.x, y: point.y };
         render();
         return;
     }
 
     if (currentTool !== "select" && currentTool !== "eraser") {
-        snapPoint(point, shapeDragStart ? shapeDragStart.id : null);
+        snapPoint(point, shapeDragStart ? (shapeDragStart.id || null) : null);
     }
 
     // Live shape drag preview
     const activeStart = (isDrawingShape && shapeDragStart) || (temporaryPoints.length > 0 ? temporaryPoints[0] : null);
     if (activeStart && (currentTool === "segment" || currentTool === "line" || currentTool === "ray" || currentTool === "circle" || currentTool === "point")) {
-        const snappedCurrent = snapPoint(point, activeStart.id);
+        const snappedCurrent = snapPoint(point, activeStart.id || null);
         if (currentTool === "circle") {
             renderPreviewCircle(activeStart, snappedCurrent);
         } else {
@@ -236,15 +245,15 @@ svg.addEventListener("pointerleave", () => {
 
 // / TOOL SELECTION /
 
-const toolButtons = document.querySelectorAll(".tool-button[data-tool]");
+const toolButtons = document.querySelectorAll<HTMLElement>(".tool-button[data-tool]");
 
 toolButtons.forEach(button => {
     button.addEventListener("click", () => {
-        setTool(button.dataset.tool);
+        if (button.dataset.tool) setTool(button.dataset.tool);
     });
 });
 
-function setTool(tool) {
+function setTool(tool: string) {
     currentTool = tool;
     temporaryPoints = [];
     polygonPoints = [];
@@ -272,7 +281,7 @@ function setTool(tool) {
 
 // / CREATE POINT /
 
-function createPoint(point) {
+function createPoint(point: Point2D) {
     saveState();
 
     const object = {
@@ -291,7 +300,7 @@ function createPoint(point) {
 
 // / CREATE LINE OBJECT /
 
-function createTwoPointObject(type, first, second) {
+function createTwoPointObject(type: string, first: Point2D, second: Point2D) {
     saveState();
 
     objects.push({
@@ -309,7 +318,7 @@ function createTwoPointObject(type, first, second) {
 
 // / CREATE CIRCLE /
 
-function createCircle(center, edge) {
+function createCircle(center: Point2D, edge: Point2D) {
     saveState();
 
     objects.push({
@@ -326,7 +335,7 @@ function createCircle(center, edge) {
 
 // / CREATE ARC /
 
-function createArc(center, start, end) {
+function createArc(center: Point2D, start: Point2D, end: Point2D) {
     const radius = distance(center, start);
     const startAngle = Math.atan2(start.y - center.y, start.x - center.x);
     const endAngle = Math.atan2(end.y - center.y, end.x - center.x);
@@ -354,7 +363,7 @@ function createArc(center, start, end) {
 
 // / CREATE POLYGON /
 
-function createPolygon(points) {
+function createPolygon(points: Point2D[]) {
     if (points.length < 3) {
         return;
     }
@@ -376,7 +385,7 @@ function createPolygon(points) {
 
 // / CREATE PENCIL /
 
-function createPencil(points) {
+function createPencil(points: Point2D[]) {
     if (points.length < 2) {
         return;
     }
@@ -530,10 +539,10 @@ svg.addEventListener("pointerup", event => {
 
     // Check if dragging from an existing point in select mode and released on another point
     if (isMoving && pointDragOrigin) {
-        const targetPoint = objects.find(o => o.type === "point" && o.id !== pointDragOrigin.id && distance(rawPoint, o) <= SNAP_DISTANCE * 1.5);
+        const targetPoint = objects.find(o => o.type === "point" && o.id !== pointDragOrigin!.id && distance(rawPoint, o) <= SNAP_DISTANCE * 1.5);
         if (targetPoint) {
             // Restore dragged point to original position
-            const origPointObj = objects.find(o => o.id === pointDragOrigin.id);
+            const origPointObj = objects.find(o => o.id === pointDragOrigin!.id);
             if (origPointObj) {
                 origPointObj.x = pointDragOrigin.x;
                 origPointObj.y = pointDragOrigin.y;
@@ -562,7 +571,7 @@ svg.addEventListener("pointerup", event => {
     // Complete drag-to-draw (segment, line, ray, circle, or point-to-point)
     if (isDrawingShape && shapeDragStart) {
         isDrawingShape = false;
-        const point = snapPoint(rawPoint, shapeDragStart.id);
+        const point = snapPoint(rawPoint, shapeDragStart.id || null);
         const dist = distance(shapeDragStart, point);
 
         if (dist > 8 || (point.id && point.id !== shapeDragStart.id)) {
@@ -630,7 +639,7 @@ svg.addEventListener("pointercancel", () => {
 
 // / MOVE OBJECT /
 
-function moveObject(object, dx, dy) {
+function moveObject(object: any, dx: number, dy: number) {
     if (object.type === "point") {
         object.x += dx;
         object.y += dy;
@@ -662,7 +671,7 @@ function moveObject(object, dx, dy) {
         object.type === "polygon" ||
         object.type === "pencil"
     ) {
-        object.points.forEach(p => {
+        object.points.forEach((p: Point2D) => {
             p.x += dx;
             p.y += dy;
         });
@@ -672,7 +681,7 @@ function moveObject(object, dx, dy) {
 
 // / FIND OBJECT /
 
-function findObjectAtPoint(point) {
+function findObjectAtPoint(point: Point2D) {
     for (let i = objects.length - 1; i >= 0; i--) {
         const object = objects[i];
         if (isPointNearObject(point, object)) {
@@ -685,7 +694,7 @@ function findObjectAtPoint(point) {
 
 // / OBJECT HIT TEST /
 
-function isPointNearObject(point, object) {
+function isPointNearObject(point: Point2D, object: any) {
     const threshold = 12;
 
     if (object.type === "point") {
@@ -742,7 +751,7 @@ function isPointNearObject(point, object) {
 
 // / DISTANCE TO SEGMENT /
 
-function distanceToSegment(point, object) {
+function distanceToSegment(point: Point2D, object: any) {
     return distanceToSegmentPoints(
         point,
         { x: object.x1, y: object.y1 },
@@ -750,7 +759,7 @@ function distanceToSegment(point, object) {
     );
 }
 
-function distanceToSegmentPoints(point, a, b) {
+function distanceToSegmentPoints(point: Point2D, a: Point2D, b: Point2D) {
     const dx = b.x - a.x;
     const dy = b.y - a.y;
 
@@ -772,7 +781,7 @@ function distanceToSegmentPoints(point, a, b) {
 
 // / DISTANCE TO INFINITE LINE /
 
-function distanceToInfiniteLine(point, object) {
+function distanceToInfiniteLine(point: Point2D, object: any) {
     const x1 = object.x1;
     const y1 = object.y1;
     const x2 = object.x2;
@@ -800,7 +809,7 @@ function distanceToInfiniteLine(point, object) {
 
 // / DISTANCE TO RAY /
 
-function distanceToRay(point, object) {
+function distanceToRay(point: Point2D, object: any) {
     const dx = object.x2 - object.x1;
     const dy = object.y2 - object.y1;
     const length = Math.sqrt(dx * dx + dy * dy);
@@ -821,14 +830,14 @@ function distanceToRay(point, object) {
 
 // / ANGLE CHECK /
 
-function normalizeAngle(angle) {
+function normalizeAngle(angle: number) {
     const twoPi = Math.PI * 2;
     while (angle < 0) angle += twoPi;
     while (angle >= twoPi) angle -= twoPi;
     return angle;
 }
 
-function angleBetween(angle, start, end) {
+function angleBetween(angle: number, start: number, end: number) {
     angle = normalizeAngle(angle);
     start = normalizeAngle(start);
     end = normalizeAngle(end);
@@ -842,7 +851,7 @@ function angleBetween(angle, start, end) {
 
 // / DELETE OBJECT /
 
-function deleteObject(id) {
+function deleteObject(id: string) {
     const index = objects.findIndex(object => object.id === id);
     if (index === -1) return;
 
@@ -893,51 +902,51 @@ function render() {
 
 // / RENDER OBJECT /
 
-function renderObject(object) {
-    let element = null;
+function renderObject(object: any) {
+    let element: SVGElement | null = null;
 
     if (object.type === "point") {
         element = createSvgElement("circle");
-        element.setAttribute("cx", object.x);
-        element.setAttribute("cy", object.y);
+        element.setAttribute("cx", String(object.x));
+        element.setAttribute("cy", String(object.y));
         element.setAttribute("r", "6");
         element.classList.add("geometry-object", "geometry-point");
     }
 
     if (object.type === "segment") {
         element = createSvgElement("line");
-        element.setAttribute("x1", object.x1);
-        element.setAttribute("y1", object.y1);
-        element.setAttribute("x2", object.x2);
-        element.setAttribute("y2", object.y2);
+        element.setAttribute("x1", String(object.x1));
+        element.setAttribute("y1", String(object.y1));
+        element.setAttribute("x2", String(object.x2));
+        element.setAttribute("y2", String(object.y2));
         element.classList.add("geometry-object", "geometry-line");
     }
 
     if (object.type === "line") {
         const extended = extendLine(object, 2000);
         element = createSvgElement("line");
-        element.setAttribute("x1", extended.x1);
-        element.setAttribute("y1", extended.y1);
-        element.setAttribute("x2", extended.x2);
-        element.setAttribute("y2", extended.y2);
+        element.setAttribute("x1", String(extended.x1));
+        element.setAttribute("y1", String(extended.y1));
+        element.setAttribute("x2", String(extended.x2));
+        element.setAttribute("y2", String(extended.y2));
         element.classList.add("geometry-object", "geometry-line");
     }
 
     if (object.type === "ray") {
         const ray = extendRay(object);
         element = createSvgElement("line");
-        element.setAttribute("x1", object.x1);
-        element.setAttribute("y1", object.y1);
-        element.setAttribute("x2", ray.x2);
-        element.setAttribute("y2", ray.y2);
+        element.setAttribute("x1", String(object.x1));
+        element.setAttribute("y1", String(object.y1));
+        element.setAttribute("x2", String(ray.x2));
+        element.setAttribute("y2", String(ray.y2));
         element.classList.add("geometry-object", "geometry-line");
     }
 
     if (object.type === "circle") {
         element = createSvgElement("circle");
-        element.setAttribute("cx", object.cx);
-        element.setAttribute("cy", object.cy);
-        element.setAttribute("r", object.r);
+        element.setAttribute("cx", String(object.cx));
+        element.setAttribute("cy", String(object.cy));
+        element.setAttribute("r", String(object.r));
         element.classList.add("geometry-object", "geometry-circle");
     }
 
@@ -952,24 +961,24 @@ function renderObject(object) {
         };
         const largeArc = (object.endAngle - object.startAngle) > Math.PI ? 1 : 0;
 
-        const path = createSvgElement("path");
-        path.setAttribute("d", `
+        const pathEl = createSvgElement("path");
+        pathEl.setAttribute("d", `
             M ${start.x} ${start.y}
             A ${object.r} ${object.r} 0 ${largeArc} 1 ${end.x} ${end.y}
         `);
-        element = path;
+        element = pathEl;
         element.classList.add("geometry-object", "geometry-line");
     }
 
     if (object.type === "polygon") {
         element = createSvgElement("polygon");
-        element.setAttribute("points", object.points.map(p => `${p.x},${p.y}`).join(" "));
+        element.setAttribute("points", object.points.map((p: Point2D) => `${p.x},${p.y}`).join(" "));
         element.classList.add("geometry-object", "geometry-polygon");
     }
 
     if (object.type === "pencil") {
         element = createSvgElement("polyline");
-        element.setAttribute("points", object.points.map(p => `${p.x},${p.y}`).join(" "));
+        element.setAttribute("points", object.points.map((p: Point2D) => `${p.x},${p.y}`).join(" "));
         element.classList.add("geometry-object", "geometry-pencil");
     }
 
@@ -987,7 +996,7 @@ function renderObject(object) {
 
 // / EXTEND LINE & RAY /
 
-function extendLine(object, length) {
+function extendLine(object: any, length: number) {
     const dx = object.x2 - object.x1;
     const dy = object.y2 - object.y1;
     const len = Math.sqrt(dx * dx + dy * dy);
@@ -1012,7 +1021,7 @@ function extendLine(object, length) {
     };
 }
 
-function extendRay(object) {
+function extendRay(object: any) {
     const dx = object.x2 - object.x1;
     const dy = object.y2 - object.y1;
     const len = Math.sqrt(dx * dx + dy * dy);
@@ -1047,8 +1056,8 @@ function updateLabels() {
         .filter(object => object.type === "point")
         .forEach(point => {
             const text = createSvgElement("text");
-            text.setAttribute("x", point.x + 12);
-            text.setAttribute("y", point.y - 12);
+            text.setAttribute("x", String(point.x + 12));
+            text.setAttribute("y", String(point.y - 12));
             text.textContent = point.label;
             text.classList.add("geometry-label");
             objectsLayer.appendChild(text);
@@ -1057,7 +1066,7 @@ function updateLabels() {
 
 function nextLabel() {
     const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    let index = labelCounter++;
+    const index = labelCounter++;
 
     if (index < letters.length) {
         return letters[index];
@@ -1121,7 +1130,7 @@ labelsButton.addEventListener("click", () => {
 
 // / UNDO / REDO /
 
-function cloneObjects(source) {
+function cloneObjects(source: any[]) {
     return JSON.parse(JSON.stringify(source));
 }
 
@@ -1140,7 +1149,7 @@ function undo() {
     if (undoStack.length === 0) return;
 
     redoStack.push(cloneObjects(objects));
-    objects = undoStack.pop();
+    objects = undoStack.pop()!;
     selectedObjectId = null;
     render();
 }
@@ -1149,7 +1158,7 @@ function redo() {
     if (redoStack.length === 0) return;
 
     undoStack.push(cloneObjects(objects));
-    objects = redoStack.pop();
+    objects = redoStack.pop()!;
     selectedObjectId = null;
     render();
 }
@@ -1181,8 +1190,8 @@ clearButton.addEventListener("click", () => {
 
 // / PREVIEWS (LINE, CIRCLE, POINT, POLYGON, PENCIL) /
 
-function createPreviewPoint(point) {
-    let circle = document.getElementById("previewPoint");
+function createPreviewPoint(point: Point2D) {
+    let circle: Element | null = document.getElementById("previewPoint");
     if (!circle) {
         circle = createSvgElement("circle");
         circle.id = "previewPoint";
@@ -1192,12 +1201,12 @@ function createPreviewPoint(point) {
         circle.classList.add("geometry-preview");
         objectsLayer.appendChild(circle);
     }
-    circle.setAttribute("cx", point.x);
-    circle.setAttribute("cy", point.y);
+    circle.setAttribute("cx", String(point.x));
+    circle.setAttribute("cy", String(point.y));
 }
 
-function renderPreviewLine(first, current, type) {
-    let previewLine = document.getElementById("previewLine");
+function renderPreviewLine(first: Point2D, current: Point2D, type: string) {
+    let previewLine: Element | null = document.getElementById("previewLine");
     if (!previewLine) {
         previewLine = createSvgElement("line");
         previewLine.id = "previewLine";
@@ -1207,26 +1216,26 @@ function renderPreviewLine(first, current, type) {
 
     if (type === "line") {
         const ext = extendLine({ x1: first.x, y1: first.y, x2: current.x, y2: current.y }, 2000);
-        previewLine.setAttribute("x1", ext.x1);
-        previewLine.setAttribute("y1", ext.y1);
-        previewLine.setAttribute("x2", ext.x2);
-        previewLine.setAttribute("y2", ext.y2);
+        previewLine.setAttribute("x1", String(ext.x1));
+        previewLine.setAttribute("y1", String(ext.y1));
+        previewLine.setAttribute("x2", String(ext.x2));
+        previewLine.setAttribute("y2", String(ext.y2));
     } else if (type === "ray") {
         const ray = extendRay({ x1: first.x, y1: first.y, x2: current.x, y2: current.y });
-        previewLine.setAttribute("x1", first.x);
-        previewLine.setAttribute("y1", first.y);
-        previewLine.setAttribute("x2", ray.x2);
-        previewLine.setAttribute("y2", ray.y2);
+        previewLine.setAttribute("x1", String(first.x));
+        previewLine.setAttribute("y1", String(first.y));
+        previewLine.setAttribute("x2", String(ray.x2));
+        previewLine.setAttribute("y2", String(ray.y2));
     } else {
-        previewLine.setAttribute("x1", first.x);
-        previewLine.setAttribute("y1", first.y);
-        previewLine.setAttribute("x2", current.x);
-        previewLine.setAttribute("y2", current.y);
+        previewLine.setAttribute("x1", String(first.x));
+        previewLine.setAttribute("y1", String(first.y));
+        previewLine.setAttribute("x2", String(current.x));
+        previewLine.setAttribute("y2", String(current.y));
     }
 }
 
-function renderPreviewCircle(center, edge) {
-    let previewCircle = document.getElementById("previewCircle");
+function renderPreviewCircle(center: Point2D, edge: Point2D) {
+    let previewCircle: Element | null = document.getElementById("previewCircle");
     if (!previewCircle) {
         previewCircle = createSvgElement("circle");
         previewCircle.id = "previewCircle";
@@ -1234,9 +1243,9 @@ function renderPreviewCircle(center, edge) {
         objectsLayer.appendChild(previewCircle);
     }
     const r = distance(center, edge);
-    previewCircle.setAttribute("cx", center.x);
-    previewCircle.setAttribute("cy", center.y);
-    previewCircle.setAttribute("r", r);
+    previewCircle.setAttribute("cx", String(center.x));
+    previewCircle.setAttribute("cy", String(center.y));
+    previewCircle.setAttribute("r", String(r));
 }
 
 function renderPreviewPolygon() {
@@ -1288,7 +1297,7 @@ function saveAsPNG() {
         const canvas = document.createElement("canvas");
         canvas.width = SVG_WIDTH;
         canvas.height = SVG_HEIGHT;
-        const context = canvas.getContext("2d");
+        const context = canvas.getContext("2d")!;
 
         context.fillStyle = "#ffffff";
         context.fillRect(0, 0, SVG_WIDTH, SVG_HEIGHT);
@@ -1315,7 +1324,8 @@ render();
 // / KEYBOARD SHORTCUTS & APP EXPORT /
 
 document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
 
     if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) {
         e.preventDefault();
@@ -1339,11 +1349,11 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-window.app = {
+(window as any).app = {
     undo,
     redo,
     clear: () => clearButton.click(),
     save: saveAsPNG,
     setTool
 };
-
+})();

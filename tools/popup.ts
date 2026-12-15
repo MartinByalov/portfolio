@@ -2,6 +2,12 @@
 
 import * as Header from '../layout/header.js';
 
+interface PopupOptions {
+  title: string;
+  icon: string;
+  src: string;
+}
+
 const POPUP_STYLE = `
   .tool-popup-overlay {
     position: fixed; inset: 0; z-index: 2000;
@@ -34,8 +40,8 @@ const POPUP_STYLE = `
   .tool-popup-frame { flex: 1; width: 100%; border: 0; background: #fff; }
 `;
 
-let overlayEl = null;
-let restore = null;
+let overlayEl: HTMLDivElement | null = null;
+let restore: { title: string; icon: string } | null = null;
 
 function ensureStyle() {
   if (document.getElementById('tool-popup-style')) return;
@@ -45,11 +51,11 @@ function ensureStyle() {
   document.head.appendChild(style);
 }
 
-function onKeydown(e) {
+function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') close();
 }
 
-export function open({ title, icon, src }) {
+export function open({ title, icon, src }: PopupOptions) {
   close(true);
   ensureStyle();
   // Remember the current header state to restore it on close.
@@ -69,16 +75,17 @@ export function open({ title, icon, src }) {
     </div>
   `;
   document.body.appendChild(overlayEl);
-  requestAnimationFrame(() => overlayEl.classList.add('open'));
+  const el = overlayEl;
+  requestAnimationFrame(() => el.classList.add('open'));
 
   overlayEl.addEventListener('click', (e) => {
     if (e.target === overlayEl) close();
   });
-  overlayEl.querySelector('.tool-popup-close').addEventListener('click', () => close());
+  overlayEl.querySelector('.tool-popup-close')?.addEventListener('click', () => close());
   document.addEventListener('keydown', onKeydown);
 }
 
-export function close(silent) {
+export function close(silent?: boolean) {
   document.removeEventListener('keydown', onKeydown);
   if (overlayEl) {
     const el = overlayEl;
@@ -94,13 +101,15 @@ export function close(silent) {
 
 // Bind every data-popup-src card on the page
 export function init() {
-  document.querySelectorAll('[data-popup-src]').forEach((card) => {
+  document.querySelectorAll<HTMLElement>('[data-popup-src]').forEach((card) => {
     card.addEventListener('click', (e) => {
       e.preventDefault();
+      const src = card.dataset.popupSrc;
+      if (!src) return;
       open({
         title: card.dataset.popupTitle || 'Инструмент',
         icon: card.dataset.popupIcon || 'fa-solid fa-wrench',
-        src: card.dataset.popupSrc
+        src
       });
     });
   });

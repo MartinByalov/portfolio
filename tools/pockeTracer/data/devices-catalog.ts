@@ -1,5 +1,118 @@
+interface PtPortDef {
+  name: string;
+  type: string;
+  speed: string;
+  index?: number;
+}
+
+interface PtDeviceCatalogItem {
+  type: string;
+  name: string;
+  price: number;
+  ports: PtPortDef[];
+}
+
+interface PtCableCatalogItem {
+  type: string;
+  name: string;
+  gradient: string;
+  price: number;
+  dashed?: boolean;
+}
+
+interface PtSwitchportConfig {
+  mode?: string;
+  accessVlan?: number;
+}
+
+interface PtInterfaceConfig {
+  ip?: string;
+  mask?: string;
+  shutdown?: boolean;
+  description?: string;
+  routed?: boolean;
+  trunkEncap?: string;
+  trunkAllowed?: string;
+  switchport?: PtSwitchportConfig;
+  natRole?: string;
+  portfast?: boolean;
+}
+
+interface PtSviConfig {
+  ip?: string;
+  mask?: string;
+  shutdown?: boolean;
+}
+
+interface PtVlanConfig {
+  name?: string;
+}
+
+interface PtRouteConfig {
+  prefix: string;
+  mask: string;
+  nextHop: string;
+}
+
+interface PtAclRule {
+  action: string;
+  network?: string;
+  wildcard?: string;
+}
+
+interface PtNatConfig {
+  acl: string;
+  outInterface: string;
+  overload: boolean;
+}
+
+interface PtDhcpPool {
+  network?: { network: string; mask: string };
+  defaultRouter?: string;
+  dnsServer?: string;
+}
+
+interface PtDeviceConfig {
+  ip: string;
+  mask: string;
+  gateway: string;
+  interfaces: Record<string, PtInterfaceConfig>;
+  vlans: Record<number, PtVlanConfig>;
+  svi: Record<string, PtSviConfig>;
+  routes: PtRouteConfig[];
+  acl: Record<string, PtAclRule[]>;
+  nat: PtNatConfig | null;
+  dhcp: {
+    excluded: Array<{ from: string; to?: string }>;
+    pools: Record<string, PtDhcpPool>;
+  };
+  ipRouting: boolean;
+}
+
+interface PtDevice {
+  id: string;
+  type: string;
+  x: number;
+  y: number;
+  name: string;
+  powered: boolean;
+  config: PtDeviceConfig;
+  ports: PtPortDef[];
+}
+
+interface PtEndpoint {
+  deviceId: string;
+  portIndex: number;
+}
+
+interface PtConnection {
+  from: PtEndpoint;
+  to: PtEndpoint;
+  type: string;
+}
+
 // Device and cable catalog
-const DEVICE_CATALOG = {
+const DEVICE_CATALOG: { network: PtDeviceCatalogItem[]; end: PtDeviceCatalogItem[] } = {
   network: [
     {
       type: 'router-2911', name: 'Router 2911', price: 2500,
@@ -134,8 +247,8 @@ const DEVICE_CATALOG = {
     {
       type: 'coax-tap', name: 'Coax Tap', price: 20,
       ports: [
-        { name: 'In',   type: 'coax', speed: '10 Mbps' },
-        { name: 'Out',  type: 'coax', speed: '10 Mbps' },
+        { name: 'In', type: 'coax', speed: '10 Mbps' },
+        { name: 'Out', type: 'coax', speed: '10 Mbps' },
         { name: 'Drop', type: 'coax', speed: '10 Mbps' }
       ]
     },
@@ -166,20 +279,20 @@ const DEVICE_CATALOG = {
     { type: 'tablet', name: 'Tablet', price: 400, ports: [{ name: 'WiFi', type: 'wifi', speed: '300 Mbps' }] },
     { type: 'smartphone', name: 'Smartphone', price: 600, ports: [{ name: 'WiFi', type: 'wifi', speed: '300 Mbps' }] },
     { type: 'server', name: 'Server', price: 2000, ports: [{ name: 'Gi0', type: 'gigabit', speed: '1 Gbps' }, { name: 'Gi1', type: 'gigabit', speed: '1 Gbps' }] },
-    { type: 'printer', name: 'Printer', price: 300, ports: [{ name: 'Eth0', type: 'fast', speed: '100 Mbps' }] }, // NEW
-    { type: 'phone', name: 'Phone', price: 200, ports: [{ name: 'Eth0', type: 'fast', speed: '100 Mbps' }] },     // NEW
-    { type: 'camera', name: 'IP Camera', price: 400, ports: [{ name: 'Eth0', type: 'fast', speed: '100 Mbps' }] } // NEW
-    ,
-    { type: 'pc-coax', name: 'PC (Coax NIC)', price: 500, ports: [{ name: 'Coax0', type: 'coax', speed: '10 Mbps' }] }
-    ,
-    { type: 'pc-ring', name: 'PC (Ring NIC In/Out)', price: 500, ports: [
-      { name: 'RingIn',  type: 'coax', speed: '10 Mbps' },
-      { name: 'RingOut', type: 'coax', speed: '10 Mbps' }
-    ] }
+    { type: 'printer', name: 'Printer', price: 300, ports: [{ name: 'Eth0', type: 'fast', speed: '100 Mbps' }] },
+    { type: 'phone', name: 'Phone', price: 200, ports: [{ name: 'Eth0', type: 'fast', speed: '100 Mbps' }] },
+    { type: 'camera', name: 'IP Camera', price: 400, ports: [{ name: 'Eth0', type: 'fast', speed: '100 Mbps' }] },
+    { type: 'pc-coax', name: 'PC (Coax NIC)', price: 500, ports: [{ name: 'Coax0', type: 'coax', speed: '10 Mbps' }] },
+    {
+      type: 'pc-ring', name: 'PC (Ring NIC In/Out)', price: 500, ports: [
+        { name: 'RingIn', type: 'coax', speed: '10 Mbps' },
+        { name: 'RingOut', type: 'coax', speed: '10 Mbps' }
+      ]
+    }
   ]
 };
 
-const CABLE_CATALOG = [
+const CABLE_CATALOG: PtCableCatalogItem[] = [
   { type: 'straight', name: 'Straight', gradient: 'linear-gradient(90deg, var(--accent-green), var(--accent))', price: 2 },
   { type: 'crossover', name: 'Cross-Over', gradient: 'linear-gradient(90deg, var(--accent-red), var(--accent-yellow))', price: 3 },
   { type: 'fiber', name: 'Fiber', gradient: 'linear-gradient(90deg, #a55eea, var(--accent))', price: 15 },
@@ -188,5 +301,5 @@ const CABLE_CATALOG = [
   { type: 'coaxial', name: 'Coaxial', gradient: 'linear-gradient(90deg, #ff6b6b, #ee5a6f)', price: 4 },
   { type: 'telephone', name: 'Telephone', gradient: 'linear-gradient(90deg, #ffd93d, #6bcf7f)', price: 2 },
   { type: 'usb', name: 'USB', gradient: 'linear-gradient(90deg, #667eea, #764ba2)', price: 1 },
-  { type: 'wifi', name: 'WiFi', gradient: 'linear-gradient(90deg, #00d4ff, #a55eea)', price: 0, dashed: true } // NEW
+  { type: 'wifi', name: 'WiFi', gradient: 'linear-gradient(90deg, #00d4ff, #a55eea)', price: 0, dashed: true }
 ];

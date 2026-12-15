@@ -1,32 +1,48 @@
-const runner = document.getElementById('compiler-frame');
-const frameWrap = document.getElementById('compiler-frame-wrap');
-const runButton = document.getElementById('run-button');
-const workspace = document.getElementById('compiler-workspace');
-const sidebar = document.getElementById('oc-sidebar');
-const explorerTree = document.getElementById('explorer-tree');
-const focusSink = document.getElementById('oc-focus-sink');
-const allGuards = Array.from(document.querySelectorAll('.oc-guard'));
-const terminalGuards = Array.from(document.querySelectorAll('.oc-guard[data-term-guard]'));
-const filesPanel = document.getElementById('panel-files');
-const searchPanel = document.getElementById('panel-search');
-const searchField = document.getElementById('search-field');
-const replaceField = document.getElementById('replace-field');
-const searchInput = document.getElementById('explorer-search-input');
-const replaceInput = document.getElementById('explorer-replace-input');
-const toggleReplaceBtn = document.getElementById('toggle-replace-btn');
-const matchCaseBtn = document.getElementById('search-match-case');
-const wholeWordBtn = document.getElementById('search-whole-word');
-const useRegexBtn = document.getElementById('search-use-regex');
-const replaceAllBtn = document.getElementById('search-replace-all');
-const collapseAllBtn = document.getElementById('search-collapse-all');
-const searchSummary = document.getElementById('search-summary');
-const searchResults = document.getElementById('search-results');
-const newFileButton = document.getElementById('new-file-button');
-const newFolderButton = document.getElementById('new-folder-button');
-const moreButton = document.getElementById('explorer-more-button');
-const moreMenu = document.getElementById('explorer-more-menu');
+export {};
 
-const workspaceTree = [
+const runner = document.getElementById('compiler-frame') as HTMLIFrameElement;
+const frameWrap = document.getElementById('compiler-frame-wrap');
+const runButton = document.getElementById('run-button') as HTMLButtonElement;
+const workspace = document.getElementById('compiler-workspace') as HTMLElement;
+const sidebar = document.getElementById('oc-sidebar') as HTMLElement;
+const explorerTree = document.getElementById('explorer-tree') as HTMLElement;
+const focusSink = document.getElementById('oc-focus-sink') as HTMLElement;
+const allGuards = Array.from(document.querySelectorAll<HTMLElement>('.oc-guard'));
+const terminalGuards = Array.from(document.querySelectorAll<HTMLElement>('.oc-guard[data-term-guard]'));
+const filesPanel = document.getElementById('panel-files') as HTMLElement;
+const searchPanel = document.getElementById('panel-search') as HTMLElement;
+const searchField = document.getElementById('search-field') as HTMLElement;
+const replaceField = document.getElementById('replace-field') as HTMLElement;
+const searchInput = document.getElementById('explorer-search-input') as HTMLInputElement;
+const replaceInput = document.getElementById('explorer-replace-input') as HTMLInputElement;
+const toggleReplaceBtn = document.getElementById('toggle-replace-btn') as HTMLButtonElement;
+const matchCaseBtn = document.getElementById('search-match-case') as HTMLButtonElement;
+const wholeWordBtn = document.getElementById('search-whole-word') as HTMLButtonElement;
+const useRegexBtn = document.getElementById('search-use-regex') as HTMLButtonElement;
+const replaceAllBtn = document.getElementById('search-replace-all') as HTMLButtonElement;
+const collapseAllBtn = document.getElementById('search-collapse-all') as HTMLButtonElement;
+const searchSummary = document.getElementById('search-summary') as HTMLElement;
+const searchResults = document.getElementById('search-results') as HTMLElement;
+const newFileButton = document.getElementById('new-file-button') as HTMLButtonElement;
+const newFolderButton = document.getElementById('new-folder-button') as HTMLButtonElement;
+const moreButton = document.getElementById('explorer-more-button') as HTMLButtonElement;
+const moreMenu = document.getElementById('explorer-more-menu') as HTMLElement;
+
+interface TreeFile {
+  name: string;
+  path: string;
+}
+
+interface TreeNode {
+  id?: string;
+  name: string;
+  language?: string;
+  stdin?: string;
+  children?: TreeNode[];
+  files?: TreeFile[];
+}
+
+const workspaceTree: TreeNode[] = [
   {
     name: 'Java',
     language: 'java',
@@ -223,10 +239,10 @@ const workspaceTree = [
   }
 ];
 
-const nodesById = new Map();
-const projectsById = new Map();
+const nodesById = new Map<string, TreeNode>();
+const projectsById = new Map<string, TreeNode>();
 
-function indexTree(nodes, parentId = '', inheritedLang = 'java') {
+function indexTree(nodes: TreeNode[], parentId = '', inheritedLang = 'java') {
   nodes.forEach((node) => {
     node.id = parentId ? `${parentId}/${node.name}` : node.name;
     node.language = node.language || inheritedLang;
@@ -242,35 +258,34 @@ const ACTIVITY_WIDTH = 40;
 const PANEL_RATIO = 0.12;
 
 /* Seti иконите, които OneCompiler ползва за файловете в Explorer. */
-const SETI_ICONS = {
+const SETI_ICONS: Record<string, [string, string]> = {
   js: ['\ue051', '#cbcb41'], py: ['\ue07b', '#519aba'], cs: ['\ue01c', '#519aba'],
   html: ['\ue048', '#e37933'], css: ['\ue01d', '#519aba'], json: ['\ue055', '#cbcb41'],
   md: ['\ue060', '#519aba'], txt: ['\ue098', '#d4d7d6']
 };
-const SETI_DEFAULT = ['\ue023', '#d4d7d6'];
+const SETI_DEFAULT: [string, string] = ['\ue023', '#d4d7d6'];
 
-const contents = new Map();
+const contents = new Map<string, string>();
 let runnerReady = false;
-let activeProject = null;
-let activeView = null;
-let activeTarget = { nodeId: 'Java/Algorithms/BinarySearch', fileName: 'Main.java' };
-let creating = null;
+let activeProject: { language: string; files: { name: string; content: string }[]; stdin: string } | null = null;
+let activeView: string | null = null;
+let activeTarget: { nodeId: string; fileName: string | null } = { nodeId: 'Java/Algorithms/BinarySearch', fileName: 'Main.java' };
+let creating: { kind: 'file' | 'folder'; parentId: string } | null = null;
 const openKeys = new Set(['Java']);
 let searchToken = 0;
 let searchTimer = 0;
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => (
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
-  ));
+function escapeHtml(value: unknown) {
+  const map: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value).replace(/[&<>"']/g, (char) => map[char]);
 }
 
-function escapeRegExp(value) {
+function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function fileIcon(name, size = 20) {
-  const extension = name.split('.').pop().toLowerCase();
+function fileIcon(name: string, size = 20) {
+  const extension = (name.split('.').pop() || '').toLowerCase();
   if (extension === 'java') {
     return `<span class="oc-file-icon is-label" style="--s:${size}px;color:#cc3e44" aria-hidden="true">J</span>`;
   }
@@ -278,11 +293,11 @@ function fileIcon(name, size = 20) {
   return `<span class="oc-file-icon" style="--s:${size}px;color:${color}" aria-hidden="true">${glyph}</span>`;
 }
 
-function indent(depth) {
+function indent(depth: number) {
   return `padding-left:${8 + 16 * depth}px`;
 }
 
-function folderRow({ label, depth, attrs }) {
+function folderRow({ label, depth, attrs }: { label: string; depth: number; attrs: string }) {
   return `
     <button class="oc-row oc-folder-row" type="button" style="${indent(depth)}" ${attrs}>
       <span class="oc-chevron" aria-hidden="true"><span class="oc-icon codicon codicon-chevron-right"></span></span>
@@ -292,7 +307,7 @@ function folderRow({ label, depth, attrs }) {
     </button>`;
 }
 
-function inlineCreateRow(kind, depth) {
+function inlineCreateRow(kind: 'file' | 'folder', depth: number) {
   const isFolder = kind === 'folder';
   return `
     <div class="oc-inline-create" style="${indent(depth)}">
@@ -304,25 +319,26 @@ function inlineCreateRow(kind, depth) {
     </div>`;
 }
 
-function renderNode(node, depth) {
-  const isOpen = openKeys.has(node.id);
-  const createHere = creating && creating.parentId === node.id;
+function renderNode(node: TreeNode, depth: number): string {
+  const id = node.id || '';
+  const isOpen = openKeys.has(id);
+  const createHere = creating && creating.parentId === id;
   const childrenHtml = Array.isArray(node.children)
     ? node.children.map((child) => renderNode(child, depth + 1)).join('')
     : '';
   const filesHtml = Array.isArray(node.files)
     ? node.files.map((file) => `
       <button class="oc-row oc-file" type="button" style="${indent(depth + 1)}"
-              data-project-id="${escapeHtml(node.id)}" data-file-name="${escapeHtml(file.name)}">
+              data-project-id="${escapeHtml(id)}" data-file-name="${escapeHtml(file.name)}">
         ${fileIcon(file.name)}<span class="oc-label">${escapeHtml(file.name)}</span>
       </button>`).join('')
     : '';
 
   return `
     <div class="oc-folder${isOpen ? ' open' : ''}">
-      ${folderRow({ label: node.name, depth, attrs: `data-node-id="${escapeHtml(node.id)}"` })}
+      ${folderRow({ label: node.name, depth, attrs: `data-node-id="${escapeHtml(id)}"` })}
       <div class="oc-children">
-        ${createHere ? inlineCreateRow(creating.kind, depth + 1) : ''}
+        ${createHere ? inlineCreateRow(creating!.kind, depth + 1) : ''}
         ${childrenHtml}
         ${filesHtml}
       </div>
@@ -336,7 +352,7 @@ function renderExplorer() {
 }
 
 function syncSelectedFile() {
-  explorerTree.querySelectorAll('.oc-file').forEach((button) => {
+  explorerTree.querySelectorAll<HTMLElement>('.oc-file').forEach((button) => {
     const selected = button.dataset.projectId === activeTarget.nodeId &&
       button.dataset.fileName === activeTarget.fileName;
     button.setAttribute('aria-current', String(selected));
@@ -344,12 +360,12 @@ function syncSelectedFile() {
 }
 
 function bindCreateInput() {
-  const input = document.getElementById('explorer-create-input');
+  const input = document.getElementById('explorer-create-input') as HTMLInputElement | null;
   if (!input) return;
   input.focus();
 
   let done = false;
-  const finish = (commit) => {
+  const finish = (commit: boolean) => {
     if (done) return;
     done = true;
     const raw = input.value.trim();
@@ -361,12 +377,14 @@ function bindCreateInput() {
       if (parent && spec.kind === 'folder') {
         parent.children = parent.children || [];
         if (!parent.children.some((c) => c.name === raw)) {
-          const newFolder = { name: raw, language: parent.language, files: [] };
+          const newFolder: TreeNode = { name: raw, language: parent.language, files: [] };
           parent.children.push(newFolder);
           indexTree([newFolder], parent.id, parent.language);
-          openKeys.add(parent.id);
-          openKeys.add(newFolder.id);
-          activeTarget = { nodeId: newFolder.id, fileName: null };
+          if (parent.id) openKeys.add(parent.id);
+          if (newFolder.id) {
+            openKeys.add(newFolder.id);
+            activeTarget = { nodeId: newFolder.id, fileName: null };
+          }
         }
       } else if (parent && Array.isArray(parent.files)) {
         const fileName = raw.includes('.') ? raw : `${raw}.txt`;
@@ -374,7 +392,7 @@ function bindCreateInput() {
           const path = `virtual://${parent.id}/${fileName}`;
           contents.set(path, '');
           parent.files.push({ name: fileName, path });
-          openKeys.add(parent.id);
+          if (parent.id) openKeys.add(parent.id);
           renderExplorer();
           loadProject(parent, fileName).catch((error) => console.error(error));
           return;
@@ -391,7 +409,7 @@ function bindCreateInput() {
   });
 }
 
-function findFirstProject(node) {
+function findFirstProject(node: TreeNode): TreeNode | null {
   if (Array.isArray(node.files)) return node;
   if (Array.isArray(node.children)) {
     for (const child of node.children) {
@@ -402,10 +420,10 @@ function findFirstProject(node) {
   return null;
 }
 
-function startCreate(kind) {
+function startCreate(kind: 'file' | 'folder') {
   if (activeView !== 'files') setActiveView('files');
   const current = nodesById.get(activeTarget.nodeId) || workspaceTree[0];
-  let targetParent = current;
+  let targetParent: TreeNode | null = current;
 
   if (kind === 'file') {
     if (!Array.isArray(targetParent.files)) {
@@ -418,12 +436,13 @@ function startCreate(kind) {
       }
     }
   } else if (Array.isArray(targetParent.files) && !Array.isArray(targetParent.children)) {
-    const parentId = targetParent.id.split('/').slice(0, -1).join('/');
+    const parentId = (targetParent.id || '').split('/').slice(0, -1).join('/');
     targetParent = nodesById.get(parentId) || workspaceTree[0];
   }
 
-  openKeys.add(targetParent.id);
-  creating = { kind, parentId: targetParent.id };
+  const targetId = targetParent.id || '';
+  openKeys.add(targetId);
+  creating = { kind, parentId: targetId };
   renderExplorer();
 }
 
@@ -431,20 +450,20 @@ newFileButton.addEventListener('click', () => startCreate('file'));
 newFolderButton.addEventListener('click', () => startCreate('folder'));
 
 explorerTree.addEventListener('click', (event) => {
-  const row = event.target.closest('.oc-row');
+  const row = (event.target as Element).closest<HTMLElement>('.oc-row');
   if (!row) return;
 
   if (row.classList.contains('oc-file')) {
-    const project = projectsById.get(row.dataset.projectId);
-    if (project) selectFile(project, row.dataset.fileName);
+    const project = projectsById.get(row.dataset.projectId || '');
+    if (project && row.dataset.fileName) selectFile(project, row.dataset.fileName);
     return;
   }
 
-  const nodeId = row.dataset.nodeId;
+  const nodeId = row.dataset.nodeId || '';
   const node = nodesById.get(nodeId);
   if (!node) return;
 
-  const isOpen = row.parentElement.classList.toggle('open');
+  const isOpen = row.parentElement!.classList.toggle('open');
   if (isOpen) openKeys.add(nodeId); else openKeys.delete(nodeId);
 
   if (Array.isArray(node.files)) {
@@ -460,29 +479,29 @@ explorerTree.addEventListener('click', (event) => {
   }
 });
 
-async function loadProject(project, selectedFileName) {
-  const files = await readFiles(project.files);
+async function loadProject(project: TreeNode, selectedFileName: string) {
+  const files = await readFiles(project.files || []);
 
   const selectedIndex = files.findIndex((file) => file.name === selectedFileName);
   if (selectedIndex > 0) files.unshift(files.splice(selectedIndex, 1)[0]);
-  activeProject = { language: project.language, files, stdin: project.stdin || '' };
-  activeTarget = { nodeId: project.id, fileName: selectedFileName };
+  activeProject = { language: project.language || 'java', files, stdin: project.stdin || '' };
+  activeTarget = { nodeId: project.id || '', fileName: selectedFileName };
   syncSelectedFile();
   sendProjectToEditor();
 }
 
-async function readFiles(projectFiles) {
+async function readFiles(projectFiles: TreeFile[]) {
   return Promise.all(projectFiles.map(async (file) => {
     if (!contents.has(file.path)) {
       const response = await fetch(file.path);
       if (!response.ok) throw new Error(`Неуспешно зареждане на ${file.path}`);
       contents.set(file.path, await response.text());
     }
-    return { name: file.name, content: contents.get(file.path) };
+    return { name: file.name, content: contents.get(file.path) || '' };
   }));
 }
 
-function selectFile(project, fileName) {
+function selectFile(project: TreeNode, fileName: string) {
   loadProject(project, fileName).catch((error) => console.error(error));
 }
 
@@ -490,7 +509,7 @@ function sendProjectToEditor() {
   if (!activeProject) return;
   layoutEditor();
   if (!runnerReady) return;
-  runner.contentWindow.postMessage({
+  runner.contentWindow?.postMessage({
     eventType: 'populateCode',
     language: activeProject.language,
     files: activeProject.files,
@@ -500,7 +519,7 @@ function sendProjectToEditor() {
 
 runButton.addEventListener('click', () => {
   if (!runnerReady || !activeProject) return;
-  runner.contentWindow.postMessage({ eventType: 'triggerRun' }, 'https://onecompiler.com');
+  runner.contentWindow?.postMessage({ eventType: 'triggerRun' }, 'https://onecompiler.com');
 });
 
 /* ---------- Меню с трите точки в Explorer ---------- */
@@ -517,7 +536,7 @@ moreButton.addEventListener('click', (event) => {
 });
 
 document.addEventListener('click', (event) => {
-  if (!moreMenu.hidden && !moreMenu.contains(event.target) && event.target !== moreButton) {
+  if (!moreMenu.hidden && !moreMenu.contains(event.target as Node) && event.target !== moreButton) {
     closeMoreMenu();
   }
 });
@@ -528,7 +547,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 moreMenu.addEventListener('click', (event) => {
-  const item = event.target.closest('[data-more]');
+  const item = (event.target as Element).closest<HTMLElement>('[data-more]');
   if (!item) return;
   const action = item.dataset.more;
   closeMoreMenu();
@@ -544,12 +563,13 @@ moreMenu.addEventListener('click', (event) => {
     URL.revokeObjectURL(url);
   } else if (action === 'reset') {
     const project = projectsById.get(activeTarget.nodeId);
-    if (project) {
+    if (project && project.files) {
       project.files = project.files.filter((f) => !f.path.startsWith('virtual://'));
       project.files.forEach((f) => contents.delete(f.path));
       renderExplorer();
-      loadProject(project, project.files[0]?.name)
-        .catch((error) => console.error(error));
+      if (project.files[0]?.name) {
+        loadProject(project, project.files[0].name).catch((error) => console.error(error));
+      }
     }
   } else if (action === 'clear') {
     sendProjectToEditor();
@@ -574,7 +594,7 @@ function layoutEditor() {
 
 let searchFocusTimer = 0;
 
-function setActiveView(view) {
+function setActiveView(view: string | null) {
   activeView = view;
   sidebar.hidden = !view;
   workspace.classList.toggle('sidebar-collapsed', !view);
@@ -582,9 +602,9 @@ function setActiveView(view) {
   searchPanel.hidden = view !== 'search';
   if (view !== 'files') closeMoreMenu();
   layoutEditor();
-  clearTimeout(searchFocusTimer);
+  window.clearTimeout(searchFocusTimer);
   if (view === 'search') {
-    searchFocusTimer = setTimeout(() => {
+    searchFocusTimer = window.setTimeout(() => {
       if (activeView === 'search') {
         searchInput.focus({ preventScroll: true });
         searchInput.select();
@@ -600,12 +620,12 @@ function reclaimFocus() {
   focusSink.focus({ preventScroll: true });
 }
 
-let activeHole = null;
+let activeHole: string | null = null;
 let rearmTimer = 0;
 
-function scheduleRearm(expectedHole) {
-  clearTimeout(rearmTimer);
-  rearmTimer = setTimeout(() => {
+function scheduleRearm(expectedHole: string) {
+  window.clearTimeout(rearmTimer);
+  rearmTimer = window.setTimeout(() => {
     if (activeHole === expectedHole && document.activeElement === runner) {
       reclaimFocus();
     }
@@ -614,8 +634,8 @@ function scheduleRearm(expectedHole) {
 
 allGuards.forEach((guard) => {
   const onHover = () => {
-    clearTimeout(rearmTimer);
-    const hole = guard.dataset.hole;
+    window.clearTimeout(rearmTimer);
+    const hole = guard.dataset.hole || null;
     if (hole === 'clear') {
       activeHole = null;
     } else {
@@ -629,7 +649,7 @@ allGuards.forEach((guard) => {
 
 const onSidebarHover = () => {
   activeHole = null;
-  clearTimeout(rearmTimer);
+  window.clearTimeout(rearmTimer);
   if (document.activeElement === runner || !document.hasFocus()) reclaimFocus();
 };
 sidebar.addEventListener('pointerenter', onSidebarHover);
@@ -637,7 +657,7 @@ sidebar.addEventListener('pointermove', onSidebarHover);
 
 window.addEventListener('blur', () => {
   const hole = activeHole;
-  setTimeout(() => {
+  window.setTimeout(() => {
     if (document.activeElement !== runner) return;
     if (hole === 'files') {
       setActiveView(activeView === 'files' ? null : 'files');
@@ -659,9 +679,20 @@ new ResizeObserver(layoutEditor).observe(workspace);
 if (frameWrap) new ResizeObserver(layoutEditor).observe(frameWrap);
 
 /* ---------- Търсене и замяна във файловете (1:1 с OneCompiler Search) ---------- */
+interface SearchMatch {
+  number: number;
+  line: string;
+  start: number;
+  end: number;
+}
+interface SearchGroup {
+  entry: { project: TreeNode; file: TreeFile };
+  matches: SearchMatch[];
+}
+
 const searchState = { matchCase: false, wholeWord: false, useRegex: false, showReplace: false };
-const collapsedSearchFiles = new Set();
-let lastSearchGroups = [];
+const collapsedSearchFiles = new Set<string>();
+let lastSearchGroups: SearchGroup[] = [];
 
 const SEARCH_PLACEHOLDER_HTML = `
   <div class="oc-search-placeholder">
@@ -673,16 +704,16 @@ const SEARCH_PLACEHOLDER_HTML = `
   </div>`;
 
 function allExampleFiles() {
-  const entries = [];
+  const entries: { project: TreeNode; file: TreeFile }[] = [];
   for (const project of projectsById.values()) {
-    for (const file of project.files) {
+    for (const file of project.files || []) {
       entries.push({ project, file });
     }
   }
   return entries;
 }
 
-function buildSearchRegex(query) {
+function buildSearchRegex(query: string) {
   let source = searchState.useRegex ? query : escapeRegExp(query);
   if (searchState.wholeWord) source = `\\b(?:${source})\\b`;
   return new RegExp(source, searchState.matchCase ? 'g' : 'gi');
@@ -713,10 +744,10 @@ async function runSearch() {
     return;
   }
 
-  let regex;
+  let regex: RegExp;
   try {
     regex = buildSearchRegex(query);
-  } catch (error) {
+  } catch (error: any) {
     lastSearchGroups = [];
     searchField.classList.add('is-error');
     searchSummary.classList.add('is-error');
@@ -735,18 +766,18 @@ async function runSearch() {
   }
   if (token !== searchToken) return;
 
-  const groups = [];
+  const groups: SearchGroup[] = [];
   let totalCount = 0;
   const maxMatches = 2000;
 
   entries.forEach((entry) => {
     const text = contents.get(entry.file.path) || '';
     const fileLines = text.split(/\r?\n/);
-    const matches = [];
+    const matches: SearchMatch[] = [];
     for (let i = 0; i < fileLines.length && totalCount < maxMatches; i += 1) {
       const line = fileLines[i];
       regex.lastIndex = 0;
-      let match;
+      let match: RegExpExecArray | null;
       while ((match = regex.exec(line)) !== null && totalCount < maxMatches) {
         matches.push({
           number: i + 1,
@@ -804,7 +835,7 @@ async function runSearch() {
   }).join('')}</div>`;
 }
 
-function toggleSearchFlag(key, button) {
+function toggleSearchFlag(key: 'matchCase' | 'wholeWord' | 'useRegex', button: HTMLButtonElement) {
   searchState[key] = !searchState[key];
   button.setAttribute('aria-pressed', String(searchState[key]));
   runSearch();
@@ -831,7 +862,7 @@ collapseAllBtn.addEventListener('click', () => {
 replaceAllBtn.addEventListener('click', () => {
   const query = searchInput.value;
   if (!query || !lastSearchGroups.length) return;
-  let regex;
+  let regex: RegExp;
   try { regex = buildSearchRegex(query); } catch { return; }
   const replacement = searchState.useRegex ? replaceInput.value : replaceInput.value.replace(/\$/g, '$$$$');
   lastSearchGroups.forEach(({ entry }) => {
@@ -846,8 +877,8 @@ replaceAllBtn.addEventListener('click', () => {
 });
 
 searchInput.addEventListener('input', () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => runSearch(), 100);
+  window.clearTimeout(searchTimer);
+  searchTimer = window.setTimeout(() => runSearch(), 100);
 });
 
 searchInput.addEventListener('keydown', (event) => {
@@ -859,19 +890,19 @@ searchInput.addEventListener('keydown', (event) => {
 });
 
 searchResults.addEventListener('click', (event) => {
-  const toggleBtn = event.target.closest('[data-toggle-group]');
+  const toggleBtn = (event.target as Element).closest<HTMLElement>('[data-toggle-group]');
   if (toggleBtn) {
-    const path = toggleBtn.dataset.toggleGroup;
+    const path = toggleBtn.dataset.toggleGroup || '';
     if (collapsedSearchFiles.has(path)) collapsedSearchFiles.delete(path);
     else collapsedSearchFiles.add(path);
     toggleBtn.closest('.oc-result-group')?.classList.toggle('collapsed');
     syncCollapseAllButton();
     return;
   }
-  const button = event.target.closest('[data-file-name]');
+  const button = (event.target as Element).closest<HTMLElement>('[data-file-name]');
   if (!button) return;
-  const project = projectsById.get(button.dataset.projectId);
-  if (project) selectFile(project, button.dataset.fileName);
+  const project = projectsById.get(button.dataset.projectId || '');
+  if (project && button.dataset.fileName) selectFile(project, button.dataset.fileName);
 });
 
 /* Показваме iframe-а чак след като OneCompiler хидратира .dark темата и потвърди populateCode чрез message,
@@ -883,10 +914,10 @@ let revealFallbackTimer = 0;
 function revealEditor() {
   if (revealDone) return;
   revealDone = true;
-  clearInterval(syncRetryTimer);
-  clearTimeout(revealFallbackTimer);
+  window.clearInterval(syncRetryTimer);
+  window.clearTimeout(revealFallbackTimer);
   requestAnimationFrame(() => {
-    setTimeout(() => {
+    window.setTimeout(() => {
       workspace.classList.add('editor-ready');
       reclaimFocus();
     }, 80);
@@ -903,17 +934,19 @@ window.addEventListener('message', (event) => {
 runner.addEventListener('load', () => {
   runnerReady = true;
   sendProjectToEditor();
-  clearInterval(syncRetryTimer);
-  syncRetryTimer = setInterval(() => {
-    if (revealDone) { clearInterval(syncRetryTimer); return; }
+  window.clearInterval(syncRetryTimer);
+  syncRetryTimer = window.setInterval(() => {
+    if (revealDone) { window.clearInterval(syncRetryTimer); return; }
     sendProjectToEditor();
   }, 150);
-  clearTimeout(revealFallbackTimer);
-  revealFallbackTimer = setTimeout(revealEditor, 2500);
+  window.clearTimeout(revealFallbackTimer);
+  revealFallbackTimer = window.setTimeout(revealEditor, 2500);
 });
 
 renderExplorer();
 layoutEditor();
-runner.src = runner.dataset.src;
-loadProject(projectsById.get('Java/Algorithms/BinarySearch'), 'Main.java')
-  .catch((error) => console.error(error));
+runner.src = runner.dataset.src || '';
+const initialProject = projectsById.get('Java/Algorithms/BinarySearch');
+if (initialProject) {
+  loadProject(initialProject, 'Main.java').catch((error) => console.error(error));
+}

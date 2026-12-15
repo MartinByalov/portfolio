@@ -57,7 +57,7 @@ function injectStyles() {
 }
 
 // Ensure tool pages link back correctly to the SPA and sibling tools
-function absolutizeLinks(root, mode) {
+function absolutizeLinks(root: HTMLElement, mode: string) {
   const indexUrl = `${rootUrl}index.html`;
   root.querySelectorAll('a[href^="#/"], a[href="#/"], a[href="#"]').forEach(a => {
     if (a.id === 'menu-toggle') return;
@@ -69,7 +69,7 @@ function absolutizeLinks(root, mode) {
     }
   });
   root.querySelectorAll('a[href^="/#/"], a[href^="/?"]').forEach(a => {
-    const raw = a.getAttribute('href');
+    const raw = a.getAttribute('href') || '';
     if (raw.startsWith('/#/')) {
       const hash = raw.substring(1);
       a.setAttribute('href', mode ? `${indexUrl}?mode=${mode}${hash}` : `${indexUrl}${hash}`);
@@ -85,12 +85,12 @@ function absolutizeLinks(root, mode) {
       const resolved = new URL(raw.replace(/^\/+/, ''), rootUrl);
       if (mode && raw.includes('tools/') && !resolved.searchParams.get('mode')) resolved.searchParams.set('mode', mode);
       a.setAttribute('href', resolved.href);
-    } catch (err) {}
+    } catch {}
   });
 }
 
 // Preserve mode parameter for navigation between tools
-function absolutizeToolsLinks(root, mode) {
+function absolutizeToolsLinks(root: HTMLElement, mode: string) {
   if (!mode) return;
   root.querySelectorAll('a[href*="/tools/"], a[href*="tools/"]').forEach(a => {
     try {
@@ -100,7 +100,7 @@ function absolutizeToolsLinks(root, mode) {
         if (!url.searchParams.get('mode')) url.searchParams.set('mode', mode);
         a.setAttribute('href', url.href);
       }
-    } catch (err) {}
+    } catch {}
   });
 }
 
@@ -109,12 +109,12 @@ function resolveMode() {
   try {
     const q = new URLSearchParams(location.search).get('mode');
     if (q === 'portfolio' || q === 'learning') {
-      try { sessionStorage.setItem('platform-mode', q); } catch (err) {}
+      try { sessionStorage.setItem('platform-mode', q); } catch {}
       return q;
     }
     const s = sessionStorage.getItem('platform-mode');
     if (s === 'portfolio' || s === 'learning') return s;
-  } catch (err) {}
+  } catch {}
   return 'portfolio';
 }
 
@@ -155,9 +155,9 @@ async function mount() {
   Sidebar.init();
 
   // Set header title from metadata
-  const pageTitle = document.querySelector('meta[name="tool-title"]')?.content;
+  const pageTitle = document.querySelector<HTMLMetaElement>('meta[name="tool-title"]')?.content;
   if (pageTitle) {
-    const pageIcon = document.querySelector('meta[name="tool-icon"]')?.content;
+    const pageIcon = document.querySelector<HTMLMetaElement>('meta[name="tool-icon"]')?.content;
     Header.setTitle(pageTitle, pageIcon || 'fa-solid fa-wrench');
   }
 }

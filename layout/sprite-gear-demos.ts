@@ -302,7 +302,7 @@ class RigHeroEngine {
   ready = false;
 
   async init(signal: AbortSignal) {
-    const rigbyUrl = '../vendor/rigby2d/index.js';
+    const rigbyUrl = '../assets/blog/sprite-gear/runtime/rigby2d/index.js';
     const [rigby, d, u, r, l, cat] = await Promise.all([
       import(rigbyUrl),
       fetch(`${RT}/rig/hero_down.json`, { signal }).then(res => res.json()),

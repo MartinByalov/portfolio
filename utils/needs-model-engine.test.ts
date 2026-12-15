@@ -8,7 +8,7 @@ import {
   type SpecProposal,
   type ExtractionField,
   type DomainEntitySlot
-} from './needs-model-engine.js';
+} from '../dist/utils/needs-model-engine.js';
 
 const SAMPLE_PROPOSALS: SpecProposal[] = [
   {

@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { renderWorldArticle } from '../layout/world-article.js';
-import { renderOtherPage } from '../layout/other.js';
-import { SCENERY } from '../layout/world-scenery.js';
-import { SPAWN_INTERVALS, LOOT_WINDOW_SECONDS, BRIDGE_RULES, findBridges, applyDiminishingDelta, canonicalizeState } from '../layout/world-demos.js';
+import { renderWorldArticle } from '../dist/layout/world-article.js';
+import { renderOtherPage } from '../dist/layout/other.js';
+import { SCENERY } from '../dist/layout/world-scenery.js';
+import { SPAWN_INTERVALS, LOOT_WINDOW_SECONDS, BRIDGE_RULES, findBridges, applyDiminishingDelta, canonicalizeState } from '../dist/layout/world-demos.js';
 
 const html = renderWorldArticle();
 const SECTIONS = ['Сферичният 3D свят с Three.js, H3 геодезична мрежа и CSS 3D', 'Компилиране на Three.js диорами в двоични пакети за изпълнение', 'Геодезична дискретизация на планетата с H3 на резолюция 2', 'Обратна азимутна проекция и зашиване на шевовете върху глобуса', '3D изложбена галерия с CSS Perspective и контейнерни единици (cqw)', 'Синхронни събития и криптографска верификация с Cloudflare и WebCrypto', 'Скрито разписание и синхронизация в реално време с Durable Objects', 'Каноничен регистър в Google Drive и двуслоен кеш в Cloudflare KV', 'Семантичен резолвер за сливане и Ed25519 сертификати в WebCrypto', 'От сферична геометрия до криптографски проверимо състояние'];
@@ -135,14 +135,14 @@ test('the globe viewer: its data, the packages of the ten zones and Three.js r16
     assert.equal(manifest.mode, 'globe');
     assert.deepEqual(manifest.bounds.center.map((value: any) => Math.round(value * 100) / 100), item.center);
   }
-  const three = readFileSync(new URL('../vendor/globe/three/three.module.js', import.meta.url), 'utf8');
+  const three = readFileSync(new URL('../assets/blog/globe/three/three.module.js', import.meta.url), 'utf8');
   assert.match(three, /const REVISION = '165'/);
-  const loader = readFileSync(new URL('../vendor/globe/scripts/runtime/globe-zone-loader.js', import.meta.url), 'utf8');
+  const loader = readFileSync(new URL('../assets/blog/globe/scripts/runtime/globe-zone-loader.js', import.meta.url), 'utf8');
   assert.match(loader, /from '\.\.\/\.\.\/three\/three\.module\.js'/);
-  assert.match(readFileSync(new URL('../vendor/globe/three/TrackballControls.js', import.meta.url), 'utf8'), /from '\.\/three\.module\.js'/);
+  assert.match(readFileSync(new URL('../assets/blog/globe/three/TrackballControls.js', import.meta.url), 'utf8'), /from '\.\/three\.module\.js'/);
   for (const chip of [...html.matchAll(/data-zone="(\d+)"/g)]) assert.ok(Number(chip[1]) <= 10);
   assert.equal((html.match(/class="gv-chip" data-zone=/g) || []).length, 10 + 11, 'ten zones in the first viewer, ten and the globe in the last');
-  const navigation = readFileSync(new URL('../vendor/globe/scripts/focus-navigation.js', import.meta.url), 'utf8');
+  const navigation = readFileSync(new URL('../assets/blog/globe/scripts/focus-navigation.js', import.meta.url), 'utf8');
   assert.match(navigation, /from '\.\.\/three\/three\.module\.js'/);
   assert.match(navigation, /controls\.mouseButtons\.LEFT=THREE\.MOUSE\.ROTATE/, 'the navigation of the project');
 });

@@ -7,8 +7,8 @@ import {
   advanceMediaFallback,
   isVideoMediaPath,
   resolveLessonMedia
-} from './media.js';
-import { resolveGlossaryImageUrl, resolveGlossaryRawUrl } from './glossaryMedia.js';
+} from '../dist/utils/media.js';
+import { resolveGlossaryImageUrl, resolveGlossaryRawUrl } from '../dist/utils/glossaryMedia.js';
 
 test('resolves images, glossary illustrations, audio, and video directly from Cloudflare Pages', () => {
   assert.deepEqual(getMediaCandidates('it-8/it-8-3-1/license-types.webp'), [

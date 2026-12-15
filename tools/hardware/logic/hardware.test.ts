@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HARDWARE_DEVICES } from '../data/catalog.js';
+import { HARDWARE_DEVICES } from '../../../dist/tools/hardware/data/catalog.js';
 import {
   assembledShare,
   clampExplosion,
@@ -12,7 +12,7 @@ import {
   getDeviceById,
   layoutCalloutLabels,
   stepComponent,
-} from './hardware.js';
+} from '../../../dist/tools/hardware/logic/hardware.js';
 
 test('catalog defines all 5 requested hardware devices with unique IDs and valid bilingual metadata', () => {
   const ids = HARDWARE_DEVICES.map((d) => d.id);

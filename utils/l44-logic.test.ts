@@ -9,7 +9,7 @@ import {
   evaluateReturnChallenge,
   isIdeSimComplete,
   simulateSayOrder
-} from '../components/l44-logic.js';
+} from '../dist/components/l44-logic.js';
 
 test('1. ide-module-sim starts unsolved and requires package install, import alignment, run, play, and param exploration', () => {
   let state = createIdeSimState();

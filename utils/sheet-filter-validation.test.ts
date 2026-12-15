@@ -6,7 +6,7 @@ import {
   parseListSource,
   validateCellValue,
   type ValidationRule,
-} from './sheet-filter-validation.js';
+} from '../dist/utils/sheet-filter-validation.js';
 
 describe('sheet-filter-validation', () => {
   it('filters numeric values with single Greater Than criterion (Задача 1)', () => {

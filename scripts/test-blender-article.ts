@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { test } from 'node:test';
-import { blenderExamples } from '../layout/blender-examples.js';
-import { renderBlenderArticle } from '../layout/blender-article.js';
-import { renderOtherPage } from '../layout/other.js';
+import { blenderExamples } from '../dist/layout/blender-examples.js';
+import { renderBlenderArticle } from '../dist/layout/blender-article.js';
+import { renderOtherPage } from '../dist/layout/other.js';
 
 // The media of the blog is in the local folder that is uploaded to Cloudflare.
 const mediaFile = (url: string) => new URL(url.replace('https://it-media-assets.pages.dev/', ''), 'file:///D:/Programming/it-media-assets/');
@@ -79,5 +79,5 @@ test('index.html: the import map for three comes before the first module script'
   const firstModule = html.indexOf('type="module"');
   assert.ok(map > -1, 'import map exists');
   assert.ok(map < firstModule, 'a module script before the import map makes browsers ignore the map');
-  assert.match(html, /"three":\s*"\.\/vendor\/three\/build\/three\.module\.js"/);
+  assert.match(html, /"three":\s*"\.\/assets\/three\/build\/three\.module\.js"/);
 });

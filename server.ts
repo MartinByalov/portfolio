@@ -13,9 +13,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
 const typeScriptArgs = [path.join(__dirname, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', path.join(__dirname, 'tsconfig.json')];
-// `npm run dev` builds once before the compiled utils are imported, because their .js files are not in git.
+// `npm run dev` builds once before the compiled utils are imported, because dist/ is not in git.
 if (process.argv.includes('--compile')) spawnSync(process.execPath, typeScriptArgs, { stdio: 'inherit' });
-const { newsImageCandidates } = await import('./utils/newsImages.js');
+const { newsImageCandidates } = await import('./dist/utils/newsImages.js');
 const { ZipArchive } = require('archiver');
 const classroomStorageRoot = path.join(__dirname, 'uploads', 'classroom-drop');
 interface ClassroomFile {
@@ -40,9 +40,12 @@ interface ClassroomRoom {
   submissions: ClassroomFile[];
 }
 const classroomRooms = new Map<string, ClassroomRoom>();
-fs.mkdirSync(classroomStorageRoot, { recursive: true });
 const classroomUpload = multer({
-  dest: classroomStorageRoot,
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => {
+      fs.mkdir(classroomStorageRoot, { recursive: true }, err => cb(err, classroomStorageRoot));
+    }
+  }),
   limits: { fileSize: 25 * 1024 * 1024 }
 });
 
@@ -227,13 +230,14 @@ app.get('/tools/calculators/calculators.html', (req, res) => {
 app.get('/favicon.ico', (req, res) => {
   res.redirect('https://it-media-assets.pages.dev/portfolio/favicon.svg');
 });
-// Block static exposure of internal server files, uploads, dependencies, and dotfiles
-const BLOCKED_STATIC_RE = /^\/(?:uploads|worker|node_modules)(?:\/|$)|^\/(?:server\.[jt]s|package(?:-lock)?\.json|[^/]+\.md)$|(?:^|\/)\.[^/]+/i;
+// Block static exposure of internal server files, build output, uploads, dependencies, and dotfiles
+const BLOCKED_STATIC_RE = /^\/(?:dist|uploads|worker|node_modules)(?:\/|$)|^\/(?:server\.[jt]s|package(?:-lock)?\.json|[^/]+\.md)$|(?:^|\/)\.[^/]+/i;
 app.use((req, res, next) => {
   if (req.path.startsWith('/api/') || req.path === '/__live_reload') return next();
   if (BLOCKED_STATIC_RE.test(req.path)) return res.status(404).end();
   next();
 });
+app.use(express.static(path.join(__dirname, 'dist')));
 app.use(express.static(__dirname, {
   dotfiles: 'deny',
   extensions: ['html', 'htm'],
@@ -246,7 +250,6 @@ app.post('/api/classroom/rooms', async (req, res) => {
   const instructions = String(req.body?.instructions || '').trim().slice(0, 5000);
   if (!title) return res.status(400).json({ error: 'Заглавието е задължително.' });
 
-  await fsp.mkdir(classroomStorageRoot, { recursive: true });
   let id;
   do { id = classroomId(); } while (classroomRooms.has(id));
   const room = {
@@ -260,7 +263,6 @@ app.post('/api/classroom/rooms', async (req, res) => {
     submissions: []
   };
   classroomRooms.set(id, room);
-  await fsp.mkdir(path.join(classroomStorageRoot, id), { recursive: true });
   res.status(201).json({ ...classroomRoomResponse(room, true), teacherToken: room.teacherToken });
 });
 

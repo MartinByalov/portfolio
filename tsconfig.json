@@ -6,7 +6,10 @@
     "lib": ["es2023", "dom", "dom.iterable"],
     "types": [],
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "rootDir": ".",
+    "outDir": "./dist",
+    "declaration": true
   },
   "include": [
     "*.ts",
@@ -19,6 +22,6 @@
     "tools/hardware/**/*.ts",
     "utils/**/*.ts"
   ],
-  "exclude": ["server.ts", "components/*.test.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts"],
+  "exclude": ["dist", "server.ts", "components/*.test.ts", "utils/*.test.ts", "tools/hardware/**/*.test.ts"],
   "references": []
 }

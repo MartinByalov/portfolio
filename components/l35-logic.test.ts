@@ -10,7 +10,7 @@ import {
   ORDER_VARIANTS,
   simulateOrder,
   STUDENT_SUBMISSIONS
-} from './l35-logic.js';
+} from '../dist/components/l35-logic.js';
 
 test('software-choice-lab: strict 3x2 symmetry and best selections pass all 3 scenarios', () => {
   for (const sc of CHOICE_SCENARIOS) {

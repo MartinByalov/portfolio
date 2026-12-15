@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newsImageCandidates, upgradeNewsImageUrl } from './newsImages.js';
+import { newsImageCandidates, upgradeNewsImageUrl } from '../dist/utils/newsImages.js';
 
 test('prefers full-size media and article content over the feed thumbnail', () => {
   const candidates = newsImageCandidates({

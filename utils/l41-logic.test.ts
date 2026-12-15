@@ -13,7 +13,7 @@ import {
   SMART_ROOM_MISSIONS,
   simulateSmartAgentCommand,
   simulatePersonalizationFeed,
-} from '../components/l41-logic';
+} from '../dist/components/l41-logic.js';
 
 test('AI Spectrum Lab logic: 3 stages (ANI, AGI, ASI) and 6 systems with 5-axis domainScores', () => {
   assert.equal(AI_STAGES.length, 3);

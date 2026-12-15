@@ -9,7 +9,7 @@ import {
   GAN_EPOCH_STAGES,
   evaluateGanDuel,
   DEEPFAKE_CASES
-} from '../components/l42-logic.js';
+} from '../dist/components/l42-logic.js';
 
 describe('Grade 8 Lesson 4.2 - Machine Learning & Deepfake Logic & Schema Tests', () => {
   it('1. ML Recognition Lab evaluates Quick, Draw!, CAPTCHA, and Semantris across 4 feature layers', () => {

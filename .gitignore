@@ -1,16 +1,11 @@
 node_modules/
 
-# Compiled from the .ts files next to them (npm run build)
-/utils/*.js
-/renderer/*.js
-/layout/*.js
-/components/*.js
-/scripts/*.js
-/tools/hardware/**/*.js
-/app.js
+# TypeScript build output (npm run build)
+/dist/
 
 .env
 .env.example
+uploads/
 # Cloudflare Worker: code, secrets and local cache stay on this computer
 worker/
 .wrangler/

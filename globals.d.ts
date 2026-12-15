@@ -1,6 +1,6 @@
 // Types shared by the whole site. A declaration file: nothing is compiled from it.
 
-// The copies of Three.js in vendor/ come without type declarations.
+// The copies of Three.js in assets/ come without type declarations.
 declare module '*/three.module.js';
 declare module '*/GLTFLoader.js';
 declare module '*/OrbitControls.js';

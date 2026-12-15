@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { test } from 'node:test';
-import { renderMellowfinArticle } from '../layout/mellowfin-article.js';
-import { renderStonktrooperArticle, SQUEEZE_EVENT, formatUtc } from '../layout/stonktrooper-article.js';
-import { renderOtherPage } from '../layout/other.js';
+import { renderMellowfinArticle } from '../dist/layout/mellowfin-article.js';
+import { renderStonktrooperArticle, SQUEEZE_EVENT, formatUtc } from '../dist/layout/stonktrooper-article.js';
+import { renderOtherPage } from '../dist/layout/other.js';
 
 const posts = [
   { name: 'mellowfin', route: 'mellowfin', card: 'cardMellowfin', prefix: 'mf', html: renderMellowfinArticle(), images: 10, sections: ['Защо генерираме картите с код вместо да ги чертаем на ръка?', 'Семантично описание на сцената със scene.json', 'Сегментация на пикселите и морфологични филтри със SciPy', 'Търсене на път с A*, перспективно мащабиране и автоматични тестове', 'Y-сортиране и попикселна оклузия пред и зад обектите', 'Спрайт листове и опорна точка на стъпалата (Pivot)', 'От една рисунка до проверен 2.5D двигател'] },

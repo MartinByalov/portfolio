@@ -6,7 +6,7 @@ import {
   countOrphans,
   analyzeFlatEvent,
   buildNormalizedTables,
-} from './schema-engine.js';
+} from '../dist/utils/schema-engine.js';
 
 test('checkInsert flags leading-zero loss on INT for EGN and preserves it on CHAR(10)', () => {
   const intCol = [{ name: 'egn', type: 'INT', notNull: true, unique: true }];

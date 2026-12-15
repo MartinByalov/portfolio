@@ -11,7 +11,7 @@ import {
   analyzeStudentPrompt,
   computeArtbreederRender,
   HALLUCINATION_CLAIMS
-} from '../components/l43-logic.js';
+} from '../dist/components/l43-logic.js';
 
 test('Section 1A: applyTemperature always sums to 100 and sharpens/flattens distribution', () => {
   const forest = PREDICTION_CHALLENGES.find((c) => c.id === 'forest')!;

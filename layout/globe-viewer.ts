@@ -7,7 +7,7 @@
 
 import { resolveMediaUrl } from '../utils/media.js';
 
-const VENDOR_BASE = 'vendor/globe/';
+const VENDOR_BASE = 'assets/blog/globe/';
 const ASSET_BASE = 'blog/globe/runtime/';
 const RADIUS = 260;
 const SURFACE_RADIUS = RADIUS - 1.8 * (RADIUS / 205) * 0.82;

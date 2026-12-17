@@ -14,9 +14,9 @@ import {
   stepComponent,
 } from '../../../dist/tools/hardware/logic/hardware.js';
 
-test('catalog defines all 5 requested hardware devices with unique IDs and valid bilingual metadata', () => {
+test('catalog defines all 6 requested hardware devices with unique IDs and valid bilingual metadata', () => {
   const ids = HARDWARE_DEVICES.map((d) => d.id);
-  assert.deepEqual(ids, ['usb-flash', 'mouse', 'keyboard', 'monitor', 'printer']);
+  assert.deepEqual(ids, ['usb-flash', 'mouse', 'keyboard', 'monitor', 'printer', 'ram']);
 
   const allCompIds = new Set<string>();
   for (const device of HARDWARE_DEVICES) {
@@ -105,6 +105,25 @@ test('mouse, keyboard, and monitor catalogs match all 3D sub-components', () => 
     'mon-stand-base',
   ]) {
     assert.ok(getComponentById(monitor, expected), `missing monitor component ${expected}`);
+  }
+
+  const ram = getDeviceById('ram');
+  assert.equal(ram.components.length, 12);
+  for (const expected of [
+    'ram-hs-front',
+    'ram-hs-rear',
+    'ram-lightbar',
+    'ram-leds',
+    'ram-pad',
+    'ram-dram',
+    'ram-pmic',
+    'ram-inductor',
+    'ram-spd',
+    'ram-mlcc',
+    'ram-pins',
+    'ram-pcb',
+  ]) {
+    assert.ok(getComponentById(ram, expected), `missing RAM component ${expected}`);
   }
 });
 

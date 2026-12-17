@@ -30,6 +30,8 @@ export const UNITS: Unit[] = [
   unit('µF', /µF/, ['микрофарад', 'Електрически капацитет - колко заряд побира кондензаторът. Милионна част от фарада.'], ['microfarad', 'Capacitance - how much charge a capacitor holds. A millionth of a farad.']),
   unit('Hz', /\d\s*Hz\b/, ['херц', 'Честота. Брой повторения за една секунда.'], ['hertz', 'Frequency. The number of repetitions per second.']),
   unit('MHz', /MHz\b/, ['мегахерц', 'Честота. Един милион повторения за секунда.'], ['megahertz', 'Frequency. One million repetitions per second.']),
+  unit('MT/s', /MT\/s/, ['мегатрансфера в секунда', 'Брой прехвърляния на данни за секунда (в милиони). При DDR паметта е два пъти повече от тактовата честота.'], ['megatransfers per second', 'Millions of data transfers per second. On DDR memory this is double the clock rate.']),
+  unit('µH', /µH/, ['микрохенри', 'Индуктивност - мярка колко енергия в магнитно поле може да натрупа бобината.'], ['microhenry', 'Inductance - how much magnetic energy a coil can store.']),
   unit('ms', /\d\s*ms\b/, ['милисекунда', 'Време. Една хилядна част от секундата.'], ['millisecond', 'Time. One thousandth of a second.']),
   unit('ns', /\d\s*ns\b/, ['наносекунда', 'Време. Една милиардна част от секундата.'], ['nanosecond', 'Time. One billionth of a second.']),
   unit('ppm', /ppm\b/, ['части на милион', 'Относителна грешка. 30 ppm са 0,003 процента.'], ['parts per million', 'Relative error. 30 ppm is 0.003 percent.']),

@@ -14,6 +14,7 @@ const DEVICE_ICONS: Record<DeviceId, string> = {
   keyboard: 'fa-solid fa-keyboard',
   monitor: 'fa-solid fa-desktop',
   printer: 'fa-solid fa-print',
+  ram: 'fa-solid fa-memory',
 };
 
 const TEXT = {
@@ -143,7 +144,7 @@ function renderToolbar() {
   langGroup.setAttribute('aria-label', t.language);
   langGroup.innerHTML = (['bg', 'en'] as const).map(code =>
     `<button type="button" data-lang="${code}" aria-pressed="${state.lang === code}">${code.toUpperCase()}</button>`).join('');
-  partsButton.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${t.parts}`;
+  partsButton.innerHTML = `<i class="fa-solid fa-layer-group"></i><span>${t.parts}</span>`;
   partsButton.setAttribute('aria-expanded', String(state.drawerOpen));
 }
 
@@ -167,9 +168,9 @@ function renderDrawer() {
 }
 
 const previousButton = () =>
-  `<button type="button" class="hw-button hw-button-dark hw-step" data-step="-1"><i class="fa-solid fa-chevron-left"></i> ${TEXT[state.lang].previous}</button>`;
+  `<button type="button" class="hw-button hw-button-dark hw-step" data-step="-1"><i class="fa-solid fa-chevron-left"></i><span>${TEXT[state.lang].previous}</span></button>`;
 const nextButton = () =>
-  `<button type="button" class="hw-button hw-button-dark hw-step" data-step="1">${TEXT[state.lang].next} <i class="fa-solid fa-chevron-right"></i></button>`;
+  `<button type="button" class="hw-button hw-button-dark hw-step" data-step="1"><span>${TEXT[state.lang].next}</span><i class="fa-solid fa-chevron-right"></i></button>`;
 
 /** What a parameter means and which units its value uses */
 function specText(spec: HardwareComponentMeta['specs'][number]) {
@@ -277,7 +278,7 @@ function renderModal() {
     <div><small>${escapeHtml(state.device.shortName[state.lang])} · ${part.index} / ${state.device.components.length}</small>
     <h3>${escapeHtml(part.name[state.lang])}</h3></div>
     <div class="hw-modal-actions">
-      <button type="button" class="hw-button" data-action="reset-closeup"><i class="fa-solid fa-rotate-left"></i> ${t.resetView}</button>
+      <button type="button" class="hw-button hw-icon-only" data-action="reset-closeup" aria-label="${t.resetView}" title="${t.resetView}"><i class="fa-solid fa-rotate-left"></i></button>
       <button type="button" class="hw-icon-button" data-action="close-modal" aria-label="${t.close}"><i class="fa-solid fa-xmark"></i></button>
     </div>`;
   element(modal, '.hw-modal-footer').innerHTML = `${previousButton()}${nextButton()}`;
@@ -308,23 +309,23 @@ function renderDock() {
   const tab = element(dock, '[data-action="dock"]');
   tab.setAttribute('aria-expanded', String(!state.dockCollapsed));
   tab.innerHTML = state.dockCollapsed
-    ? `<i class="fa-solid fa-chevron-up"></i> ${t.controls}`
-    : `<i class="fa-solid fa-chevron-down"></i> ${t.hide}`;
+    ? `<i class="fa-solid fa-chevron-up"></i><span>${t.controls}</span>`
+    : `<i class="fa-solid fa-chevron-down"></i><span>${t.hide}</span>`;
   const explode = element(dock, '[data-action="explode"]');
   explode.classList.toggle('hw-button-dark', apart);
   explode.innerHTML = apart
-    ? `<i class="fa-solid fa-down-left-and-up-right-to-center"></i> ${t.assemble}`
-    : `<i class="fa-solid fa-up-right-and-down-left-from-center"></i> ${t.explode}`;
+    ? `<i class="fa-solid fa-down-left-and-up-right-to-center"></i><span>${t.assemble}</span>`
+    : `<i class="fa-solid fa-up-right-and-down-left-from-center"></i><span>${t.explode}</span>`;
   element(dock, '.hw-slider span').textContent = t.amount;
   slider.value = String(percent);
   element(dock, 'output').textContent = `${percent}%`;
   const labels = element(dock, '[data-action="labels"]');
   labels.setAttribute('aria-pressed', String(state.showLabels));
-  labels.innerHTML = `<i class="fa-solid fa-tag"></i> ${t.labels}`;
+  labels.innerHTML = `<i class="fa-solid fa-tag"></i><span>${t.labels}</span>`;
   const xray = element(dock, '[data-action="xray"]');
   xray.setAttribute('aria-pressed', String(state.xrayShell));
-  xray.innerHTML = `<i class="fa-solid fa-eye"></i> ${t.xray}`;
-  element(dock, '[data-action="reset"]').innerHTML = `<i class="fa-solid fa-rotate-left"></i> ${t.reset}`;
+  xray.innerHTML = `<i class="fa-solid fa-eye"></i><span>${t.xray}</span>`;
+  element(dock, '[data-action="reset"]').innerHTML = `<i class="fa-solid fa-rotate-left"></i><span>${t.reset}</span>`;
 }
 
 function renderAll() {

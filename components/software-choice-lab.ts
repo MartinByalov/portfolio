@@ -16,8 +16,8 @@ export function render(comp: ComponentData): string {
 
   return `
     <div class="il-card l35-choice-card" id="${esc(comp.id)}">
-      <h3>${esc(title)}</h3>
-      <p class="pil-desc">${esc(lead)}</p>
+      <h3 class="lb-viz-title lb-viz-pill">${esc(title)}</h3>
+      <p class="pil-desc l35-lead">${esc(lead)}</p>
       <div class="l35-choice-host"></div>
     </div>
   `;

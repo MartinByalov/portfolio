@@ -75,6 +75,7 @@ export function render(comp: ComponentData) {
           <div class="lesson-micro-placeholder-box">
             <span class="lesson-micro-badge"><i class="${esc(iconClass)}"></i> ${esc(badgeText)}</span>
             <div class="lesson-micro-title">${esc(displayTitle)}</div>
+            ${comp.prompt ? `<div class="placeholder-prompt" style="margin-top: 8px; font-size: 0.78rem; line-height: 1.45; color: #334155; background: #f8fafc; padding: 8px 10px; border-radius: 8px; border: 1px dashed #94a3b8; text-align: left;"><strong style="color: #0f172a;">Промпт:</strong> <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">${esc(comp.prompt)}</span></div>` : ''}
             ${displayFile ? `<div class="lesson-micro-path" title="Очакван файл: ${esc(displayFile)}"><i class="${fileIcon}" style="margin-right: 4px;"></i>${esc(fileName || displayFile)}</div>` : ''}
           </div>
         </div>

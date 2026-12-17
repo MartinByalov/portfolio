@@ -32,8 +32,8 @@
 .hw-lang {
     box-sizing: border-box;
     height: 40px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
+    border: 2px solid #d3d8df;
+    border-radius: 12px;
     background: var(--card-bg);
 }
 
@@ -41,36 +41,93 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     padding: 0 18px;
-    color: var(--text-main);
+    color: #555555;
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 600;
+    line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hw-button i,
+.hw-button span,
+.hw-icon-button i,
+.hw-dock-tab i,
+.hw-dock-tab span,
+.hw-device-list button i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.hw-button i,
+.hw-icon-button i,
+.hw-dock-tab i,
+.hw-device-list button i {
+    flex-shrink: 0;
+}
+
+.hw-button i::before,
+.hw-icon-button i::before,
+.hw-dock-tab i::before,
+.hw-device-list button i::before {
+    vertical-align: 0;
+}
+
+.hw-button.hw-icon-only {
+    width: 40px;
+    padding: 0;
 }
 
 .hw-button:hover {
-    border-color: #111111;
+    border-color: var(--accent-orange, #f17a3e);
+    color: var(--accent-orange, #f17a3e);
 }
 
-.hw-button-dark,
-.hw-toggle[aria-pressed="true"] {
+.hw-button-dark {
+    background: var(--btn-solid, #111111);
+    border-color: var(--btn-solid, #111111);
+    color: #ffffff;
+}
+
+.hw-button-dark:hover {
+    background: var(--accent-orange, #f17a3e);
+    border-color: var(--accent-orange, #f17a3e);
+    color: #ffffff;
+}
+
+.hw-toggle[aria-pressed="true"],
+.hw-toggle[aria-pressed="true"]:hover {
     background: #111111;
     border-color: #111111;
     color: #ffffff;
 }
 
-body.dark-mode .hw-button:hover {
-    border-color: #8b93c9;
+body.dark-mode .hw-button:not(.hw-button-dark):not(.hw-toggle[aria-pressed="true"]) {
+    border-color: #3a4268;
+    color: var(--text-main);
 }
 
-body.dark-mode .hw-button-dark,
-body.dark-mode .hw-toggle[aria-pressed="true"] {
-    background: #8b93c9;
-    border-color: #8b93c9;
-    color: #171b2d;
+body.dark-mode .hw-button:not(.hw-button-dark):not(.hw-toggle[aria-pressed="true"]):hover {
+    border-color: var(--accent-orange, #f17a3e);
+    color: var(--accent-orange, #f17a3e);
+}
+
+body.dark-mode .hw-button-dark:hover {
+    background: var(--btn-solid-hover, #de6a2b);
+    border-color: var(--btn-solid-hover, #de6a2b);
+    color: #ffffff;
+}
+
+body.dark-mode .hw-toggle[aria-pressed="true"],
+body.dark-mode .hw-toggle[aria-pressed="true"]:hover {
+    background: #c75a1f;
+    border-color: #c75a1f;
+    color: #ffffff;
 }
 
 .hw-lang {
@@ -79,15 +136,25 @@ body.dark-mode .hw-toggle[aria-pressed="true"] {
     padding: 3px;
 }
 
+body.dark-mode .hw-lang {
+    border-color: #3a4268;
+}
+
 .hw-lang button {
     padding: 0 12px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 7px;
     background: transparent;
     color: var(--text-muted);
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 600;
+    line-height: 1;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hw-lang button:not([aria-pressed="true"]):hover {
+    color: var(--accent-orange, #f17a3e);
 }
 
 .hw-lang button[aria-pressed="true"] {
@@ -96,8 +163,12 @@ body.dark-mode .hw-toggle[aria-pressed="true"] {
 }
 
 body.dark-mode .hw-lang button[aria-pressed="true"] {
-    background: #8b93c9;
-    color: #171b2d;
+    background: #c75a1f;
+    color: #ffffff;
+}
+
+[data-action="parts"] {
+    width: 156px;
 }
 
 .hw-icon-button {
@@ -137,6 +208,7 @@ body.dark-mode .hw-lang button[aria-pressed="true"] {
 
 .hw-device-button span {
     flex: 1;
+    justify-content: flex-start;
     text-align: left;
 }
 
@@ -186,8 +258,8 @@ body.dark-mode .hw-lang button[aria-pressed="true"] {
     width: 250px;
     height: 40px;
     padding: 0 12px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
+    border: 2px solid #d3d8df;
+    border-radius: 12px;
     background: var(--card-bg);
     color: var(--text-main);
     font-size: 0.85rem;
@@ -629,7 +701,13 @@ body.dark-mode .hw-part.active {
     color: #ffffff;
     font-size: 0.72rem;
     font-weight: 700;
+    line-height: 1;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.hw-dock-tab:hover {
+    background: var(--accent-orange, #f17a3e);
 }
 
 .hw-dock-bar {

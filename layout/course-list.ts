@@ -4,10 +4,9 @@ import { initAccordion } from '../components/accordion-behavior.js';
 
 export function render(course: any) {
   const sections = (course.sections || []).map((section: any) => {
-    const isPending = ['it-8', 'it-10', 'python'].includes(course.id) &&
-      !section.lessons.some((lesson: any) => lesson.lessonPath);
+    const isPending = !section.lessons.some((lesson: any) => lesson.lessonPath && !lesson.pending);
     const items = section.lessons.map((lesson: any) => {
-      if (lesson.lessonPath) {
+      if (lesson.lessonPath && !lesson.pending) {
         return `<li><a href="#/lesson/${course.id}/${lesson.id}">${lesson.title}</a></li>`;
       }
       return `<li><span class="lesson-link-disabled">${lesson.title} <em>(предстои)</em></span></li>`;

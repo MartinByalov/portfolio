@@ -132,17 +132,20 @@
         {
           "id": "inf-12-db-28",
           "title": "28. Проектиране на БД - определяне на таблици и типове данни",
-          "lessonPath": "curriculum/lessons/inf-12-db/inf-12-db-28.json"
+          "lessonPath": "curriculum/lessons/inf-12-db/inf-12-db-28.json",
+          "pending": true
         },
         {
           "id": "inf-12-db-29",
           "title": "29. Проектиране на БД - ключови полета и релации между таблици",
-          "lessonPath": "curriculum/lessons/inf-12-db/inf-12-db-29.json"
+          "lessonPath": "curriculum/lessons/inf-12-db/inf-12-db-29.json",
+          "pending": true
         },
         {
           "id": "inf-12-db-30",
           "title": "30. Проектиране на БД - нормализация и отстраняване на аномалии",
-          "lessonPath": "curriculum/lessons/inf-12-db/inf-12-db-30.json"
+          "lessonPath": "curriculum/lessons/inf-12-db/inf-12-db-30.json",
+          "pending": true
         },
         {
           "id": "inf-12-db-31",

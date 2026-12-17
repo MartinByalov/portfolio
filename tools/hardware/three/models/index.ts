@@ -5,6 +5,7 @@ import { buildKeyboardModel } from './keyboard.js';
 import { buildMonitorModel } from './monitor.js';
 import { buildMouseModel } from './mouse.js';
 import { buildPrinterModel } from './printer.js';
+import { buildRamModel } from './ram.js';
 import { buildUsbFlashModel } from './usbFlash.js';
 
 export function buildHardwareModel(
@@ -22,5 +23,7 @@ export function buildHardwareModel(
       return buildMonitorModel(device, palette);
     case 'printer':
       return buildPrinterModel(device, palette);
+    case 'ram':
+      return buildRamModel(device, palette);
   }
 }

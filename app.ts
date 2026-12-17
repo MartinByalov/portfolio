@@ -26,6 +26,7 @@ interface LessonEntry {
   id: string;
   title?: string;
   lessonPath?: string;
+  pending?: boolean;
 }
 
 interface Course {
@@ -118,7 +119,8 @@ async function renderLessonView(courseId: string, lessonId: string) {
       (lessonId.includes('2-1') && (l.id === 'it-8-2-1' || l.id === 'it-8-7'))
     );
   }
-  if (!lessonMeta || !lessonMeta.lessonPath) {
+  const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!lessonMeta || !lessonMeta.lessonPath || (lessonMeta.pending && !isLocalHost)) {
     throw new Error('Урокът все още не е добавен.');
   }
   const lessonIndex = allLessons.findIndex(l => l.id === lessonMeta.id);
@@ -246,7 +248,7 @@ function renderLessonNavTags(course: Course, lessonId: string, useTitles = false
   const next = allLessons[currentIndex + 1];
 
   let prevHtml = '';
-  if (prev && prev.lessonPath) {
+  if (prev && prev.lessonPath && !prev.pending) {
     const prevLabel = label(prev);
     const prevFull = escapeHtmlAttr(prev.title || prevLabel);
     prevHtml = `
@@ -257,7 +259,7 @@ function renderLessonNavTags(course: Course, lessonId: string, useTitles = false
   }
 
   let nextHtml = '';
-  if (next && next.lessonPath) {
+  if (next && next.lessonPath && !next.pending) {
     const nextLabel = label(next);
     const nextFull = escapeHtmlAttr(next.title || nextLabel);
     nextHtml = `

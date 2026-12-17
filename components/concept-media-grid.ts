@@ -20,7 +20,9 @@ export function render(comp: ComponentData) {
       id: `${comp.id || 'concept-media-grid'}-image-${index + 1}`,
       size: 'mini',
       label: image.label || item.title || 'Изображение',
+      alt: image.alt || '',
       description: image.description || '',
+      prompt: image.prompt || '',
       src: image.src || '',
       icon: image.icon || 'fas fa-image',
       badge: image.badge || 'Изображение (Placeholder)'

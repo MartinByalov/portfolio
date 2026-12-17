@@ -122,7 +122,8 @@
         {
           "id": "it-8-3-5",
           "title": "3.5. Приложни програми (упражнение)",
-          "lessonPath": "curriculum/lessons/it-8/it-8-3-5.json"
+          "lessonPath": "curriculum/lessons/it-8/it-8-3-5.json",
+          "pending": true
         }
       ]
     },
@@ -132,22 +133,26 @@
         {
           "id": "it-8-4-1",
           "title": "4.1. Въведение в изкуствения интелект",
-          "lessonPath": "curriculum/lessons/it-8/it-8-4-1.json"
+          "lessonPath": "curriculum/lessons/it-8/it-8-4-1.json",
+          "pending": true
         },
         {
           "id": "it-8-4-2",
           "title": "4.2. Машинно обучение и Deepfake",
-          "lessonPath": "curriculum/lessons/it-8/it-8-4-2.json"
+          "lessonPath": "curriculum/lessons/it-8/it-8-4-2.json",
+          "pending": true
         },
         {
           "id": "it-8-4-3",
           "title": "4.3. Генеративен изкуствен интелект",
-          "lessonPath": "curriculum/lessons/it-8/it-8-4-3.json"
+          "lessonPath": "curriculum/lessons/it-8/it-8-4-3.json",
+          "pending": true
         },
         {
           "id": "it-8-4-4",
           "title": "4.4. Приложение на ИИ в програмирането (упражнение)",
-          "lessonPath": "curriculum/lessons/it-8/it-8-4-4.json"
+          "lessonPath": "curriculum/lessons/it-8/it-8-4-4.json",
+          "pending": true
         }
       ]
     },

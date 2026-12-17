@@ -20,7 +20,8 @@
         {
           "id": "it-11-data-2",
           "title": "2. Електронни таблици (ЕТ) - основни функционални характеристики (част втора)",
-          "lessonPath": "curriculum/lessons/it-11-data/it-11-data-2.json"
+          "lessonPath": "curriculum/lessons/it-11-data/it-11-data-2.json",
+          "pending": true
         },
         {
           "id": "it-11-data-3",

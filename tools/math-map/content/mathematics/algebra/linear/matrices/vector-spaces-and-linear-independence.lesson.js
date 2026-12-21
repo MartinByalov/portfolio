@@ -22,6 +22,7 @@ export default {
       'mathematics/algebra/elementary/systems-of-linear-equations',
     ],
     next: [
+      'mathematics/algebra/linear/matrices/matrix-multiplication-and-linear-transformations',
       'mathematics/algebra/linear/matrices/determinants-and-inverses',
       'mathematics/algebra/linear/matrices/rank',
       'mathematics/algebra/linear/matrices/orthogonality-and-gram-schmidt',

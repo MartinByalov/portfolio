@@ -7,6 +7,7 @@ import { renderStonktrooperArticle } from './stonktrooper-article.js';
 import { renderWorldArticle, initWorldArticle } from './world-article.js';
 import { renderPythonGttsArticle, initPythonGttsArticle } from './python-gtts-article.js';
 import { renderSpriteGearArticle, initSpriteGearArticle } from './sprite-gear-article.js';
+import { renderSynapseLinuxArticle } from './synapse-linux-article.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
 declare global {
@@ -37,6 +38,7 @@ export function renderOtherPage(subRoute?: string) {
   if (subRoute === 'world-and-lots') return renderWorldArticle();
   if (subRoute === 'python-gtts') return renderPythonGttsArticle();
   if (subRoute === 'sprite-gear-pipeline') return renderSpriteGearArticle();
+  if (subRoute === 'synapse-linux') return renderSynapseLinuxArticle();
   if (subRoute === 'nft-generator') {
     return renderNftTutorial();
   }
@@ -106,6 +108,33 @@ function renderCardsCatalog() {
         <h1 class="page-hero-title">Блог</h1>
       </header>
       <div class="other-cards-grid">
+        <!-- КАРТА: SYNAPSE LINUX -->
+        <a href="#/blog/synapse-linux" class="other-card synapse-linux-card" id="cardSynapseLinux">
+          <div class="other-card-content">
+            <div class="other-card-badge-row">
+              <span class="other-card-badge tone-blue">
+                <i class="fa-brands fa-linux"></i> Linux, Arch &amp; Btrfs
+              </span>
+              <span class="other-card-time">
+                <i class="fa-regular fa-clock"></i> ~12 мин
+              </span>
+            </div>
+
+            <div class="other-card-body">
+              <h2 class="other-card-title">Synapse Linux: Arch дистрибуция с инсталатор, снимки и Secure Boot</h2>
+              <p class="other-card-desc">
+                Как archiso, Calamares, Btrfs снимки и Secure Boot се събират в ISO образ за три архитектури и кои грешки излизат при инсталация на истински диск до Windows.
+              </p>
+            </div>
+
+            <div class="other-card-footer">
+              <span class="other-card-cta">
+                Прочети
+              </span>
+            </div>
+          </div>
+        </a>
+
         <!-- 2D Combat Engine, Procedural Arena & Web Studio card -->
         <a href="#/blog/sprite-gear-pipeline" class="other-card sprite-gear-card" id="cardSpriteGearPipeline">
           <div class="other-card-content">

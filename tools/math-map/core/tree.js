@@ -209,7 +209,7 @@ export function countVisibleEnds(node, expandedSet) {
 
 export function computeInitialExpandedPaths(focusNode, options = {}) {
   const maxAutoFullLessons = options.maxAutoFullLessons ?? 8;
-  const maxAutoTwoLevels = options.maxAutoTwoLevels ?? 10;
+  const maxAutoTwoLevels = options.maxAutoTwoLevels ?? 11;
   const expanded = new Set();
   if (!focusNode) return expanded;
 

@@ -6,7 +6,8 @@ export type DeviceId =
   | 'keyboard'
   | 'monitor'
   | 'printer'
-  | 'ram';
+  | 'ram'
+  | 'motherboard';
 
 export type ComponentCategory =
   | 'enclosure'

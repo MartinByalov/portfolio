@@ -13,6 +13,10 @@ import { renderCompleteness8ProofDiagram } from './completeness-diagrams-8.js';
 import { renderCompleteness9ProofDiagram } from './completeness-diagrams-9.js';
 import { renderCompleteness10ProofDiagram } from './completeness-diagrams-10.js';
 import { renderCompleteness11ProofDiagram } from './completeness-diagrams-11.js';
+import { renderCompleteness12ProofDiagram } from './completeness-diagrams-12.js';
+import { renderCompleteness13ProofDiagram } from './completeness-diagrams-13.js';
+import { renderCompleteness14ProofDiagram } from './completeness-diagrams-14.js';
+import { renderCompleteness15ProofDiagram } from './completeness-diagrams-15.js';
 import { formatSvgPrimes } from './format-math.js';
 
 export function renderProofDiagram(lessonId, lang) {
@@ -4393,6 +4397,10 @@ function renderProofDiagramRaw(lessonId, lang) {
     renderCompleteness8ProofDiagram(lessonId, lang) ||
     renderCompleteness9ProofDiagram(lessonId, lang) ||
     renderCompleteness10ProofDiagram(lessonId, lang) ||
-    renderCompleteness11ProofDiagram(lessonId, lang)
+    renderCompleteness11ProofDiagram(lessonId, lang) ||
+    renderCompleteness12ProofDiagram(lessonId, lang) ||
+    renderCompleteness13ProofDiagram(lessonId, lang) ||
+    renderCompleteness14ProofDiagram(lessonId, lang) ||
+    renderCompleteness15ProofDiagram(lessonId, lang)
   );
 }

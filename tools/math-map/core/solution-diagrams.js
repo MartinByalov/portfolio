@@ -725,6 +725,473 @@ export function renderExampleVisual(lessonId, index, lang) {
     };
   }
 
+  // 28. repeating-decimals-and-rational-conversions (2.1(45) -> 118/55)
+  if (lessonId === 'repeating-decimals-and-rational-conversions' && index === 1) {
+    return {
+      title: isBg ? '0.1(45) = (145 − 1) / 990 = 144/990 = 8/55' : '0.1(45) = (145 − 1) / 990 = 144/990 = 8/55',
+      svg: miniSvg(
+        'Mixed repeating decimal 0.1(45) conversion',
+        `
+        <rect x="20" y="34" width="118" height="82" rx="9" fill="#eef4ff" stroke="#bfdbfe" />
+        <text x="79" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#2563eb">0.1(45)</text>
+        <text x="79" y="94" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#626778">${isBg ? '2 деветки, 1 нула' : '2 nines, 1 zero'}</text>
+        <text x="154" y="80" text-anchor="middle" font-family="Manrope, sans-serif" font-size="16" font-weight="800" fill="#c45624">→</text>
+        <rect x="172" y="34" width="234" height="82" rx="9" fill="#1c1e2a" />
+        <text x="289" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#cfd3df">(145 − 1) / 990 = 144 / 990</text>
+        <text x="289" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">2 + 8/55 = 118/55</text>
+      `
+      ),
+    };
+  }
+
+  // 29. absolute-value-equations-and-inequalities (|x-1|+|x-5| = 6 -> {0, 6})
+  if (lessonId === 'absolute-value-equations-and-inequalities' && index === 2) {
+    return {
+      title: isBg ? 'Критични точки 1 и 5 за |x−1| + |x−5| = 6 → x ∈ {0, 6}' : 'Critical points 1 and 5 for |x−1| + |x−5| = 6 → x ∈ {0, 6}',
+      svg: miniSvg(
+        'Sum of two absolute values on number line',
+        `
+        <line x1="28" y1="88" x2="398" y2="88" stroke="#9aa0b2" stroke-width="2" />
+        <line x1="126" y1="88" x2="298" y2="88" stroke="#0d766e" stroke-width="4" />
+        <circle cx="84" cy="88" r="6" fill="#e06d38" />
+        <circle cx="126" cy="88" r="4.5" fill="#1c1e2a" />
+        <circle cx="298" cy="88" r="4.5" fill="#1c1e2a" />
+        <circle cx="342" cy="88" r="6" fill="#e06d38" />
+        <text x="84" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">x=0</text>
+        <text x="126" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">1</text>
+        <text x="298" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">5</text>
+        <text x="342" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">x=6</text>
+        <text x="212" y="66" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0d766e">${isBg ? 'тук сумата е 4 ≠ 6' : 'here sum = 4 ≠ 6'}</text>
+      `
+      ),
+    };
+  }
+
+  // 30. exponential-and-logarithmic-functions-and-inequalities (log2(3x-5) < 2)
+  if (lessonId === 'exponential-and-logarithmic-functions-and-inequalities' && index === 1) {
+    return {
+      title: isBg ? 'Пресичане на ДМ (x > 5/3) и x < 3 → x ∈ (5/3, 3)' : 'Intersect domain (x > 5/3) with x < 3 → x ∈ (5/3, 3)',
+      svg: miniSvg(
+        'Domain intersection for log inequality',
+        `
+        <line x1="28" y1="86" x2="398" y2="86" stroke="#9aa0b2" stroke-width="2" />
+        <line x1="156" y1="86" x2="294" y2="86" stroke="#0d766e" stroke-width="5.5" />
+        <circle cx="156" cy="86" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.4" />
+        <circle cx="294" cy="86" r="5.5" fill="#ffffff" stroke="#e06d38" stroke-width="2.4" />
+        <text x="156" y="112" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">${isBg ? '5/3 (ДМ)' : '5/3 (Dom)'}</text>
+        <text x="294" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">3</text>
+        <text x="225" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0d766e">x ∈ (5/3, 3)</text>
+      `
+      ),
+    };
+  }
+
+  // 31. homothety-and-area-volume-scaling (Sliced pyramid k = 1/3 -> V = 1/27)
+  if (lessonId === 'homothety-and-area-volume-scaling' && index === 1) {
+    return {
+      title: isBg ? 'Отсечена пирамида при k = 1/3: връх 1/27, пресечена 26/27' : 'Sliced pyramid at k = 1/3: top 1/27, frustum 26/27',
+      svg: miniSvg(
+        'Pyramid volume scaling 1/27 vs 26/27',
+        `
+        <polygon points="104,22 44,132 164,132" fill="#eef4ff" stroke="#1c1e2a" stroke-width="2" />
+        <polygon points="104,22 84,59 124,59" fill="#fef3ec" stroke="#e06d38" stroke-width="2" />
+        <line x1="70" y1="59" x2="138" y2="59" stroke="#e06d38" stroke-width="1.8" stroke-dasharray="4 3" />
+        <text x="104" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">26/27 V</text>
+        <rect x="200" y="34" width="206" height="82" rx="9" fill="#1c1e2a" />
+        <text x="303" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#f3a683">k = 1 / 3</text>
+        <text x="303" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">V′ = (1/3)³V = V/27</text>
+      `
+      ),
+    };
+  }
+
+  // 32. distance-point-to-line-and-coordinate-triangles (P(4,1) to 3x-4y+7=0 -> d=3)
+  if (lessonId === 'distance-point-to-line-and-coordinate-triangles' && index === 0) {
+    return {
+      title: isBg ? 'd(P, ℓ) = |3·4 − 4·1 + 7| / √(9 + 16) = 15 / 5 = 3' : 'd(P, ℓ) = |3·4 − 4·1 + 7| / √(9 + 16) = 15 / 5 = 3',
+      svg: miniSvg(
+        'Point to line distance equals 3',
+        `
+        <line x1="34" y1="126" x2="178" y2="34" stroke="#2563eb" stroke-width="2.4" />
+        <line x1="112" y1="76" x2="152" y2="112" stroke="#e06d38" stroke-width="2.5" />
+        <circle cx="152" cy="112" r="4.5" fill="#e06d38" />
+        <text x="164" y="128" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">P(4,1)</text>
+        <rect x="206" y="34" width="200" height="82" rx="9" fill="#1c1e2a" />
+        <text x="306" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">|12 − 4 + 7| / 5</text>
+        <text x="306" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">d = 15 / 5 = 3</text>
+      `
+      ),
+    };
+  }
+
+  // 33. probability-trees-and-independent-events (4R 2B without replacement, diff colors = 8/15)
+  if (lessonId === 'probability-trees-and-independent-events' && index === 1) {
+    return {
+      title: isBg ? 'Два благоприятни клона: ЧС (8/30) + СЧ (8/30) = 8/15' : 'Two favorable paths: RB (8/30) + BR (8/30) = 8/15',
+      svg: miniSvg(
+        'Two tree paths for different colors',
+        `
+        <rect x="20" y="34" width="176" height="82" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="108" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">RB: (4/6)·(2/5) = 8/30</text>
+        <text x="108" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">BR: (2/6)·(4/5) = 8/30</text>
+        <rect x="214" y="34" width="192" height="82" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">8/30 + 8/30 = 16/30</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">P = 8 / 15</text>
+      `
+      ),
+    };
+  }
+
+  // 34. menelaus-and-ceva-theorems — Example 1 (Ceva 2:3, 3:4 -> CE:EA = 2:1)
+  if (lessonId === 'menelaus-and-ceva-theorems' && index === 0) {
+    return {
+      title: isBg ? 'Чева: (2/3)·(3/4)·(CE/EA) = 1 → CE : EA = 2 : 1' : 'Ceva: (2/3)·(3/4)·(CE/EA) = 1 → CE : EA = 2 : 1',
+      svg: miniSvg(
+        'Ceva ratio 2:3, 3:4, 2:1',
+        `
+        <polygon points="34,132 184,132 104,26" fill="#f7f8fa" stroke="#1c1e2a" stroke-width="2" />
+        <line x1="34" y1="132" x2="150" y2="87" stroke="#e06d38" stroke-width="2" />
+        <line x1="184" y1="132" x2="57" y2="97" stroke="#2563eb" stroke-width="2" />
+        <line x1="104" y1="26" x2="94" y2="132" stroke="#0d766e" stroke-width="2" />
+        <circle cx="98" cy="108" r="4" fill="#e06d38" />
+        <rect x="210" y="34" width="194" height="84" rx="9" fill="#1c1e2a" />
+        <text x="307" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">(2/3) · (3/4) · (CE/EA) = 1</text>
+        <text x="307" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">CE : EA = 2 : 1</text>
+      `
+      ),
+    };
+  }
+
+  // 35. sequences-bolzano-weierstrass-and-cauchy — Example 1 (a_n = 2 - 7/(n+3) -> 2)
+  if (lessonId === 'sequences-bolzano-weierstrass-and-cauchy' && index === 0) {
+    return {
+      title: isBg ? 'Монотонна редица aₙ = 2 − 7/(n+3) → 2' : 'Monotone sequence aₙ = 2 − 7/(n+3) → 2',
+      svg: miniSvg(
+        'Monotone sequence converging to 2',
+        `
+        <line x1="28" y1="126" x2="202" y2="126" stroke="#626778" stroke-width="1.3" />
+        <line x1="28" y1="36" x2="202" y2="36" stroke="#e06d38" stroke-width="1.6" stroke-dasharray="4 3" />
+        <circle cx="44" cy="112" r="3.5" fill="#1c1e2a" />
+        <circle cx="72" cy="86" r="3.5" fill="#1c1e2a" />
+        <circle cx="100" cy="70" r="3.5" fill="#0d766e" />
+        <circle cx="128" cy="59" r="3.5" fill="#0d766e" />
+        <circle cx="156" cy="52" r="3.5" fill="#e06d38" />
+        <circle cx="184" cy="47" r="3.5" fill="#e06d38" />
+        <text x="198" y="30" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">L = 2</text>
+        <rect x="218" y="34" width="186" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="311" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">aₙ = 2 − 7/(n + 3)</text>
+        <text x="311" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#c45624">lim aₙ = 2</text>
+      `
+      ),
+    };
+  }
+
+  // 36. multivariable-extrema-and-hessian — Example 1 (f = x^3 + y^3 - 6xy + 1)
+  if (lessonId === 'multivariable-extrema-and-hessian' && index === 0) {
+    return {
+      title: isBg ? 'P₁(0,0): Δ = −36 (седло), P₂(2,2): Δ = 108 (минимум −7)' : 'P₁(0,0): Δ = −36 (saddle), P₂(2,2): Δ = 108 (min −7)',
+      svg: miniSvg(
+        'Hessian critical points (0,0) and (2,2)',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">P₁(0, 0): Δ = −36</text>
+        <text x="111" y="92" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#c45624">${isBg ? 'Седлова точка' : 'Saddle point'}</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#86e3d3">P₂(2, 2): Δ = 108, A = 12</text>
+        <text x="310" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" fill="#ffffff">min f(2, 2) = −7</text>
+      `
+      ),
+    };
+  }
+
+  // 37. rational-integrals-and-arc-length — Example 2 (semicubic arc length 14/3)
+  if (lessonId === 'rational-integrals-and-arc-length' && index === 1) {
+    return {
+      title: isBg ? 'Дължина на y = (2/3)x^(3/2) в [0, 3]: L = 14/3' : 'Arc length of y = (2/3)x^(3/2) on [0, 3]: L = 14/3',
+      svg: miniSvg(
+        'Semicubic arc length 14/3',
+        `
+        <line x1="28" y1="126" x2="196" y2="126" stroke="#626778" stroke-width="1.3" />
+        <line x1="36" y1="26" x2="36" y2="132" stroke="#626778" stroke-width="1.3" />
+        <path d="M 36 126 Q 112 114 186 34" fill="none" stroke="#e06d38" stroke-width="2.8" />
+        <circle cx="36" cy="126" r="4" fill="#1c1e2a" />
+        <circle cx="186" cy="34" r="4" fill="#e06d38" />
+        <rect x="214" y="34" width="190" height="84" rx="9" fill="#1c1e2a" />
+        <text x="309" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">∫₀³ √(1 + x) dx</text>
+        <text x="309" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">L = 14 / 3</text>
+      `
+      ),
+    };
+  }
+
+  // 38. wilson-theorem-and-quadratic-residues — Example 1 (15! mod 17 = 1)
+  if (lessonId === 'wilson-theorem-and-quadratic-residues' && index === 0) {
+    return {
+      title: isBg ? '16! ≡ −1 (mod 17) → 15! ≡ 1 (mod 17)' : '16! ≡ −1 (mod 17) → 15! ≡ 1 (mod 17)',
+      svg: miniSvg(
+        'Wilson theorem 15! mod 17 = 1',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">16 · 15! ≡ −1 (mod 17)</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">16 ≡ −1 (mod 17)</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">−15! ≡ −1 (mod 17)</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">15! ≡ 1 (mod 17)</text>
+      `
+      ),
+    };
+  }
+
+  // 39. confidence-intervals-and-hypothesis-testing — Example 1 (95% CI [50.04, 53.96])
+  if (lessonId === 'confidence-intervals-and-hypothesis-testing' && index === 0) {
+    return {
+      title: isBg ? '95% доверителен интервал: 52 ± 1.96 = [50.04, 53.96]' : '95% confidence interval: 52 ± 1.96 = [50.04, 53.96]',
+      svg: miniSvg(
+        '95% CI [50.04, 53.96] excludes 50',
+        `
+        <line x1="28" y1="88" x2="394" y2="88" stroke="#9aa0b2" stroke-width="1.8" />
+        <line x1="154" y1="88" x2="354" y2="88" stroke="#e06d38" stroke-width="6" stroke-linecap="round" />
+        <circle cx="254" cy="88" r="5" fill="#1c1e2a" />
+        <line x1="142" y1="62" x2="142" y2="112" stroke="#2563eb" stroke-width="2.2" />
+        <text x="142" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">μ₀=50</text>
+        <text x="254" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">x̄ = 52.0</text>
+        <text x="154" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">50.04</text>
+        <text x="354" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">53.96</text>
+      `
+      ),
+    };
+  }
+
+  // 40. cross-product-triple-product-and-skew-lines — Example 1 (V = 24, V_tet = 4)
+  if (lessonId === 'cross-product-triple-product-and-skew-lines' && index === 0) {
+    return {
+      title: isBg ? 'Смесено произведение: V = 24, тетраедър V/6 = 4' : 'Scalar triple product: V = 24, tetrahedron V/6 = 4',
+      svg: miniSvg(
+        'Parallelepiped volume 24 and tetrahedron 4',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0d766e">v × w = (12, −4, 1)</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">u · (v × w) = 2 · 12</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#ffffff">V = 24</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#86e3d3">V_tet = 24 / 6 = 4</text>
+      `
+      ),
+    };
+  }
+
+  // 41. linear-operators-kernel-image-and-change-of-basis — Example 2 (P^-1 A P = diag(3, 1))
+  if (lessonId === 'linear-operators-kernel-image-and-change-of-basis' && index === 1) {
+    return {
+      title: isBg ? 'Смяна на базиса: P⁻¹ A P = diag(3, 1)' : 'Change of basis: P⁻¹ A P = diag(3, 1)',
+      svg: miniSvg(
+        'Similarity diagonalization diag(3, 1)',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">A = [[2,1],[1,2]]</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">det = 3,  tr = 4</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">A' = P⁻¹ A P</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" fill="#86e3d3">diag(3, 1)</text>
+      `
+      ),
+    };
+  }
+
+  // 42. power-series-radius-and-uniform-convergence — Example 1 ([-1, 1))
+  if (lessonId === 'power-series-radius-and-uniform-convergence' && index === 0) {
+    return {
+      title: isBg ? 'Област на сходимост на Σ xⁿ/n: [−1, 1)' : 'Interval of convergence of Σ xⁿ/n: [−1, 1)',
+      svg: miniSvg(
+        'Interval of convergence [-1, 1)',
+        `
+        <line x1="36" y1="84" x2="386" y2="84" stroke="#9aa0b2" stroke-width="1.8" />
+        <line x1="126" y1="84" x2="296" y2="84" stroke="#0d766e" stroke-width="6" />
+        <circle cx="126" cy="84" r="6" fill="#0d766e" />
+        <circle cx="296" cy="84" r="6" fill="#ffffff" stroke="#e06d38" stroke-width="2.6" />
+        <text x="126" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">x = −1 (conv.)</text>
+        <text x="296" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">x = 1 (div.)</text>
+        <text x="211" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#1c1e2a">R = 1   ⇒   [−1, 1)</text>
+      `
+      ),
+    };
+  }
+
+  // 43. jacobian-and-implicit-function-theorem — Example 1 (circle at (3, 4), slope -3/4)
+  if (lessonId === 'jacobian-and-implicit-function-theorem' && index === 0) {
+    return {
+      title: isBg ? 'Окръжност x² + y² = 25 при (3, 4): φ′(3) = −3/4' : 'Circle x² + y² = 25 at (3, 4): φ′(3) = −3/4',
+      svg: miniSvg(
+        'Implicit derivative on circle at (3, 4)',
+        `
+        <circle cx="110" cy="108" r="54" fill="#f7f8fa" stroke="#1c1e2a" stroke-width="2" />
+        <circle cx="142" cy="65" r="4.5" fill="#0d766e" />
+        <line x1="106" y1="38" x2="178" y2="92" stroke="#e06d38" stroke-width="2.3" />
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">Fₓ = 6,   Fᵧ = 8 ≠ 0</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">φ'(3) = −6/8 = −3/4</text>
+      `
+      ),
+    };
+  }
+
+  // 44. second-order-linear-odes-and-characteristic-equation — Example 2 (e^-t cos 2t)
+  if (lessonId === 'second-order-linear-odes-and-characteristic-equation' && index === 1) {
+    return {
+      title: isBg ? 'y″ + 2y′ + 5y = 0 → y(t) = e⁻ᵗ cos(2t)' : 'y″ + 2y′ + 5y = 0 → y(t) = e⁻ᵗ cos(2t)',
+      svg: miniSvg(
+        'Damped oscillation e^-t cos 2t',
+        `
+        <line x1="24" y1="84" x2="196" y2="84" stroke="#9aa0b2" stroke-width="1.3" />
+        <path d="M 28 38 C 46 38, 56 120, 74 114 C 92 108, 102 64, 120 70 C 138 76, 152 92, 188 84" fill="none" stroke="#e06d38" stroke-width="2.5" />
+        <rect x="214" y="34" width="190" height="84" rx="9" fill="#1c1e2a" />
+        <text x="309" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">r = −1 ± 2i</text>
+        <text x="309" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" fill="#86e3d3">y(t) = e⁻ᵗ cos(2t)</text>
+      `
+      ),
+    };
+  }
+
+  // 45. equivalence-relations-partial-orders-and-hasse-diagrams — Example 2 (D_12 Hasse)
+  if (lessonId === 'equivalence-relations-partial-orders-and-hasse-diagrams' && index === 1) {
+    return {
+      title: isBg ? 'Диаграма на Хасе за (D₁₂, |) със 7 покриващи ребра' : 'Hasse diagram for (D₁₂, |) with 7 covering edges',
+      svg: miniSvg(
+        'Hasse diagram of D_12',
+        `
+        <line x1="110" y1="126" x2="72" y2="96" stroke="#1c1e2a" stroke-width="1.6" />
+        <line x1="110" y1="126" x2="148" y2="96" stroke="#1c1e2a" stroke-width="1.6" />
+        <line x1="72" y1="96" x2="54" y2="62" stroke="#1c1e2a" stroke-width="1.6" />
+        <line x1="72" y1="96" x2="132" y2="62" stroke="#1c1e2a" stroke-width="1.6" />
+        <line x1="148" y1="96" x2="132" y2="62" stroke="#1c1e2a" stroke-width="1.6" />
+        <line x1="54" y1="62" x2="110" y2="30" stroke="#1c1e2a" stroke-width="1.6" />
+        <line x1="132" y1="62" x2="110" y2="30" stroke="#1c1e2a" stroke-width="1.6" />
+        <circle cx="110" cy="126" r="10" fill="#ffffff" stroke="#1c1e2a" stroke-width="1.5" /><text x="110" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">1</text>
+        <circle cx="72" cy="96" r="10" fill="#eaf7f5" stroke="#0d766e" stroke-width="1.6" /><text x="72" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">2</text>
+        <circle cx="148" cy="96" r="10" fill="#ffffff" stroke="#1c1e2a" stroke-width="1.5" /><text x="148" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">3</text>
+        <circle cx="54" cy="62" r="10" fill="#fef3ec" stroke="#e06d38" stroke-width="1.6" /><text x="54" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">4</text>
+        <circle cx="132" cy="62" r="10" fill="#fef3ec" stroke="#e06d38" stroke-width="1.6" /><text x="132" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">6</text>
+        <circle cx="110" cy="30" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" /><text x="110" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">12</text>
+        <rect x="214" y="34" width="190" height="84" rx="9" fill="#1c1e2a" />
+        <text x="309" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">D₁₂ = {1,2,3,4,6,12}</text>
+        <text x="309" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#86e3d3">7 ${isBg ? 'покриващи ребра' : 'covering edges'}</text>
+      `
+      ),
+    };
+  }
+
+  // 46. cramers-rule-and-kronecker-capelli-theorem — Example 1 (2x+y=5, x-3y=-1 -> x=2, y=1)
+  if (lessonId === 'cramers-rule-and-kronecker-capelli-theorem' && index === 0) {
+    return {
+      title: isBg ? 'Правило на Крамер: Δ = −7, Δₓ = −14, Δᵧ = −7 → (2, 1)' : 'Cramer’s Rule: Δ = −7, Δₓ = −14, Δᵧ = −7 → (2, 1)',
+      svg: miniSvg(
+        'Cramer 2x2 unique solution (2, 1)',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">Δ = −7 ≠ 0</text>
+        <text x="111" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">Δₓ = −14,  Δᵧ = −7</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">x = Δₓ/Δ,  y = Δᵧ/Δ</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14.5" font-weight="700" fill="#86e3d3">(x, y) = (2, 1)</text>
+      `
+      ),
+    };
+  }
+
+  // 47. quadric-surfaces-and-canonical-equations — Example 1 (4x^2 + y^2 - z^2 = 4)
+  if (lessonId === 'quadric-surfaces-and-canonical-equations' && index === 0) {
+    return {
+      title: isBg ? 'Еднолистен хиперболоид: x² + y²/4 − z²/4 = 1' : 'One-sheet hyperboloid: x² + y²/4 − z²/4 = 1',
+      svg: miniSvg(
+        'One-sheet hyperboloid canonical form',
+        `
+        <path d="M 62 34 Q 84 76 62 118" fill="none" stroke="#0d766e" stroke-width="2.2" />
+        <path d="M 150 34 Q 128 76 150 118" fill="none" stroke="#0d766e" stroke-width="2.2" />
+        <ellipse cx="106" cy="76" rx="30" ry="9" fill="#fef3ec" stroke="#e06d38" stroke-width="2" />
+        <rect x="196" y="34" width="208" height="84" rx="9" fill="#1c1e2a" />
+        <text x="300" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">(+, +, −) = +1</text>
+        <text x="300" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#86e3d3">${isBg ? 'Гърло z=0: (1, 2)' : 'Throat z=0: (1, 2)'}</text>
+      `
+      ),
+    };
+  }
+
+  // 48. triple-integrals-cylindrical-and-spherical-coordinates — Example 1 (paraboloid V = 8pi)
+  if (lessonId === 'triple-integrals-cylindrical-and-spherical-coordinates' && index === 0) {
+    return {
+      title: isBg ? 'Обем под параболоида z = 4 − r²: V = 8π' : 'Volume under paraboloid z = 4 − r²: V = 8π',
+      svg: miniSvg(
+        'Paraboloid volume 8pi',
+        `
+        <path d="M 46 116 Q 108 16 170 116" fill="rgba(13,118,110,0.14)" stroke="#0d766e" stroke-width="2.2" />
+        <ellipse cx="108" cy="116" rx="62" ry="12" fill="none" stroke="#0d766e" stroke-width="1.8" />
+        <text x="108" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">0 ≤ r ≤ 2</text>
+        <rect x="206" y="34" width="198" height="84" rx="9" fill="#1c1e2a" />
+        <text x="305" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">2π ∫₀² (4−r²)r dr</text>
+        <text x="305" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">V = 8π</text>
+      `
+      ),
+    };
+  }
+
+  // 49. surface-integrals-stokes-and-divergence-theorems — Example 1 (F=(x^3,y^3,z^3) -> 12pi R^5 / 5)
+  if (lessonId === 'surface-integrals-stokes-and-divergence-theorems' && index === 0) {
+    return {
+      title: isBg ? 'Поток на (x³, y³, z³) през сфера: Φ = 12πR⁵ / 5' : 'Flux of (x³, y³, z³) across sphere: Φ = 12πR⁵ / 5',
+      svg: miniSvg(
+        'Flux of radial cube field',
+        `
+        <circle cx="106" cy="76" r="42" fill="rgba(13,118,110,0.12)" stroke="#0d766e" stroke-width="2.2" />
+        <line x1="148" y1="76" x2="170" y2="76" stroke="#e06d38" stroke-width="2.4" />
+        <line x1="64" y1="76" x2="42" y2="76" stroke="#e06d38" stroke-width="2.4" />
+        <line x1="106" y1="34" x2="106" y2="16" stroke="#e06d38" stroke-width="2.4" />
+        <text x="106" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">div = 3ρ²</text>
+        <rect x="200" y="34" width="204" height="84" rx="9" fill="#1c1e2a" />
+        <text x="302" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">12π ∫₀ᴿ ρ⁴ dρ</text>
+        <text x="302" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">Φ = 12π R⁵ / 5</text>
+      `
+      ),
+    };
+  }
+
+  // 50. linear-diophantine-equations-and-mobius-inversion — Example 1 (15x+21y=12 -> x=-2+7k, y=2-5k)
+  if (lessonId === 'linear-diophantine-equations-and-mobius-inversion' && index === 0) {
+    return {
+      title: isBg ? '15x + 21y = 12 ⇒ x = −2 + 7k, y = 2 − 5k' : '15x + 21y = 12 ⇒ x = −2 + 7k, y = 2 − 5k',
+      svg: miniSvg(
+        'Diophantine 15x + 21y = 12',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">gcd(15, 21) = 3 | 12</text>
+        <text x="111" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">5x + 7y = 4</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">(x₀, y₀) = (−2, 2)</text>
+        <text x="310" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#86e3d3">(−2+7k, 2−5k)</text>
+      `
+      ),
+    };
+  }
+
+  // 51. covariance-correlation-and-linear-regression — Example 1 (y_hat = 0.5 + 1.4x, r ≈ 0.99)
+  if (lessonId === 'covariance-correlation-and-linear-regression' && index === 0) {
+    return {
+      title: isBg ? 'Регресия ŷ = 0.5 + 1.4x и корелация r ≈ 0.99' : 'Regression ŷ = 0.5 + 1.4x and correlation r ≈ 0.99',
+      svg: miniSvg(
+        'Regression line 0.5 + 1.4x',
+        `
+        <line x1="36" y1="122" x2="184" y2="34" stroke="#e06d38" stroke-width="2.4" />
+        <circle cx="54" cy="112" r="4" fill="#1c1e2a" />
+        <circle cx="90" cy="92" r="4" fill="#1c1e2a" />
+        <circle cx="126" cy="64" r="4" fill="#1c1e2a" />
+        <circle cx="162" cy="46" r="4" fill="#1c1e2a" />
+        <rect x="206" y="34" width="198" height="84" rx="9" fill="#1c1e2a" />
+        <text x="305" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">ŷ = 0.5 + 1.4x</text>
+        <text x="305" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">r = 7/√50 ≈ 0.99</text>
+      `
+      ),
+    };
+  }
+
   return null;
 }
 
@@ -1122,6 +1589,387 @@ export function renderExerciseSolutionVisual(lessonId, index, lang) {
         <rect x="218" y="34" width="186" height="82" rx="9" fill="#1c1e2a" />
         <text x="311" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">x₅ = 27 − 21</text>
         <text x="311" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">x₅ = 6</text>
+      `
+      ),
+    };
+  }
+
+  // 19. absolute-value-equations-and-inequalities — Exercise 1 (|2x-3| > 5 -> (-∞,-1) U (4,∞))
+  if (lessonId === 'absolute-value-equations-and-inequalities' && index === 0) {
+    return {
+      title: isBg ? '|2x − 3| > 5 → (−∞, −1) ∪ (4, +∞)' : '|2x − 3| > 5 → (−∞, −1) ∪ (4, +∞)',
+      svg: miniSvg(
+        'Two exterior rays for |2x-3| > 5',
+        `
+        <line x1="28" y1="84" x2="398" y2="84" stroke="#9aa0b2" stroke-width="2" />
+        <line x1="28" y1="84" x2="146" y2="84" stroke="#e06d38" stroke-width="5.5" />
+        <line x1="284" y1="84" x2="398" y2="84" stroke="#e06d38" stroke-width="5.5" />
+        <circle cx="146" cy="84" r="5.5" fill="#ffffff" stroke="#e06d38" stroke-width="2.4" />
+        <circle cx="284" cy="84" r="5.5" fill="#ffffff" stroke="#e06d38" stroke-width="2.4" />
+        <text x="146" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">−1</text>
+        <text x="284" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">4</text>
+        <text x="215" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#1c1e2a">x &lt; −1   ∨   x &gt; 4</text>
+      `
+      ),
+    };
+  }
+
+  // 20. homothety-and-area-volume-scaling — Exercise 1 (spheres 2:5 -> areas 4:25, volumes 8:125)
+  if (lessonId === 'homothety-and-area-volume-scaling' && index === 0) {
+    return {
+      title: isBg ? 'Радиуси 2 : 5 → повърхнини 4 : 25 и обеми 8 : 125' : 'Radii 2 : 5 → surface areas 4 : 25 and volumes 8 : 125',
+      svg: miniSvg(
+        'Sphere area and volume scaling 2:5',
+        `
+        <circle cx="64" cy="82" r="22" fill="#eef4ff" stroke="#2563eb" stroke-width="2" />
+        <circle cx="152" cy="82" r="46" fill="#fef3ec" stroke="#e06d38" stroke-width="2" />
+        <text x="64" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">2</text>
+        <text x="152" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#c45624">5</text>
+        <rect x="218" y="34" width="188" height="82" rx="9" fill="#1c1e2a" />
+        <text x="312" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#f3a683">S₁ : S₂ = 4 : 25</text>
+        <text x="312" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#86e3d3">V₁ : V₂ = 8 : 125</text>
+      `
+      ),
+    };
+  }
+
+  // 21. probability-trees-and-independent-events — Exercise 2 (archer 0.7 -> 1 - 0.3^2 = 0.91)
+  if (lessonId === 'probability-trees-and-independent-events' && index === 1) {
+    return {
+      title: isBg ? 'P(поне 1 попадение) = 1 − 0.3² = 1 − 0.09 = 0.91' : 'P(at least 1 hit) = 1 − 0.3² = 1 − 0.09 = 0.91',
+      svg: miniSvg(
+        'Complement probability 1 - 0.09 = 0.91',
+        `
+        <rect x="20" y="34" width="176" height="82" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="108" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">P(miss) = 0.3</text>
+        <text x="108" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#626778">P(2 misses) = 0.09</text>
+        <rect x="214" y="34" width="192" height="82" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">1 − 0.09 = 0.91</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">91%</text>
+      `
+      ),
+    };
+  }
+
+  // 22. menelaus-and-ceva-theorems — Exercise 1 (BD:DC = 2:1)
+  if (lessonId === 'menelaus-and-ceva-theorems' && index === 0) {
+    return {
+      title: isBg ? 'Чева: (3/5)·(BD/DC)·(5/6) = 1 → BD : DC = 2 : 1' : 'Ceva: (3/5)·(BD/DC)·(5/6) = 1 → BD : DC = 2 : 1',
+      svg: miniSvg(
+        'Ceva exercise BD:DC = 2:1',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">(3/5) · (5/6) = 1/2</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">(1/2) · (BD/DC) = 1</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">BD / DC = 2</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">BD : DC = 2 : 1</text>
+      `
+      ),
+    };
+  }
+
+  // 23. sequences-bolzano-weierstrass-and-cauchy — Exercise 1 (6/(n+2) < 0.05 -> N = 119)
+  if (lessonId === 'sequences-bolzano-weierstrass-and-cauchy' && index === 0) {
+    return {
+      title: isBg ? '6/(n + 2) < 1/20 → n > 118 → N = 119' : '6/(n + 2) < 1/20 → n > 118 → N = 119',
+      svg: miniSvg(
+        'Sequence epsilon threshold N=119',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eef4ff" stroke="#bfdbfe" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">6 / (n + 2) &lt; 1/20</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1c1e2a">n + 2 &gt; 120</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">n &gt; 118</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">N = 119</text>
+      `
+      ),
+    };
+  }
+
+  // 24. multivariable-extrema-and-hessian — Exercise 1 (max at (2,2), f=7)
+  if (lessonId === 'multivariable-extrema-and-hessian' && index === 0) {
+    return {
+      title: isBg ? 'P₀(2, 2): Δ = 8 > 0, A = −2 < 0 → максимум f = 7' : 'P₀(2, 2): Δ = 8 > 0, A = −2 < 0 → max f = 7',
+      svg: miniSvg(
+        'Hessian local maximum at (2,2)',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eef4ff" stroke="#bfdbfe" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">A = −2, C = −4, B = 0</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1c1e2a">Δ = (−2)(−4) = 8 &gt; 0</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#93c5fd">max at (2, 2)</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#ffffff">f(2, 2) = 7</text>
+      `
+      ),
+    };
+  }
+
+  // 25. rational-integrals-and-arc-length — Exercise 2 (L = 52/3 on [0, 8])
+  if (lessonId === 'rational-integrals-and-arc-length' && index === 1) {
+    return {
+      title: isBg ? '∫₀⁸ √(1 + x) dx = (2/3)(27 − 1) = 52/3' : '∫₀⁸ √(1 + x) dx = (2/3)(27 − 1) = 52/3',
+      svg: miniSvg(
+        'Arc length integral 52/3',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">(2/3)[(1+x)^(3/2)]₀⁸</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#626778">(2/3) · (27 − 1)</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">Exact arc length</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">L = 52 / 3</text>
+      `
+      ),
+    };
+  }
+
+  // 26. wilson-theorem-and-quadratic-residues — Exercise 1 (10! mod 13 = 6)
+  if (lessonId === 'wilson-theorem-and-quadratic-residues' && index === 0) {
+    return {
+      title: isBg ? '2 · 10! ≡ 12 (mod 13) → 10! ≡ 6 (mod 13)' : '2 · 10! ≡ 12 (mod 13) → 10! ≡ 6 (mod 13)',
+      svg: miniSvg(
+        'Wilson exercise 10! mod 13 = 6',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">12·11·10! ≡ −1 (mod 13)</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1c1e2a">(−1)(−2)·10! ≡ 12</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">2 · 10! ≡ 12 (mod 13)</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">10! ≡ 6 (mod 13)</text>
+      `
+      ),
+    };
+  }
+
+  // 27. confidence-intervals-and-hypothesis-testing — Exercise 1 (78 ± 3.92 = [74.08, 81.92])
+  if (lessonId === 'confidence-intervals-and-hypothesis-testing' && index === 0) {
+    return {
+      title: isBg ? 'SE = 16/√64 = 2, E = 3.92 → [74.08, 81.92]' : 'SE = 16/√64 = 2, E = 3.92 → [74.08, 81.92]',
+      svg: miniSvg(
+        'Confidence interval [74.08, 81.92]',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">SE = 16 / √64 = 2</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1c1e2a">E = 1.96 · 2 = 3.92</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">78 ± 3.92</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">[74.08, 81.92]</text>
+      `
+      ),
+    };
+  }
+
+  // 28. cross-product-triple-product-and-skew-lines — Exercise 1 (d = 1/√3)
+  if (lessonId === 'cross-product-triple-product-and-skew-lines' && index === 0) {
+    return {
+      title: isBg ? 'd = |1| / √3 = √3 / 3' : 'd = |1| / √3 = √3 / 3',
+      svg: miniSvg(
+        'Skew lines distance 1/sqrt(3)',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0d766e">v₁ × v₂ = (1, −1, 1)</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">‖v₁ × v₂‖ = √3</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">|P₁P₂ · n| = 1</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#86e3d3">d = √3 / 3</text>
+      `
+      ),
+    };
+  }
+
+  // 29. linear-operators-kernel-image-and-change-of-basis — Exercise 1 (rank=1, nullity=2)
+  if (lessonId === 'linear-operators-kernel-image-and-change-of-basis' && index === 0) {
+    return {
+      title: isBg ? 'dim(im T) = 1, dim(ker T) = 2 (1 + 2 = 3)' : 'dim(im T) = 1, dim(ker T) = 2 (1 + 2 = 3)',
+      svg: miniSvg(
+        'Rank 1 and nullity 2 in R3 to R2',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">rank A = 1</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">dim(ker T) = 3 − 1 = 2</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">ker T basis:</text>
+        <text x="310" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#86e3d3">(1,1,0), (−2,0,1)</text>
+      `
+      ),
+    };
+  }
+
+  // 30. power-series-radius-and-uniform-convergence — Exercise 1 (R = 3, [-3, 3))
+  if (lessonId === 'power-series-radius-and-uniform-convergence' && index === 0) {
+    return {
+      title: isBg ? 'R = 3, област на сходимост [−3, 3)' : 'R = 3, interval of convergence [−3, 3)',
+      svg: miniSvg(
+        'Power series radius 3 and interval [-3, 3)',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">R = lim 3(n+1)/n = 3</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1c1e2a">x=−3 ✓,  x=3 ✗</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">Interval</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14.5" font-weight="700" fill="#86e3d3">[−3, 3)</text>
+      `
+      ),
+    };
+  }
+
+  // 31. jacobian-and-implicit-function-theorem — Exercise 1 (Folium y'(3/2) = -1)
+  if (lessonId === 'jacobian-and-implicit-function-theorem' && index === 0) {
+    return {
+      title: isBg ? 'Лист на Декарт при (3/2, 3/2): y′ = −1' : 'Folium of Descartes at (3/2, 3/2): y′ = −1',
+      svg: miniSvg(
+        'Folium implicit derivative -1',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">Fₓ = 9/4,  Fᵧ = 9/4</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">−Fₓ / Fᵧ</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">At (3/2, 3/2)</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">y' = −1</text>
+      `
+      ),
+    };
+  }
+
+  // 32. second-order-linear-odes-and-characteristic-equation — Exercise 1 ((2 + 3t)e^-2t)
+  if (lessonId === 'second-order-linear-odes-and-characteristic-equation' && index === 0) {
+    return {
+      title: isBg ? '(r + 2)² = 0 → y(t) = (2 + 3t)e⁻²ᵗ' : '(r + 2)² = 0 → y(t) = (2 + 3t)e⁻²ᵗ',
+      svg: miniSvg(
+        'Critical damping solution (2 + 3t)e^-2t',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">r = −2 (double)</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">C₁ = 2,  C₂ = 3</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">y(0)=2, y'(0)=−1</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" fill="#86e3d3">(2 + 3t) e⁻²ᵗ</text>
+      `
+      ),
+    };
+  }
+
+  // 33. equivalence-relations-partial-orders-and-hasse-diagrams — Exercise 1 (D_18: inf=3, sup=18)
+  if (lessonId === 'equivalence-relations-partial-orders-and-hasse-diagrams' && index === 0) {
+    return {
+      title: isBg ? 'D₁₈: inf(6, 9) = 3, sup(6, 9) = 18' : 'D₁₈: inf(6, 9) = 3, sup(6, 9) = 18',
+      svg: miniSvg(
+        'D_18 lattice inf 3 and sup 18',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">inf(6, 9) = gcd = 3</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1c1e2a">7 ${isBg ? 'ребра' : 'edges'}</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">sup(6, 9) = lcm</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#86e3d3">18</text>
+      `
+      ),
+    };
+  }
+
+  // 34. cramers-rule-and-kronecker-capelli-theorem — Exercise 1 ((a-4)z = 0)
+  if (lessonId === 'cramers-rule-and-kronecker-capelli-theorem' && index === 0) {
+    return {
+      title: isBg ? 'Редукция: (a − 4)z = 0 → a ≠ 4 (единствено), a = 4 (∞)' : 'Reduction: (a − 4)z = 0 → a ≠ 4 (unique), a = 4 (∞)',
+      svg: miniSvg(
+        'Parametric 3x3 system a=4 threshold',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">a ≠ 4: rank = 3</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">(−1, 3, 0)</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">a = 4: 0·z = 0</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" fill="#86e3d3">rank = 2 ⇒ ∞ sol</text>
+      `
+      ),
+    };
+  }
+
+  // 35. quadric-surfaces-and-canonical-equations — Exercise 1 (x^2/4 - y^2 - z^2 = 1)
+  if (lessonId === 'quadric-surfaces-and-canonical-equations' && index === 0) {
+    return {
+      title: isBg ? 'Двулистен хиперболоид по Ox: |h| ≥ 2' : 'Two-sheet hyperboloid along x-axis: |h| ≥ 2',
+      svg: miniSvg(
+        'Two-sheet hyperboloid along x-axis',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">x²/4 − y² − z² = 1</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">|h| &lt; 2 ⇒ ∅</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">|h| &gt; 2: circles</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#86e3d3">r = √(h²/4 − 1)</text>
+      `
+      ),
+    };
+  }
+
+  // 36. triple-integrals-cylindrical-and-spherical-coordinates — Exercise 2 (cylinder z dV = 72pi)
+  if (lessonId === 'triple-integrals-cylindrical-and-spherical-coordinates' && index === 1) {
+    return {
+      title: isBg ? 'Разделяне в цилиндрични координати: (2π)(9/2)(8) = 72π' : 'Cylindrical separation: (2π)(9/2)(8) = 72π',
+      svg: miniSvg(
+        'Cylindrical triple integral 72pi',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0d766e">r ∈ [0,3], z ∈ [0,4]</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">(2π) · (9/2) · 8</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">∭ z dV</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15.5" font-weight="700" fill="#86e3d3">72π</text>
+      `
+      ),
+    };
+  }
+
+  // 37. surface-integrals-stokes-and-divergence-theorems — Exercise 1 (div=9 on [0,2]^3 -> 72)
+  if (lessonId === 'surface-integrals-stokes-and-divergence-theorems' && index === 0) {
+    return {
+      title: isBg ? 'Поток през куба [0,2]³: div F = 9, Vol = 8 → Φ = 72' : 'Flux across cube [0,2]³: div F = 9, Vol = 8 → Φ = 72',
+      svg: miniSvg(
+        'Divergence theorem on cube flux 72',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#eaf7f5" stroke="#a7e2d9" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">div F = 2+3+4 = 9</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">Vol([0,2]³) = 8</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">Φ = 9 · 8</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700" fill="#86e3d3">Φ = 72</text>
+      `
+      ),
+    };
+  }
+
+  // 38. linear-diophantine-equations-and-mobius-inversion — Exercise 1 (6x+10y=14 vs 15)
+  if (lessonId === 'linear-diophantine-equations-and-mobius-inversion' && index === 0) {
+    return {
+      title: isBg ? 'gcd(6,10)=2: за 15 няма решение, за 14 → (−1+5k, 2−3k)' : 'gcd(6,10)=2: 15 unsolvable, 14 → (−1+5k, 2−3k)',
+      svg: miniSvg(
+        'Diophantine 6x + 10y = 14 vs 15',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">2 ∤ 15 ⇒ ∅</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#626778">2 | 14 ⇒ 3x+5y=7</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfd3df">k ∈ ℤ</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#86e3d3">(−1+5k, 2−3k)</text>
+      `
+      ),
+    };
+  }
+
+  // 39. covariance-correlation-and-linear-regression — Exercise 1 ((1,5),(2,3),(3,1) -> r=-1)
+  if (lessonId === 'covariance-correlation-and-linear-regression' && index === 0) {
+    return {
+      title: isBg ? 'Перфектна отрицателна корелация: ŷ = 7 − 2x, r = −1' : 'Perfect negative correlation: ŷ = 7 − 2x, r = −1',
+      svg: miniSvg(
+        'Perfect negative correlation r = -1',
+        `
+        <rect x="20" y="34" width="182" height="84" rx="9" fill="#fef3ec" stroke="#f3c4ab" />
+        <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">b = −4/2 = −2</text>
+        <text x="111" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1c1e2a">ŷ = 7 − 2x</text>
+        <rect x="216" y="34" width="188" height="84" rx="9" fill="#1c1e2a" />
+        <text x="310" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfd3df">r = −4 / √16</text>
+        <text x="310" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15.5" font-weight="700" fill="#86e3d3">r = −1</text>
       `
       ),
     };

@@ -2996,5 +2996,208 @@ export function getGeometryAnimation(lessonId, lang) {
     };
   }
 
+  // -------------------------------------------------------------------------
+  // 34. Homothety & Area/Volume Scaling — Center O Scaling k ∈ [−1.5, 2.0]
+  // -------------------------------------------------------------------------
+  if (lessonId === 'homothety-and-area-volume-scaling') {
+    return {
+      title: bg
+        ? 'Хомотетия H(O, k): мащабиране на дължини (|k|), лица (k²) и обеми (|k|³)'
+        : 'Homothety H(O, k): scaling lengths (|k|), areas (k²), and volumes (|k|³)',
+      durationMs: 9200,
+      phases: [
+        {
+          start: 0,
+          label: bg
+            ? 'При k > 0 образът лежи от същата страна на центъра O, а страните остават успоредни.'
+            : 'For k > 0 the image lies on the same side of center O with parallel corresponding sides.',
+        },
+        {
+          start: 0.55,
+          label: bg
+            ? 'При k < 0 фигурата се преобръща през O, а лицето и обемът се мащабират с k² и |k|³.'
+            : 'For k < 0 the shape inverts through O while area scales by k² and volume by |k|³.',
+        },
+      ],
+      draw(d, t) {
+        const k = lerp(2.0, -1.5, 0.5 - 0.5 * Math.cos(t * Math.PI * 2));
+        const absK = Math.abs(k);
+        const ox = 200;
+        const oy = 176;
+        const baseTri = [
+          { x: 34, y: -32 },
+          { x: 76, y: 10 },
+          { x: 32, y: 34 },
+        ];
+
+        d.box(22, 22, 434, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Централна хомотетия от център O' : 'Central Homothety from Center O', 239, 46, {
+          size: 13.5,
+          weight: '800',
+          color: PALETTE.inkDark,
+        });
+
+        const ctx = d.ctx;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(24, 56, 430, 260);
+        ctx.clip();
+
+        const orig = baseTri.map((p) => ({ x: ox + p.x, y: oy + p.y }));
+        const img = baseTri.map((p) => ({ x: ox + p.x * k, y: oy + p.y * k }));
+
+        // Rays through O
+        orig.forEach((p, i) => {
+          d.line(ox, oy, p.x, p.y, { color: '#94a3b8', width: 1.3, dash: [4, 3] });
+          d.line(ox, oy, img[i].x, img[i].y, { color: '#cbd5e1', width: 1.3, dash: [4, 3] });
+        });
+
+        // Scaled triangle
+        ctx.beginPath();
+        ctx.moveTo(img[0].x, img[0].y);
+        ctx.lineTo(img[1].x, img[1].y);
+        ctx.lineTo(img[2].x, img[2].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(224,109,56,0.22)';
+        ctx.fill();
+        ctx.strokeStyle = PALETTE.copper;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        // Base triangle
+        ctx.beginPath();
+        ctx.moveTo(orig[0].x, orig[0].y);
+        ctx.lineTo(orig[1].x, orig[1].y);
+        ctx.lineTo(orig[2].x, orig[2].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(37,99,235,0.2)';
+        ctx.fill();
+        ctx.strokeStyle = PALETTE.cobalt;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        d.dot(ox, oy, 5.5, PALETTE.inkDark, '#ffffff', 1.8);
+        d.text('O', ox - 14, oy - 10, { size: 12, weight: '800', color: PALETTE.inkDark, mono: true });
+        ctx.restore();
+
+        // Right summary card
+        d.box(470, 22, 228, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Закон 1D / 2D / 3D' : '1D / 2D / 3D Law', 584, 48, { size: 13.5, weight: '800', color: PALETTE.inkDark });
+
+        d.box(488, 68, 192, 62, { fill: PALETTE.copperSoft, stroke: PALETTE.copper, lineWidth: 1.5, r: 8 });
+        d.text(`k = ${k.toFixed(2)}`, 584, 92, { size: 15, weight: '800', color: PALETTE.copperDark, mono: true });
+        d.text(k < 0 ? (bg ? 'Обърнат образ (k < 0)' : 'Inverted (k < 0)') : bg ? 'Прав образ (k > 0)' : 'Direct (k > 0)', 584, 115, {
+          size: 11.5,
+          weight: '700',
+          color: PALETTE.inkDark,
+        });
+
+        d.box(488, 144, 192, 64, { fill: PALETTE.tealSoft, stroke: PALETTE.teal, lineWidth: 1.5, r: 8 });
+        d.text(`S' / S = k² = ${(absK * absK).toFixed(2)}`, 584, 168, { size: 12.5, weight: '800', color: PALETTE.teal, mono: true });
+        d.text(`V' / V = |k|³ = ${(absK * absK * absK).toFixed(2)}`, 584, 192, { size: 12.5, weight: '800', color: PALETTE.cobalt, mono: true });
+
+        d.box(488, 222, 192, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
+        d.text(bg ? 'Закон квадрат-куб' : 'Square-Cube Law', 584, 248, { size: 11.5, weight: '700', color: '#cfd3df' });
+        d.text('L ~ |k|, S ~ k², V ~ |k|³', 584, 275, { size: 11.5, weight: '800', color: '#86e3d3', mono: true });
+      },
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 35. Distance from Point to Line & Coordinate Triangles — Sliding Q -> H
+  // -------------------------------------------------------------------------
+  if (lessonId === 'distance-point-to-line-and-coordinate-triangles') {
+    return {
+      title: bg
+        ? 'Най-късото разстояние до права l: 3x − 4y − 2 = 0 се достига в петата H'
+        : 'Shortest distance to line l: 3x − 4y − 2 = 0 is achieved at perpendicular foot H',
+      durationMs: 9200,
+      phases: [
+        {
+          start: 0,
+          label: bg
+            ? 'Подвижната точка Q се плъзга по правата l и отсечката P₀Q мени дължината си.'
+            : 'Moving point Q slides along line l while segment P₀Q changes length.',
+        },
+        {
+          start: 0.5,
+          label: bg
+            ? 'Единственият минимум е перпендикулярът P₀H с дължина d = |Ax₀+By₀+C|/√(A²+B²) = 2.'
+            : 'The unique minimum is the perpendicular P₀H of length d = |Ax₀+By₀+C|/√(A²+B²) = 2.',
+        },
+      ],
+      draw(d, t) {
+        // Line 3x - 4y - 2 = 0, P0 = (4, 5), signedVal = 12 - 20 - 2 = -10, norm = 5, d = 2
+        // Foot H = (4 - 3*(-10/25), 5 - (-4)*(-10/25)) = (5.2, 3.4)
+        const P0 = { x: 4, y: 5 };
+        const H = { x: 5.2, y: 3.4 };
+        const ux = 0.8;
+        const uy = 0.6;
+        const s = 3.2 * Math.cos(t * Math.PI * 2);
+        const Q = { x: H.x + s * ux, y: H.y + s * uy };
+        const distQ = Math.hypot(Q.x - P0.x, Q.y - P0.y);
+        const atMin = Math.abs(s) < 0.25;
+
+        const plane = d.gridPlane({ x: 24, y: 22, w: 422, h: 296 }, [-1, 8], [-1, 7], {
+          stepX: 1,
+          stepY: 1,
+          labelX: 'x',
+          labelY: 'y',
+        });
+
+        d.ctx.save();
+        d.ctx.beginPath();
+        d.roundRect(24, 22, 422, 296, 10);
+        d.ctx.clip();
+
+        // Line l
+        d.line(plane.toX(-2), plane.toY((-6 - 2) / 4), plane.toX(9), plane.toY((27 - 2) / 4), {
+          color: PALETTE.cobalt,
+          width: 2.8,
+        });
+        // Perpendicular P0-H
+        d.line(plane.toX(P0.x), plane.toY(P0.y), plane.toX(H.x), plane.toY(H.y), {
+          color: PALETTE.teal,
+          width: 2.4,
+          dash: [5, 3],
+        });
+        // Active segment P0-Q
+        d.line(plane.toX(P0.x), plane.toY(P0.y), plane.toX(Q.x), plane.toY(Q.y), {
+          color: atMin ? PALETTE.teal : PALETTE.copper,
+          width: 3,
+        });
+
+        d.dot(plane.toX(H.x), plane.toY(H.y), 5, PALETTE.teal, '#ffffff', 1.8);
+        d.dot(plane.toX(Q.x), plane.toY(Q.y), 6, PALETTE.copper, '#ffffff', 1.8);
+        d.dot(plane.toX(P0.x), plane.toY(P0.y), 6.5, PALETTE.inkDark, '#ffffff', 2);
+
+        d.text('P₀(4,5)', plane.toX(P0.x) - 34, plane.toY(P0.y) - 10, { size: 11, weight: '800', color: PALETTE.inkDark, mono: true });
+        d.text('H', plane.toX(H.x) + 12, plane.toY(H.y) + 12, { size: 11, weight: '800', color: PALETTE.teal, mono: true });
+        d.text('Q', plane.toX(Q.x) + 12, plane.toY(Q.y) - 10, { size: 11, weight: '800', color: PALETTE.copperDark, mono: true });
+        d.ctx.restore();
+
+        // Right card
+        d.box(462, 22, 236, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Формула на Хесе' : 'Hesse Distance', 580, 48, { size: 13.5, weight: '800', color: PALETTE.inkDark });
+
+        d.box(480, 68, 200, 62, { fill: PALETTE.copperSoft, stroke: PALETTE.copper, lineWidth: 1.5, r: 8 });
+        d.text(`|P₀Q| = ${distQ.toFixed(2)}`, 580, 92, { size: 15, weight: '800', color: atMin ? PALETTE.teal : PALETTE.copperDark, mono: true });
+        d.text(atMin ? (bg ? 'Минимум при Q = H!' : 'Minimum at Q = H!') : bg ? 'Хипотенуза > d' : 'Hypotenuse > d', 580, 115, {
+          size: 11.5,
+          weight: '700',
+          color: PALETTE.inkDark,
+        });
+
+        d.box(480, 144, 200, 64, { fill: PALETTE.tealSoft, stroke: PALETTE.teal, lineWidth: 1.5, r: 8 });
+        d.text('d = |3·4 − 4·5 − 2| / 5', 580, 168, { size: 11.5, weight: '800', color: PALETTE.teal, mono: true });
+        d.text('d = 10 / 5 = 2.00', 580, 192, { size: 13.5, weight: '800', color: PALETTE.inkDark, mono: true });
+
+        d.box(480, 222, 200, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
+        d.text('H = (5.2, 3.4)', 580, 248, { size: 13, weight: '800', color: '#86e3d3', mono: true });
+        d.text(bg ? 'P₀H ⊥ l (прав ъгъл)' : 'P₀H ⊥ l (right angle)', 580, 275, { size: 11.5, weight: '700', color: '#f3a683' });
+      },
+    };
+  }
+
   return null;
 }

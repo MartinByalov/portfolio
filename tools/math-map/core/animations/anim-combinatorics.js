@@ -1129,5 +1129,112 @@ export function getCombinatoricsAnimation(lessonId, lang) {
     };
   }
 
+  // -------------------------------------------------------------------------
+  // 12. Probability Trees & Independent Events — Urn With vs Without Replacement
+  // -------------------------------------------------------------------------
+  if (lessonId === 'probability-trees-and-independent-events') {
+    return {
+      title: bg
+        ? 'Вероятностно дърво: 4 червени и 6 сини топки — без връщане срещу с връщане'
+        : 'Probability tree: 4 red and 6 blue balls — without vs with replacement',
+      durationMs: 9200,
+      phases: [
+        {
+          start: 0,
+          label: bg
+            ? 'Без връщане вторият клон зависи от първия (знаменателят пада от 10 на 9).'
+            : 'Without replacement, stage 2 depends on stage 1 (denominator drops from 10 to 9).',
+        },
+        {
+          start: 0.5,
+          label: bg
+            ? 'С връщане опитите са независими: вероятностите 4/10 и 6/10 остават непроменени.'
+            : 'With replacement, draws are independent: weights 4/10 and 6/10 stay unchanged.',
+        },
+      ],
+      draw(d, t) {
+        const withRepl = t >= 0.5;
+        const localT = withRepl ? (t - 0.5) * 2 : t * 2;
+        const pulse = clamp01(localT * 1.4);
+
+        const d2 = withRepl ? 10 : 9;
+        const rAfterR = withRepl ? 4 : 3;
+        const bAfterB = withRepl ? 6 : 5;
+        const pRR = (4 / 10) * (rAfterR / d2);
+        const pRB = (4 / 10) * (6 / d2);
+        const pBR = (6 / 10) * (4 / d2);
+        const pBB = (6 / 10) * (bAfterB / d2);
+        const pDiff = pRB + pBR;
+
+        const R = bg ? 'Ч' : 'R';
+        const B = bg ? 'С' : 'B';
+
+        d.box(22, 22, 434, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(
+          withRepl
+            ? bg
+              ? 'С връщане (независими събития)'
+              : 'With Replacement (Independent)'
+            : bg
+              ? 'Без връщане (зависими събития)'
+              : 'Without Replacement (Dependent)',
+          239,
+          46,
+          { size: 13.5, weight: '800', color: withRepl ? PALETTE.teal : PALETTE.copperDark }
+        );
+
+        const root = { x: 60, y: 178 };
+        const mR = { x: 186, y: 114 };
+        const mB = { x: 186, y: 242 };
+        const leaves = [
+          { x: 334, y: 80, lbl: `${R}${R}`, p: pRR, w: `${rAfterR}/${d2}`, col: PALETTE.copper, from: mR },
+          { x: 334, y: 146, lbl: `${R}${B}`, p: pRB, w: `6/${d2}`, col: PALETTE.teal, from: mR },
+          { x: 334, y: 210, lbl: `${B}${R}`, p: pBR, w: `4/${d2}`, col: PALETTE.teal, from: mB },
+          { x: 334, y: 276, lbl: `${B}${B}`, p: pBB, w: `${bAfterB}/${d2}`, col: PALETTE.cobalt, from: mB },
+        ];
+
+        // Stage 1 branches
+        d.line(root.x, root.y, mR.x, mR.y, { color: PALETTE.copper, width: 3 });
+        d.line(root.x, root.y, mB.x, mB.y, { color: PALETTE.cobalt, width: 3 });
+        d.text('4/10', 112, 130, { size: 11.5, weight: '800', color: PALETTE.copperDark, mono: true });
+        d.text('6/10', 112, 228, { size: 11.5, weight: '800', color: PALETTE.cobalt, mono: true });
+
+        // Stage 2 branches
+        leaves.forEach((lf) => {
+          const ex = lerp(lf.from.x, lf.x, pulse);
+          const ey = lerp(lf.from.y, lf.y, pulse);
+          d.line(lf.from.x, lf.from.y, ex, ey, { color: lf.col, width: 2.5 });
+          d.text(lf.w, (lf.from.x + lf.x) / 2, (lf.from.y + lf.y) / 2 - 10, { size: 11, weight: '700', color: lf.col, mono: true });
+          if (pulse > 0.8) {
+            d.dot(lf.x, lf.y, 5, lf.col, '#ffffff', 1.6);
+            d.text(`${lf.lbl}: ${(lf.p * 100).toFixed(1)}%`, lf.x + 56, lf.y + 1, { size: 11.5, weight: '800', color: lf.col });
+          }
+        });
+
+        d.dot(root.x, root.y, 6, PALETTE.inkDark, '#ffffff', 1.8);
+        d.dot(mR.x, mR.y, 13, PALETTE.copper, '#ffffff', 2);
+        d.text(R, mR.x, mR.y + 1, { size: 11.5, weight: '800', color: '#ffffff' });
+        d.dot(mB.x, mB.y, 13, PALETTE.cobalt, '#ffffff', 2);
+        d.text(B, mB.x, mB.y + 1, { size: 11.5, weight: '800', color: '#ffffff' });
+
+        // Right card
+        d.box(470, 22, 228, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Правила на дървото' : 'Tree Rules', 584, 48, { size: 13.5, weight: '800', color: PALETTE.inkDark });
+
+        d.box(488, 68, 192, 62, { fill: PALETTE.tealSoft, stroke: PALETTE.teal, lineWidth: 1.5, r: 8 });
+        d.text(bg ? 'Различни цветове' : 'Different colors', 584, 90, { size: 11.5, weight: '700', color: PALETTE.teal });
+        d.text(`${(pDiff * 100).toFixed(1)}%`, 584, 115, { size: 16, weight: '800', color: PALETTE.inkDark, mono: true });
+
+        d.box(488, 144, 192, 64, { fill: PALETTE.copperSoft, stroke: PALETTE.copper, lineWidth: 1.5, r: 8 });
+        d.text(bg ? `Поне 1 ${R} = 1 − P(${B}${B})` : `At least 1 ${R} = 1 − P(${B}${B})`, 584, 166, { size: 11, weight: '700', color: PALETTE.copperDark });
+        d.text(`${((1 - pBB) * 100).toFixed(1)}%`, 584, 192, { size: 16, weight: '800', color: PALETTE.inkDark, mono: true });
+
+        d.box(488, 222, 192, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
+        d.text(bg ? 'По клон: умножавай (×)' : 'Along path: multiply (×)', 584, 248, { size: 11, weight: '700', color: '#f3a683' });
+        d.text(bg ? 'Между клони: събирай (+)' : 'Across paths: add (+)', 584, 274, { size: 11, weight: '700', color: '#86e3d3' });
+      },
+    };
+  }
+
   return null;
 }

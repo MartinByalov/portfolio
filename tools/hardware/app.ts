@@ -15,6 +15,7 @@ const DEVICE_ICONS: Record<DeviceId, string> = {
   monitor: 'fa-solid fa-desktop',
   printer: 'fa-solid fa-print',
   ram: 'fa-solid fa-memory',
+  motherboard: 'fa-solid fa-microchip',
 };
 
 const TEXT = {

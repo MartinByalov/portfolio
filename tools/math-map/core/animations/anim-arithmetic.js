@@ -2675,5 +2675,102 @@ export function getArithmeticAnimation(lessonId, lang) {
     };
   }
 
+  // -------------------------------------------------------------------------
+  // 28. Repeating Decimals & Rational Conversions — Remainder Cycle of 1/7
+  // -------------------------------------------------------------------------
+  if (lessonId === 'repeating-decimals-and-rational-conversions') {
+    return {
+      title: bg
+        ? 'Цикълът на остатъците при 1/7 = 0.(142857): 1 → 3 → 2 → 6 → 4 → 5 → 1'
+        : 'Remainder cycle of 1/7 = 0.(142857): 1 → 3 → 2 → 6 → 4 → 5 → 1',
+      durationMs: 9200,
+      phases: [
+        {
+          start: 0,
+          label: bg
+            ? 'Всеки ненулев остатък при деление на 7 е между 1 и 6 и поражда следващата цифра.'
+            : 'Each nonzero remainder modulo 7 lies in 1..6 and generates the next decimal digit.',
+        },
+        {
+          start: 0.55,
+          label: bg
+            ? 'След 6 стъпки остатъкът се връща на 1 и блокът 142857 се повтаря до безкрайност.'
+            : 'After 6 steps the remainder returns to 1, locking the block 142857 forever.',
+        },
+      ],
+      draw(d, t) {
+        const rems = [1, 3, 2, 6, 4, 5];
+        const digits = [1, 4, 2, 8, 5, 7];
+        const stepFloat = (t * 6) % 6;
+        const activeIdx = Math.floor(stepFloat);
+
+        d.box(22, 22, 434, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Орбита на остатъците при 1 ÷ 7' : 'Remainder Orbit of 1 ÷ 7', 239, 46, {
+          size: 13.5,
+          weight: '800',
+          color: PALETTE.inkDark,
+        });
+
+        const cx = 239;
+        const cy = 178;
+        const R = 96;
+        const nodes = rems.map((val, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+          return { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang), rem: val, dig: digits[i] };
+        });
+
+        // Cycle edges
+        for (let i = 0; i < 6; i++) {
+          const a = nodes[i];
+          const b = nodes[(i + 1) % 6];
+          const isCur = i === activeIdx;
+          d.line(a.x, a.y, b.x, b.y, {
+            color: isCur ? PALETTE.copper : '#cbd5e1',
+            width: isCur ? 3.2 : 1.8,
+          });
+        }
+
+        // Travelling spark
+        const frac = stepFloat - activeIdx;
+        const fromN = nodes[activeIdx];
+        const toN = nodes[(activeIdx + 1) % 6];
+        const sx = lerp(fromN.x, toN.x, easeInOutCubic(frac));
+        const sy = lerp(fromN.y, toN.y, easeInOutCubic(frac));
+        d.dot(sx, sy, 6.5, PALETTE.copper, '#ffffff', 2);
+
+        // Remainder nodes
+        nodes.forEach((n, i) => {
+          const isCur = i === activeIdx;
+          d.dot(n.x, n.y, isCur ? 20 : 17, isCur ? PALETTE.copper : PALETTE.inkDark, '#ffffff', 2);
+          d.text(String(n.rem), n.x, n.y + 1, { size: 13.5, weight: '800', color: '#ffffff', mono: true });
+        });
+
+        // Center division readout
+        const curRem = rems[activeIdx];
+        const curDig = digits[activeIdx];
+        const nextRem = (curRem * 10) % 7;
+        d.text(`${curRem * 10} ÷ 7 = ${curDig}`, cx, cy - 8, { size: 13, weight: '800', color: PALETTE.teal, mono: true });
+        d.text(bg ? `остатък ${nextRem}` : `rem ${nextRem}`, cx, cy + 14, { size: 11.5, weight: '700', color: PALETTE.copperDark });
+
+        // Right summary panel
+        d.box(470, 22, 228, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Периодичен запис' : 'Repeating Decimal', 584, 48, { size: 13.5, weight: '800', color: PALETTE.inkDark });
+
+        d.box(488, 68, 192, 62, { fill: PALETTE.copperSoft, stroke: PALETTE.copper, lineWidth: 1.5, r: 8 });
+        const prefix = digits.slice(0, activeIdx + 1).join('');
+        d.text(`0.${prefix}...`, 584, 92, { size: 14.5, weight: '800', color: PALETTE.copperDark, mono: true });
+        d.text(`1/7 = 0.(142857)`, 584, 115, { size: 11.5, weight: '700', color: PALETTE.inkDark, mono: true });
+
+        d.box(488, 144, 192, 64, { fill: PALETTE.tealSoft, stroke: PALETTE.teal, lineWidth: 1.5, r: 8 });
+        d.text(bg ? 'Обратно към дроб:' : 'Back to fraction:', 584, 166, { size: 11.5, weight: '700', color: PALETTE.teal });
+        d.text('142857 / 999999 = 1/7', 584, 190, { size: 11, weight: '800', color: PALETTE.inkDark, mono: true });
+
+        d.box(488, 222, 192, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
+        d.text(bg ? 'Най-много q − 1 = 6' : 'At most q − 1 = 6', 584, 248, { size: 11.5, weight: '700', color: '#cfd3df' });
+        d.text(bg ? 'различни остатъка' : 'distinct remainders', 584, 274, { size: 12, weight: '800', color: '#86e3d3' });
+      },
+    };
+  }
+
   return null;
 }

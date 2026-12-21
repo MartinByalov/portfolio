@@ -56,6 +56,26 @@ import {
   renderCompleteness11InteractiveMarkup,
   bindCompleteness11InteractiveLab,
 } from './completeness-labs-11.js';
+import {
+  renderCompleteness12InteractiveMarkup,
+  bindCompleteness12InteractiveLab,
+} from './completeness-labs-12.js';
+import {
+  renderCompleteness13InteractiveMarkup,
+  bindCompleteness13InteractiveLab,
+} from './completeness-labs-13.js';
+import {
+  renderCompleteness14InteractiveMarkup,
+  bindCompleteness14InteractiveLab,
+} from './completeness-labs-14.js';
+import {
+  renderCompleteness15InteractiveMarkup,
+  bindCompleteness15InteractiveLab,
+} from './completeness-labs-15.js';
+import {
+  renderMatrixProductLabMarkup,
+  bindMatrixProductLab,
+} from './matrix-product-lab.js';
 
 export {
   computeTruthTable,
@@ -185,6 +205,43 @@ export {
   computeParametricEqLab,
   computeDescriptiveStatsLab,
 } from './completeness-labs-11.js';
+
+export {
+  computeRepeatingDecimalLab,
+  computeAbsEqIneqLab,
+  computeExpLogIneqLab,
+  computeHomothetyScalingLab,
+  computePointLineAreaLab,
+  computeProbTreeLab,
+} from './completeness-labs-12.js';
+
+export {
+  computeMenelausCevaLab,
+  computeSequenceCauchyLab,
+  computeHessianLab,
+  computeArcLengthLab,
+  computeQuadraticResidueLab,
+  computeConfidenceTestLab,
+} from './completeness-labs-13.js';
+
+export {
+  computeCrossTripleSkewLab,
+  computeLinearOperatorLab,
+  computePowerSeriesRadiusLab,
+  computeJacobianImplicitLab,
+  computeSecondOrderOdeLab,
+  computePosetHasseLab,
+} from './completeness-labs-14.js';
+
+export {
+  computeKroneckerCapelliLab,
+  computeQuadricSurfacesLab,
+  computeTripleIntegralCoordsLab,
+  computeFluxDivergenceLab,
+  computeDiophantineMobiusLab,
+  computeCorrelationRegressionLab,
+} from './completeness-labs-15.js';
+export { computeMatrixProductLab } from './matrix-product-lab.js';
 
 export function gcd(a, b) {
   let x = Math.abs(Math.trunc(a));
@@ -3967,7 +4024,12 @@ export function renderExtraInteractiveMarkup(type, headerHtml, lang, ui, escapeH
     renderCompleteness8InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
     renderCompleteness9InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
     renderCompleteness10InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
-    renderCompleteness11InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml)
+    renderCompleteness11InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness12InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness13InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness14InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderCompleteness15InteractiveMarkup(type, headerHtml, lang, ui, escapeHtml) ||
+    renderMatrixProductLabMarkup(type, headerHtml, lang, ui, escapeHtml)
   );
 }
 
@@ -10792,5 +10854,10 @@ export function bindExtraInteractiveLab(type, lang, renderMath, renderLabNote = 
   bindCompleteness8InteractiveLab(type, lang, renderMath, renderLabNote);
   bindCompleteness9InteractiveLab(type, lang, renderMath, renderLabNote);
   bindCompleteness10InteractiveLab(type, lang, renderMath, renderLabNote);
-  return bindCompleteness11InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness11InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness12InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness13InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness14InteractiveLab(type, lang, renderMath, renderLabNote);
+  bindCompleteness15InteractiveLab(type, lang, renderMath, renderLabNote);
+  return bindMatrixProductLab(type, lang, renderMath, renderLabNote);
 }

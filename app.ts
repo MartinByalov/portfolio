@@ -403,6 +403,9 @@ async function route() {
       } else if (sub === 'sprite-gear-pipeline') {
         Header.setTitle('2D боен двигател и уеб студио с Canvas 2D и Python', 'fa-solid fa-dungeon');
         document.title = '2D боен двигател и уеб студио с Canvas 2D и Python';
+      } else if (sub === 'synapse-linux') {
+        Header.setTitle('Synapse Linux - Arch дистрибуция', 'fa-brands fa-linux');
+        document.title = 'Synapse Linux - Arch дистрибуция';
       } else if (sub === 'stonktrooper') {
         Header.setTitle('Игра с вход и запис', 'fa-solid fa-briefcase');
         document.title = 'Игра с вход и запис';

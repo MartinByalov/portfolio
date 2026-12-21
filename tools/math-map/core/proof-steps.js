@@ -1,6 +1,6 @@
 // Step-synchronized proof diagram engine for Math Map.
-// Combines all 21 Euclidean Geometry progressive builders with 25 core Analytic Geometry,
-// Trigonometry, Elementary Algebra, Arithmetic, and Descriptive Statistics step-by-step SVG constructions (46 total).
+// Combines all 22 Euclidean Geometry progressive builders with 30 core Analytic Geometry,
+// Trigonometry, Elementary Algebra, Arithmetic, and Probability/Statistics step-by-step SVG constructions (52 total).
 import { formatSvgPrimes } from './format-math.js';
 import { renderEuclideanStepDiagram } from './proof-steps-geo.js';
 
@@ -8,7 +8,7 @@ const W = 740;
 const H = 228;
 
 const STEP_PROOF_IDS = new Set([
-  // All 21 Euclidean Geometry lessons
+  // All 22 Euclidean Geometry lessons
   'lines-and-angles',
   'congruent-triangles',
   'isosceles-triangle-and-triangle-inequality',
@@ -27,21 +27,24 @@ const STEP_PROOF_IDS = new Set([
   'thales-theorem-and-midsegment',
   'similar-triangles',
   'angle-bisector-theorem-and-triangle-ratios',
+  'homothety-and-area-volume-scaling',
   'solid-geometry-and-volumes',
   'prisms-pyramids-and-solids-of-revolution',
   'geometric-transformations-and-isometries',
-  // 6 Analytic Geometry & Trigonometry lessons
+  // 7 Analytic Geometry & Trigonometry lessons
   'coordinate-plane',
   'line-equation',
+  'distance-point-to-line-and-coordinate-triangles',
   'circle-equation',
   'sine-and-cosine',
   'unit-circle-radians-and-reduction-formulas',
   'law-of-cosines-and-sines',
-  // 19 Elementary Algebra, Core Arithmetic & Descriptive Statistics lessons
+  // 23 Elementary Algebra, Core Arithmetic & Probability/Statistics lessons
   'algebraic-expressions-and-monomials',
   'linear-equations',
   'linear-inequalities-and-intervals',
   'linear-functions-and-graphs',
+  'absolute-value-equations-and-inequalities',
   'polynomials-and-identities',
   'quadratic-equations',
   'vietas-formulas-and-quadratic-factoring',
@@ -50,13 +53,37 @@ const STEP_PROOF_IDS = new Set([
   'parametric-linear-and-quadratic-equations',
   'systems-of-linear-equations',
   'nonlinear-and-quadratic-systems',
+  'exponential-and-logarithmic-functions-and-inequalities',
   'integer-operations-and-sign-rules',
   'fractions',
   'fraction-operations-and-word-problems',
   'decimal-operations-and-place-value-shifts',
+  'repeating-decimals-and-rational-conversions',
   'integer-and-fractional-exponents',
   'primes-and-factorization',
   'descriptive-statistics-charts-and-averages',
+  'probability-trees-and-independent-events',
+  // 6 Core FMI University Disciplines (Batch 13)
+  'menelaus-and-ceva-theorems',
+  'sequences-bolzano-weierstrass-and-cauchy',
+  'multivariable-extrema-and-hessian',
+  'rational-integrals-and-arc-length',
+  'wilson-theorem-and-quadratic-residues',
+  'confidence-intervals-and-hypothesis-testing',
+  // 6 Core FMI University Disciplines (Batch 14)
+  'cross-product-triple-product-and-skew-lines',
+  'linear-operators-kernel-image-and-change-of-basis',
+  'power-series-radius-and-uniform-convergence',
+  'jacobian-and-implicit-function-theorem',
+  'second-order-linear-odes-and-characteristic-equation',
+  'equivalence-relations-partial-orders-and-hasse-diagrams',
+  // 6 Core FMI University Disciplines (Batch 15)
+  'cramers-rule-and-kronecker-capelli-theorem',
+  'quadric-surfaces-and-canonical-equations',
+  'triple-integrals-cylindrical-and-spherical-coordinates',
+  'surface-integrals-stokes-and-divergence-theorems',
+  'linear-diophantine-equations-and-mobius-inversion',
+  'covariance-correlation-and-linear-regression',
 ]);
 
 export function hasStepProofDiagram(lessonId) {
@@ -1482,6 +1509,1392 @@ function renderCoreStepDiagramRaw(lessonId, stepIdx, lang) {
       ${s >= 1 ? stepBadge(386, 78, 310, [{ text: 'S = (x₁ + ... + xₙ) − n · x̄', size: 12 }], s === 1) : ''}
       ${s >= 2 ? stepBadge(386, 122, 310, [{ text: 'Σxᵢ = n · x̄  ⇒  S = 0', size: 12.5 }], s === 2) : ''}
       ${s >= 3 ? stepBadge(386, 166, 310, [{ text: 'xₙ + Δ  ⇒  x̄′ = x̄ + Δ / n', size: 12.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 47. REPEATING DECIMALS & RATIONAL CONVERSIONS
+  if (lessonId === 'repeating-decimals-and-rational-conversions') {
+    const title = isBg
+      ? 'Постъпково доказателство на периодичността и правилото с деветки и нули'
+      : 'Step-by-step proof of periodicity and the nines-and-zeros conversion rule';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: При деление на $p$ на $q$ остатъците $r_j$ определят всяка следваща цифра.`
+          : String.raw`Step 1: Dividing $p$ by $q$, each remainder $r_j$ uniquely determines the next digit.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Има само $q - 1$ ненулеви остатъка, затова след най-много $q$ стъпки остатъкът се повтаря.`
+            : String.raw`Step 2: Only $q - 1$ nonzero remainders exist, so a remainder must repeat within $q$ steps.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: За $x = 0.A(B)$ умножаваме по $10^m$ и $10^{m+k}$, за да подравним безкрайните опашки.`
+              : String.raw`Step 3: For $x = 0.A\overline{B}$, multiply by $10^m$ and $10^{m+k}$ to align the infinite tails.`
+            : isBg
+              ? String.raw`Стъпка 4: Изваждането унищожава периода и дава $x = \frac{AB - A}{9\dots 90\dots 0}$.`
+              : String.raw`Step 4: Subtracting cancels the infinite tail, yielding $x = \frac{AB - A}{9\dots 90\dots 0}$.`;
+
+    const body = `
+      <rect x="24" y="22" width="322" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <text x="185" y="48" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12.5" font-weight="700" fill="#171821">${s < 2 ? (isBg ? 'Остатъци при 1 : 6' : 'Remainders for 1 ÷ 6') : 'x = 0.1(6)'}</text>
+      ${
+        s < 2
+          ? `<g class="mm-step-new">
+              <circle cx="96" cy="116" r="24" fill="#eef4ff" stroke="#2563eb" stroke-width="2" />
+              <text x="96" y="121" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#2563eb">r₀=1</text>
+              <line x1="122" y1="116" x2="176" y2="116" stroke="#1c1e2a" stroke-width="2" />
+              <circle cx="206" cy="116" r="24" fill="#fef3ec" stroke="#e06d38" stroke-width="2.2" />
+              <text x="206" y="121" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#c45624">r₁=4</text>
+              ${s === 1 ? `<path d="M 226 102 C 276 74, 276 158, 226 130" fill="none" stroke="#e06d38" stroke-width="2.5" /><text x="286" y="121" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">r₂=4!</text>` : ''}
+            </g>`
+          : `<g class="mm-step-new">
+              <rect x="44" y="64" width="282" height="34" rx="7" fill="#eef4ff" stroke="#2563eb" />
+              <text x="185" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#2563eb">100x = 16.666…</text>
+              <rect x="44" y="106" width="282" height="34" rx="7" fill="#fef3ec" stroke="#e06d38" />
+              <text x="185" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#c45624">10x = 1.666…</text>
+              ${s === 3 ? `<text x="185" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#0d766e">90x = 15  ⇒  x = 1/6</text>` : ''}
+            </g>`
+      }
+
+      <rect x="370" y="22" width="342" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 34, 310, [{ text: '10·rⱼ = dⱼ₊₁·q + rⱼ₊₁', size: 12 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 78, 310, [{ text: isBg ? 'Дирихле: период ≤ q − 1' : 'Pigeonhole: period ≤ q − 1', size: 12, sans: true }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 122, 310, [{ text: '10ᵐ⁺ᵏx = AB.(B),  10ᵐx = A.(B)', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 166, 310, [{ text: 'x = (AB − A) / (9…90…0)', size: 12.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 48. ABSOLUTE VALUE EQUATIONS & INEQUALITIES
+  if (lessonId === 'absolute-value-equations-and-inequalities') {
+    const title = isBg
+      ? 'Постъпково доказателство на |A| < r и |A| > r'
+      : 'Step-by-step proof of |A| < r and |A| > r';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Дефинираме $|A|$ по двата случая според знака на $A$: $A \ge 0$ или $A < 0$.`
+          : String.raw`Step 1: Split $|A|$ into two cases by the sign of $A$: $A \ge 0$ or $A < 0$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: За $|A| < r$ получаваме $0 \le A < r$ в първия случай и $-r < A < 0$ във втория.`
+            : String.raw`Step 2: Solving $|A| < r$ gives $0 \le A < r$ in case 1 and $-r < A < 0$ in case 2.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Двете половини се слепват при $0$ в един интервал $-r < A < r$.`
+              : String.raw`Step 3: Both halves join seamlessly at $0$ into the single interval $-r < A < r$.`
+            : isBg
+              ? String.raw`Стъпка 4: За $|A| > r$ получаваме външните два лъча $A < -r$ или $A > r$.`
+              : String.raw`Step 4: For $|A| > r$, we obtain the two exterior rays $A < -r$ or $A > r$.`;
+
+    const body = `
+      <rect x="24" y="22" width="322" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="44" y1="122" x2="326" y2="122" stroke="#9aa0b2" stroke-width="2" />
+      <circle cx="185" cy="122" r="4.5" fill="#1c1e2a" />
+      <text x="185" y="148" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#1c1e2a">0</text>
+      <text x="112" y="148" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#626778">−r</text>
+      <text x="258" y="148" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#626778">r</text>
+      ${
+        s === 1
+          ? `<g class="mm-step-new">
+              <line x1="112" y1="122" x2="185" y2="122" stroke="#2563eb" stroke-width="5" />
+              <line x1="185" y1="122" x2="258" y2="122" stroke="#0d766e" stroke-width="5" />
+            </g>`
+          : s === 2
+            ? `<g class="mm-step-new">
+                <line x1="112" y1="122" x2="258" y2="122" stroke="#0d766e" stroke-width="5.5" />
+                <circle cx="112" cy="122" r="5" fill="#ffffff" stroke="#0d766e" stroke-width="2.2" />
+                <circle cx="258" cy="122" r="5" fill="#ffffff" stroke="#0d766e" stroke-width="2.2" />
+              </g>`
+            : s === 3
+              ? `<g class="mm-step-new">
+                  <line x1="44" y1="122" x2="112" y2="122" stroke="#e06d38" stroke-width="5.5" />
+                  <line x1="258" y1="122" x2="326" y2="122" stroke="#e06d38" stroke-width="5.5" />
+                  <circle cx="112" cy="122" r="5" fill="#ffffff" stroke="#e06d38" stroke-width="2.2" />
+                  <circle cx="258" cy="122" r="5" fill="#ffffff" stroke="#e06d38" stroke-width="2.2" />
+                </g>`
+              : `<text x="185" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#2563eb">|A| = ±A</text>`
+      }
+
+      <rect x="370" y="22" width="342" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 34, 310, [{ text: '|A| = A (A ≥ 0)   |   −A (A < 0)', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 78, 310, [{ text: '0 ≤ A < r   ∨   −r < A < 0', size: 12 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 122, 310, [{ text: '|A| < r   ⇔   −r < A < r', size: 12.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 166, 310, [{ text: '|A| > r   ⇔   A < −r  ∨  A > r', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 49. EXPONENTIAL & LOGARITHMIC FUNCTIONS & INEQUALITIES
+  if (lessonId === 'exponential-and-logarithmic-functions-and-inequalities') {
+    const title = isBg
+      ? 'Постъпково доказателство за монотонността на aˣ и logₐ x'
+      : 'Step-by-step proof of monotonicity of aˣ and logₐ x';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Изнасяме $a^u > 0$: $a^v - a^u = a^u(a^{v-u} - 1)$ при $v - u > 0$.`
+          : String.raw`Step 1: Factor out $a^u > 0$: $a^v - a^u = a^u(a^{v-u} - 1)$ for $v - u > 0$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: При $a > 1$ кривата расте ($a^v > a^u$), а при $0 < a < 1$ намалява ($a^v < a^u$).`
+            : String.raw`Step 2: For $a > 1$ the curve rises ($a^v > a^u$); for $0 < a < 1$ it falls ($a^v < a^u$).`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Полагаме $u = \log_a f(x)$ и $v = \log_a g(x)$ в ДМ ($f > 0, g > 0$), така че $f = a^u, g = a^v$.`
+              : String.raw`Step 3: Let $u = \log_a f(x)$ and $v = \log_a g(x)$ inside $f > 0, g > 0$, so $f = a^u, g = a^v$.`
+            : isBg
+              ? String.raw`Стъпка 4: Монотонността на $a^x$ дава запазване на знака при $a > 1$ и обръщане при $0 < a < 1$.`
+              : String.raw`Step 4: Monotonicity of $a^x$ preserves direction for $a > 1$ and flips it for $0 < a < 1$.`;
+
+    const body = `
+      <rect x="24" y="22" width="322" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="42" y1="166" x2="328" y2="166" stroke="#9aa0b2" stroke-width="1.4" />
+      <line x1="185" y1="34" x2="185" y2="194" stroke="#9aa0b2" stroke-width="1.4" />
+      <path d="M 52 162 Q 150 156 185 130 T 274 36" fill="none" stroke="#2563eb" stroke-width="2.8" />
+      ${
+        s >= 1
+          ? `<path d="M 96 36 Q 150 110 185 130 T 318 162" fill="none" stroke="#e06d38" stroke-width="2.6" stroke-dasharray="6 3"${s === 1 ? ' class="mm-step-new"' : ''} />`
+          : ''
+      }
+      <circle cx="185" cy="130" r="4.5" fill="#1c1e2a" />
+      <text x="278" y="54" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">a &gt; 1</text>
+      ${s >= 1 ? `<text x="76" y="54" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">0&lt;a&lt;1</text>` : ''}
+
+      <rect x="370" y="22" width="342" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 34, 310, [{ text: 'aᵛ − aᵘ = aᵘ(aᵛ⁻ᵘ − 1),  aᵘ > 0', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 78, 310, [{ text: 'a > 1: ↑   |   0 < a < 1: ↓', size: 12 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 122, 310, [{ text: 'f = aᵘ,  g = aᵛ   (f > 0, g > 0)', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 166, 310, [{ text: isBg ? 'a>1: запазва | 0<a<1: обръща' : 'a>1: keeps | 0<a<1: flips', size: 12, sans: true }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 50. DISTANCE POINT TO LINE & COORDINATE TRIANGLES
+  if (lessonId === 'distance-point-to-line-and-coordinate-triangles') {
+    const title = isBg
+      ? 'Постъпково извеждане на формулата на Хесе за разстояние точка–права'
+      : 'Step-by-step derivation of Hesse’s point-to-line distance formula';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Избираме точка $Q(x_1, y_1) \in \ell$ и нормалния вектор $\vec{n} = (A, B) \perp \ell$.`
+          : String.raw`Step 1: Pick any point $Q(x_1, y_1) \in \ell$ and normal vector $\vec{n} = (A, B) \perp \ell$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Перпендикулярът $PH$ е проекцията на $\overrightarrow{QP}$ върху $\vec{n}$: $d = \frac{|\overrightarrow{QP}\cdot\vec{n}|}{|\vec{n}|}$.`
+            : String.raw`Step 2: Perpendicular $PH$ is the projection of $\overrightarrow{QP}$ onto $\vec{n}$: $d = \frac{|\overrightarrow{QP}\cdot\vec{n}|}{|\vec{n}|}$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Разкриваме скаларното произведение: $A(x_0 - x_1) + B(y_0 - y_1) = (Ax_0 + By_0) - (Ax_1 + By_1)$.`
+              : String.raw`Step 3: Expand the dot product: $A(x_0 - x_1) + B(y_0 - y_1) = (Ax_0 + By_0) - (Ax_1 + By_1)$.`
+            : isBg
+              ? String.raw`Стъпка 4: Заместваме $Ax_1 + By_1 = -C$ и получаваме $d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$.`
+              : String.raw`Step 4: Substitute $Ax_1 + By_1 = -C$ to get $d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$.`;
+
+    const body = `
+      <rect x="24" y="22" width="322" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="48" y1="176" x2="322" y2="76" stroke="#2563eb" stroke-width="2.6" />
+      <circle cx="98" cy="158" r="4.5" fill="#0d766e" />
+      <circle cx="148" cy="60" r="5" fill="#e06d38" />
+      ${s >= 1 ? `<line x1="148" y1="60" x2="174" y2="130" stroke="#e06d38" stroke-width="2.8" class="mm-step-new" />` : ''}
+      <line x1="98" y1="158" x2="148" y2="60" stroke="#0d766e" stroke-width="1.8" stroke-dasharray="5 3" />
+      <text x="148" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">P(x₀,y₀)</text>
+      <text x="92" y="180" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" font-weight="800" fill="#0d766e">Q</text>
+      ${s >= 1 ? `<text x="184" y="144" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#1c1e2a">H</text>` : ''}
+
+      <rect x="370" y="22" width="342" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 34, 310, [{ text: 'Q ∈ ℓ: Ax₁+By₁+C = 0,  n = (A,B)', size: 11 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 78, 310, [{ text: 'd = |QP · n| / |n|', size: 12.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 122, 310, [{ text: 'QP·n = (Ax₀+By₀) − (Ax₁+By₁)', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 166, 310, [{ text: 'd = |Ax₀+By₀+C| / √(A²+B²)', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 51. PROBABILITY TREES & INDEPENDENT EVENTS
+  if (lessonId === 'probability-trees-and-independent-events') {
+    const title = isBg
+      ? 'Постъпково доказателство на правилата на дървото на вероятностите'
+      : 'Step-by-step proof of the probability tree rules';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: В първия етап дял $P(A_i)$ от всички $N$ повторения навлиза в клон $A_i$.`
+          : String.raw`Step 1: In stage 1, fraction $P(A_i)$ of $N$ trials enter branch $A_i$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: От тях дял $P(B_j \mid A_i)$ продължава по $B_j$, давайки произведението $P(A_i)\cdot P(B_j \mid A_i)$.`
+            : String.raw`Step 2: Of those, fraction $P(B_j \mid A_i)$ takes $B_j$, yielding the product $P(A_i)\cdot P(B_j \mid A_i)$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Всички листа са несъвместими и сборът на вероятностите им е точно $1$.`
+              : String.raw`Step 3: All leaves are mutually exclusive and their probabilities sum to $1$.`
+            : isBg
+              ? String.raw`Стъпка 4: За $n$ независими опита единствената пътека без успех е $(1-p)^n$, затова $P(\text{поне } 1) = 1 - (1-p)^n$.`
+              : String.raw`Step 4: Across $n$ independent trials, zero successes has chance $(1-p)^n$, so $P(\text{at least } 1) = 1 - (1-p)^n$.`;
+
+    const body = `
+      <rect x="24" y="22" width="322" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <circle cx="56" cy="114" r="5" fill="#1c1e2a" />
+      <line x1="56" y1="114" x2="152" y2="68" stroke="#e06d38" stroke-width="2.5" />
+      <line x1="56" y1="114" x2="152" y2="160" stroke="#2563eb" stroke-width="2.5" />
+      <circle cx="152" cy="68" r="5" fill="#e06d38" />
+      <circle cx="152" cy="160" r="5" fill="#2563eb" />
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="152" y1="68" x2="262" y2="46" stroke="#e06d38" stroke-width="2" />
+              <line x1="152" y1="68" x2="262" y2="90" stroke="#0d766e" stroke-width="2" />
+              <line x1="152" y1="160" x2="262" y2="138" stroke="#0d766e" stroke-width="2" />
+              <line x1="152" y1="160" x2="262" y2="182" stroke="#2563eb" stroke-width="2" />
+            </g>`
+          : ''
+      }
+      ${s >= 2 ? `<text x="304" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0d766e">Σ = 1</text>` : ''}
+
+      <rect x="370" y="22" width="342" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 34, 310, [{ text: 'N(Aᵢ) = N · P(Aᵢ)', size: 12.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 78, 310, [{ text: 'P(Aᵢ ∩ Bⱼ) = P(Aᵢ) · P(Bⱼ | Aᵢ)', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 122, 310, [{ text: 'Σ P(leaf) = 1', size: 12.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 166, 310, [{ text: isBg ? 'P(поне 1) = 1 − (1 − p)ⁿ' : 'P(at least 1) = 1 − (1 − p)ⁿ', size: 12, sans: true }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 52. MENELAUS & CEVA THEOREMS
+  if (lessonId === 'menelaus-and-ceva-theorems') {
+    const title = isBg
+      ? 'Постъпково доказателство на теоремата на Менелай с помощна права CK ∥ ℓ'
+      : 'Step-by-step proof of Menelaus’s theorem using helper line CK ∥ ℓ';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Трансверзалата $\ell$ пресича страните $AB$ и $CA$ в $F$ и $E$, а продължението на $BC$ в $D$.`
+          : String.raw`Step 1: Transversal $\ell$ cuts sides $AB$ and $CA$ at $F$ and $E$, and the extension of $BC$ at $D$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: През върха $C$ прекарваме помощна права $CK \parallel \ell$ ($K \in AB$).`
+            : String.raw`Step 2: Through vertex $C$, draw the auxiliary parallel line $CK \parallel \ell$ ($K \in AB$).`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: По теоремата на Талес получаваме $\frac{CE}{EA} = \frac{KF}{FA}$ и $\frac{BD}{DC} = \frac{BF}{FK}$.`
+              : String.raw`Step 3: Thales’s theorem yields $\frac{CE}{EA} = \frac{KF}{FA}$ and $\frac{BD}{DC} = \frac{BF}{FK}$.`
+            : isBg
+              ? String.raw`Стъпка 4: Умножаваме по $\frac{AF}{FB}$: всички помощни отсечки се съкращават до произведение $1$.`
+              : String.raw`Step 4: Multiplying by $\frac{AF}{FB}$ cancels all helper segments, yielding product $1$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <polygon points="54,174 198,174 114,42" fill="#ffffff" stroke="#1c1e2a" stroke-width="2.1" stroke-linejoin="round" />
+      <line x1="198" y1="174" x2="328" y2="174" stroke="#626778" stroke-width="1.6" stroke-dasharray="5 4" />
+      <g${s === 0 ? ' class="mm-step-new"' : ''}>
+        <line x1="65" y1="110.6" x2="332" y2="177.5" stroke="#e06d38" stroke-width="2.4" />
+        <circle cx="81" cy="114.6" r="4.2" fill="#0d766e" />
+        <circle cx="175.2" cy="138.2" r="4.2" fill="#e06d38" />
+        <circle cx="318" cy="174" r="4.2" fill="#e06d38" />
+        <text x="66" y="109" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0d766e">F</text>
+        <text x="184" y="131" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">E</text>
+        <text x="318" y="193" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">D</text>
+        <text x="248" y="151" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">ℓ</text>
+      </g>
+      <text x="114" y="34" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#1c1e2a">A</text>
+      <text x="44" y="186" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#1c1e2a">B</text>
+      <text x="198" y="193" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#1c1e2a">C</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="198" y1="174" x2="68.7" y2="141.6" stroke="#2563eb" stroke-width="2.3" stroke-dasharray="6 4" />
+              <circle cx="68.7" cy="141.6" r="4.2" fill="#2563eb" />
+              <text x="53" y="146" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">K</text>
+              <text x="128" y="167" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563eb">CK ∥ ℓ</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: isBg ? 'Трансверзала ℓ през F, E, D' : 'Transversal ℓ through F, E, D', size: 11.5, sans: true }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'CK ∥ ℓ   (K ∈ AB)', size: 12 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'CE/EA = KF/FA,  BD/DC = BF/FK', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: '(AF/FB)·(BD/DC)·(CE/EA) = 1', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 53. SEQUENCES, BOLZANO-WEIERSTRASS & CAUCHY CRITERION
+  if (lessonId === 'sequences-bolzano-weierstrass-and-cauchy') {
+    const title = isBg
+      ? 'Постъпково доказателство на Болцано-Вайерщрас и критерия на Коши'
+      : 'Step-by-step proof of Bolzano-Weierstrass and Cauchy criterion';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Поставяме ограничената редица в $[u_0, v_0] = [-M, M]$ и го разполовяваме в $c_0$.`
+          : String.raw`Step 1: Enclose the bounded sequence inside $[u_0, v_0] = [-M, M]$ and bisect at $c_0$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Избираме половината $[u_k, v_k]$ с безкрайно много членове и взимаме $a_{n_k} \in [u_k, v_k]$.`
+            : String.raw`Step 2: Keep the half $[u_k, v_k]$ with infinitely many terms and pick $a_{n_k} \in [u_k, v_k]$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Свитите отсечки улавят единствена граница $L$ с $|a_{n_k} - L| \le \frac{2M}{2^k} \to 0$.`
+              : String.raw`Step 3: Nested intervals trap a unique limit $L$ with $|a_{n_k} - L| \le \frac{2M}{2^k} \to 0$.`
+            : isBg
+              ? String.raw`Стъпка 4: За редица на Коши неравенството на триъгълника притегля всички $a_n$ към $L$.`
+              : String.raw`Step 4: For a Cauchy sequence, the triangle inequality pulls every $a_n$ to the same limit $L$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <g${s === 0 ? ' class="mm-step-new"' : ''}>
+        <line x1="46" y1="62" x2="326" y2="62" stroke="#1c1e2a" stroke-width="3" />
+        <line x1="186" y1="52" x2="186" y2="72" stroke="#e06d38" stroke-width="2" />
+        <text x="46" y="48" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">−M</text>
+        <text x="186" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">c₀</text>
+        <text x="326" y="48" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">+M</text>
+      </g>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="186" y1="104" x2="326" y2="104" stroke="#2563eb" stroke-width="3.5" />
+              <line x1="186" y1="142" x2="256" y2="142" stroke="#0d766e" stroke-width="4" />
+              <text x="256" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563eb">[u₁, v₁]</text>
+              <text x="221" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0d766e">[u₂, v₂]</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <line x1="216" y1="176" x2="256" y2="176" stroke="#e06d38" stroke-width="4.5" />
+              <circle cx="236" cy="176" r="5" fill="#e06d38" />
+              <text x="236" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">L = lim aₙₖ</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'aₙ ∈ [−M, M],   bisect at c₀', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'vₖ − uₖ = 2M / 2ᵏ → 0', size: 12 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'L ∈ ⋂ [uₖ, vₖ]  ⇒  aₙₖ → L', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: '|aₙ − L| ≤ |aₙ − aₙₖ| + |aₙₖ − L| < ε', size: 10.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 54. MULTIVARIABLE EXTREMA & HESSIAN
+  if (lessonId === 'multivariable-extrema-and-hessian') {
+    const title = isBg
+      ? 'Постъпково доказателство на критерия на Хесе'
+      : 'Step-by-step proof of the Hessian second-derivative test';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Около стационарната точка ($\nabla f = \vec{0}$) развитието на Тейлър започва от втория диференциал $\frac{1}{2}Q(h, k)$.`
+          : String.raw`Step 1: At a stationary point ($\nabla f = \vec{0}$), Taylor’s expansion starts at the quadratic term $\frac{1}{2}Q(h, k)$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Допълваме до точен квадрат: $Q(h, k) = \frac{1}{A}[(Ah + Bk)^2 + \Delta k^2]$.`
+            : String.raw`Step 2: Complete the square: $Q(h, k) = \frac{1}{A}[(Ah + Bk)^2 + \Delta k^2]$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: При $\Delta > 0$ формата $Q$ пази знака на $A$ във всички посоки (минимум при $A > 0$, максимум при $A < 0$).`
+              : String.raw`Step 3: When $\Delta > 0$, $Q$ keeps the sign of $A$ in every direction (min for $A > 0$, max for $A < 0$).`
+            : isBg
+              ? String.raw`Стъпка 4: При $\Delta < 0$ посоките $(1, 0)$ и $(-B, A)$ дават противоположни знаци: седлова точка.`
+              : String.raw`Step 4: When $\Delta < 0$, directions $(1, 0)$ and $(-B, A)$ have opposite signs: a saddle point.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="48" y1="114" x2="324" y2="114" stroke="#cfd3df" stroke-width="1.3" />
+      <line x1="186" y1="34" x2="186" y2="194" stroke="#cfd3df" stroke-width="1.3" />
+      <circle cx="186" cy="114" r="5" fill="#1c1e2a" />
+      <text x="196" y="106" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">P₀ (∇f=0)</text>
+      ${
+        s === 2
+          ? `<g class="mm-step-new">
+              <ellipse cx="186" cy="114" rx="74" ry="44" fill="none" stroke="#0d766e" stroke-width="2.2" />
+              <ellipse cx="186" cy="114" rx="44" ry="26" fill="none" stroke="#0d766e" stroke-width="2.2" />
+              <text x="186" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0d766e">Δ &gt; 0 (min / max)</text>
+            </g>`
+          : ''
+      }
+      ${
+        s === 3
+          ? `<g class="mm-step-new">
+              <path d="M 116 74 Q 162 114 116 154" fill="none" stroke="#e06d38" stroke-width="2.3" />
+              <path d="M 256 74 Q 210 114 256 154" fill="none" stroke="#e06d38" stroke-width="2.3" />
+              <path d="M 142 58 Q 186 98 230 58" fill="none" stroke="#2563eb" stroke-width="2.3" />
+              <path d="M 142 170 Q 186 130 230 170" fill="none" stroke="#2563eb" stroke-width="2.3" />
+              <text x="186" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">Δ &lt; 0 (+ / − saddle)</text>
+            </g>`
+          : ''
+      }
+      ${
+        s < 2
+          ? `<text x="186" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#626778">${s === 0 ? 'Δf ≈ ½ (Ah² + 2Bhk + Ck²)' : 'Q = (1/A)[(Ah+Bk)² + Δk²]'}</text>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'f(P₀+v)−f(P₀) = ½ Q(h,k) + o(r²)', size: 11 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'Q = (1/A)[(Ah + Bk)² + Δk²]', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'Δ > 0: sign(Q) = sign(A)', size: 12 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'Δ < 0: Q(1,0)=A, Q(−B,A)=AΔ', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 55. RATIONAL INTEGRALS & ARC LENGTH
+  if (lessonId === 'rational-integrals-and-arc-length') {
+    const title = isBg
+      ? 'Постъпково извеждане на интеграла за дължина на дъга'
+      : 'Step-by-step derivation of the arc-length integral';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Разбиваме кривата с хорди $P_{k-1}P_k$ и сумираме питагоровите им дължини $\sqrt{(\Delta x_k)^2 + (\Delta y_k)^2}$.`
+          : String.raw`Step 1: Approximate the curve with chords $P_{k-1}P_k$ and sum their Pythagorean lengths $\sqrt{(\Delta x_k)^2 + (\Delta y_k)^2}$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: По теоремата на Лагранж заместваме $\Delta y_k = f'(\xi_k)\Delta x_k$.`
+            : String.raw`Step 2: By the Mean Value Theorem, substitute $\Delta y_k = f'(\xi_k)\Delta x_k$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Изнасяме $\Delta x_k > 0$ пред корена и получаваме риманова сума за $\sqrt{1 + (f')^2}$.`
+              : String.raw`Step 3: Factor out $\Delta x_k > 0$ to obtain a Riemann sum for $\sqrt{1 + (f')^2}$.`
+            : isBg
+              ? String.raw`Стъпка 4: При $\max \Delta x_k \to 0$ сумата клони към точния интеграл $L = \int_a^b \sqrt{1 + (f'(x))^2}\,dx$.`
+              : String.raw`Step 4: Letting $\max \Delta x_k \to 0$ yields the exact integral $L = \int_a^b \sqrt{1 + (f'(x))^2}\,dx$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="46" y1="182" x2="328" y2="182" stroke="#626778" stroke-width="1.3" />
+      <line x1="58" y1="34" x2="58" y2="188" stroke="#626778" stroke-width="1.3" />
+      <path d="M 76 168 Q 186 146 312 48" fill="none" stroke="#9aa0b2" stroke-width="2" stroke-dasharray="4 3" />
+      <g${s === 0 ? ' class="mm-step-new"' : ''}>
+        <polyline points="76,168 154,148 234,108 312,48" fill="none" stroke="#e06d38" stroke-width="2.5" />
+        <circle cx="154" cy="148" r="4" fill="#1c1e2a" />
+        <circle cx="234" cy="108" r="4" fill="#1c1e2a" />
+      </g>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="154" y1="148" x2="234" y2="148" stroke="#2563eb" stroke-width="2.2" />
+              <line x1="234" y1="148" x2="234" y2="108" stroke="#0d766e" stroke-width="2.2" />
+              <text x="194" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">Δxₖ</text>
+              <text x="244" y="132" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">f′(ξₖ)Δxₖ</text>
+            </g>`
+          : ''
+      }
+      ${s >= 3 ? `<path d="M 76 168 Q 186 146 312 48" fill="none" stroke="#0d766e" stroke-width="3" class="mm-step-new" />` : ''}
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Lₙ = Σ √((Δxₖ)² + (Δyₖ)²)', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'Δyₖ = f′(ξₖ)·Δxₖ   (MVT)', size: 12 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'Lₙ = Σ √(1 + (f′(ξₖ))²) · Δxₖ', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'L = ∫ √(1 + (f′(x))²) dx', size: 12.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 56. WILSON'S THEOREM & QUADRATIC RESIDUES
+  if (lessonId === 'wilson-theorem-and-quadratic-residues') {
+    const title = isBg
+      ? 'Постъпково доказателство на теоремата на Уилсън и критерия на Ойлер'
+      : 'Step-by-step proof of Wilson’s theorem and Euler’s criterion';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Всички $p - 1$ ненулеви остатъка разлагат полинома $x^{p-1} - 1 \equiv \prod_{k=1}^{p-1}(x - k) \pmod{p}$.`
+          : String.raw`Step 1: All $p - 1$ nonzero residues factor $x^{p-1} - 1 \equiv \prod_{k=1}^{p-1}(x - k) \pmod{p}$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: При $x = 0$ (или чрез сдвояване $k\cdot k^{-1} \equiv 1$) получаваме $(p - 1)! \equiv -1 \pmod{p}$.`
+            : String.raw`Step 2: Setting $x = 0$ (or pairing $k\cdot k^{-1} \equiv 1$) yields $(p - 1)! \equiv -1 \pmod{p}$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Ако $n$ е съставно с делител $1 < d < n$, то $d \mid (n - 1)!$, затова $n \nmid ((n - 1)! + 1)$.`
+              : String.raw`Step 3: If $n$ is composite with $1 < d < n$, then $d \mid (n - 1)!$, so $n \nmid ((n - 1)! + 1)$.`
+            : isBg
+              ? String.raw`Стъпка 4: Разлагането $a^{p-1} - 1 = (a^{(p-1)/2} - 1)(a^{(p-1)/2} + 1)$ отделя квадратите ($+1$) от неостатъците ($-1$).`
+              : String.raw`Step 4: Factoring $a^{p-1} - 1 = (a^{(p-1)/2} - 1)(a^{(p-1)/2} + 1)$ separates squares ($+1$) from non-residues ($-1$).`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <text x="186" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">ℤ₇* = {1, 2, 3, 4, 5, 6}</text>
+      ${[1, 2, 3, 4, 5, 6]
+        .map((n, i) => {
+          const x = 44 + i * 48;
+          const qr = [1, 2, 4].includes(n);
+          const fill = s >= 3 ? (qr ? '#eaf7f5' : '#fef3ec') : '#ffffff';
+          const stroke = s >= 3 ? (qr ? '#0d766e' : '#e06d38') : '#cfd3df';
+          return `<rect x="${x}" y="88" width="38" height="34" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.7" /><text x="${x + 19}" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#1c1e2a">${n}</text>`;
+        })
+        .join('')}
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <path d="M 111 86 Q 159 54 207 86" fill="none" stroke="#2563eb" stroke-width="2" />
+              <path d="M 159 124 Q 207 156 255 124" fill="none" stroke="#0d766e" stroke-width="2" />
+              <text x="186" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">6! ≡ 1·(2·4)·(3·5)·6 ≡ −1</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'x^(p−1) − 1 ≡ Π (x − k) (mod p)', size: 11 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'x = 0  ⇒  (p − 1)! ≡ −1 (mod p)', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: isBg ? 'Съставно n: d | (n−1)! ⇒ d ∤ ((n−1)!+1)' : 'Composite n: d | (n−1)! ⇒ d ∤ ((n−1)!+1)', size: 10.5, sans: true }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: '(a / p) ≡ a^((p−1)/2) ∈ {+1, −1}', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 57. CONFIDENCE INTERVALS & HYPOTHESIS TESTING
+  if (lessonId === 'confidence-intervals-and-hypothesis-testing') {
+    const title = isBg
+      ? 'Постъпково извеждане на доверителния интервал и двойствеността със z-теста'
+      : 'Step-by-step derivation of the confidence interval and z-test duality';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Стандартизираме $\bar{X}$ чрез пивотната величина $Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim \mathcal{N}(0, 1)$.`
+          : String.raw`Step 1: Standardize $\bar{X}$ via the pivotal quantity $Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim \mathcal{N}(0, 1)$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Централната зона $[-z_{\alpha/2}, z_{\alpha/2}]$ съдържа вероятност $1 - \alpha$ (опашки по $\alpha/2$).`
+            : String.raw`Step 2: Central band $[-z_{\alpha/2}, z_{\alpha/2}]$ holds probability $1 - \alpha$ (two $\alpha/2$ tails).`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Изолираме $\mu$ по средата и получаваме случайния интервал $\bar{X} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$.`
+              : String.raw`Step 3: Isolate $\mu$ in the center to obtain the random interval $\bar{X} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$.`
+            : isBg
+              ? String.raw`Стъпка 4: Двойственост: отхвърляме $H_0: \mu = \mu_0$ точно когато $|z| > z_{\alpha/2}$, т.е. $\mu_0 \notin I$.`
+              : String.raw`Step 4: Duality: we reject $H_0: \mu = \mu_0$ precisely when $|z| > z_{\alpha/2}$, i.e. $\mu_0 \notin I$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <path d="M 46 154 C 102 152, 130 48, 186 48 C 242 48, 270 152, 326 154" fill="none" stroke="#1c1e2a" stroke-width="2.3" />
+      <line x1="40" y1="154" x2="332" y2="154" stroke="#626778" stroke-width="1.3" />
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="96" y1="62" x2="96" y2="154" stroke="#e06d38" stroke-width="1.8" stroke-dasharray="4 3" />
+              <line x1="276" y1="62" x2="276" y2="154" stroke="#e06d38" stroke-width="1.8" stroke-dasharray="4 3" />
+              <text x="186" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0d766e">1 − α</text>
+              <text x="72" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#c45624">α/2</text>
+              <text x="300" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#c45624">α/2</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <line x1="96" y1="184" x2="276" y2="184" stroke="#0d766e" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="186" cy="184" r="4.5" fill="#1c1e2a" />
+              <text x="186" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0d766e">x̄ ± z·σ/√n</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <circle cx="308" cy="184" r="4.5" fill="#e06d38" />
+              <text x="308" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#c45624">μ₀ ∉ I</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Z = (x̄ − μ) / (σ/√n) ~ N(0, 1)', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'P(−z_(α/2) ≤ Z ≤ z_(α/2)) = 1 − α', size: 11 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'P(x̄ − E ≤ μ ≤ x̄ + E) = 1 − α', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: '|z| > z_(α/2)  ⇔  μ₀ ∉ I', size: 12.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 59. Cross & Scalar Triple Product, Volume & Skew Lines (4 steps)
+  if (lessonId === 'cross-product-triple-product-and-skew-lines') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Разстояние между кръстосани прави`
+      : `Step ${s + 1} of 4: Distance between skew lines`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Две непаралелни прави $\ell_1$ (през $P_1$ с $\vec{v}_1$) и $\ell_2$ (през $P_2$ с $\vec{v}_2$) лежат в две успоредни равнини $\Pi_1 \parallel \Pi_2$.`
+          : String.raw`Step 1: Non-parallel lines $\ell_1$ (through $P_1$ along $\vec{v}_1$) and $\ell_2$ (through $P_2$ along $\vec{v}_2$) lie in parallel planes $\Pi_1 \parallel \Pi_2$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Векторното произведение $\vec{n} = \vec{v}_1 \times \vec{v}_2$ е обща нормала към $\Pi_1$ и $\Pi_2$, а $\|\vec{n}\|$ е лицето на основата.`
+            : String.raw`Step 2: The cross product $\vec{n} = \vec{v}_1 \times \vec{v}_2$ is orthogonal to both planes, with $\|\vec{n}\|$ equal to the base area.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Проектираме свързващия вектор $\overrightarrow{P_1 P_2}$ ортогонално върху $\vec{n}$, за да намерим височината $d$.`
+              : String.raw`Step 3: Project the connector $\overrightarrow{P_1 P_2}$ orthogonally onto $\vec{n}$ to isolate the perpendicular altitude $d$.`
+            : isBg
+              ? String.raw`Стъпка 4: Заместваме $\vec{n} = \vec{v}_1 \times \vec{v}_2$ и получаваме $d = \frac{|[\overrightarrow{P_1 P_2}, \vec{v}_1, \vec{v}_2]|}{\|\vec{v}_1 \times \vec{v}_2\|}$.`
+              : String.raw`Step 4: Substitute $\vec{n} = \vec{v}_1 \times \vec{v}_2$ to obtain $d = \frac{|[\overrightarrow{P_1 P_2}, \vec{v}_1, \vec{v}_2]|}{\|\vec{v}_1 \times \vec{v}_2\|}$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <polygon points="48,176 236,176 296,138 108,138" fill="#eaf7f5" stroke="#0d766e" stroke-width="1.5" />
+      <polygon points="48,96 236,96 296,58 108,58" fill="rgba(224,109,56,0.12)" stroke="#e06d38" stroke-width="1.5" />
+      <line x1="64" y1="164" x2="262" y2="150" stroke="#1c1e2a" stroke-width="2.4" />
+      <line x1="118" y1="90" x2="278" y2="66" stroke="#e06d38" stroke-width="2.4" />
+      <circle cx="116" cy="160" r="4" fill="#1c1e2a" />
+      <circle cx="212" cy="76" r="4" fill="#e06d38" />
+      <text x="102" y="176" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">P₁</text>
+      <text x="218" y="69" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">P₂</text>
+      <text x="268" y="155" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">ℓ₁</text>
+      <text x="284" y="68" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">ℓ₂</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="84" y1="158" x2="84" y2="104" stroke="#0d766e" stroke-width="2.5" />
+              <polygon points="84,98 79,108 89,108" fill="#0d766e" />
+              <text x="76" y="118" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0d766e">n</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <line x1="116" y1="160" x2="212" y2="76" stroke="#626778" stroke-width="1.8" stroke-dasharray="5 3" />
+              <line x1="212" y1="154" x2="212" y2="76" stroke="#2563eb" stroke-width="2.6" />
+              <rect x="204" y="146" width="8" height="8" fill="none" stroke="#2563eb" stroke-width="1.4" />
+              <text x="222" y="120" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">d</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <text x="176" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">d = V / S_base</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'ℓ₁ ⊂ Π₁,  ℓ₂ ⊂ Π₂,  Π₁ ∥ Π₂', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'n = v₁ × v₂ ⊥ Π₁, Π₂  (‖n‖ = S_base)', size: 11 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'd = |proj_n(P₁P₂)| = |P₁P₂ · n| / ‖n‖', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'd = |[P₁P₂, v₁, v₂]| / ‖v₁ × v₂‖', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 60. Linear Operators, Kernel, Image & Change of Basis (4 steps)
+  if (lessonId === 'linear-operators-kernel-image-and-change-of-basis') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Теорема за ранга и дефекта`
+      : `Step ${s + 1} of 4: Rank–Nullity Theorem`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Избираме базис $(\vec{u}_1, \dots, \vec{u}_k)$ на ядрото $\ker T$ (всички отиват в $\vec{0}$).`
+          : String.raw`Step 1: Choose a basis $(\vec{u}_1, \dots, \vec{u}_k)$ of the kernel $\ker T$ (all mapped to $\vec{0}$).`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Допълваме с $r = n - k$ вектора $(\vec{w}_1, \dots, \vec{w}_r)$ до пълен базис на $V$.`
+            : String.raw`Step 2: Extend with $r = n - k$ vectors $(\vec{w}_1, \dots, \vec{w}_r)$ to a full basis of $V$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Образите $T(\vec{w}_1), \dots, T(\vec{w}_r)$ пораждат целия образ $\operatorname{im} T$, понеже $T(\vec{u}_i) = \vec{0}$.`
+              : String.raw`Step 3: The images $T(\vec{w}_1), \dots, T(\vec{w}_r)$ span $\operatorname{im} T$ because every $T(\vec{u}_i) = \vec{0}$.`
+            : isBg
+              ? String.raw`Стъпка 4: Образите $T(\vec{w}_j)$ са линейно независими, затова $\dim\ker T + \dim\operatorname{im} T = k + r = \dim V$.`
+              : String.raw`Step 4: The $T(\vec{w}_j)$ are linearly independent, so $\dim\ker T + \dim\operatorname{im} T = k + r = \dim V$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <rect x="38" y="36" width="116" height="156" rx="11" fill="#ffffff" stroke="#1c1e2a" stroke-width="1.8" />
+      <text x="96" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">V (dim = n)</text>
+      <rect x="48" y="64" width="96" height="48" rx="7" fill="#fef3ec" stroke="#e06d38" />
+      <text x="96" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">ker T</text>
+      <text x="96" y="102" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#626778">u₁,…,uₖ</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <rect x="48" y="122" width="96" height="58" rx="7" fill="#eaf7f5" stroke="#0d766e" />
+              <text x="96" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">w₁,…,wᵣ</text>
+              <text x="96" y="165" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#626778">r = n − k</text>
+            </g>`
+          : ''
+      }
+      <rect x="218" y="36" width="116" height="156" rx="11" fill="#ffffff" stroke="#1c1e2a" stroke-width="1.8" />
+      <text x="276" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">W</text>
+      <circle cx="276" cy="88" r="13" fill="#fef3ec" stroke="#e06d38" stroke-width="1.6" />
+      <text x="276" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">0</text>
+      <line x1="146" y1="88" x2="258" y2="88" stroke="#e06d38" stroke-width="1.8" stroke-dasharray="4 3" />
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <rect x="228" y="122" width="96" height="58" rx="7" fill="#eff6ff" stroke="#2563eb" />
+              <text x="276" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">im T</text>
+              <text x="276" y="165" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#626778">T(w₁)…T(wᵣ)</text>
+              <line x1="146" y1="151" x2="224" y2="151" stroke="#0d766e" stroke-width="2.2" />
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <text x="186" y="143" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">1-to-1</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'ker T = span(u₁, …, uₖ),  dim = k', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'B = (u₁…uₖ, w₁…wᵣ),  k + r = n', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'im T = span(T(w₁), …, T(wᵣ))', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'dim(ker T) + dim(im T) = dim V', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 61. Power Series, Radius & Uniform Convergence (4 steps)
+  if (lessonId === 'power-series-radius-and-uniform-convergence') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Теорема на Абел и М-признак на Вайерщрас`
+      : `Step ${s + 1} of 4: Abel’s Theorem & Weierstrass M-Test`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Сходимостта в $x_1$ дава ограниченост $|a_n x_1^n| \le M$ за всяко $n$.`
+          : String.raw`Step 1: Convergence at $x_1$ bounds every term: $|a_n x_1^n| \le M$ for all $n$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: За всяко $x \in [-r, r]$ ($r < |x_1|$) отделяме отношението $q = \frac{r}{|x_1|} < 1$.`
+            : String.raw`Step 2: For any $x \in [-r, r]$ ($r < |x_1|$), factor out the geometric ratio $q = \frac{r}{|x_1|} < 1$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Геометричният ред $\sum M q^n = \frac{M}{1-q}$ е сходящ и не зависи от $x$.`
+              : String.raw`Step 3: The geometric majorant $\sum M q^n = \frac{M}{1-q}$ converges independently of $x$.`
+            : isBg
+              ? String.raw`Стъпка 4: По М-признака на Вайерщрас степенният ред е равномерно сходящ върху $[-r, r]$.`
+              : String.raw`Step 4: By the Weierstrass M-test, the power series converges uniformly on $[-r, r]$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="44" y1="142" x2="328" y2="142" stroke="#1c1e2a" stroke-width="1.8" />
+      <circle cx="186" cy="142" r="3.5" fill="#1c1e2a" />
+      <circle cx="294" cy="142" r="5" fill="#e06d38" />
+      <text x="186" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">0</text>
+      <text x="294" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">x₁</text>
+      <circle cx="78" cy="142" r="4" fill="#e06d38" fill-opacity="0.45" />
+      <text x="78" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">−|x₁|</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <rect x="114" y="54" width="144" height="88" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line x1="114" y1="142" x2="258" y2="142" stroke="#2563eb" stroke-width="4" />
+              <text x="114" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563eb">−r</text>
+              <text x="258" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+r</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <rect x="128" y="76" width="16" height="66" rx="3" fill="#0d766e" fill-opacity="0.5" />
+              <rect x="152" y="96" width="16" height="46" rx="3" fill="#0d766e" fill-opacity="0.65" />
+              <rect x="176" y="112" width="16" height="30" rx="3" fill="#0d766e" fill-opacity="0.8" />
+              <rect x="200" y="124" width="16" height="18" rx="3" fill="#0d766e" />
+              <text x="186" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">M qⁿ (q &lt; 1)</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <text x="186" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">S_N(x) ⇉ S(x) on [−r, r]</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Σ aₙ x₁ⁿ conv.  ⇒  |aₙ x₁ⁿ| ≤ M', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: '|x| ≤ r < |x₁|  ⇒  |aₙ xⁿ| ≤ M qⁿ', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'q = r/|x₁| < 1  ⇒  Σ M qⁿ = M/(1−q)', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'M-test  ⇒  uniform convergence on [−r, r]', size: 11 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 62. Jacobian & Implicit Function Theorem (4 steps)
+  if (lessonId === 'jacobian-and-implicit-function-theorem') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Теорема за неявната функция`
+      : `Step ${s + 1} of 4: Implicit Function Theorem`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: По непрекъснатост на $F_y$ намираме правоъгълник $U$ около $(x_0, y_0)$, в който $F_y > 0$.`
+          : String.raw`Step 1: By continuity of $F_y$, choose a rectangle $U$ around $(x_0, y_0)$ where $F_y > 0$ throughout.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Долу $F < 0$, горе $F > 0$, а строгата монотонност по $y$ дава единствен корен $y = \varphi(x)$.`
+            : String.raw`Step 2: Opposite signs on bottom ($F < 0$) and top ($F > 0$) plus monotonicity give a unique $y = \varphi(x)$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: По кривата $F(x, \varphi(x)) = 0$ пълният диференциал се нулира: $F_x \Delta x + F_y \Delta y \approx 0$.`
+              : String.raw`Step 3: Along $F(x, \varphi(x)) = 0$, the total differential vanishes: $F_x \Delta x + F_y \Delta y \approx 0$.`
+            : isBg
+              ? String.raw`Стъпка 4: Делим на $\Delta x$ и при $\Delta x \to 0$ получаваме $\varphi'(x) = -\frac{F_x}{F_y}$ ($\nabla F \perp$ допирателна).`
+              : String.raw`Step 4: Dividing by $\Delta x \to 0$ yields $\varphi'(x) = -\frac{F_x}{F_y}$ (gradient $\nabla F$ orthogonal to tangent).`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <rect x="96" y="48" width="180" height="128" rx="8" fill="#ffffff" stroke="#0d766e" stroke-width="1.8" stroke-dasharray="5 3" />
+      <text x="108" y="66" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">U: Fᵧ &gt; 0</text>
+      <circle cx="186" cy="112" r="4.5" fill="#1c1e2a" />
+      <text x="196" y="106" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1c1e2a">(x₀, y₀)</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <text x="234" y="64" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">F &gt; 0 (+)</text>
+              <text x="234" y="168" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">F &lt; 0 (−)</text>
+              <path d="M 96 144 Q 186 112, 276 80" fill="none" stroke="#1c1e2a" stroke-width="2.5" />
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <line x1="186" y1="112" x2="234" y2="112" stroke="#626778" stroke-width="1.6" stroke-dasharray="3 2" />
+              <line x1="234" y1="112" x2="234" y2="95" stroke="#626778" stroke-width="1.6" stroke-dasharray="3 2" />
+              <text x="210" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#626778">Δx</text>
+              <text x="246" y="108" font-family="IBM Plex Mono, monospace" font-size="10" fill="#626778">Δy</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <line x1="114" y1="138" x2="258" y2="86" stroke="#e06d38" stroke-width="2.4" />
+              <line x1="186" y1="112" x2="168" y2="66" stroke="#2563eb" stroke-width="2.4" />
+              <circle cx="168" cy="66" r="3.4" fill="#2563eb" />
+              <text x="158" y="62" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563eb">∇F</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Fᵧ(x₀,y₀) > 0  ⇒  Fᵧ > 0 on box U', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'F(x, y₀−η) < 0 < F(x, y₀+η) ⇒ ∃! φ(x)', size: 10.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: '0 = ΔF = Fₓ Δx + Fᵧ Δy + o(‖Δ‖)', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: "φ'(x) = −Fₓ / Fᵧ   (∇F ⊥ tangent)", size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 63. Second-Order Linear ODEs & Characteristic Equation (4 steps)
+  if (lessonId === 'second-order-linear-odes-and-characteristic-equation') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Характеристично уравнение на y″ + py′ + qy = 0`
+      : `Step ${s + 1} of 4: Characteristic equation of y″ + py′ + qy = 0`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Пробваме $y = e^{rt}$ и съкращаваме $e^{rt} \neq 0$, за да получим $r^2 + pr + q = 0$.`
+          : String.raw`Step 1: Substitute $y = e^{rt}$ and divide by $e^{rt} \neq 0$ to obtain $r^2 + pr + q = 0$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: При $\Delta > 0$ имаме два реални корена $r_1 \neq r_2$ и решение $C_1 e^{r_1 t} + C_2 e^{r_2 t}$.`
+            : String.raw`Step 2: When $\Delta > 0$, distinct real roots $r_1 \neq r_2$ yield $C_1 e^{r_1 t} + C_2 e^{r_2 t}$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: При двоен корен $\Delta = 0$ добавяме $t e^{rt}$, получавайки $(C_1 + C_2 t)e^{rt}$.`
+              : String.raw`Step 3: For repeated root $\Delta = 0$, $t e^{rt}$ supplies the second independent solution $(C_1 + C_2 t)e^{rt}$.`
+            : isBg
+              ? String.raw`Стъпка 4: При $\Delta < 0$ ($r = \alpha \pm i\beta$) формулата на Ойлер дава $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$.`
+              : String.raw`Step 4: For $\Delta < 0$ ($r = \alpha \pm i\beta$), Euler’s formula yields $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$.`;
+
+    const overPts = [];
+    const critPts = [];
+    const underPts = [];
+    for (let i = 0; i <= 50; i++) {
+      const t = (i / 50) * 6;
+      const x = 48 + (t / 6) * 276;
+      overPts.push(`${x.toFixed(1)},${(116 - (1.25 * Math.exp(-0.5 * t) - 0.25 * Math.exp(-2.5 * t)) * 66).toFixed(1)}`);
+      critPts.push(`${x.toFixed(1)},${(116 - (1 + 1.4 * t) * Math.exp(-1.4 * t) * 66).toFixed(1)}`);
+      underPts.push(`${x.toFixed(1)},${(116 - Math.exp(-0.4 * t) * Math.cos(2.5 * t) * 66).toFixed(1)}`);
+    }
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="48" y1="116" x2="326" y2="116" stroke="#9da2b3" stroke-width="1.3" />
+      <line x1="48" y1="36" x2="48" y2="190" stroke="#9da2b3" stroke-width="1.3" />
+      <circle cx="48" cy="50" r="4" fill="#1c1e2a" />
+      <text x="58" y="46" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1c1e2a">y(0)=1</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <polyline points="${overPts.join(' ')}" fill="none" stroke="#0d766e" stroke-width="2.2" />
+              <text x="276" y="76" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#0d766e">Δ&gt;0</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <polyline points="${critPts.join(' ')}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 3" />
+              <text x="276" y="94" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">Δ=0</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <polyline points="${underPts.join(' ')}" fill="none" stroke="#e06d38" stroke-width="2.5" />
+              <text x="276" y="160" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#c45624">Δ&lt;0</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'y = e^(rt)  ⇒  r² + p r + q = 0', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'Δ > 0:  C₁ e^(r₁t) + C₂ e^(r₂t)', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'Δ = 0:  (C₁ + C₂ t) e^(rt)', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'Δ < 0:  e^(αt)(C₁cos βt + C₂sin βt)', size: 11 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 64. Equivalence Relations, Partial Orders & Hasse Diagrams (4 steps)
+  if (lessonId === 'equivalence-relations-partial-orders-and-hasse-diagrams') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Теорема за разбиването на класове на еквивалентност`
+      : `Step ${s + 1} of 4: Equivalence Class Partition Theorem`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: По рефлексивност $a \in [a]$, затова класовете са непразни и покриват цялото $A$.`
+          : String.raw`Step 1: By reflexivity $a \in [a]$, so every class is nonempty and their union covers $A$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Ако $x \in [a] \cap [b]$, симетрията и транзитивността дават $a \sim x \sim b \implies a \sim b$.`
+            : String.raw`Step 2: If $x \in [a] \cap [b]$, symmetry and transitivity give $a \sim x \sim b \implies a \sim b$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: От $a \sim b$ следва $[a] = [b]$: два класа или са напълно разделени, или съвпадат.`
+              : String.raw`Step 3: From $a \sim b$ we get $[a] = [b]$: any two classes are either disjoint or identical.`
+            : isBg
+              ? String.raw`Стъпка 4: Обратно, всяко разбиване $A = \bigsqcup B_i$ задава еквивалентност, давайки биекция с $A / {\sim}$.`
+              : String.raw`Step 4: Conversely, every partition $A = \bigsqcup B_i$ defines an equivalence, giving a bijection with $A / {\sim}$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <rect x="44" y="42" width="284" height="144" rx="16" fill="#ffffff" stroke="#1c1e2a" stroke-width="1.8" />
+      <text x="60" y="62" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">A</text>
+      ${
+        s === 0
+          ? `<circle cx="116" cy="116" r="34" fill="#fef3ec" stroke="#e06d38" stroke-width="1.8" />
+             <text x="116" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">a ∈ [a]</text>
+             <circle cx="242" cy="116" r="34" fill="#eaf7f5" stroke="#0d766e" stroke-width="1.8" />
+             <text x="242" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">b ∈ [b]</text>`
+          : s === 1
+            ? `<circle cx="154" cy="116" r="44" fill="rgba(224,109,56,0.16)" stroke="#e06d38" stroke-width="1.8" />
+               <circle cx="216" cy="116" r="44" fill="rgba(13,118,110,0.16)" stroke="#0d766e" stroke-width="1.8" />
+               <circle cx="185" cy="116" r="5" fill="#1c1e2a" />
+               <text x="185" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">x</text>
+               <text x="128" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">[a]</text>
+               <text x="242" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">[b]</text>`
+            : `<rect x="56" y="72" width="80" height="100" rx="10" fill="#fef3ec" stroke="#e06d38" stroke-width="1.8" />
+               <text x="96" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#c45624">[0]</text>
+               <rect x="146" y="72" width="80" height="100" rx="10" fill="#eaf7f5" stroke="#0d766e" stroke-width="1.8" />
+               <text x="186" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0d766e">[1]</text>
+               <rect x="236" y="72" width="80" height="100" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+               <text x="276" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">[2]</text>`
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'a ~ a  ⇒  a ∈ [a],  ⋃[a] = A', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'x ∈ [a] ∩ [b]  ⇒  a ~ x ~ b  ⇒  a ~ b', size: 11 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'a ~ b  ⇒  [a] = [b]  (disjoint or equal)', size: 10.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'Equivalence (~)  ↔  Partition (A / ~)', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 65. Cramer's Rule & Kronecker-Capelli Theorem (4 steps)
+  if (lessonId === 'cramers-rule-and-kronecker-capelli-theorem') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Доказателство на теоремата на Кронекер-Капели`
+      : `Step ${s + 1} of 4: Proof of the Rouché-Capelli Theorem`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Преписваме $A\vec{x} = \vec{b}$ като линейна комбинация на стълбовете: $\vec{b} = \sum x_j \vec{a}_j \in \operatorname{Col}(A)$.`
+          : String.raw`Step 1: Rewrite $A\vec{x} = \vec{b}$ by columns: $\vec{b} = \sum x_j \vec{a}_j \in \operatorname{Col}(A)$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: $\vec{b} \in \operatorname{Col}(A)$ точно когато добавянето му не променя линейната обвивка $\operatorname{span}\{\vec{a}_1,\dots,\vec{a}_n,\vec{b}\}$.`
+            : String.raw`Step 2: $\vec{b} \in \operatorname{Col}(A)$ precisely when adjoining $\vec{b}$ leaves $\operatorname{span}\{\vec{a}_1,\dots,\vec{a}_n,\vec{b}\}$ unchanged.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Еднаквите размерности дават критерия за съвместимост $\operatorname{rank}(A) = \operatorname{rank}(A \mid \vec{b}) = r$.`
+              : String.raw`Step 3: Matching span dimensions yields the consistency test $\operatorname{rank}(A) = \operatorname{rank}(A \mid \vec{b}) = r$.`
+            : isBg
+              ? String.raw`Стъпка 4: Отделяме $r$ водещи неизвестни; останалите $n - r$ са свободни параметри ($r = n \implies$ единствено решение).`
+              : String.raw`Step 4: Isolate $r$ pivot variables; the remaining $n - r$ are free parameters ($r = n \implies$ unique solution).`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <polygon points="52,160 236,160 308,112 124,112" fill="#eaf7f5" stroke="#0d766e" stroke-width="1.8" />
+      <text x="64" y="150" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">Col(A)</text>
+      <circle cx="144" cy="140" r="4" fill="#1c1e2a" />
+      <line x1="144" y1="140" x2="224" y2="132" stroke="#1c1e2a" stroke-width="2.2" />
+      <line x1="144" y1="140" x2="196" y2="120" stroke="#1c1e2a" stroke-width="2.2" />
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="144" y1="140" x2="262" y2="122" stroke="#0d766e" stroke-width="2.5" />
+              <circle cx="262" cy="122" r="4.5" fill="#0d766e" />
+              <text x="270" y="126" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">b ∈ Col</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <line x1="144" y1="140" x2="168" y2="54" stroke="#e06d38" stroke-width="2.4" stroke-dasharray="5 3" />
+              <circle cx="168" cy="54" r="4.5" fill="#e06d38" />
+              <text x="178" y="56" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">b ∉ Col (r+1)</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <rect x="44" y="170" width="284" height="28" rx="6" fill="#1c1e2a" />
+              <text x="186" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#86e3d3">r = n ⇒ 1 sol   |   r &lt; n ⇒ (n−r) free</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Ax = b  ⇔  b = x₁a₁ + … + xₙaₙ', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'b ∈ Col(A) ⇔ span{A, b} = Col(A)', size: 11 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'rank(A | b) = rank(A) = r', size: 12 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'r pivots + (n − r) free parameters', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 66. Quadric Surfaces & Canonical Equations (4 steps)
+  if (lessonId === 'quadric-surfaces-and-canonical-equations') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Привеждане на повърхнина от втора степен към каноничен вид`
+      : `Step ${s + 1} of 4: Reducing a quadric surface to canonical form`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Отделяме квадратичната част в симетрична матрица $A$ с $\vec{x}^T A \vec{x} + \vec{b}^T \vec{x} + d = 0$.`
+          : String.raw`Step 1: Group quadratic terms into a symmetric matrix $A$ in $\vec{x}^T A \vec{x} + \vec{b}^T \vec{x} + d = 0$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Ортогонална ротация $\vec{x} = Q\vec{u}$ диагонализира $A$ и премахва смесените членове $xy, xz, yz$.`
+            : String.raw`Step 2: Orthogonal rotation $\vec{x} = Q\vec{u}$ diagonalizes $A$ and eliminates all cross terms $xy, xz, yz$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Допълваме до точни квадрати за всяко $\lambda_i \neq 0$, за да центрираме повърхнината.`
+              : String.raw`Step 3: Complete the square for every $\lambda_i \neq 0$ to translate the surface to its center.`
+            : isBg
+              ? String.raw`Стъпка 4: Знаците на $(\lambda_1, \lambda_2, \lambda_3)$ класифицират повърхнината (елипсоид, хиперболоид или параболоид).`
+              : String.raw`Step 4: The signs of $(\lambda_1, \lambda_2, \lambda_3)$ classify the surface (ellipsoid, hyperboloid, or paraboloid).`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${
+        s === 0
+          ? `<g class="mm-step-new">
+              <ellipse cx="186" cy="114" rx="74" ry="42" transform="rotate(-26 186 114)" fill="#fef3ec" stroke="#e06d38" stroke-width="2.2" />
+              <text x="186" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#c45624">xy, xz, yz ≠ 0 (${isBg ? 'наклонена' : 'tilted'})</text>
+            </g>`
+          : s === 1
+            ? `<g class="mm-step-new">
+                <line x1="68" y1="114" x2="304" y2="114" stroke="#9da2b3" stroke-width="1.3" />
+                <line x1="186" y1="42" x2="186" y2="184" stroke="#9da2b3" stroke-width="1.3" />
+                <ellipse cx="206" cy="100" rx="74" ry="42" fill="#eaf7f5" stroke="#0d766e" stroke-width="2.2" />
+                <text x="186" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0d766e">x = Q u  (${isBg ? 'подравнени оси' : 'aligned axes'})</text>
+              </g>`
+            : s === 2
+              ? `<g class="mm-step-new">
+                  <line x1="68" y1="114" x2="304" y2="114" stroke="#9da2b3" stroke-width="1.3" />
+                  <line x1="186" y1="42" x2="186" y2="184" stroke="#9da2b3" stroke-width="1.3" />
+                  <ellipse cx="186" cy="114" rx="74" ry="42" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4" />
+                  <circle cx="186" cy="114" r="4.5" fill="#2563eb" />
+                  <text x="186" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">${isBg ? 'Транслация в (0,0,0)' : 'Centered at (0,0,0)'}</text>
+                </g>`
+              : `<g class="mm-step-new">
+                  <ellipse cx="96" cy="104" rx="44" ry="26" fill="#eaf7f5" stroke="#0d766e" stroke-width="2" />
+                  <text x="96" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0d766e">(+,+,+)</text>
+                  <path d="M 176 74 Q 190 104 176 134" fill="none" stroke="#e06d38" stroke-width="2.2" />
+                  <path d="M 222 74 Q 208 104 222 134" fill="none" stroke="#e06d38" stroke-width="2.2" />
+                  <text x="199" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#c45624">(+,+,−)</text>
+                  <path d="M 254 88 Q 290 130 326 88" fill="none" stroke="#2563eb" stroke-width="2.2" />
+                  <text x="290" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563eb">(+,−,0)</text>
+                </g>`
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'xᵀ A x + bᵀ x + d = 0  (A = Aᵀ)', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'x = Q u  ⇒  λ₁u₁² + λ₂u₂² + λ₃u₃²', size: 11 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'Complete squares ⇒ translate center', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'Signature of λᵢ ⇒ 5 quadric types', size: 11.5 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 67. Triple Integrals: Cylindrical & Spherical Coordinates (4 steps)
+  if (lessonId === 'triple-integrals-cylindrical-and-spherical-coordinates') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Извод на сферичния якобиан ρ² sinφ`
+      : `Step ${s + 1} of 4: Deriving the spherical Jacobian ρ² sinφ`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Записваме сферичните координати $x = \rho\sin\varphi\cos\theta$, $y = \rho\sin\varphi\sin\theta$, $z = \rho\cos\varphi$.`
+          : String.raw`Step 1: Write spherical coordinates $x = \rho\sin\varphi\cos\theta$, $y = \rho\sin\varphi\sin\theta$, $z = \rho\cos\varphi$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Пресмятаме $3 \times 3$ матрицата на Якоби $J = \frac{\partial(x,y,z)}{\partial(\rho,\varphi,\theta)}$.`
+            : String.raw`Step 2: Compute the $3 \times 3$ Jacobian matrix $J = \frac{\partial(x,y,z)}{\partial(\rho,\varphi,\theta)}$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Развиваме детерминантата по третия ред и използваме $\cos^2 + \sin^2 = 1$: $\det J = \rho^2\sin\varphi$.`
+              : String.raw`Step 3: Expand the determinant along row 3 using $\cos^2 + \sin^2 = 1$: $\det J = \rho^2\sin\varphi$.`
+            : isBg
+              ? String.raw`Стъпка 4: Геометрично елементарната клетка има ортогонални ръбове $d\rho$, $\rho\,d\varphi$, $\rho\sin\varphi\,d\theta \implies dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.`
+              : String.raw`Step 4: Geometrically the cell has orthogonal edges $d\rho$, $\rho\,d\varphi$, $\rho\sin\varphi\,d\theta \implies dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="160" y1="176" x2="160" y2="38" stroke="#9da2b3" stroke-width="1.4" />
+      <line x1="160" y1="176" x2="72" y2="194" stroke="#9da2b3" stroke-width="1.4" />
+      <line x1="160" y1="176" x2="310" y2="176" stroke="#9da2b3" stroke-width="1.4" />
+      <line x1="160" y1="176" x2="246" y2="86" stroke="#1c1e2a" stroke-width="2.2" />
+      <text x="196" y="122" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">ρ</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="246" y1="86" x2="246" y2="176" stroke="#0d766e" stroke-width="1.6" stroke-dasharray="4 3" />
+              <line x1="160" y1="176" x2="246" y2="176" stroke="#0d766e" stroke-width="2" />
+              <text x="204" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0d766e">ρ sinφ</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <path d="M 160 124 A 52 52 0 0 1 196 138" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="180" y="114" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">φ</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <polygon points="240,76 268,68 276,94 248,102" fill="rgba(224,109,56,0.22)" stroke="#e06d38" stroke-width="2" />
+              <text x="284" y="88" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">dV</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'x=ρ sinφ cosθ, y=ρ sinφ sinθ, z=ρ cosφ', size: 10.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'J = ∂(x,y,z) / ∂(ρ,φ,θ)  (3×3)', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'det J = ρ² sinφ (cos²θ + sin²θ)', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'dV = ρ² sinφ dρ dφ dθ', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 68. Surface Integrals, Divergence & Stokes' Theorems (4 steps)
+  if (lessonId === 'surface-integrals-stokes-and-divergence-theorems') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Доказателство на теоремата на Гаус-Остроградски`
+      : `Step ${s + 1} of 4: Proof of the Divergence (Gauss-Ostrogradsky) Theorem`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Разбиваме тялото $V$ на елементарни паралелепипеди с размери $\Delta x, \Delta y, \Delta z$.`
+          : String.raw`Step 1: Partition solid $V$ into tiny axis-aligned boxes of dimensions $\Delta x, \Delta y, \Delta z$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: През срещуположните стени по $x$ нетният поток е $[P(x+\Delta x) - P(x)]\Delta y\Delta z \approx \frac{\partial P}{\partial x}\Delta V$.`
+            : String.raw`Step 2: Across opposite $x$-faces, net flux is $[P(x+\Delta x) - P(x)]\Delta y\Delta z \approx \frac{\partial P}{\partial x}\Delta V$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Събирайки трите двойки стени, потокът на клетка е $\left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}\right)\Delta V = (\operatorname{div}\vec{F})\Delta V$.`
+              : String.raw`Step 3: Summing all 3 face pairs gives cell flux $\left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}\right)\Delta V = (\operatorname{div}\vec{F})\Delta V$.`
+            : isBg
+              ? String.raw`Стъпка 4: Сумираме по всички клетки: вътрешните стени се съкращават и при $\Delta V \to 0$ получаваме $\iint_{\partial V} \vec{F}\cdot d\vec{S} = \iiint_V \operatorname{div}\vec{F}\,dV$.`
+              : String.raw`Step 4: Summing all boxes cancels shared interior faces, leaving $\iint_{\partial V} \vec{F}\cdot d\vec{S} = \iiint_V \operatorname{div}\vec{F}\,dV$ as $\Delta V \to 0$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <rect x="74" y="62" width="112" height="96" rx="6" fill="rgba(13,118,110,0.12)" stroke="#0d766e" stroke-width="2" />
+      <rect x="186" y="62" width="112" height="96" rx="6" fill="rgba(224,109,56,0.12)" stroke="#e06d38" stroke-width="2" />
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <line x1="74" y1="110" x2="46" y2="110" stroke="#0d766e" stroke-width="2.4" />
+              <polygon points="42,110 51,105 51,115" fill="#0d766e" />
+              <line x1="298" y1="110" x2="326" y2="110" stroke="#e06d38" stroke-width="2.4" />
+              <polygon points="330,110 321,105 321,115" fill="#e06d38" />
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <text x="130" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">div·ΔV</text>
+              <text x="242" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">div·ΔV</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <line x1="186" y1="54" x2="186" y2="166" stroke="#1c1e2a" stroke-width="2.6" stroke-dasharray="4 3" />
+              <text x="186" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1c1e2a">n₁ + n₂ = 0 ⇒ ${isBg ? 'само ∂V' : 'only ∂V'}</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Partition V into Δx · Δy · Δz cells', size: 11.5 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'ΔΦₓ ≈ (∂P/∂x) ΔV', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'ΔΦ_cell ≈ (Pₓ + Qᵧ + R_z) ΔV', size: 11.5 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: '∬_∂V F·dS = ∭_V div(F) dV', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 69. Linear Diophantine Equations & Mobius Inversion (4 steps)
+  if (lessonId === 'linear-diophantine-equations-and-mobius-inversion') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Доказателство на формулата за обръщане на Мьобиус`
+      : `Step ${s + 1} of 4: Proof of the Möbius Inversion Formula`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Използваме основното свойство $\sum_{d \mid m} \mu(d) = (1 - 1)^k = 0$ за $m > 1$ и $1$ за $m = 1$.`
+          : String.raw`Step 1: Use the fundamental cancellation $\sum_{d \mid m} \mu(d) = (1 - 1)^k = 0$ for $m > 1$ and $1$ for $m = 1$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Заместваме $F(n/d) = \sum_{k \mid (n/d)} f(k)$ в дясната страна $\sum_{d \mid n} \mu(d) F(n/d)$.`
+            : String.raw`Step 2: Substitute $F(n/d) = \sum_{k \mid (n/d)} f(k)$ into $\sum_{d \mid n} \mu(d) F(n/d)$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Разменяме реда на сумиране по $k \mid n$ и $d \mid (n/k)$: $\sum_{k \mid n} f(k) \sum_{d \mid (n/k)} \mu(d)$.`
+              : String.raw`Step 3: Swap the order of summation over $k \mid n$ and $d \mid (n/k)$: $\sum_{k \mid n} f(k) \sum_{d \mid (n/k)} \mu(d)$.`
+            : isBg
+              ? String.raw`Стъпка 4: Вътрешната сума оцелява единствено при $n/k = 1$, тоест $k = n$, оставяйки точно $f(n)$.`
+              : String.raw`Step 4: The inner sum survives only when $n/k = 1$, i.e. $k = n$, leaving exactly $f(n)$.`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <rect x="44" y="38" width="284" height="38" rx="8" fill="#ffffff" stroke="#e3e6ed" />
+      <text x="186" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#1c1e2a">n = 6: d ∈ {1, 2, 3, 6}</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <rect x="44" y="88" width="64" height="32" rx="6" fill="#eaf7f5" stroke="#0d766e" /><text x="76" y="109" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">μ(1)=+1</text>
+              <rect x="116" y="88" width="64" height="32" rx="6" fill="#fef3ec" stroke="#e06d38" /><text x="148" y="109" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">μ(2)=−1</text>
+              <rect x="188" y="88" width="64" height="32" rx="6" fill="#fef3ec" stroke="#e06d38" /><text x="220" y="109" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">μ(3)=−1</text>
+              <rect x="260" y="88" width="68" height="32" rx="6" fill="#eaf7f5" stroke="#0d766e" /><text x="294" y="109" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0d766e">μ(6)=+1</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <text x="186" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">+1 − 1 − 1 + 1 = 0  (for n/k &gt; 1)</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <rect x="64" y="160" width="244" height="32" rx="7" fill="#1c1e2a" />
+              <text x="186" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#86e3d3">Only k = n survives ⇒ f(n) ✓</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Σ_{d|m} μ(d) = [m = 1]', size: 12 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'Σ_{d|n} μ(d) F(n/d) = Σ μ(d) Σ f(k)', size: 10.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: '= Σ_{k|n} f(k) (Σ_{d|(n/k)} μ(d))', size: 11 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: '= f(n) · 1 = f(n)   (μ * 1 = ε)', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
+  // 70. Covariance, Pearson Correlation & Linear Regression (4 steps)
+  if (lessonId === 'covariance-correlation-and-linear-regression') {
+    const title = isBg
+      ? `Стъпка ${s + 1} от 4: Доказателство на |ρ| ≤ 1 и формулите на линейната регресия`
+      : `Step ${s + 1} of 4: Proof of |ρ| ≤ 1 and OLS linear regression formulas`;
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: Центрираме $U = X - \mu_X$ и $V = Y - \mu_Y$ и разглеждаме неотрицателния квадрат $Q(t) = \mathbb{E}[(tU - V)^2] \ge 0$.`
+          : String.raw`Step 1: Center $U = X - \mu_X$ and $V = Y - \mu_Y$ and form the nonnegative quadratic $Q(t) = \mathbb{E}[(tU - V)^2] \ge 0$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Разкриваме $Q(t) = \sigma_X^2 t^2 - 2\operatorname{Cov}(X,Y)t + \sigma_Y^2 \ge 0$ за всяко реално $t$.`
+            : String.raw`Step 2: Expand $Q(t) = \sigma_X^2 t^2 - 2\operatorname{Cov}(X,Y)t + \sigma_Y^2 \ge 0$ for all real $t$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Неотрицателният квадратен тричлен има $\Delta \le 0 \implies \operatorname{Cov}(X,Y)^2 \le \sigma_X^2\sigma_Y^2$, тоест $|\rho| \le 1$.`
+              : String.raw`Step 3: A nonnegative quadratic has $\Delta \le 0 \implies \operatorname{Cov}(X,Y)^2 \le \sigma_X^2\sigma_Y^2$, giving $|\rho| \le 1$.`
+            : isBg
+              ? String.raw`Стъпка 4: Минимумът на $Q(t)$ се достига точно при $t^* = b = \frac{\operatorname{Cov}(X,Y)}{\sigma_X^2}$, давайки оптималната регресионна права!`
+              : String.raw`Step 4: The minimum of $Q(t)$ occurs at $t^* = b = \frac{\operatorname{Cov}(X,Y)}{\sigma_X^2}$, yielding the optimal OLS slope!`;
+
+    const body = `
+      <rect x="24" y="20" width="324" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="48" y1="168" x2="324" y2="168" stroke="#9da2b3" stroke-width="1.3" />
+      <line x1="94" y1="36" x2="94" y2="180" stroke="#9da2b3" stroke-width="1.3" />
+      <text x="322" y="160" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#626778">t</text>
+      <text x="102" y="44" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#626778">Q(t) ≥ 0</text>
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <path d="M 88 46 Q 196 208 304 46" fill="none" stroke="#0d766e" stroke-width="2.5" />
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <line x1="48" y1="127" x2="324" y2="127" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3" />
+              <text x="292" y="120" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">min ≥ 0 ⇒ Δ ≤ 0</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <circle cx="196" cy="127" r="5.5" fill="#e06d38" stroke="#ffffff" stroke-width="1.8" />
+              <line x1="196" y1="127" x2="196" y2="168" stroke="#e06d38" stroke-width="1.8" stroke-dasharray="3 2" />
+              <text x="196" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#c45624">t* = b = Cov / σₓ²</text>
+            </g>`
+          : ''
+      }
+
+      <rect x="370" y="20" width="342" height="188" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(386, 32, 310, [{ text: 'Q(t) = E[(t U − V)²] ≥ 0', size: 12 }], s === 0)}
+      ${s >= 1 ? stepBadge(386, 76, 310, [{ text: 'Q(t) = σₓ² t² − 2 Cov(X,Y) t + σᵧ²', size: 11 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(386, 120, 310, [{ text: 'Δ ≤ 0  ⇒  |ρ(X, Y)| ≤ 1', size: 12 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(386, 164, 310, [{ text: 'min at b = Cov/σₓ²,  R² = r²', size: 11.5 }], true, true) : ''}
     `;
     return { title, caption, svg: wrapSvg(title, body) };
   }

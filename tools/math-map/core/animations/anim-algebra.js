@@ -557,6 +557,68 @@ export function getAlgebraAnimation(lessonId, lang) {
     };
   }
 
+  // 12b. Matrix Multiplication as composition (shear B first, then rotation A)
+  if (lessonId === 'matrix-multiplication-and-linear-transformations') {
+    return {
+      title: bg ? 'Произведението AB е първо B, после A' : 'The product AB means B first, then A',
+      durationMs: 9000,
+      phases: [
+        { start: 0, label: bg ? 'Начална фигура и двата базисни вектора e₁ и e₂.' : 'The starting shape and the two basis vectors e₁ and e₂.' },
+        { start: 0.28, label: bg ? 'Първо действа B (срязване): стълбовете на B са новите e₁ и e₂.' : 'B acts first (a shear): the columns of B are the new e₁ and e₂.' },
+        { start: 0.62, label: bg ? 'После действа A (завъртане на 90°). Крайният резултат е AB.' : 'Then A acts (a 90° rotation). The final result is AB.' },
+      ],
+      draw(d, t) {
+        const plane = d.gridPlane({ x: 56, y: 26, w: 608, h: 284 }, [-3, 4], [-2, 3], { stepX: 1, stepY: 1 });
+        const p1 = easeInOutCubic(phaseProgress(t, 0.28, 0.55));
+        const p2 = easeInOutCubic(phaseProgress(t, 0.62, 0.9));
+
+        // B = shear [[1,1],[0,1]], A = rotation [[0,-1],[1,0]], both blended from the identity
+        const M1 = [1, lerp(0, 1, p1), 0, 1];
+        const M2 = [lerp(1, 0, p2), lerp(0, -1, p2), lerp(0, 1, p2), lerp(1, 0, p2)];
+        const M = [
+          M2[0] * M1[0] + M2[1] * M1[2],
+          M2[0] * M1[1] + M2[1] * M1[3],
+          M2[2] * M1[0] + M2[3] * M1[2],
+          M2[2] * M1[1] + M2[3] * M1[3],
+        ];
+        const k = 1.3;
+        const shape = [[0, 0], [0.7, 0], [0.7, 0.3], [0.3, 0.3], [0.3, 1], [0, 1]].map(([x, y]) => [
+          k * (M[0] * x + M[1] * y),
+          k * (M[2] * x + M[3] * y),
+        ]);
+
+        d.ctx.save();
+        d.ctx.beginPath();
+        shape.forEach(([x, y], i) => {
+          const px = plane.toX(x);
+          const py = plane.toY(y);
+          if (i === 0) d.ctx.moveTo(px, py);
+          else d.ctx.lineTo(px, py);
+        });
+        d.ctx.closePath();
+        d.ctx.fillStyle = p2 > 0.5 ? 'rgba(13,118,110,0.26)' : 'rgba(224,109,56,0.26)';
+        d.ctx.fill();
+        d.ctx.strokeStyle = p2 > 0.5 ? PALETTE.teal : PALETTE.copper;
+        d.ctx.lineWidth = 2.2;
+        d.ctx.stroke();
+        d.ctx.restore();
+
+        const O = [plane.toX(0), plane.toY(0)];
+        d.arrow(O[0], O[1], plane.toX(k * M[0]), plane.toY(k * M[2]), { color: PALETTE.teal, width: 3 });
+        d.arrow(O[0], O[1], plane.toX(k * M[1]), plane.toY(k * M[3]), { color: PALETTE.copper, width: 3 });
+
+        d.badge(p2 > 0.5 ? 'AB = A · B' : p1 > 0.5 ? 'B' : 'I', 496, 52, {
+          bg: PALETTE.inkDark,
+          border: 'transparent',
+          color: '#ffffff',
+          mono: true,
+          size: 12.5,
+          h: 28,
+        });
+      },
+    };
+  }
+
   // 13. Matrix Rank (Gaussian Row Elimination Live Animation)
   if (lessonId === 'matrix-rank') {
     return {
@@ -1843,6 +1905,199 @@ export function getAlgebraAnimation(lessonId, lang) {
         d.box(480, 222, 200, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
         d.text(bg ? 'Критични стойности' : 'Critical thresholds', 580, 248, { size: 11, weight: '700', color: '#cfd3df' });
         d.text('m = 0   |   m = 4', 580, 276, { size: 13.5, weight: '800', color: '#86e3d3', mono: true });
+      },
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 28. Absolute Value Equations & Inequalities — Horizontal Cut y = r across |x − 2|
+  // -------------------------------------------------------------------------
+  if (lessonId === 'absolute-value-equations-and-inequalities') {
+    return {
+      title: bg
+        ? 'Сечение на y = |x − 2| с хоризонталата y = r: 0, 1 или 2 решения и интервали'
+        : 'Horizontal cut y = r across y = |x − 2|: 0, 1, or 2 roots and intervals',
+      durationMs: 9200,
+      phases: [
+        {
+          start: 0,
+          label: bg
+            ? 'При r > 0 правата y = r пресича V-графиката в две симетрични точки 2 − r и 2 + r.'
+            : 'For r > 0, the line y = r cuts the V-graph at two symmetric points 2 − r and 2 + r.',
+        },
+        {
+          start: 0.55,
+          label: bg
+            ? 'Когато r падне под нулата (r < 0), сечение няма: |x − 2| ≥ 0 за всяко реално x.'
+            : 'When r drops below zero (r < 0), there is no intersection: |x − 2| ≥ 0 for all x.',
+        },
+      ],
+      draw(d, t) {
+        const wave = Math.cos(t * Math.PI * 2);
+        const rVal = lerp(-1.2, 3.2, 0.5 + 0.5 * wave);
+        const a = 2;
+
+        const plane = d.gridPlane({ x: 24, y: 22, w: 422, h: 296 }, [-2.5, 6.5], [-2.0, 4.5], {
+          stepX: 1,
+          stepY: 1,
+          labelX: 'x',
+          labelY: 'y',
+        });
+
+        d.ctx.save();
+        d.ctx.beginPath();
+        d.roundRect(24, 22, 422, 296, 10);
+        d.ctx.clip();
+
+        // Highlight inner interval [a-r, a+r] on x-axis when r > 0
+        if (rVal > 0.04) {
+          d.line(plane.toX(a - rVal), plane.toY(0), plane.toX(a + rVal), plane.toY(0), {
+            color: PALETTE.teal,
+            width: 5.5,
+          });
+        }
+
+        // V-curve y = |x - 2|
+        d.plotFn(plane, (x) => Math.abs(x - a), { color: PALETTE.inkDark, width: 3 });
+
+        // Horizontal sweep line y = r
+        d.line(plane.toX(-2.5), plane.toY(rVal), plane.toX(6.5), plane.toY(rVal), {
+          color: rVal < 0 ? PALETTE.copper : PALETTE.cobalt,
+          width: 2.2,
+          dash: [6, 4],
+        });
+
+        if (rVal > 0.05) {
+          const xL = a - rVal;
+          const xR = a + rVal;
+          d.line(plane.toX(xL), plane.toY(rVal), plane.toX(xL), plane.toY(0), { color: PALETTE.teal, width: 1.5, dash: [3, 3] });
+          d.line(plane.toX(xR), plane.toY(rVal), plane.toX(xR), plane.toY(0), { color: PALETTE.teal, width: 1.5, dash: [3, 3] });
+          d.dot(plane.toX(xL), plane.toY(rVal), 6, PALETTE.copper, '#ffffff', 2);
+          d.dot(plane.toX(xR), plane.toY(rVal), 6, PALETTE.copper, '#ffffff', 2);
+        } else if (Math.abs(rVal) <= 0.05) {
+          d.dot(plane.toX(a), plane.toY(0), 6.5, PALETTE.copper, '#ffffff', 2);
+        }
+        d.ctx.restore();
+
+        // Right summary card
+        d.box(462, 22, 236, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Модул като разстояние' : 'Absolute Value Distance', 580, 48, { size: 13, weight: '800', color: PALETTE.inkDark });
+
+        d.box(480, 68, 200, 62, { fill: PALETTE.surface, stroke: PALETTE.gridStrong, r: 8 });
+        d.text(`|x − 2|  vs  r = ${rVal.toFixed(2)}`, 580, 92, { size: 12.5, weight: '800', color: PALETTE.inkDark, mono: true });
+        d.text(
+          rVal > 0.05 ? `[${(a - rVal).toFixed(1)}, ${(a + rVal).toFixed(1)}]` : rVal < -0.05 ? '∅' : 'x = 2',
+          580,
+          115,
+          { size: 12.5, weight: '800', color: rVal < -0.05 ? PALETTE.copperDark : PALETTE.teal, mono: true }
+        );
+
+        const stateLbl =
+          rVal < -0.05
+            ? bg
+              ? 'r < 0 → няма решения'
+              : 'r < 0 → no solutions'
+            : Math.abs(rVal) <= 0.05
+              ? bg
+                ? 'r = 0 → само върхът'
+                : 'r = 0 → vertex only'
+              : bg
+                ? 'r > 0 → 2 симетрични точки'
+                : 'r > 0 → 2 symmetric roots';
+        d.box(480, 144, 200, 64, {
+          fill: rVal < -0.05 ? PALETTE.copperSoft : PALETTE.tealSoft,
+          stroke: rVal < -0.05 ? PALETTE.copper : PALETTE.teal,
+          lineWidth: 1.5,
+          r: 8,
+        });
+        d.text(stateLbl, 580, 176, { size: 12, weight: '800', color: rVal < -0.05 ? PALETTE.copperDark : PALETTE.teal });
+
+        d.box(480, 222, 200, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
+        d.text('|x − a| ≤ r  ⇔  [a−r, a+r]', 580, 249, { size: 11.5, weight: '800', color: '#86e3d3', mono: true });
+        d.text('|x − a| ≥ r  ⇔  външни лъчи', 580, 275, { size: 11.5, weight: '700', color: '#f3a683' });
+      },
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 29. Exponential & Logarithmic Functions & Inequalities — Base a Flip
+  // -------------------------------------------------------------------------
+  if (lessonId === 'exponential-and-logarithmic-functions-and-inequalities') {
+    return {
+      title: bg
+        ? 'Смяна на основата a > 1 и 0 < a < 1: огледални криви и обръщане на знака'
+        : 'Base a > 1 vs 0 < a < 1: mirror curves and inequality sign flip',
+      durationMs: 9200,
+      phases: [
+        {
+          start: 0,
+          label: bg
+            ? 'При a > 1 кривите y = aˣ и y = logₐ(x) растат: знакът на неравенството се запазва.'
+            : 'For a > 1, both y = aˣ and y = logₐ(x) increase: the inequality sign stays fixed.',
+        },
+        {
+          start: 0.5,
+          label: bg
+            ? 'При 0 < a < 1 двете функции намаляват: премахването на основата обръща знака!'
+            : 'For 0 < a < 1, both curves decrease: dropping the base flips the inequality sign!',
+        },
+      ],
+      draw(d, t) {
+        const second = t >= 0.5;
+        const localT = second ? (t - 0.5) * 2 : t * 2;
+        const a = second ? lerp(0.5, 0.35, 0.5 - 0.5 * Math.cos(localT * Math.PI * 2)) : lerp(2.0, 2.8, 0.5 - 0.5 * Math.cos(localT * Math.PI * 2));
+        const inc = a > 1;
+
+        const plane = d.gridPlane({ x: 24, y: 22, w: 422, h: 296 }, [-2.8, 5.2], [-2.8, 5.2], {
+          stepX: 1,
+          stepY: 1,
+          labelX: 'x',
+          labelY: 'y',
+        });
+
+        d.ctx.save();
+        d.ctx.beginPath();
+        d.roundRect(24, 22, 422, 296, 10);
+        d.ctx.clip();
+
+        // Mirror line y = x
+        d.line(plane.toX(-3), plane.toY(-3), plane.toX(6), plane.toY(6), { color: '#cbd5e1', width: 1.5, dash: [5, 4] });
+        d.plotFn(plane, (x) => Math.pow(a, x), { color: PALETTE.copper, width: 3 });
+        d.plotFn(plane, (x) => (x > 0.04 ? Math.log(x) / Math.log(a) : NaN), { color: PALETTE.teal, width: 3 });
+
+        d.dot(plane.toX(0), plane.toY(1), 5.5, PALETTE.copper, '#ffffff', 1.8);
+        d.dot(plane.toX(1), plane.toY(0), 5.5, PALETTE.teal, '#ffffff', 1.8);
+        d.ctx.restore();
+
+        // Right card
+        d.box(462, 22, 236, 296, { fill: '#ffffff', stroke: PALETTE.gridStrong, r: 12 });
+        d.text(bg ? 'Монотонност по a' : 'Base Monotonicity', 580, 48, { size: 13.5, weight: '800', color: PALETTE.inkDark });
+
+        d.box(480, 68, 200, 62, { fill: PALETTE.surface, stroke: PALETTE.gridStrong, r: 8 });
+        d.text(`a = ${a.toFixed(2)}`, 580, 91, { size: 15, weight: '800', color: inc ? PALETTE.teal : PALETTE.copperDark, mono: true });
+        d.text(inc ? (bg ? 'Растяща (a > 1)' : 'Increasing (a > 1)') : bg ? 'Намаляваща (0 < a < 1)' : 'Decreasing (0 < a < 1)', 580, 115, {
+          size: 11.5,
+          weight: '700',
+          color: PALETTE.inkDark,
+        });
+
+        d.box(480, 144, 200, 64, {
+          fill: inc ? PALETTE.tealSoft : PALETTE.copperSoft,
+          stroke: inc ? PALETTE.teal : PALETTE.copper,
+          lineWidth: 1.5,
+          r: 8,
+        });
+        d.text('a^u > a^v', 580, 166, { size: 12.5, weight: '800', color: PALETTE.inkDark, mono: true });
+        d.text(inc ? '⇔  u > v  ✓' : '⇔  u < v  !', 580, 192, {
+          size: 13.5,
+          weight: '800',
+          color: inc ? PALETTE.teal : PALETTE.copperDark,
+          mono: true,
+        });
+
+        d.box(480, 222, 200, 76, { fill: PALETTE.inkDark, stroke: PALETTE.inkDark, r: 9 });
+        d.text(bg ? 'ДМ при логаритъм:' : 'Log domain rule:', 580, 248, { size: 11.5, weight: '700', color: '#cfd3df' });
+        d.text('f(x) > 0', 580, 276, { size: 14.5, weight: '800', color: '#86e3d3', mono: true });
       },
     };
   }

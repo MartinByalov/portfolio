@@ -80,6 +80,7 @@ import sequencesAndProgressions from './mathematics/algebra/elementary/sequences
 import exponentialAndLogarithmicEquations from './mathematics/algebra/elementary/exponential-and-logarithmic-equations.lesson.js';
 import complexNumbers from './mathematics/algebra/elementary/complex-numbers.lesson.js';
 import vectorSpacesAndLinearIndependence from './mathematics/algebra/linear/matrices/vector-spaces-and-linear-independence.lesson.js';
+import matrixMultiplicationAndLinearTransformations from './mathematics/algebra/linear/matrices/matrix-multiplication-and-linear-transformations.lesson.js';
 import determinantsAndInverses from './mathematics/algebra/linear/matrices/determinants-and-inverses.lesson.js';
 import matrixRank from './mathematics/algebra/linear/matrices/rank.lesson.js';
 import eigenvaluesAndEigenvectors from './mathematics/algebra/linear/matrices/eigenvalues-and-eigenvectors.lesson.js';
@@ -162,6 +163,30 @@ import angleBisectorTheoremAndTriangleRatios from './mathematics/geometry/euclid
 import prismsPyramidsAndSolidsOfRevolution from './mathematics/geometry/euclidean/prisms-pyramids-and-solids-of-revolution.lesson.js';
 import parametricLinearAndQuadraticEquations from './mathematics/algebra/elementary/parametric-linear-and-quadratic-equations.lesson.js';
 import descriptiveStatisticsChartsAndAverages from './mathematics/combinatorics/probability/descriptive-statistics-charts-and-averages.lesson.js';
+import repeatingDecimalsAndRationalConversions from './mathematics/arithmetic/rational/repeating-decimals-and-rational-conversions.lesson.js';
+import absoluteValueEquationsAndInequalities from './mathematics/algebra/elementary/absolute-value-equations-and-inequalities.lesson.js';
+import exponentialAndLogarithmicFunctionsAndInequalities from './mathematics/algebra/elementary/exponential-and-logarithmic-functions-and-inequalities.lesson.js';
+import homothetyAndAreaVolumeScaling from './mathematics/geometry/euclidean/homothety-and-area-volume-scaling.lesson.js';
+import distancePointToLineAndCoordinateTriangles from './mathematics/geometry/analytic/distance-point-to-line-and-coordinate-triangles.lesson.js';
+import probabilityTreesAndIndependentEvents from './mathematics/combinatorics/probability/probability-trees-and-independent-events.lesson.js';
+import menelausAndCevaTheorems from './mathematics/geometry/euclidean/menelaus-and-ceva-theorems.lesson.js';
+import sequencesBolzanoWeierstrassAndCauchy from './mathematics/analysis/functions/sequences-bolzano-weierstrass-and-cauchy.lesson.js';
+import multivariableExtremaAndHessian from './mathematics/analysis/differential/multivariable-extrema-and-hessian.lesson.js';
+import rationalIntegralsAndArcLength from './mathematics/analysis/integral/rational-integrals-and-arc-length.lesson.js';
+import wilsonTheoremAndQuadraticResidues from './mathematics/discrete/number-theory-and-algorithms/wilson-theorem-and-quadratic-residues.lesson.js';
+import confidenceIntervalsAndHypothesisTesting from './mathematics/combinatorics/probability/confidence-intervals-and-hypothesis-testing.lesson.js';
+import crossProductTripleProductAndSkewLines from './mathematics/geometry/analytic/cross-product-triple-product-and-skew-lines.lesson.js';
+import linearOperatorsKernelImageAndChangeOfBasis from './mathematics/algebra/linear/matrices/linear-operators-kernel-image-and-change-of-basis.lesson.js';
+import powerSeriesRadiusAndUniformConvergence from './mathematics/analysis/functions/power-series-radius-and-uniform-convergence.lesson.js';
+import jacobianAndImplicitFunctionTheorem from './mathematics/analysis/differential/jacobian-and-implicit-function-theorem.lesson.js';
+import secondOrderLinearOdesAndCharacteristicEquation from './mathematics/analysis/integral/second-order-linear-odes-and-characteristic-equation.lesson.js';
+import equivalenceRelationsPartialOrdersAndHasseDiagrams from './mathematics/discrete/logic-and-sets/equivalence-relations-partial-orders-and-hasse-diagrams.lesson.js';
+import cramersRuleAndKroneckerCapelliTheorem from './mathematics/algebra/linear/matrices/cramers-rule-and-kronecker-capelli-theorem.lesson.js';
+import quadricSurfacesAndCanonicalEquations from './mathematics/geometry/analytic/quadric-surfaces-and-canonical-equations.lesson.js';
+import tripleIntegralsCylindricalAndSphericalCoordinates from './mathematics/analysis/integral/triple-integrals-cylindrical-and-spherical-coordinates.lesson.js';
+import surfaceIntegralsStokesAndDivergenceTheorems from './mathematics/analysis/integral/surface-integrals-stokes-and-divergence-theorems.lesson.js';
+import linearDiophantineEquationsAndMobiusInversion from './mathematics/discrete/number-theory-and-algorithms/linear-diophantine-equations-and-mobius-inversion.lesson.js';
+import covarianceCorrelationAndLinearRegression from './mathematics/combinatorics/probability/covariance-correlation-and-linear-regression.lesson.js';
 
 export const BRANCHES = {
   'mathematics': {
@@ -199,8 +224,8 @@ export const BRANCHES = {
   'mathematics/arithmetic/rational': {
     title: { bg: 'Рационални числа', en: 'Rational Numbers' },
     description: {
-      bg: 'Обикновени и смесени дроби, действия с дроби и десетични дроби, пропорции, проценти, проста и сложна лихва и верижни дроби.',
-      en: 'Fractions, mixed numbers, fraction & decimal operations, proportions, percentages, simple & compound interest, and continued fractions.',
+      bg: 'Обикновени и смесени дроби, десетични и периодични дроби, пропорции, проценти, проста и сложна лихва и верижни дроби.',
+      en: 'Fractions, mixed numbers, terminating & repeating decimals, proportions, percentages, simple & compound interest, and continued fractions.',
     },
     order: 3,
   },
@@ -223,16 +248,16 @@ export const BRANCHES = {
   'mathematics/geometry/euclidean': {
     title: { bg: 'Евклидова геометрия', en: 'Euclidean Geometry' },
     description: {
-      bg: 'Точки, прави, еднакви и подобни триъгълници, ъглополовяща и медиана, Питагор, ромб и трапец, окръжности, степен на точка, Талес и разгъвки на тела.',
-      en: 'Points, lines, congruent & similar triangles, angle bisector & median, Pythagoras, rhombus & trapezoid, circles, power of a point, Thales, and solid nets.',
+      bg: 'Точки, прави, еднакви и подобни триъгълници, хомотетия, Менелай и Чева, Питагор, окръжности, Талес и разгъвки на тела.',
+      en: 'Points, lines, congruent & similar triangles, homothety, Menelaus & Ceva, Pythagoras, circles, Thales, and solid nets.',
     },
     order: 1,
   },
   'mathematics/geometry/analytic': {
     title: { bg: 'Аналитична геометрия', en: 'Analytic Geometry' },
     description: {
-      bg: 'Декартова и полярна координатна система, параметрични криви, права, окръжност, вектори, конични сечения и 3D равнини.',
-      en: 'Cartesian and polar coordinates, parametric curves, lines, circles, vectors, conic sections, and 3D planes.',
+      bg: 'Декартова и полярна координатна система, права, окръжност, вектори, кръстосани прави, конични сечения, 3D и повърхнини от втора степен.',
+      en: 'Cartesian and polar coordinates, lines, circles, vectors, skew lines, conic sections, 3D planes, and quadric surfaces.',
     },
     order: 2,
   },
@@ -255,8 +280,8 @@ export const BRANCHES = {
   'mathematics/algebra/elementary': {
     title: { bg: 'Елементарна алгебра', en: 'Elementary Algebra' },
     description: {
-      bg: 'Алгебрични изрази, линейни, квадратни, биквадратни и параметрични уравнения, неравенства, Виет, параболи, линейни и нелинейни системи и прогресии.',
-      en: 'Algebraic expressions, linear, quadratic, biquadratic & parametric equations, inequalities, Vieta, parabolas, linear & nonlinear systems, and progressions.',
+      bg: 'Изрази, линейни, модулни, квадратни, биквадратни и параметрични уравнения, показателни и логаритмични неравенства, Виет, системи и прогресии.',
+      en: 'Expressions, linear, absolute-value, quadratic, biquadratic & parametric equations, exponential/log inequalities, Vieta, systems, and progressions.',
     },
     order: 0,
   },
@@ -271,8 +296,8 @@ export const BRANCHES = {
   'mathematics/algebra/linear/matrices': {
     title: { bg: 'Матрици', en: 'Matrices' },
     description: {
-      bg: 'Векторни пространства, детерминанти, обратна матрица, ранг, собствени стойности, Грам-Шмид, квадратични форми, SVD и най-малки квадрати.',
-      en: 'Vector spaces, determinants, matrix inverses, rank, eigenvalues, Gram-Schmidt, quadratic forms, SVD, and least squares.',
+      bg: 'Векторни пространства, умножение на матрици и линейни трансформации, детерминанти, ранг, Крамер и Кронекер-Капели, линейни оператори, собствени стойности, Грам-Шмид, квадратични форми и SVD.',
+      en: 'Vector spaces, matrix multiplication & linear transformations, determinants, rank, Cramer & Kronecker-Capelli, linear operators, eigenvalues, Gram-Schmidt, quadratic forms, and SVD.',
     },
     order: 1,
   },
@@ -295,40 +320,40 @@ export const BRANCHES = {
   'mathematics/combinatorics/probability': {
     title: { bg: 'Вероятности и статистика', en: 'Probability & Statistics' },
     description: {
-      bg: 'Описателна статистика (средно, медиана, мода и диаграми), класическа и условна вероятност, Бейс, биномно, поасоново и нормално разпределение и Марков.',
-      en: 'Descriptive statistics (mean, median, mode & charts), classical and conditional probability, Bayes, binomial, Poisson, and normal distributions, and Markov chains.',
+      bg: 'Описателна статистика, вероятности, Бейс, биномно, поасоново и нормално разпределение, доверителни интервали, корелация и линейна регресия.',
+      en: 'Descriptive statistics, probability, Bayes, binomial, Poisson & normal distributions, confidence intervals, correlation, and linear regression.',
     },
     order: 2,
   },
   'mathematics/analysis': {
     title: { bg: 'Математически анализ', en: 'Calculus & Analysis' },
     description: {
-      bg: 'Функции, граници, редове на Фурие, производни, Тейлър, градиенти в 3D, интеграли, несобствени интеграли и диференциални уравнения.',
-      en: 'Functions, limits, Fourier series, derivatives, Taylor series, 3D gradients, integrals, improper integrals, and differential equations.',
+      bg: 'Функции, редици и критерий на Коши, граници, производни, Тейлър, хесиан, рационални интеграли, дължина на дъга и диференциални уравнения.',
+      en: 'Functions, sequences & Cauchy criterion, limits, derivatives, Taylor, Hessian, rational integrals, arc length, and differential equations.',
     },
     order: 5,
   },
   'mathematics/analysis/functions': {
     title: { bg: 'Функции и граници', en: 'Functions & Limits' },
     description: {
-      bg: 'Графики на функции, граници, непрекъснатост, асимптоти, безкрайни редове и редове на Фурие.',
-      en: 'Function graphs, limits, continuity, asymptotes, infinite series, and Fourier harmonics.',
+      bg: 'Графики, числови редици (Болцано-Вайерщрас и Коши), граници, непрекъснатост, асимптоти, числови и степенни редове (радиус на сходимост) и Фурие.',
+      en: 'Function graphs, sequences (Bolzano-Weierstrass & Cauchy), limits, continuity, asymptotes, numerical & power series (radius of convergence), and Fourier.',
     },
     order: 1,
   },
   'mathematics/analysis/differential': {
     title: { bg: 'Диференциално смятане', en: 'Differential Calculus' },
     description: {
-      bg: 'Производна, верижно правило, екстремуми, Лопитал, редове на Тейлър, градиенти и множители на Лагранж.',
-      en: 'Derivatives, chain rule, extrema, L’Hôpital, Taylor series, gradients, and Lagrange multipliers.',
+      bg: 'Производна, верижно правило, екстремуми, Лопитал, Тейлър, градиенти, хесиан, якобиан и неявна функция, множители на Лагранж.',
+      en: 'Derivatives, chain rule, extrema, L’Hôpital, Taylor series, gradients, Hessian, Jacobian & implicit function theorem, and Lagrange multipliers.',
     },
     order: 2,
   },
   'mathematics/analysis/integral': {
     title: { bg: 'Интегрално смятане', en: 'Integral Calculus' },
     description: {
-      bg: 'Определен и неопределен интеграл, ротационни обеми, несобствени интеграли, диференциални уравнения, двойни интеграли (Фубини) и теорема на Грийн.',
-      en: 'Definite and indefinite integrals, volumes of revolution, improper integrals, differential equations, double integrals (Fubini), and Green’s theorem.',
+      bg: 'Определен и неопределен интеграл, рационални дроби, обеми, ОДУ от 1-ви и 2-ри ред, Фубини, тройни и повърхнинни интеграли (Стокс и Гаус-Остроградски).',
+      en: 'Definite & indefinite integrals, partial fractions, volumes, 1st & 2nd-order ODEs, Fubini, triple & surface integrals (Stokes & Divergence).',
     },
     order: 3,
   },
@@ -343,8 +368,8 @@ export const BRANCHES = {
   'mathematics/discrete/logic-and-sets': {
     title: { bg: 'Логика, множества и доказателства', en: 'Logic, Sets & Proofs' },
     description: {
-      bg: 'Булева и предикатна логика (квантори ∀, ∃), закони на Де Морган, множества, математическа индукция, противоречие и диагонален метод на Кантор.',
-      en: 'Boolean and predicate logic (quantifiers ∀, ∃), De Morgan’s laws, sets, mathematical induction, contradiction, and Cantor’s diagonal argument.',
+      bg: 'Булева и предикатна логика, множества, еквивалентности и диаграми на Хасе, математическа индукция, противоречие и диагонален метод на Кантор.',
+      en: 'Boolean and predicate logic, sets, equivalence relations & Hasse diagrams, mathematical induction, contradiction, and Cantor’s diagonal argument.',
     },
     order: 1,
   },
@@ -359,8 +384,8 @@ export const BRANCHES = {
   'mathematics/discrete/number-theory-and-algorithms': {
     title: { bg: 'Теория на числата и алгоритми', en: 'Number Theory & Algorithms' },
     description: {
-      bg: 'Китайска теорема, Ферма, функция на Ойлер и RSA, сложност Big-O, динамично програмиране, ентропия на Шанън и кодиране на Хъфман.',
-      en: 'Chinese Remainder Theorem, Fermat, Euler totient and RSA, Big-O complexity, dynamic programming, Shannon entropy, and Huffman coding.',
+      bg: 'Китайска теорема, Ферма, Уилсън, линейни диофантови уравнения и обръщане на Мьобиус, Ойлер и RSA, Big-O, динамично програмиране и Хъфман.',
+      en: 'Chinese Remainder Theorem, Fermat, Wilson, linear Diophantine equations & Mobius inversion, Euler & RSA, Big-O, dynamic programming, and Huffman.',
     },
     order: 3,
   },
@@ -413,6 +438,7 @@ export const LESSONS = {
   'mathematics/arithmetic/rational/fraction-operations-and-word-problems': fractionOperationsAndWordProblems,
   'mathematics/arithmetic/rational/decimals-and-percentages': decimalsAndPercentages,
   'mathematics/arithmetic/rational/decimal-operations-and-place-value-shifts': decimalOperationsAndPlaceValueShifts,
+  'mathematics/arithmetic/rational/repeating-decimals-and-rational-conversions': repeatingDecimalsAndRationalConversions,
   'mathematics/arithmetic/rational/ratios-and-proportions': ratiosAndProportions,
   'mathematics/arithmetic/rational/direct-and-inverse-proportionality': directAndInverseProportionality,
   'mathematics/arithmetic/rational/percentages-and-means': percentagesAndMeans,
@@ -443,16 +469,21 @@ export const LESSONS = {
   'mathematics/geometry/euclidean/metric-relations-in-circle-and-power-of-a-point': metricRelationsInCircleAndPowerOfAPoint,
   'mathematics/geometry/euclidean/similar-triangles': similarTriangles,
   'mathematics/geometry/euclidean/angle-bisector-theorem-and-triangle-ratios': angleBisectorTheoremAndTriangleRatios,
+  'mathematics/geometry/euclidean/homothety-and-area-volume-scaling': homothetyAndAreaVolumeScaling,
+  'mathematics/geometry/euclidean/menelaus-and-ceva-theorems': menelausAndCevaTheorems,
   'mathematics/geometry/euclidean/thales-theorem-and-midsegment': thalesTheoremAndMidsegment,
   'mathematics/geometry/euclidean/solid-geometry-and-volumes': solidGeometryAndVolumes,
   'mathematics/geometry/euclidean/prisms-pyramids-and-solids-of-revolution': prismsPyramidsAndSolidsOfRevolution,
   'mathematics/geometry/euclidean/geometric-transformations-and-isometries': geometricTransformationsAndIsometries,
   'mathematics/geometry/analytic/coordinate-plane': coordinatePlane,
   'mathematics/geometry/analytic/line-equation': lineEquation,
+  'mathematics/geometry/analytic/distance-point-to-line-and-coordinate-triangles': distancePointToLineAndCoordinateTriangles,
   'mathematics/geometry/analytic/circle-equation': circleEquation,
   'mathematics/geometry/analytic/vectors-in-the-plane': vectorsInThePlane,
   'mathematics/geometry/analytic/conic-sections': conicSections,
   'mathematics/geometry/analytic/analytic-geometry-3d': analyticGeometry3d,
+  'mathematics/geometry/analytic/cross-product-triple-product-and-skew-lines': crossProductTripleProductAndSkewLines,
+  'mathematics/geometry/analytic/quadric-surfaces-and-canonical-equations': quadricSurfacesAndCanonicalEquations,
   'mathematics/geometry/analytic/polar-coordinates-and-parametric-curves': polarCoordinatesAndParametricCurves,
   'mathematics/geometry/trigonometry/sine-and-cosine': sineAndCosine,
   'mathematics/geometry/trigonometry/unit-circle-radians-and-reduction-formulas': unitCircleRadiansAndReductionFormulas,
@@ -465,6 +496,7 @@ export const LESSONS = {
   'mathematics/algebra/elementary/linear-equations': linearEquations,
   'mathematics/algebra/elementary/linear-inequalities-and-intervals': linearInequalitiesAndIntervals,
   'mathematics/algebra/elementary/linear-functions-and-graphs': linearFunctionsAndGraphs,
+  'mathematics/algebra/elementary/absolute-value-equations-and-inequalities': absoluteValueEquationsAndInequalities,
   'mathematics/algebra/elementary/polynomials-and-identities': polynomialsAndIdentities,
   'mathematics/algebra/elementary/factoring-and-rational-expressions': factoringAndRationalExpressions,
   'mathematics/algebra/elementary/word-problems-and-modeling': wordProblemsAndModeling,
@@ -480,10 +512,14 @@ export const LESSONS = {
   'mathematics/algebra/elementary/rational-and-radical-equations': rationalAndRadicalEquations,
   'mathematics/algebra/elementary/sequences-and-progressions': sequencesAndProgressions,
   'mathematics/algebra/elementary/exponential-and-logarithmic-equations': exponentialAndLogarithmicEquations,
+  'mathematics/algebra/elementary/exponential-and-logarithmic-functions-and-inequalities': exponentialAndLogarithmicFunctionsAndInequalities,
   'mathematics/algebra/elementary/complex-numbers': complexNumbers,
   'mathematics/algebra/linear/matrices/vector-spaces-and-linear-independence': vectorSpacesAndLinearIndependence,
+  'mathematics/algebra/linear/matrices/matrix-multiplication-and-linear-transformations': matrixMultiplicationAndLinearTransformations,
   'mathematics/algebra/linear/matrices/determinants-and-inverses': determinantsAndInverses,
   'mathematics/algebra/linear/matrices/rank': matrixRank,
+  'mathematics/algebra/linear/matrices/cramers-rule-and-kronecker-capelli-theorem': cramersRuleAndKroneckerCapelliTheorem,
+  'mathematics/algebra/linear/matrices/linear-operators-kernel-image-and-change-of-basis': linearOperatorsKernelImageAndChangeOfBasis,
   'mathematics/algebra/linear/matrices/eigenvalues-and-eigenvectors': eigenvaluesAndEigenvectors,
   'mathematics/algebra/linear/matrices/orthogonality-and-gram-schmidt': orthogonalityAndGramSchmidt,
   'mathematics/algebra/linear/matrices/quadratic-forms-and-sylvester': quadraticFormsAndSylvester,
@@ -498,16 +534,21 @@ export const LESSONS = {
   'mathematics/combinatorics/counting-methods/ramsey-theory-and-pigeonhole-graphs': ramseyTheoryAndPigeonholeGraphs,
   'mathematics/combinatorics/probability/descriptive-statistics-charts-and-averages': descriptiveStatisticsChartsAndAverages,
   'mathematics/combinatorics/probability/classical-probability': classicalProbability,
+  'mathematics/combinatorics/probability/probability-trees-and-independent-events': probabilityTreesAndIndependentEvents,
   'mathematics/combinatorics/probability/conditional-probability-and-bayes': conditionalProbabilityAndBayes,
   'mathematics/combinatorics/probability/random-variables-and-binomial-distribution': randomVariablesAndBinomialDistribution,
   'mathematics/combinatorics/probability/normal-distribution-and-central-limit': normalDistributionAndCentralLimit,
   'mathematics/combinatorics/probability/law-of-large-numbers-and-statistics': lawOfLargeNumbersAndStatistics,
+  'mathematics/combinatorics/probability/confidence-intervals-and-hypothesis-testing': confidenceIntervalsAndHypothesisTesting,
+  'mathematics/combinatorics/probability/covariance-correlation-and-linear-regression': covarianceCorrelationAndLinearRegression,
   'mathematics/combinatorics/probability/markov-chains-and-stationary-distributions': markovChainsAndStationaryDistributions,
   'mathematics/combinatorics/probability/poisson-distribution-and-rare-events': poissonDistributionAndRareEvents,
   'mathematics/analysis/functions/functions-and-graphs': functionsAndGraphs,
+  'mathematics/analysis/functions/sequences-bolzano-weierstrass-and-cauchy': sequencesBolzanoWeierstrassAndCauchy,
   'mathematics/analysis/functions/limits-and-continuity': limitsAndContinuity,
   'mathematics/analysis/functions/asymptotes-and-limits-at-infinity': asymptotesAndLimitsAtInfinity,
   'mathematics/analysis/functions/infinite-series-and-convergence': infiniteSeriesAndConvergence,
+  'mathematics/analysis/functions/power-series-radius-and-uniform-convergence': powerSeriesRadiusAndUniformConvergence,
   'mathematics/analysis/functions/fourier-series-and-harmonics': fourierSeriesAndHarmonics,
   'mathematics/analysis/differential/derivatives': derivatives,
   'mathematics/analysis/differential/differentiation-rules-and-chain-rule': differentiationRulesAndChainRule,
@@ -515,16 +556,23 @@ export const LESSONS = {
   'mathematics/analysis/differential/mean-value-theorem-and-lhopital': meanValueTheoremAndLhopital,
   'mathematics/analysis/differential/taylor-series-and-approximations': taylorSeriesAndApproximations,
   'mathematics/analysis/differential/multivariable-calculus-and-gradients': multivariableCalculusAndGradients,
+  'mathematics/analysis/differential/multivariable-extrema-and-hessian': multivariableExtremaAndHessian,
+  'mathematics/analysis/differential/jacobian-and-implicit-function-theorem': jacobianAndImplicitFunctionTheorem,
   'mathematics/analysis/differential/lagrange-multipliers-and-constrained-optimization': lagrangeMultipliersAndConstrainedOptimization,
   'mathematics/analysis/integral/definite-integrals': definiteIntegrals,
   'mathematics/analysis/integral/indefinite-integrals-and-techniques': indefiniteIntegralsAndTechniques,
+  'mathematics/analysis/integral/rational-integrals-and-arc-length': rationalIntegralsAndArcLength,
   'mathematics/analysis/integral/applications-of-integrals-and-volumes': applicationsOfIntegralsAndVolumes,
   'mathematics/analysis/integral/improper-integrals-and-convergence': improperIntegralsAndConvergence,
   'mathematics/analysis/integral/ordinary-differential-equations': ordinaryDifferentialEquations,
+  'mathematics/analysis/integral/second-order-linear-odes-and-characteristic-equation': secondOrderLinearOdesAndCharacteristicEquation,
   'mathematics/analysis/integral/line-integrals-and-greens-theorem': lineIntegralsAndGreensTheorem,
   'mathematics/analysis/integral/double-integrals-and-fubini-theorem': doubleIntegralsAndFubiniTheorem,
+  'mathematics/analysis/integral/triple-integrals-cylindrical-and-spherical-coordinates': tripleIntegralsCylindricalAndSphericalCoordinates,
+  'mathematics/analysis/integral/surface-integrals-stokes-and-divergence-theorems': surfaceIntegralsStokesAndDivergenceTheorems,
   'mathematics/discrete/logic-and-sets/propositional-logic-and-de-morgan': propositionalLogicAndDeMorgan,
   'mathematics/discrete/logic-and-sets/sets-relations-and-functions': setsRelationsAndFunctions,
+  'mathematics/discrete/logic-and-sets/equivalence-relations-partial-orders-and-hasse-diagrams': equivalenceRelationsPartialOrdersAndHasseDiagrams,
   'mathematics/discrete/logic-and-sets/mathematical-induction': mathematicalInduction,
   'mathematics/discrete/logic-and-sets/proof-techniques-contradiction': proofTechniquesContradiction,
   'mathematics/discrete/logic-and-sets/countability-and-cantor-diagonal': countabilityAndCantorDiagonal,
@@ -538,6 +586,8 @@ export const LESSONS = {
   'mathematics/discrete/graph-theory/eulerian-and-hamiltonian-paths': eulerianAndHamiltonianPaths,
   'mathematics/discrete/number-theory-and-algorithms/chinese-remainder-theorem': chineseRemainderTheorem,
   'mathematics/discrete/number-theory-and-algorithms/fermats-little-theorem': fermatsLittleTheorem,
+  'mathematics/discrete/number-theory-and-algorithms/wilson-theorem-and-quadratic-residues': wilsonTheoremAndQuadraticResidues,
+  'mathematics/discrete/number-theory-and-algorithms/linear-diophantine-equations-and-mobius-inversion': linearDiophantineEquationsAndMobiusInversion,
   'mathematics/discrete/number-theory-and-algorithms/algorithmic-complexity-and-binary-search': algorithmicComplexityAndBinarySearch,
   'mathematics/discrete/number-theory-and-algorithms/euler-totient-and-rsa': eulerTotientAndRsa,
   'mathematics/discrete/number-theory-and-algorithms/dynamic-programming-and-divide-and-conquer': dynamicProgrammingAndDivideAndConquer,

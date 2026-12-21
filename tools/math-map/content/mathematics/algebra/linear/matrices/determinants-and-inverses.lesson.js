@@ -20,6 +20,7 @@ export default {
     prerequisites: [
       'mathematics/algebra/elementary/systems-of-linear-equations',
       'mathematics/geometry/analytic/vectors-in-the-plane',
+      'mathematics/algebra/linear/matrices/matrix-multiplication-and-linear-transformations',
     ],
     next: ['mathematics/algebra/linear/matrices/rank'],
   },

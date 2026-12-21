@@ -3,6 +3,7 @@ import type { MaterialPalette } from '../materials.js';
 import type { BuiltHardwareModel } from '../modelTypes.js';
 import { buildKeyboardModel } from './keyboard.js';
 import { buildMonitorModel } from './monitor.js';
+import { buildMotherboardModel } from './motherboard.js';
 import { buildMouseModel } from './mouse.js';
 import { buildPrinterModel } from './printer.js';
 import { buildRamModel } from './ram.js';
@@ -25,5 +26,7 @@ export function buildHardwareModel(
       return buildPrinterModel(device, palette);
     case 'ram':
       return buildRamModel(device, palette);
+    case 'motherboard':
+      return buildMotherboardModel(device, palette);
   }
 }

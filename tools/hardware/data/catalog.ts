@@ -1,3 +1,4 @@
+import { MOTHERBOARD_DEVICE } from './motherboard.js';
 import type { ComponentCategory, HardwareDeviceMeta, LocalizedText } from './types.js';
 
 export const CATEGORY_LABELS: Record<ComponentCategory, LocalizedText> = {
@@ -2246,5 +2247,6 @@ export const HARDWARE_DEVICES: HardwareDeviceMeta[] = [
       },
     ],
   },
+  MOTHERBOARD_DEVICE,
 ];
 

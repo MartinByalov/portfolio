@@ -1522,5 +1522,68 @@ export function renderEuclideanStepDiagram(lessonId, stepIdx, lang) {
     return { title, caption, svg: wrapSvg(title, body) };
   }
 
+  // 22. HOMOTHETY & SCALING (k, k², k³)
+  if (lessonId === 'homothety-and-area-volume-scaling') {
+    const title = isBg
+      ? 'Постъпково доказателство на хомотетията и закона k, k², k³'
+      : 'Step-by-step proof of homothety and the k, k², k³ scaling law';
+    const caption =
+      s === 0
+        ? isBg
+          ? String.raw`Стъпка 1: От центъра $O$ построяваме образите $A'$ и $B'$ по правилото $\overrightarrow{OA'} = k\overrightarrow{OA}$, $\overrightarrow{OB'} = k\overrightarrow{OB}$.`
+          : String.raw`Step 1: From center $O$, scale points $A, B$ to $A', B'$ via $\overrightarrow{OA'} = k\overrightarrow{OA}$ and $\overrightarrow{OB'} = k\overrightarrow{OB}$.`
+        : s === 1
+          ? isBg
+            ? String.raw`Стъпка 2: Разликата дава $\overrightarrow{A'B'} = k\overrightarrow{AB}$, затова $A'B' \parallel AB$ и дължините се мащабират с $|k|$.`
+            : String.raw`Step 2: Subtracting gives $\overrightarrow{A'B'} = k\overrightarrow{AB}$, proving $A'B' \parallel AB$ and length ratio $|k|$.`
+          : s === 2
+            ? isBg
+              ? String.raw`Стъпка 3: Основата и височината се умножават по $|k|$, затова лицето расте с $k^2$: $S' = k^2 S$.`
+              : String.raw`Step 3: Both base and altitude scale by $|k|$, so area scales by $k^2$: $S' = k^2 S$.`
+            : isBg
+              ? String.raw`Стъпка 4: В 3D основата расте с $k^2$, а височината с $|k|$, затова обемът расте с $|k|^3$: $V' = |k|^3 V$.`
+              : String.raw`Step 4: In 3D, base area scales by $k^2$ and height by $|k|$, so volume scales by $|k|^3$: $V' = |k|^3 V$.`;
+
+    const body = `
+      <rect x="24" y="22" width="336" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      <line x1="56" y1="176" x2="338" y2="176" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
+      <line x1="56" y1="176" x2="316" y2="48" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
+      <line x1="56" y1="176" x2="212" y2="44" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
+      <polygon points="134,110 186,176 186,112" fill="#eef4ff" stroke="#2563eb" stroke-width="2" />
+      ${
+        s >= 1
+          ? `<g${s === 1 ? ' class="mm-step-new"' : ''}>
+              <polygon points="212,44 316,176 316,48" fill="${s >= 2 ? '#fef3ec' : 'none'}" fill-opacity="0.55" stroke="#e06d38" stroke-width="2.4" />
+            </g>`
+          : ''
+      }
+      ${
+        s >= 2
+          ? `<g${s === 2 ? ' class="mm-step-new"' : ''}>
+              <text x="166" y="154" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">S</text>
+              <text x="278" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#c45624">k²·S</text>
+            </g>`
+          : ''
+      }
+      ${
+        s >= 3
+          ? `<g class="mm-step-new">
+              <rect x="246" y="54" width="60" height="24" rx="6" fill="#1c1e2a" />
+              <text x="276" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#86e3d3">V′=|k|³V</text>
+            </g>`
+          : ''
+      }
+      <circle cx="56" cy="176" r="4.5" fill="#1c1e2a" />
+      <text x="48" y="194" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#1c1e2a">O</text>
+
+      <rect x="380" y="22" width="332" height="184" rx="12" fill="#f7f8fa" stroke="#e3e6ed" />
+      ${stepBadge(396, 34, 300, [{ text: 'OA′ = k·OA,   OB′ = k·OB', size: 12 }], s === 0)}
+      ${s >= 1 ? stepBadge(396, 78, 300, [{ text: 'A′B′ = k·AB  ⇒  A′B′ = |k|·AB', size: 11.5 }], s === 1) : ''}
+      ${s >= 2 ? stepBadge(396, 122, 300, [{ text: 'S′ = ½(|k|c)(|k|h) = k²·S', size: 12 }], s === 2) : ''}
+      ${s >= 3 ? stepBadge(396, 166, 300, [{ text: 'V′ = α(k²B)(|k|H) = |k|³·V', size: 12 }], true, true) : ''}
+    `;
+    return { title, caption, svg: wrapSvg(title, body) };
+  }
+
   return null;
 }

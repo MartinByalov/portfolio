@@ -193,6 +193,31 @@ import {
   computeSolidNetsLab,
   computeParametricEqLab,
   computeDescriptiveStatsLab,
+  computeMatrixProductLab,
+  computeRepeatingDecimalLab,
+  computeAbsEqIneqLab,
+  computeExpLogIneqLab,
+  computeHomothetyScalingLab,
+  computePointLineAreaLab,
+  computeProbTreeLab,
+  computeMenelausCevaLab,
+  computeSequenceCauchyLab,
+  computeHessianLab,
+  computeArcLengthLab,
+  computeQuadraticResidueLab,
+  computeConfidenceTestLab,
+  computeCrossTripleSkewLab,
+  computeLinearOperatorLab,
+  computePowerSeriesRadiusLab,
+  computeJacobianImplicitLab,
+  computeSecondOrderOdeLab,
+  computePosetHasseLab,
+  computeKroneckerCapelliLab,
+  computeQuadricSurfacesLab,
+  computeTripleIntegralCoordsLab,
+  computeFluxDivergenceLab,
+  computeDiophantineMobiusLab,
+  computeCorrelationRegressionLab,
   evaluateSqrt2Approx,
   formatFactorizationLatex,
   gcd,
@@ -240,58 +265,58 @@ test('findNodeByPath, getParentPath, getAncestorPaths, and buildBreadcrumbs reso
 test('collectTimelineEvents returns lessons in chronological order and scopes to subtrees', () => {
   const root = buildTree(BRANCHES, LESSONS);
   const allEvents = collectTimelineEvents(root);
-  assert.equal(allEvents.length, 162);
+  assert.equal(allEvents.length, 187);
   assert.deepEqual(
     allEvents.map((e) => e.year),
-    [-20000, -2000, -1650, -600, -585, -585, -530, -500, -370, -350, -300, -298, -296, -295, -295, -290, -285, -280, -275, -240, -225, -222, -220, -220, -210, -200, -140, 60, 250, 400, 450, 625, 628, 820, 830, 1150, 1202, 1202, 1350, 1350, 1360, 1494, 1540, 1544, 1545, 1557, 1572, 1575, 1579, 1585, 1590, 1591, 1591, 1595, 1608, 1614, 1615, 1619, 1629, 1631, 1632, 1635, 1636, 1637, 1638, 1639, 1640, 1654, 1655, 1659, 1662, 1664, 1665, 1666, 1683, 1684, 1690, 1691, 1694, 1703, 1707, 1708, 1713, 1714, 1715, 1725, 1729, 1731, 1733, 1734, 1736, 1737, 1746, 1747, 1748, 1749, 1750, 1752, 1761, 1763, 1764, 1765, 1768, 1770, 1785, 1786, 1788, 1795, 1797, 1797, 1801, 1805, 1806, 1807, 1815, 1816, 1817, 1821, 1823, 1824, 1826, 1828, 1829, 1830, 1832, 1832, 1834, 1837, 1838, 1844, 1847, 1852, 1854, 1857, 1858, 1859, 1867, 1870, 1872, 1872, 1873, 1874, 1879, 1879, 1881, 1882, 1889, 1890, 1891, 1897, 1904, 1906, 1907, 1907, 1921, 1930, 1935, 1946, 1948, 1953, 1959, 1977]
+    [-20000, -2000, -1650, -600, -585, -585, -530, -500, -370, -350, -300, -298, -296, -295, -295, -290, -285, -280, -275, -240, -225, -222, -220, -220, -210, -200, -140, 60, 250, 400, 450, 625, 628, 820, 830, 1150, 1202, 1202, 1350, 1350, 1360, 1494, 1540, 1544, 1545, 1557, 1572, 1575, 1579, 1585, 1590, 1591, 1591, 1595, 1608, 1614, 1615, 1619, 1629, 1631, 1632, 1635, 1636, 1637, 1638, 1639, 1640, 1654, 1655, 1657, 1659, 1662, 1664, 1665, 1666, 1678, 1683, 1684, 1685, 1690, 1691, 1694, 1697, 1702, 1703, 1707, 1708, 1713, 1714, 1715, 1725, 1729, 1731, 1733, 1734, 1736, 1737, 1743, 1746, 1747, 1748, 1748, 1749, 1750, 1750, 1752, 1761, 1763, 1764, 1765, 1768, 1770, 1773, 1785, 1786, 1788, 1795, 1797, 1797, 1798, 1801, 1805, 1806, 1807, 1815, 1816, 1817, 1821, 1823, 1824, 1826, 1826, 1827, 1828, 1829, 1830, 1831, 1832, 1832, 1832, 1834, 1837, 1838, 1841, 1841, 1844, 1844, 1844, 1847, 1852, 1854, 1857, 1858, 1858, 1859, 1861, 1865, 1867, 1870, 1872, 1872, 1873, 1874, 1879, 1879, 1881, 1881, 1882, 1889, 1890, 1891, 1895, 1897, 1904, 1906, 1907, 1907, 1921, 1926, 1930, 1935, 1937, 1946, 1948, 1953, 1959, 1977]
   );
 
   const arithmetic = findNodeByPath(root, 'mathematics/arithmetic');
   const arithmeticEvents = collectTimelineEvents(arithmetic);
-  assert.equal(arithmeticEvents.length, 35);
+  assert.equal(arithmeticEvents.length, 36);
   assert.deepEqual(
     arithmeticEvents.map((e) => e.year),
-    [-20000, -2000, -1650, -500, -370, -300, -295, -285, -240, -220, -200, 625, 628, 1150, 1202, 1360, 1494, 1544, 1557, 1585, 1595, 1614, 1637, 1662, 1664, 1683, 1703, 1737, 1795, 1801, 1806, 1816, 1829, 1872, 1889]
+    [-20000, -2000, -1650, -500, -370, -300, -295, -285, -240, -220, -200, 625, 628, 1150, 1202, 1360, 1494, 1544, 1557, 1585, 1595, 1614, 1637, 1662, 1664, 1683, 1685, 1703, 1737, 1795, 1801, 1806, 1816, 1829, 1872, 1889]
   );
 
   const geometry = findNodeByPath(root, 'mathematics/geometry');
   const geometryEvents = collectTimelineEvents(geometry);
-  assert.equal(geometryEvents.length, 35);
+  assert.equal(geometryEvents.length, 40);
   assert.deepEqual(
     geometryEvents.map((e) => e.year),
-    [-600, -585, -585, -530, -298, -296, -295, -290, -280, -275, -225, -222, -220, -210, -140, 60, 450, 1579, 1619, 1636, 1638, 1639, 1694, 1714, 1725, 1729, 1731, 1746, 1749, 1761, 1765, 1797, 1826, 1872, 1881]
+    [-600, -585, -585, -530, -298, -296, -295, -290, -280, -275, -225, -222, -220, -210, -140, 60, 450, 1579, 1619, 1636, 1638, 1639, 1678, 1694, 1714, 1725, 1729, 1731, 1746, 1748, 1749, 1761, 1765, 1797, 1826, 1827, 1861, 1872, 1881, 1881]
   );
 
   const algebra = findNodeByPath(root, 'mathematics/algebra');
   const algebraEvents = collectTimelineEvents(algebra);
-  assert.equal(algebraEvents.length, 28);
+  assert.equal(algebraEvents.length, 33);
   assert.deepEqual(
     algebraEvents.map((e) => e.year),
-    [250, 820, 830, 1350, 1540, 1545, 1572, 1590, 1591, 1591, 1608, 1615, 1631, 1632, 1659, 1707, 1747, 1750, 1764, 1785, 1805, 1844, 1852, 1858, 1873, 1879, 1904, 1907]
+    [250, 820, 830, 1350, 1540, 1545, 1572, 1590, 1591, 1591, 1608, 1615, 1631, 1632, 1659, 1697, 1707, 1747, 1750, 1750, 1764, 1785, 1805, 1841, 1844, 1844, 1852, 1858, 1858, 1873, 1879, 1904, 1907]
   );
 
   const combinatorics = findNodeByPath(root, 'mathematics/combinatorics');
   const combinatoricsEvents = collectTimelineEvents(combinatorics);
-  assert.equal(combinatoricsEvents.length, 15);
+  assert.equal(combinatoricsEvents.length, 18);
   assert.deepEqual(
     combinatoricsEvents.map((e) => e.year),
-    [1202, 1654, 1655, 1665, 1708, 1713, 1733, 1763, 1786, 1834, 1837, 1838, 1867, 1906, 1930]
+    [1202, 1654, 1655, 1657, 1665, 1708, 1713, 1733, 1763, 1786, 1834, 1837, 1838, 1867, 1895, 1906, 1930, 1937]
   );
 
   const analysis = findNodeByPath(root, 'mathematics/analysis');
   const analysisEvents = collectTimelineEvents(analysis);
-  assert.equal(analysisEvents.length, 19);
+  assert.equal(analysisEvents.length, 27);
   assert.deepEqual(
     analysisEvents.map((e) => e.year),
-    [1350, 1629, 1635, 1666, 1684, 1690, 1691, 1715, 1734, 1748, 1768, 1788, 1797, 1807, 1817, 1821, 1823, 1828, 1907]
+    [1350, 1629, 1635, 1666, 1684, 1690, 1691, 1702, 1715, 1734, 1743, 1748, 1768, 1773, 1788, 1797, 1807, 1817, 1821, 1823, 1826, 1828, 1831, 1841, 1844, 1865, 1907]
   );
 
   const discrete = findNodeByPath(root, 'mathematics/discrete');
   const discreteEvents = collectTimelineEvents(discrete);
-  assert.equal(discreteEvents.length, 19);
+  assert.equal(discreteEvents.length, 22);
   assert.deepEqual(
     discreteEvents.map((e) => e.year),
-    [-350, 400, 1575, 1640, 1736, 1752, 1847, 1857, 1859, 1874, 1879, 1890, 1891, 1935, 1946, 1948, 1953, 1959, 1977]
+    [-350, 400, 1575, 1640, 1736, 1752, 1798, 1832, 1847, 1857, 1859, 1874, 1879, 1890, 1891, 1926, 1935, 1946, 1948, 1953, 1959, 1977]
   );
 
   const absAlg = findNodeByPath(root, 'mathematics/abstract-algebra');
@@ -328,6 +353,7 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/arithmetic/rational/fraction-operations-and-word-problems',
     'mathematics/arithmetic/rational/decimals-and-percentages',
     'mathematics/arithmetic/rational/decimal-operations-and-place-value-shifts',
+    'mathematics/arithmetic/rational/repeating-decimals-and-rational-conversions',
     'mathematics/arithmetic/rational/ratios-and-proportions',
     'mathematics/arithmetic/rational/direct-and-inverse-proportionality',
     'mathematics/arithmetic/rational/percentages-and-means',
@@ -359,15 +385,20 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/geometry/euclidean/thales-theorem-and-midsegment',
     'mathematics/geometry/euclidean/similar-triangles',
     'mathematics/geometry/euclidean/angle-bisector-theorem-and-triangle-ratios',
+    'mathematics/geometry/euclidean/homothety-and-area-volume-scaling',
+    'mathematics/geometry/euclidean/menelaus-and-ceva-theorems',
     'mathematics/geometry/euclidean/solid-geometry-and-volumes',
     'mathematics/geometry/euclidean/prisms-pyramids-and-solids-of-revolution',
     'mathematics/geometry/euclidean/geometric-transformations-and-isometries',
     'mathematics/geometry/analytic/coordinate-plane',
     'mathematics/geometry/analytic/line-equation',
+    'mathematics/geometry/analytic/distance-point-to-line-and-coordinate-triangles',
     'mathematics/geometry/analytic/circle-equation',
     'mathematics/geometry/analytic/vectors-in-the-plane',
     'mathematics/geometry/analytic/conic-sections',
     'mathematics/geometry/analytic/analytic-geometry-3d',
+    'mathematics/geometry/analytic/cross-product-triple-product-and-skew-lines',
+    'mathematics/geometry/analytic/quadric-surfaces-and-canonical-equations',
     'mathematics/geometry/analytic/polar-coordinates-and-parametric-curves',
     'mathematics/geometry/trigonometry/sine-and-cosine',
     'mathematics/geometry/trigonometry/unit-circle-radians-and-reduction-formulas',
@@ -380,6 +411,7 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/algebra/elementary/linear-equations',
     'mathematics/algebra/elementary/linear-inequalities-and-intervals',
     'mathematics/algebra/elementary/linear-functions-and-graphs',
+    'mathematics/algebra/elementary/absolute-value-equations-and-inequalities',
     'mathematics/algebra/elementary/polynomials-and-identities',
     'mathematics/algebra/elementary/factoring-and-rational-expressions',
     'mathematics/algebra/elementary/word-problems-and-modeling',
@@ -395,10 +427,14 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/algebra/elementary/rational-and-radical-equations',
     'mathematics/algebra/elementary/sequences-and-progressions',
     'mathematics/algebra/elementary/exponential-and-logarithmic-equations',
+    'mathematics/algebra/elementary/exponential-and-logarithmic-functions-and-inequalities',
     'mathematics/algebra/elementary/complex-numbers',
     'mathematics/algebra/linear/matrices/vector-spaces-and-linear-independence',
+    'mathematics/algebra/linear/matrices/matrix-multiplication-and-linear-transformations',
     'mathematics/algebra/linear/matrices/determinants-and-inverses',
     'mathematics/algebra/linear/matrices/rank',
+    'mathematics/algebra/linear/matrices/cramers-rule-and-kronecker-capelli-theorem',
+    'mathematics/algebra/linear/matrices/linear-operators-kernel-image-and-change-of-basis',
     'mathematics/algebra/linear/matrices/eigenvalues-and-eigenvectors',
     'mathematics/algebra/linear/matrices/orthogonality-and-gram-schmidt',
     'mathematics/algebra/linear/matrices/quadratic-forms-and-sylvester',
@@ -413,16 +449,21 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/combinatorics/counting-methods/ramsey-theory-and-pigeonhole-graphs',
     'mathematics/combinatorics/probability/descriptive-statistics-charts-and-averages',
     'mathematics/combinatorics/probability/classical-probability',
+    'mathematics/combinatorics/probability/probability-trees-and-independent-events',
     'mathematics/combinatorics/probability/conditional-probability-and-bayes',
     'mathematics/combinatorics/probability/random-variables-and-binomial-distribution',
     'mathematics/combinatorics/probability/normal-distribution-and-central-limit',
     'mathematics/combinatorics/probability/law-of-large-numbers-and-statistics',
+    'mathematics/combinatorics/probability/confidence-intervals-and-hypothesis-testing',
+    'mathematics/combinatorics/probability/covariance-correlation-and-linear-regression',
     'mathematics/combinatorics/probability/markov-chains-and-stationary-distributions',
     'mathematics/combinatorics/probability/poisson-distribution-and-rare-events',
     'mathematics/analysis/functions/functions-and-graphs',
+    'mathematics/analysis/functions/sequences-bolzano-weierstrass-and-cauchy',
     'mathematics/analysis/functions/limits-and-continuity',
     'mathematics/analysis/functions/asymptotes-and-limits-at-infinity',
     'mathematics/analysis/functions/infinite-series-and-convergence',
+    'mathematics/analysis/functions/power-series-radius-and-uniform-convergence',
     'mathematics/analysis/functions/fourier-series-and-harmonics',
     'mathematics/analysis/differential/derivatives',
     'mathematics/analysis/differential/differentiation-rules-and-chain-rule',
@@ -430,16 +471,23 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/analysis/differential/mean-value-theorem-and-lhopital',
     'mathematics/analysis/differential/taylor-series-and-approximations',
     'mathematics/analysis/differential/multivariable-calculus-and-gradients',
+    'mathematics/analysis/differential/multivariable-extrema-and-hessian',
+    'mathematics/analysis/differential/jacobian-and-implicit-function-theorem',
     'mathematics/analysis/differential/lagrange-multipliers-and-constrained-optimization',
     'mathematics/analysis/integral/definite-integrals',
     'mathematics/analysis/integral/indefinite-integrals-and-techniques',
+    'mathematics/analysis/integral/rational-integrals-and-arc-length',
     'mathematics/analysis/integral/applications-of-integrals-and-volumes',
     'mathematics/analysis/integral/improper-integrals-and-convergence',
     'mathematics/analysis/integral/ordinary-differential-equations',
+    'mathematics/analysis/integral/second-order-linear-odes-and-characteristic-equation',
     'mathematics/analysis/integral/line-integrals-and-greens-theorem',
     'mathematics/analysis/integral/double-integrals-and-fubini-theorem',
+    'mathematics/analysis/integral/triple-integrals-cylindrical-and-spherical-coordinates',
+    'mathematics/analysis/integral/surface-integrals-stokes-and-divergence-theorems',
     'mathematics/discrete/logic-and-sets/propositional-logic-and-de-morgan',
     'mathematics/discrete/logic-and-sets/sets-relations-and-functions',
+    'mathematics/discrete/logic-and-sets/equivalence-relations-partial-orders-and-hasse-diagrams',
     'mathematics/discrete/logic-and-sets/mathematical-induction',
     'mathematics/discrete/logic-and-sets/proof-techniques-contradiction',
     'mathematics/discrete/logic-and-sets/countability-and-cantor-diagonal',
@@ -453,6 +501,8 @@ test('getPrevLesson and getNextLesson traverse lessons in tree order', () => {
     'mathematics/discrete/graph-theory/eulerian-and-hamiltonian-paths',
     'mathematics/discrete/number-theory-and-algorithms/chinese-remainder-theorem',
     'mathematics/discrete/number-theory-and-algorithms/fermats-little-theorem',
+    'mathematics/discrete/number-theory-and-algorithms/wilson-theorem-and-quadratic-residues',
+    'mathematics/discrete/number-theory-and-algorithms/linear-diophantine-equations-and-mobius-inversion',
     'mathematics/discrete/number-theory-and-algorithms/algorithmic-complexity-and-binary-search',
     'mathematics/discrete/number-theory-and-algorithms/euler-totient-and-rsa',
     'mathematics/discrete/number-theory-and-algorithms/dynamic-programming-and-divide-and-conquer',
@@ -1778,6 +1828,285 @@ test('math-labs pure helpers compute gcd, prime factorization, sieve, triangle g
   assert.equal(stOut.median, 5);
   assert.equal(stOut.hasOutlier, true);
   assert.equal(stOut.deviationSum, 0);
+
+  const mpNo = computeMatrixProductLab([0, -1, 1, 0], [1, 0, 0, -1]);
+  assert.deepEqual(mpNo.AB, [0, 1, 1, 0]);
+  assert.deepEqual(mpNo.BA, [0, -1, -1, 0]);
+  assert.equal(mpNo.commute, false);
+  assert.equal(mpNo.detAB, mpNo.detA * mpNo.detB);
+  const mpYes = computeMatrixProductLab([0, -1, 1, 0], [1, -1, 1, 1]);
+  assert.deepEqual(mpYes.AB, [-1, -1, 1, -1]);
+  assert.equal(mpYes.commute, true);
+  const mpClamp = computeMatrixProductLab([9, 'x', -9, 1.4], null);
+  assert.deepEqual(mpClamp.A, [3, -1, -3, 1]);
+  assert.deepEqual(mpClamp.B, [1, 0, 0, -1]);
+
+  // Batch 12 foundational math pure helpers
+  const repFin = computeRepeatingDecimalLab(3, 8);
+  assert.equal(repFin.kind, 'terminating');
+  assert.equal(repFin.decimalStr, '0.375');
+  const repPure = computeRepeatingDecimalLab(1, 7);
+  assert.equal(repPure.kind, 'pure-repeating');
+  assert.equal(repPure.period, '142857');
+  const repMix = computeRepeatingDecimalLab(5, 12);
+  assert.equal(repMix.kind, 'mixed-repeating');
+  assert.equal(repMix.prePeriod, '41');
+  assert.equal(repMix.period, '6');
+
+  const absInt = computeAbsEqIneqLab(2, 3, '<=');
+  assert.equal(absInt.kind, 'closed-interval');
+  assert.equal(absInt.left, -1);
+  assert.equal(absInt.right, 5);
+  const absTrap = computeAbsEqIneqLab(0, -2, '<');
+  assert.equal(absTrap.kind, 'empty');
+  const absAll = computeAbsEqIneqLab(1, -1, '>');
+  assert.equal(absAll.kind, 'all-real');
+
+  const expIneqInc = computeExpLogIneqLab(2, 3);
+  assert.equal(expIneqInc.isIncreasing, true);
+  assert.equal(expIneqInc.flipsSign, false);
+  assert.equal(expIneqInc.thresholdY, 8);
+  const expIneqDec = computeExpLogIneqLab(0.5, 2);
+  assert.equal(expIneqDec.isIncreasing, false);
+  assert.equal(expIneqDec.flipsSign, true);
+  assert.equal(expIneqDec.thresholdY, 0.25);
+
+  const homPos = computeHomothetyScalingLab(2, 12, 27);
+  assert.equal(homPos.areaScale, 4);
+  assert.equal(homPos.volScale, 8);
+  assert.equal(homPos.scaledArea, 48);
+  assert.equal(homPos.scaledVol, 216);
+  const homNeg = computeHomothetyScalingLab(-1.5, 10, 8);
+  assert.equal(homNeg.isInverted, true);
+  assert.equal(homNeg.scaledArea, 22.5);
+  assert.equal(homNeg.scaledVol, 27);
+
+  const pla = computePointLineAreaLab(3, -4, -2, 4, 5);
+  assert.equal(pla.norm, 5);
+  assert.equal(pla.distance, 2);
+  assert.ok(Math.abs(pla.hx - 5.2) < 1e-6);
+  assert.ok(Math.abs(pla.hy - 3.4) < 1e-6);
+  assert.ok(Math.abs(pla.shoelaceArea - 4) < 1e-6);
+  const plaOn = computePointLineAreaLab(2, -1, -3, 2, 1);
+  assert.equal(plaOn.onLine, true);
+  assert.equal(plaOn.distance, 0);
+
+  const pNoRepl = computeProbTreeLab(4, 6, false);
+  assert.ok(Math.abs(pNoRepl.pRR - 12 / 90) < 1e-9);
+  assert.ok(Math.abs(pNoRepl.pDiff - 48 / 90) < 1e-9);
+  assert.ok(Math.abs(pNoRepl.totalSum - 1) < 1e-9);
+  const pRepl = computeProbTreeLab(4, 6, true);
+  assert.ok(Math.abs(pRepl.pRR - 0.16) < 1e-9);
+  assert.ok(Math.abs(pRepl.pDiff - 0.48) < 1e-9);
+
+  // Batch 13 FMI foundational labs
+  const mcCeva = computeMenelausCevaLab('ceva', 0.5, 0.8);
+  assert.equal(mcCeva.mode, 'ceva');
+  assert.ok(Math.abs(mcCeva.r3 - 2.5) < 1e-6);
+  assert.ok(Math.abs(mcCeva.product - 1) < 1e-3);
+  assert.ok(mcCeva.O !== null);
+  const mcMen = computeMenelausCevaLab('menelaus', 0.5, 3);
+  assert.equal(mcMen.mode, 'menelaus');
+  assert.equal(mcMen.O, null);
+  assert.ok(Math.abs(mcMen.product - 1) < 1e-3);
+
+  const seqMono = computeSequenceCauchyLab('monotone', 0.2);
+  assert.equal(seqMono.converges, true);
+  assert.equal(seqMono.isCauchy, true);
+  assert.equal(seqMono.limit, 2);
+  assert.equal(seqMono.thresholdN, 33);
+  const seqOsc = computeSequenceCauchyLab('oscillating', 0.2);
+  assert.equal(seqOsc.converges, false);
+  assert.equal(seqOsc.isBounded, true);
+  assert.deepEqual(seqOsc.subLimits, [-1, 1]);
+  const seqHarm = computeSequenceCauchyLab('harmonic', 0.2);
+  assert.equal(seqHarm.isBounded, false);
+  assert.ok(seqHarm.cauchyGap > 0.5);
+
+  const hesMin = computeHessianLab(4, 1, 3);
+  assert.equal(hesMin.det, 11);
+  assert.equal(hesMin.kind, 'min');
+  const hesMax = computeHessianLab(-3, 1, -4);
+  assert.equal(hesMax.det, 11);
+  assert.equal(hesMax.kind, 'max');
+  const hesSad = computeHessianLab(2, 3, 1);
+  assert.equal(hesSad.det, -7);
+  assert.equal(hesSad.kind, 'saddle');
+  const hesDeg = computeHessianLab(2, 2, 2);
+  assert.equal(hesDeg.det, 0);
+  assert.equal(hesDeg.kind, 'degenerate');
+
+  const arcSemi = computeArcLengthLab('semicubic', 12);
+  assert.ok(Math.abs(arcSemi.exactLength - 14 / 3) < 1e-3);
+  assert.ok(arcSemi.polyLength <= arcSemi.exactLength + 1e-6);
+  assert.ok(arcSemi.coveragePct > 99);
+  const arcSine = computeArcLengthLab('sine', 12);
+  assert.ok(arcSine.exactLength > 3.8 && arcSine.exactLength < 3.85);
+
+  const qr11 = computeQuadraticResidueLab(11, 3);
+  assert.deepEqual(qr11.residues, [1, 3, 4, 5, 9]);
+  assert.equal(qr11.legendre, 1);
+  assert.deepEqual(qr11.roots, [5, 6]);
+  assert.equal(qr11.wilsonFactMod, 10);
+  assert.equal(qr11.negOneLegendre, -1);
+  const qr13 = computeQuadraticResidueLab(13, 12);
+  assert.equal(qr13.legendre, 1);
+  assert.equal(qr13.negOneLegendre, 1);
+  assert.equal(qr13.wilsonFactMod, 12);
+
+  const ciRej = computeConfidenceTestLab(52, 50, 10, 100, 95);
+  assert.equal(ciRej.se, 1);
+  assert.equal(ciRej.zScore, 2);
+  assert.equal(ciRej.rejectNull, true);
+  assert.equal(ciRej.mu0Inside, false);
+  assert.ok(ciRej.pValue > 0.04 && ciRej.pValue < 0.05);
+  const ciKeep = computeConfidenceTestLab(51.5, 50, 10, 100, 95);
+  assert.equal(ciKeep.rejectNull, false);
+  assert.equal(ciKeep.mu0Inside, true);
+
+  // Batch 14 FMI foundational labs
+  const ctsOrtho = computeCrossTripleSkewLab(90, 3);
+  assert.equal(ctsOrtho.baseArea, 4);
+  assert.equal(ctsOrtho.volume, 12);
+  assert.equal(ctsOrtho.tetVolume, 2);
+  assert.equal(ctsOrtho.distance, 3);
+  assert.equal(ctsOrtho.intersects, false);
+  const ctsInt = computeCrossTripleSkewLab(45, 0);
+  assert.equal(ctsInt.volume, 0);
+  assert.equal(ctsInt.intersects, true);
+
+  const linSym = computeLinearOperatorLab('sym', 'eigen');
+  assert.equal(linSym.rank, 2);
+  assert.equal(linSym.nullity, 0);
+  assert.equal(linSym.detA, 3);
+  assert.equal(linSym.detAprime, 3);
+  assert.equal(linSym.traceA, 4);
+  assert.equal(linSym.traceAprime, 4);
+  assert.deepEqual(linSym.Aprime, [[3, 0], [0, 1]]);
+  const linProj = computeLinearOperatorLab('proj', 'std');
+  assert.equal(linProj.rank, 1);
+  assert.equal(linProj.nullity, 1);
+  assert.equal(linProj.detA, 0);
+  assert.ok(Array.isArray(linProj.kerVec));
+
+  const psGeom = computePowerSeriesRadiusLab('geom', 8, 0.5);
+  assert.equal(psGeom.radius, 1);
+  assert.equal(psGeom.inside, true);
+  assert.equal(psGeom.exactVal, 2);
+  assert.ok(psGeom.error < 0.01);
+  const psGeomOut = computePowerSeriesRadiusLab('geom', 6, 1.5);
+  assert.equal(psGeomOut.inside, false);
+  assert.equal(psGeomOut.exactVal, null);
+  const psExp = computePowerSeriesRadiusLab('exp', 10, 1);
+  assert.equal(psExp.radius, Infinity);
+  assert.equal(psExp.inside, true);
+  assert.ok(psExp.error < 1e-4);
+
+  const jacCircle = computeJacobianImplicitLab('circle', 45);
+  assert.equal(jacCircle.isVertical, false);
+  assert.ok(Math.abs(jacCircle.slope - -1) < 1e-3);
+  assert.equal(jacCircle.polarJacobian, 2);
+  const jacVert = computeJacobianImplicitLab('circle', 0);
+  assert.equal(jacVert.isVertical, true);
+  assert.equal(jacVert.slope, null);
+
+  const odeUnder = computeSecondOrderOdeLab(1, 4);
+  assert.equal(odeUnder.regime, 'underdamped');
+  assert.equal(odeUnder.stable, true);
+  assert.ok(odeUnder.disc < 0);
+  const odeCrit = computeSecondOrderOdeLab(4, 4);
+  assert.equal(odeCrit.regime, 'critical');
+  assert.equal(odeCrit.r1.re, -2);
+  const odeOver = computeSecondOrderOdeLab(5, 4);
+  assert.equal(odeOver.regime, 'overdamped');
+  assert.equal(odeOver.r1.re, -1);
+  assert.equal(odeOver.r2.re, -4);
+  const odeUndamp = computeSecondOrderOdeLab(0, 4);
+  assert.equal(odeUndamp.regime, 'undamped');
+  assert.equal(odeUndamp.stable, false);
+
+  const poset12 = computePosetHasseLab(12, 4, 6);
+  assert.deepEqual(poset12.divisors, [1, 2, 3, 4, 6, 12]);
+  assert.equal(poset12.infVal, 2);
+  assert.equal(poset12.supVal, 12);
+  assert.equal(poset12.comparable, false);
+  assert.equal(poset12.coverEdges.length, 7);
+  const posetComp = computePosetHasseLab(12, 2, 6);
+  assert.equal(posetComp.comparable, true);
+  assert.equal(posetComp.infVal, 2);
+  assert.equal(posetComp.supVal, 6);
+
+  // Batch 15 FMI foundational labs
+  const kcUnique = computeKroneckerCapelliLab(1, 6);
+  assert.equal(kcUnique.status, 'unique');
+  assert.equal(kcUnique.det, -3);
+  assert.equal(kcUnique.rankA, 2);
+  assert.equal(kcUnique.rankAug, 2);
+  assert.equal(kcUnique.x, 3);
+  assert.equal(kcUnique.y, 0);
+  const kcInf = computeKroneckerCapelliLab(4, 6);
+  assert.equal(kcInf.status, 'infinite');
+  assert.equal(kcInf.rankA, 1);
+  assert.equal(kcInf.rankAug, 1);
+  assert.equal(kcInf.freeParams, 1);
+  const kcIncons = computeKroneckerCapelliLab(4, 10);
+  assert.equal(kcIncons.status, 'inconsistent');
+  assert.equal(kcIncons.rankA, 1);
+  assert.equal(kcIncons.rankAug, 2);
+
+  const qHyp1 = computeQuadricSurfacesLab('hyperboloid1', 0);
+  assert.equal(qHyp1.sectionType, 'ellipse');
+  assert.equal(qHyp1.ruled, true);
+  assert.equal(qHyp1.rx, 1.2);
+  const qHyp2Empty = computeQuadricSurfacesLab('hyperboloid2', 0);
+  assert.equal(qHyp2Empty.sectionType, 'empty');
+  assert.equal(qHyp2Empty.ruled, false);
+  const qSaddleZero = computeQuadricSurfacesLab('hyperbolic_paraboloid', 0);
+  assert.equal(qSaddleZero.sectionType, 'lines');
+  assert.equal(qSaddleZero.ruled, true);
+
+  const tiCyl = computeTripleIntegralCoordsLab('cylinder', 2, 3);
+  assert.equal(tiCyl.coordSystem, 'cylindrical');
+  assert.equal(tiCyl.coeffPi, 12);
+  const tiCone = computeTripleIntegralCoordsLab('cone', 3, 4);
+  assert.equal(tiCone.coeffPi, 12);
+  const tiSphere = computeTripleIntegralCoordsLab('sphere', 3, 3);
+  assert.equal(tiSphere.coordSystem, 'spherical');
+  assert.equal(tiSphere.coeffPi, 36);
+
+  const fdRadial = computeFluxDivergenceLab('radial', 2);
+  assert.equal(fdRadial.divVal, 3);
+  assert.equal(fdRadial.curlZ, 0);
+  assert.equal(fdRadial.fluxCoeffPi, 32);
+  assert.equal(fdRadial.circulationCoeffPi, 0);
+  const fdRot = computeFluxDivergenceLab('rotational', 2);
+  assert.equal(fdRot.divVal, 0);
+  assert.equal(fdRot.curlZ, 2);
+  assert.equal(fdRot.fluxCoeffPi, 0);
+  assert.equal(fdRot.circulationCoeffPi, 8);
+
+  const dmSolve = computeDiophantineMobiusLab(15, 10, 25, 12);
+  assert.equal(dmSolve.g, 5);
+  assert.equal(dmSolve.solvable, true);
+  assert.equal(15 * dmSolve.x0 + 10 * dmSolve.y0, 25);
+  assert.equal(dmSolve.tau, 6);
+  assert.equal(dmSolve.sigma, 28);
+  assert.equal(dmSolve.muN, 0);
+  assert.equal(dmSolve.phiN, 4);
+  assert.equal(dmSolve.muSum, 0);
+  assert.equal(dmSolve.phiSum, 12);
+  const dmNo = computeDiophantineMobiusLab(6, 9, 10, 1);
+  assert.equal(dmNo.solvable, false);
+  assert.equal(dmNo.muSum, 1);
+
+  const crPos = computeCorrelationRegressionLab('strong_pos', 0);
+  assert.equal(crPos.r, 1);
+  assert.equal(crPos.rSquared, 1);
+  assert.equal(crPos.slope, 0.8);
+  assert.equal(crPos.sse, 0);
+  const crZero = computeCorrelationRegressionLab('parabola_zero', 0);
+  assert.equal(crZero.r, 0);
+  assert.equal(crZero.slope, 0);
 });
 
 test('progressive mind map expansion, visible ancestor lookup, and canvas fit transform scale cleanly', () => {
@@ -2150,9 +2479,81 @@ test('full-knowledge search indexes theorems, lemmas, concepts, properties, less
 
   const statHits = searchMathIndex(index, 'Плейфеър', 'bg', 10);
   assert.ok(statHits.some((h) => h.path.includes('descriptive-statistics-charts-and-averages')));
+
+  const repHits = searchMathIndex(index, 'периодични десетични', 'bg', 10);
+  assert.ok(repHits.some((h) => h.path.includes('repeating-decimals-and-rational-conversions')));
+
+  const absIneqHits = searchMathIndex(index, 'Вайерщрас', 'bg', 10);
+  assert.ok(absIneqHits.some((h) => h.path.includes('absolute-value-equations-and-inequalities')));
+
+  const expLogHits = searchMathIndex(index, 'показателни неравенства', 'bg', 10);
+  assert.ok(expLogHits.some((h) => h.path.includes('exponential-and-logarithmic-functions-and-inequalities')));
+
+  const homHits = searchMathIndex(index, 'хомотетия', 'bg', 10);
+  assert.ok(homHits.some((h) => h.path.includes('homothety-and-area-volume-scaling')));
+
+  const hesseHits = searchMathIndex(index, 'Хесе', 'bg', 10);
+  assert.ok(hesseHits.some((h) => h.path.includes('distance-point-to-line-and-coordinate-triangles')));
+
+  const ptreeHits = searchMathIndex(index, 'дървета на вероятностите', 'bg', 10);
+  assert.ok(ptreeHits.some((h) => h.path.includes('probability-trees-and-independent-events')));
+
+  const cevaHits = searchMathIndex(index, 'Чева', 'bg', 10);
+  assert.ok(cevaHits.some((h) => h.path.includes('menelaus-and-ceva-theorems')));
+
+  const bwHits = searchMathIndex(index, 'Болцано-Вайерщрас', 'bg', 10);
+  assert.ok(bwHits.some((h) => h.path.includes('sequences-bolzano-weierstrass-and-cauchy')));
+
+  const hessHits = searchMathIndex(index, 'хесиан', 'bg', 10);
+  assert.ok(hessHits.some((h) => h.path.includes('multivariable-extrema-and-hessian')));
+
+  const arcLenHits = searchMathIndex(index, 'дължина на дъга', 'bg', 10);
+  assert.ok(arcLenHits.some((h) => h.path.includes('rational-integrals-and-arc-length')));
+
+  const wilsHits = searchMathIndex(index, 'Уилсън', 'bg', 10);
+  assert.ok(wilsHits.some((h) => h.path.includes('wilson-theorem-and-quadratic-residues')));
+
+  const confHits = searchMathIndex(index, 'доверителен интервал', 'bg', 10);
+  assert.ok(confHits.some((h) => h.path.includes('confidence-intervals-and-hypothesis-testing')));
+
+  const skewHits = searchMathIndex(index, 'кръстосани прави', 'bg', 10);
+  assert.ok(skewHits.some((h) => h.path.includes('cross-product-triple-product-and-skew-lines')));
+
+  const opHits = searchMathIndex(index, 'смяна на базиса', 'bg', 10);
+  assert.ok(opHits.some((h) => h.path.includes('linear-operators-kernel-image-and-change-of-basis')));
+
+  const pserHits = searchMathIndex(index, 'радиус на сходимост', 'bg', 10);
+  assert.ok(pserHits.some((h) => h.path.includes('power-series-radius-and-uniform-convergence')));
+
+  const jacHits = searchMathIndex(index, 'Якобиан', 'bg', 10);
+  assert.ok(jacHits.some((h) => h.path.includes('jacobian-and-implicit-function-theorem')));
+
+  const ode2Hits = searchMathIndex(index, 'характеристично уравнение', 'bg', 10);
+  assert.ok(ode2Hits.some((h) => h.path.includes('second-order-linear-odes-and-characteristic-equation')));
+
+  const hasseHits = searchMathIndex(index, 'Хасе', 'bg', 10);
+  assert.ok(hasseHits.some((h) => h.path.includes('equivalence-relations-partial-orders-and-hasse-diagrams')));
+
+  const kcHits = searchMathIndex(index, 'Кронекер', 'bg', 10);
+  assert.ok(kcHits.some((h) => h.path.includes('cramers-rule-and-kronecker-capelli-theorem')));
+
+  const quadHits = searchMathIndex(index, 'хиперболоид', 'bg', 10);
+  assert.ok(quadHits.some((h) => h.path.includes('quadric-surfaces-and-canonical-equations')));
+
+  const triHits = searchMathIndex(index, 'сферични координати', 'bg', 10);
+  assert.ok(triHits.some((h) => h.path.includes('triple-integrals-cylindrical-and-spherical-coordinates')));
+
+  const ostrHits = searchMathIndex(index, 'Остроградски', 'bg', 10);
+  assert.ok(ostrHits.some((h) => h.path.includes('surface-integrals-stokes-and-divergence-theorems')));
+
+  const mobHits = searchMathIndex(index, 'Мьобиус', 'bg', 10);
+  assert.ok(mobHits.some((h) => h.path.includes('linear-diophantine-equations-and-mobius-inversion')));
+
+  const pearsonHits = searchMathIndex(index, 'Пиърсън', 'bg', 10);
+  assert.ok(pearsonHits.some((h) => h.path.includes('covariance-correlation-and-linear-regression')));
 });
 
-test('visual-engine helpers and all 162 lesson animations run cleanly in BG and EN without errors', () => {
+test('visual-engine helpers and all 187 lesson animations run cleanly in BG and EN without errors', () => {
   assert.equal(clamp01(-0.5), 0);
   assert.equal(clamp01(0.42), 0.42);
   assert.equal(clamp01(2.1), 1);
@@ -2213,7 +2614,7 @@ test('visual-engine helpers and all 162 lesson animations run cleanly in BG and 
   };
 
   const lessonIds = Object.values(LESSONS).map((l) => l.meta.id);
-  assert.equal(lessonIds.length, 162);
+  assert.equal(lessonIds.length, 187);
 
   const helpers = createDrawHelpers(createMockCtx(), 720, 340);
   const timestamps = [0, 0.35, 0.75, 1];
@@ -2292,7 +2693,7 @@ test('formatSvgPrimes and formatHtmlPrimes upgrade primes cleanly and cover all 
 
 test('step-synchronized proof diagrams build progressively across all 4 steps in BG and EN with clean prime formatting', () => {
   const stepIds = getStepProofLessonIds();
-  assert.equal(stepIds.length, 46, `Expected 46 progressive step-proof lessons, saw ${stepIds.length}`);
+  assert.equal(stepIds.length, 70, `Expected 70 progressive step-proof lessons, saw ${stepIds.length}`);
 
   const lessonIdSet = new Set(Object.values(LESSONS).map((l) => l.meta.id));
   for (const id of stepIds) {
@@ -2370,6 +2771,30 @@ test('inline worked example and exercise solution diagrams render cleanly with f
     'prisms-pyramids-and-solids-of-revolution',
     'parametric-linear-and-quadratic-equations',
     'descriptive-statistics-charts-and-averages',
+    'repeating-decimals-and-rational-conversions',
+    'absolute-value-equations-and-inequalities',
+    'exponential-and-logarithmic-functions-and-inequalities',
+    'homothety-and-area-volume-scaling',
+    'distance-point-to-line-and-coordinate-triangles',
+    'probability-trees-and-independent-events',
+    'menelaus-and-ceva-theorems',
+    'sequences-bolzano-weierstrass-and-cauchy',
+    'multivariable-extrema-and-hessian',
+    'rational-integrals-and-arc-length',
+    'wilson-theorem-and-quadratic-residues',
+    'confidence-intervals-and-hypothesis-testing',
+    'cross-product-triple-product-and-skew-lines',
+    'linear-operators-kernel-image-and-change-of-basis',
+    'power-series-radius-and-uniform-convergence',
+    'jacobian-and-implicit-function-theorem',
+    'second-order-linear-odes-and-characteristic-equation',
+    'equivalence-relations-partial-orders-and-hasse-diagrams',
+    'cramers-rule-and-kronecker-capelli-theorem',
+    'quadric-surfaces-and-canonical-equations',
+    'triple-integrals-cylindrical-and-spherical-coordinates',
+    'surface-integrals-stokes-and-divergence-theorems',
+    'linear-diophantine-equations-and-mobius-inversion',
+    'covariance-correlation-and-linear-regression',
   ];
 
   let exampleCount = 0;
@@ -2431,15 +2856,15 @@ test('buildTree assigns contiguous 1-based local lesson numbers within each sub-
 
   const euclideanFirst = findNodeByPath(root, 'mathematics/geometry/euclidean/lines-and-angles');
   assert.equal(euclideanFirst.lessonIndex, 1);
-  assert.equal(euclideanFirst.lessonTotal, 21);
+  assert.equal(euclideanFirst.lessonTotal, 23);
 
   const isoscelesNode = findNodeByPath(root, 'mathematics/geometry/euclidean/isosceles-triangle-and-triangle-inequality');
   assert.equal(isoscelesNode.lessonIndex, 3);
-  assert.equal(isoscelesNode.lessonTotal, 21);
+  assert.equal(isoscelesNode.lessonTotal, 23);
 
   const elementaryFirst = findNodeByPath(root, 'mathematics/algebra/elementary/algebraic-expressions-and-monomials');
   assert.equal(elementaryFirst.lessonIndex, 1);
-  assert.equal(elementaryFirst.lessonTotal, 20);
+  assert.equal(elementaryFirst.lessonTotal, 22);
 
   const naturalFirst = findNodeByPath(root, 'mathematics/arithmetic/natural/counting');
   assert.equal(naturalFirst.lessonIndex, 1);
@@ -2451,23 +2876,75 @@ test('buildTree assigns contiguous 1-based local lesson numbers within each sub-
 
   const fracOpsNode = findNodeByPath(root, 'mathematics/arithmetic/rational/fraction-operations-and-word-problems');
   assert.equal(fracOpsNode.lessonIndex, 3);
-  assert.equal(fracOpsNode.lessonTotal, 10);
+  assert.equal(fracOpsNode.lessonTotal, 11);
 
   const decOpsNode = findNodeByPath(root, 'mathematics/arithmetic/rational/decimal-operations-and-place-value-shifts');
   assert.equal(decOpsNode.lessonIndex, 5);
-  assert.equal(decOpsNode.lessonTotal, 10);
+  assert.equal(decOpsNode.lessonTotal, 11);
+
+  const repDecNode = findNodeByPath(root, 'mathematics/arithmetic/rational/repeating-decimals-and-rational-conversions');
+  assert.equal(repDecNode.lessonIndex, 6);
+  assert.equal(repDecNode.lessonTotal, 11);
 
   const statNode = findNodeByPath(root, 'mathematics/combinatorics/probability/descriptive-statistics-charts-and-averages');
   assert.equal(statNode.lessonIndex, 1);
-  assert.equal(statNode.lessonTotal, 8);
+  assert.equal(statNode.lessonTotal, 11);
 
   const ucNode = findNodeByPath(root, 'mathematics/geometry/trigonometry/unit-circle-radians-and-reduction-formulas');
   assert.equal(ucNode.lessonIndex, 2);
   assert.equal(ucNode.lessonTotal, 7);
 
+  const analyticSkew = findNodeByPath(root, 'mathematics/geometry/analytic/cross-product-triple-product-and-skew-lines');
+  assert.equal(analyticSkew.lessonIndex, 8);
+  assert.equal(analyticSkew.lessonTotal, 10);
+
+  const quadricNode = findNodeByPath(root, 'mathematics/geometry/analytic/quadric-surfaces-and-canonical-equations');
+  assert.equal(quadricNode.lessonIndex, 9);
+  assert.equal(quadricNode.lessonTotal, 10);
+
+  const cramerNode = findNodeByPath(root, 'mathematics/algebra/linear/matrices/cramers-rule-and-kronecker-capelli-theorem');
+  assert.equal(cramerNode.lessonIndex, 5);
+  assert.equal(cramerNode.lessonTotal, 11);
+
+  const linOp = findNodeByPath(root, 'mathematics/algebra/linear/matrices/linear-operators-kernel-image-and-change-of-basis');
+  assert.equal(linOp.lessonIndex, 6);
+  assert.equal(linOp.lessonTotal, 11);
+
+  const powSer = findNodeByPath(root, 'mathematics/analysis/functions/power-series-radius-and-uniform-convergence');
+  assert.equal(powSer.lessonIndex, 6);
+  assert.equal(powSer.lessonTotal, 7);
+
+  const jacNode = findNodeByPath(root, 'mathematics/analysis/differential/jacobian-and-implicit-function-theorem');
+  assert.equal(jacNode.lessonIndex, 8);
+  assert.equal(jacNode.lessonTotal, 9);
+
+  const ode2Node = findNodeByPath(root, 'mathematics/analysis/integral/second-order-linear-odes-and-characteristic-equation');
+  assert.equal(ode2Node.lessonIndex, 7);
+  assert.equal(ode2Node.lessonTotal, 11);
+
+  const tripleNode = findNodeByPath(root, 'mathematics/analysis/integral/triple-integrals-cylindrical-and-spherical-coordinates');
+  assert.equal(tripleNode.lessonIndex, 10);
+  assert.equal(tripleNode.lessonTotal, 11);
+
+  const surfaceNode = findNodeByPath(root, 'mathematics/analysis/integral/surface-integrals-stokes-and-divergence-theorems');
+  assert.equal(surfaceNode.lessonIndex, 11);
+  assert.equal(surfaceNode.lessonTotal, 11);
+
+  const diophNode = findNodeByPath(root, 'mathematics/discrete/number-theory-and-algorithms/linear-diophantine-equations-and-mobius-inversion');
+  assert.equal(diophNode.lessonIndex, 4);
+  assert.equal(diophNode.lessonTotal, 8);
+
+  const corrNode = findNodeByPath(root, 'mathematics/combinatorics/probability/covariance-correlation-and-linear-regression');
+  assert.equal(corrNode.lessonIndex, 9);
+  assert.equal(corrNode.lessonTotal, 11);
+
+  const hasseNode = findNodeByPath(root, 'mathematics/discrete/logic-and-sets/equivalence-relations-partial-orders-and-hasse-diagrams');
+  assert.equal(hasseNode.lessonIndex, 3);
+  assert.equal(hasseNode.lessonTotal, 7);
+
   const crumbs = buildBreadcrumbs(root, 'mathematics/geometry/euclidean/pythagorean-theorem');
   const lastCrumb = crumbs[crumbs.length - 1];
   assert.equal(lastCrumb.lessonIndex, 5);
-  assert.equal(lastCrumb.lessonTotal, 21);
+  assert.equal(lastCrumb.lessonTotal, 23);
   assert.equal(crumbs[0].lessonIndex, undefined);
 });

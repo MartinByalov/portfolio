@@ -14,9 +14,9 @@ import {
   stepComponent,
 } from '../../../dist/tools/hardware/logic/hardware.js';
 
-test('catalog defines all 6 requested hardware devices with unique IDs and valid bilingual metadata', () => {
+test('catalog defines all 7 requested hardware devices with unique IDs and valid bilingual metadata', () => {
   const ids = HARDWARE_DEVICES.map((d) => d.id);
-  assert.deepEqual(ids, ['usb-flash', 'mouse', 'keyboard', 'monitor', 'printer', 'ram']);
+  assert.deepEqual(ids, ['usb-flash', 'mouse', 'keyboard', 'monitor', 'printer', 'ram', 'motherboard']);
 
   const allCompIds = new Set<string>();
   for (const device of HARDWARE_DEVICES) {
@@ -124,6 +124,39 @@ test('mouse, keyboard, and monitor catalogs match all 3D sub-components', () => 
     'ram-pcb',
   ]) {
     assert.ok(getComponentById(ram, expected), `missing RAM component ${expected}`);
+  }
+
+  const board = getDeviceById('motherboard');
+  assert.equal(board.components.length, 26);
+  for (const expected of [
+    'mb-shroud',
+    'mb-io',
+    'mb-vrm-hs',
+    'mb-vrm',
+    'mb-socket',
+    'mb-cpu',
+    'mb-dimm',
+    'mb-ram',
+    'mb-pcie',
+    'mb-m2-hs',
+    'mb-m2',
+    'mb-ssd',
+    'mb-chipset-hs',
+    'mb-chipset',
+    'mb-sata',
+    'mb-power',
+    'mb-bios',
+    'mb-cmos',
+    'mb-headers',
+    'mb-fans',
+    'mb-audio',
+    'mb-network',
+    'mb-ics',
+    'mb-smd',
+    'mb-debug',
+    'mb-pcb',
+  ]) {
+    assert.ok(getComponentById(board, expected), `missing motherboard component ${expected}`);
   }
 });
 

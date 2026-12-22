@@ -7,7 +7,8 @@ import { renderStonktrooperArticle } from './stonktrooper-article.js';
 import { renderWorldArticle, initWorldArticle } from './world-article.js';
 import { renderPythonGttsArticle, initPythonGttsArticle } from './python-gtts-article.js';
 import { renderSpriteGearArticle, initSpriteGearArticle } from './sprite-gear-article.js';
-import { renderSynapseLinuxArticle } from './synapse-linux-article.js';
+import { renderSynapseLinuxArticle, initSynapseLinuxArticle } from './synapse-linux-article.js';
+import { SYNAPSE_ART_URI } from './synapse-linux-art.js';
 import { resolveMediaUrl } from '../utils/media.js';
 
 declare global {
@@ -84,6 +85,8 @@ export async function initOtherPage(subRoute: any) {
     initPythonGttsArticle();
   } else if (subRoute === 'sprite-gear-pipeline') {
     await initSpriteGearArticle();
+  } else if (subRoute === 'synapse-linux') {
+    initSynapseLinuxArticle();
   } else if (subRoute === 'nft-generator') {
     initNftTutorialDemo();
   } else if (subRoute === 'charts' || subRoute === 'graph-js') {
@@ -109,7 +112,7 @@ function renderCardsCatalog() {
       </header>
       <div class="other-cards-grid">
         <!-- КАРТА: SYNAPSE LINUX -->
-        <a href="#/blog/synapse-linux" class="other-card synapse-linux-card" id="cardSynapseLinux">
+        <a href="#/blog/synapse-linux" class="other-card synapse-linux-card" id="cardSynapseLinux" style="--synapse-card-bg: url('${SYNAPSE_ART_URI}');">
           <div class="other-card-content">
             <div class="other-card-badge-row">
               <span class="other-card-badge tone-blue">
@@ -121,9 +124,9 @@ function renderCardsCatalog() {
             </div>
 
             <div class="other-card-body">
-              <h2 class="other-card-title">Synapse Linux: Arch дистрибуция с инсталатор, снимки и Secure Boot</h2>
+              <h2 class="other-card-title">Synapse Linux: ISO, Btrfs снимки и подписано репо</h2>
               <p class="other-card-desc">
-                Как archiso, Calamares, Btrfs снимки и Secure Boot се събират в ISO образ за три архитектури и кои грешки излизат при инсталация на истински диск до Windows.
+                Как се прави ISO с archiso и Calamares, как работят снимките и Secure Boot и кои капани чакат на истински диск.
               </p>
             </div>
 

@@ -32,12 +32,13 @@ export function legend(items: any) {
 
 // The structure of the NFT lesson: a section header with a step badge, then blocks with a subheading, text, numbered lists and callouts.
 const SECTION_COLOURS = ['blue', 'orange', 'purple', 'green'];
-export const sectionColour = (index: number) => SECTION_COLOURS[index % SECTION_COLOURS.length];
+export const TEN_COLOURS = ['blue', 'orange', 'purple', 'green', 'red', 'cyan', 'pink', 'indigo', 'teal', 'slate'];
+export const sectionColour = (index: number, colours = SECTION_COLOURS) => colours[index % colours.length];
 
 // index is the number of the step (1, 2, ...). blocks is the markup of one or more block(...) calls.
-export function section(id: string, index: number, title: string, blocks: any, className = 'gp-section') {
+export function section(id: string, index: number, title: string, blocks: any, className = 'gp-section', colours = SECTION_COLOURS) {
   return `<section class="tut-section ${className}" id="${id}">
-          <div class="sh"><span class="sh-badge bg-${sectionColour(index - 1)}">Стъпка ${index}</span><h2>${title}</h2><div class="line"></div></div>
+          <div class="sh"><span class="sh-badge bg-${sectionColour(index - 1, colours)}">Стъпка ${index}</span><h2>${title}</h2><div class="line"></div></div>
           ${blocks}
         </section>`;
 }
@@ -64,10 +65,10 @@ export function block(title: string, body: any) {
 }
 
 // Numbered list with coloured circles. The text of an item sits in one span, so inline code stays in the line.
-export function list(index: number, items: any, label: string) {
-  return `<ul class="ilist ${sectionColour(index - 1)}"${label ? ` aria-label="${escapeHtml(label)}"` : ''}>${items.map((item: any) => `<li><span>${item}</span></li>`).join('')}</ul>`;
+export function list(index: number, items: any, label: string, colours = SECTION_COLOURS) {
+  return `<ul class="ilist ${sectionColour(index - 1, colours)}"${label ? ` aria-label="${escapeHtml(label)}"` : ''}>${items.map((item: any) => `<li><span>${item}</span></li>`).join('')}</ul>`;
 }
 
-export function callout(index: number, html: string) {
-  return `<div class="callout c-${sectionColour(index - 1)}">${html}</div>`;
+export function callout(index: number, html: string, colours = SECTION_COLOURS) {
+  return `<div class="callout c-${sectionColour(index - 1, colours)}">${html}</div>`;
 }

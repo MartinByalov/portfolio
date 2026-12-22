@@ -220,38 +220,3 @@
   from { transform: translateX(0); }
   to { transform: translateX(-100%); }
 }
-
-/* Blog post about Synapse Linux (dark slate and violet, no external picture). */
-.tut-header.theme-synapse-linux {
-  background: linear-gradient(135deg, #0f1226, #2a2466);
-  border-bottom-color: #8b7cf6;
-}
-.theme-synapse-linux .tut-header-logo { color: #b9aefc; }
-.theme-synapse-linux .tut-header-pill:hover,
-.theme-synapse-linux .tut-header-pill:focus-visible {
-  background: rgba(139, 124, 246, 0.25);
-  border-color: #b9aefc;
-}
-.sl-header-logo { display: flex; width: 150px; height: 150px; align-items: center; justify-content: center; font-size: 110px; }
-@media (max-width: 768px) { .sl-header-logo { width: 110px; height: 110px; font-size: 80px; } }
-.other-card.synapse-linux-card {
-  background: linear-gradient(145deg, #0f1226 0%, #2a2466 100%);
-  color: #ffffff;
-  border-color: rgba(139, 124, 246, 0.45);
-  position: relative;
-}
-.other-card.synapse-linux-card::before {
-  content: '\f17c';
-  font-family: 'Font Awesome 6 Brands';
-  font-weight: 400;
-  position: absolute;
-  top: 8%;
-  right: 8%;
-  font-size: 150px;
-  line-height: 1;
-  color: rgba(185, 174, 252, 0.22);
-  transition: transform 0.4s ease, color 0.4s ease;
-  z-index: 1;
-}
-.other-card.synapse-linux-card:hover::before { transform: scale(1.06); color: rgba(185, 174, 252, 0.34); }
-.other-card.synapse-linux-card:hover { border-color: #8b7cf6; box-shadow: 0 16px 36px rgba(139, 124, 246, 0.25); }

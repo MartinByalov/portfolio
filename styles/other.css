@@ -565,6 +565,7 @@
 .bg-purple { background: var(--tut-purple); }
 .bg-orange { background: var(--tut-orange); }
 .bg-red    { background: var(--tut-red); }
+.bg-cyan   { background: #0891b2; }
 
 .sh h2 {
   font-size: 19px;
@@ -863,6 +864,16 @@
 .c-purple {
   background: var(--tut-purple-bg);
   color: #4c1d95;
+}
+
+.c-red {
+  background: var(--tut-red-bg);
+  color: #7f1d1d;
+}
+
+.c-cyan {
+  background: #ecfeff;
+  color: #164e63;
 }
 
 /* 3. Interactive live sandboxes */

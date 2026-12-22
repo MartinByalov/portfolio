@@ -17,6 +17,7 @@ import { cleanupBlenderArticle } from './layout/blender-article.js';
 import { cleanupWorldArticle } from './layout/world-article.js';
 import { cleanupPythonGttsArticle } from './layout/python-gtts-article.js';
 import { cleanupSpriteGearArticle } from './layout/sprite-gear-article.js';
+import { cleanupSynapseLinuxArticle } from './layout/synapse-linux-article.js';
 import { fetchLesson, buildLesson, initLesson } from './renderer/renderer.js';
 import { initScrollSpy } from './components/scroll-spy.js';
 import { initLightbox } from './components/lightbox.js';
@@ -291,6 +292,7 @@ async function route() {
   cleanupWorldArticle();
   cleanupPythonGttsArticle();
   cleanupSpriteGearArticle();
+  cleanupSynapseLinuxArticle();
   About.cleanupAboutAudio();
   Home.cleanupLanding();
   Glossary.cleanupGlossaryPage?.();

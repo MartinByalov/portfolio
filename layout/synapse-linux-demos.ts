@@ -183,44 +183,43 @@ export function repoCheck(input: RepoInput) {
 
 // ---------- Markup ----------
 function block(title: string, key: string, hint: string, body: string) {
-  return `<div class="syl-demo" data-sl="${key}">
-              <div class="syl-pill">${title}</div>
+  return `<div class="live-sandbox-block syl-demo" data-sl="${key}">
+              <div class="sandbox-header"><div class="sandbox-title">${title}</div></div>
               <p class="syl-hint">${hint}</p>
               ${body}
             </div>`;
 }
 
 const toggle = (key: string, text: string, on: boolean) => `<label class="syl-check"><input type="checkbox" data-opt="${key}"${on ? ' checked' : ''}> <span>${text}</span></label>`;
-const reset = (attr: string, text = 'Започни отначало') => `<button type="button" class="syl-action is-orange" ${attr}><i class="fa-solid fa-rotate-right"></i> ${text}</button>`;
+const reset = (attr: string, text = 'Започни отначало') => `<button type="button" class="btn-sandbox primary" ${attr}><i class="fa-solid fa-rotate-right"></i> ${text}</button>`;
 
 export function flagsDemoMarkup() {
-  const group = (title: string, flags: string[]) => `<div class="syl-flag-group"><div class="syl-subhead">${title}</div><div class="syl-flags">${flags.map(flag => `<button type="button" class="syl-switch syl-flag" data-flag="${flag}" aria-pressed="true">${flag === 'sse3' ? 'sse3 / pni' : flag === 'lzcnt' ? 'abm / lzcnt' : flag}</button>`).join('')}</div></div>`;
-  return block('Кой образ ще тръгне на този процесор?', 'flags', 'Избери пример или включвай и изключвай флагове.', `
-              <div class="syl-subhead">Готови примери</div>
-              <div class="syl-chips" role="group" aria-label="Примери">${CPU_PRESETS.map(preset => `<button type="button" class="syl-switch syl-chip" data-preset="${preset.id}" aria-pressed="false">${escapeHtml(preset.label)}</button>`).join('')}</div>
-              ${group('Нужни за v2', ISA_FLAGS.v2)}${group('Още за v3', ISA_FLAGS.v3)}${group('Още за v4 (за сравнение)', ISA_FLAGS.v4)}
+  return block('Кой образ ще тръгне на този процесор?', 'flags', 'Избери процесор. Скриптът чете флаговете му от /proc/cpuinfo.', `
+              <label class="syl-field"><span class="syl-label">Процесор</span><select class="syl-select" data-preset>${CPU_PRESETS.map((preset, index) => `<option value="${preset.id}"${index === 1 ? ' selected' : ''}>${escapeHtml(preset.label)}</option>`).join('')}</select></label>
               <ul class="syl-readout">
                 <li><span class="syl-label">Най-високо ниво, което скриптът би открил</span><span class="syl-value" data-level></span></li>
                 <li><span class="syl-label">Образ v2</span><span class="syl-value" data-run="v2"></span></li>
                 <li><span class="syl-label">Образ v3</span><span class="syl-value" data-run="v3"></span></li>
+                <li><span class="syl-label">Липсващи флагове за v3</span><span class="syl-value" data-missing></span></li>
               </ul>
               <p class="syl-status" role="status" aria-live="polite" data-note></p>`);
 }
 
 export function cowDemoMarkup() {
-  return block('Копиране при запис', 'cow', 'Направи снимка и после променяй блокове.', `
+  return block('Копиране при запис', 'cow', 'Направи снимка, после промени блок.', `
               <div class="syl-actions">
-                <button type="button" class="syl-action" data-act="snap">Направи снимка</button>
+                <button type="button" class="btn-sandbox secondary" data-act="snap">Направи снимка</button>
+                <button type="button" class="btn-sandbox secondary" data-act="change">Промени блок</button>
                 ${reset('data-act="reset"')}
               </div>
-              <div class="syl-subhead">Живата система. Натисни блок, за да го промениш</div>
+              <div class="syl-subhead">Живата система</div>
               <div class="syl-blocks" data-live role="group" aria-label="Блокове на живата система"></div>
               <div data-snaps></div>
               <ul class="syl-readout">
                 <li><span class="syl-label">Блокове на диска наистина</span><span class="syl-value" data-used></span></li>
                 <li><span class="syl-label">Ако всяка снимка беше пълно копие</span><span class="syl-value" data-copies></span></li>
               </ul>
-              <p class="syl-status">Тъмен блок е записан след снимката. Блок с еднакъв номер в две редици е един и същи блок на диска.</p>`);
+              <p class="syl-status">Оранжев блок е записан след снимката. Блок с еднакъв номер в две редици е един и същи блок на диска.</p>`);
 }
 
 export function diskDemoMarkup() {
@@ -236,9 +235,8 @@ export function diskDemoMarkup() {
 export function snapDemoMarkup() {
   return block('Снимки и меню на GRUB', 'snap', 'Инсталирай пакети, счупи системата и върни снимка.', `
               <div class="syl-actions">
-                <button type="button" class="syl-action" data-cmd="vlc">pacman -S vlc</button>
-                <button type="button" class="syl-action" data-cmd="kcalc">pacman -S kcalc</button>
-                <button type="button" class="syl-action" data-cmd="broken">Лоша актуализация</button>
+                <button type="button" class="btn-sandbox secondary" data-cmd="install">Инсталирай пакет</button>
+                <button type="button" class="btn-sandbox secondary" data-cmd="broken">Лоша актуализация</button>
                 ${reset('data-reset')}
               </div>
               <label class="syl-check"><input type="checkbox" data-inotify checked> <span>Пакетът <code>inotify-tools</code> е инсталиран</span></label>
@@ -256,7 +254,7 @@ export function bootDemoMarkup() {
                 ${toggle('mokEnrolled', 'Ключът е записан в shim (<code>synapse-secureboot enroll</code>)', true)}
                 ${toggle('resignHook', 'Правилото на pacman подписва новите ядра', true)}
               </div>
-              <div class="syl-actions"><button type="button" class="syl-action" data-update>Нова версия на ядрото</button>${reset('data-reset', 'Върни старото ядро')}</div>
+              <div class="syl-actions"><button type="button" class="btn-sandbox secondary" data-update>Нова версия на ядрото</button>${reset('data-reset', 'Върни старото ядро')}</div>
               <ol class="syl-chain" data-chain></ol>
               <p class="syl-status" role="status" aria-live="polite" data-status></p>`);
 }
@@ -280,32 +278,24 @@ const row = (label: string, value: string) => `<li><span class="syl-label">${esc
 function startFlags(root: Element, signal: AbortSignal) {
   const level = query(root, '[data-level]')!;
   const note = query(root, '[data-note]')!;
-  const flagButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-flag]')];
-  const presetButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-preset]')];
-  const on = () => flagButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.flag!);
-  const show = (presetNote = '') => {
-    const detected = isaLevel(on());
+  const missing = query(root, '[data-missing]')!;
+  const select = query<HTMLSelectElement>(root, '[data-preset]')!;
+  const show = () => {
+    const preset = CPU_PRESETS.find(item => item.id === select.value)!;
+    const detected = isaLevel(preset.flags);
     level.textContent = detected === 'baseline' ? 'baseline (под v2)' : detected;
     (['v2', 'v3'] as const).forEach(image => {
       const cell = query(root, `[data-run="${image}"]`)!;
       const ok = imageRuns(image, detected);
-      cell.textContent = ok ? 'Стартира' : 'Не стартира (липсват флагове)';
+      cell.textContent = ok ? 'Стартира' : 'Не стартира';
       cell.className = `syl-value ${ok ? 'is-ok' : 'is-bad'}`;
     });
-    note.textContent = presetNote;
+    const lacking = [...ISA_FLAGS.v2, ...ISA_FLAGS.v3].filter(flag => !preset.flags.includes(flag));
+    missing.textContent = lacking.length ? lacking.join(', ') : 'няма';
+    note.textContent = preset.note;
   };
-  flagButtons.forEach(button => button.addEventListener('click', () => {
-    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-    presetButtons.forEach(other => other.setAttribute('aria-pressed', 'false'));
-    show();
-  }, { signal }));
-  presetButtons.forEach(button => button.addEventListener('click', () => {
-    const preset = CPU_PRESETS.find(item => item.id === button.dataset.preset)!;
-    flagButtons.forEach(flag => flag.setAttribute('aria-pressed', String(preset.flags.includes(flag.dataset.flag!))));
-    presetButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    show(preset.note);
-  }, { signal }));
-  presetButtons[1]?.click();
+  select.addEventListener('change', show, { signal });
+  show();
 }
 
 function startCow(root: Element, signal: AbortSignal) {
@@ -314,23 +304,23 @@ function startCow(root: Element, signal: AbortSignal) {
   const used = query(root, '[data-used]')!;
   const copies = query(root, '[data-copies]')!;
   let state = initialCow();
+  let next = 0;
   const tone = (id: number) => (id > 8 ? ' is-new' : '');
   const cell = (id: number) => `<span class="syl-block${tone(id)}">${id}</span>`;
   const show = () => {
-    live.innerHTML = state.live.map((id, index) => `<button type="button" class="syl-block${tone(id)}" data-edit="${index}" aria-label="Промени блок ${index + 1}">${id}</button>`).join('');
-    snaps.innerHTML = state.snaps.map((snap, index) => `<div class="syl-snaprow"><span class="syl-label">Снимка ${index + 1}</span><div class="syl-blocks">${snap.map(id => cell(id)).join('')}</div><button type="button" class="syl-action" data-restore="${index}">Върни снимката</button></div>`).join('');
+    live.innerHTML = state.live.map(id => cell(id)).join('');
+    snaps.innerHTML = state.snaps.map((snap, index) => `<div class="syl-snaprow"><span class="syl-label">Снимка ${index + 1}</span><div class="syl-blocks">${snap.map(id => cell(id)).join('')}</div><button type="button" class="btn-sandbox secondary" data-restore="${index}">Върни снимката</button></div>`).join('');
     used.textContent = `${cowUsed(state)} блока`;
     copies.textContent = `${cowIfCopies(state)} блока`;
   };
   root.addEventListener('click', event => {
     const target = event.target as HTMLElement;
-    const edit = target.closest<HTMLElement>('[data-edit]');
     const restore = target.closest<HTMLElement>('[data-restore]');
     const act = target.closest<HTMLElement>('[data-act]')?.dataset.act;
-    if (edit) state = cowEdit(state, Number(edit.dataset.edit));
-    else if (restore) state = cowRestore(state, Number(restore.dataset.restore));
+    if (restore) state = cowRestore(state, Number(restore.dataset.restore));
     else if (act === 'snap') state = cowSnapshot(state);
-    else if (act === 'reset') state = initialCow();
+    else if (act === 'change') state = cowEdit(state, next++ % state.live.length);
+    else if (act === 'reset') { state = initialCow(); next = 0; }
     else return;
     show();
   }, { signal });
@@ -384,12 +374,13 @@ function startSnap(root: Element, signal: AbortSignal) {
       : '<li class="is-empty">Още няма снимки в менюто</li>');
     if (model.snaps.length > entries.length) menu.insertAdjacentHTML('beforeend', `<li class="is-missing">${model.snaps.length - entries.length} снимки съществуват, но не са в менюто</li>`);
     status.textContent = model.message;
+    query<HTMLButtonElement>(root, '[data-cmd="install"]')!.disabled = model.packages.includes('vlc') && model.packages.includes('kcalc');
   };
   root.addEventListener('click', event => {
     const target = event.target as HTMLElement;
     const command = target.closest<HTMLElement>('[data-cmd]');
     const snap = target.closest<HTMLElement>('[data-snap]');
-    if (command) model = runCommand(model, command.dataset.cmd as SnapCommand);
+    if (command) model = runCommand(model, command.dataset.cmd === 'install' ? (model.packages.includes('vlc') ? 'kcalc' : 'vlc') : command.dataset.cmd as SnapCommand);
     else if (snap) model = rollbackTo(model, Number(snap.dataset.snap));
     else if (target.closest('[data-reset]')) { model = initialSnapState(inotify.checked); model.message = 'Започнахме отначало.'; }
     else return;

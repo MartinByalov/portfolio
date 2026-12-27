@@ -36,10 +36,6 @@ const FLOW: Array<[string, string]> = [
   ['Работеща система', 'Btrfs подтомове, GRUB, снимки и по избор Secure Boot']
 ];
 
-function flow() {
-  return `<figure class="gp-figure"><ol class="syl-flow" aria-label="От хранилището до работеща система">${FLOW.map(([title, text], index) => `<li><span class="syl-flow-step">${index + 1}</span><b>${title}</b><span>${text}</span></li>`).join('')}</ol><figcaption>Пътят на един образ. Първите четири стъпки се случват при разработчика, последните две на диска на потребителя.</figcaption></figure>`;
-}
-
 // Real excerpts. The first one is shortened, the lines that are kept are unchanged.
 const ISA_CODE = [
   '# Detect the highest x86-64 ISA level exposed by the running kernel. This checks',
@@ -97,9 +93,6 @@ const SUR_CONF = ['[sur]', 'SigLevel = Required TrustedOnly', 'Server = https://
 
 export function renderSynapseLinuxArticle() {
   return `<div class="tutorial-view-container game-article synapse-linux-article">
-      <div class="tutorial-top-bar">
-        <a href="#/blog" class="tutorial-back-btn"><i class="fa-solid fa-arrow-left"></i> Обратно</a>
-      </div>
 
       <header class="tut-header tut-header-split theme-synapse-linux">
         <div class="tut-header-inner">
@@ -130,7 +123,8 @@ export function renderSynapseLinuxArticle() {
                 '<strong>SUR (Synapse User Repository):</strong> собствено хранилище за pacman със Synapse инструментите, изградено и подписано автоматично с GitHub Actions.',
                 '<strong>Сайтът на проекта:</strong> страница в GitHub Pages с ръководство и избор на образ. Готовите ISO файлове се качват в SourceForge.'
               ], 'Части на проекта')}
-              ${flow()}`),
+              <p>Пътят от хранилището до работеща система има шест стъпки:</p>
+              ${list(1, FLOW.map(([title, text]) => `<strong>${title}:</strong> ${text}.`), 'От хранилището до работеща система')}`),
           block('Кръпки на ядрото без рестарт: kpatch', `<p>README на проекта споменава и <strong>kpatch</strong>. Това е техника, при която поправка на ядрото се зарежда в работеща система като модул, който пренасочва променените функции, без рестартиране. Сайтът е предпазлив в обещанията: профилът <code>x86_64-v3</code> е процесорен профил, а не гаранция за kpatch. Нужни са <code>CONFIG_LIVEPATCH</code> и съвместима конфигурация на самото ядро.</p>
               ${callout(1, '<strong>Какво ще видим:</strong> как профилите на процесорите определят образа, как се изгражда ISO, как инсталаторът подрежда диска, защо снимката на Btrfs е евтина, как се подписват зареждането и пакетите и какво се счупи на истинска инсталация.')}`)
         ].join('\n          '))}
@@ -144,7 +138,7 @@ export function renderSynapseLinuxArticle() {
               </tbody></table><figcaption>Профилите според build-profiles/README.md в хранилището.</figcaption></figure>
               <p>Скриптът за изграждане проверява машината, на която работи, със същото правило. Важното е в коментара: гледа се какво ядрото <em>показва</em> на системата, а не какъв е физическият процесор. Затова виртуална машина може да не мине проверката на хост с добър процесор.</p>
               ${snippet('syl-isa-code', 'build-iso.sh', ISA_CODE)}
-              <p>Моделът по-долу прави същото. Включвай и изключвай флагове, или избери готов пример.</p>
+              <p>Моделът по-долу прави същото. Избери процесор и виж кои образи тръгват на него.</p>
               ${flagsDemoMarkup()}`),
           block('Изграждане на образа', `<p>Образът се изгражда с една команда, а профилът е аргумент. Скриптът е написан така, че при грешка да се спира рано: отказва да работи като root, защото <code>makepkg</code> не го позволява, и иска обикновен потребител с <code>sudo</code>.</p>
               ${snippet('syl-build-code', 'build-iso.sh', './build-iso.sh v3\n./build-iso.sh v2\n./build-iso.sh arm64\n./build-iso.sh all\n\n# по избор\n./build-iso.sh v2 --jobs 8\n--no-compile           # ползва кеширани AUR пакети\n--clean-old-packages   # чисти кеша, пази най-новото\n./build-iso.sh --clean-aur-cache')}

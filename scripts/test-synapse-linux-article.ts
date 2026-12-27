@@ -40,7 +40,7 @@ test('writing style: short hyphens and no semicolons in the text', () => {
 test('the post has no mobile or dark theme styles and uses only the colours of the palette', async () => {
   const css = await fs.readFile(new URL('../styles/synapse-linux-article.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /@media/);
-  const allowed = new Set(['#111111', '#f17a3e', '#ffffff', '#f2f6f9', '#e2e8f0', '#d3d8df', '#555555', '#334155', '#475569', '#d4edda', '#28a745', '#155724', '#f8d7da', '#dc3545', '#721c24']);
+  const allowed = new Set(['#111111', '#f17a3e', '#ffffff', '#059669', '#dc2626', '#0d1117', '#161b22', '#21262d', '#30363d', '#c9d1d9', '#e6edf3', '#8b949e', '#475569', '#d97706', '#2563eb']);
   const used = new Set((css.match(/#[0-9a-fA-F]{6}\b/g) || []).map(color => color.toLowerCase()));
   assert.deepEqual([...used].filter(color => !allowed.has(color)), [], 'colours outside the palette');
 });
@@ -54,9 +54,14 @@ test('lists and callouts take the colour of their step, and the only icon in the
     for (const [, colour] of markup.matchAll(/class="ilist (\w+)"/g)) assert.equal(colour, expected, 'list in step ' + (index + 1));
     for (const [, colour] of markup.matchAll(/class="callout c-(\w+)"/g)) assert.equal(colour, expected, 'callout in step ' + (index + 1));
   });
-  const icons = (html.match(/<i class="fa-solid fa-[a-z-]+"/g) || []).filter(icon => !/fa-rotate-right|fa-arrow-left/.test(icon));
+  const icons = (html.match(/<i class="fa-solid fa-[a-z-]+"/g) || []).filter(icon => !/fa-rotate-right/.test(icon));
   assert.deepEqual(icons, [], 'decorative icons');
-  assert.doesNotMatch(html, /btn-sandbox|live-sandbox-block/);
+  assert.equal((html.match(/class="live-sandbox-block syl-demo"/g) || []).length, 6, 'the models are the sandbox blocks of the blog');
+  assert.doesNotMatch(html, /syl-flow|syl-pill/);
+});
+
+test('the post has no back button, the browser has one', () => {
+  assert.doesNotMatch(html, /tutorial-back-btn|tutorial-top-bar/);
 });
 
 test('the steps follow the ten colours of the site in their order', () => {

@@ -1,29 +1,39 @@
 // The picture of the Synapse Linux post: the card of the blog and the header of the post show the same image.
-// It is drawn from the real things of the post (the three partitions, the Btrfs subvolumes, a snapshot that shares blocks
-// with the live system, and the boot chain), only in the colours of the site palette. The text is large, because the
-// picture is shown at about 260px.
+// Tux, the penguin of Linux, stands in an orange glow. Around him are the things of the post: Btrfs blocks (one of them changed),
+// a snapshot with a rollback, the Btrfs partition and the GRUB menu. Only the colours of the site palette. The text is large,
+// because the picture is shown at about 260px.
 
 const OUTLINE = 'fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".4" stroke-width="3"';
-const BLOCK = (x: number, y: number, changed: boolean) => `<rect x="${x}" y="${y}" width="72" height="72" rx="12" ${changed ? 'fill="#f17a3e"' : OUTLINE}/>`;
-
-const SUBVOLUMES = [['@', 40, 70], ['@home', 120, 130], ['@snapshots', 258, 200]] as const;
-const CHAIN = [['UEFI', 40, 118], ['shim', 170, 118], ['GRUB', 300, 128], ['kernel', 440, 120]] as const;
+const BLOCKS = [170, 240, 310];
 
 export const SYNAPSE_ART = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
 <rect width="600" height="600" fill="#111111"/>
+<circle cx="300" cy="316" r="236" fill="#f17a3e" fill-opacity=".16"/>
+<circle cx="300" cy="316" r="256" fill="none" stroke="#f17a3e" stroke-opacity=".55" stroke-width="3"/>
+<g stroke="#111111" stroke-width="4" stroke-linejoin="round">
+<ellipse cx="244" cy="484" rx="44" ry="18" fill="#d97706"/>
+<ellipse cx="356" cy="484" rx="44" ry="18" fill="#d97706"/>
+<ellipse cx="186" cy="352" rx="28" ry="86" fill="#475569" transform="rotate(16 186 352)"/>
+<ellipse cx="414" cy="352" rx="28" ry="86" fill="#475569" transform="rotate(-16 414 352)"/>
+<ellipse cx="300" cy="346" rx="122" ry="148" fill="#475569"/>
+<ellipse cx="300" cy="376" rx="82" ry="106" fill="#ffffff"/>
+<ellipse cx="300" cy="228" rx="84" ry="88" fill="#475569"/>
+<ellipse cx="272" cy="214" rx="22" ry="27" fill="#ffffff"/>
+<ellipse cx="328" cy="214" rx="22" ry="27" fill="#ffffff"/>
+<path d="M258 254Q300 230 342 254Q334 296 300 300Q266 296 258 254Z" fill="#d97706"/>
+</g>
+<circle cx="279" cy="220" r="9" fill="#111111"/>
+<circle cx="321" cy="220" r="9" fill="#111111"/>
 <g font-family="monospace" font-weight="700" fill="#ffffff" text-anchor="middle">
-<rect x="40" y="40" width="80" height="96" rx="14" fill="#475569"/>
-<text x="80" y="98" font-size="26">EFI</text>
-<rect x="128" y="40" width="180" height="96" rx="14" fill="#d97706"/>
-<text x="218" y="98" font-size="26">RECOVERY</text>
-<rect x="316" y="40" width="244" height="96" rx="14" fill="#2563eb"/>
-<text x="438" y="98" font-size="34">Btrfs</text>
-${SUBVOLUMES.map(([name, x, width]) => `<rect x="${x + 0}" y="152" width="${width}" height="52" rx="12" ${OUTLINE}/><text x="${x + width / 2}" y="187" font-size="26">${name}</text>`).join('')}
-<text x="40" y="258" font-size="24" fill-opacity=".7" text-anchor="start">SNAPSHOT</text>
-${Array.from({ length: 6 }, (_, index) => BLOCK(40 + index * 88, 270, false)).join('')}
-<text x="40" y="382" font-size="24" fill-opacity=".7" text-anchor="start">LIVE</text>
-${Array.from({ length: 6 }, (_, index) => BLOCK(40 + index * 88, 394, index === 1 || index === 4)).join('')}
-${CHAIN.map(([name, x, width], index) => `<rect x="${x}" y="504" width="${width}" height="60" rx="14" ${OUTLINE}/><text x="${x + width / 2}" y="543" font-size="26">${name}</text>${index < 3 ? `<path d="M${x + width + 5} 522l10 12-10 12" fill="none" stroke="#f17a3e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`).join('')}
+${BLOCKS.map((y, index) => `<rect x="40" y="${y}" width="60" height="60" rx="12" ${index === 1 ? 'fill="#f17a3e"' : OUTLINE}/>`).join('')}
+<rect x="410" y="150" width="150" height="56" rx="14" ${OUTLINE}/>
+<text x="485" y="187" font-size="25">snapshot</text>
+<rect x="410" y="224" width="150" height="56" rx="14" fill="#f17a3e"/>
+<text x="485" y="261" font-size="25">rollback</text>
+<rect x="40" y="504" width="128" height="58" rx="14" fill="#2563eb"/>
+<text x="104" y="543" font-size="28">Btrfs</text>
+<rect x="432" y="504" width="128" height="58" rx="14" ${OUTLINE}/>
+<text x="496" y="543" font-size="28">GRUB</text>
 </g>
 </svg>`;
 
